@@ -1,6 +1,6 @@
 # CarVista 編集デザイン隔離プレビューと復旧記録
 
-2026年11月28日。全面デザイン変更は OWNER の確認待ちで、本番公開していない。PR #3 の `preview/carvista-b5152ea` にある。プレビューは `carvista-static-preview.nandemomail24.workers.dev`、Cloudflare バージョン `5dd20d78-6a3f-43d5-ac9d-8e1fbda02ccd`。アクセス用の鍵はリポジトリに記録しない。
+2026年11月28日。全面デザイン変更は OWNER の確認待ちで、本番公開していない。PR #3 の `preview/carvista-b5152ea` にある。プレビューは `carvista-static-preview.nandemomail24.workers.dev`、Cloudflare バージョン `3dc18ca1-a526-4f47-9b81-960719348453`（画面コード `be14010a03b9e640516c22eefcb396947203c626`）。アクセス用の鍵はリポジトリに記録しない。
 
 未認証のプレビューは 403、認証済みは 200、全応答に `X-Robots-Tag: noindex, nofollow`。プレビュー Worker の secret と一日有効の HttpOnly/Secure/SameSite Cookie で保護する。本番URLの canonical を保ち、検索エンジンへプレビューを申請しない。
 
