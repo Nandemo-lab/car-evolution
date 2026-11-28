@@ -311,6 +311,16 @@ main a { text-underline-offset: 3px; }
 .comparison-specs .comparison-eyebrow, .comparison-sources .comparison-eyebrow { margin-top: 0; }
 .comparison-pair-basis { color: var(--cv-secondary); }
 .comparison-pair-basis strong { color: var(--cv-ink); }
+.comparison-eyebrow, #car-page .next-discovery-eyebrow,
+#car-page .vehicle-guides-heading > p, #car-page .generation-guide-heading > p,
+#car-page .page-references-heading > p, #car-page .generation-quick-guide-heading > p {
+  display: none;
+}
+.comparison-hero { padding-bottom: 24px; }
+.comparison-answer { padding-top: 8px; padding-bottom: 14px; }
+.comparison-answer h2 { margin-bottom: 8px; }
+.comparison-grid { padding-bottom: 20px; }
+.comparison-next-grid { gap: 0; }
 
 /* Vehicle pages: keep the image hero and selector on charcoal, switch the
    reading sections to paper with explicit ink rather than inherited white. */
