@@ -285,3 +285,50 @@ main a { text-underline-offset: 3px; }
   .year-finder { padding-top: 13px; }
   .comparison-hero h1, .guide-hero h1 { font-size: 27px; }
 }
+
+/* Reading surfaces previously inherited light-on-charcoal copy. Keep only
+   photographs and the generation picker dark; the surrounding story is ink. */
+#car-page, #generation-comparison-page { color: var(--cv-ink); }
+.comparison-answer, .comparison-decision, .comparison-specs, .comparison-sources,
+.comparison-reading, .comparison-focus, .comparison-next, .comparison-cta,
+.comparison-trust, .comparison-more, .comparison-guide-note { color: var(--cv-ink); }
+.comparison-answer > p:last-child, .comparison-reading-disclosure > summary span,
+.comparison-deep-dive > summary span, .comparison-focus-intro,
+.comparison-focus figcaption span, .comparison-next-card small,
+.comparison-next-grid span, .comparison-cta > span, .comparison-trust a,
+.comparison-next-grid b, .comparison-more { color: var(--cv-secondary); opacity: 1; }
+.comparison-focus figure { background: none; border-top: 1px solid var(--cv-line); border-radius: 0; box-shadow: none; }
+.comparison-focus figcaption { padding: 12px 0; }
+.comparison-reading-disclosure, .comparison-deep-dive { border-color: var(--cv-line); }
+.comparison-sources a, .comparison-trust a { color: var(--cv-gold); }
+.comparison-cta a, .comparison-next-grid a { color: var(--cv-ink); border-color: var(--cv-line); }
+.comparison-cta p { color: var(--cv-secondary); border-color: var(--cv-line); }
+.comparison-spec-list dl div { border-color: var(--cv-line); }
+.comparison-next-grid a:hover, .comparison-next-grid a:focus-visible { background: #fff; }
+.comparison-hero .comparison-eyebrow, .comparison-answer .comparison-eyebrow,
+.comparison-reading .comparison-eyebrow, .comparison-focus .comparison-eyebrow,
+.comparison-next .comparison-eyebrow, .comparison-decision .comparison-eyebrow,
+.comparison-specs .comparison-eyebrow, .comparison-sources .comparison-eyebrow { margin-top: 0; }
+.comparison-pair-basis { color: var(--cv-secondary); }
+.comparison-pair-basis strong { color: var(--cv-ink); }
+
+/* Vehicle pages: keep the image hero and selector on charcoal, switch the
+   reading sections to paper with explicit ink rather than inherited white. */
+#car-page .hero { background: #101215; }
+#car-page .hero-copy, #car-page .hero-copy .eyebrow { color: #fff; }
+#car-page .timeline-item { color: #fff; }
+#car-page .timeline-tag, #car-page .timeline-model, #car-page .timeline-year { color: #f6f5f2; }
+#car-page .timeline-status { color: #b5d4e4; }
+#car-page .detail-info, #car-page .detail-info p, #car-page .detail-info li,
+#car-page .generation-quick-guide, #car-page .generation-quick-guide h2,
+#car-page .generation-quick-guide-points article, #car-page .generation-quick-guide-points p,
+#car-page .vehicle-decision, #car-page .vehicle-decision details,
+#car-page .comparison-followups, #car-page .comparison-followups a,
+#car-page .next-discovery, #car-page .references, #car-page .policy { color: var(--cv-ink); }
+#car-page .generation-quick-guide-heading p { color: var(--cv-secondary); font-family: var(--cv-font); letter-spacing: 0; }
+#car-page .generation-quick-guide-points article, #car-page .generation-quick-guide-points p,
+#car-page .comparison-followups a, #car-page .vehicle-decision details,
+#car-page .vehicle-decision details a { border-color: var(--cv-line); }
+#car-page .generation-quick-guide-points article { background: none; }
+#car-page .generation-quick-guide-points p, #car-page .vehicle-decision details p { color: var(--cv-secondary); }
+#car-page .next-discovery a, #car-page .references a { color: var(--cv-ink); }
