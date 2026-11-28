@@ -369,6 +369,12 @@ main a { text-underline-offset: 3px; }
 #car-page .page-references-list a, #car-page .page-references-contact a,
 #car-page .page-trust-nav a { color: var(--cv-gold); }
 #car-page .generation-quick-guide { padding-bottom: 18px; }
+#car-page .generation-quick-guide-heading > span { color: var(--cv-secondary); opacity: 1; }
+#car-page .detail-eyebrow, #car-page .detail-meta { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); letter-spacing: 0; }
+#car-page .detail-eyebrow .detail-dot, #car-page .detail-meta .detail-dot { opacity: 1; }
+#car-page .facelift-toggle { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
+#car-page .facelift-toggle-label { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
+#car-page .facelift-note.is-open, #car-page .facelift-list li { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
 #car-page .generation-quick-guide-points { gap: 0; }
 #car-page .next-discovery, #car-page .vehicle-guides, #car-page .page-references { padding-top: 28px; padding-bottom: 28px; }
 #car-page .vehicle-guides-heading, #car-page .page-references-heading { padding-top: 0; }
