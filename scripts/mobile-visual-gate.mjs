@@ -61,6 +61,24 @@ try {
         })))).filter(Boolean),
         tables: [...document.querySelectorAll('table')].map(table => ({ width: Math.round(table.getBoundingClientRect().width), parentWidth: Math.round(table.parentElement.getBoundingClientRect().width), scrollable: table.parentElement.scrollWidth > table.parentElement.clientWidth })),
         buttons: [...document.querySelectorAll('a, button')].filter(element => element.getBoundingClientRect().width > 0).length,
+        readingContrast: (() => {
+          if (isProduction) return []
+          const targets = [
+            '#car-page .discovery-card-name', '#car-page .vehicle-guides-grid strong',
+            '#car-page .vehicle-guides-grid span span', '#car-page .generation-quick-guide-points span',
+            '#car-page .page-references-list a', '#generation-comparison-page .comparison-next-card small',
+          ]
+          const linear = value => { const c = value / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4 }
+          const luminance = rgb => {
+            const channels = rgb.match(/\d+(?:\.\d+)?/g)?.slice(0, 3).map(Number) || [0, 0, 0]
+            return .2126 * linear(channels[0]) + .7152 * linear(channels[1]) + .0722 * linear(channels[2])
+          }
+          const paper = luminance(getComputedStyle(document.body).backgroundColor)
+          return targets.flatMap(selector => [...document.querySelectorAll(selector)].slice(0, 3).map(element => {
+            const ink = luminance(getComputedStyle(element).color)
+            return { selector, ratio: Math.round((Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05) * 10) / 10 }
+          }))
+        })(),
         affiliate: isProduction ? {
           visible: !!document.querySelector('details[data-vehicle-intent="valuation"] [data-partner="a8_s00000014380003"] a[href^="https://px.a8.net/"]'),
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
@@ -122,7 +140,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.readingContrast.some(item => item.ratio < 4.5) || result.searchProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
