@@ -46,11 +46,16 @@ test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直�
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
   }
 })
-test('TOPは外部Webフォントを読み込まずシステム書体を使う', () => {
+test('TOPはライセンス同梱のローカル書体を読み込み外部Webフォントを要求しない', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/design-system.css',import.meta.url),'utf8')
   assert.ok(!html.includes('fonts.googleapis.com'))
-  assert.match(css,/--cv-font:.*system-ui/)
+  assert.match(css,/--cv-font:.*Zen Kaku Gothic New CV/)
+  assert.match(css,/font-display: swap/)
+  for (const weight of ['Regular','Medium','Bold']) {
+    assert.ok(existsSync(new URL(`../public/fonts/ZenKakuGothicNew-${weight}.woff2`,import.meta.url)))
+  }
+  assert.ok(existsSync(new URL('../public/fonts/OFL-ZenKakuGothicNew.txt',import.meta.url)))
 })
 test('TOPの43車種は初期HTMLで到達可能なままメーカー絞り込みを提供する', () => {
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')

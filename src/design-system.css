@@ -1,4 +1,7 @@
 /* CarVista editorial system. Injected after the page styles on every route. */
+@font-face { font-family: "Zen Kaku Gothic New CV"; src: url("/fonts/ZenKakuGothicNew-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New CV"; src: url("/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); font-style: normal; font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New CV"; src: url("/fonts/ZenKakuGothicNew-Bold.woff2") format("woff2"); font-style: normal; font-weight: 700 900; font-display: swap; }
 :root {
   color-scheme: light;
   --cv-paper: #f6f5f2;
@@ -8,12 +11,12 @@
   --cv-line: #d9dcd8;
   --cv-gold: #315368;
   --cv-radius: 3px;
-  --cv-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", Meiryo, system-ui, sans-serif;
+  --cv-font: "Zen Kaku Gothic New CV", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   font-family: var(--cv-font);
   background: var(--cv-paper);
   color: var(--cv-ink);
 }
-body { background: var(--cv-paper); color: var(--cv-ink); font-family: var(--cv-font); font-weight: 400; }
+body { background: var(--cv-paper); color: var(--cv-ink); font-family: var(--cv-font); font-weight: 400; font-synthesis: none; }
 button, input, select, textarea { font-family: var(--cv-font); }
 main { overflow-wrap: anywhere; }
 main p, main li, main dd { line-height: 1.7; }
