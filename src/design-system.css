@@ -326,6 +326,10 @@ main a { text-underline-offset: 3px; }
    reading sections to paper with explicit ink rather than inherited white. */
 #car-page .hero { background: #101215; }
 #car-page .hero-copy, #car-page .hero-copy .eyebrow { color: #fff; }
+#car-page .hero-copy .eyebrow, #car-page .hero-copy .tagline,
+#car-page .page-share > p:not(.visual-policy-note),
+#car-page .next-discovery-heading > p:last-child,
+#car-page .vehicle-guides-heading > span { display: none; }
 #car-page .timeline-item { color: #fff; }
 #car-page .timeline-tag, #car-page .timeline-model, #car-page .timeline-year { color: #f6f5f2; }
 #car-page .timeline-status { color: #b5d4e4; }
