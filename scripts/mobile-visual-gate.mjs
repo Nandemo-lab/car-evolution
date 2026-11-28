@@ -138,11 +138,16 @@ try {
         scrollTo(0, 0)
         await document.fonts.ready
       })
-      const layout = await page.evaluate(() => ({
+      const layout = await page.evaluate(async () => ({
         viewport: innerWidth,
         documentWidth: document.documentElement.scrollWidth,
         fontLoaded: [...document.fonts].some(font => font.family === 'Zen Kaku Gothic New CV' && font.status === 'loaded'),
-        brokenImages: [...document.images].filter(image => !image.complete || image.naturalWidth === 0).map(image => image.currentSrc),
+        brokenImages: (await Promise.all([...new Set([...document.images].map(image => image.currentSrc || image.src).filter(Boolean))].map(src => new Promise(resolve => {
+          const image = new Image()
+          image.onload = () => resolve(null)
+          image.onerror = () => resolve(src)
+          image.src = src
+        })))).filter(Boolean),
       }))
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png`, fullPage: true })
