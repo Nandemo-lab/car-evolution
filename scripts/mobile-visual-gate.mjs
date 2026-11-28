@@ -11,7 +11,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
 ]
-const widths = [375, 390, 430]
+const widths = [375, 390, 430, 1280]
 const results = []
 const outputDir = process.env.MOBILE_QA_OUTPUT_DIR || 'mobile-evidence'
 const production = base === 'https://carvista.jp'
@@ -26,7 +26,7 @@ const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_Q
   ? { executablePath: process.env.MOBILE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
   for (const width of widths) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+    const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 700, hasTouch: width < 700 })
     if (production) await context.route('**/googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
     for (const path of pages) {
       const page = await context.newPage()
