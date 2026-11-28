@@ -122,6 +122,35 @@ try {
     }
     await context.close()
   }
+  if (!production) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
+      const page = await context.newPage()
+      const errors = []
+      page.on('pageerror', error => errors.push(error.message))
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+      const response = await page.goto(base + path, { waitUntil: 'networkidle' })
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+          scrollTo(0, y)
+          await new Promise(resolve => setTimeout(resolve, 20))
+        }
+        scrollTo(0, 0)
+        await document.fonts.ready
+      })
+      const layout = await page.evaluate(() => ({
+        viewport: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        fontLoaded: [...document.fonts].some(font => font.family === 'Zen Kaku Gothic New CV' && font.status === 'loaded'),
+        brokenImages: [...document.images].filter(image => !image.complete || image.naturalWidth === 0).map(image => image.currentSrc),
+      }))
+      const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
+      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png`, fullPage: true })
+      results.push({ path, width: 1280, status: response?.status(), ...layout, errors })
+      await page.close()
+    }
+    await context.close()
+  }
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
