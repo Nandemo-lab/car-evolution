@@ -342,3 +342,33 @@ main a { text-underline-offset: 3px; }
 #car-page .generation-quick-guide-points article { background: none; }
 #car-page .generation-quick-guide-points p, #car-page .vehicle-decision details p { color: var(--cv-secondary); }
 #car-page .next-discovery a, #car-page .references a { color: var(--cv-ink); }
+#car-page .next-discovery, #car-page .generation-guide, #car-page .vehicle-guides,
+#car-page .page-references, #car-page .page-trust-nav { color: var(--cv-ink); border-color: var(--cv-line); }
+#car-page .next-discovery-heading > p:last-child,
+#car-page .generation-guide-heading > span, #car-page .vehicle-guides-heading > span,
+#car-page .page-references-note, #car-page .page-references-heading > span,
+#car-page .page-references-list li > span, #car-page .page-references-contact,
+#car-page .page-trust-nav a, #car-page .generation-guide-grid span,
+#car-page .vehicle-guides-grid span, #car-page .generation-quick-guide-points span,
+#car-page .generation-quick-guide-points p, #car-page .detail-info :is(p,span,small,li) {
+  color: var(--cv-secondary); opacity: 1; font-weight: 400;
+}
+#car-page .generation-quick-guide-points article strong,
+#car-page .generation-guide-grid strong, #car-page .vehicle-guides-grid strong { color: var(--cv-ink); }
+#car-page .generation-guide-grid article, #car-page .vehicle-guides-grid a {
+  min-height: 0; border: 0; border-top: 1px solid var(--cv-line);
+  border-radius: 0; background: none; padding: 12px 0; color: var(--cv-ink);
+}
+#car-page .generation-guide-grid b, #car-page .vehicle-guides-grid b { color: var(--cv-gold); opacity: 1; }
+#car-page .discovery-card { background: none; color: var(--cv-ink); border-radius: var(--cv-radius); box-shadow: none; }
+#car-page .discovery-card-meta { padding: 10px 1px; }
+#car-page .discovery-card-maker { color: var(--cv-secondary); opacity: 1; letter-spacing: 0; }
+#car-page .discovery-card-name, #car-page .discovery-card-arrow { color: var(--cv-ink); opacity: 1; }
+#car-page .page-references-list, #car-page .page-references-list li,
+#car-page .history-disclosure > summary { border-color: var(--cv-line); }
+#car-page .page-references-list a, #car-page .page-references-contact a,
+#car-page .page-trust-nav a { color: var(--cv-gold); }
+#car-page .generation-quick-guide { padding-bottom: 18px; }
+#car-page .generation-quick-guide-points { gap: 0; }
+#car-page .next-discovery, #car-page .vehicle-guides, #car-page .page-references { padding-top: 28px; padding-bottom: 28px; }
+#car-page .vehicle-guides-heading, #car-page .page-references-heading { padding-top: 0; }
