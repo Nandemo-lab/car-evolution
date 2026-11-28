@@ -1,14 +1,14 @@
 /* CarVista editorial system. Injected after the page styles on every route. */
 :root {
-  color-scheme: dark;
-  --cv-paper: #0d0e10;
-  --cv-surface: #151719;
-  --cv-ink: #f1f0eb;
-  --cv-secondary: #b7b9b6;
-  --cv-line: #343638;
-  --cv-gold: #d6bd83;
-  --cv-radius: 6px;
-  --cv-font: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  color-scheme: light;
+  --cv-paper: #f6f5f2;
+  --cv-surface: #fff;
+  --cv-ink: #242724;
+  --cv-secondary: #525954;
+  --cv-line: #d9dcd8;
+  --cv-gold: #315368;
+  --cv-radius: 3px;
+  --cv-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", Meiryo, system-ui, sans-serif;
   font-family: var(--cv-font);
   background: var(--cv-paper);
   color: var(--cv-ink);
@@ -167,4 +167,121 @@ main a:focus-visible, main button:focus-visible, main input:focus-visible, main 
   .year-finder button { grid-column: 1 / -1; }
   .guide-hero h1, .spacia-code-guide .guide-hero h1 { font-size: clamp(26px, 7vw, 32px); }
   .comparison-hero h1 { font-size: clamp(26px, 7vw, 32px); }
+}
+
+/* 2026 editorial direction: quiet warm paper, natural Japanese typography,
+   photographs on their own dark stage. No remote font or new image asset. */
+html, body { background: var(--cv-paper); color: var(--cv-ink); }
+main { overflow-wrap: normal; }
+main p, main li, main dd { line-height: 1.65; }
+main h1, main h2, main h3 { font-weight: 600; letter-spacing: -.015em; overflow-wrap: break-word; }
+main :is(h1,h2,h3,p,li,dd) { text-wrap: wrap; }
+main a { text-underline-offset: 3px; }
+.section-eyebrow, .comparison-eyebrow, .guide-kicker, .eyebrow,
+.generation-quick-guide-heading p { font-family: var(--cv-font); letter-spacing: 0; text-transform: none; opacity: 1; color: var(--cv-secondary); }
+.section-eyebrow { display: none; }
+.mobile-site-header { background: var(--cv-paper); color: var(--cv-ink); border-bottom: 1px solid var(--cv-line); }
+.mobile-site-header a, .mobile-home-link, .mobile-site-logo { color: var(--cv-ink); }
+.mobile-scroll-top { background: var(--cv-surface); color: var(--cv-ink); }
+
+/* Home: one photograph-led example with the real search directly next to it. */
+#home { max-width: 1180px; background: var(--cv-paper); }
+.home-hero { display: block; min-height: 0; padding: 64px 24px 34px; background: var(--cv-paper); }
+.home-hero-layout { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; }
+.home-hero-copy { max-width: none; }
+.home-hero-title { font-size: clamp(25px, 3.1vw, 34px); font-weight: 600; line-height: 1.18; letter-spacing: -.025em; }
+.home-hero-tagline { margin-top: 16px; font-size: clamp(16px, 2vw, 19px); font-weight: 500; line-height: 1.55; white-space: normal; }
+.home-hero-desc { margin-top: 8px; max-width: 33ch; font-size: 13px; line-height: 1.65; color: var(--cv-secondary); }
+#home .model-finder { margin: 27px 0 0; padding: 0; border: 0; }
+#home .model-finder > label { margin-bottom: 9px; font-size: 13px; font-weight: 600; }
+#home .model-finder input, #home .year-finder select { background-color: #fff; color: var(--cv-ink); border: 1px solid #a8afac; box-shadow: none; }
+#home .model-finder input::placeholder { color: #68716e; }
+#home .model-finder button, #home .year-finder button { color: #fff; background: var(--cv-gold); border: 0; }
+#home .model-finder .model-finder-help { margin-top: 8px; color: var(--cv-secondary); font-size: 11px; }
+#home .model-finder li a { color: var(--cv-ink); background: #fff; }
+#home .model-finder li a:hover, #home .model-finder li a.is-active { background: #e9efed; }
+.home-hero-evolution { color: var(--cv-ink); }
+.home-hero-evolution-head { margin-bottom: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.home-hero-evolution-head span { color: var(--cv-ink); opacity: 1; }
+.home-hero-evolution-grid { gap: 5px; }
+.home-hero-era { overflow: hidden; background: #222; }
+.home-hero-evolution-caption { justify-content: flex-start; margin-top: 9px; color: var(--cv-gold); font-size: 12px; letter-spacing: 0; }
+.home-hero-evolution-caption strong { color: var(--cv-gold); font-weight: 500; }
+.all-cars { padding-top: 28px; }
+.all-cars-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.all-cars-heading { margin: 0; font-size: 21px; }
+.all-cars-count { margin: 0; color: var(--cv-secondary); font-size: 12px; white-space: nowrap; opacity: 1; }
+.year-finder { border-top: 1px solid var(--cv-line); padding-top: 18px; }
+.year-finder-heading h3 { font-size: 15px; }
+#home .year-finder select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23242724' stroke-width='1.8' fill='none'/%3E%3C/svg%3E"); }
+.year-finder-result > p { color: var(--cv-secondary); }
+.year-candidate { background: #fff; color: var(--cv-ink); }
+.model-directory-wrap, .maker-filter { border-color: var(--cv-line); }
+.model-directory-wrap summary, .model-directory-wrap p { color: var(--cv-ink); }
+.maker-filter > span, .maker-filter > p { color: var(--cv-secondary); }
+.maker-filter button { border-color: var(--cv-line); color: var(--cv-ink); border-radius: var(--cv-radius); font-family: var(--cv-font); font-weight: 500; }
+.maker-filter button[aria-pressed="true"] { border-color: var(--cv-gold); color: #fff; background: var(--cv-gold); }
+.maker-name { color: var(--cv-ink); font-weight: 600; letter-spacing: 0; opacity: 1; }
+.mini-card { background: none; border: 0; border-radius: 0; gap: 7px; color: var(--cv-ink); }
+.mini-card-photo { background: #202226; }
+.mini-card-name { padding: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.comparison-links { border-top: 1px solid var(--cv-line); }
+.comparison-links h2 { margin: 0; color: var(--cv-ink); }
+.comparison-links-grid { margin-top: 14px; gap: 0; }
+.comparison-links-grid a { color: var(--cv-ink); border-color: var(--cv-line); font-weight: 500; }
+.about { padding-top: 28px; padding-bottom: 28px; }
+.about-text { color: var(--cv-secondary); opacity: 1; font-weight: 400; }
+.policy, .site-updates { border-color: var(--cv-line); }
+.policy-text, .policy-link, .policy a, .site-updates li, .site-updates time { color: var(--cv-secondary); opacity: 1; }
+.policy a:hover { color: var(--cv-gold); }
+
+/* Comparison pages: a shared publication layout, with the images on charcoal. */
+.comparison-hero { padding-top: 30px; }
+.comparison-home, .comparison-eyebrow { color: var(--cv-secondary); font-family: var(--cv-font); letter-spacing: 0; opacity: 1; }
+.comparison-eyebrow { margin-top: 24px; }
+.comparison-hero h1 { font-size: clamp(25px, 3.8vw, 35px); line-height: 1.38; }
+.comparison-intro { color: var(--cv-secondary); opacity: 1; font-size: 14px; }
+.share-button, .copy-button { color: var(--cv-ink); border: 1px solid var(--cv-line); background: #fff; border-radius: var(--cv-radius); font-family: var(--cv-font); }
+.comparison-pair-basis, .comparison-pair-basis strong, .comparison-image-context summary,
+.comparison-image-context p, .comparison-basis { color: var(--cv-secondary); }
+.comparison-card { color: var(--cv-ink); background: #fff; border: 1px solid var(--cv-line); border-radius: var(--cv-radius); }
+.comparison-card-copy { padding: 12px 10px 16px; }
+.comparison-card-meta { opacity: 1; color: var(--cv-secondary); }
+.comparison-card-note { color: var(--cv-secondary); opacity: 1; }
+.comparison-image-context, .comparison-deep-dive, .comparison-reading article { border-color: var(--cv-line); }
+.comparison-guide-note p, .comparison-deep-dive > summary span, .verification-flow p,
+.comparison-decision article p, .comparison-sources > p, .comparison-spec-condition,
+.comparison-spec-list dt { color: var(--cv-secondary); opacity: 1; }
+.comparison-decision article, .comparison-spec-list article, .verification-flow li { background: none; border-color: var(--cv-line); }
+.verification-flow li > span { color: var(--cv-gold); border-color: var(--cv-gold); }
+.comparison-sources a { color: var(--cv-gold); }
+
+/* Vehicle pages preserve the existing dark image theater; reading areas are light. */
+.hero, .hero-copy { color: #f6f5f2; }
+.hero-copy h1 { font-size: clamp(27px, 4vw, 36px); }
+.page-share, .timeline, .generation-quick-guide, .detail-visual, .detail, .policy { border-color: var(--cv-line); }
+.page-share .visual-policy-note, .page-share p, .timeline-heading span,
+.timeline-scroll-hint, .generation-quick-guide-heading > span, .generation-quick-guide-points span,
+.generation-quick-facts li { color: var(--cv-secondary); opacity: 1; }
+.page-share button, .generation-quick-guide nav a { color: var(--cv-ink); border-color: var(--cv-line); font-family: var(--cv-font); border-radius: var(--cv-radius); }
+.timeline-item { color: #f6f5f2; }
+.timeline-current, .timeline-status { color: var(--cv-gold); background: none; border-color: var(--cv-line); }
+.generation-quick-guide-points article { border-color: var(--cv-line); background: none; }
+.guide-hero p, .guide-answer p, .sibling-guide article p { color: var(--cv-secondary); }
+.guide-kicker, .code, .guide-answer h2 { color: var(--cv-gold) !important; letter-spacing: 0; }
+.guide-answer { border-color: var(--cv-gold); }
+.guide-actions a { color: #fff; background: var(--cv-gold); }
+
+@media (max-width: 699px) {
+  .home-hero { padding: 46px 20px 22px; }
+  .home-hero-layout { grid-template-columns: 1fr; gap: 24px; }
+  .home-hero-tagline { margin-top: 8px; }
+  .home-hero-desc { margin-top: 5px; }
+  #home .model-finder { margin-top: 16px; }
+  .home-hero-evolution-head { margin-bottom: 7px; }
+  .home-hero-evolution-grid { gap: 3px; }
+  .home-hero-evolution-caption { margin-top: 7px; }
+  .all-cars { padding-top: 14px; }
+  .year-finder { padding-top: 13px; }
+  .comparison-hero h1, .guide-hero h1 { font-size: 27px; }
 }
