@@ -1,0 +1,12 @@
+.sienta-code-guide .guide-nav{margin-bottom:32px}
+.sienta-code-guide .guide-hero{margin-bottom:24px}
+.sienta-code-guide .guide-hero h1{max-width:22ch;font-size:clamp(25px,5vw,36px);line-height:1.4;letter-spacing:0}
+.sienta-code-guide .guide-visual{margin:24px 0 32px}
+.sienta-code-guide .guide-visual img{aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;border-radius:4px}
+.sienta-code-guide .guide-visual figcaption{margin-top:8px;font-size:13px;line-height:1.6}
+.sienta-code-guide .table-scroll{overflow-x:auto}
+.sienta-code-guide table{width:100%;min-width:440px;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6}
+.sienta-code-guide th,.sienta-code-guide td{padding:11px 8px;border-bottom:1px solid #3b434b}
+.sienta-code-guide th{font-weight:600}
+.sienta-code-guide .source-note{font-size:13px;line-height:1.65}
+@media(max-width:600px){.sienta-code-guide .guide-hero h1{font-size:26px}.sienta-code-guide section{margin:32px 0}}

@@ -567,6 +567,17 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'sienta-10-model-codes.html': {
+    name: 'シエンタ10系の型式と駆動方式',
+    title: `シエンタ10系 MXPC10G・MXPL10G・MXPL15Gの違い | ${SITE_NAME}`,
+    description: '3代目シエンタ2022年発売時の型式をトヨタ公式主要諸元表で比較。ガソリン・ハイブリッド・E-Four、5人／7人乗り、中古車の確認順を整理。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [
+      { name: 'シエンタ ガソリン2WD MXPC10G', url: '/sienta-10-model-codes.html#mxpc10g' },
+      { name: 'シエンタ ハイブリッド2WD MXPL10G', url: '/sienta-10-model-codes.html#mxpl10g' },
+      { name: 'シエンタ ハイブリッドE-Four MXPL15G', url: '/sienta-10-model-codes.html#mxpl15g' },
+    ],
+  },
   'noah-60-vs-70.html': {
     name: 'ノア60系・70系の違い',
     title: `ノア60系と70系の違い｜型式・年式・中古車の確認順 | ${SITE_NAME}`,
