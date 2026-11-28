@@ -7,6 +7,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/n-box-jf1-zenki-kouki.html', '/cars/sienta.html',
   '/cars/spacia.html', '/cars/freed.html', '/noah-80-vs-90.html',
   '/spacia-model-code-years.html',
+  '/sienta-10-model-codes.html',
   '/noah-60-vs-70.html',
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
@@ -49,7 +50,9 @@ try {
         scrollTo(0, 0)
       })
       await page.waitForLoadState('networkidle')
+      if (!production) await page.evaluate(() => document.fonts.ready)
       const layout = await page.evaluate(async isProduction => ({
+        fontLoaded: isProduction ? null : [...document.fonts].some(font => font.family === 'Zen Kaku Gothic New CV' && font.status === 'loaded'),
         viewport: innerWidth,
         documentWidth: document.documentElement.scrollWidth,
         labVitals: window.__mobileVitals,
@@ -122,7 +125,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
