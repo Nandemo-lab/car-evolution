@@ -1,8 +1,17 @@
-# CarVista 編集デザイン刷新の復旧記録
+# CarVista 編集デザイン隔離プレビューと復旧記録
 
-- 変更対象のGitHub PR #3 コミット: `f7111d96317706fdf2420c9ca50fd0892701579c`（画面コードの最終変更は `cd99b85a9a626f00e946004bdcb52dcdfd1a9171`、次のコミットは画像指示書の根拠追記のみ）。
-- Cloudflare本番バージョン: `bb0b1bba-051f-4adb-8aa4-afff545347ce`。直前に照合済みの111 URL版: `1c281910-4b50-4f2a-b7f4-c2487d46306b`（コミット `40fa78329883af45340fe02e355805e8b495c0fd`）。
-- 既存画像357枚、公開URL 111件。ローカルの103テスト合格、45スマホ画面（375/390/430px）のCI合格、隔離Cloudflareプレビュー592照合項目の失敗0。新規URLなし。広告案件の新規掲載なし。
-- 障害時は `wrangler deployments list --name carvista-static` で現行版と正常版を照合し、`wrangler rollback 1c281910-4b50-4f2a-b7f4-c2487d46306b --name carvista-static --message "Restore verified 111 URL release"`。画面刷新のみが戻り、既存111 URLと357画像は維持される。復旧時間は本番障害を起こす切り戻し試験を行っていないため未実測。
-- 再ビルドは上記GitHubコミットを取得し、`npm ci && npm run build:cloudflare`、`node scripts/verify-cloudflare-preview.mjs --origin https://carvista-static-preview.nandemomail24.workers.dev --dist dist-cloudflare-preview` で隔離照合してから `wrangler deploy --config wrangler.jsonc`。旧Vercelには依存しない。既存画像はコミットに含まれ、公開検証時に357件を個別照合する。
-- Vercelへの商用トラフィック迂回を消す変更は未実施。Cloudflare Workersの失敗時フェイルオープン設定とDNS / ルートを管理画面で確定し、失敗時もCloudflare側のエラーまたは正常静的版で止める設定案を別途承認に回す。影響は障害時の可用性と旧環境への迂回経路、費用は既存Free枠内の設定変更で追加契約なしの想定。切り戻しは設定値の事前記録から原状復帰。実際の設定値と無料枠条件は変更前に再照合する。
+2026年11月28日。全面デザイン変更は OWNER の確認待ちで、本番公開していない。PR #3 の `preview/carvista-b5152ea` にある。プレビューは `carvista-static-preview.nandemomail24.workers.dev`、Cloudflare バージョン `5dd20d78-6a3f-43d5-ac9d-8e1fbda02ccd`。アクセス用の鍵はリポジトリに記録しない。
+
+未認証のプレビューは 403、認証済みは 200、全応答に `X-Robots-Tag: noindex, nofollow`。プレビュー Worker の secret と一日有効の HttpOnly/Secure/SameSite Cookie で保護する。本番URLの canonical を保ち、検索エンジンへプレビューを申請しない。
+
+Cloudflare 本番は引き続き `bb0b1bba-051f-4adb-8aa4-afff545347ce`。直前に照合済みの111 URL版は `1c281910-4b50-4f2a-b7f4-c2487d46306b`（GitHubコミット `40fa78329883af45340fe02e355805e8b495c0fd`）。旧 Vercel はストレージ上限のため復旧先と見なさない。承認後の本番リリース時に正常な本番バージョンと対応コミットを再取得・記録する。
+
+隔離ビルドは `npm ci && npm run build:cloudflare`、`node scripts/prepare-cloudflare-preview.mjs`、`wrangler deploy --config wrangler.preview.jsonc`。111 URL と既存357画像のソース差分を照合し、品質ゲートは375/390/430/1280pxで走らせる。画像ファイルの削除・差し替え・再生成はしていない。画面の主な変更は `src/design-system.css`、`index.html`、`src/home.js`。実測の本番復旧所要時間はまだない。
+
+本番障害時は `wrangler deployments list --name carvista-static` で現行と正常版を照合し、必要に応じて `wrangler rollback <正常版ID> --name carvista-static --message "Restore verified release"`。版が保持されていない場合は、照合済みコミットからビルド・隔離検証して再デプロイする。切り戻しを本番で試すための不要な障害は起こさない。
+
+## Vercelへの例外的な迂回を止める承認案
+
+現状は apex の Route が既存オリジンの前にあり、www はリダイレクト Worker の Route。DNSには Vercel のレコードが残る。Route の fail open では Worker 上限時にオリジンへバイパスする可能性がある。まず既存 Route の fail closed により、上限時は Cloudflare 1027 にする案を暫定策とする。可用性と引き換えに、Vercelへの迂回を止める。無料枠の Worker 動的呼び出しは一日10万件。静的アセット要求は無料・無制限だが Worker を先に呼ぶ構成では動的上限に注意する。
+
+恒久候補は apex の静的 Worker を Custom Domain にする構成。Worker 自体をオリジンとし、Cloudflare が DNS と証明書を管理する。www は既存リダイレクト Worker の Custom Domain にする前に、既存 CNAME と衝突するため DNS 移行順序を確認する。HTTP→HTTPS 308、www→apex 308、111 URL・画像・canonical・GA4・広告・SSLを隔離と移行後に照合する。Custom Domain のレコード作成、既存RouteとVercelレコードの置換は重要インフラ変更なので個別承認前には実施しない。移行に失敗した場合は記録した DNS・Route に戻し、Cloudflare の正常版を再デプロイする。旧Vercelを通常の復旧先には使わない。
