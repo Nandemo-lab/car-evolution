@@ -372,3 +372,30 @@ main a { text-underline-offset: 3px; }
 #car-page .generation-quick-guide-points { gap: 0; }
 #car-page .next-discovery, #car-page .vehicle-guides, #car-page .page-references { padding-top: 28px; padding-bottom: 28px; }
 #car-page .vehicle-guides-heading, #car-page .page-references-heading { padding-top: 0; }
+
+/* Long-form comparison widgets use the same paper/ink scheme. Their dark
+   specification tables remain a deliberate separate surface. */
+.lc-visual-context, .lc-visual-context summary, .lc-context-intro,
+.comparison-compact-reminder, .comparison-compact-reminder strong,
+.lc-visual-points p, .lc-visual-points.is-compact summary,
+.lc-image-cue strong, .lc-image-cue span, .lc-note, .lc-source a,
+.lc-related-card small { color: var(--cv-secondary); opacity: 1; }
+.lc-visual-points.is-compact summary, .lc-image-cue strong,
+.comparison-compact-reminder strong { color: var(--cv-ink); }
+.lc-visual-points > div, .lc-visual-points.is-compact details,
+.lc-quick-facts article, .lc-grid article, .lc-related-card {
+  border-color: var(--cv-line); background: none; border-radius: 0;
+}
+.lc-visual-points.is-compact details { border-width: 1px 0 0; }
+.lc-visual-points.is-compact summary { padding-left: 0; font-weight: 600; }
+.lc-visual-points.is-compact p { padding-left: 0; }
+.lc-car-copy small, .lc-car-details summary, .lc-image-cue b,
+.lc-quick-facts small, .lc-quick-facts strong, .lc-grid h3,
+.lc-related-card, .lc-related-card strong { color: var(--cv-ink); }
+.lc-car-details summary, .lc-image-cue b { color: var(--cv-gold); letter-spacing: 0; }
+.lc-quick-facts span, .lc-grid p { color: var(--cv-secondary); opacity: 1; }
+.lc-related-card small { color: var(--cv-secondary); }
+.lc-related-card:hover, .lc-related-card:focus-visible { background: #fff; }
+.lc-progressive > summary, .lc-visual-context { border-color: var(--cv-line); }
+.lc-progressive > summary small, .lc-visual-context summary { color: var(--cv-gold); }
+.lc-source a { color: var(--cv-gold); }
