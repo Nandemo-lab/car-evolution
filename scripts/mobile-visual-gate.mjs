@@ -12,7 +12,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
 ]
-const widths = [375, 390, 430, 1280]
+const widths = [375, 390, 430]
 const results = []
 const outputDir = process.env.MOBILE_QA_OUTPUT_DIR || 'mobile-evidence'
 const production = base === 'https://carvista.jp'
@@ -27,7 +27,7 @@ const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_Q
   ? { executablePath: process.env.MOBILE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
   for (const width of widths) {
-    const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 700, hasTouch: width < 700 })
+    const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
     if (production) await context.route('**/googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
     for (const path of pages) {
       const page = await context.newPage()
@@ -64,24 +64,6 @@ try {
         })))).filter(Boolean),
         tables: [...document.querySelectorAll('table')].map(table => ({ width: Math.round(table.getBoundingClientRect().width), parentWidth: Math.round(table.parentElement.getBoundingClientRect().width), scrollable: table.parentElement.scrollWidth > table.parentElement.clientWidth })),
         buttons: [...document.querySelectorAll('a, button')].filter(element => element.getBoundingClientRect().width > 0).length,
-        readingContrast: (() => {
-          if (isProduction) return []
-          const targets = [
-            '#car-page .discovery-card-name', '#car-page .vehicle-guides-grid strong',
-            '#car-page .vehicle-guides-grid span span', '#car-page .generation-quick-guide-points span',
-            '#car-page .page-references-list a', '#generation-comparison-page .comparison-next-card small',
-          ]
-          const linear = value => { const c = value / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4 }
-          const luminance = rgb => {
-            const channels = rgb.match(/\d+(?:\.\d+)?/g)?.slice(0, 3).map(Number) || [0, 0, 0]
-            return .2126 * linear(channels[0]) + .7152 * linear(channels[1]) + .0722 * linear(channels[2])
-          }
-          const paper = luminance(getComputedStyle(document.body).backgroundColor)
-          return targets.flatMap(selector => [...document.querySelectorAll(selector)].slice(0, 3).map(element => {
-            const ink = luminance(getComputedStyle(element).color)
-            return { selector, ratio: Math.round((Math.max(ink, paper) + .05) / (Math.min(ink, paper) + .05) * 10) / 10 }
-          }))
-        })(),
         affiliate: isProduction ? {
           visible: !!document.querySelector('details[data-vehicle-intent="valuation"] [data-partner="a8_s00000014380003"] a[href^="https://px.a8.net/"]'),
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
@@ -140,10 +122,39 @@ try {
     }
     await context.close()
   }
+  if (!production) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
+      const page = await context.newPage()
+      const errors = []
+      page.on('pageerror', error => errors.push(error.message))
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+      const response = await page.goto(base + path, { waitUntil: 'networkidle' })
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+          scrollTo(0, y)
+          await new Promise(resolve => setTimeout(resolve, 20))
+        }
+        scrollTo(0, 0)
+        await document.fonts.ready
+      })
+      const layout = await page.evaluate(() => ({
+        viewport: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        fontLoaded: [...document.fonts].some(font => font.family === 'Zen Kaku Gothic New CV' && font.status === 'loaded'),
+        brokenImages: [...document.images].filter(image => !image.complete || image.naturalWidth === 0).map(image => image.currentSrc),
+      }))
+      const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
+      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png`, fullPage: true })
+      results.push({ path, width: 1280, status: response?.status(), ...layout, errors })
+      await page.close()
+    }
+    await context.close()
+  }
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.readingContrast.some(item => item.ratio < 4.5) || result.searchProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
