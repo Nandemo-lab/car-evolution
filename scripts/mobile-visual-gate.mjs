@@ -130,6 +130,7 @@ try {
       page.on('pageerror', error => errors.push(error.message))
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
       const response = await page.goto(base + path, { waitUntil: 'networkidle' })
+      await page.evaluate(() => { for (const image of document.images) image.loading = 'eager' })
       await page.evaluate(async () => {
         for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
           scrollTo(0, y)
@@ -138,6 +139,7 @@ try {
         scrollTo(0, 0)
         await document.fonts.ready
       })
+      await page.waitForLoadState('networkidle')
       const layout = await page.evaluate(async () => ({
         viewport: innerWidth,
         documentWidth: document.documentElement.scrollWidth,
