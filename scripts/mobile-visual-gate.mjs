@@ -119,15 +119,15 @@ try {
         const modelMatches = await page.locator('#model-results a').count()
         await query.fill('ノア ヴォクシー 80系')
         const siblingResult = await page.locator('#model-results a').first().getAttribute('href')
-        await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
-        await page.locator('[data-year-value]').selectOption('2012')
-        await page.locator('[data-year-finder-form] button[type="submit"]').click()
-        const yearResult = await page.locator('[data-year-result]').innerText()
-        await query.focus()
+        await query.click()
         const inputVisibility = await query.evaluate(input => {
           const rect = input.getBoundingClientRect()
           return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.top < innerHeight
         })
+        await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
+        await page.locator('[data-year-value]').selectOption('2012')
+        await page.locator('[data-year-finder-form] button[type="submit"]').click()
+        const yearResult = await page.locator('[data-year-result]').innerText()
         return { passed: modelMatches > 0 && siblingResult === '/noah-voxy-80-used-compare.html' && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
