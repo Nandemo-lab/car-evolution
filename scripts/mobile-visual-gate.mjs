@@ -13,6 +13,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/voxy-80-90-model-codes.html',
   '/noah-80-90-model-codes.html',
   '/noah-80-used-check.html',
+  '/voxy-80-used-check.html',
   '/solio-family-used-check.html',
   '/freed-2024-seats-used-check.html',
   '/solio-model-code-years.html',
@@ -126,16 +127,28 @@ try {
         return { passed: modelMatches > 0 && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
+      const quoteProbe = !production && path === '/voxy-80-used-check.html' ? await (async () => {
+        await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
+        try {
+          await page.locator('[name="purchaseWithTrade"]').fill('250.5')
+          await page.locator('[name="purchaseWithoutTrade"]').fill('245.5')
+          await page.locator('[name="tradeIn"]').fill('80')
+          await page.locator('[name="separateSale"]').fill('95.2')
+          await page.locator('#replacement-cost-form button').click()
+          const message = await page.locator('#replacement-cost-result').innerText()
+          return { passed: message.includes('170.5万円') && message.includes('150.3万円') && message.includes('20.2万円'), message }
+        } finally { await page.evaluate(() => { window.gtag = window.__originalGtagForQA; delete window.__originalGtagForQA }) }
+      })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
@@ -172,7 +185,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
