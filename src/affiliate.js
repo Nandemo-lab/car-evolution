@@ -38,6 +38,11 @@ const replacementAdvice = {
   '/tanto-la600s-vs-la650s.html': 'LA600SからLA650Sへの買い替えでは、車検・タイヤ・修理費用と売却手取りを同じ期間で比較しましょう。',
 }
 
+const comparisonWorksheet = {
+  '/cars/voxy.html': '/voxy-80-used-check.html#replacement-cost-heading',
+  '/voxy-80-zenki-kouki.html': '/voxy-80-used-check.html#replacement-cost-heading',
+}
+
 const journeys = [
   {
     key: 'usedCarSearch',
@@ -77,7 +82,9 @@ export function vehicleDecisionHtml(destinations = affiliateDestinations, { page
     const link = approvedLink(destinations[key], linkText, key, pagePath)
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
-    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${key === 'valuation' ? replacementAdvice[pagePath] ?? advice : advice}</p>${link}</details>` : ''
+    const worksheet = key === 'valuation' && comparisonWorksheet[pagePath]
+      ? `<p><a href="${comparisonWorksheet[pagePath]}">購入見積書と売却手取りの差額を先に比べる</a></p>` : ''
+    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${key === 'valuation' ? replacementAdvice[pagePath] ?? advice : advice}</p>${worksheet}${link}</details>` : ''
   }).join('')
   if (!content) return ''
   return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">中古車購入・売却の準備</h2><div>${content}</div></aside>`
