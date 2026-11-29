@@ -156,11 +156,13 @@ export default {
       { title: '中古車で確認', text: '車検証の型式・グレードと、3列車か2列のFREED+かを照合。乗車定員、スライドドアの実動作、安全装備を現車と装備表で確認します。' },
     ],
     links: [
+      { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
       { href: '/freed-gb5-zenki-kouki.html', label: 'GB5前期・後期の画像比較' },
       { href: '/freed-gen2-vs-gen3.html', label: 'GB系とGT系の世代比較' },
     ],
   },
   guides: [
+    { href:'/freed-model-code-years.html', label:'フリードの型式・年式一覧', description:'GB3からGT8まで、動力・駆動方式と改良の違いを確認。', image:'/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-gen1-vs-gen2.html', label:'フリード 初代・2代目の違い', description:'初代GB3系と2代目GB5系を画像、型式、装備で比較する。', image:'/images/cars/freed/gen2-2016.webp' },
     {
       label: '2代目と3代目の違い', eyebrow: '2ND VS 3RD · GENERATION GUIDE', title: '2代目と3代目の違い', description: 'GB5〜GB8とGT1〜GT8を外観・サイズ・装備で比較。',
