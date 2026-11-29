@@ -53,10 +53,5 @@ jobs:
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Deploy reviewed build to existing Worker
         run: npx wrangler deploy --config wrangler.deploy.jsonc
-      - name: Verify production HTML, sitemap and font
-        shell: bash
-        run: |
-          curl --fail --silent --show-error --retry 3 --retry-delay 2 -o /tmp/sienta.html https://carvista.jp/sienta-10-model-codes.html
-          grep -q 'canonical' /tmp/sienta.html
-          curl --fail --silent --show-error https://carvista.jp/sitemap.xml | grep -q 'sienta-10-model-codes.html'
-          curl --fail --silent --show-error -o /dev/null https://carvista.jp/fonts/ZenKakuGothicNew-Regular.woff2
+      - name: Verify every production URL, canonical and font
+        run: node scripts/verify-live-release.mjs
