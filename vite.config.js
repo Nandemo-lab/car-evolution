@@ -567,6 +567,17 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'freed-model-code-years.html': {
+    name: 'フリードの型式・年式一覧',
+    title: `フリードの型式一覧｜GB3・GB5・GT1からGT8まで | ${SITE_NAME}`,
+    description: 'Honda公式主要諸元に基づき、フリード初代GB3／GP3、2代目GB5〜GB8、3代目GT1〜GT8の動力・駆動方式と中古車の確認順を整理。',
+    image: '/images/cars/freed/gen3-2024.webp',
+    models: [
+      { name: 'フリード初代 GB3・GB4・GP3', url: '/freed-model-code-years.html#gb3' },
+      { name: 'フリード2代目 GB5〜GB8', url: '/freed-model-code-years.html#gb5' },
+      { name: 'フリード3代目 GT1〜GT8', url: '/freed-model-code-years.html#gt1' },
+    ],
+  },
   'n-box-model-code-years.html': {
     name: 'N-BOXの型式・年式一覧',
     title: `N-BOXの型式・年式一覧｜JF1・JF3・JF5と駆動方式 | ${SITE_NAME}`,
