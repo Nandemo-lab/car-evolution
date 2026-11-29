@@ -200,7 +200,7 @@ main a { text-underline-offset: 3px; }
 #home .model-finder input, #home .year-finder select { background-color: #fff; color: var(--cv-ink); border: 1px solid #a8afac; box-shadow: none; }
 #home .model-finder input::placeholder { color: #68716e; }
 #home .model-finder button, #home .year-finder button { color: #fff; background: var(--cv-gold); border: 0; }
-#home .model-finder .model-finder-help { margin-top: 8px; color: var(--cv-secondary); font-size: 11px; }
+#home .model-finder .model-finder-help { margin-top: 8px; color: var(--cv-secondary); font-size: 12px; }
 #home .model-finder li a { color: var(--cv-ink); background: #fff; }
 #home .model-finder li a:hover, #home .model-finder li a.is-active { background: #e9efed; }
 .home-hero-evolution { color: var(--cv-ink); }
@@ -216,12 +216,13 @@ main a { text-underline-offset: 3px; }
 .all-cars-count { margin: 0; color: var(--cv-secondary); font-size: 12px; white-space: nowrap; opacity: 1; }
 .year-finder { border-top: 1px solid var(--cv-line); padding-top: 18px; }
 .year-finder-heading h3 { font-size: 15px; }
+#home .year-finder label { color: var(--cv-secondary); opacity: 1; font-size: 12px; }
 #home .year-finder select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23242724' stroke-width='1.8' fill='none'/%3E%3C/svg%3E"); }
 .year-finder-result > p { color: var(--cv-secondary); }
 .year-candidate { background: #fff; color: var(--cv-ink); }
 .model-directory-wrap, .maker-filter { border-color: var(--cv-line); }
 .model-directory-wrap summary, .model-directory-wrap p { color: var(--cv-ink); }
-.maker-filter > span, .maker-filter > p { color: var(--cv-secondary); }
+.maker-filter > span, .maker-filter > p { color: var(--cv-secondary); opacity: 1; font-size: 12px; }
 .maker-filter button { border-color: var(--cv-line); color: var(--cv-ink); border-radius: var(--cv-radius); font-family: var(--cv-font); font-weight: 500; }
 .maker-filter button[aria-pressed="true"] { border-color: var(--cv-gold); color: #fff; background: var(--cv-gold); }
 .maker-name { color: var(--cv-ink); font-weight: 600; letter-spacing: 0; opacity: 1; }
