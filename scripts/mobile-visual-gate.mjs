@@ -13,6 +13,9 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/voxy-80-90-model-codes.html',
   '/noah-80-90-model-codes.html',
   '/noah-80-used-check.html',
+  '/noah-voxy-80-used-compare.html',
+  '/n-box-jf1-used-check.html',
+  '/voxy-80-used-check.html',
   '/solio-family-used-check.html',
   '/freed-2024-seats-used-check.html',
   '/solio-model-code-years.html',
@@ -114,28 +117,53 @@ try {
         await query.fill('JF1')
         await page.locator('#model-finder button[type="submit"]').click()
         const modelMatches = await page.locator('#model-results a').count()
-        await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
-        await page.locator('[data-year-value]').selectOption('2012')
-        await page.locator('[data-year-finder-form] button[type="submit"]').click()
-        const yearResult = await page.locator('[data-year-result]').innerText()
-        await query.focus()
+        let siblingResult = null
+        if (!production) {
+          await query.fill('ノア ヴォクシー 80系')
+          siblingResult = await page.locator('#model-results a').first().getAttribute('href')
+        }
+        await query.click()
         const inputVisibility = await query.evaluate(input => {
           const rect = input.getBoundingClientRect()
           return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.top < innerHeight
         })
-        return { passed: modelMatches > 0 && /N-BOX|JF1/.test(yearResult) && inputVisibility,
-          modelMatches, yearResult: yearResult.slice(0, 160), inputVisibility }
+        await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
+        await page.locator('[data-year-value]').selectOption('2012')
+        await page.locator('[data-year-finder-form] button[type="submit"]').click()
+        const yearResult = await page.locator('[data-year-result]').innerText()
+        return { passed: modelMatches > 0 && (production || siblingResult === '/noah-voxy-80-used-compare.html') && /N-BOX|JF1/.test(yearResult) && inputVisibility,
+          modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
+      })() : null
+      const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html'].includes(path) ? await (async () => {
+        await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
+        try {
+          await page.locator('[name="purchaseWithTrade"]').fill('250.5')
+          await page.locator('[name="purchaseWithoutTrade"]').fill('245.5')
+          await page.locator('[name="tradeIn"]').fill('80')
+          await page.locator('[name="separateSale"]').fill('95.2')
+          await page.locator('#replacement-cost-form button').click()
+          const message = await page.locator('#replacement-cost-result').innerText()
+          return { passed: message.includes('170.5万円') && message.includes('150.3万円') && message.includes('20.2万円'), message }
+        } finally { await page.evaluate(() => { window.gtag = window.__originalGtagForQA; delete window.__originalGtagForQA }) }
+      })() : null
+      const offerProbe = !production && path === '/noah-voxy-80-used-compare.html' ? await (async () => {
+        for (const [name, amount] of Object.entries({ priceA: '250.5', repairA: '12.3', tradeA: '80', priceB: '240', repairB: '30', tradeB: '70' })) {
+          await page.locator(`[name="${name}"]`).fill(amount)
+        }
+        await page.locator('#used-offer-form button').click()
+        const message = await page.locator('#used-offer-result').innerText()
+        return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円'), message }
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
@@ -172,7 +200,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
