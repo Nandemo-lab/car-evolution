@@ -487,3 +487,18 @@ main a { text-underline-offset: 3px; }
   .mini-card-name { padding: 0; }
   .lc-visual-first .lc-car-copy { padding: 11px 0 16px; }
 }
+
+/* The guide templates were authored on charcoal. Keep their explanatory copy
+   readable when the shared paper background is applied. */
+.sibling-guide .guide-hero p, .sibling-guide .guide-answer p,
+.sibling-guide section > p, .sibling-guide .steps,
+.sibling-guide .guide-visual figcaption, .sibling-guide .source-note,
+.sibling-guide .guide-table caption, .sibling-guide .sibling-grid article p,
+.sienta-code-guide .guide-visual figcaption, .sienta-code-guide .source-note {
+  color: var(--cv-secondary); opacity: 1;
+}
+.sibling-guide .guide-answer strong { color: var(--cv-ink); }
+.sibling-guide .guide-footer { gap: 12px 18px; }
+@media (max-width: 699px) {
+  .sibling-guide { padding-top: 72px; }
+}
