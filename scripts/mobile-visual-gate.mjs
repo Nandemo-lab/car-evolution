@@ -13,6 +13,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/voxy-80-90-model-codes.html',
   '/noah-80-90-model-codes.html',
   '/noah-80-used-check.html',
+  '/n-box-jf1-used-check.html',
   '/voxy-80-used-check.html',
   '/solio-family-used-check.html',
   '/freed-2024-seats-used-check.html',
@@ -127,7 +128,7 @@ try {
         return { passed: modelMatches > 0 && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
-      const quoteProbe = !production && path === '/voxy-80-used-check.html' ? await (async () => {
+      const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html'].includes(path) ? await (async () => {
         await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
         try {
           await page.locator('[name="purchaseWithTrade"]').fill('250.5')
@@ -148,7 +149,7 @@ try {
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
