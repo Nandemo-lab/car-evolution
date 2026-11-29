@@ -1,0 +1,59 @@
+name: Deploy CarVista static (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full commit SHA reviewed for release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm reviewed source and scoped credentials
+        shell: bash
+        run: |
+          test "$GITHUB_SHA" = "${{ inputs.expected_sha }}" || { echo 'Reviewed SHA mismatch'; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'Deploy credentials are not configured'; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:cloudflare
+      - name: Check release contents without modifying source assets
+        shell: bash
+        run: |
+          test -f dist/sienta-10-model-codes.html
+          test -f dist/fonts/ZenKakuGothicNew-Regular.woff2
+          test -f dist/fonts/ZenKakuGothicNew-Medium.woff2
+          test -f dist/fonts/ZenKakuGothicNew-Bold.woff2
+          mapfile -d '' images < <(find public -type f \( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.ico' \) -print0)
+          test "${#images[@]}" -eq 357
+          for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
+      - name: Deploy reviewed build to existing Worker
+        run: npx wrangler deploy --config wrangler.jsonc
+      - name: Verify production HTML, sitemap and font
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 -o /tmp/sienta.html https://carvista.jp/sienta-10-model-codes.html
+          grep -q 'canonical' /tmp/sienta.html
+          curl --fail --silent --show-error https://carvista.jp/sitemap.xml | grep -q 'sienta-10-model-codes.html'
+          curl --fail --silent --show-error -o /dev/null https://carvista.jp/fonts/ZenKakuGothicNew-Regular.woff2
