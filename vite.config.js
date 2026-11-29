@@ -567,6 +567,18 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'voxy-80-90-model-codes.html': {
+    name: 'ヴォクシー80系・90系の型式一覧',
+    title: `ヴォクシー80系・90系の型式｜ZRR・ZWR・MZRAと駆動方式 | ${SITE_NAME}`,
+    description: 'トヨタ公式主要諸元を基に80系と90系の代表型式を動力・駆動方式別に整理。中古車の車検証、改良時期、装備を確認する順序も掲載。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [
+      { name: 'ヴォクシー80系ガソリン ZRR80・ZRR85', url: '/voxy-80-90-model-codes.html#zrr80' },
+      { name: 'ヴォクシー80系ハイブリッド ZWR80', url: '/voxy-80-90-model-codes.html#zwr80' },
+      { name: 'ヴォクシー90系ガソリン MZRA90・MZRA95', url: '/voxy-80-90-model-codes.html#mzra90' },
+      { name: 'ヴォクシー90系ハイブリッド ZWR90・ZWR95', url: '/voxy-80-90-model-codes.html#zwr90' },
+    ],
+  },
   'freed-model-code-years.html': {
     name: 'フリードの型式・年式一覧',
     title: `フリードの型式一覧｜GB3・GB5・GT1からGT8まで | ${SITE_NAME}`,
