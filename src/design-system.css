@@ -413,3 +413,76 @@ main a { text-underline-offset: 3px; }
 .lc-progressive > summary, .lc-visual-context { border-color: var(--cv-line); }
 .lc-progressive > summary small, .lc-visual-context summary { color: var(--cv-gold); }
 .lc-source a { color: var(--cv-gold); }
+
+/* Editorial treatment: ordinary text and photographs carry the hierarchy.
+   Keep boundaries only for form fields, selected controls and real tables. */
+.maker-filter { border: 0; padding: 0; margin: 0 0 22px; }
+.maker-filter > span { margin-bottom: 5px; }
+.maker-filter > div { gap: 2px 18px; border-bottom: 1px solid var(--cv-line); }
+.maker-filter button, .maker-filter button[aria-pressed="true"] {
+  min-height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: none; color: var(--cv-secondary);
+  font-size: 13px; font-weight: 400;
+}
+.maker-filter button[aria-pressed="true"] { color: var(--cv-ink); border-bottom-color: var(--cv-ink); font-weight: 600; }
+.maker-filter > p { margin: 7px 0 0; }
+.maker-name { margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+.mini-card, .mini-card:not(.mini-card--soon):is(:hover,:focus-visible,:active) {
+  border: 0; border-radius: 0; box-shadow: none; transform: none;
+}
+.mini-card-photo { border-radius: 0; }
+.mini-card-name { padding: 0; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.mini-card-soon-label { padding: 0; margin: 0; letter-spacing: 0; }
+.mini-card:not(.mini-card--soon):focus-visible { outline-offset: 4px; }
+.model-finder li .model-result-kind { padding: 0; border: 0; border-radius: 0; color: var(--cv-secondary); font-size: 11px; }
+.model-finder li a:hover, .model-finder li a.is-active { color: var(--cv-ink); background: #e9efed; }
+.year-candidate { padding: 12px 0; border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+.year-result-actions a { padding: 6px 0; border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 4px; color: var(--cv-gold); }
+.model-directory-group a { padding: 11px 0; border-radius: 0; background: none; }
+
+.comparison-card, html[data-comparison="voxy-noah"] .comparison-grid .comparison-card {
+  overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.comparison-card:is(:hover,:focus-visible,:active) { transform: none; box-shadow: none; }
+.comparison-card img { border-radius: 0; }
+.comparison-card-copy, html[data-comparison="voxy-noah"] .comparison-grid .comparison-card-copy { padding: 11px 0 18px; }
+.comparison-card-name { font-weight: 500; }
+.comparison-card-meta { font-size: 12px; }
+.comparison-next-grid a, .comparison-next-grid > div, .comparison-next-grid .comparison-next-card {
+  border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; padding: 14px 0;
+}
+.comparison-cta p { width: auto; padding: 0; border: 0; border-radius: 0; letter-spacing: 0; }
+.verification-flow li > span { width: auto; height: auto; display: inline; border: 0; border-radius: 0; }
+.comparison-image-context, .comparison-notebook { border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; }
+.lc-image-labels { gap: 0 12px; }
+.lc-image-labels span { padding: 0; border: 0; border-radius: 0; background: none; color: var(--cv-secondary); font-size: 11px; line-height: 1.6; }
+.lc-image-labels span + span::before { content: "・"; margin-right: 12px; }
+.lc-visual-points > div, .lc-visual-points.is-compact details { border-width: 1px 0 0; border-color: var(--cv-line); background: none; padding: 12px 0; }
+.lc-image-cue, .lc-quick-facts article, .lc-grid article, .lc-related-card { border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+.lc-related-card:hover, .lc-related-card:focus-visible { background: none; }
+.lc-visual-points.is-compact summary, .lc-visual-points.is-compact p { padding-left: 0; padding-right: 0; }
+.comparison-view-toggle, html[data-comparison="voxy-noah"] .comparison-view-toggle {
+  padding: 0; border: 0; border-bottom: 1px solid var(--cv-line); border-radius: 0; background: none;
+}
+.comparison-view-toggle button, html[data-comparison="voxy-noah"] .comparison-view-toggle button,
+.comparison-view-toggle button[aria-pressed="true"] {
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  color: var(--cv-secondary); font-weight: 400;
+}
+.comparison-view-toggle button[aria-pressed="true"], html[data-comparison="voxy-noah"] .comparison-view-toggle button[aria-pressed="true"] {
+  color: var(--cv-ink); border-bottom-color: var(--cv-ink); font-weight: 600;
+}
+.guide-answer { border: 0; padding: 0; }
+.guide-answer h2 { color: var(--cv-ink) !important; }
+.guide-kicker, .code { letter-spacing: 0; }
+#car-page .generation-quick-guide-points article, #car-page .vehicle-decision details,
+#car-page .comparison-followups a { border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+#car-page .timeline-status, #car-page .timeline-current { border: 0; background: none; border-radius: 0; }
+#car-page .discovery-card { border: 0; border-radius: 0; }
+
+@media (max-width: 699px) {
+  .maker-filter > div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .maker-filter button { flex: 0 0 auto; }
+  .mini-card-name { padding: 0; }
+  .lc-visual-first .lc-car-copy { padding: 11px 0 16px; }
+}

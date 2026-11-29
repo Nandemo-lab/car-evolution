@@ -73,7 +73,7 @@ test('TOPはメーカー名の大文字小文字が混在しても同一グル�
     { slug:'two', vehicleName:'TWO', maker:'HONDA' },
   ])
   assert.equal((html.match(/class="maker-group"/g) || []).length, 1)
-  assert.equal((html.match(/class="maker-name">HONDA/g) || []).length, 1)
+  assert.equal((html.match(/class="maker-name">ホンダ/g) || []).length, 1)
   assert.match(html, /ONE/)
   assert.match(html, /TWO/)
 })
