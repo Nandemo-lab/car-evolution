@@ -221,6 +221,7 @@ export default {
     },
   ],
   guides: [
+    { href: '/noah-voxy-80-used-compare.html', label: 'ヴォクシー80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/noah/gen3-2014.webp' },
     { href: '/noah-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後の外観・座席・USB・ドアを実車で照合。', image: '/images/cars/noah/gen3-2014.webp' },
     { href: '/noah-80-90-model-codes.html', label: '80系・90系の型式と駆動', description: 'ZRR・ZWR・MZRAの違いを公式諸元から確認。型式だけでは前後期を断定しない。', image: '/images/cars/noah/gen4-2022.webp' },
     { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '7人・8人乗り、ステップ、スライドドアの選択条件を候補車ごとに確認。' },

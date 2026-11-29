@@ -137,6 +137,9 @@ test('車名検索はかな・英字・表記揺れ・軽微な誤字から歴�
   assert.ok(destinations.some(item=>item.href==='/cars/vellfire.html' && item.kind==='歴代'))
   assert.ok(destinations.some(item=>item.kind==='比較'))
   assert.equal(findModelDestinations(cars,'NBOX').some(item=>item.href.includes('roox')),false)
+  const jf5=findModelDestinations(cars,'N-BOX JF5',4)
+  assert.equal(jf5[0].href,'/cars/n-box.html')
+  assert.ok(jf5.slice(1).some(item=>item.href==='/n-box-jf3-vs-jf5.html'), 'the matching generation guide should appear before unrelated JF1 guides')
 })
 test('車名と初度登録年は境界年を単一世代に断定しない', () => {
   const prius = cars.find(car => car.slug === 'prius')
@@ -420,10 +423,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開129 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開130 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,129)
+  assert.equal(urls.length,130)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -524,7 +527,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,129)
+  assert.equal(urls.length,130)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')

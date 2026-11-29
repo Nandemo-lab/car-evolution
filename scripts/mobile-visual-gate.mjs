@@ -13,6 +13,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/voxy-80-90-model-codes.html',
   '/noah-80-90-model-codes.html',
   '/noah-80-used-check.html',
+  '/noah-voxy-80-used-compare.html',
   '/n-box-jf1-used-check.html',
   '/voxy-80-used-check.html',
   '/solio-family-used-check.html',
@@ -140,16 +141,24 @@ try {
           return { passed: message.includes('170.5万円') && message.includes('150.3万円') && message.includes('20.2万円'), message }
         } finally { await page.evaluate(() => { window.gtag = window.__originalGtagForQA; delete window.__originalGtagForQA }) }
       })() : null
+      const offerProbe = !production && path === '/noah-voxy-80-used-compare.html' ? await (async () => {
+        for (const [name, amount] of Object.entries({ priceA: '250.5', repairA: '12.3', tradeA: '80', priceB: '240', repairB: '30', tradeB: '70' })) {
+          await page.locator(`[name="${name}"]`).fill(amount)
+        }
+        await page.locator('#used-offer-form button').click()
+        const message = await page.locator('#used-offer-result').innerText()
+        return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円'), message }
+      })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
@@ -186,7 +195,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1

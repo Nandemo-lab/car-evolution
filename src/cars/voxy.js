@@ -210,6 +210,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/noah-voxy-80-used-compare.html', label: 'ノア80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/voxy-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後と座席・ドア・電源を候補車ごとに照合。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '外観の好みとは別に、定員、2列目、ステップとドアを販売車両ごとに確認。' },
     { href: '/voxy-80-90-model-codes.html', label: '80系・90系の型式一覧', description: 'ガソリン・ハイブリッドと駆動方式を車検証の型式から確認する。', image: '/images/cars/voxy/gen4-2022.webp' },

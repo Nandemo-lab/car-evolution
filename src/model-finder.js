@@ -104,6 +104,8 @@ export function findModels(cars, query) {
 
 export function findModelDestinations(cars, query, limit = 8) {
   const matches = findModels(cars, query)
+  const codeTerms = String(query).normalize('NFKC').split(/\s+/).map(normalizeModelQuery)
+    .filter(term => /\d/.test(term) && term.length >= 2)
   const results = []
   const seen = new Set()
   for (const { car, generation } of matches) {
@@ -117,7 +119,13 @@ export function findModelDestinations(cars, query, limit = 8) {
         kind: '歴代',
       })
     }
-    for (const guide of (car.guides || []).filter(guide => guideBelongsToCar(guide, car))) {
+    const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car))
+      .map((guide, order) => ({ guide, order, searchable: normalizeModelQuery([guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')) }))
+      .sort((a, b) => {
+        const score = item => codeTerms.filter(term => item.searchable.includes(term)).length
+        return score(b) - score(a) || a.order - b.order
+      })
+    for (const { guide } of guides) {
       if (!guide.href?.startsWith('/') || seen.has(guide.href)) continue
       seen.add(guide.href)
       results.push({

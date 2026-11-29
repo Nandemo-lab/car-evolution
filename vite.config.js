@@ -609,6 +609,13 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/voxy/gen3-2014.webp',
     models: [{ name: 'ヴォクシー80系中古車の確認', url: '/voxy-80-used-check.html' }],
   },
+  'noah-voxy-80-used-compare.html': {
+    name: 'ノア80系・ヴォクシー80系の中古車比較',
+    title: `ノア80系とヴォクシー80系の中古車比較｜見積もり・装備 | ${SITE_NAME}`,
+    description: 'トヨタの2014年発売・2017年改良資料を基に、ノア80系とヴォクシー80系の年式、座席、装備と2台の見積もり差額を同条件で確認。',
+    image: '/images/og/voxy-noah.webp',
+    models: [{ name: 'ノア80系', url: '/cars/noah.html' }, { name: 'ヴォクシー80系', url: '/cars/voxy.html' }],
+  },
   'spacia-mk53s-used-check.html': {
     name: 'スペーシアMK53Sの中古車確認',
     title: `スペーシアMK53S中古車確認｜標準車・カスタムと装備 | ${SITE_NAME}`,
