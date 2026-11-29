@@ -19,6 +19,25 @@ const valuationPages = new Set([
   '/tanto-la600s-vs-la650s.html',
 ])
 
+// Candidate locations stay invisible until their search intent, A8 terms,
+// creative and publication are separately approved by the OWNER.
+export const pendingValuationPages = Object.freeze([
+  '/n-box-jf1-used-check.html',
+  '/serena-c27-powertrain-used-check.html',
+  '/sienta-10-seats-used-check.html',
+  '/freed-gb5-used-check.html',
+  '/noah-70-used-check.html',
+])
+
+const replacementAdvice = {
+  '/cars/noah.html': 'ノアの世代を決めたら、今の車の下取り額と売却見積もりを同じ引き渡し日で比較しましょう。見積もりの期限と代車の有無も確認してください。',
+  '/cars/voxy.html': 'ヴォクシーへの乗り換え前に、現在の車の走行距離と傷の状態を記録し、下取りと売却の手取り額を比べましょう。',
+  '/cars/tanto.html': 'タントの世代を選ぶ前に、現在の軽自動車の車検残と修復歴を整理し、下取りと売却の条件を比較しましょう。',
+  '/noah-80-vs-90.html': '80系を維持するか90系へ替えるか迷ったら、車両価格の差と今の車の売却手取りを分けて計算しましょう。',
+  '/voxy-80-zenki-kouki.html': '前期・後期の候補を絞ったら、乗り換え費用から今の車の売却手取りを差し引き、支払総額を比較しましょう。',
+  '/tanto-la600s-vs-la650s.html': 'LA600SからLA650Sへの買い替えでは、車検・タイヤ・修理費用と売却手取りを同じ期間で比較しましょう。',
+}
+
 const journeys = [
   {
     key: 'usedCarSearch',
@@ -34,7 +53,7 @@ const journeys = [
   },
 ]
 
-function approvedLink(destination, linkText, key) {
+function approvedLink(destination, linkText, key, pagePath) {
   if (destination?.status !== 'approved' || destination.enabled !== true ||
       !/^[a-z0-9_-]{1,40}$/.test(destination.partner ?? '')) return ''
   // A8 requires its supplied creative code, including the 1px impression tag,
@@ -43,7 +62,7 @@ function approvedLink(destination, linkText, key) {
     const creative = destination.creativeHtml
     if (typeof creative !== 'string' || !/^\s*<a\s/i.test(creative) ||
         !/href=["']https:\/\//i.test(creative) || /<script|\son\w+\s*=|javascript:/i.test(creative)) return ''
-    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}">${creative}</div>`
+    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${pagePath ? 'replacement-decision' : 'guide'}">${creative}</div>`
   }
   let url
   try { url = new URL(destination.url) } catch { return '' }
@@ -55,10 +74,10 @@ function approvedLink(destination, linkText, key) {
 export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath } = {}) {
   const content = journeys.map(({ key, title, advice, linkText }) => {
     if (key === 'valuation' && !valuationPages.has(pagePath)) return ''
-    const link = approvedLink(destinations[key], linkText, key)
+    const link = approvedLink(destinations[key], linkText, key, pagePath)
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
-    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${advice}</p>${link}</details>` : ''
+    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${key === 'valuation' ? replacementAdvice[pagePath] ?? advice : advice}</p>${link}</details>` : ''
   }).join('')
   if (!content) return ''
   return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">中古車購入・売却の準備</h2><div>${content}</div></aside>`

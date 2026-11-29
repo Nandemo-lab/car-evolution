@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { vehicleDecisionHtml } from '../src/affiliate.js'
+import { pendingValuationPages, vehicleDecisionHtml } from '../src/affiliate.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {
   assert.equal(vehicleDecisionHtml(), '')
@@ -26,6 +26,7 @@ test('A8 creatives stay byte-for-byte intact and cannot use synthetic text links
   const html = vehicleDecisionHtml({ valuation: enabled }, { pagePath: '/cars/noah.html' })
   assert.ok(html.includes(creative))
   assert.match(html, /data-referral="valuation"/)
+  assert.match(html, /data-placement="replacement-decision"/)
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, creativeHtml: undefined, url: 'https://px.a8.net/' } }, { pagePath: '/cars/noah.html' }), '')
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, enabled: false } }, { pagePath: '/cars/noah.html' }), '')
 })
@@ -37,4 +38,8 @@ test('only selected replacement pages can show the approved valuation creative',
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /<details open data-vehicle-intent="valuation">/)
   assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/prius-30-vs-50.html' }), '')
   assert.equal(vehicleDecisionHtml(), '') // A missing page path must never show the creative.
+  for (const pagePath of pendingValuationPages) {
+    assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath }), '', `${pagePath} must remain disabled`)
+  }
+  assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /売却手取り/)
 })
