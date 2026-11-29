@@ -138,6 +138,8 @@ test('車名検索はかな・英字・表記揺れ・軽微な誤字から歴�
   assert.ok(destinations.some(item=>item.kind==='比較'))
   assert.equal(findModelDestinations(cars,'NBOX').some(item=>item.href.includes('roox')),false)
   const jf5=findModelDestinations(cars,'N-BOX JF5',4)
+  assert.equal(findModelDestinations(cars,'ノア ヴォクシー 80系')[0]?.href,'/noah-voxy-80-used-compare.html')
+  assert.equal(findModelDestinations(cars,'ノア VOXY')[0]?.href,'/compare-voxy-noah.html')
   assert.equal(jf5[0].href,'/cars/n-box.html')
   assert.ok(jf5.slice(1).some(item=>item.href==='/n-box-jf3-vs-jf5.html'), 'the matching generation guide should appear before unrelated JF1 guides')
 })

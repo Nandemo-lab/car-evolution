@@ -103,6 +103,18 @@ export function findModels(cars, query) {
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
+  const normalized = normalizeModelQuery(query)
+  const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
+    ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))
+  if (bothSiblings) {
+    const is80 = /80|zrr8|zwr8/.test(normalized)
+    return [{
+      href: is80 ? '/noah-voxy-80-used-compare.html' : '/compare-voxy-noah.html',
+      label: is80 ? 'ノア80系・ヴォクシー80系の中古車比較' : 'ノア90系・ヴォクシー90系の外観比較',
+      meta: is80 ? '購入候補2台の仕様・見積もりを確認' : '現行90系兄弟車の顔つきを比較',
+      kind: '比較',
+    }].slice(0, limit)
+  }
   const matches = findModels(cars, query)
   const codeTerms = String(query).normalize('NFKC').split(/\s+/).map(normalizeModelQuery)
     .filter(term => /\d/.test(term) && term.length >= 2)
