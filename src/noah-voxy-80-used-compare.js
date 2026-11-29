@@ -6,9 +6,13 @@ import { trackEvent } from './analytics.js'
 
 trackEvent('guide_view', { guide_id: 'noah_voxy_80_used_compare' })
 const form = document.getElementById('used-offer-form')
+const result = document.getElementById('used-offer-result')
+form?.addEventListener('input', () => {
+  if (result) result.textContent = ''
+})
 form?.addEventListener('submit', (event) => {
   event.preventDefault()
-  const result = document.getElementById('used-offer-result')
+  if (!result) return
   try {
     const values = Object.fromEntries(new FormData(form).entries())
     const comparison = compareUsedOffers(values)

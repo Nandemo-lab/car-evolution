@@ -152,7 +152,9 @@ try {
         }
         await page.locator('#used-offer-form button').click()
         const message = await page.locator('#used-offer-result').innerText()
-        return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円'), message }
+        await page.locator('[name="priceB"]').fill('241')
+        const cleared = (await page.locator('#used-offer-result').innerText()) === ''
+        return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円') && cleared, message, cleared }
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
