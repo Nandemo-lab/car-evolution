@@ -155,11 +155,11 @@ export default {
     items: [
       { title: 'MA15S｜水平グリル', text: '2011〜2015年。横基調のグリルと両側スライドドアが目印です。' },
       { title: 'MA36S｜メッシュの顔', text: '2015〜2020年。シャープなランプとメッシュ基調グリルへ変わります。' },
-      { title: 'MA37S｜2020年発売時の顔', text: 'この画像は2020年発売時。2025年1月に標準ソリオのフロントマスクが変更されたため、現車の登録時期と装備表を確認します。' },
+      { title: 'MA37S｜2020年発売時の顔', text: '画像は2020年発売時で、2025年1月改良の顔とは異なります。MA36Sとの中古比較では年次装備表と現車を照合し、同じチャイルドシートと荷物で後席・荷室、左右ドアの動きを試します。' },
     ],
     links: [
-      { href: '/solio-ma15s-zenki-kouki.html', label: 'MA15Sの前期・後期を見る' },
       { href: '/solio-ma36s-zenki-kouki.html', label: 'MA36Sの前期・後期を見る' },
+      { href: '/solio-family-used-check.html', label: '後席・荷室を現車で比べる' },
     ],
   },
   guides: [
@@ -180,7 +180,7 @@ export default {
   // are" in design-identity.md.
   seo: {
     title: 'ソリオ歴代・型式｜MA15S・MA36S・MA37Sの違い | CarVista',
-    description: 'ソリオ歴代を画像で比較。MA15S・MA36S・MA37Sの年式・型式、前後期の違いを整理。掲載の4代目画像は2020年発売時で、2025年改良後の顔と区別。',
+    description: 'ソリオMA15S・MA36S・MA37Sの外観と型式を比較。中古MA36S・MA37Sの後席、荷室、左右ドアを家族の使い方に合わせて確認。',
   },
   defaultIndex: 3,
   generations,

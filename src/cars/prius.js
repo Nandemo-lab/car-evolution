@@ -88,12 +88,13 @@ export default {
     intro: '写真で世代を絞り、車検証の型式と改良時期で確定します。',
     items: [
       { title: '30系', text: 'ZVW30。2011年12月の改良で前後ランプとバンパーが変化。前後期は同じ世代です。' },
-      { title: '50系｜2018年12月の境界', text: 'ZVW50／51／55。改良でランプ・グリル・バンパーの意匠が変わり、Toyota Safety Senseが全車標準になりました。同じ50系でも登録時期と装備を照合し、写真の型式だけで前後期を断定しません。' },
+      { title: '50系｜2018年12月の境界', text: 'ZVW50／51／55。改良でランプなどの意匠が変わり、Toyota Safety Senseが全車標準に。写真だけで前後期を決めず、運転支援の採否、駆動用電池の診断・保証、整備記録と支払総額を車両ごとに比べます。' },
       { title: '60系｜HEVとPHEVを分ける', text: 'MXWH60／65やZVW60／65。薄いハンマーヘッドランプで世代を絞り、HEV・PHEV、グレード、駆動方式を車検証と装備表で確認します。' },
     ],
     links: [
       { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後を画像比較' },
       { href: '/prius-30-vs-50.html', label: '30系と50系の世代比較' },
+      { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認順' },
       { href: '/prius-50-vs-60.html', label: '50系と60系の世代比較' },
     ],
   },
@@ -105,6 +106,7 @@ export default {
     { title: '5代目・60系', text: 'モノフォルムを低くワイドに再構成。環境性能に加え、デザインと走りの魅力を前面に出しました。', meta: '2023年 · 2.0L / 1.8L hybrid' },
   ],
   guides: [
+    { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認', description: '改良年、運転支援、電池の診断・保証と支払総額を比べる。', image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png' },
     { href:'/prius-30-zenki-kouki.html', label:'プリウス 30系 前期・後期の違い', description:'2011年12月改良前後をS・2WDの同条件画像で比較する。', image:'/images/cars/prius/zvw30-post-facelift-comparison-v1.png' },
     { href:'/prius-30-vs-50.html', label:'プリウス 30系・50系の違い', description:'3代目と4代目を画像、型式、サイズで比較する。', image:'/images/cars/prius/gen4-2015-zvw51-pre-facelift.png' },
     {
@@ -122,7 +124,7 @@ export default {
   ],
   seo: {
     title: 'プリウス歴代の違い｜30系・50系・60系と2018年改良の見分け方 | CarVista',
-    description: 'プリウス10〜60系を画像と型式で比較。50系の2018年改良前後、60系のHEVとPHEVを区別し、中古車で確認する年式・装備と公式出典を整理。',
+    description: 'プリウス30・50・60系の画像と型式を比較。30系と50系の改良年、運転支援、駆動用電池の保証を中古車ごとに確認するガイドへ進めます。',
   },
   defaultIndex: 4,
   generations,
