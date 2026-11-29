@@ -567,6 +567,38 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'noah-80-90-model-codes.html': {
+    name: 'ノア80系・90系の型式一覧',
+    title: `ノア80系・90系の型式｜ZRR・ZWR・MZRAと駆動方式 | ${SITE_NAME}`,
+    description: 'トヨタ公式諸元の2014年発売時と2023年11月版を基にノア80系・90系のガソリン、ハイブリッド、駆動方式を一覧化。中古車の確認順も掲載。',
+    image: '/images/cars/noah/gen4-2022.webp',
+    models: [
+      { name: 'ノア80系ガソリン ZRR80・ZRR85', url: '/noah-80-90-model-codes.html#zrr80' },
+      { name: 'ノア80系ハイブリッド ZWR80', url: '/noah-80-90-model-codes.html#zwr80' },
+      { name: 'ノア90系ガソリン MZRA90・MZRA95', url: '/noah-80-90-model-codes.html#mzra90' },
+      { name: 'ノア90系ハイブリッド ZWR90・ZWR95', url: '/noah-80-90-model-codes.html#zwr90' },
+    ],
+  },
+  'solio-model-code-years.html': {
+    name: 'ソリオ歴代の型式と代表サイズ',
+    title: `ソリオMA15S・MA36S・MA37Sの型式とサイズ | ${SITE_NAME}`,
+    description: 'スズキ公式歴代資料を使いソリオの代表型式、動力、全長・全幅を世代別に整理。MA26S・MA46S・MA27Sも含め、中古車の照合順を掲載。',
+    image: '/images/cars/solio/gen4-2020.webp',
+    models: [
+      { name: 'ソリオ2代目 MA15S', url: '/solio-model-code-years.html#ma15s' },
+      { name: 'ソリオ3代目 MA36S・MA26S・MA46S', url: '/solio-model-code-years.html#ma36s' },
+      { name: 'ソリオ4代目 MA37S・MA27S', url: '/solio-model-code-years.html#ma37s' },
+    ],
+  },
+  'noah-voxy-90-used-check.html': {
+    name: 'ノア・ヴォクシー90系中古車の座席・装備確認',
+    title: `ノア・ヴォクシー90系の中古車確認｜7人・8人乗りと装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の発売資料と諸元を基に、ノア・ヴォクシー90系で定員、2列目、駆動、スライドドア、ステップを候補車ごとに確かめる順序を整理。',
+    image: '/images/cars/noah/gen4-2022.webp',
+    models: [
+      { name: '7人乗り・8人乗りのシート確認', url: '/noah-voxy-90-used-check.html' },
+    ],
+  },
   'voxy-80-90-model-codes.html': {
     name: 'ヴォクシー80系・90系の型式一覧',
     title: `ヴォクシー80系・90系の型式｜ZRR・ZWR・MZRAと駆動方式 | ${SITE_NAME}`,

@@ -210,6 +210,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '外観の好みとは別に、定員、2列目、ステップとドアを販売車両ごとに確認。' },
     { href: '/voxy-80-90-model-codes.html', label: '80系・90系の型式一覧', description: 'ガソリン・ハイブリッドと駆動方式を車検証の型式から確認する。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy-60-vs-70.html', label: '60系・70系の違い', description: '初代AZR系と2代目ZRR系を画像と型式で見分ける。', image: '/images/cars/voxy/gen2-2007.webp' },
     { href: '/voxy-80-zenki-kouki.html', label: '80系 ZS 前期・後期の違い', description: '2017年7月を境に、同じ条件の画像で詳しく見分ける。' },
