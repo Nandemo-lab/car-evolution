@@ -221,6 +221,8 @@ export default {
     },
   ],
   guides: [
+    { href: '/noah-80-90-model-codes.html', label: '80系・90系の型式と駆動', description: 'ZRR・ZWR・MZRAの違いを公式諸元から確認。型式だけでは前後期を断定しない。', image: '/images/cars/noah/gen4-2022.webp' },
+    { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '7人・8人乗り、ステップ、スライドドアの選択条件を候補車ごとに確認。' },
     {
       href: '/noah-60-vs-70.html',
       eyebrow: '60 / 70 SERIES · MODEL CODE GUIDE',

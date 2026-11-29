@@ -309,6 +309,10 @@ if (page.representativeSpecs) {
     : specsHtml)
 }
 
+if (slug === 'voxy-noah') {
+  document.querySelector('.comparison-more').insertAdjacentHTML('beforebegin', `<section class="comparison-focus" aria-label="中古車で装備を確認する"><h2>顔を比べた後は、車両ごとの座席と装備</h2><p>90系の7人乗りと8人乗りでは2列目の構造が異なります。ユニバーサルステップやハンズフリードアは装備条件を確認し、車名だけで採否を決めません。<a href="/noah-voxy-90-used-check.html">中古車の現車確認順</a>と<a href="/noah-80-90-model-codes.html">ノアの型式表</a>を参照してください。</p></section>`)
+}
+
 if (page.usedChecks && slug !== 'voxy-noah') {
   document.querySelector('.comparison-more').insertAdjacentHTML('beforebegin', `<section class="comparison-decision" aria-label="中古車で確認すること"><p class="comparison-eyebrow">USED CAR CHECK</p><h2>中古車で確認すること</h2><div class="comparison-decision-grid">${page.usedChecks.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}</div></section>`)
 }
