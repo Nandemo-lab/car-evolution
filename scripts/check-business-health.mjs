@@ -11,10 +11,24 @@ const safeFetch = (url, fetcher) => fetcher(url, {
   headers: { 'user-agent': 'Nandemo-lab-site-health/1.0' },
 })
 
+// Probe three stable sitemap locations rather than every page each day.
+// Keep requests on the configured origin, never on user-controlled or ad URLs.
+export function sampleSitemapPages(xml, origin) {
+  const matches = [...xml.matchAll(/<loc>\s*(https:\/\/[^<]+)\s*<\/loc>/gi)]
+  const paths = [...new Set(matches.map((match) => {
+    try {
+      const url = new URL(match[1].trim().replaceAll('&amp;', '&'))
+      return url.origin === origin ? url.pathname : null
+    } catch { return null }
+  }).filter(Boolean))]
+  const selected = [paths[0], paths[Math.floor(paths.length / 2)], paths.at(-1)]
+  return { count: matches.length, urls: [...new Set(selected.filter(Boolean).map(path => new URL(path, origin).href))] }
+}
+
 export async function inspect(targets = sites, fetcher = fetch) {
   const results = []
   for (const { name, origin, minSitemapUrls } of targets) {
-    const result = { name, origin, homepage: null, sitemapUrls: null, errors: [] }
+    const result = { name, origin, homepage: null, sitemapUrls: null, sampledPages: [], errors: [] }
     try {
       const response = await safeFetch(`${origin}/`, fetcher)
       result.homepage = response.status
@@ -25,8 +39,17 @@ export async function inspect(targets = sites, fetcher = fetch) {
       if (!response.ok) result.errors.push(`sitemap HTTP ${response.status}`)
       else {
         const body = await response.text()
-        result.sitemapUrls = (body.match(/<loc>\s*https:\/\//g) ?? []).length
+        const sample = sampleSitemapPages(body, origin)
+        result.sitemapUrls = sample.count
         if (result.sitemapUrls < minSitemapUrls) result.errors.push(`sitemap URLs ${result.sitemapUrls} < ${minSitemapUrls}`)
+        for (const url of sample.urls) {
+          if (url === `${origin}/`) continue // already checked as homepage
+          try {
+            const page = await safeFetch(url, fetcher)
+            result.sampledPages.push({ url, status: page.status })
+            if (!page.ok) result.errors.push(`sampled page ${new URL(url).pathname} HTTP ${page.status}`)
+          } catch (error) { result.errors.push(`sampled page ${new URL(url).pathname} ${error.name}`) }
+        }
       }
     } catch (error) { result.errors.push(`sitemap ${error.name}`) }
     results.push(result)
