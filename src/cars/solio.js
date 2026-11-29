@@ -163,6 +163,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/solio-family-used-check.html', label: '家族で使う中古車の現車確認', description: 'MA36S・MA37Sの荷室、後席、スライドドアを同条件で試す。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-model-code-years.html', label: '歴代ソリオの型式・サイズ表', description: 'MA15S、MA26S／36S／46S、MA27S／37Sの代表仕様を公式資料で照合。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-ma15s-zenki-kouki.html', label: 'MA15S 前期・後期の違い', description: '2013年11月改良前後を標準ソリオ同士で比較する。', image: '/images/cars/solio/ma15s-2013-post-update-v1.png' },
     { href: '/solio-ma36s-zenki-kouki.html', label: 'MA36S 前期・後期の違い', description: '2018年7月仕様変更前後を標準ソリオ同士で比較する。', image: '/images/cars/solio/ma36s-2018-post-update-v1.png' },

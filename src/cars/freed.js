@@ -162,6 +162,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/freed-2024-seats-used-check.html', label: '2024年型の5・6・7人乗り確認', description: 'AIR・AIR EX・CROSSTARの定員、2列・3列と現車確認。', image: '/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-model-code-years.html', label:'フリードの型式・年式一覧', description:'GB3からGT8まで、動力・駆動方式と改良の違いを確認。', image:'/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-gen1-vs-gen2.html', label:'フリード 初代・2代目の違い', description:'初代GB3系と2代目GB5系を画像、型式、装備で比較する。', image:'/images/cars/freed/gen2-2016.webp' },
     {
