@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 
 const origin = process.env.RELEASE_ORIGIN || 'https://carvista.jp'
 const expected = [...(await readFile('dist/sitemap.xml', 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname)
 const errors = []
 
-if (expected.length < 113 || new Set(expected).size !== expected.length) {
+if (expected.length < 121 || new Set(expected).size !== expected.length) {
   throw new Error(`Unexpected sitemap URL count: ${expected.length}`)
 }
 
@@ -48,8 +49,34 @@ for (const path of [
   try {
     const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) })
     if (response.status !== 200) errors.push(`${path}: HTTP ${response.status}`)
+    else {
+      const live = Buffer.from(await response.arrayBuffer())
+      const built = await readFile(`dist${path}`)
+      if (!live.equals(built)) errors.push(`${path}: font bytes differ`)
+    }
   } catch (error) { errors.push(`${path}: ${error.message}`) }
 }
 
-console.log(JSON.stringify({ origin, urls: expected.length, fontFiles: 3, errors }))
+let checkedImages = 0
+if (process.env.VERIFY_LIVE_IMAGES === '1') {
+  const lines = (await readFile('docs/operations/approved-asset-sha256.txt', 'utf8')).trim().split('\n')
+  if (lines.length !== 357) throw new Error(`Unexpected approved image count: ${lines.length}`)
+  for (let i = 0; i < lines.length; i += 8) {
+    await Promise.all(lines.slice(i, i + 8).map(async line => {
+      const match = /^([0-9a-f]{64})  (public\/.+)$/.exec(line)
+      if (!match) { errors.push('Invalid image manifest line'); return }
+      const [, hash, source] = match
+      const path = `/${source.slice('public/'.length)}`
+      try {
+        const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(30000) })
+        if (response.status !== 200) { errors.push(`${path}: HTTP ${response.status}`); return }
+        const liveHash = createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex')
+        if (hash !== liveHash) errors.push(`${path}: live image bytes differ`)
+        checkedImages++
+      } catch (error) { errors.push(`${path}: ${error.message}`) }
+    }))
+  }
+}
+
+console.log(JSON.stringify({ origin, urls: expected.length, fontFiles: 3, checkedImages, errors }))
 if (errors.length) process.exitCode = 1

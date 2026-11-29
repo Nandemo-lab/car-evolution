@@ -45,13 +45,19 @@ jobs:
         shell: bash
         run: |
           test -f dist/sienta-10-model-codes.html
+          test -f dist/noah-80-used-check.html
+          test -f dist/solio-family-used-check.html
+          test -f dist/freed-2024-seats-used-check.html
           test -f dist/fonts/ZenKakuGothicNew-Regular.woff2
           test -f dist/fonts/ZenKakuGothicNew-Medium.woff2
           test -f dist/fonts/ZenKakuGothicNew-Bold.woff2
           mapfile -d '' images < <(find public -type f \( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.ico' \) -print0)
           test "${#images[@]}" -eq 357
+          test "$(wc -l < docs/operations/approved-asset-sha256.txt)" -eq 357
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt || { echo 'An approved source image differs'; exit 1; }
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6 || { echo 'Unapproved full design in release'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Deploy reviewed build to existing Worker
-        run: npx wrangler deploy --config wrangler.deploy.jsonc
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
       - name: Verify every production URL, canonical and font
-        run: node scripts/verify-live-release.mjs
+        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
