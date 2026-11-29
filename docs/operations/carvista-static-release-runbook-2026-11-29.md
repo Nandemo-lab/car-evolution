@@ -12,7 +12,7 @@
 
 1. main上の承認済み差分を列挙し、全面デザイン、未承認広告、画像削除・差替えが混入していないことを確認。コミットSHAを固定し、現行Worker version・その対応コミット・サイトマップ件数を記録する。
 2. `.github/workflows/deploy-cloudflare-static.yml` を main から手動起動し、`expected_sha` にそのmainの完全SHAを入力。Workflowは main以外を拒否し、実行中のSHA一致を検査する。`npm ci`→`build:cloudflare`→103件以上のテストと全URL監査→公開357画像の元ファイルと配信ファイルのバイト一致→`wrangler.deploy.jsonc` で `carvista-static` のみ更新する。
-3. 公開後、サイトマップ全URLのHTTP、canonical、主要内部リンク、フォント3ウェイト、既存広告6掲載ページ、GA4、検索、画像欠落、スマホ375/390/430pxとPCを確認。新URLのみSearch Consoleからインデックス登録申請を行い、申請と登録完了を区別する。
+3. 公開後、`scripts/verify-live-release.mjs` がビルドと本番のサイトマップ集合、掲載全URLのHTTP 200と自己canonical、フォント3ウェイトを照合する。主要内部リンク、既存広告6掲載ページ、GA4、検索、画像欠落、スマホ375/390/430pxとPCも確認。新URLのみSearch Consoleからインデックス登録申請を行い、申請と登録完了を区別する。
 4. 現行version ID、対応コミットSHA、公開URL数、公開日時、QA結果を更新する。
 
 ## 復旧と認証更新
@@ -21,4 +21,6 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 
 トークン更新時は同じWorker限定権限の新トークンを発行し、保護環境Secretを更新、新しいトークンで公開のdry-runか検証可能なAPIを試し、旧トークンだけを失効する。現在のWrangler OAuthと別名の読み取り専用トークンを誤って失効しない。失効は対象名、対象Worker、有効期限を確認した後に実施する。
 
-**状態（2026-11-29）：** Workflowの順序修正までmainに統合済み。Cloudflare認証、Worker限定トークン、GitHub保護環境の実確認とSecret登録、本番公開、実復旧時間の測定は未完了。上記の手順を「完成済みの公開」と表現しない。
+**状態（2026-11-29）：** Workflowの順序修正、PR #9の公開後全URL照合までmainに統合済み。Cloudflare認証、Worker限定トークン、GitHub保護環境の実確認とSecret登録、本番公開、実復旧時間の測定は未完了。上記の手順を「完成済みの公開」と表現しない。
+
+**追加状態（同日）：** PR #9 はコミット `7a26a1a7c2286f704618456f43f2a68d9fd3ac9e` で main に統合。フリード型式ガイドを含む114 URLの隔離ビルド、67件のスマホ/PC画面確認、357画像のバイト一致、公開後の全URL照合スクリプトの隔離実配信検証が成功。本番の111 URLを114 URLへ更新した証拠ではない。この記録を含む後続コミットを公開する場合、Workflowの `expected_sha` は実際のmain先端へ更新してから実行する。
