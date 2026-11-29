@@ -28,8 +28,8 @@ const journeys = [
   },
   {
     key: 'valuation',
-    title: '車を売る前に',
-    advice: '型式・初度登録年・走行距離を確認し、査定額の有効期限と引き渡し条件を比べましょう。',
+    title: '乗り換え前に、今の車の査定条件を確認',
+    advice: '下取り額と売却額を比べる際は、型式・初度登録年・走行距離をそろえ、査定額の有効期限、引き渡し日、代車の有無まで確認しましょう。',
     linkText: '提携サービスで査定を依頼する',
   },
 ]
@@ -56,7 +56,9 @@ export function vehicleDecisionHtml(destinations = affiliateDestinations, { page
   const content = journeys.map(({ key, title, advice, linkText }) => {
     if (key === 'valuation' && !valuationPages.has(pagePath)) return ''
     const link = approvedLink(destinations[key], linkText, key)
-    return link ? `<details data-vehicle-intent="${key}"><summary>${title}</summary><p>${advice}</p>${link}</details>` : ''
+    // On the six selected replacement pages, show the already approved
+    // valuation creative without requiring an extra tap on a small screen.
+    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${advice}</p>${link}</details>` : ''
   }).join('')
   if (!content) return ''
   return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">中古車購入・売却の準備</h2><div>${content}</div></aside>`
