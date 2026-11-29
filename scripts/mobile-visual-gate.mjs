@@ -138,6 +138,7 @@ try {
         }
         scrollTo(0, 0)
         await document.fonts.ready
+        await Promise.all([...document.images].map(image => image.decode().catch(() => {})))
       })
       await page.waitForLoadState('networkidle')
       const layout = await page.evaluate(async () => ({
