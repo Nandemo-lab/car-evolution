@@ -10,6 +10,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/sienta-10-model-codes.html',
   '/n-box-model-code-years.html',
   '/freed-model-code-years.html',
+  '/voxy-80-90-model-codes.html',
   '/n-box-jf3-zenki-kouki.html', '/prius-50-zenki-kouki.html',
   '/freed-gb5-zenki-kouki.html',
   '/noah-60-vs-70.html',
