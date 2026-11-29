@@ -8,6 +8,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/cars/spacia.html', '/cars/freed.html', '/noah-80-vs-90.html',
   '/spacia-model-code-years.html',
   '/sienta-10-model-codes.html',
+  '/n-box-model-code-years.html',
   '/noah-60-vs-70.html',
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
