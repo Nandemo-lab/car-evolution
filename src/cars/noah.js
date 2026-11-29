@@ -190,12 +190,12 @@ export default {
     intro: '選択中の世代画像と型式を対応させ、次の比較へそのまま進めます。',
     items: [
       { title: '60／70系', text: 'AZR60系は丸い大灯体、ZRR70系は厚い横基調グリルが手掛かりです。' },
-      { title: '80系', text: '大型台形グリル。2017年7月の前後は専用比較で確認します。' },
+      { title: '80系', text: '大型台形グリル。2017年7月の前後は専用比較で確認。中古車では車検証の型式、7・8人乗り、2列目と左右ドア、保証と支払総額を同じ順に比べます。' },
       { title: '90系', text: '薄型ランプと横に広いグリル。MZRA／ZWR90系で確定します。' },
     ],
     links: [
       { href: '/noah-80-zenki-kouki.html', label: '80系の前期・後期を見る' },
-      { href: '/compare-voxy-noah.html', label: 'VOXYとの顔の違いを見る' },
+      { href: '/noah-80-used-check.html', label: '80系中古車の現車確認へ' },
     ],
   },
   evolutionNotes: [
@@ -253,7 +253,7 @@ export default {
   // <head> is hand-written.
   seo: {
     title: 'ノア歴代の顔を比較｜60系・70系・80系・90系の見分け方 — CarVista',
-    description: 'トヨタ ノア歴代4世代の顔を統一画像で比較。60系・70系・80系・90系の販売期間、代表型式、標準ボディとエアロ仕様を混同しない見分け方がわかります。',
+    description: 'ノア60・70・80・90系の外観と型式を比較。中古80系の2017年改良前後、7・8人乗りと装備を現車で確かめるガイドへ進めます。',
   },
   defaultIndex: 3,
   generations,

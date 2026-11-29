@@ -153,10 +153,11 @@ export default {
     items: [
       { title: 'GB5〜GB8｜2019年改良', text: 'グリルの印象だけで判定せず、車検証の型式と初度登録、現車の外装を照合。2019年改良ではCROSSTARが追加され、Honda SENSINGは全タイプ標準となり後方誤発進抑制機能も加わりました。改良前の個体にも同じ装備があると決めつけないでください。' },
       { title: 'GT1〜GT8｜AIRとCROSSTAR', text: '2024年登場の3代目。CROSSTAR専用のフロントグリル・バンパーとホイールアーチプロテクターを、2代目からの世代差と混同しないでください。' },
-      { title: '中古車で確認', text: '車検証の型式・グレードと、3列車か2列のFREED+かを照合。乗車定員、スライドドアの実動作、安全装備を現車と装備表で確認します。' },
+      { title: '中古車で確認', text: '型式・グレードと乗車定員を照合。2024年型AIR・AIR EX・CROSSTARの5・6・7人乗りを分け、チャイルドシート設置後の3列目への通路、ベビーカーの積み下ろし、スライドドアの動作を現車で確認します。' },
     ],
     links: [
       { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
+      { href: '/freed-2024-seats-used-check.html', label: '2024年型の座席と現車確認' },
       { href: '/freed-gb5-zenki-kouki.html', label: 'GB5前期・後期の画像比較' },
       { href: '/freed-gen2-vs-gen3.html', label: 'GB系とGT系の世代比較' },
     ],

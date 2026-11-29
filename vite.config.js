@@ -567,6 +567,27 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'voxy-80-used-check.html': {
+    name: 'ヴォクシー80系の中古車確認',
+    title: `ヴォクシー80系の中古車確認｜前期・後期と装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の2014年発売・2017年改良資料を基に、80系ヴォクシーの外観、型式、7・8人乗りと室内装備を中古車ごとに確認する順番を整理。',
+    image: '/images/cars/voxy/gen3-2014.webp',
+    models: [{ name: 'ヴォクシー80系中古車の確認', url: '/voxy-80-used-check.html' }],
+  },
+  'spacia-mk53s-used-check.html': {
+    name: 'スペーシアMK53Sの中古車確認',
+    title: `スペーシアMK53S中古車確認｜標準車・カスタムと装備 | ${SITE_NAME}`,
+    description: 'スズキ公式の2017年全面改良資料を基に、2代目MK53Sの標準車とカスタム、電動スライドドア、安全装備、後席を現車で確かめる手順。',
+    image: '/images/cars/spacia/gen2-2017.webp',
+    models: [{ name: 'スペーシアMK53Sの現車確認', url: '/spacia-mk53s-used-check.html' }],
+  },
+  'prius-30-50-used-check.html': {
+    name: 'プリウス30系・50系の中古車確認',
+    title: `プリウス30系・50系の中古車確認｜改良年と装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の2009年・2015年発売資料を基に30系と50系の世代、2011年・2018年の改良境界、駆動と装備、保証と総額の確認順を整理。',
+    image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png',
+    models: [{ name: 'プリウス30系・50系中古車の確認', url: '/prius-30-50-used-check.html' }],
+  },
   'noah-80-used-check.html': {
     name: 'ノア80系の中古車・2017年改良前後の確認',
     title: `ノア80系の中古車確認｜2017年改良前後・座席と装備 | ${SITE_NAME}`,
