@@ -19,7 +19,7 @@ const phases = [
   },
 ]
 
-const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="HARRIER 60系 ${phase.label}の左前3/4比較画像" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div></article>`
+const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="HARRIER 60系 ${phase.label}の左前3/4比較画像" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div></article>`
 
 document.querySelector('#harrier-facelift-page').innerHTML = `
   <header class="comparison-hero facelift-hero"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">IDENTIFICATION GUIDE · 60 SERIES HARRIER</p><h1>HARRIER 60系<br />前期・後期の違い</h1><p class="comparison-intro">3代目HARRIER（60系）は2017年6月8日のマイナーチェンジでフロントフェイスを刷新。ターボ追加や特別仕様の差を混ぜず、2.0L自然吸気ガソリン・2WDのPREMIUM系で年式固有の違いを比べます。</p><div class="comparison-actions"><button class="share-button" type="button">共有する</button><button class="copy-button" type="button">URLをコピー</button></div></header>
