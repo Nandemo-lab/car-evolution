@@ -567,6 +567,27 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'noah-80-used-check.html': {
+    name: 'ノア80系の中古車・2017年改良前後の確認',
+    title: `ノア80系の中古車確認｜2017年改良前後・座席と装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の2014年発売・2017年改良資料を基に、ノア80系の外観、定員、後席装備と中古車の現車確認を整理。前後期だけで装備を断定しない。',
+    image: '/images/cars/noah/gen3-2014.webp',
+    models: [{ name: 'ノア80系・2017年改良前後の現車確認', url: '/noah-80-used-check.html' }],
+  },
+  'solio-family-used-check.html': {
+    name: 'ソリオMA36S・MA37Sの家族向け中古車確認',
+    title: `ソリオMA36S・MA37S中古車確認｜荷室と後席 | ${SITE_NAME}`,
+    description: 'スズキ公式資料を基に、ソリオ3代目と4代目の荷室、スライドドア、安全装備を実車で比べる確認順を紹介。型式と年次装備を別に照合。',
+    image: '/images/cars/solio/gen4-2020.webp',
+    models: [{ name: 'ソリオMA36S・MA37Sの現車確認', url: '/solio-family-used-check.html' }],
+  },
+  'freed-2024-seats-used-check.html': {
+    name: '2024年型フリードの5・6・7人乗り確認',
+    title: `2024年型フリードの中古車確認｜AIR・CROSSTARの定員 | ${SITE_NAME}`,
+    description: 'Hondaの2024年発売資料に基づき、3代目フリードのAIR、AIR EX、CROSSTARの5・6・7人乗りと2列・3列の実車確認を整理。',
+    image: '/images/cars/freed/gen3-2024.webp',
+    models: [{ name: '2024年型フリードの定員と座席', url: '/freed-2024-seats-used-check.html' }],
+  },
   'noah-80-90-model-codes.html': {
     name: 'ノア80系・90系の型式一覧',
     title: `ノア80系・90系の型式｜ZRR・ZWR・MZRAと駆動方式 | ${SITE_NAME}`,
