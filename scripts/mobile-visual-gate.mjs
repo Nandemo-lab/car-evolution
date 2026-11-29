@@ -138,7 +138,6 @@ try {
         }
         scrollTo(0, 0)
         await document.fonts.ready
-        await Promise.all([...document.images].map(image => image.decode().catch(() => {})))
       })
       await page.waitForLoadState('networkidle')
       const layout = await page.evaluate(async () => ({
@@ -153,7 +152,7 @@ try {
         })))).filter(Boolean),
       }))
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
-      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png`, fullPage: true })
+      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png` })
       results.push({ path, width: 1280, status: response?.status(), ...layout, errors })
       await page.close()
     }
