@@ -147,12 +147,14 @@ export default {
       { title: '3代目JF5/JF6', text: '2023年発売時の標準車と2026年7月改良後では、フロント下部のメッキ加飾などが異なります。このページの3代目画像は発売時仕様の代表です。' },
     ],
     links: [
+      { href: '/n-box-model-code-years.html', label: 'JF1〜JF6の型式と年式を一覧で確認' },
       { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2の前期・後期を見る' },
       { href: '/n-box-jf1-vs-jf3.html', label: '初代と2代目の世代差を見る' },
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアを比較' },
     ],
   },
   guides: [
+    { href: '/n-box-model-code-years.html', label: 'N-BOXの型式・年式一覧', description: 'JF1〜JF6で世代とFF／4WDを確認し、改良やグレードとの違いを整理する。', image: '/images/cars/n-box/gen3-2023.webp' },
     { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2 前期・後期の違い', description: '2015年2月改良前後を標準N-BOX同士で比較する。', image: '/images/cars/n-box/jf1-2015-post-facelift-v1.png' },
     { href:'/n-box-jf1-vs-jf3.html', label:'N-BOX JF1・JF3の違い', description:'初代と2代目の標準N-BOXを画像、型式、装備で比較する。', image:'/images/cars/n-box/gen2-2017.webp' },
     { href: '/n-box-jf3-vs-jf5.html', label: 'N-BOX JF3とJF5の違い', description: '標準車の2代目と3代目を画像・型式・装備で比較する。', image: '/images/cars/n-box/gen3-2023.webp' },
