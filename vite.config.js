@@ -567,6 +567,17 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'n-box-model-code-years.html': {
+    name: 'N-BOXの型式・年式一覧',
+    title: `N-BOXの型式・年式一覧｜JF1・JF3・JF5と駆動方式 | ${SITE_NAME}`,
+    description: 'N-BOX初代から3代目のJF1〜JF6をHonda年式別主要諸元で照合。FF・4WDと発売時期、型式だけで分からない改良・グレードの確認順を整理。',
+    image: '/images/cars/n-box/gen3-2023.webp',
+    models: [
+      { name: 'N-BOX初代 JF1・JF2', url: '/n-box-model-code-years.html#jf1' },
+      { name: 'N-BOX 2代目 JF3・JF4', url: '/n-box-model-code-years.html#jf3' },
+      { name: 'N-BOX 3代目 JF5・JF6', url: '/n-box-model-code-years.html#jf5' },
+    ],
+  },
   'sienta-10-model-codes.html': {
     name: 'シエンタ10系の型式と駆動方式',
     title: `シエンタ10系 MXPC10G・MXPL10G・MXPL15Gの違い | ${SITE_NAME}`,

@@ -1,0 +1,24 @@
+# CarVista 静的Worker公開・復旧手順
+
+対象は既存 `carvista-static` Worker のコード・静的アセット更新だけ。DNS、Routes、Custom Domain、www/HTTP転送の変更権限は、このデプロイ経路へ付与しない。PR #7で `build:cloudflare` を先に実行してから生成HTMLを読むテストを実行する順序に修正した。
+
+## 初回だけの安全な認証設定（未完了）
+
+1. Cloudflare既存アカウントへ正規認証。Worker個別の `Editor` 範囲で `carvista-static` のみ更新できる API Token を作る。権限画面でそのWorker限定を実際に確認できない場合は作らない。DNS Edit、Routes Write、全Worker編集は付けない。
+2. GitHubの `carvista-production` 保護環境が main ブランチのみ利用可能か、環境の利用ルールと承認者設定を確認。環境Secret `CARVISTA_CF_DEPLOY_TOKEN` と `CARVISTA_CF_ACCOUNT_ID` を暗号化して登録する。Secretをコード、ログ、PR本文、チャットに書かない。
+3. Cloudflareの発行画面からGitHubのSecret入力欄へ安全に引き渡し、登録後は値を表示しない。Work環境のWrangler OAuthを恒久認証として扱わない。トークン名、対象Worker、発行日、有効期限を秘密値を含まない運用記録に残す。
+
+## 通常リリース
+
+1. main上の承認済み差分を列挙し、全面デザイン、未承認広告、画像削除・差替えが混入していないことを確認。コミットSHAを固定し、現行Worker version・その対応コミット・サイトマップ件数を記録する。
+2. `.github/workflows/deploy-cloudflare-static.yml` を main から手動起動し、`expected_sha` にそのmainの完全SHAを入力。Workflowは main以外を拒否し、実行中のSHA一致を検査する。`npm ci`→`build:cloudflare`→103件以上のテストと全URL監査→公開357画像の元ファイルと配信ファイルのバイト一致→`wrangler.deploy.jsonc` で `carvista-static` のみ更新する。
+3. 公開後、サイトマップ全URLのHTTP、canonical、主要内部リンク、フォント3ウェイト、既存広告6掲載ページ、GA4、検索、画像欠落、スマホ375/390/430pxとPCを確認。新URLのみSearch Consoleからインデックス登録申請を行い、申請と登録完了を区別する。
+4. 現行version ID、対応コミットSHA、公開URL数、公開日時、QA結果を更新する。
+
+## 復旧と認証更新
+
+Cloudflareの正常な直前versionが保持されていれば、対象version IDを確かめてから `wrangler rollback <VERSION_ID> --name carvista-static` で復旧する。Worker version保持は30日なので、保持期限を超えた場合はGitHubの対応コミットを隔離ビルドし、画像ハッシュを照合して同じWorkerへ再配信する。旧Vercelはストレージ上限到達のため確実な切り戻し先に含めない。事故の原因がWorkerのRouting/DNSなら別の個別承認が必要であり、このトークンで変更しない。
+
+トークン更新時は同じWorker限定権限の新トークンを発行し、保護環境Secretを更新、新しいトークンで公開のdry-runか検証可能なAPIを試し、旧トークンだけを失効する。現在のWrangler OAuthと別名の読み取り専用トークンを誤って失効しない。失効は対象名、対象Worker、有効期限を確認した後に実施する。
+
+**状態（2026-11-29）：** Workflowの順序修正までmainに統合済み。Cloudflare認証、Worker限定トークン、GitHub保護環境の実確認とSecret登録、本番公開、実復旧時間の測定は未完了。上記の手順を「完成済みの公開」と表現しない。
