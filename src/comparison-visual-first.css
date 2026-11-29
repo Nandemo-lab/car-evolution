@@ -76,3 +76,5 @@
 }
 @media (min-width:700px) { .comparison-view-toggle,.comparison-view-hint { display:none; } }
 @media (prefers-reduced-motion:reduce) { .comparison-view-toggle button { transition:none; } }
+
+.lc-image-disclosure { margin:10px 0 18px; max-width:760px; color:rgba(244,243,240,.76); font-size:12px; line-height:1.7; }

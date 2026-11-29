@@ -27,7 +27,7 @@ const phases = [
   },
 ]
 
-const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="VOXY 80系 ZS ${phase.label}の左前45度" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><div class="lc-image-labels" aria-label="画像で確認する部位">${phase.imageLabels.map(label => `<span>${label}</span>`).join('')}</div><details class="facelift-card-details"><summary>仕様と見分け方</summary><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></details></div></article>`
+const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="VOXY 80系 ZS ${phase.label}の左前45度" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><div class="lc-image-labels" aria-label="画像で確認する部位">${phase.imageLabels.map(label => `<span>${label}</span>`).join('')}</div><details class="facelift-card-details"><summary>仕様と見分け方</summary><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></details></div></article>`
 
 document.querySelector('#voxy-facelift-page').innerHTML = `
   <header class="comparison-hero facelift-hero comparison-hero-compact"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">IDENTIFICATION GUIDE · 80 SERIES ZS</p><h1>VOXY 80系 ZS<br />前期・後期の違い</h1></header>

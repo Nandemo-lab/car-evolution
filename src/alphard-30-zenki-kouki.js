@@ -21,7 +21,7 @@ const phases = [
 
 const card = (phase) => `
   <article class="facelift-card">
-    <div class="facelift-card-image"><img src="${phase.image}" alt="アルファード30系 ${phase.label}のフロント左前方" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>
+    <div class="facelift-card-image"><img src="${phase.image}" alt="アルファード30系 ${phase.label}のフロント左前方" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p></div>
     <div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div>
   </article>`
 
