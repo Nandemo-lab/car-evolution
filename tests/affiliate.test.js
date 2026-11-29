@@ -42,4 +42,8 @@ test('only selected replacement pages can show the approved valuation creative',
     assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath }), '', `${pagePath} must remain disabled`)
   }
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /売却手取り/)
+  const voxy = vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/voxy.html' })
+  assert.match(voxy, /\/voxy-80-used-check\.html#replacement-cost-heading/)
+  assert.equal((voxy.match(/px\.a8\.net/g) ?? []).length, 1) // the approved creative is unchanged
+  assert.doesNotMatch(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/noah.html' }), /voxy-80-used-check/)
 })
