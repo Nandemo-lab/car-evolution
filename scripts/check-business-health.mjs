@@ -2,8 +2,8 @@
 // notification; never request credentials or follow affiliate tracking links.
 export const sites = [
   { name: 'CarVista', origin: 'https://carvista.jp', minSitemapUrls: 111 },
-  { name: '積立タイムマシン', origin: 'https://tsumitate-timemachine.com', minSitemapUrls: 1 },
-  { name: '監督録', origin: 'https://www.kantokuroku.jp', minSitemapUrls: 1 },
+  { name: '積立タイムマシン', origin: 'https://tsumitate-timemachine.com', minSitemapUrls: 98 },
+  { name: '監督録', origin: 'https://www.kantokuroku.jp', minSitemapUrls: 199 },
 ]
 
 const safeFetch = (url, fetcher) => fetcher(url, {
