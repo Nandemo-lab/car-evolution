@@ -117,6 +117,8 @@ try {
         await query.fill('JF1')
         await page.locator('#model-finder button[type="submit"]').click()
         const modelMatches = await page.locator('#model-results a').count()
+        await query.fill('ノア ヴォクシー 80系')
+        const siblingResult = await page.locator('#model-results a').first().getAttribute('href')
         await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
         await page.locator('[data-year-value]').selectOption('2012')
         await page.locator('[data-year-finder-form] button[type="submit"]').click()
@@ -126,8 +128,8 @@ try {
           const rect = input.getBoundingClientRect()
           return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.top < innerHeight
         })
-        return { passed: modelMatches > 0 && /N-BOX|JF1/.test(yearResult) && inputVisibility,
-          modelMatches, yearResult: yearResult.slice(0, 160), inputVisibility }
+        return { passed: modelMatches > 0 && siblingResult === '/noah-voxy-80-used-compare.html' && /N-BOX|JF1/.test(yearResult) && inputVisibility,
+          modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
       const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html'].includes(path) ? await (async () => {
         await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
