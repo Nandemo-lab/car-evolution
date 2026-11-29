@@ -32,3 +32,9 @@ Nandemo-lab/car-evolution のmainを対象に、Cloudflare carvista-static の�
 ```
 
 GitHubの環境ブランチ制限とSecretは実際の設定が未確認で、Workflowのファイルに `environment:` があることだけを保護ルールの証拠にしない。CLI実行のための別のGitHubログインが必要なら、PCの既存認証を優先する。
+
+## OWNERがPCを開いたときの一括確認（現在は操作不要）
+
+ローカルCodexが同一PCの既存正規セッションから、Cloudflareの現行Worker、GitHub保護環境、GA4の各サイトとプロパティの対応、A8の提携・発生・確定・否認、3ドメインの契約先・更新単価・更新日を先に読み取る。既存権限で読めた項目はOWNERに再ログインを求めない。領収額と継続費用は分け、未確認額は0円にしない。
+
+本人認証が必要なサービスだけを最後にまとめ、OWNERはそのPCの正規画面で一度ずつ認証する。パスワード、コード、APIトークン、請求情報の画面キャプチャをチャットやPRへ渡さない。CloudflareのWorkクラウドブラウザは使用しない。認証後の設定・検証はローカルCodexが担当する。対象Worker個別権限を超えるCloudflare権限、DNS・Route・Custom Domain変更、全面デザイン統合、新規広告、本番移行、有料契約は別の事業判断として停止する。
