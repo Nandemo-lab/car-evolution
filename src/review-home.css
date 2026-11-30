@@ -135,6 +135,7 @@ html[data-review="c"] .home-hero-desc{grid-row:4;margin:8px 20px 0}
 html[data-review="c"] .home-cta{grid-row:5;margin:5px 20px 0}
 
 html[data-review="a"] .all-cars-header,html[data-review="b"] .all-cars-header,html[data-review="c"] .all-cars-header{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:9px}
+html[data-review="a"] .all-cars-header.fade-in,html[data-review="b"] .all-cars-header.fade-in,html[data-review="c"] .all-cars-header.fade-in{opacity:1;transform:none}
 html[data-review="a"] .all-cars-count,html[data-review="b"] .all-cars-count,html[data-review="c"] .all-cars-count{order:2;margin:0}
 html[data-review="a"] .all-cars-intro,html[data-review="b"] .all-cars-intro,html[data-review="c"] .all-cars-intro{order:3;flex-basis:100%}
 
