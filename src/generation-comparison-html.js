@@ -3,7 +3,7 @@ import { comparisonEditorial } from './comparison-editorial.js'
 import { comparisonToolsHtml } from './comparison-tools.js'
 import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './facelift-detail-tools.js'
 import { withFaceliftEnhancement } from './facelift-enhancements.js'
-const card = (car, index, cue, compact = false) => `<article class="lc-car" id="${car.id}"><div class="lc-car-visual">${car.presentation ? `<div class="lc-image-stage" style="--car-scale:${car.presentation.scale};--car-x:${car.presentation.x}%;--car-y:${car.presentation.y}%">` : ''}<img src="${car.image}" alt="${car.alt}" ${index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />${car.presentation ? '</div>' : ''}</div><div class="lc-car-copy"><small>${car.label}</small><h3>${car.name}</h3>${car.imageLabels?.length ? `<div class="lc-image-labels" aria-label="画像で確認する部位">${car.imageLabels.map(label => `<span>${label}</span>`).join('')}</div>` : ''}${compact ? '<details class="lc-car-details"><summary>仕様と見分け方</summary>' : ''}<p>${car.text}</p>${cue ? `<aside class="lc-image-cue" aria-label="${car.short}の画像で見る場所"><b>画像で見る場所</b><strong>${cue.title}</strong><span>${cue.text}</span></aside>` : ''}${compact ? '</details>' : ''}</div></article>`
+const card = (car, index, cue, compact = false) => `<article class="lc-car" id="${car.id}"><div class="lc-car-visual">${car.presentation ? `<div class="lc-image-stage" style="--car-scale:${car.presentation.scale};--car-x:${car.presentation.x}%;--car-y:${car.presentation.y}%">` : ''}${car.image ? `<img src="${car.image}" alt="${car.alt}" ${index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />` : '<div class="generation-guide-image-hold"><strong>画像照合中</strong><span>公式資料で外観を確認</span></div>'}${car.presentation ? '</div>' : ''}</div><div class="lc-car-copy"><small>${car.label}</small><h3>${car.name}</h3>${car.imageLabels?.length ? `<div class="lc-image-labels" aria-label="画像で確認する部位">${car.imageLabels.map(label => `<span>${label}</span>`).join('')}</div>` : ''}${compact ? '<details class="lc-car-details"><summary>仕様と見分け方</summary>' : ''}<p>${car.text}</p>${cue ? `<aside class="lc-image-cue" aria-label="${car.short}の画像で見る場所"><b>画像で見る場所</b><strong>${cue.title}</strong><span>${cue.text}</span></aside>` : ''}${compact ? '</details>' : ''}</div></article>`
 const imageViewToggle = (target) => `<div class="comparison-view-toggle" role="group" aria-label="比較画像の表示方法"><button type="button" data-comparison-view="pair" aria-pressed="true">横並び</button><button type="button" data-comparison-view="single" aria-pressed="false">1台ずつ</button></div><p class="comparison-view-hint" aria-live="polite">2台を同時に見比べます</p>`
 const blocks = (items) => items.map((item) => `<article><h3>${item.title}</h3><p>${item.text}</p></article>`).join('')
 const beginnerGlossary = (data) => {
@@ -17,8 +17,8 @@ const beginnerGlossary = (data) => {
   return terms.length ? `<p class="lc-term-note" aria-label="用語の補足">${terms.join('')}</p>` : ''
 }
 const relatedCard = (link, index, cars) => {
-  const image = link.image || cars[index % cars.length]?.image
-  return `<a class="lc-related-card" href="${link.href}">${image ? `<img src="${image}" alt="" loading="${link.imageLoading || 'lazy'}" ${link.imageLoading === 'eager' ? 'fetchpriority="low" ' : ''}decoding="async" />` : ''}<span><strong>${link.title}</strong><small>${link.text}</small><b>ガイドを開く →</b></span></a>`
+  const image = link.image === null ? null : link.image || cars[index % cars.length]?.image
+  return `<a class="lc-related-card" href="${link.href}">${image ? `<img src="${image}" alt="" loading="${link.imageLoading || 'lazy'}" ${link.imageLoading === 'eager' ? 'fetchpriority="low" ' : ''}decoding="async" />` : '<span class="comparison-next-image-hold" aria-hidden="true">比較ガイド</span>'}<span><strong>${link.title}</strong><small>${link.text}</small><b>ガイドを開く →</b></span></a>`
 }
 
 const visualFirstHtml = (data, editorial) => `

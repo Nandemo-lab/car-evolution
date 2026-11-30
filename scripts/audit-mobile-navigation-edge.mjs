@@ -3,7 +3,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
-const edge='C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+const edge=process.env.BROWSER_EXECUTABLE||process.env.BROWSER_PATH||(process.platform==='win32'?'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe':'/usr/bin/chromium')
 const port=9338
 const baseUrl=process.env.AUDIT_BASE_URL||'http://127.0.0.1:4173'
 const outputDir=resolve(process.env.AUDIT_OUTPUT_DIR||'outputs/mobile-navigation-qa-2026-10-31')

@@ -39,8 +39,8 @@ test('nine parking decisions pass their two cited exact configurations to compar
   }
 })
 
-test('five powertrain choices contain distinct conditions and preserve older worked examples', async () => {
-  assert.equal(Object.keys(powertrainUseCases).length, 5)
+test('eleven powertrain choices contain distinct conditions and preserve older worked examples', async () => {
+  assert.equal(Object.keys(powertrainUseCases).length, 11)
   for (const [slug, check] of Object.entries(powertrainUseCases)) {
     const html = await readFile(new URL(`../${slug}.html`, import.meta.url), 'utf8')
     assert.ok(html.includes(check.a) && html.includes(check.b) && html.includes(check.decision), slug)
