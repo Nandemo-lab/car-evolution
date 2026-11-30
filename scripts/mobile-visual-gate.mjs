@@ -147,14 +147,17 @@ try {
           return { passed: message.includes('170.5万円') && message.includes('150.3万円') && message.includes('20.2万円'), message }
         } finally { await page.evaluate(() => { window.gtag = window.__originalGtagForQA; delete window.__originalGtagForQA }) }
       })() : null
-      const offerProbe = !production && path === '/noah-voxy-80-used-compare.html' ? await (async () => {
+      const offerProbe = !production && ['/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html'].includes(path) ? await (async () => {
+        const standalone = path === '/used-car-estimate-compare.html'
+        const formId = standalone ? '#standalone-offer-form' : '#used-offer-form'
+        const resultId = standalone ? '#standalone-offer-result' : '#used-offer-result'
         for (const [name, amount] of Object.entries({ priceA: '250.5', repairA: '12.3', tradeA: '80', priceB: '240', repairB: '30', tradeB: '70' })) {
           await page.locator(`[name="${name}"]`).fill(amount)
         }
-        await page.locator('#used-offer-form button').click()
-        const message = await page.locator('#used-offer-result').innerText()
+        await page.locator(`${formId} button`).click()
+        const message = await page.locator(resultId).innerText()
         await page.locator('[name="priceB"]').fill('241')
-        const cleared = (await page.locator('#used-offer-result').innerText()) === ''
+        const cleared = (await page.locator(resultId).innerText()) === ''
         return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円') && cleared, message, cleared }
       })() : null
       const chooseProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
@@ -185,7 +188,7 @@ try {
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))

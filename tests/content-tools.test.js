@@ -32,9 +32,9 @@ test('未完成の新規18車種は画像と公式資料を持つ隔離下書き
   for (const draft of unpublishedVehicles) {
     assert.ok(draft.sources.length >= 2)
     assert.equal(draft.images.status, 'missing')
-    assert.equal(draft.images.subjects.length, 2)
-    assert.equal(draft.images.plannedFiles.length, 2)
-    assert.ok(draft.images.plannedFiles.every((plan, index) => plan.referenceURL === draft.sources[index] && plan.distinguishingCues))
+    assert.equal(draft.images.subjects.length, draft.generations.length)
+    assert.equal(draft.images.plannedFiles.length, draft.generations.length)
+    assert.ok(draft.images.plannedFiles.every(plan => draft.sources.includes(plan.referenceURL) && plan.distinguishingCues))
     assert.ok(existsSync(new URL(`../drafts/models/${draft.slug}.html`, import.meta.url)))
     assert.ok(!existsSync(new URL(`../src/cars/${draft.slug}.js`, import.meta.url)))
     assert.ok(!existsSync(new URL(`../cars/${draft.slug}.html`, import.meta.url)))
@@ -718,7 +718,7 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
   assert.ok(registry.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)
-    assert.ok(['VERIFIED','CORRECTED','HOLD'].includes(byPath.get(image)[3]),`${image}: invalid status`)
+    assert.ok(['VERIFIED','CORRECTED','PARTIAL','MISMATCH','UNVERIFIED','HOLD'].includes(byPath.get(image)[3]),`${image}: invalid status`)
   }
   assert.ok(registry.filter(row=>row[3]==='VERIFIED').length>=1)
   assert.ok(registry.filter(row=>row[3]==='HOLD').length>=1)

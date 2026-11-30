@@ -30,7 +30,7 @@ const generations = [
     facelift: { fromYear: '2013', toYear: '2017', points: ['フロントマスクと灯火類の意匠を刷新', 'ターボ車を追加', 'Toyota Safety Sense Pを設定'] },
   },
   {
-    numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80',
+    numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80 / AXUH80',
     startYear: '2020', yearRange: '2020–現在', period: '2020年6月〜現在',
     image: '/images/cars/harrier/gen4-2020-mxua80.png',
     annotations: [

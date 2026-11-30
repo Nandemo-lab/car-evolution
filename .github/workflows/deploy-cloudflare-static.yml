@@ -57,7 +57,19 @@ jobs:
           sha256sum --check --status docs/operations/approved-asset-sha256.txt || { echo 'An approved source image differs'; exit 1; }
           test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6 || { echo 'Unapproved full design in release'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
+      - name: Capture production URL difference before deployment
+        run: |
+          curl -fsS --max-time 20 --retry 3 --retry-delay 2 https://carvista.jp/sitemap.xml -o /tmp/carvista-before-sitemap.xml
+          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml dist/sitemap.xml release-evidence
       - name: Deploy reviewed build to existing Worker
         run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
       - name: Verify every production URL, canonical and font
         run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+      - name: Keep new-URL indexing queue for post-release submission
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-release-evidence
+          path: release-evidence/
+          if-no-files-found: ignore
+          retention-days: 7

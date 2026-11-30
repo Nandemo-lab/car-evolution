@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { unpublishedVehicles, findUnpublishedCandidates } from '../src/data/unpublished-vehicles.js'
+import { queuedImageHistory } from '../src/data/queued-image-history.js'
 
 const addedSlugs = ['civic', 'leaf', 'mazda3', 'yaris-cross', 'x-trail', 'alto', 'outlander-phev', 'impreza', 'brz', 'odyssey', 'mira-es', 'wagon-r', 'corolla-touring']
 
@@ -28,6 +29,34 @@ test('candidate search is editorial-only, while published search cannot surface 
   assert.deepEqual(findUnpublishedCandidates(''), [])
   const publicModules = ['model-finder.js', 'home-cars-html.js', 'discovery.js']
   for (const name of publicModules) assert.doesNotMatch(readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8'), /unpublished-(?:vehicles|candidates)/)
+})
+
+test('the sixteen original image jobs and twenty-six later jobs form one unique 18-model handoff', () => {
+  const original = readFileSync(new URL('../drafts/image-prompts/five-models.md', import.meta.url), 'utf8')
+  const consolidated = readFileSync(new URL('../drafts/image-prompts/all-18-models.md', import.meta.url), 'utf8')
+  const originalFiles = [...original.matchAll(/^## .*?｜([^\n]+)$/gm)].map(match => match[1])
+  assert.equal(originalFiles.length, 16)
+  assert.deepEqual(originalFiles, queuedImageHistory.map(stage => stage.filename))
+  assert.ok(consolidated.includes(original), 'original sixteen production prompts must be retained verbatim')
+  const plans = unpublishedVehicles.flatMap(vehicle => vehicle.images.plannedFiles)
+  assert.equal(plans.length, 42)
+  assert.equal(new Set(plans.map(plan => plan.filename)).size, 42)
+  assert.deepEqual(plans.slice(0, 16).map(plan => plan.filename), originalFiles)
+  for (const plan of plans) assert.ok(consolidated.includes(plan.filename), plan.filename)
+  assert.deepEqual(unpublishedVehicles.slice(0, 5).map(vehicle => vehicle.generations.length), [4, 3, 2, 5, 2])
+})
+
+test('staged comparison routes link only to published cars and stay outside public search', () => {
+  assert.equal(unpublishedVehicles.length, 18)
+  for (const model of unpublishedVehicles) {
+    assert.equal(model.plannedRoute, `/cars/${model.slug}.html`)
+    const draftHtml = readFileSync(new URL(`../drafts/models/${model.slug}.html`, import.meta.url), 'utf8')
+    for (const slug of model.relatedPublished) {
+      assert.ok(existsSync(new URL(`../src/cars/${slug}.js`, import.meta.url)), slug)
+      assert.ok(draftHtml.includes(`/cars/${slug}.html`))
+    }
+    assert.ok(draftHtml.includes('公開検索・比較・サイトマップへ登録しません'))
+  }
 })
 
 test('built catalogue and sitemap exclude unfinished candidates', () => {

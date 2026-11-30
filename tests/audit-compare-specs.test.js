@@ -24,3 +24,10 @@ test('third-party source and impossible dimensions are rejected', () => {
   assert.ok(errors.some(error => error.includes('length out of range')))
   assert.ok(errors.some(error => error.includes('official HTTPS')))
 })
+
+test('weight and drive are checked rather than inferred', () => {
+  assert.deepEqual(validateExactSpec({ ...spec, weight: 1670, drive: 'FF' }, generation, 'voxy:3'), [])
+  const errors = validateExactSpec({ ...spec, weight: 10000, drive: 'probably AWD' }, generation, 'voxy:3')
+  assert.ok(errors.some(error => error.includes('weight out of range')))
+  assert.ok(errors.some(error => error.includes('unknown drive designation')))
+})
