@@ -1,0 +1,18 @@
+{
+  "aqua-2021-ff-vs-efour-choice": {
+    "beforeAction": "<section><h2>燃料費も確認するならX同士を別条件で</h2><p>上の表はZの全高と重量を比べています。ZのE-Fourの燃費を別グレードの数値で補完しません。一方、2021年7月のX・FF（6AA-MXPK11）はWLTC 34.6 km/L、X・E-Four（6AA-MXPK16）は30.0 km/Lが個別諸元で確認できます。年10,000 km、170円/Lと仮定した燃料費はそれぞれ約49,133円と約56,667円です。この約7,534円差をZの見積もりへ転用せず、Xの購入候補を検討するときだけ使います。</p><p><a href=\"/choose-two-vehicles.html?left=aqua%3A1&amp;leftGrade=2021-10139542&amp;right=aqua%3A1&amp;rightGrade=2021-10139546\">X同士の燃料単価と走行距離を変更する</a>。E-Fourの冬道での使い方、駐車枠の高さ、購入総額は別に評価します。</p></section>",
+    "afterSources": "",
+    "sourcesBeforeLast": "<li><a href=\"https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139542/\">2021年X・FFの個別諸元</a></li><li><a href=\"https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139546/\">2021年X・E-Fourの個別諸元</a></li>"
+  },
+  "yaris-2020-gas-vs-hybrid-choice": {
+    "beforeAction": "<section><h2>G・FF・5人乗りで年間距離を仮定する</h2><p>2020年2月の個別諸元に固定すると、ガソリンG 1.5L・FF（5BA-MXPA10）はWLTC 21.4 km/L、ハイブリッドG・FF（6AA-MXPH10）は35.8 km/Lです。年12,000 km、170円/Lという仮定なら、ガソリン車は約95,327円、ハイブリッド車は約56,983円と試算されます。差額約38,344円は実燃費や将来の燃料費ではなく、購入額・税・保険・整備費も含みません。</p><p><a href=\"/choose-two-vehicles.html?left=yaris%3A3&amp;leftGrade=2020-10127869&amp;right=yaris%3A3&amp;rightGrade=representative\">この2仕様で走行距離と燃料単価を変更する</a>。燃料費で購入価格差を回収する年数は、用品・保証・諸費用込みの支払総額を両方入力して初めて試算できます。<a href=\"/yaris-2020-g-10-15-fuel-cost.html\">ガソリンGの1.0Lと1.5Lを先に比べる</a>と、動力の取り違えを減らせます。</p></section>",
+    "afterSources": "<section><h2>安全装備をモデル年で確認</h2><p>ヤリスのガソリンとハイブリッドを比べる際、2021年の全車速追従レーダークルーズ標準化と2024年の交差点検知範囲拡大も別の年式条件です。動力方式だけで安全装備を判断しません。</p><p><a href=\"/yaris-2020-2021-2024-safety.html\">公式資料に沿った装備の確認表</a></p></section>",
+    "sourcesExtra": "<li><a href=\"https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127869/\">ガソリンG 1.5L・FFの個別諸元</a></li><li><a href=\"https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127862/\">ハイブリッドG・FFの個別諸元</a></li>"
+  },
+  "cx5-kf-gas-vs-diesel-2020": {
+    "afterFooter": "<section class=\"cross-segment-next\"><h2>次に候補へ残す車を絞る</h2><p>旧KFのガソリン／ディーゼル選択と、2026年KMの新型購入は別の判断です。ハリアー80系の中古車と比べるなら世代・年式・保証を明記します。 <a href=\"/harrier80-cx5-km-2026-choice.html\">次の車種間比較へ進む</a>。</p></section>"
+  },
+  "rav4-50-hybrid-vs-phv-choice": {
+    "afterSources": "<section><h2>安全装備をモデル年で確認</h2><p>RAV4の動力方式を比較した後は、2019年発売車と2020年8月改良車でインテリジェントクリアランスソナーの装着条件が異なることを確認。PHVの装備をガソリン・ハイブリッドへ転用しません。</p><p><a href=\"/rav4-2019-2020-parking-safety.html\">公式資料に沿った装備の確認表</a></p></section>"
+  }
+}

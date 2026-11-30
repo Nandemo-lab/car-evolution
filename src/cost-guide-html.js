@@ -12,6 +12,12 @@ export function renderVehicleCostGuide(guide, car, left, right) {
     right: `${guide.car}:${guide.generation}`, rightGrade: right.id })
   const comparison = `/choose-two-vehicles.html?${values}`
   const row = (label, key, unit = '') => `<tr><th scope="row">${label}</th><td>${esc(left[key])}${unit}</td><td>${esc(right[key])}${unit}</td></tr>`
+  if (!guide.sensitivity) throw new Error(`${guide.slug}: scenario interpretation required`)
+  const mileageRows = [5000, 15000, 25000].map(distanceKm => {
+    const value = annualFuelComparison({ distanceKm, yenPerLitre: 170,
+      leftEconomy: left.fuelEconomy, rightEconomy: right.fuelEconomy })
+    return `<tr><th scope="row">${yen(distanceKm)} km</th><td>約${yen(value.leftAnnualYen)}円</td><td>約${yen(value.rightAnnualYen)}円</td><td>約${yen(value.differenceYen)}円</td></tr>`
+  }).join('')
   return `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${esc(guide.slug)}"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a> <a href="/choose-two-vehicles.html">確認済み仕様を比較</a></nav>
@@ -23,6 +29,7 @@ ${row('型式', 'code')}${row('駆動方式', 'drive')}${row('動力', 'powertra
 <tr><th scope="row">${esc(estimate.cycle)}モード燃費</th><td>${left.fuelEconomy.kmPerL.toFixed(1)} km/L</td><td>${right.fuelEconomy.kmPerL.toFixed(1)} km/L</td></tr>
 </tbody></table></div><p>重量と燃費は上記の年次・型式・グレード・駆動方式に限ります。JC08とWLTCの値は直接比較しません。 <a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元</a> ／ <a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元</a></p></section>
 <section><h2>年間距離と燃料単価を仮定した例</h2><p>年間${yen(guide.distanceKm)} km、燃料単価170円/Lを仮定すると、左は約${yen(estimate.leftAnnualYen)}円/年、右は約${yen(estimate.rightAnnualYen)}円/年です。差は約${yen(estimate.differenceYen)}円/年。計算式は「年間距離 ÷ カタログ燃費 × 仮定の燃料単価」で各車を円単位に丸めています。実燃費、将来の燃料価格、電気代、税・保険・整備費は含みません。</p><p>距離や単価は家庭ごとに変わるので、<a href="${esc(comparison)}">この2仕様を比較画面で開く</a>と両方を変更できます。購入差額の回収年数はメーカー価格から推測せず、同じ条件の見積総額を左右両方に入力したときだけ示します。</p></section>
+<section><h2>距離が変わると試算差はどう変わるか</h2><p>両車の燃費を上記の個別諸元に固定し、燃料単価を170円/Lに揃えた例です。年ごとの燃料使用量を別々に計算して円単位で丸めます。</p><div class="table-scroll"><table><thead><tr><th scope="col">年間走行距離</th><th scope="col">左の年間燃料費</th><th scope="col">右の年間燃料費</th><th scope="col">差の絶対値</th></tr></thead><tbody>${mileageRows}</tbody></table></div><p>${esc(guide.sensitivity)}</p><p>税、保険、車検、タイヤ、整備、価格差と実燃費は含まれません。走行距離と燃料単価は比較画面で自分の前提へ変更できます。</p></section>
 <section><h2>${esc(guide.situationTitle)}</h2><p>${esc(guide.situation)}</p></section>
 <section><h2>購入総額と燃料費をどう合わせるか</h2><p>${esc(guide.decision)}</p><p><a href="/used-car-estimate-compare.html">支払総額・整備費・下取りを別に比較</a>。燃料費差の試算だけで購入価格や年間維持費を保証しません。</p></section>
 <section><h2>中古車の個体で確かめること</h2><p>${esc(guide.used)}</p><div class="guide-actions"><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="/cars/${esc(guide.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a></div></section>

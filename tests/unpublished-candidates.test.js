@@ -61,7 +61,7 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 18)
+  assert.equal(unpublishedStageSpecs.length, 22)
   assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
@@ -88,6 +88,10 @@ test('five newly fixed draft specifications preserve year, grade, drive and opti
     ['note', 1, 2012, 'X', 'DBA-E12', 'FF', 4100, 1695, 1525, 2600, 4.7, 5, 1040, '15インチ'],
     ['dayz', 1, 2019, 'X', '5BA-B43W', 'FF', 3395, 1475, 1640, 2495, 4.5, 4, 830, '非装着'],
     ['swift', 4, 2023, 'HYBRID MZ CVT', '5AA-ZCEDS', 'FF', 3860, 1695, 1500, 2450, 4.8, 5, 950, '2WD'],
+    ['swift', 3, 2017, 'XG CVT', 'DBA-ZC83S', 'FF', 3840, 1695, 1500, 2450, 4.8, 5, 870, 'C11列'],
+    ['swift', 2, 2010, 'XG CVT', 'DBA-ZC72S', 'FF', 3850, 1695, 1510, 2430, 4.8, 5, 990, '20.6km/L'],
+    ['swift', 1, 2004, '1.3XG 5MT', 'DBA-ZC11S', 'FF', 3695, 1690, 1510, 2390, 5.2, 5, 1000, '18.8km/L'],
+    ['swift', 0, 2000, 'SE 4AT', 'GH-HT51S', 'FF', 3615, 1600, 1540, 2360, 4.9, 5, 920, '別系列'],
     ['impreza', 1, 2023, 'ST', '3BA-GU6', 'FF', 4475, 1780, 1450, 2670, 5.3, 5, 1380, 'ルーフアンテナ'],
     ['mira-es', 1, 2017, 'L', 'DBA-LA350S', 'FF', 3395, 1475, 1500, 2455, 4.4, 4, 650, '他グレード共通'],
   ]
