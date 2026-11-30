@@ -567,6 +567,41 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'n-box-2023-vs-2026.html': {
+    name: 'N-BOX 2023年型と2026年改良型の外観',
+    title: `N-BOX 2023年型と2026年改良型｜標準車・Customの違い | ${SITE_NAME}`,
+    description: '3代目N-BOXの2023年発売時と2026年改良を比較。標準車とCustomを混同せず、公式写真と候補車で外観・装備を照合。',
+    image: '/images/cars/n-box/gen3-2026.webp',
+    models: [{ name: 'N-BOX 3代目', url: '/cars/n-box.html' }],
+  },
+  'voxy90-serena-c28-family-compare.html': {
+    name: 'ヴォクシー90系とセレナC28の家族向け比較',
+    title: `ヴォクシー90系とセレナC28｜外観・座席・荷室の違い | ${SITE_NAME}`,
+    description: '同じ2022年世代のヴォクシー90系とセレナC28を制作画像と公式資料で比較。家族の乗降、3列目、荷室の確認順。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー90系', url: '/cars/voxy.html' }, { name: 'セレナC28', url: '/cars/serena.html' }],
+  },
+  'sienta10-voxy90-size-seats.html': {
+    name: 'シエンタ10系とヴォクシー90系のサイズと座席',
+    title: `シエンタ10系とヴォクシー90系｜サイズ・7人乗り・荷室 | ${SITE_NAME}`,
+    description: 'シエンタ10系とヴォクシー90系の代表仕様の全長・全幅を公式値で比較。家族の座席と荷室、駐車場での確認手順。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }, { name: 'ヴォクシー90系', url: '/cars/voxy.html' }],
+  },
+  'harrier80-rav4-50-use-compare.html': {
+    name: 'ハリアー80系とRAV4 50系の用途別比較',
+    title: `ハリアー80系とRAV4 50系｜外観・荷室・使い勝手 | ${SITE_NAME}`,
+    description: '2020年ハリアーと2019年RAV4の代表画像を比較。顔、側面、後席と荷室の使い勝手、駆動方式を候補車で確認。',
+    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    models: [{ name: 'ハリアー80系', url: '/cars/harrier.html' }, { name: 'RAV4 50系', url: '/cars/rav4.html' }],
+  },
+  'freed2024-stepwgn2022-size-seats.html': {
+    name: 'フリードとステップワゴンのサイズと座席',
+    title: `フリード2024年型とステップワゴン2022年型｜サイズ・3列目 | ${SITE_NAME}`,
+    description: 'ホンダのコンパクトとMクラスのミニバンを、代表仕様の寸法、7・8人乗り、3列目と荷室の使い方で比較。',
+    image: '/images/cars/freed/gen3-2024.webp',
+    models: [{ name: 'フリード3代目', url: '/cars/freed.html' }, { name: 'ステップワゴン6代目', url: '/cars/stepwgn.html' }],
+  },
   'sienta-170-funbase-used-check.html': {
     name: 'シエンタ170系FUNBASEと3列仕様の確認',
     title: `シエンタ170系FUNBASE中古車｜5人乗りと3列の違い | ${SITE_NAME}`,

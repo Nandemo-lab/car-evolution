@@ -444,10 +444,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開候補140 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補145 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,140)
+  assert.equal(urls.length,145)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -548,7 +548,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,140)
+  assert.equal(urls.length,145)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
@@ -636,6 +636,22 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
   }
   assert.ok(registry.filter(row=>row[3]==='VERIFIED').length>=1)
   assert.ok(registry.filter(row=>row[3]==='HOLD').length>=1)
+})
+
+test('新規の視覚比較5ページは既存画像を2点以上使い、画像の限界と一次資料を示し広告を混入しない',()=>{
+  for(const slug of [
+    'n-box-2023-vs-2026', 'voxy90-serena-c28-family-compare',
+    'sienta10-voxy90-size-seats', 'harrier80-rav4-50-use-compare',
+    'freed2024-stepwgn2022-size-seats',
+  ]){
+    const html=readFileSync(new URL(`../dist/${slug}.html`,import.meta.url),'utf8')
+    const visuals=[...html.matchAll(/<img[^>]+src="(\/images\/cars\/[^\"]+)"/g)]
+    assert.ok(visuals.length>=2,slug)
+    assert.ok(visuals.every(match=>existsSync(new URL(`../public${match[1]}`,import.meta.url))),slug)
+    assert.match(html,/実車の型式・年式・グレードの証明ではありません/,slug)
+    assert.match(html,/メーカー公式資料/,slug)
+    assert.doesNotMatch(html,/data-referral="usedCarSearch"/,slug)
+  }
 })
 
 test('比較ページは仕様・寸法の一次資料照合状態を台帳管理する',()=>{
