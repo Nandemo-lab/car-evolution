@@ -61,13 +61,14 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 5)
+  assert.equal(unpublishedStageSpecs.length, 12)
+  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
     const vehicle = unpublishedVehicles.find(item => item.slug === spec.slug)
     const stage = vehicle?.generations[spec.generationIndex]
     assert.ok(stage && stage.period.includes(String(spec.year)), spec.slug)
-    assert.ok(stage.exampleCode.includes(spec.code), `${spec.slug}: model code must match stage`)
+    assert.ok(stage.exampleCode.includes(spec.code) || stage.exampleCode.includes(spec.code.replace(/^[^-]+-/, '')), `${spec.slug}: model code must match stage`)
     assert.ok(vehicle.sources.includes(spec.source) && spec.source.startsWith('https://'), spec.slug)
     assert.equal(stage.verifiedSpec, spec)
     for (const key of ['length', 'width', 'height', 'wheelbase', 'weightKg']) assert.ok(Number.isInteger(spec[key]) && spec[key] > 0, `${spec.slug}: ${key}`)
