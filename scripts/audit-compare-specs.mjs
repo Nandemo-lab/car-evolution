@@ -52,11 +52,16 @@ export function validateExactSpec(spec, generation, label) {
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
     if (spec.sourceColumn !== undefined) {
-      if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
-      const [tablePath, month] = suzukiGradeTables[slug] ?? []
-      if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')
-      const match = /^(\S.*?) \/ (2WD|4WD) \/ ([A-Z0-9-]+)$/.exec(spec.sourceColumn)
-      if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2]) report('sourceColumn grade or drive differs from stated configuration')
+      if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
+        const match = /^(AIR ガソリン|e:HEV AIR) \/ FF \/ (5BA-GT1|6AA-GT5)$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2024年6月 ') || !spec.grade.includes(match[1]) || spec.drive !== 'FF' || spec.code !== match[2]) report('Honda grade table column differs from selected grade')
+      } else {
+        if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
+        const [tablePath, month] = suzukiGradeTables[slug] ?? []
+        if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')
+        const match = /^(\S.*?) \/ (2WD|4WD) \/ ([A-Z0-9-]+)$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2]) report('sourceColumn grade or drive differs from stated configuration')
+      }
     }
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')

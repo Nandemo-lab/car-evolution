@@ -1,7 +1,7 @@
 import { copySafely, shareSafely } from './safe-share.js'
 import './car-page.css'
 import './click-glow.js'
-import { getDiscoveryImage, getDiscoveryStyle, getSlugFromPath, relatedCars } from './discovery.js'
+import { discoveryCardVisualHtml, getDiscoveryImage, getSlugFromPath, relatedCars } from './discovery.js'
 import { trackEvent } from './analytics.js'
 import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { vehicleDecisionHtml } from './affiliate.js'
@@ -310,7 +310,7 @@ function renderNextDiscovery(config) {
       ${cars.map((car) => `
         <a class="discovery-card" href="/cars/${car.slug}.html">
           <span class="discovery-card-photo">
-            <img src="${getDiscoveryImage(car)}" style="${getDiscoveryStyle(car)}" alt="${car.vehicleName}" loading="lazy" decoding="async" />
+            ${discoveryCardVisualHtml(car)}
           </span>
           <span class="discovery-card-meta">
             <span class="discovery-card-maker">${car.maker}</span>
@@ -408,7 +408,16 @@ function renderHero(config) {
   // Use the same art-directed 4:3 image set as TOP/NEXT DISCOVERY so every
   // vehicle page opens with a consistent camera angle, apparent size and
   // wheel baseline. The neutral generation images below remain untouched.
-  heroImage.src = getDiscoveryImage({ ...config, slug: getSlugFromPath() })
+  const image = getDiscoveryImage({ ...config, slug: getSlugFromPath() })
+  if (image) heroImage.src = image
+  else {
+    heroImage.removeAttribute('src')
+    heroImage.hidden = true
+    const hold = document.createElement('span')
+    hold.className = 'image-missing-label is-visible'
+    hold.textContent = '画像照合中・公式写真で確認'
+    heroImage.after(hold)
+  }
   heroImage.alt = config.vehicleName
   document.getElementById('hero-eyebrow').textContent = config.eyebrow
   document.getElementById('hero-title').textContent = config.vehicleName
