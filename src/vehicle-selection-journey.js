@@ -15,6 +15,18 @@ export function addCandidate(keys, key, rows) {
   return [...keys, key]
 }
 
+export function exactComparisonKeys(selection, rows) {
+  if (!Array.isArray(selection) || selection.length !== 2) return []
+  const keys = selection.map(item => `${item?.car?.slug}:${item?.index}:${item?.specId}`)
+  return selectCandidateKeys(keys.join(','), rows).length === 2 ? keys : []
+}
+
+export function routeCandidatesForSpec(key, keys, rows) {
+  if (!rows.some(row => row.key === key)) return []
+  const accepted = selectCandidateKeys((keys || []).join(','), rows)
+  return accepted.includes(key) ? accepted : [key, ...accepted.filter(item => item !== key)].slice(0, MAX_CANDIDATES)
+}
+
 export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {
   const values = new URLSearchParams(comparison)
   const accepted = selectCandidateKeys(keys.join(','), rows)

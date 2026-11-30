@@ -150,7 +150,7 @@ const pages = {
     eyebrow: 'SIDE BY SIDE',
     title: 'Alphard・Vellfireの違い',
     intro: '同じ世代の2台を並べると、フロントマスクが目指す個性の差が見えてきます。',
-    guideNote: 'ここでは、CarVistaが各モデルの代表的な仕様として掲載している画像をもとに、デザイン上の印象を比較しています。',
+    guideNote: '掲載画像は実車写真ではありません。2023年トヨタ公式写真と車種・前面の共通特徴だけ部分照合しています。灯火、ホイール、グレードや駆動方式の細部は公式写真と候補車で確認してください。',
     cars: [alphard, vellfire],
     images: {
       ALPHARD: { standard: '/images/cars/alphard/compare-standard-v3.png', detail: '/images/cars/alphard/compare-front-detail-v4.png' },

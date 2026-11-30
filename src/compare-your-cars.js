@@ -5,9 +5,9 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill } from './verified-vehicle-filter.js'
-import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates } from './vehicle-selection-journey.js'
+import { addCandidate, candidateShareQuery, exactComparisonKeys, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates } from './vehicle-selection-journey.js'
 import { annualFuelComparison } from './vehicle-running-cost.js'
-import { readPlanningState, updatePlanningState } from './vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
@@ -56,8 +56,11 @@ if (form) {
   }
 
   const verifiedRows = verifiedVehicleRows(cars)
+  const initial = parseComparisonQuery(location.search, cars)
   const hasSharedCandidates = new URLSearchParams(location.search).has('candidates')
-  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows) : restoreCandidateList(verifiedRows, local())
+  const exactInitial = exactComparisonKeys(initial, verifiedRows)
+  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows)
+    : exactInitial.length ? exactInitial : readJourneyCandidates(verifiedRows, session()) ?? restoreCandidateList(verifiedRows, local())
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -79,10 +82,27 @@ if (form) {
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   const candidateList = finder.querySelector('[data-candidate-list]')
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
+  planning.section.addEventListener('input', event => {
+    const field = event.target
+    const fuelForm = result.querySelector('[data-fuel-planning]')
+    if (!fuelForm) return
+    if (['distanceKm', 'yenPerLitre'].includes(field.name)) fuelForm.elements[field.name].value = field.value
+    const match = field.name?.match(/^purchaseYen([0-2])$/)
+    if (match) {
+      const key = candidateKeys[Number(match[1])]
+      const selection = selectedVehicles()
+      selection.forEach((item, index) => {
+        if (`${item.car?.slug}:${item.index}:${item.specId}` === key) {
+          fuelForm.elements[index === 0 ? 'leftPriceYen' : 'rightPriceYen'].value = field.value
+        }
+      })
+    }
+  })
   const selectedFilters = () => Object.fromEntries([...filterControls.querySelectorAll('select,input')]
     .map(input => [input.name, input.type === 'checkbox' ? input.checked : input.value]))
   const sharedQuery = selection => candidateShareQuery(candidateKeys, verifiedRows, selectedFilters(), selection ? comparisonQuery(...selection) : '')
   function updateCandidateList() {
+    writeJourneyCandidates(candidateKeys, verifiedRows, session())
     const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
     candidateList.innerHTML = selected.length ? `<ol>${selected.map(item => {
       const links = specJourneyLinks(item.key, verifiedRows)
@@ -181,6 +201,13 @@ if (form) {
   function render(selection, userAction = false) {
     const compared = compareSelection(...selection)
     if (!compared) { result.innerHTML = '<h2>比較結果</h2><p>異なる2台または別の世代を選んでください。</p>'; return }
+    if (userAction) {
+      const exact = exactComparisonKeys(selection, verifiedRows)
+      if (exact.length) {
+        candidateKeys = [...exact, ...candidateKeys.filter(key => !exact.includes(key))].slice(0, 3)
+        renderCandidates()
+      }
+    }
     const row = (label, values) => `<tr><th scope="row">${label}</th>${values.map(value => `<td>${value}</td>`).join('')}</tr>`
     const dimension = (item, key) => item.spec?.[key] != null ? `${item.spec[key].toLocaleString('ja-JP')} mm` : '未確認'
     const numericDifference = (key, unit = 'mm') => {
@@ -233,12 +260,31 @@ if (form) {
     </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
     result.querySelector('[data-fuel-planning]')?.addEventListener('input', event => {
       const field = event.target
-      if (field.value === '' || !field.checkValidity()) return
+      if (field.value === '') {
+        if (['distanceKm', 'yenPerLitre'].includes(field.name)) removePlanningValue(field.name, session())
+        if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
+          const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
+          if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
+        }
+        if (['distanceKm', 'yenPerLitre'].includes(field.name)) planning.section.querySelector(`[data-planning-form] [name="${field.name}"]`).value = ''
+        if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
+        return
+      }
+      if (!field.checkValidity()) {
+        if (['distanceKm', 'yenPerLitre'].includes(field.name)) removePlanningValue(field.name, session())
+        if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
+          const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
+          if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
+        }
+        return
+      }
       if (['distanceKm', 'yenPerLitre'].includes(field.name)) updatePlanningState({ [field.name]: Number(field.value) }, session())
       if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
         const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
         if (verifiedRows.some(row => row.key === key)) updatePlanningState({ purchaseByGrade: { [key]: Number(field.value) } }, session())
       }
+      if (['distanceKm', 'yenPerLitre'].includes(field.name)) planning.section.querySelector(`[data-planning-form] [name="${field.name}"]`).value = field.value
+      if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
     })
     result.querySelector('[data-fuel-planning]')?.addEventListener('submit', event => {
       event.preventDefault()
@@ -277,7 +323,6 @@ if (form) {
     }
     else clearResult()
   })
-  const initial = parseComparisonQuery(location.search, cars)
   if (initial) {
     initial.forEach((item, index) => {
       selectors[index].car.value = item.car.slug

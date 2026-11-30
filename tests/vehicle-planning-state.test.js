@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { saveCandidateList, restoreCandidateList, clearSavedCandidates } from '../src/vehicle-selection-journey.js'
-import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
+import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec } from '../src/vehicle-selection-journey.js'
+import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
 
 const storage = () => {
   const data = new Map()
@@ -58,4 +58,38 @@ test('operating cost assumptions remain grade specific, bounded and session only
     [rows[1].key]: { maintenanceYen: 75000 },
   })
   assert.ok(!JSON.stringify([...store.raw.values()]).includes('secret@example.com'))
+})
+
+test('article comparison selections recover two exact grade candidates without local save', () => {
+  const selection = [
+    { car: { slug: 'noah' }, index: 3, specId: '2022-10141632' },
+    { car: { slug: 'voxy' }, index: 3, specId: '2022-10141626' },
+  ]
+  assert.deepEqual(exactComparisonKeys(selection, rows), rows.slice(0, 2).map(row => row.key))
+  assert.deepEqual(exactComparisonKeys([selection[0], selection[0]], rows), [])
+  assert.deepEqual(exactComparisonKeys([selection[0], { ...selection[1], specId: 'invented' }], rows), [])
+})
+
+test('temporary shortlist survives same-tab parking and checklist routes, but rejects forged grades', () => {
+  const store = storage()
+  assert.equal(readJourneyCandidates(rows, store), null)
+  assert.ok(writeJourneyCandidates([rows[0].key, rows[1].key], rows, store))
+  assert.deepEqual(readJourneyCandidates(rows, store), [rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec(rows[1].key, readJourneyCandidates(rows, store), rows), [rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec(rows[2].key, readJourneyCandidates(rows, store), rows), [rows[2].key, rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec('forged:0:id', [rows[0].key], rows), [])
+  assert.equal(writeJourneyCandidates(['forged:0:id'], rows, store), false)
+  assert.ok(writeJourneyCandidates([], rows, store))
+  assert.deepEqual(readJourneyCandidates(rows, store), [])
+})
+
+test('cleared price, annual cost, or parking value cannot reappear on the next screen', () => {
+  const store = storage()
+  updatePlanningState({ spaceLength: 5400, purchaseByGrade: { [rows[0].key]: 2500123 },
+    costByGrade: { [rows[0].key]: { downPaymentYen: 500123, annualRatePercent: 2.5 } } }, store)
+  assert.ok(removePlanningValue('spaceLength', store))
+  assert.ok(removePlanningValue('purchaseYen', store, rows[0].key))
+  assert.ok(removePlanningValue('annualRatePercent', store, rows[0].key))
+  assert.deepEqual(readPlanningState(store), { costByGrade: { [rows[0].key]: { downPaymentYen: 500123 } } })
+  assert.equal(removePlanningValue('email', store), false)
 })

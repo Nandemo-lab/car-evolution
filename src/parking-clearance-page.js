@@ -3,7 +3,9 @@ import './sienta-10-model-codes.css'
 import './parking-clearance.css'
 import { parkingClearance } from './parking-clearance.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
-import { readPlanningState, updatePlanningState } from './vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, removePlanningValue } from './vehicle-planning-state.js'
+import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
+import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -16,23 +18,45 @@ if (form && result) {
   for (const name of ['spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin']) {
     if (saved[name] != null) form.elements[name].value = saved[name]
     form.elements[name].addEventListener('input', () => {
-      if (form.elements[name].value !== '' && form.elements[name].checkValidity()) {
+      if (form.elements[name].value === '') { removePlanningValue(name, session()); return }
+      if (!form.elements[name].checkValidity()) { removePlanningValue(name, session()); return }
+      if (form.elements[name].value !== '') {
         updatePlanningState({ [name]: Number(form.elements[name].value) }, session())
       }
     })
   }
   const picker = document.querySelector('#parking-verified-spec')
   const source = document.querySelector('#parking-spec-source')
-  const verified = verifiedVehicleRows(cars).filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))
+  const rows = verifiedVehicleRows(cars)
+  const verified = rows.filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))
   for (const row of verified) picker.add(new Option(`${row.car.vehicleName} ${row.spec.grade}`, row.key))
   let chosen = null
+  const next = document.createElement('p')
+  next.setAttribute('data-parking-next', '')
+  result.after(next)
+  function updateNext() {
+    next.replaceChildren()
+    if (!chosen) return
+    const keys = routeCandidatesForSpec(chosen.key, readJourneyCandidates(rows, session()), rows)
+    writeJourneyCandidates(keys, rows, session())
+    const destinations = [
+      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, keys.length > 1 ? 'この候補の総費用を比較' : '候補を追加して総費用を比較'],
+      [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: chosen.key })}`, '見積・ローンの確認'],
+      [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: chosen.key })}`, '同じ年式・グレードの現車チェック'],
+    ]
+    for (const [index, [href, label]] of destinations.entries()) {
+      if (index) next.append(' ／ ')
+      const a = document.createElement('a'); a.href = href; a.textContent = label; next.append(a)
+    }
+  }
   picker.addEventListener('change', () => {
     chosen = verified.find(row => row.key === picker.value) || null
-    if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; return }
+    if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }
     for (const [input, key] of [['carLength', 'length'], ['carWidth', 'width'], ['carHeight', 'height']]) form.elements[input].value = chosen.spec[key]
     source.replaceChildren()
     source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
     const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
+    updateNext()
   })
   const requestedSpec = new URLSearchParams(location.search).get('spec')
   if (verified.some(row => row.key === requestedSpec)) {
@@ -44,6 +68,7 @@ if (form && result) {
     chosen = null
     picker.value = ''
     source.textContent = '外寸を手入力で変更しました。購入する個体のメーカー諸元表と照合してください。'
+    updateNext()
   })
   form.addEventListener('submit', event => {
     event.preventDefault()

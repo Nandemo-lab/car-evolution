@@ -1,6 +1,9 @@
+import { selectCandidateKeys } from './vehicle-selection-journey.js'
+
 // Session-only handoff for visitor-entered planning assumptions. These values
 // are never put in analytics or automatically included in shareable URLs.
 const KEY = 'carvista.buyer-planning.v1'
+const JOURNEY_KEY = 'carvista.buyer-candidates-session.v1'
 const limits = {
   spaceLength: [2000, 15000], spaceWidth: [1200, 10000], limitHeight: [1100, 6000], sideMargin: [0, 1500],
   distanceKm: [1, 100000], yenPerLitre: [1, 1000], purchaseBudgetMan: [0, 10000],
@@ -57,4 +60,32 @@ export function updatePlanningState(patch, storage) {
 
 export function clearPlanningState(storage) {
   try { storage.removeItem(KEY); return true } catch { return false }
+}
+
+export function removePlanningValue(name, storage, key = null) {
+  const state = readPlanningState(storage)
+  if (key == null && Object.hasOwn(limits, name)) delete state[name]
+  else if (gradeKey.test(key || '') && name === 'purchaseYen') {
+    if (state.purchaseByGrade) delete state.purchaseByGrade[key]
+  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent'].includes(name)) {
+    if (state.costByGrade?.[key]) delete state.costByGrade[key][name]
+  } else return false
+  try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
+}
+
+// A temporary route back to exact published grades. Empty is an intentional
+// cleared list; null means this tab has not begun a candidate journey.
+export function readJourneyCandidates(rows, storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(JOURNEY_KEY) || 'null')
+    if (saved?.version !== 1 || !Array.isArray(saved.keys) || saved.keys.some(key => typeof key !== 'string')) return null
+    const accepted = selectCandidateKeys(saved.keys.join(','), rows)
+    return accepted.length === saved.keys.length ? accepted : null
+  } catch { return null }
+}
+
+export function writeJourneyCandidates(keys, rows, storage) {
+  const accepted = selectCandidateKeys((keys || []).join(','), rows)
+  if (accepted.length !== keys.length) return false
+  try { storage.setItem(JOURNEY_KEY, JSON.stringify({ version: 1, keys: accepted })); return true } catch { return false }
 }

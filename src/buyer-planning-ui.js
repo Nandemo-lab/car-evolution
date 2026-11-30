@@ -1,5 +1,5 @@
 import { compareOwnershipCosts } from './ownership-cost.js'
-import { readPlanningState, updatePlanningState, clearPlanningState } from './vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
 
 const yen = value => value.toLocaleString('ja-JP')
 const storage = () => { try { return sessionStorage } catch { return null } }
@@ -60,14 +60,24 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   form.addEventListener('input', event => {
     result.textContent = ''
     const field = event.target
-    if (!field.name || field.value === '' || !field.checkValidity()) return
+    if (!field.name) return
+    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale10Yen)([0-2])$/)
+    const key = match ? candidates()[Number(match[2])]?.key : null
+    if (field.value === '') {
+      if (key) removePlanningValue(match[1], storage(), key)
+      else removePlanningValue(field.name, storage())
+      return
+    }
+    if (!field.checkValidity()) {
+      if (key) removePlanningValue(match[1], storage(), key)
+      else removePlanningValue(field.name, storage())
+      return
+    }
     if (['spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin', 'distanceKm', 'yenPerLitre', 'purchaseBudgetMan'].includes(field.name)) {
       update({ [field.name]: Number(field.value) })
       return
     }
-    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale10Yen)([0-2])$/)
     if (!match) return
-    const key = candidates()[Number(match[2])]?.key
     if (!key) return
     if (match[1] === 'purchaseYen') update({ purchaseByGrade: { [key]: Number(field.value) } })
     else update({ costByGrade: { [key]: { ...(read().costByGrade?.[key] || {}), [match[1]]: Number(field.value) } } })

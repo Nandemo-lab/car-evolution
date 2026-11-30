@@ -2,9 +2,16 @@ import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
 import { compareUsedOffers } from './used-offer-compare.js'
-import { estimateAutoLoan } from './auto-loan-estimate.js'
+import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
 import { compareAutoLoanTerms } from './auto-loan-scenarios.js'
-import { readPlanningState } from './vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
+import { verifiedVehicleRows } from './verified-vehicle-filter.js'
+import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
+
+const modules = import.meta.glob('./cars/*.js', { eager: true })
+const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
+const rows = verifiedVehicleRows(cars)
+const session = () => { try { return sessionStorage } catch { return null } }
 
 const form = document.getElementById('standalone-offer-form')
 const result = document.getElementById('standalone-offer-result')
@@ -25,20 +32,57 @@ const loanForm = document.getElementById('auto-loan-form')
 const loanResult = document.getElementById('auto-loan-result')
 if (loanForm) {
   loanForm.elements.principalMan.required = false
-  const saved = readPlanningState((() => { try { return sessionStorage } catch { return null } })())
-  const selected = new URLSearchParams(location.search).get('spec')
+  const saved = readPlanningState(session())
+  const requested = new URLSearchParams(location.search).get('spec')
+  const selected = rows.some(row => row.key === requested) ? requested : null
   const price = selected && saved.purchaseByGrade?.[selected]
   const budget = saved.purchaseBudgetMan
   const guidance = document.createElement('p')
   guidance.textContent = budget != null ? `比較画面で入力した購入予算の上限：${budget.toLocaleString('ja-JP')}万円。これは見積価格ではありません。` : '支払総額と頭金を入力すると、返済期間ごとの違いも表示できます。'
   loanForm.prepend(guidance)
   const fields = document.createElement('div')
-  fields.innerHTML = `<label>支払総額（万円・期間比較時に入力）<input name="purchaseMan" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal"></label><label>頭金・売却充当額（万円）<input name="downMan" type="number" min="0" max="9999.9" step="0.1" inputmode="decimal"></label>`
+  fields.innerHTML = `<label>支払総額（万円・期間比較時に入力、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label>`
   loanForm.insertBefore(fields, loanForm.querySelector('button'))
   if (price != null) loanForm.elements.purchaseMan.value = price / 10000
+  const cost = selected && saved.costByGrade?.[selected]
+  if (cost?.downPaymentYen != null) loanForm.elements.downMan.value = cost.downPaymentYen / 10000
+  if (cost?.annualRatePercent != null) loanForm.elements.annualRatePercent.value = cost.annualRatePercent
   const terms = document.createElement('div'); terms.id = 'auto-loan-terms'; terms.setAttribute('role', 'status'); terms.setAttribute('aria-live', 'polite')
   loanResult.after(terms)
-  loanForm.addEventListener('input', () => { terms.textContent = '' })
+  const syncLoanMode = () => { loanForm.elements.principalMan.disabled = Boolean(loanForm.elements.purchaseMan.value || loanForm.elements.downMan.value) }
+  syncLoanMode()
+  loanForm.addEventListener('input', () => { terms.textContent = ''; syncLoanMode() })
+  loanForm.addEventListener('input', event => {
+    if (!selected) return
+    const field = event.target
+    const name = { purchaseMan: 'purchaseYen', downMan: 'downPaymentYen', annualRatePercent: 'annualRatePercent' }[field.name]
+    if (!name) return
+    if (field.value === '') { removePlanningValue(name, session(), selected); return }
+    if (!field.checkValidity()) { removePlanningValue(name, session(), selected); return }
+    if (field.name === 'annualRatePercent') {
+      updatePlanningState({ costByGrade: { [selected]: { ...(readPlanningState(session()).costByGrade?.[selected] || {}), annualRatePercent: Number(field.value) } } }, session())
+    } else {
+      const yen = Math.round(Number(field.value) * 10000)
+      if (Math.abs(Number(field.value) * 10000 - yen) > 1e-6) return
+      if (field.name === 'purchaseMan') updatePlanningState({ purchaseByGrade: { [selected]: yen } }, session())
+      else updatePlanningState({ costByGrade: { [selected]: { ...(readPlanningState(session()).costByGrade?.[selected] || {}), downPaymentYen: yen } } }, session())
+    }
+  })
+  if (selected) {
+    const keys = routeCandidatesForSpec(selected, readJourneyCandidates(rows, session()), rows)
+    writeJourneyCandidates(keys, rows, session())
+    const links = document.createElement('p')
+    links.setAttribute('data-offer-next', '')
+    for (const [index, [href, label]] of [
+      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, '同じ候補の総費用へ'],
+      [`/parking-clearance.html?${new URLSearchParams({ spec: selected })}`, '駐車枠を確認'],
+      [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: selected })}`, '同じ仕様の現車チェック'],
+    ].entries()) {
+      if (index) links.append(' ／ ')
+      const a = document.createElement('a'); a.href = href; a.textContent = label; links.append(a)
+    }
+    terms.after(links)
+  }
 }
 loanForm?.addEventListener('input', () => { loanResult.textContent = '' })
 loanForm?.addEventListener('submit', event => {
@@ -47,8 +91,8 @@ loanForm?.addEventListener('submit', event => {
     const values = Object.fromEntries(new FormData(loanForm).entries())
     const hasTerms = values.purchaseMan !== '' || values.downMan !== ''
     const comparison = hasTerms ? compareAutoLoanTerms(values) : null
-    if (comparison) loanForm.elements.principalMan.value = comparison.principalMan
-    const estimate = estimateAutoLoan({ ...values, principalMan: comparison?.principalMan ?? values.principalMan })
+    const estimate = comparison ? estimateAutoLoanYen({ principalYen: comparison.principalYen,
+      annualRatePercent: values.annualRatePercent, months: values.months }) : estimateAutoLoan(values)
     const yen = value => value.toLocaleString('ja-JP')
     const schedule = estimate.months === 1 ? `1回の返済は約${yen(estimate.finalPayment)}円。`
       : `初回から${estimate.months - 1}回は約${yen(estimate.regularPayment)}円、最終回は約${yen(estimate.finalPayment)}円。`
@@ -57,6 +101,6 @@ loanForm?.addEventListener('submit', event => {
       .map(item => `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円`)
       .join('／')
   } catch {
-    loanResult.textContent = '借入額、または支払総額と頭金を0.1万円単位で入力してください。年利0〜30%、返済回数1〜180か月です。'
+    loanResult.textContent = '借入額は0.1万円単位、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。'
   }
 })

@@ -16,7 +16,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 5)
+  assert.equal(result.statuses.PARTIAL, 17)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
   assert.equal(result.statuses.UNVERIFIED, 120)
@@ -34,6 +34,9 @@ test('mismatched artwork cannot be used by a published data module or article', 
   ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['n-box-2023-vs-2026.html', `<img src="${bad}">`]]), [
     `mismatched image referenced in n-box-2023-vs-2026.html: ${bad}`,
+  ])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['cars/n-box.html', 'const image = prefix + "gen3-2026.webp"']]), [
+    `mismatched image referenced in cars/n-box.html: ${bad}`,
   ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/cars/n-box/gen3-2023.webp'"]]), [])
 })

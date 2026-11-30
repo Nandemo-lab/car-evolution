@@ -242,6 +242,13 @@ try {
         await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
         const fuel = await page.locator('[data-fuel-result]').innerText()
+        const fuelToOwnership = await page.locator('[data-planning-form] [name="distanceKm"]').inputValue() === '12000'
+        await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
+        await page.locator('[data-planning-form] [name="distanceKm"]').fill('13000')
+        const ownershipToFuel = await page.locator('[data-fuel-planning] [name="distanceKm"]').inputValue() === '13000'
+        await page.goto(base + '/choose-two-vehicles.html?left=noah%3A3&leftGrade=2022-10141632&right=noah%3A3&rightGrade=2022-10141633', { waitUntil: 'networkidle' })
+        const exactArticlePair = await page.locator('[data-candidate-list] li').count() === 2 &&
+          await page.locator('[data-planning-form] [name="purchaseYen0"]').count() === 1
         await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
         await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
         await page.locator('[data-planning-form] [name="spaceLength"]').fill('5800')
@@ -249,7 +256,7 @@ try {
         await page.locator('[data-planning-form] [name="distanceKm"]').fill('12000')
         await page.locator('[data-planning-form] [name="purchaseBudgetMan"]').fill('350')
         for (const index of [0, 1]) {
-          for (const [field, amount] of Object.entries({ purchaseYen: '3000000', downPaymentYen: '1000000', annualRatePercent: '2', taxYen: '35000', insuranceYen: '65000',
+          for (const [field, amount] of Object.entries({ purchaseYen: index === 0 ? '3000123' : '3000000', downPaymentYen: index === 0 ? '1000123' : '1000000', annualRatePercent: '2', taxYen: '35000', insuranceYen: '65000',
             maintenanceYen: '70000', resale3Yen: '1800000', resale5Yen: '1300000', resale10Yen: '300000' })) {
             await page.locator(`[data-planning-form] [name="${field}${index}"]`).fill(amount)
           }
@@ -262,21 +269,35 @@ try {
         await page.goto(base + '/parking-clearance.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
         const parkingInherited = await page.locator('[name="spaceLength"]').inputValue() === '5800' &&
           await page.locator('[name="spaceWidth"]').inputValue() === '2600'
-        await page.goto(base + '/used-car-estimate-compare.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const backToCosts = await page.locator('[data-parking-next] a').first().getAttribute('href')
+        await page.goto(base + backToCosts, { waitUntil: 'networkidle' })
+        const candidatesRetained = await page.locator('[data-candidate-list] li').count() === 2 &&
+          await page.locator('[data-planning-form] [name="purchaseYen0"]').inputValue() === '3000123'
+        await page.goto(base + '/parking-clearance.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const checklistRoute = await page.locator('[data-parking-next] a').nth(2).getAttribute('href')
+        await page.goto(base + checklistRoute, { waitUntil: 'networkidle' })
+        const exactChecklist = await page.locator('#check-grade').inputValue() === 'noah:3:2022-10141632' &&
+          (await page.locator('[data-checklist-next] a').first().getAttribute('href')).includes('candidates=')
+        const offerRoute = await page.locator('[data-checklist-next] a').last().getAttribute('href')
+        await page.goto(base + offerRoute, { waitUntil: 'networkidle' })
         const budgetInherited = (await page.locator('#auto-loan-form').innerText()).includes('350万円') &&
-          await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === '300'
-        await page.locator('#auto-loan-form [name="downMan"]').fill('100')
-        await page.locator('#auto-loan-form [name="annualRatePercent"]').fill('2')
+          await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === '300.0123' &&
+          await page.locator('#auto-loan-form [name="downMan"]').inputValue() === '100.0123' &&
+          await page.locator('#auto-loan-form [name="annualRatePercent"]').inputValue() === '2'
         await page.locator('#auto-loan-form [name="months"]').fill('60')
         await page.locator('#auto-loan-form button').click()
         const termComparison = await page.locator('#auto-loan-terms').innerText()
-        await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
+        const finalRoute = await page.locator('[data-offer-next] a').first().getAttribute('href')
+        await page.goto(base + finalRoute, { waitUntil: 'networkidle' })
+        const finalCandidates = await page.locator('[data-candidate-list] li').count() === 2
         return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
           fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年') &&
           ownership.includes('3年') && ownership.includes('10年') && ownership.includes('借入利息') && savedKeys === 2 && sharedNoInputs &&
-          parkingInherited && budgetInherited && termComparison.includes('3年') && termComparison.includes('10年'),
+          fuelToOwnership && ownershipToFuel && exactArticlePair && parkingInherited && candidatesRetained && exactChecklist && budgetInherited && finalCandidates &&
+          termComparison.includes('3年') && termComparison.includes('10年'),
           candidateCount, restored, parkingSelected, checklistSelected, compared, fuel,
-          ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, parkingInherited, budgetInherited,
+          ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, fuelToOwnership, ownershipToFuel, exactArticlePair, parkingInherited,
+          candidatesRetained, exactChecklist, budgetInherited, finalCandidates,
           termComparison: termComparison.slice(0, 180) }
       })() : null
       const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {
