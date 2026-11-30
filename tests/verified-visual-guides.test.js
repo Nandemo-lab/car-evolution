@@ -21,3 +21,21 @@ test('new exterior decision guides use only individually verified art and offici
     }
   }
 })
+
+test('visual captions explain the relevant cue beside each verified image', () => {
+  const established = [
+    'hustler-2014-vs-2026-exterior', 'move-2014-vs-2025-sliding-door',
+    'n-box-jf1-used-check', 'kicks-p15-vs-p16-exterior',
+    'forester-sl-premium-vs-sport-powertrain',
+  ]
+  for (const slug of [...verifiedVisualGuides.map(item => item.slug), ...established]) {
+    const html = readFileSync(new URL(`../${slug}.html`, import.meta.url), 'utf8')
+    const captions = [...html.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)]
+      .filter(match => match[1].includes('対応するメーカー公式資料'))
+    assert.ok(captions.length >= 1, slug)
+    for (const caption of captions) {
+      assert.match(caption[1], /見る箇所：.{20,}/, slug)
+      assert.match(caption[1], /<a href="https:\/\//, slug)
+    }
+  }
+})
