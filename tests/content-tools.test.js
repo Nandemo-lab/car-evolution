@@ -11,7 +11,7 @@ import { withFaceliftEnhancement } from '../src/facelift-enhancements.js'
 import { resolveReferences } from '../src/official-sources.js'
 import { homeCatalog, homeCarsHtml } from '../src/home-cars-html.js'
 import { assignAnnotationLanes } from '../src/annotation-layout.js'
-import { topCardVisualAudit, getDiscoveryImage } from '../src/discovery.js'
+import { topCardVisualAudit, discoveryCardVisualHtml, getDiscoveryImage } from '../src/discovery.js'
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
 import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
@@ -132,6 +132,17 @@ test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直�
     const file=new URL(`../public${image}`,import.meta.url)
     assert.ok(existsSync(file),image)
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
+  }
+})
+test('VOXY画像保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
+  const voxy = cars.find(car => car.slug === 'voxy')
+  assert.equal(getDiscoveryImage(voxy), null)
+  assert.match(discoveryCardVisualHtml(voxy), /画像照合中.*公式写真で確認/)
+  for (const car of cars) {
+    const html = discoveryCardVisualHtml(car)
+    assert.doesNotMatch(html, /src="(?:null|undefined)"/)
+    if (getDiscoveryImage(car)) assert.match(html, /<img\b[^>]*src="\/images\//)
+    else assert.doesNotMatch(html, /<img\b/)
   }
 })
 test('TOPはライセンス同梱のローカル書体を読み込む', () => {

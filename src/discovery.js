@@ -83,3 +83,10 @@ export function getDiscoveryStyle(car) {
   const scale = car.topCardScale || topCardPresentation[car.slug] || 1
   return `--top-card-scale:${scale}`
 }
+
+export function discoveryCardVisualHtml(car) {
+  const image = getDiscoveryImage(car)
+  return image
+    ? `<img src="${image}" style="${getDiscoveryStyle(car)}" alt="${car.vehicleName}" loading="lazy" decoding="async" />`
+    : '<span class="timeline-thumb-placeholder"><b>画像照合中</b><small>公式写真で確認</small></span>'
+}
