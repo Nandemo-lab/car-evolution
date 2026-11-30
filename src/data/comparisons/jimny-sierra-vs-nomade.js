@@ -46,6 +46,7 @@ export default {
     { title: '納期と中古価格は都度確認', text: '発表時の受注状況や中古相場は変わります。記事掲載時の価格だけで判断せず、見積日、登録時期、保証継承、用品費をそろえて比較します。' }
   ],
   links: [
+    { title: '軽ジムニーJB64とシエラJB74', text: '2018年発売時の軽・小型区分、車幅と費用を確認。', href: '/jimny-jb64-vs-sierra-jb74-2018.html', image: '/images/cars/jimny/jb74w-2018-jc-v1.jpg' },
     { title: 'デリカミニの新旧比較', text: '軽スーパーハイト系の4WD選びも確認。', href: '/delica-mini-b3-vs-ba.html', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' },
     { title: 'RAV4 50系・60系の違い', text: 'より大きなSUVの世代差を見る。', href: '/rav4-50-vs-60.html', image: '/images/cars/rav4/axan64-2025-hev-z.webp' }
   ],

@@ -27,6 +27,8 @@ const featured = new Set([
   'delica-d5-2019-urban-gear-vs-standard',
   'tanto-2022-funcross-vs-custom',
   'spacia-mk94-gear-vs-custom',
+  'spacia-mk94-hybrid-g-vs-x-2023',
+  'jimny-jb64-vs-sierra-jb74-2018',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
