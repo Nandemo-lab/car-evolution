@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { estimateAutoLoan } from '../src/auto-loan-estimate.js'
+import { estimateAutoLoan, estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
 
 test('zero interest distributes the principal and adjusts the final yen', () => {
   assert.deepEqual(estimateAutoLoan({ principalMan: '1', annualRatePercent: '0', months: '3' }), {
@@ -23,4 +23,11 @@ test('unset amounts, excessive terms and negative rates cannot become zero', () 
     { annualRatePercent: '' }, { annualRatePercent: '-0.1' },
     { months: '0' }, { months: '181' }, { months: '60.5' },
   ]) assert.throws(() => estimateAutoLoan({ ...valid, ...broken }), RangeError)
+})
+
+test('exact-yen principal is paid once including a small non-thousand-yen balance', () => {
+  const loan = estimateAutoLoanYen({ principalYen: 2000123, annualRatePercent: 2.5, months: 36 })
+  assert.equal(loan.total - loan.interest, 2000123)
+  assert.ok(loan.interest > 0 && loan.finalPayment > 0)
+  assert.throws(() => estimateAutoLoanYen({ principalYen: 0, annualRatePercent: 2.5, months: 36 }))
 })

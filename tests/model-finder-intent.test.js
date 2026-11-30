@@ -48,6 +48,16 @@ test('2車種と登録年の検索は、切替年から世代を推測せず両�
   assert.equal(findModelDestinations(cars, '架空車 シエンタ 2024年').some(item => item.kind === '任意比較'), false)
 })
 
+test('2車種の異なる世代をそれぞれ明示した検索だけ両側を固定する', () => {
+  const result = findModelDestinations(cars, 'ノア 80系 ヴォクシー 90系')
+  assert.equal(result.length, 1)
+  const url = new URL(result[0].href, 'https://carvista.jp')
+  assert.deepEqual([url.searchParams.get('left'), url.searchParams.get('right')], ['noah:2', 'voxy:3'])
+  assert.ok(findModelDestinations(cars, 'ノア 100系 ヴォクシー 90系').every(item => !item.href.includes('left=noah%3A')),
+    '存在しない100系を比較条件として固定しない')
+  assert.equal(findModelDestinations(cars, '架空車 80系 ヴォクシー 90系').some(item => item.kind === '任意比較'), false)
+})
+
 test('公式個別諸元にあるグレード名だけを指定世代へ結び付ける', () => {
   assert.ok(findModels(cars, 'VOXY 2022 S-Z').some(item => item.car.slug === 'voxy' && item.generation.title === '90系'))
   assert.ok(findModels(cars, 'VOXY S-Z').every(item => item.generation.title === '90系'))

@@ -8,6 +8,12 @@ const catalogCars = {
   yaris: ['YARIS', 'VITZ'],
   'corolla-cross': ['COROLLA_CROSS'],
 }
+const suzukiGradeTables = {
+  hustler: ['hustler/206.pdf', '2020年1月'],
+  spacia: ['palette/215.pdf', '2023年11月'],
+  solio: ['wagonrsolio/207.pdf', '2020年12月'],
+  'wagon-r-smile': ['wagonr/77.pdf', '2021年8月'],
+}
 
 // The UI may omit an unverified field. A populated field must describe one
 // explicit catalog grade, not a whole generation or a mix of specifications.
@@ -45,6 +51,13 @@ export function validateExactSpec(spec, generation, label) {
       const month = (spec.grade ?? '').match(/^(\d{4})年(\d{1,2})月/)
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
+    if (spec.sourceColumn !== undefined) {
+      if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
+      const [tablePath, month] = suzukiGradeTables[slug] ?? []
+      if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')
+      const match = /^(\S.*?) \/ (2WD|4WD) \/ ([A-Z0-9-]+)$/.exec(spec.sourceColumn)
+      if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2]) report('sourceColumn grade or drive differs from stated configuration')
+    }
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')
   if (spec.drive !== undefined && !['FF', '2WD', '4WD', 'AWD', 'E-Four'].includes(spec.drive)) report('unknown drive designation')
@@ -75,8 +88,9 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.source}`
       if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated source-grade configuration`)
       fingerprints.add(fingerprint)
-      if (sourceUrls.has(spec.source)) errors.push(`${label}: manufacturer grade URL reused`)
-      sourceUrls.add(spec.source)
+      const sourceKey = spec.sourceColumn ? `${spec.source}#${spec.sourceColumn}` : spec.source
+      if (sourceUrls.has(sourceKey)) errors.push(`${label}: manufacturer grade source column reused`)
+      sourceUrls.add(sourceKey)
       const other = selection === generations[0] ? generations[1] : generations[0]
       if (!compareSelection({ ...selection, specId: spec.id }, other)?.[0]?.spec) errors.push(`${label}: comparison unavailable`)
     }

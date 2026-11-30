@@ -197,14 +197,17 @@ try {
         await page.locator('#swap-comparison').click()
         const swapped = await page.locator('#custom-compare-result').innerText()
         const swappedUrl = await page.locator('#share-comparison').getAttribute('href')
+        const shared = new URLSearchParams(url)
+        const reversed = new URLSearchParams(swappedUrl)
         return { passed: before.includes('4,695 mm') && before.includes('4,260 mm') && after.includes('4,695 mm') &&
-          await page.locator('[name="rightGeneration"]').inputValue() === '3' && url === '?left=voxy%3A3&right=sienta%3A2' &&
-          await page.locator('[name="leftCar"]').inputValue() === 'sienta' && swapped.includes('右が435 mm') &&
-          swappedUrl === '?left=sienta%3A2&right=voxy%3A3',
+          await page.locator('[name="rightGeneration"]').inputValue() === '3' && shared.get('left') === 'voxy:3' && shared.get('right') === 'sienta:2' &&
+          shared.get('candidates')?.split(',').length === 2 && await page.locator('[name="leftCar"]').inputValue() === 'sienta' && swapped.includes('右が435 mm') &&
+          reversed.get('left') === 'sienta:2' && reversed.get('right') === 'voxy:3' && reversed.get('candidates')?.split(',').length === 2,
           sharedUrl: url, restored: after.includes('4,260 mm'), swappedUrl }
       })() : null
       const verifiedFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
-        await page.locator('details.comparison-notebook:has(.vehicle-filter-controls) summary').click()
+        const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
+        if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
         const candidates = await page.locator('[data-verified-candidates] button[data-verified-key]').count()
         await page.locator('[data-verified-candidates] button[data-verified-side="0"]').first().click()
@@ -212,9 +215,16 @@ try {
         return { passed: candidates > 0 && Boolean(selected), candidates, selected }
       })() : null
       const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        // The comparison probe above can leave two candidates in this tab.
+        // Start this separate journey from the UI's explicit empty shortlist.
+        const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
+        if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
+        await page.locator('[data-clear-candidates]').click()
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
-        await page.locator('[data-verified-candidates] button[data-verified-add]').nth(0).click()
-        await page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])').first().click()
+        const addable = page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])')
+        if (await addable.count() < 2) throw new Error('Expected at least two verified seven-seat grades after clearing the shortlist')
+        await addable.first().click()
+        await addable.first().click()
         const share = await page.locator('[data-share-candidates]').getAttribute('href')
         const candidateCount = await page.locator('[data-candidate-list] li').count()
         const parking = await page.locator('[data-candidate-list] a[href^="/parking-clearance.html?spec="]').first().getAttribute('href')
@@ -242,9 +252,63 @@ try {
         await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
         const fuel = await page.locator('[data-fuel-result]').innerText()
+        const fuelToOwnership = await page.locator('[data-planning-form] [name="distanceKm"]').inputValue() === '12000'
+        await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
+        await page.locator('[data-planning-form] [name="distanceKm"]').fill('13000')
+        const ownershipToFuel = await page.locator('[data-fuel-planning] [name="distanceKm"]').inputValue() === '13000'
+        await page.goto(base + '/choose-two-vehicles.html?left=noah%3A3&leftGrade=2022-10141632&right=noah%3A3&rightGrade=2022-10141633', { waitUntil: 'networkidle' })
+        const exactArticlePair = await page.locator('[data-candidate-list] li').count() === 2 &&
+          await page.locator('[data-planning-form] [name="purchaseYen0"]').count() === 1
+        await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
+        await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
+        await page.locator('[data-planning-form] [name="spaceLength"]').fill('5800')
+        await page.locator('[data-planning-form] [name="spaceWidth"]').fill('2600')
+        await page.locator('[data-planning-form] [name="distanceKm"]').fill('12000')
+        await page.locator('[data-planning-form] [name="purchaseBudgetMan"]').fill('350')
+        for (const index of [0, 1]) {
+          for (const [field, amount] of Object.entries({ purchaseYen: index === 0 ? '3000123' : '3000000', downPaymentYen: index === 0 ? '1000123' : '1000000', annualRatePercent: '2', taxYen: '35000', insuranceYen: '65000',
+            maintenanceYen: '70000', resale3Yen: '1800000', resale5Yen: '1300000', resale10Yen: '300000' })) {
+            await page.locator(`[data-planning-form] [name="${field}${index}"]`).fill(amount)
+          }
+        }
+        await page.locator('[data-planning-form] button[type="submit"]').click()
+        const ownership = await page.locator('[data-planning-result]').innerText()
+        await page.locator('[data-save-candidates]').click()
+        const savedKeys = await page.evaluate(() => JSON.parse(localStorage.getItem('carvista.verified-candidates.v1') || 'null')?.keys?.length)
+        const sharedNoInputs = !(await page.locator('[data-share-candidates]').getAttribute('href')).includes('purchaseBudgetMan')
+        await page.goto(base + '/parking-clearance.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const parkingInherited = await page.locator('[name="spaceLength"]').inputValue() === '5800' &&
+          await page.locator('[name="spaceWidth"]').inputValue() === '2600'
+        const backToCosts = await page.locator('[data-parking-next] a').first().getAttribute('href')
+        await page.goto(base + backToCosts, { waitUntil: 'networkidle' })
+        const candidatesRetained = await page.locator('[data-candidate-list] li').count() === 2 &&
+          await page.locator('[data-planning-form] [name="purchaseYen0"]').inputValue() === '3000123'
+        await page.goto(base + '/parking-clearance.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const checklistRoute = await page.locator('[data-parking-next] a').nth(2).getAttribute('href')
+        await page.goto(base + checklistRoute, { waitUntil: 'networkidle' })
+        const exactChecklist = await page.locator('#check-grade').inputValue() === 'noah:3:2022-10141632' &&
+          (await page.locator('[data-checklist-next] a').first().getAttribute('href')).includes('candidates=')
+        const offerRoute = await page.locator('[data-checklist-next] a').last().getAttribute('href')
+        await page.goto(base + offerRoute, { waitUntil: 'networkidle' })
+        const budgetInherited = (await page.locator('#auto-loan-form').innerText()).includes('350万円') &&
+          await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === '300.0123' &&
+          await page.locator('#auto-loan-form [name="downMan"]').inputValue() === '100.0123' &&
+          await page.locator('#auto-loan-form [name="annualRatePercent"]').inputValue() === '2'
+        await page.locator('#auto-loan-form [name="months"]').fill('60')
+        await page.locator('#auto-loan-form button').click()
+        const termComparison = await page.locator('#auto-loan-terms').innerText()
+        const finalRoute = await page.locator('[data-offer-next] a').first().getAttribute('href')
+        await page.goto(base + finalRoute, { waitUntil: 'networkidle' })
+        const finalCandidates = await page.locator('[data-candidate-list] li').count() === 2
         return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
-          fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年'),
-          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel }
+          fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年') &&
+          ownership.includes('3年') && ownership.includes('10年') && ownership.includes('借入利息') && savedKeys === 2 && sharedNoInputs &&
+          fuelToOwnership && ownershipToFuel && exactArticlePair && parkingInherited && candidatesRetained && exactChecklist && budgetInherited && finalCandidates &&
+          termComparison.includes('3年') && termComparison.includes('10年'),
+          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel,
+          ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, fuelToOwnership, ownershipToFuel, exactArticlePair, parkingInherited,
+          candidatesRetained, exactChecklist, budgetInherited, finalCandidates,
+          termComparison: termComparison.slice(0, 180) }
       })() : null
       const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {
         const picker = page.locator('#parking-verified-spec')

@@ -30,3 +30,13 @@ export function pathForLocalLink(from, href) {
     return url.pathname
   } catch { return null }
 }
+
+export function staticFragmentFailure(targetHtml, href) {
+  const encoded = href.includes('#') ? href.slice(href.indexOf('#') + 1) : ''
+  if (!encoded) return null
+  let fragment
+  try { fragment = decodeURIComponent(encoded) }
+  catch { return { type: 'target-anchor-invalid', fragment: encoded } }
+  const ids = new Set([...targetHtml.matchAll(/\sid=["']([^"']+)["']/g)].map(match => match[1]))
+  return ids.has(fragment) ? null : { type: 'target-anchor-missing', fragment }
+}

@@ -1,8 +1,12 @@
 import { writeFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { practicalGuides, practicalSteps, cars } from '../src/data/practical-guides.js'
+import { practicalVerification } from '../src/data/practical-verification.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+// Earlier editorial additions were placed directly in generated HTML. Preserve
+// their worked examples and parking links when regenerating the pages.
+const addenda = JSON.parse(readFileSync(new URL('../src/data/practical-addenda.json', import.meta.url), 'utf8'))
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`
 const section = (heading, body) => `<section><h2>${escape(heading)}</h2><p>${escape(body)}</p></section>`
@@ -22,6 +26,7 @@ for (const item of practicalGuides) {
   if (!first || !second || first === second) throw new Error(`Invalid vehicle pair: ${item.slug}`)
   if (!item.visual) throw new Error(`Missing image comparison: ${item.slug}`)
   if (practicalSteps[item.slug]?.length !== 3) throw new Error(`Missing decision steps: ${item.slug}`)
+  if (!practicalVerification[item.slug]) throw new Error(`Missing scenario verification: ${item.slug}`)
   const image = car => `<figure class="guide-visual"><img src="${escape(car.image)}" alt="${escape(car.name)}を題材にした比較用制作画像" loading="lazy" decoding="async" width="1600" height="900"><figcaption>${escape(car.name)}を題材にした制作画像です。年式・型式・グレード・装備や寸法比の証明には使用できません。</figcaption></figure>`
   const html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
@@ -32,9 +37,11 @@ for (const item of practicalGuides) {
 ${section('公式資料で確かめられる範囲', item.fact)}
 ${section('現車で同じ条件を試す', item.exercise)}
 ${section('間違えやすい条件', item.pitfall)}
+${section('購入前にもう一度試すこと', practicalVerification[item.slug])}
 <section><h2>候補を絞る順番</h2><ol class="steps">${practicalSteps[item.slug].map(step => `<li>${escape(step)}</li>`).join('')}</ol><p>中古車は同じ車名でも仕様と状態が異なります。候補の個体について整備記録、修復歴、保証範囲と追加費用を販売店に確認してください。</p></section>
 <section><h2>車種と比較機能</h2><div class="guide-actions">${link(first.url, `${first.name}の歴代モデル`)}${link(second.url, `${second.name}の歴代モデル`)}${link('/choose-two-vehicles.html', '世代と仕様を選んで比較')}${link('/parking-clearance.html', '車体と駐車枠の寸法差を確認')}${link('/used-car-condition-checklist.html', '中古車の現車確認へ')}</div><p>関連する判断：${item.related.map(url => link(url, titleFor(url))).join(' ／ ')}</p></section>
-<section><h2>メーカー公式資料</h2><ul class="sources"><li>${link(first.source, first.sourceName)}</li><li>${link(second.source, second.sourceName)}</li></ul><p>リンク先は記載された発売・改良時点の資料です。ここで記した現車確認の手順は編集部の提案であり、メーカーによる特定の購入判断や積載・駐車の保証ではありません。購入車の装備は該当年次の公式諸元と実車を優先してください。</p></section>
+<section><h2>メーカー公式資料</h2><ul class="sources"><li>${link(first.source, first.sourceName)}</li><li>${link(second.source, second.sourceName)}</li>${(item.additionalSources || []).map(source => `<li>${link(source.url, source.label)}</li>`).join('')}</ul><p>リンク先は記載された発売・改良時点の資料です。ここで記した現車確認の手順は編集部の提案であり、メーカーによる特定の購入判断や積載・駐車の保証ではありません。購入車の装備は該当年次の公式諸元と実車を優先してください。</p></section>
+${addenda[item.slug] || ''}
 <footer class="guide-footer">${link('/about.html', '運営情報')}${link('/editorial-policy.html', '画像・編集方針')}${link('/contact.html', '訂正依頼')}</footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
   writeFileSync(new URL(`${item.slug}.html`, `file://${root}`), html)

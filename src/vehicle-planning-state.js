@@ -1,0 +1,91 @@
+import { selectCandidateKeys } from './vehicle-selection-journey.js'
+
+// Session-only handoff for visitor-entered planning assumptions. These values
+// are never put in analytics or automatically included in shareable URLs.
+const KEY = 'carvista.buyer-planning.v1'
+const JOURNEY_KEY = 'carvista.buyer-candidates-session.v1'
+const limits = {
+  spaceLength: [2000, 15000], spaceWidth: [1200, 10000], limitHeight: [1100, 6000], sideMargin: [0, 1500],
+  distanceKm: [1, 100000], yenPerLitre: [1, 1000], purchaseBudgetMan: [0, 10000],
+}
+const gradeKey = /^[a-z0-9-]+:\d+:[a-z0-9-]+$/
+const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale10Yen']
+
+export function cleanPlanningState(source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return {}
+  const state = {}
+  for (const [key, [min, max]] of Object.entries(limits)) {
+    const value = source[key]
+    if (value === '' || value == null || typeof value === 'boolean') continue
+    const number = Number(value)
+    if (Number.isFinite(number) && number >= min && number <= max) state[key] = number
+  }
+  const prices = source.purchaseByGrade
+  if (prices && typeof prices === 'object' && !Array.isArray(prices)) {
+    const valid = Object.entries(prices).filter(([key, value]) => gradeKey.test(key) &&
+      Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 100000000).slice(0, 3)
+    if (valid.length) state.purchaseByGrade = Object.fromEntries(valid.map(([key, value]) => [key, Number(value)]))
+  }
+  if (source.costByGrade && typeof source.costByGrade === 'object' && !Array.isArray(source.costByGrade)) {
+    const costs = Object.entries(source.costByGrade).filter(([key]) => gradeKey.test(key)).slice(0, 3).map(([key, value]) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return [key, {}]
+      const accepted = Object.fromEntries(costFields.filter(field => value[field] !== '' && value[field] != null &&
+        Number.isInteger(Number(value[field])) && Number(value[field]) >= 0 && Number(value[field]) <= 100000000)
+        .map(field => [field, Number(value[field])]))
+      if (value.annualRatePercent !== '' && value.annualRatePercent != null &&
+          Number.isFinite(Number(value.annualRatePercent)) && Number(value.annualRatePercent) >= 0 && Number(value.annualRatePercent) <= 30) {
+        accepted.annualRatePercent = Number(value.annualRatePercent)
+      }
+      return [key, accepted]
+    }).filter(([, value]) => Object.keys(value).length)
+    if (costs.length) state.costByGrade = Object.fromEntries(costs)
+  }
+  return state
+}
+
+export function readPlanningState(storage) {
+  try {
+    const parsed = JSON.parse(storage.getItem(KEY) || 'null')
+    return parsed?.version === 1 ? cleanPlanningState(parsed.values) : {}
+  } catch { return {} }
+}
+
+export function updatePlanningState(patch, storage) {
+  const before = readPlanningState(storage)
+  const next = cleanPlanningState({ ...before, ...patch,
+    purchaseByGrade: { ...(before.purchaseByGrade || {}), ...(patch.purchaseByGrade || {}) },
+    costByGrade: { ...(before.costByGrade || {}), ...(patch.costByGrade || {}) } })
+  try { storage.setItem(KEY, JSON.stringify({ version: 1, values: next })); return true } catch { return false }
+}
+
+export function clearPlanningState(storage) {
+  try { storage.removeItem(KEY); return true } catch { return false }
+}
+
+export function removePlanningValue(name, storage, key = null) {
+  const state = readPlanningState(storage)
+  if (key == null && Object.hasOwn(limits, name)) delete state[name]
+  else if (gradeKey.test(key || '') && name === 'purchaseYen') {
+    if (state.purchaseByGrade) delete state.purchaseByGrade[key]
+  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent'].includes(name)) {
+    if (state.costByGrade?.[key]) delete state.costByGrade[key][name]
+  } else return false
+  try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
+}
+
+// A temporary route back to exact published grades. Empty is an intentional
+// cleared list; null means this tab has not begun a candidate journey.
+export function readJourneyCandidates(rows, storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(JOURNEY_KEY) || 'null')
+    if (saved?.version !== 1 || !Array.isArray(saved.keys) || saved.keys.some(key => typeof key !== 'string')) return null
+    const accepted = selectCandidateKeys(saved.keys.join(','), rows)
+    return accepted.length === saved.keys.length ? accepted : null
+  } catch { return null }
+}
+
+export function writeJourneyCandidates(keys, rows, storage) {
+  const accepted = selectCandidateKeys((keys || []).join(','), rows)
+  if (accepted.length !== keys.length) return false
+  try { storage.setItem(JOURNEY_KEY, JSON.stringify({ version: 1, keys: accepted })); return true } catch { return false }
+}

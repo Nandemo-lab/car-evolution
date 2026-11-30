@@ -9,7 +9,9 @@ const known = new Set(['VERIFIED', 'PARTIAL', 'MISMATCH', 'HOLD', 'UNVERIFIED', 
 export function auditMismatchSourceReferences(registry, sources) {
   const mismatches = new Set(registry.slice(1).filter(row => row[3] === 'MISMATCH').map(row => row[0]))
   return sources.flatMap(([file, content]) => [...mismatches]
-    .filter(path => content.includes(`'${path}'`) || content.includes(`"${path}"`))
+    // The filename also catches a path assembled from a directory and basename.
+    // These sources are restricted to publishable code and HTML, excluding the registry itself.
+    .filter(path => content.includes(path.split('/').at(-1)))
     .map(path => `mismatched image referenced in ${file}: ${path}`))
 }
 
@@ -84,10 +86,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   result.errors.push(...auditMismatchSourceReferences(registry, [
     ['vite.config.js', readFileSync(resolve(root, 'vite.config.js'), 'utf8')],
     ...sourceFiles(resolve(root, 'src'), 'src/'),
+    ...readdirSync(root).filter(name => name.endsWith('.html')).map(name => [name, readFileSync(resolve(root, name), 'utf8')]),
+    ...readdirSync(resolve(root, 'cars')).filter(name => name.endsWith('.html')).map(name => [`cars/${name}`, readFileSync(resolve(root, 'cars', name), 'utf8')]),
   ]))
   if (process.argv[2] === '--inventory' && process.argv[3]) {
     writeFileSync(resolve(process.argv[3]), 'path\treview_state\tnote\n' + result.unregistered.map(path =>
-      `${path}\tUNREGISTERED\t既存357画像の保全対象。外観仕様照合または非車両画像の対象外判定を個別に行う。`).join('\n') + '\n')
+      `${path}\tUNREGISTERED\t既存357画像の保全対象。外観仕様照合または非車両画像の対象外判定を個別に行う。`).join('\n') + (result.unregistered.length ? '\n' : ''))
   }
   console.log(JSON.stringify({ approved: result.approved, registered: result.registered, unregistered: result.unregistered.length, statuses: result.statuses, errors: result.errors }, null, 2))
   if (result.errors.length) process.exitCode = 1

@@ -39,7 +39,7 @@ test('seating filter includes only verified exact catalog grades', () => {
     for (const candidate of candidates) {
       assert.equal(candidate.spec.seats, count)
       assert.match(candidate.spec.grade, /(?:19|20)\d\d年\d{1,2}月/)
-      assert.match(candidate.spec.source, /^https:\/\/toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)/)
+      assert.match(candidate.spec.source, /^https:\/\/(?:toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)|www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/)/)
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
   }

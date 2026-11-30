@@ -16,12 +16,12 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 5)
-  assert.equal(result.registered, 241)
-  assert.equal(result.unregistered.length, 116)
-  assert.equal(result.statuses.UNVERIFIED, 4)
+  assert.equal(result.statuses.PARTIAL, 17)
+  assert.equal(result.registered, 357)
+  assert.equal(result.unregistered.length, 0)
+  assert.equal(result.statuses.UNVERIFIED, 120)
   assert.equal(result.statuses.MISMATCH, 1)
-  assert.ok(result.unregistered.includes('/images/cars/voxy/gen1-2001.png'))
+  assert.ok(inputs().registry.some(row => row[0] === '/images/cars/voxy/gen1-2001.png' && row[3] === 'UNVERIFIED'))
   const history = inputs().history.slice(1)
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
 })
@@ -32,6 +32,12 @@ test('mismatched artwork cannot be used by a published data module or article', 
   assert.deepEqual(auditMismatchSourceReferences(registry, [['src/cars/example.js', `image: '${bad}'`]]), [
     `mismatched image referenced in src/cars/example.js: ${bad}`,
   ])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['n-box-2023-vs-2026.html', `<img src="${bad}">`]]), [
+    `mismatched image referenced in n-box-2023-vs-2026.html: ${bad}`,
+  ])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['cars/n-box.html', 'const image = prefix + "gen3-2026.webp"']]), [
+    `mismatched image referenced in cars/n-box.html: ${bad}`,
+  ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/cars/n-box/gen3-2023.webp'"]]), [])
 })
 
@@ -39,7 +45,7 @@ test('human review rows retain an individual source, visible cue and unresolved 
   const byPath = new Map(inputs().registry.slice(1).map(row => [row[0], row]))
   const worklist = read('../docs/product/vehicle-image-review-worklist.tsv').slice(1)
   const reviewed = worklist.filter(row => row[10] !== '未実施')
-  assert.ok(reviewed.length >= 30)
+  assert.ok(reviewed.length >= 104)
   for (const row of reviewed) {
     const [path, , , , year, source, scope, visual, result, reason, date] = row
     assert.ok(byPath.has(path), path)

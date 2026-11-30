@@ -61,14 +61,19 @@ function withinOneEdit(a, b) {
   return edits + Number(i < a.length || j < b.length) <= 1
 }
 
-function searchTokens(car, generation) {
+function searchTokens(car, generation, specs = []) {
+  const knownCodes = [generation.code, ...(generation.comparisonCodes || []), ...specs.map(spec => spec.code)]
+    .filter(Boolean).map(normalizeModelQuery)
   return [
     car.maker,
     car.vehicleName,
-    ...(car.aliases || []),
+    ...(car.aliases || []).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
+      knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
     japaneseNames[car.slug],
     generation.title,
     generation.code,
+    ...(generation.comparisonCodes || []),
+    ...specs.map(spec => spec.code),
     generation.era,
   ]
     .filter(Boolean)
@@ -78,7 +83,7 @@ function searchTokens(car, generation) {
 }
 
 function tokenMatches(term, tokens) {
-  if (tokens.some(token => token.includes(term))) return true
+  if (tokens.some(token => token === term || (term.length >= 3 && token.includes(term)))) return true
   // A one-character mistake in a chassis code can identify another model.
   // Tolerate typos in names only; never turn an unverified code into a hit.
   return !/\d/.test(term) && term.length >= 4 && tokens.some(token => token.length >= 4 && !/\d/.test(token) && withinOneEdit(term, token))
@@ -118,6 +123,28 @@ function sameCarGenerationComparison(cars, terms) {
   }
 }
 
+function namedGenerationPair(cars, terms) {
+  if (terms.length !== 4) return null
+  const resolve = (name, generationName) => {
+    const candidates = cars.filter(car => [car.vehicleName, car.slug, ...(car.aliases || []),
+      ...(japaneseNames[car.slug] || '').split(/\s+/)]
+      .some(alias => alias && normalizeModelQuery(alias) === name))
+    if (candidates.length !== 1) return null
+    const car = candidates[0]
+    const matches = car.generations.map((generation, index) => ({ generation, index }))
+      .filter(({ generation }) => [generation.title, generation.era].some(value => normalizeModelQuery(value) === generationName))
+    return matches.length === 1 ? { car, ...matches[0] } : null
+  }
+  const left = resolve(terms[0], terms[1])
+  const right = resolve(terms[2], terms[3])
+  if (!left || !right || left.car.slug === right.car.slug) return null
+  return {
+    href: `/choose-two-vehicles.html?${new URLSearchParams({ left: `${left.car.slug}:${left.index}`, right: `${right.car.slug}:${right.index}` })}`,
+    label: `${left.car.vehicleName} ${left.generation.title}と${right.car.vehicleName} ${right.generation.title}を比較`,
+    meta: '両車の指定世代を画像・確認済み仕様で比較', kind: '任意比較',
+  }
+}
+
 function guideBelongsToCar(guide, car) {
   const haystack = normalizeModelQuery([
     guide.href,
@@ -150,15 +177,29 @@ export function findModels(cars, query) {
   const terms = queryTerms(query).filter(term => !intentWords.has(term))
   if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
   return cars.flatMap(car => car.generations.filter((g, index) => {
-    const tokens = searchTokens(car, g)
+    const specs = availableComparisonSpecs(car.slug, index)
+    const tokens = searchTokens(car, g, specs)
     // Grade names are searchable only when an exact manufacturer catalog row
     // belongs to this published generation. A trim name alone cannot identify
     // a vehicle and never creates a guessed grade for another model year.
-    const gradeTokens = availableComparisonSpecs(car.slug, index)
+    const gradeTokens = specs
       .flatMap(spec => String(spec.grade).split(/[\s/／・,、]+/))
       .map(normalizeModelQuery).filter(token => token.length >= 2)
     const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
     if (!identity) return false
+    const year = terms.map(term => /^(?:19|20)\d{2}年?$/.test(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
+    if (year) {
+      // A grade or individual catalog code added later in this same generation
+      // cannot identify a vehicle registered before its documented release.
+      const gradeTerms = terms.filter(term => gradeTokens.includes(term) && !tokenMatches(term, tokens))
+      if (gradeTerms.length && !specs.some(spec => Number(spec.grade.slice(0, 4)) === year &&
+        gradeTerms.every(term => String(spec.grade).split(/[\s/／・,、]+/).map(normalizeModelQuery).includes(term)))) return false
+      const exactCodeTerms = terms.filter(term => /[a-z]/.test(term) && /\d/.test(term) &&
+        specs.some(spec => [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term)))
+      if (exactCodeTerms.some(term => !specs.some(spec =>
+        [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term) &&
+        Number(spec.grade.slice(0, 4)) <= year))) return false
+    }
     return terms.every(term => /^(?:19|20)\d{2}年?$/.test(term)
       ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
       : tokenMatches(term, tokens) || gradeTokens.includes(term))
@@ -166,6 +207,8 @@ export function findModels(cars, query) {
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
+  const exactPair = namedGenerationPair(cars, queryTerms(query).filter(term => !['比較', 'vs', 'と'].includes(term)))
+  if (exactPair) return [exactPair].slice(0, limit)
   const normalized = normalizeModelQuery(query)
   const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
     ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))
@@ -218,7 +261,7 @@ export function findModelDestinations(cars, query, limit = 8) {
   // Do not fill the limited results with unrelated guides for that car.
   const specificTerms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/)
     .map(normalizeModelQuery)
-    .filter(term => (/[a-z]/.test(term) && /\d/.test(term) && term.length >= 3) || /^\d{2,3}系$/.test(term))
+    .filter(term => (/[a-z]/.test(term) && /\d/.test(term) && term.length >= 2) || /^\d{2,3}系$/.test(term))
   const codeTerms = String(query).normalize('NFKC').split(/\s+/).map(normalizeModelQuery)
     .filter(term => /\d/.test(term) && term.length >= 2)
   const results = []

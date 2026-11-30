@@ -11,7 +11,21 @@ export function estimateAutoLoan({ principalMan, annualRatePercent, months }) {
       !Number.isInteger(count) || count < 1 || count > 180) {
     throw new RangeError('借入額、年利、回数を指定範囲で入力してください')
   }
-  const yen = Math.round(principal * 10000)
+  return estimateAutoLoanYen({ principalYen: Math.round(principal * 10000), annualRatePercent: rate, months: count })
+}
+
+// Same rounding rule as the existing loan calculator, with exact yen principal
+// for a visitor's actual total price less the visitor's down payment.
+export function estimateAutoLoanYen({ principalYen, annualRatePercent, months }) {
+  if ([principalYen, annualRatePercent, months].some(value => value === '' || value == null) ||
+      !Number.isInteger(Number(principalYen)) || Number(principalYen) < 1 || Number(principalYen) > 100000000 ||
+      !Number.isFinite(Number(annualRatePercent)) || Number(annualRatePercent) < 0 || Number(annualRatePercent) > 30 ||
+      !Number.isInteger(Number(months)) || Number(months) < 1 || Number(months) > 180) {
+    throw new RangeError('借入元金・年利・返済月数を確認してください')
+  }
+  const yen = Number(principalYen)
+  const rate = Number(annualRatePercent)
+  const count = Number(months)
   const monthlyRate = rate / 1200
   const regularPayment = Math.round(monthlyRate === 0 ? yen / count :
     yen * monthlyRate / (1 - Math.pow(1 + monthlyRate, -count)))

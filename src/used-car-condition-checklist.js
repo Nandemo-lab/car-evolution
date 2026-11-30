@@ -3,6 +3,8 @@ import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
 import './used-car-condition-checklist.css'
 import { verifiedVehicleRows, checkedVehicleQuestions } from './verified-vehicle-filter.js'
+import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
+import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 
 const form = document.querySelector('.purchase-checklist form')
 if (form) {
@@ -16,6 +18,7 @@ if (form) {
   const carInput = box.querySelector('#check-car')
   const gradeInput = box.querySelector('#check-grade')
   const items = box.querySelector('#check-model-items')
+  const session = () => { try { return sessionStorage } catch { return null } }
   for (const car of cars.filter(car => rows.some(row => row.car.slug === car.slug))) carInput.add(new Option(`${car.brand || car.maker} ${car.vehicleName}`, car.slug))
   carInput.addEventListener('change', () => {
     gradeInput.replaceChildren(new Option('対象年式・グレードを選ぶ', ''))
@@ -42,6 +45,21 @@ if (form) {
     }
     fieldset.append(source)
     items.append(fieldset)
+    const keys = routeCandidatesForSpec(row.key, readJourneyCandidates(rows, session()), rows)
+    writeJourneyCandidates(keys, rows, session())
+    const next = document.createElement('p')
+    next.setAttribute('data-checklist-next', '')
+    const targets = [
+      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, '同じ候補の総費用へ'],
+      ...(['length', 'width', 'height'].every(name => Number.isInteger(row.spec[name]))
+        ? [[`/parking-clearance.html?${new URLSearchParams({ spec: row.key })}`, '同じ仕様で駐車枠を確認']] : []),
+      [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: row.key })}`, '見積・ローンを確認'],
+    ]
+    for (const [index, [href, text]] of targets.entries()) {
+      if (index) next.append(' ／ ')
+      const a = document.createElement('a'); a.href = href; a.textContent = text; next.append(a)
+    }
+    items.append(next)
   })
   const requestedSpec = new URLSearchParams(location.search).get('spec')
   const selectedRow = rows.find(row => row.key === requestedSpec)

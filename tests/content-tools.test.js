@@ -724,7 +724,7 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
   assert.ok(registry.filter(row=>row[3]==='HOLD').length>=1)
 })
 
-test('新規の視覚比較5ページは既存画像を2点以上使い、画像の限界と一次資料を示し広告を混入しない',()=>{
+test('視覚比較は照合不能な画像を除外し、制作画像の限界と一次資料を示す',()=>{
   for(const slug of [
     'n-box-2023-vs-2026', 'voxy90-serena-c28-family-compare',
     'sienta10-voxy90-size-seats', 'harrier80-rav4-50-use-compare',
@@ -732,7 +732,12 @@ test('新規の視覚比較5ページは既存画像を2点以上使い、画像
   ]){
     const html=readFileSync(new URL(`../dist/${slug}.html`,import.meta.url),'utf8')
     const visuals=[...html.matchAll(/<img[^>]+src="(\/images\/cars\/[^\"]+)"/g)]
-    assert.ok(visuals.length>=2,slug)
+    if(slug==='n-box-2023-vs-2026'){
+      assert.equal(visuals.length,1,'mismatched 2026 artwork must stay removed')
+      assert.match(html,/Honda公式の2026年N-BOX正面・側面・後面写真/,slug)
+      assert.match(html,/global\.honda\/jp\/news\/2026\/4260716-n-box\/image_download\.html/)
+      assert.doesNotMatch(html,/src="\/images\/cars\/n-box\/gen3-2026\.webp"/)
+    } else assert.ok(visuals.length>=2,slug)
     assert.ok(visuals.every(match=>existsSync(new URL(`../public${match[1]}`,import.meta.url))),slug)
     assert.match(html,/実車の型式・年式・グレードの証明ではありません/,slug)
     assert.match(html,/メーカー公式資料/,slug)

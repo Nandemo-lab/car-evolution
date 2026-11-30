@@ -1,0 +1,95 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec } from '../src/vehicle-selection-journey.js'
+import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
+
+const storage = () => {
+  const data = new Map()
+  return { setItem: (key, value) => data.set(key, value), getItem: key => data.get(key) ?? null,
+    removeItem: key => data.delete(key), raw: data }
+}
+const rows = [{ key: 'noah:3:2022-10141632' }, { key: 'voxy:3:2022-10141626' }, { key: 'sienta:2:2022-10144761' }]
+
+test('local candidate save is explicit, limited to three published grades and clearable', () => {
+  const store = storage()
+  assert.deepEqual(restoreCandidateList(rows, store), [])
+  assert.equal(saveCandidateList([rows[0].key, rows[1].key], rows, store), true)
+  assert.deepEqual(restoreCandidateList(rows, store), [rows[0].key, rows[1].key])
+  assert.ok(!store.getItem('carvista.verified-candidates.v1').includes('price'))
+  assert.equal(clearSavedCandidates(store), true)
+  assert.deepEqual(restoreCandidateList(rows, store), [])
+  assert.equal(saveCandidateList(['invented:0:grade'], rows, store), false)
+})
+
+test('saved candidate data cannot load unknown, duplicate or excessive grade keys', () => {
+  const store = storage()
+  for (const keys of [[rows[0].key, rows[0].key], [...rows.map(row => row.key), rows[0].key], ['noah:3:invented']]) {
+    store.setItem('carvista.verified-candidates.v1', JSON.stringify({ version: 1, keys }))
+    assert.deepEqual(restoreCandidateList(rows, store), [])
+  }
+})
+
+test('session planning state accepts only bounded numeric assumptions and at most three grade prices', () => {
+  assert.deepEqual(cleanPlanningState({ spaceLength: '5200', spaceWidth: 2500, distanceKm: '12000', yenPerLitre: '170',
+    purchaseBudgetMan: 350, email: 'person@example.com',
+    purchaseByGrade: { [rows[0].key]: 3500000, 'bad<script>': 100, [rows[1].key]: -1 } }),
+  { spaceLength: 5200, spaceWidth: 2500, distanceKm: 12000, yenPerLitre: 170, purchaseBudgetMan: 350,
+    purchaseByGrade: { [rows[0].key]: 3500000 } })
+  assert.deepEqual(cleanPlanningState({ distanceKm: 0, spaceLength: 100000, purchaseBudgetMan: Infinity }), {})
+})
+
+test('session state handoff merges parking and fuel inputs without an external request', () => {
+  const store = storage()
+  assert.equal(updatePlanningState({ spaceLength: 5200, spaceWidth: 2500 }, store), true)
+  assert.equal(updatePlanningState({ distanceKm: 12000, purchaseByGrade: { [rows[0].key]: 3000000 } }, store), true)
+  assert.deepEqual(readPlanningState(store), { spaceLength: 5200, spaceWidth: 2500, distanceKm: 12000,
+    purchaseByGrade: { [rows[0].key]: 3000000 } })
+  assert.equal(clearPlanningState(store), true)
+  assert.deepEqual(readPlanningState(store), {})
+})
+
+test('operating cost assumptions remain grade specific, bounded and session only', () => {
+  const store = storage()
+  updatePlanningState({ costByGrade: { [rows[0].key]: { taxYen: 30500, insuranceYen: 60000, downPaymentYen: 800000,
+    annualRatePercent: 2.45, email: 'secret@example.com', resale3Yen: -1 } } }, store)
+  updatePlanningState({ costByGrade: { [rows[1].key]: { maintenanceYen: 75000 } }, purchaseBudgetMan: 300 }, store)
+  assert.deepEqual(readPlanningState(store).costByGrade, {
+    [rows[0].key]: { downPaymentYen: 800000, taxYen: 30500, insuranceYen: 60000, annualRatePercent: 2.45 },
+    [rows[1].key]: { maintenanceYen: 75000 },
+  })
+  assert.ok(!JSON.stringify([...store.raw.values()]).includes('secret@example.com'))
+})
+
+test('article comparison selections recover two exact grade candidates without local save', () => {
+  const selection = [
+    { car: { slug: 'noah' }, index: 3, specId: '2022-10141632' },
+    { car: { slug: 'voxy' }, index: 3, specId: '2022-10141626' },
+  ]
+  assert.deepEqual(exactComparisonKeys(selection, rows), rows.slice(0, 2).map(row => row.key))
+  assert.deepEqual(exactComparisonKeys([selection[0], selection[0]], rows), [])
+  assert.deepEqual(exactComparisonKeys([selection[0], { ...selection[1], specId: 'invented' }], rows), [])
+})
+
+test('temporary shortlist survives same-tab parking and checklist routes, but rejects forged grades', () => {
+  const store = storage()
+  assert.equal(readJourneyCandidates(rows, store), null)
+  assert.ok(writeJourneyCandidates([rows[0].key, rows[1].key], rows, store))
+  assert.deepEqual(readJourneyCandidates(rows, store), [rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec(rows[1].key, readJourneyCandidates(rows, store), rows), [rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec(rows[2].key, readJourneyCandidates(rows, store), rows), [rows[2].key, rows[0].key, rows[1].key])
+  assert.deepEqual(routeCandidatesForSpec('forged:0:id', [rows[0].key], rows), [])
+  assert.equal(writeJourneyCandidates(['forged:0:id'], rows, store), false)
+  assert.ok(writeJourneyCandidates([], rows, store))
+  assert.deepEqual(readJourneyCandidates(rows, store), [])
+})
+
+test('cleared price, annual cost, or parking value cannot reappear on the next screen', () => {
+  const store = storage()
+  updatePlanningState({ spaceLength: 5400, purchaseByGrade: { [rows[0].key]: 2500123 },
+    costByGrade: { [rows[0].key]: { downPaymentYen: 500123, annualRatePercent: 2.5 } } }, store)
+  assert.ok(removePlanningValue('spaceLength', store))
+  assert.ok(removePlanningValue('purchaseYen', store, rows[0].key))
+  assert.ok(removePlanningValue('annualRatePercent', store, rows[0].key))
+  assert.deepEqual(readPlanningState(store), { costByGrade: { [rows[0].key]: { downPaymentYen: 500123 } } })
+  assert.equal(removePlanningValue('email', store), false)
+})

@@ -1,8 +1,11 @@
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readFileSync } from 'node:fs'
 import { powertrainGuides } from '../src/data/powertrain-guides.js'
+import { powertrainUseCases } from '../src/data/powertrain-use-cases.js'
 
 const htmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = ({ url, label }) => `<a href="${htmlEscape(url)}">${htmlEscape(label)}</a>`
+// Older editorial worked examples and follow-up links must survive rendering.
+const addenda = JSON.parse(readFileSync(new URL('../src/data/powertrain-addenda.json', import.meta.url), 'utf8'))
 
 for (const guide of powertrainGuides) {
   if (!/^[a-z0-9-]+$/.test(guide.slug) || guide.rows.length < 4 || guide.sources.length < 1) throw new Error(`Invalid article: ${guide.slug}`)
@@ -15,10 +18,10 @@ for (const guide of powertrainGuides) {
 <section><h2>同じ車種でも比較条件を固定する</h2><figure class="guide-visual"><img src="${htmlEscape(guide.image)}" width="1600" height="900" loading="lazy" decoding="async" alt="${htmlEscape(guide.imageAlt)}"><figcaption>既存の比較用制作画像です。対象の年式・型式・グレード・動力方式、装備、寸法を証明する写真ではありません。</figcaption></figure><p>${htmlEscape(guide.caution)}</p><p>外観の灯火・エンブレム・ホイールはメーカーの該当年次・グレードの公式写真と購入車両を並べて照合してください。制作画像の見かけの寸法比は実測値と異なります。</p></section>
 <section><h2>公式資料で条件を分ける</h2><div class="table-scroll"><table><thead><tr><th scope="col">確認項目</th><th scope="col">${htmlEscape(guide.left)}</th><th scope="col">${htmlEscape(guide.right)}</th></tr></thead><tbody>${table}</tbody></table></div><p>表内の数値は記載した発売期・型式・グレードに限ります。空欄の仕様を推測せず、年次と駆動方式の異なる車両へ流用しないでください。</p></section>
 <section><h2>購入前に判断する条件</h2><p>${htmlEscape(guide.decision)}</p></section>
-<section><h2>販売車で同じように試す</h2><p>${htmlEscape(guide.action)}</p></section>
-<section><h2>次に見るページ</h2><div class="guide-actions">${guide.models.map(model => link({ url: model.url, label: `${model.name}の歴代を見る` })).join('')}${guide.related.map(link).join('')}${link({ url: '/used-car-estimate-compare.html', label: '諸費用込みの見積もりを比較' })}</div></section>
-<section><h2>メーカー公式資料</h2><ul class="sources">${guide.sources.map(source => `<li>${link(source)}</li>`).join('')}</ul><p>発売資料と個別諸元は掲載時点を示す資料です。中古車や後年の改良車は車検証と対象年次のメーカー資料で確認してください。</p></section>
-<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${addenda[guide.slug]?.beforeAction ? `${addenda[guide.slug].beforeAction}\n` : ''}<section><h2>販売車で同じように試す</h2><p>${htmlEscape(guide.action)}</p></section>
+${powertrainUseCases[guide.slug] ? `<section><h2>${htmlEscape(powertrainUseCases[guide.slug].topic)}</h2><div class="table-scroll"><table><thead><tr><th scope="col">使用条件</th><th scope="col">確認すること</th></tr></thead><tbody><tr><th scope="row">条件A</th><td>${htmlEscape(powertrainUseCases[guide.slug].a)}</td></tr><tr><th scope="row">条件B</th><td>${htmlEscape(powertrainUseCases[guide.slug].b)}</td></tr></tbody></table></div><p>${htmlEscape(powertrainUseCases[guide.slug].decision)}</p></section>\n` : ''}<section><h2>次に見るページ</h2><div class="guide-actions">${guide.models.map(model => link({ url: model.url, label: `${model.name}の歴代を見る` })).join('')}${guide.related.map(link).join('')}${link({ url: '/used-car-estimate-compare.html', label: '諸費用込みの見積もりを比較' })}</div></section>
+<section><h2>メーカー公式資料</h2><ul class="sources">${guide.sources.map((source, index) => `${index === guide.sources.length - 1 ? addenda[guide.slug]?.sourcesBeforeLast || '' : ''}<li>${link(source)}</li>`).join('')}${addenda[guide.slug]?.sourcesExtra || ''}</ul><p>発売資料と個別諸元は掲載時点を示す資料です。中古車や後年の改良車は車検証と対象年次のメーカー資料で確認してください。</p></section>
+${addenda[guide.slug]?.afterSources ? `${addenda[guide.slug].afterSources}\n` : ''}<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer>${addenda[guide.slug]?.afterFooter || ''}</main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
   writeFileSync(new URL(`../${guide.slug}.html`, import.meta.url), html)
 }
