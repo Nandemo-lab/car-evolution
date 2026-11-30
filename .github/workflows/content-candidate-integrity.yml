@@ -2,7 +2,7 @@ name: Content candidate integrity
 on:
   pull_request:
     branches:
-      - codex/content-affiliate-audit-20261129
+      - feature/model-search-after-content
   workflow_dispatch:
 permissions:
   contents: read
