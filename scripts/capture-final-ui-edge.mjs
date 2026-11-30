@@ -3,7 +3,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
-const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+const edge = process.env.BROWSER_EXECUTABLE||process.env.BROWSER_PATH||(process.platform==='win32'?'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe':'/usr/bin/chromium')
 const port = 9335
 const beforeBase = process.env.BEFORE_BASE_URL || 'https://carvista.jp'
 const afterBase = process.env.AFTER_BASE_URL || 'http://127.0.0.1:4173'
