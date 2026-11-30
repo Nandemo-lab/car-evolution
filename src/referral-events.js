@@ -6,6 +6,7 @@ export function referralClickDetails(wrapper, clickTarget, pagePath) {
       !['valuation', 'usedCarSearch'].includes(wrapper.dataset.referral) ||
       !/^[a-z0-9_-]{1,40}$/.test(wrapper.dataset.partner ?? '') ||
       !/^(?:replacement-decision|purchase-decision|guide)$/.test(wrapper.dataset.placement ?? '') ||
+      !/^(?:car-before-back-home|comparison-before-more|guide-decision)$/.test(wrapper.dataset.slot ?? '') ||
       !/^\/[a-z0-9/-]*\.html$/.test(pagePath ?? '')) return null
   // A related link accidentally placed in the ad wrapper is not a partner
   // click. Validate the actual supplied A8 anchor and its companion pixel.
@@ -21,6 +22,7 @@ export function referralClickDetails(wrapper, clickTarget, pagePath) {
   }
   return {
     name: wrapper.dataset.referral === 'valuation' ? 'click_vehicle_valuation' : 'click_used_car_search',
-    parameters: { partner: wrapper.dataset.partner, page_path: pagePath, placement: wrapper.dataset.placement },
+    parameters: { partner: wrapper.dataset.partner, page_path: pagePath, placement: wrapper.dataset.placement,
+      placement_slot: wrapper.dataset.slot },
   }
 }
