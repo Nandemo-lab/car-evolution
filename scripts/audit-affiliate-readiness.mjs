@@ -16,6 +16,7 @@ for (const path of carPages) {
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
   if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from renderer`)
   if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
+  if (!html.includes('data-slot="car-before-back-home"')) errors.push(`${path}: position event dimension missing`)
   if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
     errors.push(`${path}: pre-ad cost comparison route missing`)
   }
@@ -25,6 +26,7 @@ for (const path of comparisonPages) {
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
   if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from built HTML`)
   if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
+  if (!html.includes('data-slot="comparison-before-more"')) errors.push(`${path}: position event dimension missing`)
   if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
     errors.push(`${path}: pre-ad cost comparison route missing`)
   }
@@ -76,6 +78,7 @@ for (const path of builtPages) {
 const eventSources = await Promise.all(['src/car-page.js', 'src/comparison-page.js', 'src/referral-events.js', 'src/purchase-referral.js'].map(path => readFile(path, 'utf8')))
 if (eventSources.slice(0, 2).some(source => !source.includes('referralClickDetails') || !source.includes('data-referral')) ||
     !eventSources[2].includes('click_vehicle_valuation') || !eventSources[2].includes('click_used_car_search') ||
+    !eventSources[2].includes('placement_slot') ||
     !eventSources[3].includes('referralClickDetails')) {
   errors.push('Referral click event handler or page/partner/placement dimensions missing')
 }

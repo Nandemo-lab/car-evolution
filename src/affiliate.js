@@ -134,7 +134,8 @@ function approvedLink(destination, linkText, key, pagePath) {
     const creative = destination.creativeHtml
     if (!isAuthenticA8Creative(creative)) return ''
     const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
-    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}">${creative}</div>`
+    const slot = key === 'usedCarSearch' ? 'guide-decision' : pagePath?.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'
+    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${creative}</div>`
   }
   let url
   try { url = new URL(destination.url) } catch { return '' }

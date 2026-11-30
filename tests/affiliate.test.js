@@ -40,6 +40,7 @@ test('an approved A8 creative is shown once only on a purchase-intent page, with
     assert.match(html, /data-referral="usedCarSearch"/)
     assert.match(html, /data-partner="a8_idom_stock_inquiry_04_0916"/)
     assert.match(html, /data-placement="purchase-decision"/)
+    assert.match(html, /data-slot="guide-decision"/)
     assert.match(html, /PR・広告/)
     assert.doesNotMatch(html, /data-referral="valuation"/)
   }
@@ -56,6 +57,7 @@ test('A8 creatives stay byte-for-byte intact and cannot use synthetic text links
   assert.ok(html.includes(creative))
   assert.match(html, /data-referral="valuation"/)
   assert.match(html, /data-placement="replacement-decision"/)
+  assert.match(html, /data-slot="car-before-back-home"/)
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, creativeHtml: undefined, url: 'https://px.a8.net/' } }, { pagePath: '/cars/noah.html' }), '')
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, enabled: false } }, { pagePath: '/cars/noah.html' }), '')
 })
@@ -65,6 +67,7 @@ test('only selected replacement pages can show the approved valuation creative',
     creativeHtml: '<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">カーネクスト</a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=fixture" alt="">' }
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /カーネクスト/)
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /<details open data-vehicle-intent="valuation">/)
+  assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /data-slot="comparison-before-more"/)
   assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/prius-30-vs-50.html' }), '')
   assert.equal(vehicleDecisionHtml(), '') // A missing page path must never show the creative.
   for (const pagePath of pendingValuationPages) {
@@ -102,10 +105,10 @@ test('A8 creative must keep its supplied link and impression pixel together', ()
 test('referral event only measures a clicked ad anchor and keeps approved dimensions', () => {
   const anchor = { href: 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', closest: () => anchor }
   const pixel = { src: 'https://www19.a8.net/0.gif?a8mat=4BGVY4+36WOJ6+32YG+HYFLU' }
-  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision' },
+  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision', slot: 'car-before-back-home' },
     contains: item => item === anchor, querySelector: () => pixel }
   assert.deepEqual(referralClickDetails(wrapper, anchor, '/cars/noah.html'), {
-    name: 'click_vehicle_valuation', parameters: { partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision' },
+    name: 'click_vehicle_valuation', parameters: { partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision', placement_slot: 'car-before-back-home' },
   })
   assert.equal(referralClickDetails(wrapper, { closest: () => null }, '/cars/noah.html'), null)
   assert.equal(referralClickDetails(wrapper, { closest: () => ({}) }, '/cars/noah.html'), null)
@@ -114,6 +117,7 @@ test('referral event only measures a clicked ad anchor and keeps approved dimens
   const unrelated = { href: 'https://carvista.jp/used-car.html', closest: () => unrelated }
   assert.equal(referralClickDetails({ ...wrapper, contains: () => true }, unrelated, '/cars/noah.html'), null)
   assert.equal(referralClickDetails({ ...wrapper, querySelector: () => ({ src: 'https://www19.a8.net/0.gif?a8mat=OTHER' }) }, anchor, '/cars/noah.html'), null)
+  assert.equal(referralClickDetails({ ...wrapper, dataset: { ...wrapper.dataset, slot: 'invented' } }, anchor, '/cars/noah.html'), null)
   const stock = { ...wrapper, dataset: { referral: 'usedCarSearch', partner: 'a8_idom_stock_inquiry_04_0916', placement: 'purchase-decision' } }
   assert.equal(referralClickDetails({ ...stock, contains: () => true }, unrelated, '/voxy-80-used-check.html'), null)
 })
