@@ -28,3 +28,11 @@ test('twenty-three older guides gain vehicle-specific safety checks and a static
     assert.ok(html.includes(fact), file)
   }
 })
+
+test('2021 Yaris cruise control keeps the engine and transmission limits from Toyota', () => {
+  const guide = safetyDecisionGuides.find(item => item.slug === 'yaris-2020-2021-2024-safety')
+  const html = renderSafetyGuide(guide)
+  assert.ok(html.includes('ハイブリッド車とガソリン1.5L・CVT車'), 'eligible configurations')
+  assert.ok(html.includes('停止保持機能はない'), 'cruise limitation')
+  assert.ok(html.includes('1.0LやMTへ一般化せず'), 'ineligible configurations')
+})

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { checkLiveHealth } from '../scripts/check-live-health.mjs'
+import { checkLiveHealth, dailySample, healthIncidentBody } from '../scripts/check-live-health.mjs'
 
 const page = path => `<!doctype html><link rel="canonical" href="https://carvista.jp${path}"><h1>CarVista</h1>`
 const sitemap = '<urlset><url><loc>https://carvista.jp/</loc></url></urlset>'
@@ -36,4 +36,43 @@ test('noindex is detected regardless of meta attribute order and response header
       page(url.pathname) + (url.pathname === '/' ? '<meta content="noindex, nofollow" name="robots">' : ''),
   }))
   assert.deepEqual(result.errors, ['/: noindex', '/cars/voxy.html: noindex'])
+})
+
+test('daily sample rotates through sitemap pages and detects a broken article', async () => {
+  const paths = Array.from({ length: 20 }, (_, index) => `/cars/model-${index}.html`)
+  const xml = `<urlset>${['/', '/cars/voxy.html', ...paths].map(path => `<url><loc>https://carvista.jp${path}</loc></url>`).join('')}</urlset>`
+  const day = new Date('2026-11-30T12:00:00Z')
+  const sampled = dailySample(new Set(['/', '/cars/voxy.html', ...paths]), day)
+  assert.equal(sampled.length, 4)
+  assert.notDeepEqual(sampled, dailySample(new Set(['/', '/cars/voxy.html', ...paths]), new Date('2026-12-01T12:00:00Z')))
+  const result = await checkLiveHealth(fake(200, {
+    '/sitemap.xml': { body: xml },
+    [sampled[0]]: { body: '<html><h1>Unavailable</h1></html>' },
+  }), 'https://carvista.jp', day)
+  assert.deepEqual(result.checkedPaths, ['/', '/cars/voxy.html', '/sitemap.xml', ...sampled])
+  assert.deepEqual(result.errors, [`${sampled[0]}: canonical missing`])
+})
+
+test('duplicate and foreign sitemap entries fail before sampling', async () => {
+  const duplicate = '<urlset><loc>https://carvista.jp/</loc><loc>https://carvista.jp/</loc></urlset>'
+  const result = await checkLiveHealth(fake(200, { '/sitemap.xml': { body: duplicate } }))
+  assert.deepEqual(result.errors, ['/sitemap.xml: invalid sitemap'])
+  assert.equal(result.checkedPaths.length, 3)
+})
+
+test('incident uses the same issue with bounded diagnostics and actionable recovery checks', () => {
+  const body = healthIncidentBody({ errors: [
+    '/cars/voxy.html: HTTP 503',
+    '/sitemap.xml: invalid sitemap',
+    '/: canonical missing',
+    '/cars/other.html: connection timed out',
+    'unexpected `line\nbreak`',
+  ] }, 'https://github.com/Nandemo-lab/car-evolution/actions/runs/123')
+  assert.match(body, /\/cars\/voxy\.html: HTTP 503/)
+  assert.match(body, /サイトマップの内容と公開済みURL/)
+  assert.match(body, /canonical・robots/)
+  assert.match(body, /接続・DNS/)
+  assert.match(body, /切り戻しやDNS操作は承認済み手順/)
+  assert.doesNotMatch(body, /unexpected `line\nbreak`/)
+  assert.match(healthIncidentBody(null, 'run'), /詳細レポートを取得できませんでした/)
 })

@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises'
 import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
 import { crossSegmentPurchaseExamples } from '../src/data/cross-segment-purchase-examples.js'
 
-test('ten distinct purchase checks keep their existing source-backed comparison and links', async () => {
+test('fourteen distinct purchase checks keep their existing source-backed comparison and links', async () => {
   const names = Object.keys(crossSegmentPurchaseExamples)
-  assert.equal(names.length, 10)
+  assert.equal(names.length, 14)
   for (const slug of names) {
     const guide = crossSegmentGuides.find(item => item.slug === slug)
     assert.ok(guide, slug)

@@ -21,8 +21,8 @@ test('two new cargo decisions have separate family use cases and official cargo 
   }
 })
 
-test('eight independent existing comparisons gain testable family purchase checks', async () => {
-  assert.equal(Object.keys(familyPurchaseFollowup).length, 8)
+test('existing comparisons gain testable family purchase checks', async () => {
+  assert.ok(Object.keys(familyPurchaseFollowup).length >= 16)
   for (const [slug, item] of Object.entries(familyPurchaseFollowup)) {
     const html = await readFile(new URL(`../${slug}.html`, import.meta.url), 'utf8')
     assert.ok(html.includes(`data-family-followup="${slug}"`), slug)
