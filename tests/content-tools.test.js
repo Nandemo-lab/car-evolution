@@ -13,6 +13,8 @@ import { homeCatalog, homeCarsHtml } from '../src/home-cars-html.js'
 import { assignAnnotationLanes } from '../src/annotation-layout.js'
 import { topCardVisualAudit, getDiscoveryImage } from '../src/discovery.js'
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
+import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
+import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -24,6 +26,53 @@ test('ユーザー入力をHTMLとして扱わない', () => {
   assert.equal(escapeText('<script>"&'), '&lt;script&gt;&quot;&amp;')
 })
 const cars = await Promise.all(readdirSync(new URL('../src/cars/',import.meta.url)).filter(p=>p.endsWith('.js')).map(async p=>({...((await import(`../src/cars/${p}`)).default),slug:p.replace('.js','')})))
+
+test('未完成の新規5車種は画像と公式資料を持つ隔離下書きで公開一覧に入らない', () => {
+  assert.equal(unpublishedVehicles.length, 5)
+  for (const draft of unpublishedVehicles) {
+    assert.ok(draft.sources.length >= 2)
+    assert.equal(draft.images.status, 'missing')
+    assert.equal(draft.images.subjects.length, 2)
+    assert.ok(existsSync(new URL(`../drafts/models/${draft.slug}.html`, import.meta.url)))
+    assert.ok(!existsSync(new URL(`../src/cars/${draft.slug}.js`, import.meta.url)))
+    assert.ok(!existsSync(new URL(`../cars/${draft.slug}.html`, import.meta.url)))
+  }
+})
+
+test('任意比較は異なる2車種と同一車種の別世代を許し同じ世代を拒否する', () => {
+  const voxy = cars.find(car => car.slug === 'voxy')
+  const noah = cars.find(car => car.slug === 'noah')
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: noah, generation: noah.generations[0] })?.length, 2)
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[1] })?.[1].href, '/cars/voxy.html')
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[0] }), null)
+})
+
+test('比較URLは掲載済み車種の有効な別世代だけを復元する', () => {
+  const pair = parseComparisonQuery('?left=voxy:3&right=sienta:2', cars)
+  assert.deepEqual(pair?.map(item => item.car.slug), ['voxy', 'sienta'])
+  assert.equal(comparisonQuery(...pair), '?left=voxy%3A3&right=sienta%3A2')
+  assert.equal(parseComparisonQuery('?left=voxy:3&right=voxy:3', cars), null)
+  assert.equal(parseComparisonQuery('?left=fit:0&right=voxy:3', cars), null)
+  assert.equal(parseComparisonQuery('?left=voxy:99&right=sienta:2', cars), null)
+  assert.equal(parseComparisonQuery('?left=voxy:3&right=javascript:0', cars), null)
+})
+
+test('寸法と定員は公式資料で年式・グレードを固定した世代だけに出す', () => {
+  const pair = parseComparisonQuery('?left=voxy:3&right=sienta:2', cars)
+  const [voxy, sienta] = compareSelection(...pair)
+  assert.deepEqual([voxy.spec.length, voxy.spec.width, voxy.spec.height, voxy.spec.seats], [4695, 1730, 1895, 7])
+  assert.deepEqual([sienta.spec.length, sienta.spec.width, sienta.spec.height, sienta.spec.seats], [4260, 1695, 1695, 7])
+  assert.match(voxy.spec.source, /^https:\/\/toyota\.jp\//)
+  assert.equal(compareSelection({ car: pair[0].car, generation: pair[0].car.generations[0] }, pair[1])[0].spec, null)
+  assert.deepEqual([voxy.spec.wheelbase, voxy.spec.turningRadius, voxy.spec.slidingDoors], [2850, 5.5, true])
+  assert.deepEqual([sienta.spec.wheelbase, sienta.spec.turningRadius, sienta.spec.slidingDoors], [2750, 5.0, true])
+  const suvPair = parseComparisonQuery('?left=rav4:0&right=harrier:3', cars)
+  const [rav4, harrier] = compareSelection(...suvPair)
+  assert.deepEqual([rav4.spec.code, rav4.spec.length, rav4.spec.wheelbase, rav4.spec.seats], ['6AA-AXAH54', 4600, 2690, 5])
+  assert.deepEqual([harrier.spec.code, harrier.spec.length, harrier.spec.wheelbase, harrier.spec.seats], ['6BA-MXUA80', 4740, 2690, 5])
+  assert.equal(rav4.spec.slidingDoors, undefined) // Unsupported details stay unknown.
+  assert.equal(compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec, null)
+})
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
   const seen = new Map()
@@ -137,6 +186,30 @@ test('車名検索はかな・英字・表記揺れ・軽微な誤字から歴�
   assert.ok(destinations.some(item=>item.href==='/cars/vellfire.html' && item.kind==='歴代'))
   assert.ok(destinations.some(item=>item.kind==='比較'))
   assert.equal(findModelDestinations(cars,'NBOX').some(item=>item.href.includes('roox')),false)
+  const jf5=findModelDestinations(cars,'N-BOX JF5',4)
+  assert.equal(findModelDestinations(cars,'ノア ヴォクシー 80系')[0]?.href,'/noah-voxy-80-used-compare.html')
+  assert.equal(findModelDestinations(cars,'ノア VOXY')[0]?.href,'/compare-voxy-noah.html')
+  assert.equal(jf5[0].href,'/cars/n-box.html')
+  assert.ok(jf5.slice(1).some(item=>item.href==='/n-box-jf3-vs-jf5.html'), 'the matching generation guide should appear before unrelated JF1 guides')
+})
+test('型式・世代を指定した検索では無関係な比較ガイドを候補に混ぜない', () => {
+  assert.equal(findModels(cars, 'JF1/JF2')[0].car.slug, 'n-box')
+  assert.deepEqual(findModels(cars, 'M900B'), [], '存在しない型式を1文字違いで補完しない')
+  const jf1 = findModelDestinations(cars, 'ＪＦ１')
+  assert.equal(jf1[0].href, '/cars/n-box.html')
+  assert.ok(jf1.some(item => item.href === '/n-box-jf1-zenki-kouki.html'))
+  assert.ok(jf1.every(item => !item.href.includes('jf3-vs-jf5') && !item.href.includes('spacia')))
+  const voxy80 = findModelDestinations(cars, 'VOXY 80系')
+  assert.ok(voxy80.some(item => item.href === '/voxy-80-zenki-kouki.html'))
+  assert.ok(voxy80.every(item => item.href !== '/voxy-60-vs-70.html'))
+  // Exact trim levels are not always in guide titles; retain the type guide.
+  assert.ok(findModelDestinations(cars, 'ZRR80W').some(item => item.href === '/voxy-80-90-model-codes.html'))
+})
+test('車名と初度登録年の組み合わせを検索でき、切替年は両世代を残す', () => {
+  const nbox = findModels(cars, 'N-BOX 2017年').filter(item => item.car.slug === 'n-box')
+  assert.deepEqual(nbox.map(item => item.generation.code), ['JF1/JF2', 'JF3/JF4'])
+  assert.equal(findModels(cars, 'VOXY 2018').every(item => item.car.slug === 'voxy'), true)
+  assert.deepEqual(findModels(cars, '2017年'), [], '車名のない年だけで無関係な候補を羅列しない')
 })
 test('車名と初度登録年は境界年を単一世代に断定しない', () => {
   const prius = cars.find(car => car.slug === 'prius')
@@ -420,10 +493,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開121 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補156 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,121)
+  assert.equal(urls.length,156)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -524,7 +597,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,121)
+  assert.equal(urls.length,156)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
@@ -612,6 +685,22 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
   }
   assert.ok(registry.filter(row=>row[3]==='VERIFIED').length>=1)
   assert.ok(registry.filter(row=>row[3]==='HOLD').length>=1)
+})
+
+test('新規の視覚比較5ページは既存画像を2点以上使い、画像の限界と一次資料を示し広告を混入しない',()=>{
+  for(const slug of [
+    'n-box-2023-vs-2026', 'voxy90-serena-c28-family-compare',
+    'sienta10-voxy90-size-seats', 'harrier80-rav4-50-use-compare',
+    'freed2024-stepwgn2022-size-seats',
+  ]){
+    const html=readFileSync(new URL(`../dist/${slug}.html`,import.meta.url),'utf8')
+    const visuals=[...html.matchAll(/<img[^>]+src="(\/images\/cars\/[^\"]+)"/g)]
+    assert.ok(visuals.length>=2,slug)
+    assert.ok(visuals.every(match=>existsSync(new URL(`../public${match[1]}`,import.meta.url))),slug)
+    assert.match(html,/実車の型式・年式・グレードの証明ではありません/,slug)
+    assert.match(html,/メーカー公式資料/,slug)
+    assert.doesNotMatch(html,/data-referral="usedCarSearch"/,slug)
+  }
 })
 
 test('比較ページは仕様・寸法の一次資料照合状態を台帳管理する',()=>{

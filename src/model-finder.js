@@ -1,5 +1,6 @@
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
+import { findGenerationsByYear } from './vehicle-year-finder.js'
 
 const japaneseNames = {
   alphard: 'アルファード',
@@ -37,6 +38,8 @@ const japaneseNames = {
 }
 
 const hiragana = value => value.replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60))
+const expandCompactCodes = value => String(value).replace(/\b([A-Z]{2,}\d+)([A-Z])\/([A-Z])\b/gi,
+  (_, prefix, first, second) => `${prefix}${first} ${prefix}${second}`)
 
 export const normalizeModelQuery = value => hiragana(String(value).normalize('NFKC').toLowerCase())
   .replace(/[\s・･－ー―—ｰ_./\\-]/g, '')
@@ -68,16 +71,16 @@ function searchTokens(car, generation) {
     generation.era,
   ]
     .filter(Boolean)
-    .flatMap(value => String(value).split(/[\s/／・,、]+/))
+    .flatMap(value => expandCompactCodes(value).split(/[\s/／・,、]+/))
     .map(normalizeModelQuery)
     .filter(Boolean)
 }
 
 function tokenMatches(term, tokens) {
   if (tokens.some(token => token.includes(term))) return true
-  // One edit is accepted only for names of four or more characters. This
-  // catches small typing mistakes without making short model codes ambiguous.
-  return term.length >= 4 && tokens.some(token => token.length >= 4 && withinOneEdit(term, token))
+  // A one-character mistake in a chassis code can identify another model.
+  // Tolerate typos in names only; never turn an unverified code into a hit.
+  return !/\d/.test(term) && term.length >= 4 && tokens.some(token => token.length >= 4 && !/\d/.test(token) && withinOneEdit(term, token))
 }
 
 function guideBelongsToCar(guide, car) {
@@ -94,16 +97,37 @@ function guideBelongsToCar(guide, car) {
 }
 
 export function findModels(cars, query) {
-  const terms = query.normalize('NFKC').trim().split(/\s+/).map(normalizeModelQuery).filter(Boolean)
-  if (!terms.length) return []
+  const terms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+  if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
   return cars.flatMap(car => car.generations.filter(g => {
     const tokens = searchTokens(car, g)
-    return terms.every(term => tokenMatches(term, tokens))
+    return terms.every(term => /^(?:19|20)\d{2}年?$/.test(term)
+      ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
+      : tokenMatches(term, tokens))
   }).map(g => ({car, generation:g})))
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
+  const normalized = normalizeModelQuery(query)
+  const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
+    ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))
+  if (bothSiblings) {
+    const is80 = /80|zrr8|zwr8/.test(normalized)
+    return [{
+      href: is80 ? '/noah-voxy-80-used-compare.html' : '/compare-voxy-noah.html',
+      label: is80 ? 'ノア80系・ヴォクシー80系の中古車比較' : 'ノア90系・ヴォクシー90系の外観比較',
+      meta: is80 ? '購入候補2台の仕様・見積もりを確認' : '現行90系兄弟車の顔つきを比較',
+      kind: '比較',
+    }].slice(0, limit)
+  }
   const matches = findModels(cars, query)
+  // A model code or a numbered generation identifies a particular vehicle.
+  // Do not fill the limited results with unrelated guides for that car.
+  const specificTerms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/)
+    .map(normalizeModelQuery)
+    .filter(term => (/[a-z]/.test(term) && /\d/.test(term) && term.length >= 3) || /^\d{2,3}系$/.test(term))
+  const codeTerms = String(query).normalize('NFKC').split(/\s+/).map(normalizeModelQuery)
+    .filter(term => /\d/.test(term) && term.length >= 2)
   const results = []
   const seen = new Set()
   for (const { car, generation } of matches) {
@@ -117,7 +141,19 @@ export function findModelDestinations(cars, query, limit = 8) {
         kind: '歴代',
       })
     }
-    for (const guide of (car.guides || []).filter(guide => guideBelongsToCar(guide, car))) {
+    const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car))
+      .map((guide, order) => ({ guide, order, searchable: normalizeModelQuery([guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')) }))
+      .sort((a, b) => {
+        const score = item => codeTerms.filter(term => item.searchable.includes(term)).length
+        return score(b) - score(a) || a.order - b.order
+      })
+    const matchingGuides = specificTerms.length
+      ? guides.filter(item => specificTerms.every(term => item.searchable.includes(term)))
+      : guides
+    const relevantGuides = matchingGuides.length ? matchingGuides : specificTerms.length
+      ? guides.filter(({ guide }) => /model-codes|model-code-years|型式/.test(`${guide.href} ${guide.label || ''}`))
+      : guides
+    for (const { guide } of relevantGuides) {
       if (!guide.href?.startsWith('/') || seen.has(guide.href)) continue
       seen.add(guide.href)
       results.push({

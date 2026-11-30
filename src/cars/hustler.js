@@ -31,6 +31,7 @@ export default {
     { title: '中古車は型式・仕様・製造時期で確定', description: '写真では純正外装かを先に確認し、車検証の型式、ターボ有無、2WD／4WD、製造時期を販売店へ照会します。外装交換車は顔だけで年式を断定しません。', meta: '外観 → 型式 → 動力 → 製造時期' },
   ] },
   guides: [
+    { href: '/hustler-2014-vs-2026-exterior.html', label: '初代と2026年型の顔と側面', description: '丸い灯火が共通でも2020年の世代交代と2026年改良は異なります。' },
     { href: '/cars/spacia.html', label: 'SPACIAの歴代を見る', title: 'SPACIA 歴代・型式', description: '同じスズキ軽でも、室内高とスライドドアを優先する候補。', image: '/images/cars/spacia/top-card-front-right-v2.png' },
     { href: '/cars/jimny.html', label: 'JIMNY系を見る', title: 'JIMNY／SIERRA／NOMADE', description: '悪路性能とボディ区分を優先する場合の比較候補。', image: '/images/cars/jimny/top-card-front-right-v2.png' },
   ],

@@ -55,9 +55,9 @@ const COMPARISON_PAGES = {
   'prius-30-zenki-kouki.html': { name:'PRIUS 30系 前期・後期', title:'プリウス30系前期・後期の違い｜2011年改良を画像比較 | CarVista', description:'プリウス30系S・2WDの前期と2011年12月改良後を同条件画像で比較。バンパー、グリル、型式と中古車での確認方法を解説します。', image:'/images/cars/prius/zvw30-post-facelift-comparison-v1.png', models:[{name:'トヨタ PRIUS 30系前期 S',url:'/prius-30-zenki-kouki.html#zvw30pre'},{name:'トヨタ PRIUS 30系後期 S',url:'/prius-30-zenki-kouki.html#zvw30post'}] },
   'voxy-60-vs-70.html': { name:'VOXY 60系・70系の違い', title:'ヴォクシー60系と70系の違い｜見分け方・型式を画像比較 | CarVista', description:'初代ヴォクシー60系と2代目70系を画像で比較。ヘッドランプ、グリル、AZR・ZRR型式と中古車での見分け方を解説します。', image:'/images/cars/voxy/gen2-2007.webp', models:[{name:'トヨタ VOXY 60系',url:'/voxy-60-vs-70.html#voxy60'},{name:'トヨタ VOXY 70系',url:'/voxy-60-vs-70.html#voxy70'}] },
   'harrier-30-vs-60.html': { name:'HARRIER 30系・60系の違い', title:'ハリアー 30系と60系の違い・見分け方 | CarVista', description:'ハリアー30系と60系を画像と公式情報で比較。型式、サイズ、装備、中古車の見分け方を解説します。', image:'/images/cars/harrier/gen3-2013-zsu60w.png', models:[{name:'トヨタ HARRIER 30系',url:'/harrier-30-vs-60.html#harrier30'},{name:'トヨタ HARRIER 60系',url:'/harrier-30-vs-60.html#harrier60'}] },
-  'noah-70-vs-80.html': { name:'NOAH 70系・80系の違い', title:'ノア 70系と80系の違い・サイズ・見分け方 | CarVista', description:'標準ノア70系と80系を画像と公式情報で比較。型式、サイズ、低床化、中古車の見分け方を解説します。', image:'/images/cars/noah/gen3-2014.webp', models:[{name:'トヨタ NOAH 70系',url:'/noah-70-vs-80.html#noah70'},{name:'トヨタ NOAH 80系',url:'/noah-70-vs-80.html#noah80'}] },
+  'noah-70-vs-80.html': { name:'NOAH 70系・80系の違い', title:'ノア70系と80系の違い｜型式・座席と中古車の確認 | CarVista', description:'標準ノア70系と80系の型式、低床化、座席を比較。Siの外装を分け、70系中古車の整備記録と支払総額の確認へつなぎます。', image:'/images/cars/noah/gen3-2014.webp', models:[{name:'トヨタ NOAH 70系',url:'/noah-70-vs-80.html#noah70'},{name:'トヨタ NOAH 80系',url:'/noah-70-vs-80.html#noah80'}] },
   'serena-c25-vs-c26.html': { name:'SERENA C25・C26の違い', title:'セレナ C25とC26の違い・サイズ・見分け方 | CarVista', description:'標準セレナC25とC26を画像と公式情報で比較。型式、サイズ、燃費技術、中古車の見分け方を解説します。', image:'/images/cars/serena/gen4-2010.webp', models:[{name:'日産 SERENA C25',url:'/serena-c25-vs-c26.html#c25'},{name:'日産 SERENA C26',url:'/serena-c25-vs-c26.html#c26'}] },
-  'serena-c26-vs-c27.html': { name:'SERENA C26・C27の違い', title:'セレナ C26とC27の違い・サイズ・見分け方 | CarVista', description:'セレナC26とC27を画像と公式情報で比較。型式、サイズ、装備、中古車の見分け方を解説します。', image:'/images/cars/serena/gen5-2016.webp', models:[{name:'日産 SERENA C26',url:'/serena-c26-vs-c27.html#c26'},{name:'日産 SERENA C27',url:'/serena-c26-vs-c27.html#c27'}] },
+  'serena-c26-vs-c27.html': { name:'SERENA C26・C27の違い', title:'セレナC26とC27の違い｜型式とe-POWERの確認 | CarVista', description:'C26・C27の型式と顔つきを比較。C27のe-POWER追加、2019年改良を分け、購入候補の動力と装備を確認します。', image:'/images/cars/serena/gen5-2016.webp', models:[{name:'日産 SERENA C26',url:'/serena-c26-vs-c27.html#c26'},{name:'日産 SERENA C27',url:'/serena-c26-vs-c27.html#c27'}] },
   'freed-gen1-vs-gen2.html': { name:'FREED 初代・2代目の違い', title:'フリード 初代と2代目の違い・見分け方 | CarVista', description:'Hondaフリード初代と2代目を画像と公式情報で比較。型式、サイズ、安全装備、中古車の見分け方を解説します。', image:'/images/cars/freed/gen2-2016.webp', models:[{name:'Honda FREED 初代',url:'/freed-gen1-vs-gen2.html#freed1'},{name:'Honda FREED 2代目',url:'/freed-gen1-vs-gen2.html#freed2'}] },
   'solio-ma15s-vs-ma36s.html': { name:'SOLIO MA15S・MA36Sの違い', title:'ソリオ MA15SとMA36Sの違い・見分け方 | CarVista', description:'標準ソリオMA15SとMA36Sを画像と公式情報で比較。型式、サイズ、装備、中古車の見分け方を解説します。', image:'/images/cars/solio/gen3-2015.webp', models:[{name:'スズキ SOLIO MA15S',url:'/solio-ma15s-vs-ma36s.html#ma15s'},{name:'スズキ SOLIO MA36S',url:'/solio-ma15s-vs-ma36s.html#ma36s'}] },
   'sienta-gen1-vs-gen2.html': { name:'SIENTA 初代・2代目の違い', title:'シエンタ 初代と2代目の違い・見分け方 | CarVista', description:'トヨタ シエンタ初代と2代目を画像と公式情報で比較。型式、サイズ、装備、中古車の見分け方を解説します。', image:'/images/cars/sienta/gen2-2015.webp', models:[{name:'トヨタ SIENTA 初代',url:'/sienta-gen1-vs-gen2.html#sienta1'},{name:'トヨタ SIENTA 2代目',url:'/sienta-gen1-vs-gen2.html#sienta2'}] },
@@ -87,7 +87,7 @@ const COMPARISON_PAGES = {
     name: 'N-BOX JF3・JF5の違い', title: 'N-BOX JF3とJF5の違い｜2代目・3代目の見分け方 | CarVista', description: 'ホンダN-BOX標準車のJF3/JF4とJF5/JF6を画像で比較。型式、装備、中古車の見分け方を解説します。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'ホンダ N-BOX JF3/JF4', url: '/n-box-jf3-vs-jf5.html#jf3' }, { name: 'ホンダ N-BOX JF5/JF6', url: '/n-box-jf3-vs-jf5.html#jf5' }],
   },
   'sienta-gen2-vs-gen3.html': {
-    name: 'SIENTA 2代目・3代目の違い', title: 'シエンタ2代目と3代目の違い・サイズ・見分け方 | CarVista', description: 'トヨタ シエンタ170系と10系を画像と公式情報で比較。サイズ、型式、装備、中古車の見分け方を解説します。', image: '/images/cars/sienta/gen3-2022.webp', models: [{ name: 'トヨタ SIENTA 2代目', url: '/sienta-gen2-vs-gen3.html#sienta2' }, { name: 'トヨタ SIENTA 3代目', url: '/sienta-gen2-vs-gen3.html#sienta3' }],
+    name: 'SIENTA 2代目・3代目の違い', title: 'シエンタ170系と10系の違い｜5人・7人乗りを確認 | CarVista', description: 'シエンタ170系と10系を型式・画像で比較。10系の5人乗りと7人乗り、荷室と後席を購入候補車で確かめる手順へ。', image: '/images/cars/sienta/gen3-2022.webp', models: [{ name: 'トヨタ SIENTA 2代目', url: '/sienta-gen2-vs-gen3.html#sienta2' }, { name: 'トヨタ SIENTA 3代目', url: '/sienta-gen2-vs-gen3.html#sienta3' }],
   },
   'solio-ma36s-vs-ma37s.html': {
     name: 'SOLIO MA36S・MA37Sの違い', title: 'ソリオMA36SとMA37Sの違い｜3代目・4代目の見分け方 | CarVista', description: 'スズキ ソリオMA36SとMA37Sを標準車の画像と公式情報で比較。サイズ、荷室、装備、中古車の見分け方を解説します。', image: '/images/cars/solio/gen4-2020.webp', models: [{ name: 'スズキ SOLIO MA36S', url: '/solio-ma36s-vs-ma37s.html#ma36s' }, { name: 'スズキ SOLIO MA37S', url: '/solio-ma36s-vs-ma37s.html#ma37s' }],
@@ -103,8 +103,8 @@ const COMPARISON_PAGES = {
     image: '/images/cars/stepwgn/gen6-2022.webp', models: [{ name: 'ホンダ STEPWGN 5代目', url: '/stepwgn-rp-vs-rp6.html#rp5' }, { name: 'ホンダ STEPWGN 6代目', url: '/stepwgn-rp-vs-rp6.html#rp6' }],
   },
   'freed-gen2-vs-gen3.html': {
-    name: 'FREED 2代目・3代目の違い', title: 'フリード 2代目と3代目の違い・サイズ・見分け方 | CarVista',
-    description: 'ホンダFREEDの2代目GB5〜GB8と3代目GT1〜GT8を画像、サイズ、装備で比較。中古車の見分け方を解説します。',
+    name: 'FREED 2代目・3代目の違い', title: 'フリードGB5系とGT系の違い｜座席と型式の確認 | CarVista',
+    description: 'フリード2代目GB5〜GB8と3代目GT1〜GT8の外観と型式を比較。2代目FREED+の2列と3列FREEDを分け、座席を現車で確認。',
     image: '/images/cars/freed/gen3-2024.webp', models: [{ name: 'ホンダ FREED 2代目', url: '/freed-gen2-vs-gen3.html#freed2' }, { name: 'ホンダ FREED 3代目', url: '/freed-gen2-vs-gen3.html#freed3' }],
   },
   'harrier-60-vs-80.html': {
@@ -567,6 +567,221 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'forester-sl-harrier80-family-suv.html': { name: 'フォレスターSLとハリアー80系｜家族のSUVを外観・荷室で比べる', title: 'フォレスターSLとハリアー80系｜家族のSUVを外観・荷室で比べる | CarVista', description: '2025年フォレスターSLと2020年ハリアー80系を画像とメーカー資料で比較。AWD、荷室、乗降を同じ条件で確認します。', image: '/images/cars/forester/forester-current-studio-v1.webp', models: [{ name: 'フォレスター6代目', url: '/cars/forester.html' }, { name: 'ハリアー80系', url: '/cars/harrier.html' }] },
+  'cx5-kf-harrier80-exterior.html': { name: 'CX-5 KFとハリアー80系｜外観・荷室・動力の選び方', title: 'CX-5 KFとハリアー80系｜外観・荷室・動力の選び方 | CarVista', description: 'CX-5 KF系とハリアー80系の外観を比較。発売年・装備やガソリン／ディーゼルの条件を混同せず、候補車の荷室で確かめます。', image: '/images/cars/cx-5/kf5p-sports-appearance.webp', models: [{ name: 'CX-5 KF系', url: '/cars/cx-5.html' }, { name: 'ハリアー80系', url: '/cars/harrier.html' }] },
+  'nbox-jf5-roox-b45a-family.html': { name: 'N-BOX JF5とルークスB45A｜軽スーパーハイトの比較', title: 'N-BOX JF5とルークスB45A｜軽スーパーハイトの比較 | CarVista', description: '2023年型N-BOX標準車と2023年型ルークス ハイウェイスターの外観と乗降を比較。グレード差を混同せず確認。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'N-BOX JF5系・標準車', url: '/cars/n-box.html' }, { name: 'ルークスB45A・ハイウェイスター', url: '/cars/roox.html' }] },
+  'delica-mini-spacia-mk94-door-use.html': { name: 'デリカミニとスペーシア3代目｜後席ドアと荷室の比較', title: 'デリカミニとスペーシア3代目｜後席ドアと荷室の比較 | CarVista', description: '2023年型デリカミニT Premiumと3代目スペーシアの外観・乗降を比較。異なるグレードを明示して荷室と駐車場で試す。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp', models: [{ name: 'デリカミニ 2023年型 T Premium', url: '/cars/delica-mini.html' }, { name: 'スペーシア3代目・標準車', url: '/cars/spacia.html' }] },
+  'prius60-corolla-cross-family-choice.html': { name: 'プリウス60系とカローラクロス｜後席・荷物・用途で選ぶ', title: 'プリウス60系とカローラクロス｜後席・荷物・用途で選ぶ | CarVista', description: '2023年プリウス60系とカローラクロスの制作画像で外観を比較。後席、荷室、駐車枠、年次別グレードを確認する。', image: '/images/cars/prius/gen5-2023-mxwh60.png', models: [{ name: 'プリウス60系 2023年型', url: '/cars/prius.html' }, { name: 'カローラクロス 2023年型 HYBRID Z', url: '/cars/corolla-cross.html' }] },
+  'hustler-2014-vs-2026-exterior.html': {
+    name: 'ハスラー初代と2代目改良型の外観',
+    title: `ハスラー初代と2026年型の違い｜丸い灯火とボディ形状 | ${SITE_NAME}`,
+    description: '初代MR31Sと2代目MR92Sの代表外観を比較。2020年の世代交代と2026年の改良を分けて、丸い灯火・ボディ・グリルを確認。',
+    image: '/images/cars/hustler/mr92s-2026-hybrid-x-ff-v1.webp',
+    models: [{ name: 'ハスラー初代・2代目', url: '/cars/hustler.html' }],
+  },
+  'move-2014-vs-2025-sliding-door.html': {
+    name: 'ムーヴ6代目と7代目のドア・外観',
+    title: `ムーヴ2014年型と2025年型｜後席ドアと外観の違い | ${SITE_NAME}`,
+    description: '6代目LA150Sと7代目LA850Sの標準Xを比較。ヒンジドアからスライドドアへの変化と購入時の確認を公式資料に基づいて整理。',
+    image: '/images/cars/move/la850s-2025-x-ff-v1.webp',
+    models: [{ name: 'ムーヴ6代目・7代目', url: '/cars/move.html' }],
+  },
+  'vitz-130-vs-yaris-210-exterior.html': {
+    name: 'ヴィッツ130系とヤリス210系の外観',
+    title: `ヴィッツ130系とヤリス210系の違い｜名前と顔の変化 | ${SITE_NAME}`,
+    description: '2010年発売ヴィッツ130系と2020年発売ヤリス210系の代表画像を比較。国内車名変更とモデルチェンジ、2014年・2017年改良を分離。',
+    image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png',
+    models: [{ name: 'ヴィッツ130系とヤリス210系', url: '/cars/yaris.html' }],
+  },
+  'aqua-2011-vs-2021-exterior.html': {
+    name: 'アクア初代と2代目の外観',
+    title: `アクア初代NHP10と2代目MXPKの違い｜外観を比較 | ${SITE_NAME}`,
+    description: '2011年発売の初代Sと2021年発売の2代目Zを画像で比較。2014年・2017年の初代内改良と世代差を分けて解説。',
+    image: '/images/cars/aqua/mxpk11-2021-z-ff-v1.png',
+    models: [{ name: 'アクア初代・2代目', url: '/cars/aqua.html' }],
+  },
+  'spacia-2013-vs-2023-standard.html': {
+    name: 'スペーシア初代と3代目の標準車比較',
+    title: `スペーシア初代と3代目｜標準車の外観・後席の違い | ${SITE_NAME}`,
+    description: '2013年の初代MK32Sと2023年の3代目MK94Sを標準車で比較。カスタムを混ぜず、顔つきと後席の使い方を整理。',
+    image: '/images/cars/spacia/gen3-2023.webp',
+    models: [{ name: 'スペーシア初代・3代目', url: '/cars/spacia.html' }],
+  },
+  'choose-two-vehicles.html': {
+    name: '車種と世代を選ぶ比較',
+    title: `2車種・2世代を自由に選んで比較｜画像・型式・時期 | ${SITE_NAME}`,
+    description: '掲載43車種から任意の2車種または同じ車種の2世代を選び、代表画像・販売時期・型式を並べて確認。実車仕様は公式資料と車検証で照合します。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'CarVista掲載車種', url: '/' }],
+  },
+  'n-box-2023-vs-2026.html': {
+    name: 'N-BOX 2023年型と2026年改良型の外観',
+    title: `N-BOX 2023年型と2026年改良型｜標準車・Customの違い | ${SITE_NAME}`,
+    description: '3代目N-BOXの2023年発売時と2026年改良を比較。標準車とCustomを混同せず、公式写真と候補車で外観・装備を照合。',
+    image: '/images/cars/n-box/gen3-2026.webp',
+    models: [{ name: 'N-BOX 3代目', url: '/cars/n-box.html' }],
+  },
+  'voxy90-serena-c28-family-compare.html': {
+    name: 'ヴォクシー90系とセレナC28の家族向け比較',
+    title: `ヴォクシー90系とセレナC28｜外観・座席・荷室の違い | ${SITE_NAME}`,
+    description: '同じ2022年世代のヴォクシー90系とセレナC28を制作画像と公式資料で比較。家族の乗降、3列目、荷室の確認順。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー90系', url: '/cars/voxy.html' }, { name: 'セレナC28', url: '/cars/serena.html' }],
+  },
+  'sienta10-voxy90-size-seats.html': {
+    name: 'シエンタ10系とヴォクシー90系のサイズと座席',
+    title: `シエンタ10系とヴォクシー90系｜サイズ・7人乗り・荷室 | ${SITE_NAME}`,
+    description: 'シエンタ10系とヴォクシー90系の代表仕様の全長・全幅を公式値で比較。家族の座席と荷室、駐車場での確認手順。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }, { name: 'ヴォクシー90系', url: '/cars/voxy.html' }],
+  },
+  'harrier80-rav4-50-use-compare.html': {
+    name: 'ハリアー80系とRAV4 50系の用途別比較',
+    title: `ハリアー80系とRAV4 50系｜外観・荷室・使い勝手 | ${SITE_NAME}`,
+    description: '2020年ハリアーと2019年RAV4の代表画像を比較。顔、側面、後席と荷室の使い勝手、駆動方式を候補車で確認。',
+    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    models: [{ name: 'ハリアー80系', url: '/cars/harrier.html' }, { name: 'RAV4 50系', url: '/cars/rav4.html' }],
+  },
+  'freed2024-stepwgn2022-size-seats.html': {
+    name: 'フリードとステップワゴンのサイズと座席',
+    title: `フリード2024年型とステップワゴン2022年型｜サイズ・3列目 | ${SITE_NAME}`,
+    description: 'ホンダのコンパクトとMクラスのミニバンを、代表仕様の寸法、7・8人乗り、3列目と荷室の使い方で比較。',
+    image: '/images/cars/freed/gen3-2024.webp',
+    models: [{ name: 'フリード3代目', url: '/cars/freed.html' }, { name: 'ステップワゴン6代目', url: '/cars/stepwgn.html' }],
+  },
+  'sienta-170-funbase-used-check.html': {
+    name: 'シエンタ170系FUNBASEと3列仕様の確認',
+    title: `シエンタ170系FUNBASE中古車｜5人乗りと3列の違い | ${SITE_NAME}`,
+    description: '2018年改良シエンタの2列5人乗りFUNBASEと3列6・7人乗りを区別。荷室、乗降、年次装備を購入候補車で確認。',
+    image: '/images/cars/sienta/gen2-2015.webp',
+    models: [{ name: 'シエンタ170系', url: '/cars/sienta.html' }],
+  },
+  'stepwgn-rp-family-used-check.html': {
+    name: 'ステップワゴンRP系の家族向け中古車確認',
+    title: `ステップワゴンRP系中古車｜2017年改良と後席・荷室 | ${SITE_NAME}`,
+    description: '5代目ステップワゴンRP系の標準車とSPADA、2017年改良、後席とわくわくゲートの動作を現車で確かめる。',
+    image: '/images/cars/stepwgn/gen5-2015.webp',
+    models: [{ name: 'ステップワゴン5代目', url: '/cars/stepwgn.html' }],
+  },
+  'n-box-jf5-used-check.html': {
+    name: 'N-BOX 3代目JF5/JF6の中古車確認',
+    title: `N-BOX JF5/JF6中古車｜標準車・Customと年次装備 | ${SITE_NAME}`,
+    description: '2023年発売の3代目N-BOXについて、標準車・Custom、2024年JOY、2026年改良を分け、後席と装備を現車で確認。',
+    image: '/images/cars/n-box/gen3-2023.webp',
+    models: [{ name: 'N-BOX JF5/JF6', url: '/cars/n-box.html' }],
+  },
+  'spacia-mk94s-family-used-check.html': {
+    name: 'スペーシアMK94Sの家族向け中古車確認',
+    title: `スペーシアMK94S中古車｜後席フラップと荷室を確認 | ${SITE_NAME}`,
+    description: '2023年発売の3代目スペーシアを2代目MK53Sと分け、マルチユースフラップ、スライドドア、荷室と装備を実車で確認。',
+    image: '/images/cars/spacia/gen3-2023.webp',
+    models: [{ name: 'スペーシア3代目', url: '/cars/spacia.html' }],
+  },
+  'voxy-90-grade-seats-check.html': {
+    name: 'ヴォクシー90系S-G・S-Zの座席と装備確認',
+    title: `ヴォクシー90系S-G・S-Z｜7人・8人乗りと装備 | ${SITE_NAME}`,
+    description: '2022年発売時のヴォクシーS-G・S-Zの代表仕様を基に、7人・8人乗りとグレード・オプションを候補車で確認する手順。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー90系', url: '/cars/voxy.html' }],
+  },
+  'sienta-freed-family-compare.html': {
+    name: 'シエンタ10系とフリード3代目の家族向け比較',
+    title: `シエンタとフリード｜5・6・7人乗りと荷室の選び方 | ${SITE_NAME}`,
+    description: 'シエンタ10系と2024年型フリードを、座席の列数・通路・荷室・チャイルドシートの使い方から比較。候補車の定員と装備は実車で確認。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }, { name: 'フリード3代目', url: '/cars/freed.html' }],
+  },
+  'roomy-solio-family-compare.html': {
+    name: 'ルーミーとソリオの家族向け中古車比較',
+    title: `ルーミーとソリオの中古車比較｜後席・荷室・装備 | ${SITE_NAME}`,
+    description: '2020年改良ルーミーと2020年発売の4代目ソリオを、後席・荷室・左右スライドドアと中古車の総額で比べる手順。',
+    image: '/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp',
+    models: [{ name: 'ルーミー', url: '/cars/roomy.html' }, { name: 'ソリオ', url: '/cars/solio.html' }],
+  },
+  'n-box-jf3-used-check.html': {
+    name: 'N-BOX 2代目JF3/JF4の中古車確認',
+    title: `N-BOX JF3/JF4中古車｜2020年改良と後席を確認 | ${SITE_NAME}`,
+    description: '2代目N-BOX JF3/JF4の2017年発売と2020年改良を分け、標準車とCustom、後席・安全装備を個体ごとに確かめる。',
+    image: '/images/cars/n-box/gen2-2017.webp',
+    models: [{ name: 'N-BOX JF3/JF4', url: '/cars/n-box.html' }],
+  },
+  'serena-c28-seats-check.html': {
+    name: 'セレナC28の座席とe-POWER確認',
+    title: `セレナC28中古車｜8人乗り・LUXIONと座席の確認 | ${SITE_NAME}`,
+    description: 'C28セレナの8人乗りとe-POWER LUXIONを混同せず、座席、3列目の移動、運転支援と見積もりを候補車ごとに照合。',
+    image: '/images/cars/serena/gen6-2022.webp',
+    models: [{ name: 'セレナC28', url: '/cars/serena.html' }],
+  },
+  'voxy80-serena-c27-family-compare.html': {
+    name: 'ヴォクシー80系とセレナC27の中古車比較',
+    title: `ヴォクシー80系とセレナC27｜家族の中古車選び | ${SITE_NAME}`,
+    description: 'ヴォクシー80系とセレナC27を、7・8人乗り、後席、動力の違い、保証と支払総額を同じ条件で比較。',
+    image: '/images/cars/voxy/gen3-2014.webp',
+    models: [{ name: 'ヴォクシー80系', url: '/cars/voxy.html' }, { name: 'セレナC27', url: '/cars/serena.html' }],
+  },
+  'n-box-jf1-used-check.html': {
+    name: 'N-BOX初代JF1・JF2の中古車確認',
+    title: `N-BOX JF1・JF2中古車｜2015年改良と後席の確認 | ${SITE_NAME}`,
+    description: 'Honda公式資料を基に初代N-BOXの2015年改良、標準車とCustom、後席・スライドドア、保証と支払総額を候補車ごとに確認。',
+    image: '/images/cars/n-box/gen1-2011.webp',
+    models: [{ name: 'N-BOX初代の現車確認', url: '/n-box-jf1-used-check.html' }],
+  },
+  'serena-c27-powertrain-used-check.html': {
+    name: 'セレナC27中古車の動力と装備確認',
+    title: `セレナC27中古車｜e-POWER・ガソリンと2019年改良 | ${SITE_NAME}`,
+    description: '日産の2016年発売、2018年e-POWER追加、2019年改良資料を基に、C27の動力方式、運転支援、座席と保証を現車で照合。',
+    image: '/images/cars/serena/gen5-2016.webp',
+    models: [{ name: 'セレナC27の現車確認', url: '/serena-c27-powertrain-used-check.html' }],
+  },
+  'sienta-10-seats-used-check.html': {
+    name: 'シエンタ10系中古車の座席確認',
+    title: `シエンタ10系中古車｜5人乗り・7人乗りと荷室 | ${SITE_NAME}`,
+    description: 'トヨタ2022年発売と2024年改良資料を基に、シエンタ10系の5人・7人乗り、荷室、駆動、装備と総額を候補車で確認。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系の座席・荷室', url: '/sienta-10-seats-used-check.html' }],
+  },
+  'freed-gb5-used-check.html': {
+    name: 'フリードGB5・GB6系の中古車確認',
+    title: `フリードGB5・GB6中古車｜3列とFREED+、2019年改良 | ${SITE_NAME}`,
+    description: 'Honda2016年発売・2019年改良資料を基に、2代目FREEDとFREED+の列数、CROSSTAR、駆動と後席を現車で確認。',
+    image: '/images/cars/freed/gen2-2016.webp',
+    models: [{ name: '2代目フリードの現車確認', url: '/freed-gb5-used-check.html' }],
+  },
+  'noah-70-used-check.html': {
+    name: 'ノア70系の中古車確認',
+    title: `ノア70系中古車｜80系との違いと座席・維持費 | ${SITE_NAME}`,
+    description: 'トヨタ2007年・2014年発売資料を基に、ノア70系の型式、Siと標準車、座席、整備記録と支払総額を80系と比較。',
+    image: '/images/cars/noah/gen2-2007.webp',
+    models: [{ name: 'ノア70系の現車確認', url: '/noah-70-used-check.html' }],
+  },
+  'voxy-80-used-check.html': {
+    name: 'ヴォクシー80系の中古車確認',
+    title: `ヴォクシー80系の中古車確認｜前期・後期と装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の2014年発売・2017年改良資料を基に、80系ヴォクシーの外観、型式、7・8人乗りと室内装備を中古車ごとに確認する順番を整理。',
+    image: '/images/cars/voxy/gen3-2014.webp',
+    models: [{ name: 'ヴォクシー80系中古車の確認', url: '/voxy-80-used-check.html' }],
+  },
+  'noah-voxy-80-used-compare.html': {
+    name: 'ノア80系・ヴォクシー80系の中古車比較',
+    title: `ノア80系とヴォクシー80系の中古車比較｜見積もり・装備 | ${SITE_NAME}`,
+    description: 'トヨタの2014年発売・2017年改良資料を基に、ノア80系とヴォクシー80系の年式、座席、装備と2台の見積もり差額を同条件で確認。',
+    image: '/images/og/voxy-noah.webp',
+    models: [{ name: 'ノア80系', url: '/cars/noah.html' }, { name: 'ヴォクシー80系', url: '/cars/voxy.html' }],
+  },
+  'spacia-mk53s-used-check.html': {
+    name: 'スペーシアMK53Sの中古車確認',
+    title: `スペーシアMK53S中古車確認｜標準車・カスタムと装備 | ${SITE_NAME}`,
+    description: 'スズキ公式の2017年全面改良資料を基に、2代目MK53Sの標準車とカスタム、電動スライドドア、安全装備、後席を現車で確かめる手順。',
+    image: '/images/cars/spacia/gen2-2017.webp',
+    models: [{ name: 'スペーシアMK53Sの現車確認', url: '/spacia-mk53s-used-check.html' }],
+  },
+  'prius-30-50-used-check.html': {
+    name: 'プリウス30系・50系の中古車確認',
+    title: `プリウス30系・50系の中古車確認｜改良年と装備 | ${SITE_NAME}`,
+    description: 'トヨタ公式の2009年・2015年発売資料を基に30系と50系の世代、2011年・2018年の改良境界、駆動と装備、保証と総額の確認順を整理。',
+    image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png',
+    models: [{ name: 'プリウス30系・50系中古車の確認', url: '/prius-30-50-used-check.html' }],
+  },
   'noah-80-used-check.html': {
     name: 'ノア80系の中古車・2017年改良前後の確認',
     title: `ノア80系の中古車確認｜2017年改良前後・座席と装備 | ${SITE_NAME}`,
@@ -901,6 +1116,11 @@ function seoInjectPlugin() {
       }
 
       if (EDITORIAL_GUIDES[filename]) {
+        const decision = vehicleDecisionHtml(undefined, { pagePath: `/${filename}` })
+        if (decision) {
+          if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"')) throw new Error(`Unexpected purchase placement in ${filename}`)
+          html = html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>')
+        }
         return { html, tags: withAdSenseVerification(buildEditorialGuideTags(filename)) }
       }
 

@@ -23,6 +23,7 @@ export default {
     { title: '購入前はドア、型式、動力を順に確認', description: '写真では後席ドア方式と標準／カスタムを確認し、車検証の型式、2WD／4WD、自然吸気／ターボ、製造時期を販売店へ照会します。', meta: '外観 → 型式 → 駆動 → 動力' },
   ] },
   guides: [
+    { href: '/move-2014-vs-2025-sliding-door.html', label: '6代目と7代目の後席ドア', description: '2014年のヒンジ式と2025年のスライド式を標準車の画像と乗降で比べます。' },
     { href: '/cars/tanto.html', label: 'TANTOの歴代を見る', title: 'TANTO 歴代・型式', description: 'より背の高いスライドドア軽を比較する。', image: '/images/cars/tanto/top-card-front-right-v2.png' },
     { href: '/cars/n-box.html', label: 'N-BOXの歴代を見る', title: 'N-BOX 歴代・型式', description: 'スーパーハイト軽の世代と型式を比較する。', image: '/images/cars/n-box/top-card-front-right-v2.png' },
   ],

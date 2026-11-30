@@ -143,19 +143,23 @@ export default {
   },
   quickGuide: {
     title: '中古スペーシアは型式と標準車・カスタムを先に確認',
-    intro: '画像は各世代の代表車です。顔つきだけで装備や安全機能を断定せず、車両ごとの仕様を照合してください。',
+    intro: 'MK53SとJF3は展示車の後席と左右ドアを同じ使い方で試し、標準車とカスタムを混同しません。 画像は各世代の代表車です。顔つきだけで装備や安全機能を断定せず、車両ごとの仕様を照合してください。',
     items: [
       { title: '2015年の境界', text: '初代のMK32SとS-エネチャージ採用後のMK42Sは同じ初代。2015年5月の改良はNA車が先行し、ターボ車は同年8月から搭載されました。型式だけでなくエンジンと初度登録時期を照合し、2017年のMK53Sへの世代交代と分けて確認します。' },
       { title: '写真の見分け方', text: '2代目MK53Sは太いクロームと四角い車体、3代目はランプと中央の大きなエンブレムを確認。カスタムの専用グリルを標準車の前後差と混同しません。' },
-      { title: '購入前の照合', text: '型式、グレード、駆動方式とスライドドア・安全装備の実車作動を販売店で確認。後席のマルチユースフラップは3代目の判断材料です。' },
+      { title: '購入前の照合', text: 'MK53Sは標準車とカスタムを分け、型式・グレード・駆動、左右ドアの電動化、全方位モニターの採否を資料と実車で確認。後席とベビーカーの積み下ろしも試します。マルチユースフラップは3代目の装備です。' },
     ],
     links: [
       { href: '/spacia-model-code-years.html', label: '型式と発売時期を一覧で確認' },
+      { href: '/spacia-mk53s-used-check.html', label: 'MK53S中古車の装備確認へ' },
       { href: '/spacia-mk53s-vs-mk94s.html', label: '2代目と3代目を画像で比較' },
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアの選び方を比較' },
     ],
   },
   guides: [
+    { href: '/spacia-2013-vs-2023-standard.html', label: '初代と3代目の標準車', description: '間のMK53Sを飛ばして10年の違いを確認。カスタム専用顔は混ぜません。' },
+    { href: '/n-box-jf3-used-check.html', label: 'N-BOX 2代目の中古車確認', description: '競合のJF3/JF4は2020年改良を別に確認。MK53Sと左右ドア・後席を同条件で試す。' },
+    { href: '/spacia-mk53s-used-check.html', label: '2代目MK53Sの中古車確認', description: '標準・カスタムと電動ドア・安全装備・後席を現車で照合。', image: '/images/cars/spacia/gen2-2017.webp' },
     { href: '/spacia-model-code-years.html', label: 'スペーシアの型式・年式一覧', description: 'MK32S・MK42S・MK53S・MK94Sを世代と改良時期で整理する。', image: '/images/cars/spacia/gen2-2017.webp' },
     { href: '/spacia-mk53s-vs-mk94s.html', label: 'スペーシア MK53S・MK94Sの違い', description: '2代目と3代目の標準スペーシアを画像、型式、装備で比較する。', image: '/images/cars/spacia/gen3-2023.webp' },
   ],
@@ -168,7 +172,7 @@ export default {
   // back to heroImage like SOLIO's own card does.
   seo: {
     title: 'スペーシア歴代の違い｜MK32S・MK53S・MK94Sの見分け方 | CarVista',
-    description: 'スペーシア歴代3世代を画像・型式で比較。2015年のMK42S、2017年のMK53S、現行MK94Sを見分け、購入時の仕様確認とN-BOX比較へ進めます。',
+    description: 'スペーシアMK32S・MK42S・MK53S・MK94Sを外観と型式で比較。中古MK53Sの標準・カスタム、安全装備と左右ドアの現車確認へ進めます。',
   },
   defaultIndex: 2,
   generations,

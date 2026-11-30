@@ -149,19 +149,21 @@ export default {
   },
   quickGuide: {
     title: '中古フリードは型式・改良年・仕様を順に確認',
-    intro: '外観の印象だけでAIR／CROSSTARや前後期を判定せず、掲載画像の代表仕様と照合します。',
+    intro: 'チャイルドシート設置後に3列目を使うなら、2列目の通路を候補車ごとに試します。 外観の印象だけでAIR／CROSSTARや前後期を判定せず、掲載画像の代表仕様と照合します。',
     items: [
       { title: 'GB5〜GB8｜2019年改良', text: 'グリルの印象だけで判定せず、車検証の型式と初度登録、現車の外装を照合。2019年改良ではCROSSTARが追加され、Honda SENSINGは全タイプ標準となり後方誤発進抑制機能も加わりました。改良前の個体にも同じ装備があると決めつけないでください。' },
       { title: 'GT1〜GT8｜AIRとCROSSTAR', text: '2024年登場の3代目。CROSSTAR専用のフロントグリル・バンパーとホイールアーチプロテクターを、2代目からの世代差と混同しないでください。' },
-      { title: '中古車で確認', text: '車検証の型式・グレードと、3列車か2列のFREED+かを照合。乗車定員、スライドドアの実動作、安全装備を現車と装備表で確認します。' },
+      { title: '中古車で確認', text: '型式・グレードと乗車定員を照合。2024年型AIR・AIR EX・CROSSTARの5・6・7人乗りを分け、チャイルドシート設置後の3列目への通路、ベビーカーの積み下ろし、スライドドアの動作を現車で確認します。' },
     ],
     links: [
       { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
+      { href: '/freed-2024-seats-used-check.html', label: '2024年型の座席と現車確認' },
       { href: '/freed-gb5-zenki-kouki.html', label: 'GB5前期・後期の画像比較' },
       { href: '/freed-gen2-vs-gen3.html', label: 'GB系とGT系の世代比較' },
     ],
   },
   guides: [
+    { href: '/sienta-freed-family-compare.html', label: 'シエンタ10系と座席・荷室を比較', description: '2列5人と3列6・7人の使い方を、荷物を積んだ状態で比較。' },
     { href: '/freed-2024-seats-used-check.html', label: '2024年型の5・6・7人乗り確認', description: 'AIR・AIR EX・CROSSTARの定員、2列・3列と現車確認。', image: '/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-model-code-years.html', label:'フリードの型式・年式一覧', description:'GB3からGT8まで、動力・駆動方式と改良の違いを確認。', image:'/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-gen1-vs-gen2.html', label:'フリード 初代・2代目の違い', description:'初代GB3系と2代目GB5系を画像、型式、装備で比較する。', image:'/images/cars/freed/gen2-2016.webp' },

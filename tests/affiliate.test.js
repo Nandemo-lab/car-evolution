@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { vehicleDecisionHtml } from '../src/affiliate.js'
+import { affiliateDestinations, pendingValuationPages, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {
   assert.equal(vehicleDecisionHtml(), '')
@@ -12,12 +12,40 @@ test('only configured HTTPS partners render a labeled sponsored link', () => {
   const html = vehicleDecisionHtml({
     usedCarSearch: { partner: 'approved-partner', status: 'approved', enabled: true, url: 'https://example.test/search?q=1&sort=2' },
     valuation: { partner: 'invalid', status: 'approved', enabled: true, url: 'javascript:alert(1)' },
-  })
+  }, { pagePath: '/noah-80-used-check.html' })
   assert.match(html, /PR・広告/)
   assert.match(html, /個人情報/)
   assert.match(html, /https:\/\/example\.test\/search\?q=1&amp;sort=2/)
   assert.match(html, /rel="sponsored noopener noreferrer"/)
   assert.equal((html.match(/href=/g) ?? []).length, 1)
+})
+
+test('IDOM stock inquiry remains invisible without exact A8 creative and publication approval', () => {
+  assert.equal(affiliateDestinations.usedCarSearch.partner, 'a8_idom_stock_inquiry_04_0916')
+  assert.equal(affiliateDestinations.usedCarSearch.program, '04-0916')
+  assert.equal(affiliateDestinations.usedCarSearch.status, 'approved')
+  assert.equal(affiliateDestinations.usedCarSearch.enabled, false)
+  assert.equal(affiliateDestinations.usedCarSearch.creativeHtml, null)
+  for (const pagePath of purchasePages) assert.equal(vehicleDecisionHtml(undefined, { pagePath }), '', pagePath)
+  assert.equal(vehicleDecisionHtml(undefined, { pagePath: '/cars/voxy.html' }).includes('usedCarSearch'), false)
+})
+
+test('an approved A8 creative is shown once only on a purchase-intent page, with source-level click dimensions', () => {
+  const creative = '<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">正式広告文言</a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=fixture" alt="">'
+  const candidate = { ...affiliateDestinations.usedCarSearch, enabled: true, creativeHtml: creative }
+  for (const pagePath of purchasePages) {
+    const html = vehicleDecisionHtml({ usedCarSearch: candidate }, { pagePath })
+    assert.equal((html.match(/px\.a8\.net/g) || []).length, 1)
+    assert.match(html, /data-referral="usedCarSearch"/)
+    assert.match(html, /data-partner="a8_idom_stock_inquiry_04_0916"/)
+    assert.match(html, /data-placement="purchase-decision"/)
+    assert.match(html, /PR・広告/)
+    assert.doesNotMatch(html, /data-referral="valuation"/)
+  }
+  for (const pagePath of ['/cars/voxy.html', '/prius-30-vs-50.html', '/cars/tanto.html']) {
+    assert.equal(vehicleDecisionHtml({ usedCarSearch: candidate }, { pagePath }), '')
+  }
+  assert.equal(vehicleDecisionHtml({ usedCarSearch: { ...candidate, creativeHtml: null } }, { pagePath: '/noah-80-used-check.html' }), '')
 })
 
 test('A8 creatives stay byte-for-byte intact and cannot use synthetic text links', () => {
@@ -26,6 +54,7 @@ test('A8 creatives stay byte-for-byte intact and cannot use synthetic text links
   const html = vehicleDecisionHtml({ valuation: enabled }, { pagePath: '/cars/noah.html' })
   assert.ok(html.includes(creative))
   assert.match(html, /data-referral="valuation"/)
+  assert.match(html, /data-placement="replacement-decision"/)
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, creativeHtml: undefined, url: 'https://px.a8.net/' } }, { pagePath: '/cars/noah.html' }), '')
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, enabled: false } }, { pagePath: '/cars/noah.html' }), '')
 })
@@ -34,6 +63,15 @@ test('only selected replacement pages can show the approved valuation creative',
   const approved = { partner: 'a8_s00000014380003', status: 'approved', enabled: true,
     creativeHtml: '<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">カーネクスト</a>\n<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=fixture" alt="">' }
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /カーネクスト/)
+  assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /<details open data-vehicle-intent="valuation">/)
   assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/prius-30-vs-50.html' }), '')
   assert.equal(vehicleDecisionHtml(), '') // A missing page path must never show the creative.
+  for (const pagePath of pendingValuationPages) {
+    assert.equal(vehicleDecisionHtml({ valuation: approved }, { pagePath }), '', `${pagePath} must remain disabled`)
+  }
+  assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /売却手取り/)
+  const voxy = vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/voxy.html' })
+  assert.match(voxy, /\/voxy-80-used-check\.html#replacement-cost-heading/)
+  assert.equal((voxy.match(/px\.a8\.net/g) ?? []).length, 1) // the approved creative is unchanged
+  assert.doesNotMatch(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/noah.html' }), /voxy-80-used-check/)
 })

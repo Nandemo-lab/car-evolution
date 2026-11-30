@@ -23,7 +23,7 @@ const getHtml = async pathname => {
   return response.text()
 }
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(match => [match[1], match[2] ?? match[3] ?? '']))
-const stripHash = value => value.split('#')[0]
+const stripHash = value => value.split('#')[0].split('?')[0]
 const normalizePath = (from, value) => {
   if (value.startsWith('/')) return stripHash(value)
   const base = dirname(from === '/' ? '/index.html' : from)
