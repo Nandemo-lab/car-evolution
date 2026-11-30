@@ -1,6 +1,7 @@
 import { bindModelFinder } from './model-finder.js'
 import { bindYearFinder } from './vehicle-year-finder.js'
 import './home.css'
+import './review-home.css'
 import './click-glow.js'
 import roadmap from './roadmap.js'
 import { homeCarsHtml, homeCatalog, homeComparisonLinksHtml } from './home-cars-html.js'
@@ -100,6 +101,7 @@ function renderAllCarsSummary(cars, roadmap) {
   const count = homeCatalog(cars).length
   const modelWord = count === 1 ? 'Model' : 'Models'
   let text = `${count} ${modelWord}`
+  if (['a', 'b', 'c'].includes(document.documentElement.dataset.review)) text = `${count}車種`
   if (roadmap.length > 0) {
     text += ` · ${roadmap.length} Coming Soon`
   }
