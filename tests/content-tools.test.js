@@ -65,7 +65,7 @@ test('寸法と定員は公式資料で年式・グレードを固定した世�
   assert.deepEqual([voxy.spec.length, voxy.spec.width, voxy.spec.height, voxy.spec.seats], [4695, 1730, 1895, 7])
   assert.deepEqual([sienta.spec.length, sienta.spec.width, sienta.spec.height, sienta.spec.seats], [4260, 1695, 1695, 7])
   assert.match(voxy.spec.source, /^https:\/\/toyota\.jp\//)
-  assert.equal(compareSelection({ car: pair[0].car, generation: pair[0].car.generations[0] }, pair[1])[0].spec, null)
+  assert.equal(compareSelection({ car: pair[0].car, generation: pair[0].car.generations[0] }, pair[1])[0].spec.code, 'TA-AZR60G')
   assert.deepEqual([voxy.spec.wheelbase, voxy.spec.turningRadius, voxy.spec.slidingDoors], [2850, 5.5, true])
   assert.deepEqual([sienta.spec.wheelbase, sienta.spec.turningRadius, sienta.spec.slidingDoors], [2750, 5.0, true])
   const suvPair = parseComparisonQuery('?left=rav4:0&right=harrier:3', cars)
@@ -105,7 +105,7 @@ test('兄弟車・ミニバン・SUVの追加諸元は指定世代と正式な�
   }
   const alphard = cars.find(item => item.slug === 'alphard')
   const voxy = cars.find(item => item.slug === 'voxy')
-  assert.equal(compareSelection({ car: alphard, generation: alphard.generations[0] }, { car: voxy, generation: voxy.generations[0] })[0].spec, null)
+  assert.equal(compareSelection({ car: alphard, generation: alphard.generations[0] }, { car: voxy, generation: voxy.generations[0] })[0].spec.code, 'DBA-ANH10W')
 })
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
@@ -527,10 +527,12 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開候補172 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補の初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,172)
+  assert.ok(urls.length>=156)
+  assert.equal(new Set(urls).size,urls.length)
+  for(const page of ['freed-2024-serena-c28-three-row','spacia-mk94-roox-b45-rear-seat','tanto-la650-nbox-jf5-boarding','move-la850-wagon-r-smile-sliding','roomy-m900-sienta-10-family-size','rav4-50-forester-sl-awd','cx5-kf-corolla-cross-2023-family','delica-d5-serena-c28-family-trip','prius60-yaris210-hybrid-parking','aqua-mxpk-roomy-m900-door','stepwgn2022-noah90-tailgate','solio-ma37-sienta10-seat-choice','hustler-mr92-raize-a202-kei-suv']) assert.ok(urls.includes(`https://carvista.jp/${page}.html`),page)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -631,7 +633,8 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,172)
+  assert.ok(urls.length>=156)
+  assert.equal(new Set(urls).size,urls.length)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')

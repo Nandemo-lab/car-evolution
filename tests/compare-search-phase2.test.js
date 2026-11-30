@@ -38,7 +38,7 @@ test('seating filter includes only verified exact catalog grades', () => {
   for (const [count, candidates] of [[5, five], [7, seven], [8, eight]]) {
     for (const candidate of candidates) {
       assert.equal(candidate.spec.seats, count)
-      assert.match(candidate.spec.grade, /20\d\d年\d{1,2}月/)
+      assert.match(candidate.spec.grade, /(?:19|20)\d\d年\d{1,2}月/)
       assert.match(candidate.spec.source, /^https:\/\/toyota\.jp\/ucar\/catalog\//)
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
@@ -70,5 +70,28 @@ test('eleven manufacturer catalog grades belong to the selected generations only
     assert.deepEqual([spec.code, spec.length, spec.width, spec.height, spec.wheelbase, spec.turningRadius, spec.seats], values)
     assert.match(spec.source, new RegExp(`/car-(?:${slug === 'yaris' && index === 2 ? 'VITZ' : slug.toUpperCase()})/`))
     assert.equal(spec.slidingDoors, undefined, 'the catalog record alone does not prove the door type')
+  }
+})
+
+test('nine earlier generations retain period-specific dimensions and type codes', async () => {
+  const { compareSelection } = await import('../src/compare-selection.js')
+  const official = [
+    ['noah', 0, 'TA-AZR60G', 4615, 1695, 1850, 2825, 5.5, 8],
+    ['voxy', 0, 'TA-AZR60G', 4560, 1695, 1850, 2825, 5.5, 8],
+    ['alphard', 0, 'DBA-ANH10W', 4840, 1805, 1935, 2900, 5.6, 8],
+    ['harrier', 0, 'TA-MCU10W', 4575, 1815, 1650, 2615, 5.7, 5],
+    ['harrier', 1, 'UA-MCU35W', 4730, 1845, 1680, 2715, 5.7, 5],
+    ['prius', 0, 'HK-NHW10', 4275, 1695, 1490, 2550, 4.7, 5],
+    ['prius', 1, 'ZA-NHW20', 4445, 1725, 1490, 2700, 5.1, 5],
+    ['yaris', 0, 'GF-SCP10', 3610, 1660, 1500, 2370, 4.3, 5],
+    ['yaris', 1, 'DBA-SCP90', 3750, 1695, 1520, 2460, 4.7, 5],
+  ]
+  const other = { car: cars.find(item => item.slug === 'sienta'), generation: cars.find(item => item.slug === 'sienta').generations[2], index: 2 }
+  for (const [slug, index, ...values] of official) {
+    const car = cars.find(item => item.slug === slug)
+    const spec = compareSelection({ car, generation: car.generations[index], index }, other)[0].spec
+    assert.deepEqual([spec.code, spec.length, spec.width, spec.height, spec.wheelbase, spec.turningRadius, spec.seats], values)
+    assert.match(spec.source, /^https:\/\/toyota\.jp\/ucar\/catalog\//)
+    assert.equal(spec.slidingDoors, undefined)
   }
 })
