@@ -47,6 +47,16 @@ test('the sixteen original image jobs and twenty-six later jobs form one unique 
   assert.deepEqual(unpublishedVehicles.slice(0, 5).map(vehicle => vehicle.generations.length), [4, 3, 2, 5, 2])
 })
 
+test('all forty-two image jobs remain gated after specification checks', () => {
+  const rows = readFileSync(new URL('../docs/product/image-production-readiness-42.tsv', import.meta.url), 'utf8').trimEnd().split('\n').map(line => line.split('\t'))
+  assert.equal(rows.length, 43)
+  const [header, ...jobs] = rows
+  assert.deepEqual(header, ['filename', 'model', 'generation', 'year', 'grade', 'spec_status', 'spec_reference', 'production_status', 'missing_evidence', 'after_production', 'public_status'])
+  assert.deepEqual(new Set(jobs.map(row => row[0])), new Set(unpublishedVehicles.flatMap(vehicle => vehicle.images.plannedFiles.map(file => file.filename))))
+  assert.equal(jobs.filter(row => row[5] === '諸元確定').length, unpublishedStageSpecs.length)
+  assert.ok(jobs.every(row => row[7] === '追加資料要' && row[9].includes('制作後照合要') && row[10] === '画像未完成・公開除外'))
+})
+
 test('staged comparison routes link only to published cars and stay outside public search', () => {
   assert.equal(unpublishedVehicles.length, 18)
   for (const model of unpublishedVehicles) {
@@ -61,8 +71,8 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 27)
-  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['odyssey', 'brz', 'note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
+  assert.equal(unpublishedStageSpecs.length, 41)
+  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['fit', 'odyssey', 'brz', 'note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf', 'mazda3', 'outlander-phev']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
     const vehicle = unpublishedVehicles.find(item => item.slug === spec.slug)
