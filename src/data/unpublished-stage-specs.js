@@ -2,6 +2,17 @@
 // Never import these rows into public comparison until the corresponding
 // images, generation mapping and release review are complete.
 export const unpublishedStageSpecs = [
+  { slug: 'alto', generationIndex: 1, year: 2021, grade: 'L CVT', code: '3BA-HA37S', drive: 'FF',
+    length: 3395, width: 1475, height: 1525, wheelbase: 2460, seats: 4, weightKg: 680,
+    powertrain: 'R06A 0.658L ガソリン・CVT',
+    conditions: '2021年12月発売時のL・2WD CVT、カメラ等メーカーオプション非装着の車重680kg。資料の［690］はオプション装着時で混ぜない。公式PDFはALTO表記・HA37SのL列を根拠とする。寸法図のHYBRID X画像はLの外観証拠に使用しない。',
+    source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/altolapin/39.pdf',
+    supportingSources: ['https://www.suzuki.co.jp/release/a/2021/1210/pdf/1210.pdf'] },
+  { slug: 'mira-es', generationIndex: 0, year: 2011, grade: 'L CVT', code: 'DBA-LA300S', drive: 'FF',
+    length: 3395, width: 1475, height: 1500, wheelbase: 2455, turningRadius: 4.4, seats: 4, weightKg: 730,
+    powertrain: 'KF 0.658L ガソリン・CVT',
+    conditions: '2011年9月発売時の標準L・FF。JC08モード30.0km/L、10・15モード32.0km/L。公式カタログの画像は他グレード共通と明示されているため、外観照合の証拠には使わない。',
+    source: 'https://aws.u-catch.daihatsu.co.jp/catalog/MIRA_ES/GRADE__10071950/' },
   { slug: 'note', generationIndex: 1, year: 2012, grade: 'X', code: 'DBA-E12', drive: 'FF',
     length: 4100, width: 1695, height: 1525, wheelbase: 2600, turningRadius: 4.7, seats: 5, weightKg: 1040,
     powertrain: 'HR12DE 1.198L ガソリン・エクストロニックCVT',
