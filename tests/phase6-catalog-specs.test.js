@@ -9,6 +9,9 @@ import freed from '../src/cars/freed.js'
 import forester from '../src/cars/forester.js'
 import crosstrek from '../src/cars/crosstrek.js'
 import levorg from '../src/cars/levorg.js'
+import jimny from '../src/cars/jimny.js'
+import legacy from '../src/cars/legacy.js'
+import delicaMini from '../src/cars/delica-mini.js'
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 test('RAV4 60 grade-specific measurements are selectable and stay distinct', () => {
@@ -64,4 +67,21 @@ test('SUBARU SUV and wagon grade records add previously uncovered generations', 
   assert.equal(phase6CatalogSpecs['forester:5'][0].length - phase6CatalogSpecs['forester:4'][0].length, 30)
   assert.equal(phase6CatalogSpecs['levorg:1'][0].wheelbase - phase6CatalogSpecs['levorg:0'][0].wheelbase, 20)
   assert.equal(phase6CatalogSpecs['crosstrek:1'][0].code, 'DBA-GT7')
+})
+
+test('distinct Jimny bodies, Outback and Delica Mini add exact-size comparisons', () => {
+  for (const [slug, index, car] of [
+    ['jimny', 0, jimny], ['jimny', 1, jimny],
+    ['legacy', 6, legacy], ['delica-mini', 1, delicaMini],
+  ]) {
+    const row = phase6CatalogSpecs[`${slug}:${index}`][0]
+    assert.deepEqual(validateExactSpec(row, car.generations[index], `${slug}:${index}`), [])
+    assert.equal(availableComparisonSpecs(slug, index).find(spec => spec.id === row.id), row)
+  }
+  const sierra = phase6CatalogSpecs['jimny:0'][0]
+  const nomade = phase6CatalogSpecs['jimny:1'][0]
+  assert.equal(nomade.length - sierra.length, 340)
+  assert.equal(nomade.wheelbase - sierra.wheelbase, 340)
+  assert.notEqual(sierra.code, nomade.code)
+  assert.equal(phase6CatalogSpecs['delica-mini:1'][0].code, '4BA-BA6A')
 })

@@ -114,7 +114,7 @@ export const nextUnpublishedVehicles = [
     uniqueQuestion: '国内5代目の発売時と2023年再発売型は世代交代ではないことを明示して比較する。',
     stages: [
       { label: '5代目発売時', period: '2013年11月〜', code: 'RC1（ガソリン2WD代表）', appearance: '低床のスライドドア車体。ABSOLUTE専用グリルを標準車へ混ぜない。', subject: '2013年発売時の5代目G・2WD' },
-      { label: '2023年再発売時', period: '2023年12月〜', code: 'グレード別型式は仕様表照合待ち', appearance: '同じ5代目系の改良。e:HEV ABSOLUTEの外装と発売時Gを同一条件と誤認しない。', subject: '2023年再発売時のe:HEV ABSOLUTE' },
+      { label: '2023年再発売時', period: '2023年12月〜', code: 'RC5（e:HEV ABSOLUTE・FF代表）', appearance: '同じ5代目系の改良。e:HEV ABSOLUTEの外装と発売時Gを同一条件と誤認しない。', subject: '2023年再発売時のe:HEV ABSOLUTE' },
     ],
     sources: ['https://global.honda/jp/news/2013/4131031-odyssey.html', 'https://global.honda/jp/news/2023/4231207-odyssey.html'],
   }),

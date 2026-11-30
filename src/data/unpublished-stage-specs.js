@@ -2,6 +2,12 @@
 // Never import these rows into public comparison until the corresponding
 // images, generation mapping and release review are complete.
 export const unpublishedStageSpecs = [
+  { slug: 'odyssey', generationIndex: 1, year: 2023, grade: 'e:HEV ABSOLUTE', code: '6AA-RC5', drive: 'FF',
+    length: 4860, width: 1820, height: 1695, wheelbase: 2900, turningRadius: 5.4, seats: 7, weightKg: 1920,
+    powertrain: '2.0L e:HEV・電気式無段変速機',
+    conditions: '2023年12月発表・国内再発売期のe:HEV ABSOLUTE・FF・7人乗り。Hondaの同発表モデル公式アーカイブを照合。EXやBLACK EDITIONは車重が1950kgで、2013年のガソリンGとは別条件。',
+    source: 'https://www.honda.co.jp/auto-archive/odyssey/2025/common/pdf/odyssey_spec_list.pdf',
+    supportingSources: ['https://global.honda/jp/news/2023/4231207-odyssey.html'] },
   { slug: 'brz', generationIndex: 0, year: 2012, grade: 'S 6MT', code: 'DBA-ZC6', drive: 'FR',
     length: 4240, width: 1775, height: 1300, wheelbase: 2570, turningRadius: 5.4, seats: 4, weightKg: 1230,
     powertrain: 'FA20 2.0L 水平対向ガソリン・6MT',

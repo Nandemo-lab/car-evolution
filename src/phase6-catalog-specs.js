@@ -1,6 +1,20 @@
 // Manufacturer grade pages checked on 2026-11-30. Each entry fixes one
 // release month, grade and drivetrain; missing fields are intentionally omitted.
 export const phase6CatalogSpecs = {
+  // Distinct 3-door and 5-door Jimny-family bodies, each with a fixed 5MT
+  // column. The kei JB64 is a separate car and is not added to either row.
+  'jimny:0': [
+    { id: 'suzuki-201807-sierra-jc-5mt', grade: '2018年7月 ジムニーシエラ JC 5MT パートタイム4WD・4人乗り', code: '3BA-JB74W', length: 3550, width: 1645, height: 1730, wheelbase: 2250, turningRadius: 4.9, seats: 4, weight: 1070, drive: '4WD', powertrain: '1.5L ガソリン・5MT', source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/jimnysmall/195.pdf' },
+  ],
+  'jimny:1': [
+    { id: 'suzuki-202504-nomade-fc-5mt', grade: '2025年4月 ジムニーノマド FC 5MT パートタイム4WD・4人乗り', code: '3BA-JC74W', length: 3890, width: 1645, height: 1725, wheelbase: 2590, turningRadius: 5.7, seats: 4, weight: 1180, drive: '4WD', powertrain: '1.5L ガソリン・5MT', source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/jimnysmall/214.pdf' },
+  ],
+  'legacy:6': [
+    { id: 'subaru-202112-outback-limited-ex', grade: '2021年12月 Outback Limited EX 1.8Lターボ AWD・5人乗り', code: '4BA-BT5', length: 4870, width: 1875, height: 1675, wheelbase: 2745, turningRadius: 5.5, seats: 5, weight: 1690, drive: 'AWD', powertrain: '1.8L 直噴ターボ', fuelEconomy: { cycle: 'JC08', kmPerL: 15.8 }, source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10140987' },
+  ],
+  'delica-mini:1': [
+    { id: 'mitsubishi-202510-tpremium-delimaru-awd', grade: '2025年10月 T Premium DELIMARU Package 4WD・4人乗り', code: '4BA-BA6A', length: 3395, width: 1475, height: 1815, wheelbase: 2495, turningRadius: 4.9, seats: 4, weight: 1050, drive: '4WD', powertrain: '0.659L ターボ・CVT', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.8 }, source: 'https://www.mitsubishi-motors.co.jp/lineup/delica_mini/pdf/delica_mini.pdf' },
+  ],
   // The SUBARU U-Car grade pages fix the registration code and measurements.
   // Their stock photos may show a different grade, so they certify no exterior.
   'forester:4': [
