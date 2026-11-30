@@ -39,11 +39,12 @@ test('seating filter includes only verified exact catalog grades', () => {
     for (const candidate of candidates) {
       assert.equal(candidate.spec.seats, count)
       assert.match(candidate.spec.grade, /(?:19|20)\d\d年\d{1,2}月/)
-      assert.match(candidate.spec.source, /^https:\/\/(?:toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)|www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/)/)
+      assert.match(candidate.spec.source, /^https:\/\/(?:toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)|www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/|www\.honda\.co\.jp\/(?:auto-archive\/|factbook\/auto\/|CR-V\/webcatalog\/type\/compare\/|VEZEL\/common\/pdf\/)|www\.mazda\.co\.jp\/globalassets\/assets\/cars\/cx-5\/common\/pdf\/)/)
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
   }
-  assert.deepEqual(verifiedSeatCandidates(cars, 6), [])
+  assert.ok(verifiedSeatCandidates(cars, 6).some(candidate => candidate.car.slug === 'freed'))
+  assert.ok(verifiedSeatCandidates(cars, 4).some(candidate => candidate.car.slug === 'n-box'))
   assert.deepEqual(verifiedSeatCandidates(cars, ''), [])
 })
 

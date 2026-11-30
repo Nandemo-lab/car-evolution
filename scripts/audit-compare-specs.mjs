@@ -1,5 +1,6 @@
 import { readdir } from 'node:fs/promises'
 import { availableComparisonSpecs, compareSelection } from '../src/compare-selection.js'
+import { phase6SourceTables } from '../src/phase6-catalog-specs.js'
 
 const catalogCars = {
   alphard: ['ALPHARD', 'ALPHARD_G', 'ALPHARD_HYBRID'],
@@ -14,6 +15,23 @@ const suzukiGradeTables = {
   solio: ['wagonrsolio/207.pdf', '2020年12月'],
   'wagon-r-smile': ['wagonr/77.pdf', '2021年8月'],
 }
+const phase6Tables = new Map([
+  [phase6SourceTables.nboxOld, ['n-box', '2017年8月']],
+  [phase6SourceTables.nbox, ['n-box', '2023年9月']],
+  [phase6SourceTables.freedFirst, ['freed', '2016年8月']],
+  [phase6SourceTables.freedOld, ['freed', '2024年5月']],
+  [phase6SourceTables.freed, ['freed', '2024年6月']],
+  [phase6SourceTables.stepwgnOld, ['stepwgn', '2022年4月']],
+  [phase6SourceTables.stepwgn, ['stepwgn', '2025年5月']],
+  [phase6SourceTables.vezelOld, ['vezel', '2021年3月']],
+  [phase6SourceTables.vezel, ['vezel', '2026年11月']],
+  [phase6SourceTables.crvOld, ['cr-v', '2022年12月']],
+  [phase6SourceTables.crv, ['cr-v', '2026年2月']],
+  [phase6SourceTables.hustlerOld, ['hustler', '2014年1月']],
+  [phase6SourceTables.cx5, ['cx-5', '2021年11月']],
+  [phase6SourceTables.solio, ['solio', '2011年1月']],
+  [phase6SourceTables.spacia, ['spacia', '2017年12月']],
+])
 
 // The UI may omit an unverified field. A populated field must describe one
 // explicit catalog grade, not a whole generation or a mix of specifications.
@@ -51,7 +69,13 @@ export function validateExactSpec(spec, generation, label) {
       const month = (spec.grade ?? '').match(/^(\d{4})年(\d{1,2})月/)
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
-    if (spec.sourceColumn !== undefined) {
+    if (spec.id?.startsWith('phase6-')) {
+      const [expectedSlug, month] = phase6Tables.get(spec.source) ?? []
+      const slug = label.split(':')[0]
+      if (!expectedSlug || expectedSlug !== slug || !spec.grade.startsWith(month + ' ')) report('phase6 manufacturer table model or snapshot month differs')
+      const match = /^(.+) \/ (2WD|4WD) \/ (\d+)名$/.exec(spec.sourceColumn ?? '')
+      if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2] || spec.seats !== Number(match[3])) report('phase6 table grade, drive or seating column differs')
+    } else if (spec.sourceColumn !== undefined) {
       if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
       const [tablePath, month] = suzukiGradeTables[slug] ?? []
       if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')

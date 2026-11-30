@@ -53,3 +53,33 @@ test('purchase and comparison intent return the named published car and relevant
   assert.deepEqual(carRoutes('架空車 購入'), [])
   assert.deepEqual(carRoutes('B43W 購入'), [], 'staged vehicles remain excluded')
 })
+
+test('manufacturer, spaced English names and short official generation labels resolve without guessed models', () => {
+  for (const [query, route] of [
+    ['トヨタ ヴォクシー 90系', '/cars/voxy.html'],
+    ['ホンダ N-BOX JF3', '/cars/n-box.html'],
+    ['スズキ スペーシア MK94S', '/cars/spacia.html'],
+    ['マツダ CX-5 KF 2020', '/cars/cx-5.html'],
+    ['n box jf3', '/cars/n-box.html'],
+  ]) assert.equal(carRoutes(query)[0], route, query)
+  assert.deepEqual(matches('ホンダ N-BOX JF3'), ['n-box:1'])
+  assert.deepEqual(matches('マツダ CX-5 KF 2020'), ['cx-5:0'])
+  assert.deepEqual(matches('マツダ CX-5 KF 2026'), ['cx-5:0'], 'transition year remains a candidate for KF')
+  assert.deepEqual(matches('マツダ CX-5 KF 2010'), [])
+  assert.deepEqual(matches('スズキ スペーシア MK94S 2018'), [])
+})
+
+test('official short grade names and English HYBRID terms never create an older grade', () => {
+  assert.deepEqual(matches('シエンタ G 2022'), ['sienta:2'])
+  assert.deepEqual(matches('シエンタ G 2012'), [])
+  assert.deepEqual(matches('ヴォクシー HYBRID S-Z 2022'), ['voxy:3'])
+  assert.deepEqual(matches('ヴォクシー HYBRID S-Z 2007'), [])
+  assert.ok(findModelDestinations(cars, 'ノア ハイブリッドS-G 2022')
+    .every(result => !result.href.includes('80-used')), 'an exact new trim must not suggest an old-model purchase guide')
+})
+
+test('a guide linked from both car records must actually discuss both named cars', () => {
+  const results = findModelDestinations(cars, 'N BOX vs スペーシア')
+  assert.ok(results.some(result => result.kind === '任意比較'))
+  assert.ok(results.every(result => result.href !== '/n-box-jf3-used-check.html'))
+})

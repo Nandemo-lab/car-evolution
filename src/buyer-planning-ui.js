@@ -5,13 +5,14 @@ const yen = value => value.toLocaleString('ja-JP')
 const storage = () => { try { return sessionStorage } catch { return null } }
 const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
-const number = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+const number = (name, label, min, max, value = '', step = 1) => `<label>${label}<input name="${name}" type="number" inputmode="${step === 1 ? 'numeric' : 'decimal'}" min="${min}" max="${max}" step="${step}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
 
 // Mount next to the existing comparison flow; no independent copy of the
 // catalog registry, no default vehicle prices or operating costs.
 export function mountBuyerPlanning(finder, rows, getKeys) {
   const section = document.createElement('details')
   section.className = 'comparison-notebook'
+  section.id = 'buyer-total-cost'
   section.innerHTML = `<summary>候補の条件を引き継いで、3・5・10年の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
     <form data-planning-form><div class="vehicle-filter-controls">
@@ -20,7 +21,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       ${number('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
       ${number('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
       ${number('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
-      ${number('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
+      ${number('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170, 0.1)}
       ${number('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
