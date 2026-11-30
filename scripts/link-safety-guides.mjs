@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'tanto-la650-spacia-mk94-opening.html': ['tanto-la650-2021-acc-electric-parking', 'タントLA650系を家族の送迎で選ぶ際、助手席側の開口だけで運転支援の有無を決めません。2021年改良ではXターボ・カスタムRS系の電動パーキング標準化と、X・カスタムX系のスマートクルーズパックのオプション設定を分けて確認します。'],
   'sienta-170-funbase-used-check.html': ['sienta-170-2015-vs-2018-safety', 'FUNBASEの2018年登場と安全装備の改良は別の確認点です。2015年型ではSafety Sense Cはオプション、2018年改良では昼間歩行者検知を追加。中古の個体ごとに装備表を照合します。'],
   'sienta-10-seats-used-check.html': ['sienta-170-2015-vs-2018-safety', '10系から170系も購入候補に戻すなら、古い世代の安全支援を現行型と同じ機能名だけで比較しません。2015年のオプション条件と2018年の改良内容を先に切り分けます。'],
   'noah-80-used-check.html': ['noah-voxy-80-2016-vs-2017-safety', '80系ノアの中古車では2016年のSafety Sense C設定と2017年改良後のグレード・福祉仕様の脚注を確認。発売年と車名だけで搭載を断定しないよう、装備表と個体の状態を並べます。'],
