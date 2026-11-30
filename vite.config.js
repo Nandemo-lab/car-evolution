@@ -578,7 +578,7 @@ const EDITORIAL_GUIDES = {
     name: 'ルーミーとソリオの家族向け中古車比較',
     title: `ルーミーとソリオの中古車比較｜後席・荷室・装備 | ${SITE_NAME}`,
     description: '2020年改良ルーミーと2020年発売の4代目ソリオを、後席・荷室・左右スライドドアと中古車の総額で比べる手順。',
-    image: '/images/cars/roomy/top-card-front-right-v2.png',
+    image: '/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp',
     models: [{ name: 'ルーミー', url: '/cars/roomy.html' }, { name: 'ソリオ', url: '/cars/solio.html' }],
   },
   'n-box-jf3-used-check.html': {
