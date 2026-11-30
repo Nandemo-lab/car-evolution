@@ -19,4 +19,25 @@ export const phase7CatalogSpecs = {
   'n-box:0': [
     { id: 'honda-201511-nbox-c-ff', grade: '2015年11月 N-BOX C FF・4人乗り', code: 'DBA-JF1', length: 3395, width: 1475, height: 1780, wheelbase: 2520, turningRadius: 4.5, seats: 4, weight: 950, drive: 'FF', powertrain: '0.658L ガソリン・CVT', fuelEconomy: { cycle: 'JC08', kmPerL: 25.6 }, source: 'https://www.honda.co.jp/auto-archive/nbox/2017/common/pdf/nbox_spec_list.pdf' },
   ],
+  'tanto:0': [
+    { id: 'daihatsu-200311-tanto-x-ff', grade: '2003年11月 X FF・4人乗り', code: 'UA-L350S', length: 3395, width: 1475, height: 1725, wheelbase: 2440, turningRadius: 4.5, seats: 4, weight: 870, drive: 'FF', powertrain: '0.659L ガソリン・4AT', fuelEconomy: { cycle: '10・15', kmPerL: 18.0 }, source: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10014483/' },
+  ],
+  'tanto:1': [
+    { id: 'daihatsu-200712-tanto-x-ff', grade: '2007年12月 X FF・4人乗り', code: 'DBA-L375S', length: 3395, width: 1475, height: 1750, wheelbase: 2490, turningRadius: 4.3, seats: 4, weight: 920, drive: 'FF', powertrain: '0.658L ガソリン・4AT', fuelEconomy: { cycle: '10・15', kmPerL: 18.2 }, source: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10044860/' },
+  ],
+  'tanto:2': [
+    { id: 'daihatsu-201310-tanto-x-sa-ff', grade: '2013年10月 X SA FF・4人乗り', code: 'DBA-LA600S', length: 3395, width: 1475, height: 1750, wheelbase: 2455, turningRadius: 4.4, seats: 4, weight: 930, drive: 'FF', powertrain: '0.658L ガソリン・CVT', fuelEconomy: { cycle: 'JC08', kmPerL: 28.0 }, source: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10085041/' },
+  ],
+  'tanto:3': [
+    { id: 'daihatsu-201907-tanto-custom-x-ff', grade: '2019年7月 カスタムX FF・4人乗り', code: '6BA-LA650S', length: 3395, width: 1475, height: 1755, wheelbase: 2460, turningRadius: 4.4, seats: 4, weight: 900, drive: 'FF', powertrain: '0.658L ガソリン・CVT', fuelEconomy: { cycle: 'WLTC', kmPerL: 21.2 }, source: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10122391/' },
+  ],
+  'vezel:0': [
+    { id: 'honda-201312-vezel-g-ff', grade: '2013年12月 G 1.5Lガソリン FF・5人乗り', code: 'DBA-RU1', length: 4295, width: 1770, height: 1605, wheelbase: 2610, turningRadius: 5.3, seats: 5, drive: 'FF', powertrain: '1.5L ガソリン・CVT', source: 'https://www.honda.co.jp/factbook/auto/VEZEL/201312/P26.pdf' },
+  ],
+  'vezel:1': [
+    { id: 'honda-202104-vezel-ehev-x-ff', grade: '2021年4月 e:HEV X FF・5人乗り', code: '6AA-RV5', length: 4330, width: 1790, height: 1580, wheelbase: 2610, seats: 5, weight: 1350, drive: 'FF', powertrain: '1.5L e:HEV', fuelEconomy: { cycle: 'WLTC', kmPerL: 25.0 }, source: 'https://www.honda.co.jp/factbook/auto/VEZEL/202104/202104_VEZEL.pdf' },
+  ],
+  'move:0': [
+    { id: 'daihatsu-201606-move-x-saii-4wd', grade: '2016年6月 X SA II 4WD・4人乗り', code: 'DBA-LA160S', length: 3395, width: 1475, height: 1630, wheelbase: 2455, turningRadius: 4.4, seats: 4, weight: 880, drive: '4WD', powertrain: '0.658L ガソリン・CVT', fuelEconomy: { cycle: 'JC08', kmPerL: 27.6 }, source: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10104533/' },
+  ],
 }

@@ -33,7 +33,7 @@ test('147 newly published grade sources remain unique and address the selected c
     }
   }
   assert.equal(count, 147)
-  assert.equal(verifiedVehicleRows(cars).length, 546)
+  assert.equal(verifiedVehicleRows(cars).length, 553)
 })
 
 test('new configurations add a measured difference rather than only a later catalog URL', () => {

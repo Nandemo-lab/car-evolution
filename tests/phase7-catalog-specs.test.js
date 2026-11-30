@@ -5,13 +5,13 @@ import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery } from 
 import { verifiedVehicleRows, filterVerifiedVehicles } from '../src/verified-vehicle-filter.js'
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
-const slugs = ['cr-v', 'stepwgn', 'elgrand', 'cx-5', 'n-box']
+const slugs = ['cr-v', 'stepwgn', 'elgrand', 'cx-5', 'n-box', 'tanto', 'vezel', 'move']
 const cars = await Promise.all(slugs.map(async slug => ({ ...(await import(`../src/cars/${slug}.js`)).default, slug })))
 
-test('six official columns fill previously empty model generations without inferred options', () => {
+test('thirteen official columns fill previously empty model generations without inferred options', () => {
   const entries = Object.entries(phase7CatalogSpecs)
-  assert.equal(entries.flatMap(([, specs]) => specs).length, 6)
-  assert.equal(new Set(entries.map(([key]) => key)).size, 6)
+  assert.equal(entries.flatMap(([, specs]) => specs).length, 13)
+  assert.equal(new Set(entries.map(([key]) => key)).size, 13)
   for (const [key, [spec]] of entries) {
     const [slug, generationIndex] = key.split(':')
     const car = cars.find(item => item.slug === slug)
