@@ -31,18 +31,19 @@ if (form && result) {
   const verified = rows.filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))
   for (const row of verified) picker.add(new Option(`${row.car.vehicleName} ${row.spec.grade}`, row.key))
   let chosen = null
+  let journeyChoice = null
   const next = document.createElement('p')
   next.setAttribute('data-parking-next', '')
   result.after(next)
   function updateNext() {
     next.replaceChildren()
-    if (!chosen) return
-    const keys = routeCandidatesForSpec(chosen.key, readJourneyCandidates(rows, session()), rows)
+    if (!journeyChoice) return
+    const keys = routeCandidatesForSpec(journeyChoice.key, readJourneyCandidates(rows, session()), rows)
     writeJourneyCandidates(keys, rows, session())
     const destinations = [
       [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, keys.length > 1 ? 'この候補の総費用を比較' : '候補を追加して総費用を比較'],
-      [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: chosen.key })}`, '見積・ローンの確認'],
-      [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: chosen.key })}`, '同じ年式・グレードの現車チェック'],
+      [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: journeyChoice.key })}`, '見積・ローンの確認'],
+      [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: journeyChoice.key })}`, '先ほど選んだ年式・グレードの現車チェック'],
     ]
     for (const [index, [href, label]] of destinations.entries()) {
       if (index) next.append(' ／ ')
@@ -51,6 +52,7 @@ if (form && result) {
   }
   picker.addEventListener('change', () => {
     chosen = verified.find(row => row.key === picker.value) || null
+    journeyChoice = chosen
     if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }
     for (const [input, key] of [['carLength', 'length'], ['carWidth', 'width'], ['carHeight', 'height']]) form.elements[input].value = chosen.spec[key]
     source.replaceChildren()
@@ -67,7 +69,7 @@ if (form && result) {
     if (!chosen) return
     chosen = null
     picker.value = ''
-    source.textContent = '外寸を手入力で変更しました。購入する個体のメーカー諸元表と照合してください。'
+    source.textContent = '外寸を手入力で変更しました。以下のリンクは先ほど選んだ年式・グレードを引き継ぎます。入力値はメーカー諸元ではないため購入する個体と照合してください。'
     updateNext()
   })
   form.addEventListener('submit', event => {

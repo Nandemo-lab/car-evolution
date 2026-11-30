@@ -84,8 +84,8 @@ try {
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
         } : null,
       }), production)
-      // Exercise the existing delegated handler with a disposable local link.
-      // Never click the A8 creative or send a test conversion to GA4.
+      // A disposable internal link inside the wrapper must never be counted
+      // as an A8 click. Never click the real creative or send a test event.
       const analyticsProbe = production && path === '/cars/noah.html' ? await page.evaluate(() => {
         const wrapper = document.querySelector('details[data-vehicle-intent="valuation"] [data-referral="valuation"]')
         if (!wrapper) return { passed: false, reason: 'approved placement missing' }
@@ -106,9 +106,7 @@ try {
           window.removeEventListener('carvista:analytics', handler)
         }
         return {
-          passed: events.length === 1 && events[0].name === 'click_vehicle_valuation' &&
-            events[0].parameters.partner === 'a8_s00000014380003' &&
-            calls.length === 1 && calls[0][0] === 'event' && calls[0][1] === 'click_vehicle_valuation',
+          passed: events.length === 0 && calls.length === 0,
           eventCount: events.length,
           gtagCallCount: calls.length,
         }
@@ -322,7 +320,13 @@ try {
         await page.locator('[name="sideMargin"]').fill('300')
         await page.locator('#parking-clearance-form button[type="submit"]').click()
         const output = await page.locator('#parking-clearance-result').innerText()
-        return { passed: source === 1 && Number(selectedLength) > 0 && output.includes('実際に駐車・乗降できるという判定ではありません'), source }
+        await page.locator('[name="carLength"]').fill(String(Number(selectedLength) + 10))
+        const manualSource = await page.locator('#parking-spec-source').innerText()
+        const linksAfterEdit = await page.locator('[data-parking-next] a').count()
+        const loanHref = await page.locator('[data-parking-next] a').nth(1).getAttribute('href')
+        return { passed: source === 1 && Number(selectedLength) > 0 && output.includes('実際に駐車・乗降できるという判定ではありません') &&
+          linksAfterEdit === 3 && loanHref.includes(encodeURIComponent(grade)) && manualSource.includes('手入力'),
+        source, linksAfterEdit, loanHref }
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
