@@ -1,0 +1,20 @@
+name: Content candidate integrity
+on:
+  pull_request:
+    branches:
+      - codex/content-affiliate-audit-20261129
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build and check every candidate URL, local link, image, canonical and sitemap
+        run: npm run build:cloudflare

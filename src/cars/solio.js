@@ -151,7 +151,7 @@ export default {
   },
   quickGuide: {
     title: 'MA15S・MA36S・MA37Sを3点で見分ける',
-    intro: '選択した世代の大きな画像を見たあと、ライト・グリル・型式の順で確認します。',
+    intro: '2020年登録車はMA36SかMA37Sかを先に確認し、ルーミーとの比較は後席と荷室を同条件にします。 選択した世代の大きな画像を見たあと、ライト・グリル・型式の順で確認します。',
     items: [
       { title: 'MA15S｜水平グリル', text: '2011〜2015年。横基調のグリルと両側スライドドアが目印です。' },
       { title: 'MA36S｜メッシュの顔', text: '2015〜2020年。シャープなランプとメッシュ基調グリルへ変わります。' },
@@ -163,6 +163,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/roomy-solio-family-compare.html', label: 'ルーミーと後席・荷室を比較', description: '2020年の世代交代と改良時期を分け、家族の荷物で試す。' },
     { href: '/solio-family-used-check.html', label: '家族で使う中古車の現車確認', description: 'MA36S・MA37Sの荷室、後席、スライドドアを同条件で試す。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-model-code-years.html', label: '歴代ソリオの型式・サイズ表', description: 'MA15S、MA26S／36S／46S、MA27S／37Sの代表仕様を公式資料で照合。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-ma15s-zenki-kouki.html', label: 'MA15S 前期・後期の違い', description: '2013年11月改良前後を標準ソリオ同士で比較する。', image: '/images/cars/solio/ma15s-2013-post-update-v1.png' },

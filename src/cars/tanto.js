@@ -54,7 +54,7 @@ export default {
   heroImage: '/images/cars/tanto/gen4-2019-la650s.png',
   quickGuide: {
     title: 'タントは型式を先に確認すると比較を選びやすい',
-    intro: '掲載対象は標準タントです。カスタムの外装とは分けて確認してください。',
+    intro: 'ミラクルオープンドアの開口とN-BOXの後席を、駐車枠とチャイルドシートを揃えて比べます。 掲載対象は標準タントです。カスタムの外装とは分けて確認してください。',
     items: [
       { title: 'LA600系の前期・後期', text: '2015年5月にSAⅡ、同年12月に標準車の内装色改良。SAⅡの表示だけで12月改良後とは断定できません。' },
       { title: 'LA600系とLA650系', text: '3代目と4代目の世代交代を比べる場合は、LA600S・LA650S比較へ。' },
@@ -76,6 +76,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/n-box-jf3-used-check.html', label: 'N-BOX 2代目の中古車も比べる', description: '同じ軽スーパーハイトでも後席構造とドアを使う家族の条件で比較。' },
     { eyebrow: 'FACELIFT GUIDE', title: 'LA600S 前期・後期の違い', description: '2015年12月改良前後の標準車。外観写真とSAⅡ表記だけでは判断できない理由、内装と車両情報の確認点を比較します。', href: '/tanto-la600s-zenki-kouki.html', image: '/images/cars/tanto/la600s-2015-post-facelift-v1.png' },
     {
       eyebrow: 'GENERATION COMPARE', title: 'L375SとLA600Sの違いを見る',

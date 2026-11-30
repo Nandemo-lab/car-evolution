@@ -140,7 +140,7 @@ export default {
   },
   quickGuide: {
     title: 'JF型式で世代を確定し、同じ世代の改良年も調べる',
-    intro: '掲載画像は各世代の代表車です。標準車とCustom、2026年改良後の装飾差を混ぜないで確認します。',
+    intro: 'JF3/JF4の2020年改良は型式だけでは確定しません。標準車とCustomを分けて車両資料で照合します。 掲載画像は各世代の代表車です。標準車とCustom、2026年改良後の装飾差を混ぜないで確認します。',
     items: [
       { title: '初代JF1/JF2｜2015年2月', text: '標準車のフロント意匠が変更。スライドリアシートはタイプ別メーカーオプションで、後期型なら必ず装着とは言えません。型式・グレードと装備表を読み、後席を実際に動かしてから荷室と乗降を判断。Customの外装で標準車の前後期を決めません。' },
       { title: '2代目JF3/JF4', text: '初代からの世代交代と、2代目内部の2020年12月改良は別。Custom専用の顔を標準N-BOXの後期型と混同しません。' },
@@ -154,6 +154,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/n-box-jf3-used-check.html', label: '2代目JF3/JF4の中古車確認', description: '2020年改良、標準車とCustom、後席・保証を対象車ごとに確認。' },
     { href: '/n-box-model-code-years.html', label: 'N-BOXの型式・年式一覧', description: 'JF1〜JF6で世代とFF／4WDを確認し、改良やグレードとの違いを整理する。', image: '/images/cars/n-box/gen3-2023.webp' },
     { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2 前期・後期の違い', description: '2015年2月改良前後を標準N-BOX同士で比較する。', image: '/images/cars/n-box/jf1-2015-post-facelift-v1.png' },
     { href:'/n-box-jf1-vs-jf3.html', label:'N-BOX JF1・JF3の違い', description:'初代と2代目の標準N-BOXを画像、型式、装備で比較する。', image:'/images/cars/n-box/gen2-2017.webp' },

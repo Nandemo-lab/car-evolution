@@ -185,7 +185,7 @@ export default {
   heroImage: '/images/cars/serena/hero-gen6-3q.webp',
   generationGuide: {
     title: 'C23〜C28型を見分ける代表ポイント',
-    intro: 'SERENAの歴代を調べるときは、ボディの箱らしさとヘッドライトの位置を見てから、型式・販売期間で確定します。TimelineとCompareでは、各世代の顔つきの変化を同じ視点で確認できます。',
+    intro: 'C27は2018年追加のe-POWERと2019年改良、C28は8人乗りとLUXIONをそれぞれ別の条件として確認する。 SERENAの歴代を調べるときは、ボディの箱らしさとヘッドライトの位置を見てから、型式・販売期間で確定します。TimelineとCompareでは、各世代の顔つきの変化を同じ視点で確認できます。',
     items: [
       { title: 'C23型', description: '丸みを帯びたミニバンらしい初期の箱型シルエット。', meta: '1991年〜1999年 · C23' },
       { title: 'C24型', description: '角張った背高ボディに、縦方向の灯火類を組み合わせた2代目。', meta: '1999年〜2005年 · C24' },
@@ -199,6 +199,7 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   guides: [
+    { href: '/serena-c28-seats-check.html', label: 'C28の座席・LUXIONを確認', description: '8人乗りe-POWERとLUXIONを区別し、3列目スライドを実車で試す。' },
     { href:'/serena-c25-vs-c26.html', label:'セレナ C25・C26の違い', description:'3代目と4代目の標準系を画像、型式、装備で比較する。', image:'/images/cars/serena/gen4-2010.webp' },
     { href:'/serena-c26-vs-c27.html', label:'セレナ C26・C27の違い', description:'4代目と5代目を外観、型式、装備で比較する。', image:'/images/cars/serena/gen5-2016.webp' },
     { href: '/serena-c27-vs-c28.html', label: 'C27とC28の違い', description: '5代目と6代目を外観・サイズ・装備で比較する。', image: '/images/cars/serena/gen6-2022.webp' },

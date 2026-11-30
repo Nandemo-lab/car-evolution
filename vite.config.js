@@ -567,6 +567,41 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'sienta-freed-family-compare.html': {
+    name: 'シエンタ10系とフリード3代目の家族向け比較',
+    title: `シエンタとフリード｜5・6・7人乗りと荷室の選び方 | ${SITE_NAME}`,
+    description: 'シエンタ10系と2024年型フリードを、座席の列数・通路・荷室・チャイルドシートの使い方から比較。候補車の定員と装備は実車で確認。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }, { name: 'フリード3代目', url: '/cars/freed.html' }],
+  },
+  'roomy-solio-family-compare.html': {
+    name: 'ルーミーとソリオの家族向け中古車比較',
+    title: `ルーミーとソリオの中古車比較｜後席・荷室・装備 | ${SITE_NAME}`,
+    description: '2020年改良ルーミーと2020年発売の4代目ソリオを、後席・荷室・左右スライドドアと中古車の総額で比べる手順。',
+    image: '/images/cars/roomy/top-card-front-right-v2.png',
+    models: [{ name: 'ルーミー', url: '/cars/roomy.html' }, { name: 'ソリオ', url: '/cars/solio.html' }],
+  },
+  'n-box-jf3-used-check.html': {
+    name: 'N-BOX 2代目JF3/JF4の中古車確認',
+    title: `N-BOX JF3/JF4中古車｜2020年改良と後席を確認 | ${SITE_NAME}`,
+    description: '2代目N-BOX JF3/JF4の2017年発売と2020年改良を分け、標準車とCustom、後席・安全装備を個体ごとに確かめる。',
+    image: '/images/cars/n-box/gen2-2017.webp',
+    models: [{ name: 'N-BOX JF3/JF4', url: '/cars/n-box.html' }],
+  },
+  'serena-c28-seats-check.html': {
+    name: 'セレナC28の座席とe-POWER確認',
+    title: `セレナC28中古車｜8人乗り・LUXIONと座席の確認 | ${SITE_NAME}`,
+    description: 'C28セレナの8人乗りとe-POWER LUXIONを混同せず、座席、3列目の移動、運転支援と見積もりを候補車ごとに照合。',
+    image: '/images/cars/serena/gen6-2022.webp',
+    models: [{ name: 'セレナC28', url: '/cars/serena.html' }],
+  },
+  'voxy80-serena-c27-family-compare.html': {
+    name: 'ヴォクシー80系とセレナC27の中古車比較',
+    title: `ヴォクシー80系とセレナC27｜家族の中古車選び | ${SITE_NAME}`,
+    description: 'ヴォクシー80系とセレナC27を、7・8人乗り、後席、動力の違い、保証と支払総額を同じ条件で比較。',
+    image: '/images/cars/voxy/gen3-2014.webp',
+    models: [{ name: 'ヴォクシー80系', url: '/cars/voxy.html' }, { name: 'セレナC27', url: '/cars/serena.html' }],
+  },
   'n-box-jf1-used-check.html': {
     name: 'N-BOX初代JF1・JF2の中古車確認',
     title: `N-BOX JF1・JF2中古車｜2015年改良と後席の確認 | ${SITE_NAME}`,

@@ -187,7 +187,7 @@ export default {
   },
   quickGuide: {
     title: '60系・70系・80系・90系を3点で確認',
-    intro: '選択中の世代画像と型式を対応させ、次の比較へそのまま進めます。',
+    intro: '80系を購入候補にしたら、7・8人乗りと2列目の移動を試し、他社ミニバンとの支払総額も比較します。 選択中の世代画像と型式を対応させ、次の比較へそのまま進めます。',
     items: [
       { title: '60／70系', text: 'AZR60系は丸い大灯体、ZRR70系は厚い横基調グリルが手掛かりです。' },
       { title: '80系', text: '大型台形グリル。2017年7月の前後は専用比較で確認。中古車では車検証の型式、7・8人乗り、2列目と左右ドア、保証と支払総額を同じ順に比べます。' },
@@ -221,6 +221,7 @@ export default {
     },
   ],
   guides: [
+    { href: '/voxy80-serena-c27-family-compare.html', label: '同世代のヴォクシー・セレナも比べる', description: '兄弟車ノアだけでなく、C27の座席と動力を同じ家族条件で比較。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ヴォクシー80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/noah/gen3-2014.webp' },
     { href: '/noah-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後の外観・座席・USB・ドアを実車で照合。', image: '/images/cars/noah/gen3-2014.webp' },
     { href: '/noah-80-90-model-codes.html', label: '80系・90系の型式と駆動', description: 'ZRR・ZWR・MZRAの違いを公式諸元から確認。型式だけでは前後期を断定しない。', image: '/images/cars/noah/gen4-2022.webp' },

@@ -124,7 +124,7 @@ export default {
   },
   quickGuide: {
     title: '中古シエンタは型式・改良時期・座席数を分けて選ぶ',
-    intro: '顔で世代を絞ったあと、車検証の型式と車両情報の定員を照合します。2018年9月改良後の170系には2列5人乗りFUNBASEもあり、3列6〜7人乗りと荷室・乗車用途が違います。',
+    intro: '普段の荷物と家族人数を先に決め、5人乗りと7人乗りを同条件で試します。 顔で世代を絞ったあと、車検証の型式と車両情報の定員を照合します。2018年9月改良後の170系には2列5人乗りFUNBASEもあり、3列6〜7人乗りと荷室・乗車用途が違います。',
     items: [
       { title: '170系の前後期', text: '2代目は2018年9月の改良を境に標準車の顔と選択肢が変わります。FUNBASEは2列仕様なので、3列車の代替として誤認しないよう定員欄を見ます。' },
       { title: '10系との比較', text: '2022年の3代目は丸みのある「シカクマル」の顔。画像の違いに加え、乗降性やシート配置を実車で確かめます。' },
@@ -137,6 +137,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/sienta-freed-family-compare.html', label: 'フリードと家族の使い方で比較', description: '5人乗りの荷室と7人乗りの3列目を、2024年型フリードの座席と比べる。' },
     { href: '/sienta-10-model-codes.html', label: '10系の型式と駆動方式', description: 'MXPC10G・MXPL10G・MXPL15Gを公式諸元表で確認する。', image: '/images/cars/sienta/gen3-2022.webp' },
     { href: '/sienta-gen2-zenki-kouki.html', label: '2代目 前期・後期の違い', description: '2018年9月改良前後を標準3列仕様で比較する。', image: '/images/cars/sienta/gen2-2015.png' },
     { href:'/sienta-gen1-vs-gen2.html', label:'シエンタ 初代・2代目の違い', description:'丸目の初代と2代目を画像、型式、装備で比較する。', image:'/images/cars/sienta/gen2-2015.webp' },

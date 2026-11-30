@@ -198,7 +198,7 @@ export default {
   },
   quickGuide: {
     title: '60系・70系・80系・90系を3点で確認',
-    intro: '選択中の世代画像から、ライト・グリル・型式を短く確認できます。',
+    intro: '80系中古車を他社ミニバンと比べる場合、チャイルドシートを付けた状態の3列目への通路を実車で試します。 選択中の世代画像から、ライト・グリル・型式を短く確認できます。',
     items: [
       { title: '60／70系', text: 'AZR60系は一体型大灯体、ZRR70系は上下に分かれて見える顔が手掛かりです。' },
       { title: '80系', text: '縦方向に存在感のある顔。2017年7月前後はZS同士で比較。中古車では型式・定員を資料で確認し、2列目、左右ドア、電源、修復歴と保証を実車で比べます。' },
@@ -210,6 +210,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/voxy80-serena-c27-family-compare.html', label: 'ヴォクシー80系とセレナC27を家族で比較', description: '後席の動線、ガソリンとハイブリッド／e-POWER、支払総額を同条件で比べる。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ノア80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/voxy-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後と座席・ドア・電源を候補車ごとに照合。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '外観の好みとは別に、定員、2列目、ステップとドアを販売車両ごとに確認。' },
