@@ -138,6 +138,25 @@ test('車名検索はかな・英字・表記揺れ・軽微な誤字から歴�
   assert.ok(destinations.some(item=>item.kind==='比較'))
   assert.equal(findModelDestinations(cars,'NBOX').some(item=>item.href.includes('roox')),false)
 })
+test('型式・世代を指定した検索では無関係な比較ガイドを候補に混ぜない', () => {
+  assert.equal(findModels(cars, 'JF1/JF2')[0].car.slug, 'n-box')
+  assert.deepEqual(findModels(cars, 'M900B'), [], '存在しない型式を1文字違いで補完しない')
+  const jf1 = findModelDestinations(cars, 'ＪＦ１')
+  assert.equal(jf1[0].href, '/cars/n-box.html')
+  assert.ok(jf1.some(item => item.href === '/n-box-jf1-zenki-kouki.html'))
+  assert.ok(jf1.every(item => !item.href.includes('jf3-vs-jf5') && !item.href.includes('spacia')))
+  const voxy80 = findModelDestinations(cars, 'VOXY 80系')
+  assert.ok(voxy80.some(item => item.href === '/voxy-80-zenki-kouki.html'))
+  assert.ok(voxy80.every(item => item.href !== '/voxy-60-vs-70.html'))
+  // Exact trim levels are not always in guide titles; retain the type guide.
+  assert.ok(findModelDestinations(cars, 'ZRR80W').some(item => item.href === '/voxy-80-90-model-codes.html'))
+})
+test('車名と初度登録年の組み合わせを検索でき、切替年は両世代を残す', () => {
+  const nbox = findModels(cars, 'N-BOX 2017年').filter(item => item.car.slug === 'n-box')
+  assert.deepEqual(nbox.map(item => item.generation.code), ['JF1/JF2', 'JF3/JF4'])
+  assert.equal(findModels(cars, 'VOXY 2018').every(item => item.car.slug === 'voxy'), true)
+  assert.deepEqual(findModels(cars, '2017年'), [], '車名のない年だけで無関係な候補を羅列しない')
+})
 test('車名と初度登録年は境界年を単一世代に断定しない', () => {
   const prius = cars.find(car => car.slug === 'prius')
   const boundary = findGenerationsByYear(prius, 2015)
