@@ -52,7 +52,7 @@ test('distinct catalog grade can be selected, swapped and shared without misiden
   const voxy = cars.find(item => item.slug === 'voxy')
   const left = { car: sienta, generation: sienta.generations[2], index: 2, specId: '2022-hybrid-z-5-ff' }
   const right = { car: voxy, generation: voxy.generations[3], index: 3, specId: '2022-hybrid-sz-ff' }
-  assert.equal(availableComparisonSpecs('sienta', 2).length, 3)
+  assert.equal(availableComparisonSpecs('sienta', 2).length, 4)
   assert.equal(compareSelection(left, right)[0].spec.seats, 5)
   assert.equal(compareSelection(right, left)[0].spec.seats, 7)
   const query = comparisonQuery(left, right)

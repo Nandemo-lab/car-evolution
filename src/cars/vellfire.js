@@ -55,7 +55,7 @@ const generations = [
     numeral: 'III',
     era: '現行モデル',
     title: '40系',
-    code: 'TAHA40W / AAHH40W ほか',
+    code: 'TAHA40W / TAHA45W / AAHH40W ほか',
     startYear: '2023',
     yearRange: '2023–現在',
     period: '2023年6月〜現在',

@@ -32,10 +32,10 @@ export const nextUnpublishedVehicles = [
     slug: 'civic', name: 'シビック', maker: 'Honda', category: 'コンパクト',
     uniqueQuestion: '2017年型と2021年型の国内向けハッチバックを比較し、セダンとTYPE Rの専用外装を混ぜない。',
     stages: [
-      { label: '2017年発売型', period: '2017年9月〜2021年', code: 'ハッチバックのグレード別型式は仕様表照合待ち', appearance: '低く幅広い前面とハッチバックの後部形状を確認。TYPE Rの大きな翼とバンパーを除く。', subject: '2017年発売時のシビック ハッチバック標準仕様' },
-      { label: '11代目', period: '2021年9月〜', code: 'グレード別型式は仕様表照合待ち', appearance: '水平基調の前面と長いボンネットの輪郭を確認。2024年改良後の外装と分ける。', subject: '2021年発売時の11代目シビック標準仕様' },
+      { label: '2017年発売型', period: '2017年9月〜2021年', code: 'DBA-FK7（HATCHBACK CVT・FF）', appearance: '低く幅広い前面とハッチバックの後部形状を確認。TYPE Rの大きな翼とバンパーを除く。', subject: '2017年発売時のシビック HATCHBACK CVT・FF' },
+      { label: '11代目', period: '2021年9月〜', code: '6BA-FL1（LX CVT・FF）', appearance: '水平基調の前面と長いボンネットの輪郭を確認。2024年改良後の外装と分ける。', subject: '2021年発売時のシビック LX CVT・FF' },
     ],
-    sources: ['https://global.honda/jp/news/2017/4170727-civic.html', 'https://global.honda/jp/news/2021/4210805-civic.html'],
+    sources: ['https://global.honda/jp/news/2017/4170727-civic.html', 'https://global.honda/jp/news/2021/4210805-civic.html', 'https://www.honda.co.jp/factbook/auto/CIVIC/201707/20170727_civic-sedan_hatchback_p28.pdf', 'https://www.honda.co.jp/factbook/auto/CIVIC/202108/202108_CIVIC.pdf'],
   }),
   draft({
     slug: 'leaf', name: 'リーフ', maker: 'Nissan', category: '電気自動車',
@@ -59,19 +59,19 @@ export const nextUnpublishedVehicles = [
     slug: 'yaris-cross', name: 'ヤリスクロス', maker: 'Toyota', category: 'SUV',
     uniqueQuestion: '2020年発売型と2024年改良型を同一世代の改良として比較する。ヤリスのハッチバックと混同しない。',
     stages: [
-      { label: '発売時', period: '2020年8月〜2024年1月', code: 'MXPB10（ガソリン・2WD代表。グレード照合待ち）', appearance: '台形の前面開口部と前後フェンダーの張り出しを基準に確認。', subject: '2020年発売時のヤリスクロス標準車' },
-      { label: '2024年改良後', period: '2024年1月〜', code: 'グレード別型式は仕様表照合待ち', appearance: '改良は世代交代ではない。フロントと灯火、グレード別外装の差を個別照合。', subject: '2024年改良後の同グレード・同駆動方式' },
+      { label: '発売時', period: '2020年8月〜2024年1月', code: '5BA-MXPB10（G・ガソリンFF）', appearance: '台形の前面開口部と前後フェンダーの張り出しを基準に確認。', subject: '2020年発売時のヤリスクロスG・ガソリンFF' },
+      { label: '2024年改良後', period: '2024年1月〜', code: '5BA-MXPB10（G・ガソリンFF）', appearance: '改良は世代交代ではない。フロントと灯火、グレード別外装の差を個別照合。', subject: '2024年改良後のヤリスクロスG・ガソリンFF' },
     ],
-    sources: ['https://global.toyota/jp/newsroom/toyota/33516865.html', 'https://global.toyota/jp/newsroom/toyota/40332710.html'],
+    sources: ['https://global.toyota/jp/newsroom/toyota/33516865.html', 'https://global.toyota/jp/newsroom/toyota/40332710.html', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS_CROSS/202008/10130868/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS_CROSS/202401/10152013/'],
   }),
   draft({
     slug: 'x-trail', name: 'エクストレイル', maker: 'Nissan', category: 'SUV',
     uniqueQuestion: 'T32とT33の外観差を、T32の2017年改良による前面差と分けて判別する。',
     stages: [
       { label: '3代目', period: '2013年12月〜2022年', code: 'T32（2WDガソリン代表）', appearance: '先代の角ばった外観から丸みを増した前面。2017年の改良前後は別に確認。', subject: '2013年発売時の3代目20X・2WD' },
-      { label: '4代目', period: '2022年7月〜', code: 'T33（e-POWER・2WD代表。詳細照合待ち）', appearance: '上下に分かれる前照灯と幅広いVモーショングリル。e-4ORCEとの駆動差に注意。', subject: '2022年発売時の4代目X e-POWER・2WD' },
+      { label: '4代目', period: '2022年7月〜', code: '6AA-T33（X e-POWER・2WD）', appearance: '上下に分かれる前照灯と幅広いVモーショングリル。e-4ORCEとの駆動差に注意。', subject: '2022年発売時の4代目X e-POWER・2WD' },
     ],
-    sources: ['https://global.nissannews.com/ja-JP/releases/131024-01-j', 'https://global.nissannews.com/ja-JP/releases/220720-01-j'],
+    sources: ['https://global.nissannews.com/ja-JP/releases/131024-01-j', 'https://global.nissannews.com/ja-JP/releases/220720-01-j', 'https://history.nissan.co.jp/ARCHIVES/PDF/X-TRAIL/T33/20220720/x-trail_specsheet.pdf'],
   }),
   draft({
     slug: 'alto', name: 'アルト', maker: 'Suzuki', category: '軽自動車',

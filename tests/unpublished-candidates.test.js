@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { unpublishedVehicles, findUnpublishedCandidates } from '../src/data/unpublished-vehicles.js'
 import { queuedImageHistory } from '../src/data/queued-image-history.js'
+import { unpublishedStageSpecs } from '../src/data/unpublished-stage-specs.js'
 
 const addedSlugs = ['civic', 'leaf', 'mazda3', 'yaris-cross', 'x-trail', 'alto', 'outlander-phev', 'impreza', 'brz', 'odyssey', 'mira-es', 'wagon-r', 'corolla-touring']
 
@@ -11,7 +12,7 @@ test('additional candidates remain editorial-only with official stage references
   for (const slug of addedSlugs) {
     const item = unpublishedVehicles.find(item => item.slug === slug)
     assert.ok(item, slug)
-    assert.equal(item.sources.length, 2)
+    assert.ok(item.sources.length >= 2)
     assert.equal(item.generations.length, 2)
     assert.equal(item.images.status, 'missing')
     assert.equal(item.images.plannedFiles.length, 2)
@@ -56,6 +57,26 @@ test('staged comparison routes link only to published cars and stay outside publ
       assert.ok(draftHtml.includes(`/cars/${slug}.html`))
     }
     assert.ok(draftHtml.includes('公開検索・比較・サイトマップへ登録しません'))
+  }
+})
+
+test('staged grade specifications remain attached to a matching official year and drive', () => {
+  assert.equal(unpublishedStageSpecs.length, 5)
+  const identities = new Set()
+  for (const spec of unpublishedStageSpecs) {
+    const vehicle = unpublishedVehicles.find(item => item.slug === spec.slug)
+    const stage = vehicle?.generations[spec.generationIndex]
+    assert.ok(stage && stage.period.includes(String(spec.year)), spec.slug)
+    assert.ok(stage.exampleCode.includes(spec.code), `${spec.slug}: model code must match stage`)
+    assert.ok(vehicle.sources.includes(spec.source) && spec.source.startsWith('https://'), spec.slug)
+    assert.equal(stage.verifiedSpec, spec)
+    for (const key of ['length', 'width', 'height', 'wheelbase', 'weightKg']) assert.ok(Number.isInteger(spec[key]) && spec[key] > 0, `${spec.slug}: ${key}`)
+    assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10 && spec.seats >= 2 && spec.seats <= 8)
+    assert.ok(['FF', '4WD'].includes(spec.drive) && spec.grade && spec.powertrain)
+    const identity = [spec.slug, spec.year, spec.grade, spec.drive, spec.code].join('/')
+    assert.ok(!identities.has(identity), `duplicate exact grade: ${identity}`)
+    identities.add(identity)
+    assert.ok(readFileSync(new URL(`../drafts/models/${spec.slug}.html`, import.meta.url), 'utf8').includes(spec.source))
   }
 })
 

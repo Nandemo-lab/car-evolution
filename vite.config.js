@@ -15,6 +15,7 @@ import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './src/facel
 import { voxy80Enhancement } from './src/facelift-enhancements.js'
 import { vehicleDecisionHtml } from './src/affiliate.js'
 import { historyGuides } from './src/data/history-guide-data.js'
+import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -568,6 +569,20 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'trade-in-vs-separate-sale.html': {
+    name: '下取りと別売却の負担額比較',
+    title: `車の下取りと別売却を比較｜買い替えの実質負担額 | ${SITE_NAME}`,
+    description: '購入先の下取りと別の売却先、それぞれの購入額と手取り額から負担差を比較。値引き、契約、引き渡し条件をそろえるための手順も説明します。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー歴代', url: '/cars/voxy.html' }, { name: 'シエンタ歴代', url: '/cars/sienta.html' }],
+  },
+  'used-car-condition-checklist.html': {
+    name: '中古車の現車確認チェックリスト',
+    title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,
+    description: '中古車を見るときに初度登録、走行距離、修復歴、整備記録、保証、支払総額を同じ順番で確認。制作比較画像と現車の証拠を区別する一時的なチェックリストです。',
+    image: '/images/cars/n-box/gen3-2023.webp',
+    models: [{ name: 'N-BOX歴代', url: '/cars/n-box.html' }, { name: 'スペーシア歴代', url: '/cars/spacia.html' }],
+  },
   'used-car-estimate-compare.html': {
     name: '中古車の見積もり比較と支払総額の確認',
     title: `中古車の見積もり比較｜支払総額・整備費・下取りの差額 | ${SITE_NAME}`,
@@ -598,6 +613,13 @@ const EDITORIAL_GUIDES = {
   "roox-bb-nbox-jf5-new-kei.html": { name: "ルークス BB系とN-BOX JF5｜2025年型と2023年型の軽送迎", title: "ルークス BB系とN-BOX JF5｜2025年型と2023年型の軽送迎 | CarVista", description: "新しいルークスBB系とN-BOX JF5を比べるなら、発売年と装備を混同せず後席の実用性を確かめる。 ルークス BB系とN-BOX JF5をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/roox/bb2a-2025-highway-star.webp", models: [{ name: "ルークス BB系", url: "/cars/roox.html" }, { name: "N-BOX JF5", url: "/cars/n-box.html" }] },
   "solio-ma37-aqua-mxpk-city-family.html": { name: "ソリオ MA37Sとアクア MXPK系｜一台で送迎と通勤を担う小型車", title: "ソリオ MA37Sとアクア MXPK系｜一台で送迎と通勤を担う小型車 | CarVista", description: "毎日の通勤と子どもの送迎を一台で済ませるなら、運転時間より先に後席の使い方を決める。 ソリオ MA37Sとアクア MXPK系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/solio/gen4-2020.webp", models: [{ name: "ソリオ MA37S", url: "/cars/solio.html" }, { name: "アクア MXPK系", url: "/cars/aqua.html" }] },
   "alphard40-serena-c28-third-row-value.html": { name: "アルファード 40系とセレナ C28｜三列目を毎週使う場合の見積", title: "アルファード 40系とセレナ C28｜三列目を毎週使う場合の見積 | CarVista", description: "上質な二列目への予算と、三列目・荷室を頻繁に使う実務を分けて考える。 アルファード 40系とセレナ C28をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/alphard/gen4-2023.webp", models: [{ name: "アルファード 40系", url: "/cars/alphard.html" }, { name: "セレナ C28", url: "/cars/serena.html" }] },
+  ...Object.fromEntries(gradeVisualGuides.map(item => [`${item.slug}.html`, {
+    name: item.title,
+    title: `${item.title} | ${SITE_NAME}`,
+    description: item.answer,
+    image: item.images[0],
+    models: [{ name: item.title, url: `/cars/${item.car}.html` }],
+  }])),
   ...Object.fromEntries(historyGuides.filter(item => existsSync(resolve(root, `${item.slug}.html`))).map(item => {
     const html = readFileSync(resolve(root, `${item.slug}.html`), 'utf8')
     const image = html.match(/<img[^>]+src="(\/images\/[^\"]+)"/)?.[1]

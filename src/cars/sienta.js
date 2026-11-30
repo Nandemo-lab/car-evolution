@@ -53,7 +53,7 @@ const generations = [
     numeral: 'III',
     era: '現行モデル',
     title: 'MXPL/MXPC10系',
-    code: 'MXPL10G / MXPC10G ほか',
+    code: 'MXPL10G / MXPL15G / MXPC10G ほか',
     startYear: '2022',
     yearRange: '2022–現在',
     period: '2022年〜現在',

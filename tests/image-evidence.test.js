@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import serena from '../src/cars/serena.js'
+import roomy from '../src/cars/roomy.js'
 
 const registry = readFileSync(new URL('../docs/product/vehicle-image-verification-registry.tsv', import.meta.url), 'utf8')
   .trim().split(/\r?\n/).slice(1).map(line => line.split('\t'))
@@ -46,4 +47,13 @@ test('C27 image year cues are tied to the matching manufacturer release', () => 
   assert.equal(generation[3], 'PARTIAL')
   assert.match(generation[4], /180228-01-j$/)
   assert.match(serena.generationGuide.intro, /C27の制作画像には2018年追加のe-POWER/)
+})
+
+test('2026 Roomy artwork does not certify the color or optional exterior of a catalog grade', () => {
+  const row = byPath.get('/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp')
+  assert.equal(row[3], 'PARTIAL')
+  assert.match(row[4], /roomy_spec_202610\.pdf$/)
+  assert.match(roomy.representativeColor, /未照合/)
+  assert.doesNotMatch(roomy.representativeColor, /Plum Brown Crystal Mica/)
+  assert.match(roomy.generationGuide.intro, /色や細部装備は証明しません/)
 })

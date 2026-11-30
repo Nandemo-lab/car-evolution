@@ -3,6 +3,7 @@
 // Generate review-only HTML with scripts/render-unpublished-vehicles.mjs.
 import { nextUnpublishedVehicles } from './unpublished-candidates.js'
 import { queuedImageHistory } from './queued-image-history.js'
+import { unpublishedStageSpecs } from './unpublished-stage-specs.js'
 
 const imageBrief = (model, left, right, codeLeft, codeRight) => ({
   status: 'missing', count: 2, format: '1600×900, 16:9, front-right three-quarter, identical camera/lens/lighting/scale',
@@ -115,6 +116,10 @@ export const unpublishedVehicles = [...queuedWithImagePlans, ...nextUnpublishedV
   .map(item => ({ ...item,
     plannedRoute: `/cars/${item.slug}.html`,
     relatedPublished: relatedPublished[item.slug] || [],
+    generations: item.generations.map((generation, index) => ({ ...generation,
+      verifiedSpec: unpublishedStageSpecs.find(spec => spec.slug === item.slug && spec.generationIndex === index) ?? null,
+    })),
+    sources: [...new Set([...item.sources, ...unpublishedStageSpecs.filter(spec => spec.slug === item.slug).map(spec => spec.source)])],
   }))
 
 // Editorial search only. The live search deliberately imports src/cars instead.

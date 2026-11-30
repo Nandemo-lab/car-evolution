@@ -1,0 +1,48 @@
+name: CarVista public health
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: carvista-public-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Inspect three public documents without loading advertisements
+        run: node scripts/check-live-health.mjs
+      - name: Open one incident issue while the outage persists
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = '[CarVista] 公開サイトの稼働確認に失敗';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo, state: 'open', per_page: 100,
+            });
+            if (issues.some(issue => issue.title === title)) return;
+            await github.rest.issues.create({
+              ...context.repo, title,
+              body: `公開HTMLとサイトマップの読み取り専用検査に失敗しました。\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nこのIssueが開いている間は重複通知しません。広告や計測リンクは開いていません。`,
+            });
+      - name: Close recovered incident
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = '[CarVista] 公開サイトの稼働確認に失敗';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo, state: 'open', per_page: 100,
+            });
+            for (const issue of issues.filter(item => item.title === title)) {
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+            }
