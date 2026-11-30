@@ -3,7 +3,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const edge=process.env.BROWSER_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+const edge=process.env.BROWSER_EXECUTABLE||process.env.BROWSER_PATH||(process.platform==='win32'?'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe':'/usr/bin/chromium')
 const baseUrl=process.env.AUDIT_BASE_URL||'http://127.0.0.1:4173'
 const requestedSlugs=(process.env.QA_SLUGS||'').split(',').map(value=>value.trim()).filter(Boolean)
 const slugs=(await readdir(new URL('../src/cars/',import.meta.url))).filter(name=>name.endsWith('.js')).map(name=>name.replace('.js','')).filter(slug=>!requestedSlugs.length||requestedSlugs.includes(slug)).sort()

@@ -94,8 +94,10 @@ test('A8 creative must keep its supplied link and impression pixel together', ()
 })
 
 test('referral event only measures a clicked ad anchor and keeps approved dimensions', () => {
-  const anchor = { closest: () => anchor }
-  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision' }, contains: item => item === anchor }
+  const anchor = { href: 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', closest: () => anchor }
+  const pixel = { src: 'https://www19.a8.net/0.gif?a8mat=4BGVY4+36WOJ6+32YG+HYFLU' }
+  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision' },
+    contains: item => item === anchor, querySelector: () => pixel }
   assert.deepEqual(referralClickDetails(wrapper, anchor, '/cars/noah.html'), {
     name: 'click_vehicle_valuation', parameters: { partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision' },
   })
@@ -103,4 +105,9 @@ test('referral event only measures a clicked ad anchor and keeps approved dimens
   assert.equal(referralClickDetails(wrapper, { closest: () => ({}) }, '/cars/noah.html'), null)
   assert.equal(referralClickDetails(wrapper, anchor, '/cars/noah.html?email=abc'), null)
   assert.equal(referralClickDetails({ ...wrapper, dataset: { ...wrapper.dataset, partner: 'a8 bad' } }, anchor, '/cars/noah.html'), null)
+  const unrelated = { href: 'https://carvista.jp/used-car.html', closest: () => unrelated }
+  assert.equal(referralClickDetails({ ...wrapper, contains: () => true }, unrelated, '/cars/noah.html'), null)
+  assert.equal(referralClickDetails({ ...wrapper, querySelector: () => ({ src: 'https://www19.a8.net/0.gif?a8mat=OTHER' }) }, anchor, '/cars/noah.html'), null)
+  const stock = { ...wrapper, dataset: { referral: 'usedCarSearch', partner: 'a8_idom_stock_inquiry_04_0916', placement: 'purchase-decision' } }
+  assert.equal(referralClickDetails({ ...stock, contains: () => true }, unrelated, '/voxy-80-used-check.html'), null)
 })
