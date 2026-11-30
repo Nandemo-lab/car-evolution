@@ -26,7 +26,7 @@ test('seven distinct seat and drive decisions retain two exact official rows', a
 })
 
 test('every existing practical guide has a scenario-specific additional check', async () => {
-  assert.equal(practicalGuides.length, 23)
+  assert.equal(practicalGuides.length, 25)
   assert.deepEqual(new Set(Object.keys(practicalVerification)), new Set(practicalGuides.map(item => item.slug)))
   for (const guide of practicalGuides) {
     const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')

@@ -733,9 +733,10 @@ test('視覚比較は照合不能な画像を除外し、制作画像の限界�
     const html=readFileSync(new URL(`../dist/${slug}.html`,import.meta.url),'utf8')
     const visuals=[...html.matchAll(/<img[^>]+src="(\/images\/cars\/[^\"]+)"/g)]
     if(slug==='n-box-2023-vs-2026'){
-      assert.ok(visuals.length>=1,slug)
-      assert.doesNotMatch(html,/src="[^"]*gen3-2026\.webp"/,slug)
+      assert.equal(visuals.length,1,'mismatched 2026 artwork must stay removed')
       assert.match(html,/Honda公式の2026年N-BOX正面・側面・後面写真/,slug)
+      assert.match(html,/global\.honda\/jp\/news\/2026\/4260716-n-box\/image_download\.html/)
+      assert.doesNotMatch(html,/src="\/images\/cars\/n-box\/gen3-2026\.webp"/)
     } else assert.ok(visuals.length>=2,slug)
     assert.ok(visuals.every(match=>existsSync(new URL(`../public${match[1]}`,import.meta.url))),slug)
     assert.match(html,/実車の型式・年式・グレードの証明ではありません/,slug)

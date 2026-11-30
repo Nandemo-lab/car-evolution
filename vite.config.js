@@ -24,8 +24,10 @@ import { relatedEditorialGuides } from './src/related-editorial-guides.js'
 import { powertrainGuides } from './src/data/powertrain-guides.js'
 import { vehicleCostGuides } from './src/data/vehicle-cost-guides.js'
 import { seatDriveDecisions } from './src/data/seat-drive-decisions.js'
+import { buyerDecisionGuides } from './src/data/buyer-decision-guides.js'
 import { crossSegmentGuides } from './src/data/cross-segment-guides.js'
 import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
+import { verifiedVisualGuides } from './src/data/verified-visual-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -580,6 +582,14 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(buyerDecisionGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | ${SITE_NAME}`, description: guide.description,
+    image: guide.image, models: [guide.left, guide.right].map(([slug]) => ({ name: slug, url: `/cars/${slug}.html` })),
+  }])),
+  ...Object.fromEntries(verifiedVisualGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | ${SITE_NAME}`,
+    description: guide.description.slice(0, 155), image: guide.image, models: guide.models,
+  }])),
   ...Object.fromEntries(parkingScenarios.map(item => [`${item.slug}.html`, {
     name: item.title, title: `${item.title} | ${SITE_NAME}`, description: item.description,
     image: item.image, models: item.vehicles.map(key => {

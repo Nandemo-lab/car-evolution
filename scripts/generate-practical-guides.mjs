@@ -40,7 +40,7 @@ ${section('間違えやすい条件', item.pitfall)}
 ${section('購入前にもう一度試すこと', practicalVerification[item.slug])}
 <section><h2>候補を絞る順番</h2><ol class="steps">${practicalSteps[item.slug].map(step => `<li>${escape(step)}</li>`).join('')}</ol><p>中古車は同じ車名でも仕様と状態が異なります。候補の個体について整備記録、修復歴、保証範囲と追加費用を販売店に確認してください。</p></section>
 <section><h2>車種と比較機能</h2><div class="guide-actions">${link(first.url, `${first.name}の歴代モデル`)}${link(second.url, `${second.name}の歴代モデル`)}${link('/choose-two-vehicles.html', '世代と仕様を選んで比較')}${link('/parking-clearance.html', '車体と駐車枠の寸法差を確認')}${link('/used-car-condition-checklist.html', '中古車の現車確認へ')}</div><p>関連する判断：${item.related.map(url => link(url, titleFor(url))).join(' ／ ')}</p></section>
-<section><h2>メーカー公式資料</h2><ul class="sources"><li>${link(first.source, first.sourceName)}</li><li>${link(second.source, second.sourceName)}</li></ul><p>リンク先は記載された発売・改良時点の資料です。ここで記した現車確認の手順は編集部の提案であり、メーカーによる特定の購入判断や積載・駐車の保証ではありません。購入車の装備は該当年次の公式諸元と実車を優先してください。</p></section>
+<section><h2>メーカー公式資料</h2><ul class="sources"><li>${link(first.source, first.sourceName)}</li><li>${link(second.source, second.sourceName)}</li>${(item.additionalSources || []).map(source => `<li>${link(source.url, source.label)}</li>`).join('')}</ul><p>リンク先は記載された発売・改良時点の資料です。ここで記した現車確認の手順は編集部の提案であり、メーカーによる特定の購入判断や積載・駐車の保証ではありません。購入車の装備は該当年次の公式諸元と実車を優先してください。</p></section>
 ${addenda[item.slug] || ''}
 <footer class="guide-footer">${link('/about.html', '運営情報')}${link('/editorial-policy.html', '画像・編集方針')}${link('/contact.html', '訂正依頼')}</footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
