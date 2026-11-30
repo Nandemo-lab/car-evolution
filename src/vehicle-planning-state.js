@@ -50,11 +50,26 @@ export function readPlanningState(storage) {
   } catch { return {} }
 }
 
+// A visitor may replace one of three comparison candidates after entering
+// prices. Keep the most recently edited grade instead of silently dropping it
+// behind three older entries when the session state is bounded.
+function mergeRecentGrades(before, patch, nested = false) {
+  const values = new Map(Object.entries(before || {}).filter(([key]) => gradeKey.test(key)))
+  for (const [key, value] of Object.entries(patch || {})) {
+    if (!gradeKey.test(key)) continue
+    const previous = values.get(key)
+    values.delete(key)
+    values.set(key, nested && previous && typeof previous === 'object' && !Array.isArray(previous) &&
+      value && typeof value === 'object' && !Array.isArray(value) ? { ...previous, ...value } : value)
+  }
+  return Object.fromEntries([...values].slice(-3))
+}
+
 export function updatePlanningState(patch, storage) {
   const before = readPlanningState(storage)
   const next = cleanPlanningState({ ...before, ...patch,
-    purchaseByGrade: { ...(before.purchaseByGrade || {}), ...(patch.purchaseByGrade || {}) },
-    costByGrade: { ...(before.costByGrade || {}), ...(patch.costByGrade || {}) } })
+    purchaseByGrade: mergeRecentGrades(before.purchaseByGrade, patch.purchaseByGrade),
+    costByGrade: mergeRecentGrades(before.costByGrade, patch.costByGrade, true) })
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: next })); return true } catch { return false }
 }
 
