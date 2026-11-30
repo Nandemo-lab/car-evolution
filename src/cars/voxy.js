@@ -120,9 +120,12 @@ const generations = [
     period: '2022年〜現在',
     image: '/images/cars/voxy/gen4-2022.webp',
     annotations: [
-      { x: 35, y: 36, label: 'フルワイド<wbr>発光ライン', dir: 'top', labelX: 38 },
-      { x: 18, y: 43, label: '3眼LED<wbr>ヘッドライト', dir: 'bottom', labelX: 60 },
-      { x: 28, y: 68, label: 'ダイヤモンドメッシュ<wbr>グリル', dir: 'bottom', labelX: 20 },
+      // Toyota's 2022 equipment chart specifies reflector LED headlamps,
+      // not the three-eye arrangement suggested by this unverified artwork.
+      // https://toyota.jp/pages/contents/carlineup/archive/voxy/2022-01/pdf/voxy_main_s_202201_202504.pdf
+      { x: 35, y: 36, label: '上段の細い<wbr>ランプ', dir: 'top', labelX: 38 },
+      { x: 18, y: 43, label: '下側の<wbr>ヘッドランプ', dir: 'bottom', labelX: 60 },
+      { x: 28, y: 68, label: '大きな<wbr>フロントグリル', dir: 'bottom', labelX: 20 },
     ],
     // 2025年9月2日、ノアと同時に一部改良(単発発表・発売)。ボディカラーの
     // 入れ替え(ホワイトパールクリスタルシャイン→プラチナホワイトパール
@@ -202,7 +205,7 @@ export default {
     items: [
       { title: '60／70系', text: 'AZR60系は一体型大灯体、ZRR70系は上下に分かれて見える顔が手掛かりです。' },
       { title: '80系', text: '縦方向に存在感のある顔。2017年7月前後はZS同士で比較。中古車では型式・定員を資料で確認し、2列目、左右ドア、電源、修復歴と保証を実車で比べます。' },
-      { title: '90系', text: '横一文字の発光ラインとワイドな開口。MZRA／ZWR90系で確定します。' },
+      { title: '90系', text: '上下に分かれたランプとワイドな開口が手掛かり。制作画像の灯体内部は実車の装備を示さないため、候補車の装備表と車検証で確認します。' },
     ],
     links: [
       { href: '/voxy-80-zenki-kouki.html', label: '80系の前期・後期を見る' },

@@ -4,6 +4,7 @@ import './click-glow.js'
 import { getDiscoveryImage, getDiscoveryStyle, getSlugFromPath, relatedCars } from './discovery.js'
 import { trackEvent } from './analytics.js'
 import { vehicleDecisionHtml } from './affiliate.js'
+import { referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
 
 // vite.config.js supplies a compact, data-derived HTML fallback for
@@ -184,10 +185,8 @@ function renderVehicleDecision(config) {
   })
   section.querySelectorAll('[data-referral]').forEach((link) => {
     link.addEventListener('click', (event) => {
-      if (link.tagName !== 'A' && !event.target.closest('a[href]')) return
-      trackEvent(link.dataset.referral === 'valuation' ? 'click_vehicle_valuation' : 'click_used_car_search', {
-        vehicle: config.vehicleName, partner: link.dataset.partner, page_path: window.location.pathname, placement: link.dataset.placement,
-      })
+      const click = referralClickDetails(link, event.target, window.location.pathname)
+      if (click) trackEvent(click.name, { ...click.parameters, vehicle: config.vehicleName })
     })
   })
 }

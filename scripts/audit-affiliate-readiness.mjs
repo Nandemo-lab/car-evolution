@@ -1,10 +1,12 @@
-import { readFile } from 'node:fs/promises'
-import { affiliateDestinations, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+import { readFile, readdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { affiliateDestinations, isAuthenticA8Creative, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
 
 // Read-only audit of existing approved placements. Never follow or click an A8 link.
 const carPages = ['/cars/noah.html', '/cars/voxy.html', '/cars/tanto.html']
 const comparisonPages = ['/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html']
 const expected = new Set([...carPages, ...comparisonPages])
+const expectedStatic = new Set(comparisonPages)
 const errors = []
 const rows = []
 const partner = 'a8_s00000014380003'
@@ -39,14 +41,37 @@ if (allowed.length !== expected.size || allowed.some(path => !expected.has(path)
 if (affiliateDestinations.usedCarSearch.enabled !== false || affiliateDestinations.usedCarSearch.creativeHtml !== null) {
   errors.push('Unapproved purchase creative was enabled')
 }
+if (!isAuthenticA8Creative(affiliateDestinations.valuation.creativeHtml)) {
+  errors.push('Approved valuation link and A8 impression tag do not match')
+}
 for (const path of purchasePages) {
   const html = vehicleDecisionHtml(undefined, { pagePath: path })
   if (html.includes('data-partner="a8_idom_stock_inquiry_04_0916"')) errors.push(`${path}: unapproved purchase creative rendered`)
 }
-const eventSources = await Promise.all(['src/car-page.js', 'src/comparison-page.js'].map(path => readFile(path, 'utf8')))
-if (eventSources.some(source => !source.includes('click_vehicle_valuation') || !source.includes('data-referral'))) {
-  errors.push('Existing valuation click event handler missing')
+const allStaticPages = async (dir = 'dist', prefix = '') => {
+  const paths = []
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const name = prefix ? `${prefix}/${entry.name}` : entry.name
+    if (entry.isDirectory()) paths.push(...await allStaticPages(join(dir, entry.name), name))
+    else if (entry.name.endsWith('.html')) paths.push(`/${name === 'index.html' ? '' : name}`)
+  }
+  return paths
+}
+const builtPages = await allStaticPages()
+for (const path of builtPages) {
+  const file = path === '/' ? 'dist/index.html' : `dist${path}`
+  const html = await readFile(file, 'utf8')
+  const partners = [...html.matchAll(/\bdata-partner="([^"]+)"/g)].map(match => match[1])
+  const allowed = expectedStatic.has(path) ? [partner] : []
+  if (JSON.stringify(partners) !== JSON.stringify(allowed)) errors.push(`${path}: unexpected built ad placement`)
+  if (!expectedStatic.has(path) && /https:\/\/px\.a8\.net\//.test(html)) errors.push(`${path}: unexpected A8 creative`)
+  if (html.includes('a8_idom_stock_inquiry_04_0916')) errors.push(`${path}: inactive IDOM campaign leaked`)
+}
+const eventSources = await Promise.all(['src/car-page.js', 'src/comparison-page.js', 'src/referral-events.js'].map(path => readFile(path, 'utf8')))
+if (eventSources.slice(0, 2).some(source => !source.includes('referralClickDetails') || !source.includes('data-referral')) ||
+    !eventSources[2].includes('click_vehicle_valuation') || !eventSources[2].includes('click_used_car_search')) {
+  errors.push('Referral click event handler or page/partner/placement dimensions missing')
 }
 
-console.log(JSON.stringify({ placements: rows, observedConversions: null, confirmedRewardYen: null, errors }, null, 2))
+console.log(JSON.stringify({ placements: rows, builtPagesChecked: builtPages.length, observedConversions: null, confirmedRewardYen: null, errors }, null, 2))
 if (errors.length) process.exitCode = 1

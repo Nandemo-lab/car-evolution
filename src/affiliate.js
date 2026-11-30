@@ -101,6 +101,26 @@ const journeys = [
   },
 ]
 
+// The publisher-supplied A8 anchor and impression pixel are a single creative.
+// A partner ID alone is insufficient evidence that an arbitrary URL is approved.
+export function isAuthenticA8Creative(creative) {
+  if (typeof creative !== 'string' || /<script|\son\w+\s*=|javascript:|<iframe|<form/i.test(creative)) return false
+  const anchors = [...creative.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi)]
+  const pixels = [...creative.matchAll(/<img\b[^>]*src=["']([^"']+)["'][^>]*>/gi)]
+  if (anchors.length !== 1 || pixels.length !== 1 ||
+      (creative.match(/<a\b/gi) ?? []).length !== 1 || (creative.match(/<img\b/gi) ?? []).length !== 1) return false
+  // Anything besides the supplied anchor and tracking pixel is unexpected.
+  if (creative.replace(anchors[0][0], '').replace(pixels[0][0], '').trim().replace(/\\n/g, '').trim()) return false
+  try {
+    const link = new URL(anchors[0][1])
+    const pixel = new URL(pixels[0][1])
+    return link.protocol === 'https:' && link.hostname === 'px.a8.net' && link.pathname === '/svt/ejp' &&
+      pixel.protocol === 'https:' && /^www\d+\.a8\.net$/.test(pixel.hostname) && pixel.pathname === '/0.gif' &&
+      Boolean(link.searchParams.get('a8mat')) && link.searchParams.get('a8mat') === pixel.searchParams.get('a8mat') &&
+      !link.username && !link.password && !pixel.username && !pixel.password
+  } catch { return false }
+}
+
 function approvedLink(destination, linkText, key, pagePath) {
   if (destination?.status !== 'approved' || destination.enabled !== true ||
       !/^[a-z0-9_-]{1,40}$/.test(destination.partner ?? '')) return ''
@@ -108,8 +128,7 @@ function approvedLink(destination, linkText, key, pagePath) {
   // to remain unmodified. Attach analytics to the surrounding container only.
   if (destination.partner.startsWith('a8_')) {
     const creative = destination.creativeHtml
-    if (typeof creative !== 'string' || !/^\s*<a\s/i.test(creative) ||
-        !/href=["']https:\/\//i.test(creative) || /<script|\son\w+\s*=|javascript:/i.test(creative)) return ''
+    if (!isAuthenticA8Creative(creative)) return ''
     const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
     return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}">${creative}</div>`
   }

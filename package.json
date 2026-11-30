@@ -8,7 +8,7 @@
     "build": "vite build",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "postbuild": "npm run quality:gate",
-    "quality:gate": "node --test tests/*.test.js && node scripts/audit-content-value.mjs && node scripts/audit-full-site.mjs",
+    "quality:gate": "node --test tests/*.test.js && node scripts/audit-content-value.mjs && node scripts/audit-full-site.mjs && node scripts/audit-affiliate-readiness.mjs && node scripts/audit-compare-specs.mjs && node scripts/audit-image-integrity.mjs && node scripts/audit-unpublished-boundary.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "audit:content": "node scripts/audit-content-value.mjs",
@@ -16,6 +16,8 @@
     "audit:site": "node scripts/audit-full-site.mjs",
     "audit:site:live": "node scripts/audit-full-site.mjs --live",
     "audit:affiliate": "node scripts/audit-affiliate-readiness.mjs",
+    "audit:compare-specs": "node scripts/audit-compare-specs.mjs",
+    "audit:images": "node scripts/audit-image-integrity.mjs",
     "audit:browser": "node scripts/audit-browser.mjs"
   },
   "devDependencies": {

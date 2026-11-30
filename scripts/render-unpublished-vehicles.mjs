@@ -1,14 +1,28 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const dir = resolve('drafts/models')
+const slugs = new Set()
+for (const item of unpublishedVehicles) {
+  if (!/^[a-z0-9-]+$/.test(item.slug) || slugs.has(item.slug)) throw Error(`Invalid or duplicate draft slug: ${item.slug}`)
+  slugs.add(item.slug)
+  if (!item.name || item.sources.length < 2 || item.generations.length < 2 || item.images.status !== 'missing') throw Error(`Incomplete draft: ${item.slug}`)
+  const officialHosts = new Set(['global.toyota', 'global.nissannews.com', 'www.suzuki.co.jp', 'www.mitsubishi-motors.com', 'www.subaru.co.jp', 'global.honda', 'www.daihatsu.com', 'www.honda.co.jp', 'www2.nissan.co.jp', 'manual.toyota.jp', 'toyota.jp', 'www.nissan.co.jp', 'newsroom.mazda.com'])
+  if (item.sources.some(url => { try { const parsed = new URL(url); return parsed.protocol !== 'https:' || !officialHosts.has(parsed.hostname) } catch { return true } })) throw Error(`Unverified source domain: ${item.slug}`)
+  if (item.images.plannedFiles && (item.images.plannedFiles.length !== item.images.count || item.images.plannedFiles.some(file => !file.referenceURL || !/^https:\/\//.test(file.referenceURL) || !file.filename.startsWith(`${item.slug}-`)))) throw Error(`Incomplete image plan: ${item.slug}`)
+  for (const publicFile of [`src/cars/${item.slug}.js`, `cars/${item.slug}.html`]) {
+    try { await access(resolve(publicFile)); throw Error(`Unpublished draft has public entry: ${publicFile}`) }
+    catch (error) { if (error.code !== 'ENOENT') throw error }
+  }
+}
 await mkdir(dir, { recursive: true })
 for (const item of unpublishedVehicles) {
   const rows = item.generations.map(g => `<tr><th scope="row">${escape(g.label)}</th><td>${escape(g.period)}</td><td>${escape(g.exampleCode)}</td><td>${escape(g.appearance)}</td></tr>`).join('')
   const sourceLinks = item.sources.map(url => `<li><a href="${escape(url)}">${escape(url)}</a></li>`).join('')
-  const body = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(item.name)}の歴代モデル｜画像未完成の編集用下書き</title></head><body><main><h1>${escape(item.name)}の歴代モデル</h1><p><strong>編集用下書き。公開対象外。</strong>同条件の画像と仕様照合が完了するまで検索・サイトマップ・配信ビルドへ登録しません。</p><p>${escape(item.uniqueQuestion)}</p><h2>発売と改良の境界</h2><table><thead><tr><th>対象</th><th>期間</th><th>代表型式</th><th>比較時の視点</th></tr></thead><tbody>${rows}</tbody></table><h2>画像が必要な理由</h2><p>同一の前方斜め視点でグリル、灯火、側面ドアを見比べる画像が未完成です。制作画像は型式・グレードの証明として扱いません。</p><h2>公式資料</h2><ul>${sourceLinks}</ul><p>型式は代表例です。現車のグレード・駆動方式と年次は車検証およびメーカー資料を照合してください。</p></main></body></html>`
+  const imageRows = (item.images.plannedFiles || []).map(file => `<li><strong>${escape(file.filename)}</strong>：${escape(file.subject)}（${escape(file.referenceYear)}年・${escape(file.referenceCode)}）。${escape(file.distinguishingCues)} グレード：${escape(file.grade)}。車体色：${escape(file.bodyColor)}。${escape(file.capture)} ${escape(file.review)} <a href="${escape(file.referenceURL)}">公式参考</a></li>`).join('')
+  const body = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(item.name)}の歴代モデル｜画像未完成の編集用下書き</title></head><body><main><h1>${escape(item.name)}の歴代モデル</h1><p><strong>編集用下書き。公開対象外。</strong>同条件の画像と仕様照合が完了するまで検索・サイトマップ・配信ビルドへ登録しません。</p><p>${escape(item.uniqueQuestion)}</p><h2>発売と改良の境界</h2><table><thead><tr><th>対象</th><th>期間</th><th>代表型式</th><th>比較時の視点</th></tr></thead><tbody>${rows}</tbody></table><h2>必要画像（未制作）</h2><p>${escape(item.images.instruction)}</p><ul>${imageRows || item.images.subjects.map(subject => `<li>${escape(subject)}</li>`).join('')}</ul><p>制作画像は型式・グレードの証明として扱いません。</p><h2>公式資料</h2><ul>${sourceLinks}</ul><p>型式は代表例または未確定です。現車のグレード・駆動方式と年次は車検証およびメーカー資料を照合してください。</p></main></body></html>`
   await writeFile(resolve(dir, `${item.slug}.html`), body)
 }
 console.log(`Rendered ${unpublishedVehicles.length} unpublished vehicle drafts under drafts/models/ (excluded from Vite entries)`)

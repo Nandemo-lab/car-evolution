@@ -167,9 +167,14 @@ try {
         const url = await page.locator('#share-comparison').getAttribute('href')
         await page.goto(base + path + url, { waitUntil: 'networkidle' })
         const after = await page.locator('#custom-compare-result').innerText()
+        await page.locator('#swap-comparison').click()
+        const swapped = await page.locator('#custom-compare-result').innerText()
+        const swappedUrl = await page.locator('#share-comparison').getAttribute('href')
         return { passed: before.includes('4,695 mm') && before.includes('4,260 mm') && after.includes('4,695 mm') &&
-          await page.locator('[name="leftGeneration"]').inputValue() === '3' && url === '?left=voxy%3A3&right=sienta%3A2',
-          sharedUrl: url, restored: after.includes('4,260 mm') }
+          await page.locator('[name="rightGeneration"]').inputValue() === '3' && url === '?left=voxy%3A3&right=sienta%3A2' &&
+          await page.locator('[name="leftCar"]').inputValue() === 'sienta' && swapped.includes('右が435 mm') &&
+          swappedUrl === '?left=sienta%3A2&right=voxy%3A3',
+          sharedUrl: url, restored: after.includes('4,260 mm'), swappedUrl }
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
