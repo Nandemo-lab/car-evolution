@@ -567,6 +567,48 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'hustler-2014-vs-2026-exterior.html': {
+    name: 'ハスラー初代と2代目改良型の外観',
+    title: `ハスラー初代と2026年型の違い｜丸い灯火とボディ形状 | ${SITE_NAME}`,
+    description: '初代MR31Sと2代目MR92Sの代表外観を比較。2020年の世代交代と2026年の改良を分けて、丸い灯火・ボディ・グリルを確認。',
+    image: '/images/cars/hustler/mr92s-2026-hybrid-x-ff-v1.webp',
+    models: [{ name: 'ハスラー初代・2代目', url: '/cars/hustler.html' }],
+  },
+  'move-2014-vs-2025-sliding-door.html': {
+    name: 'ムーヴ6代目と7代目のドア・外観',
+    title: `ムーヴ2014年型と2025年型｜後席ドアと外観の違い | ${SITE_NAME}`,
+    description: '6代目LA150Sと7代目LA850Sの標準Xを比較。ヒンジドアからスライドドアへの変化と購入時の確認を公式資料に基づいて整理。',
+    image: '/images/cars/move/la850s-2025-x-ff-v1.webp',
+    models: [{ name: 'ムーヴ6代目・7代目', url: '/cars/move.html' }],
+  },
+  'vitz-130-vs-yaris-210-exterior.html': {
+    name: 'ヴィッツ130系とヤリス210系の外観',
+    title: `ヴィッツ130系とヤリス210系の違い｜名前と顔の変化 | ${SITE_NAME}`,
+    description: '2010年発売ヴィッツ130系と2020年発売ヤリス210系の代表画像を比較。国内車名変更とモデルチェンジ、2014年・2017年改良を分離。',
+    image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png',
+    models: [{ name: 'ヴィッツ130系とヤリス210系', url: '/cars/yaris.html' }],
+  },
+  'aqua-2011-vs-2021-exterior.html': {
+    name: 'アクア初代と2代目の外観',
+    title: `アクア初代NHP10と2代目MXPKの違い｜外観を比較 | ${SITE_NAME}`,
+    description: '2011年発売の初代Sと2021年発売の2代目Zを画像で比較。2014年・2017年の初代内改良と世代差を分けて解説。',
+    image: '/images/cars/aqua/mxpk11-2021-z-ff-v1.png',
+    models: [{ name: 'アクア初代・2代目', url: '/cars/aqua.html' }],
+  },
+  'spacia-2013-vs-2023-standard.html': {
+    name: 'スペーシア初代と3代目の標準車比較',
+    title: `スペーシア初代と3代目｜標準車の外観・後席の違い | ${SITE_NAME}`,
+    description: '2013年の初代MK32Sと2023年の3代目MK94Sを標準車で比較。カスタムを混ぜず、顔つきと後席の使い方を整理。',
+    image: '/images/cars/spacia/gen3-2023.webp',
+    models: [{ name: 'スペーシア初代・3代目', url: '/cars/spacia.html' }],
+  },
+  'choose-two-vehicles.html': {
+    name: '車種と世代を選ぶ比較',
+    title: `2車種・2世代を自由に選んで比較｜画像・型式・時期 | ${SITE_NAME}`,
+    description: '掲載43車種から任意の2車種または同じ車種の2世代を選び、代表画像・販売時期・型式を並べて確認。実車仕様は公式資料と車検証で照合します。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'CarVista掲載車種', url: '/' }],
+  },
   'n-box-2023-vs-2026.html': {
     name: 'N-BOX 2023年型と2026年改良型の外観',
     title: `N-BOX 2023年型と2026年改良型｜標準車・Customの違い | ${SITE_NAME}`,

@@ -22,6 +22,7 @@ export default {
     { title: '中古車の確認順', description: '外観で世代を絞り、車検証の型式、2WD／E-Four、グレード、製造時期を販売店へ照会します。初度登録月だけで改良前後を断定しません。', meta: '外観 → 型式 → 駆動 → 製造時期' },
   ] },
   guides: [
+    { href: '/aqua-2011-vs-2021-exterior.html', label: '初代NHP10と2代目MXPK', description: '初代の二度の前面改良と2021年の世代交代を区別します。' },
     { href: '/cars/prius.html', label: 'PRIUSの歴代を見る', title: 'PRIUS 歴代・型式', description: '同じToyotaハイブリッド専用車を比較。', image: '/images/cars/prius/top-card-front-right-v2.png' },
     { href: '/cars/yaris.html', label: 'YARIS／VITZを見る', title: 'YARIS／VITZ 歴代・型式', description: 'ガソリンとハイブリッドを選べる同クラス候補。', image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png' },
   ],

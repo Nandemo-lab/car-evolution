@@ -13,6 +13,8 @@ import { homeCatalog, homeCarsHtml } from '../src/home-cars-html.js'
 import { assignAnnotationLanes } from '../src/annotation-layout.js'
 import { topCardVisualAudit, getDiscoveryImage } from '../src/discovery.js'
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
+import { compareSelection } from '../src/compare-selection.js'
+import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -24,6 +26,26 @@ test('ユーザー入力をHTMLとして扱わない', () => {
   assert.equal(escapeText('<script>"&'), '&lt;script&gt;&quot;&amp;')
 })
 const cars = await Promise.all(readdirSync(new URL('../src/cars/',import.meta.url)).filter(p=>p.endsWith('.js')).map(async p=>({...((await import(`../src/cars/${p}`)).default),slug:p.replace('.js','')})))
+
+test('未完成の新規5車種は画像と公式資料を持つ隔離下書きで公開一覧に入らない', () => {
+  assert.equal(unpublishedVehicles.length, 5)
+  for (const draft of unpublishedVehicles) {
+    assert.ok(draft.sources.length >= 2)
+    assert.equal(draft.images.status, 'missing')
+    assert.equal(draft.images.subjects.length, 2)
+    assert.ok(existsSync(new URL(`../drafts/models/${draft.slug}.html`, import.meta.url)))
+    assert.ok(!existsSync(new URL(`../src/cars/${draft.slug}.js`, import.meta.url)))
+    assert.ok(!existsSync(new URL(`../cars/${draft.slug}.html`, import.meta.url)))
+  }
+})
+
+test('任意比較は異なる2車種と同一車種の別世代を許し同じ世代を拒否する', () => {
+  const voxy = cars.find(car => car.slug === 'voxy')
+  const noah = cars.find(car => car.slug === 'noah')
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: noah, generation: noah.generations[0] })?.length, 2)
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[1] })?.[1].href, '/cars/voxy.html')
+  assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[0] }), null)
+})
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
   const seen = new Map()
@@ -444,10 +466,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開候補145 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補151 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,145)
+  assert.equal(urls.length,151)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -548,7 +570,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,145)
+  assert.equal(urls.length,151)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
