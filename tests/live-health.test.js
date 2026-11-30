@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { checkLiveHealth, dailySample } from '../scripts/check-live-health.mjs'
+import { checkLiveHealth, dailySample, healthIncidentBody } from '../scripts/check-live-health.mjs'
 
 const page = path => `<!doctype html><link rel="canonical" href="https://carvista.jp${path}"><h1>CarVista</h1>`
 const sitemap = '<urlset><url><loc>https://carvista.jp/</loc></url></urlset>'
@@ -58,4 +58,21 @@ test('duplicate and foreign sitemap entries fail before sampling', async () => {
   const result = await checkLiveHealth(fake(200, { '/sitemap.xml': { body: duplicate } }))
   assert.deepEqual(result.errors, ['/sitemap.xml: invalid sitemap'])
   assert.equal(result.checkedPaths.length, 3)
+})
+
+test('incident uses the same issue with bounded diagnostics and actionable recovery checks', () => {
+  const body = healthIncidentBody({ errors: [
+    '/cars/voxy.html: HTTP 503',
+    '/sitemap.xml: invalid sitemap',
+    '/: canonical missing',
+    '/cars/other.html: connection timed out',
+    'unexpected `line\nbreak`',
+  ] }, 'https://github.com/Nandemo-lab/car-evolution/actions/runs/123')
+  assert.match(body, /\/cars\/voxy\.html: HTTP 503/)
+  assert.match(body, /サイトマップの内容と公開済みURL/)
+  assert.match(body, /canonical・robots/)
+  assert.match(body, /接続・DNS/)
+  assert.match(body, /切り戻しやDNS操作は承認済み手順/)
+  assert.doesNotMatch(body, /unexpected `line\nbreak`/)
+  assert.match(healthIncidentBody(null, 'run'), /詳細レポートを取得できませんでした/)
 })
