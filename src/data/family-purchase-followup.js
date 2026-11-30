@@ -1,6 +1,86 @@
 // Existing comparisons need a decision the family can test with their actual
 // vehicle, seats and possessions. No new vehicle specification is inferred.
 export const familyPurchaseFollowup = {
+  'raize-a202-corollacross-family-parking': {
+    heading: '車庫幅より先に乗降側を決める',
+    body: '普段後席に座る人と、ベビーカーを持つ人の降りる側を決め、ライズとカローラクロスをそれぞれ同じ車庫向きに止めて試します。ライズの2026年Z“POWERFUL”を候補にする場合は、2021年ハイブリッドZの写真で専用外装を判定せず、公式の年次別写真と見積書を照合してください。',
+    href: '/raize-2026-z-powerful-vs-z.html', label: '2026年の特別仕様車を区別する',
+  },
+  'harrier80-rav4-50-use-compare': {
+    heading: '黒い特別仕様とSUVの実用性を分ける',
+    body: 'ハリアーNight Shadeの黒い外装が好みでも、RAV4との荷室比較では同じ人数を座らせて旅行鞄を積む必要があります。駐車枠の出入口とバックゲートも両実車で試し、年式、駆動方式、用品を揃えた総額へ戻してください。2026年のNight ShadeとLeather Packageは外装の黒い部分だけでは識別できません。',
+    href: '/harrier-2026-night-shade-leather-vs-z.html', label: 'Night Shadeの2仕様を確認',
+  },
+  'prius60-harrier80-commute-space': {
+    heading: '長距離の日と送迎の日を別に記録',
+    body: '一人で通勤する距離、後席に人を乗せる回数、実際の駐車位置を週単位で分けます。ハリアーを選ぶ理由が外装なら2026年のNight Shadeの2仕様を区別し、通勤費用は選んだ動力と駆動の燃費諸元で計算してください。後席の広さを制作画像の視覚比から確定しません。',
+    href: '/harrier-2026-night-shade-leather-vs-z.html', label: '2026年特別仕様の装備差を確認',
+  },
+  'kicks-p15-vezel-rv-compact-suv': {
+    heading: 'ヴェゼルの改良年を固定して選ぶ',
+    body: 'P15キックスとヴェゼルを試す前に、ヴェゼルが2024年改良車か2026年改良車かを決めます。2026年e:HEV Xの前席ヒーターや後席USBを旧年式へ当てはめず、同じ家族を座らせて後席と荷室の使い勝手を試してください。キックスもP15と2026年のP16を混同しないでください。',
+    href: '/vezel-2026-ehev-x-vs-z-grade.html', label: '2026年ヴェゼルのグレードを照合',
+  },
+  'sienta-170-funbase-used-check': {
+    heading: '2列か3列かを車検証と荷室で照合',
+    body: 'FUNBASEの名前が記載されていても、広告の座席写真だけで現車の定員を確定しません。購入個体の車検証と販売票で座席仕様を確認し、2列仕様には必要な荷物、3列仕様には乗る人を実際に配置します。送迎で6人以上になる日があれば、日ごとの交通手段の費用も比べてください。',
+    href: '/third-row-everyday-or-occasional.html', label: '3列目を使う頻度で判断',
+  },
+  'forester-sl-harrier80-family-suv': {
+    heading: '冬の用途と外装グレードを別に決める',
+    body: 'フォレスターSLの冬の走行とハリアーの外装を同じ印象で採点しません。普段の坂道、装着する冬タイヤ、後席を使う日の荷物を記録して両車の現車を見ます。ハリアー2026年Night Shadeの黒い外観は2タイプ共通なので、駆動方式と座席装備を先に指定して支払総額を比べてください。',
+    href: '/harrier-2026-night-shade-leather-vs-z.html', label: 'Night Shadeの選択条件へ',
+  },
+  'raize-a202-kicks-p15-city-suv': {
+    heading: 'ライズの特別仕様を別の見積もりにする',
+    body: '街の駐車場に入るかを両車の実車で試した後、ライズは通常Zと2026年Z“POWERFUL”を別々の見積もりで扱います。黒色の外装部品はガソリン車とハイブリッド車でホイールの穴数も異なるため、写真だけで仕様を断定せず注文書へ戻してください。キックスP15の年式と駆動も固定します。',
+    href: '/raize-2026-z-powerful-vs-z.html', label: 'ライズの特別装備を確認',
+  },
+  'rav4-50-cx5-kf-suv-use': {
+    heading: '荷物を積んだまま後方余裕を測る',
+    body: 'RAV4とCX-5の後席を家族が普段使う位置に固定し、ベビーカーや鞄を積んだまま駐車場でゲートを開きます。全長の差だけで壁際での取り出しやすさは決まりません。候補年式と駆動方式を見積書に記録し、保険と消耗品を含む同じ保有期間の総額へ進んでください。',
+    href: '/minivan-back-gate-parking-space.html', label: '後方余裕を測る手順を確認',
+  },
+  'kicks-p15-crosstrek-gu-suv-drive': {
+    heading: 'AWDという名称の前に使用場面を確認',
+    body: '降雪や未舗装路を走る頻度、タイヤを保管できる場所、冬の荷物を先に書き出します。P15キックスの駆動設定とクロストレックGUの販売個体の仕様を年式別資料に照合し、足元の冬タイヤも現車で確認してください。2026年P16キックスのe-4ORCE設定を旧P15へ遡って当てはめません。',
+    href: '/winter-family-suv-checklist.html', label: '冬の使用条件を整理する',
+  },
+  'noah-voxy-80-used-compare': {
+    heading: '同じ80系でも年式の違いを残す',
+    body: 'ノアとヴォクシーの候補個体ごとに初度登録時期、修復歴、車台番号に対応する装備を記録します。両側スライドドアの作動、3列目の格納、空調を現車で試し、整備記録と保証対象を見積書に含めます。共通の骨格という理由で走行距離や修理費まで同一とみなさないでください。',
+    href: '/used-car-estimate-repair-warranty-total.html', label: '中古車の修理と保証を比較',
+  },
+  'serena-c27-powertrain-used-check': {
+    heading: 'e-POWERとガソリンを個体単位で確認',
+    body: 'C27の中古車は駆動方式、定員、初度登録年によって仕様が異なります。販売票に記載された動力を車検証と年次別カタログで確認し、試乗では発進や回生だけでなくスライドドアと3列目も試してください。燃料費は同じ測定方式の対象グレードで試算し、整備と保証を支払総額へ足します。',
+    href: '/used-car-estimate-repair-warranty-total.html', label: '修理と保証も含めて判断',
+  },
+  'n-box-jf3-used-check': {
+    heading: '電動スライドドアを現車で複数回試す',
+    body: 'JF3型の候補ごとに電動ドアの左右設定を装備表で確認し、平地と普段の駐車方向で開閉・挟み込み防止・手動操作を試します。後席を子どもが使う位置に置いてベビーカーを積み、整備履歴とドア修理歴、保証範囲を確認してください。JF5の装備をJF3へ当てはめないでください。',
+    href: '/used-power-sliding-door-check.html', label: '電動ドアの中古車点検へ',
+  },
+  'spacia-mk53s-used-check': {
+    heading: 'MK53Sのドアと後席を販売個体で確認',
+    body: '現車の年式とグレードを年次別の公式資料へ照合し、左右のスライドドアの電動設定と開閉を試します。家族が後席に座る位置で買い物袋とベビーカーを積み、ドアの修理・交換記録と保証対象を販売店に確認してください。後継MK94Sの装備や制作画像をMK53Sの現車仕様として説明しません。',
+    href: '/used-power-sliding-door-check.html', label: 'スライドドアを現車点検',
+  },
+  'freed-gb5-used-check': {
+    heading: '6人と7人の通路を同じ写真で判断しない',
+    body: 'GB5系の販売個体で2列目の席構成と車検証の定員を照合し、チャイルドシートを使う席から最後列へ移動できるか試します。スライドドアの開閉、3列目を上げたときの荷物、車庫でのゲート開閉も一度に確認してください。2024年の3代目の座席設定を旧型へ遡って適用しません。',
+    href: '/third-row-everyday-or-occasional.html', label: '3列目の利用頻度を決める',
+  },
+  'freed-2024-seats-used-check': {
+    heading: '5人仕様と3列仕様を別候補にする',
+    body: '2024年発売時のAIR EXとCROSSTARには座席設定の違いがあり、2026年改良でAIR EXに5人仕様が加わりました。中古車では初度登録時期、車検証の定員、リアクーラーなどの対象年式を別に確認します。全員着座した状態で荷室を試し、5人仕様に6人目の席があるように説明しません。',
+    href: '/freed-2026-air-ex-five-vs-crosstar.html', label: '2026年の5人仕様を区別',
+  },
+  'used-car-condition-checklist': {
+    heading: '装備名より先に現車の不具合を記録',
+    body: '見積額と車両の状態を同じ用紙で照合し、車台番号、年式、修復歴、タイヤ製造年、整備記録を写真と書面に残します。スライドドアや電装品はエンジン始動前後で作動を試し、納車整備で直す項目と保証対象を見積書に分けてください。モデルの代表画像から個体の状態は判定できません。',
+    href: '/used-car-estimate-repair-warranty-total.html', label: '修理と保証込みの総額へ',
+  },
   'sienta10-serena-c28-baggage-third-row': {
     heading: '帰省当日の荷物を置く前に',
     body: '3列目に乗る人の人数を先に固定し、普段使うベビーカーと旅行鞄を実物で並べて測ります。最後列を起こした両車に同じ荷物を入れ、後方視界とゲートが閉まる状態を確認します。入りきらないときは一人を座らせない前提をやめ、荷物を別送する費用も見積もってください。',
