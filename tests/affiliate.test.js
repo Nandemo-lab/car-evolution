@@ -108,4 +108,6 @@ test('referral event only measures a clicked ad anchor and keeps approved dimens
   const unrelated = { href: 'https://carvista.jp/used-car.html', closest: () => unrelated }
   assert.equal(referralClickDetails({ ...wrapper, contains: () => true }, unrelated, '/cars/noah.html'), null)
   assert.equal(referralClickDetails({ ...wrapper, querySelector: () => ({ src: 'https://www19.a8.net/0.gif?a8mat=OTHER' }) }, anchor, '/cars/noah.html'), null)
+  const stock = { ...wrapper, dataset: { referral: 'usedCarSearch', partner: 'a8_idom_stock_inquiry_04_0916', placement: 'purchase-decision' } }
+  assert.equal(referralClickDetails({ ...stock, contains: () => true }, unrelated, '/voxy-80-used-check.html'), null)
 })
