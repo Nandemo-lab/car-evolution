@@ -8,10 +8,17 @@ const known = new Set(['VERIFIED', 'PARTIAL', 'MISMATCH', 'HOLD', 'UNVERIFIED', 
 
 export function auditMismatchSourceReferences(registry, sources) {
   const mismatches = new Set(registry.slice(1).filter(row => row[3] === 'MISMATCH').map(row => row[0]))
+  const basenameCounts = new Map()
+  for (const row of registry.slice(1)) {
+    const basename = row[0].split('/').at(-1)
+    basenameCounts.set(basename, (basenameCounts.get(basename) || 0) + 1)
+  }
   return sources.flatMap(([file, content]) => [...mismatches]
-    // The filename also catches a path assembled from a directory and basename.
-    // These sources are restricted to publishable code and HTML, excluding the registry itself.
-    .filter(path => content.includes(path.split('/').at(-1)))
+    // A unique filename also catches directory + basename concatenation. A
+    // shared filename (such as top-card-front-right-v2.png) must match its
+    // full path; otherwise unrelated vehicle assets trigger false positives.
+    .filter(path => content.includes(path) ||
+      (basenameCounts.get(path.split('/').at(-1)) === 1 && content.includes(path.split('/').at(-1))))
     .map(path => `mismatched image referenced in ${file}: ${path}`))
 }
 
@@ -67,7 +74,15 @@ export function auditImageEvidence({ registry, baseline, history, manifest }) {
   for (const [path, status] of current) {
     if (!initial.has(path)) {
       const changes = events.get(path) || []
-      if (changes.length || !['HOLD', 'UNVERIFIED'].includes(status)) errors.push(`new image promoted without baseline review: ${path}`)
+      // The 2026-11-30 baseline predates registration of the remaining
+      // approved assets. They entered the registry as UNVERIFIED; require an
+      // explicit, ordered review event before accepting a later status.
+      let expected = 'UNVERIFIED'
+      for (const event of changes) {
+        if (event.epoch !== 'AFTER_BASELINE' || event.from !== expected) errors.push(`new image transition skips known state: ${path}`)
+        expected = event.to
+      }
+      if (status !== expected && !(changes.length === 0 && status === 'HOLD')) errors.push(`new image promoted without baseline review: ${path}`)
     }
   }
   return { approved: approved.size, registered: current.size,

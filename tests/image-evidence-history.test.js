@@ -16,11 +16,11 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 17)
+  assert.equal(result.statuses.PARTIAL, 36)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
-  assert.equal(result.statuses.UNVERIFIED, 120)
-  assert.equal(result.statuses.MISMATCH, 1)
+  assert.equal(result.statuses.UNVERIFIED, 100)
+  assert.equal(result.statuses.MISMATCH, 3)
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/voxy/gen1-2001.png' && row[3] === 'UNVERIFIED'))
   const history = inputs().history.slice(1)
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
@@ -39,6 +39,10 @@ test('mismatched artwork cannot be used by a published data module or article', 
     `mismatched image referenced in cars/n-box.html: ${bad}`,
   ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/cars/n-box/gen3-2023.webp'"]]), [])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/cars/roomy.js', "image: '/images/cars/roomy/top-card-front-right-v2.png'"]]), [])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/cars/serena.js', "image: '/images/cars/serena/top-card-front-right-v2.png'"]]), [
+    'mismatched image referenced in src/cars/serena.js: /images/cars/serena/top-card-front-right-v2.png',
+  ])
 })
 
 test('human review rows retain an individual source, visible cue and unresolved scope', () => {
@@ -77,4 +81,15 @@ test('a future status change must link from the baseline in a post-baseline even
   assert.deepEqual(auditImageEvidence(inputsWithChange).errors, [])
   transition[3] = 'BEFORE_BASELINE'
   assert.match(auditImageEvidence(inputsWithChange).errors.join('\n'), /invalid pre-baseline correction|unrecorded image status change/)
+})
+
+test('assets registered after the baseline require chained evidence for promotion', () => {
+  const changed = inputs()
+  const path = '/images/cars/stepwgn/gen1-1996.png'
+  const event = changed.history.find(row => row[0] === path)
+  assert.deepEqual(auditImageEvidence(changed).errors, [])
+  changed.history = changed.history.filter(row => row !== event)
+  assert.match(auditImageEvidence(changed).errors.join('\n'), /new image promoted without baseline review/)
+  changed.history.push([path, 'HOLD', 'PARTIAL', 'AFTER_BASELINE', '2026-11-30', '誤った起点', 'https://global.honda/jp/news/1996/4960508.html', 'abcdef0'])
+  assert.match(auditImageEvidence(changed).errors.join('\n'), /new image transition skips known state/)
 })

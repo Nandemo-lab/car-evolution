@@ -1,6 +1,7 @@
 import { phase4CatalogSpecs } from './phase4-catalog-specs.js'
 import { phase5CatalogSpecs } from './phase5-catalog-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
+import { phase6CatalogSpecs } from './phase6-catalog-specs.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
 export const exactSpecs = {
@@ -380,6 +381,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase4CatalogSpecs[key] ?? []),
     ...(phase5CatalogSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
+    ...(phase6CatalogSpecs[key] ?? []),
   ]
 }
 
@@ -418,7 +420,7 @@ export function comparisonQuery(left, right) {
 /** Only exact catalog grade records may appear in the seating filter. */
 export function verifiedSeatCandidates(cars, seats) {
   const count = Number(seats)
-  if (![5, 7, 8].includes(count)) return []
+  if (![4, 5, 6, 7, 8].includes(count)) return []
   return cars.flatMap(car => car.generations.flatMap((generation, index) => {
     return availableComparisonSpecs(car.slug, index)
       .filter(spec => spec.seats === count)

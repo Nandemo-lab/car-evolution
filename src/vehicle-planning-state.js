@@ -52,9 +52,17 @@ export function readPlanningState(storage) {
 
 export function updatePlanningState(patch, storage) {
   const before = readPlanningState(storage)
+  // The visitor may replace a shortlist after pricing three other grades.
+  // Keep the latest edited grade instead of silently dropping it at the
+  // three-grade storage limit; untouched older grades are evicted first.
+  const mostRecent = (previous, incoming) => Object.fromEntries([
+    ...Object.entries(incoming || {}),
+    ...Object.entries(previous || {}).filter(([key]) => !Object.hasOwn(incoming || {}, key)),
+  ])
   const next = cleanPlanningState({ ...before, ...patch,
-    purchaseByGrade: { ...(before.purchaseByGrade || {}), ...(patch.purchaseByGrade || {}) },
-    costByGrade: { ...(before.costByGrade || {}), ...(patch.costByGrade || {}) } })
+    purchaseByGrade: mostRecent(before.purchaseByGrade, patch.purchaseByGrade),
+    costByGrade: mostRecent(before.costByGrade, Object.fromEntries(Object.entries(patch.costByGrade || {})
+      .map(([key, value]) => [key, { ...(before.costByGrade?.[key] || {}), ...value }]))) })
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: next })); return true } catch { return false }
 }
 

@@ -57,10 +57,12 @@ if (form) {
 
   const verifiedRows = verifiedVehicleRows(cars)
   const initial = parseComparisonQuery(location.search, cars)
-  const hasSharedCandidates = new URLSearchParams(location.search).has('candidates')
+  const incoming = new URLSearchParams(location.search)
+  const hasSharedCandidates = incoming.has('candidates')
   const exactInitial = exactComparisonKeys(initial, verifiedRows)
-  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows)
+  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(incoming.get('candidates'), verifiedRows)
     : exactInitial.length ? exactInitial : readJourneyCandidates(verifiedRows, session()) ?? restoreCandidateList(verifiedRows, local())
+  const invalidSharedCandidates = Boolean(incoming.get('candidates')) && !candidateKeys.length
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -82,6 +84,12 @@ if (form) {
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   const candidateList = finder.querySelector('[data-candidate-list]')
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
+  planning.section.addEventListener('buyer-planning-clear', () => {
+    const fuelForm = result.querySelector('[data-fuel-planning]')
+    if (!fuelForm) return
+    for (const name of ['distanceKm', 'yenPerLitre', 'leftPriceYen', 'rightPriceYen']) fuelForm.elements[name].value = ''
+    result.querySelector('[data-fuel-result]').textContent = ''
+  })
   planning.section.addEventListener('input', event => {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
@@ -170,21 +178,30 @@ if (form) {
     renderCandidates()
     finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
   })
-  const incoming = new URLSearchParams(location.search)
+  let invalidSharedFilter = false
   for (const input of filterControls.querySelectorAll('select,input')) {
     const value = incoming.get(input.name)
     if (value == null) continue
-    if (input.type === 'checkbox') input.checked = value === '1'
+    if (input.type === 'checkbox') {
+      input.checked = value === '1'
+      if (value !== '0' && value !== '1') invalidSharedFilter = true
+    }
     else {
       input.value = value
-      if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) input.value = ''
+      if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) {
+        input.value = ''
+        invalidSharedFilter = true
+      }
     }
   }
-  if (candidateKeys.length || [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
+  if (invalidSharedCandidates || invalidSharedFilter || candidateKeys.length ||
+      [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
     finder.open = true
     renderCandidates()
   }
   else updateCandidateList()
+  if (invalidSharedCandidates || invalidSharedFilter) finder.querySelector('[data-save-status]').textContent =
+    '共有された候補または絞り込み条件に、掲載済みの確認済み仕様と一致しない値がありました。該当条件を外しました。車種と年式・グレードを選び直してください。'
 
   function clearResult() {
     result.innerHTML = '<h2>比較結果</h2><p>2台を選んで比較してください。</p>'
@@ -228,6 +245,8 @@ if (form) {
     })
     const planningState = readPlanningState(session())
     const selectedGradeKeys = selection.map(item => `${item.car.slug}:${item.index}:${item.specId || ''}`)
+    const exactKeys = exactComparisonKeys(selection, verifiedRows)
+    const firstExact = exactKeys.length === 2 ? specJourneyLinks(exactKeys[0], verifiedRows) : null
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
     const economyDifference = economy
       ? economy.difference === 0 ? `${economy.cycle}モードでは同じ数値`
@@ -257,7 +276,7 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="${safe(firstExact?.parking || '/parking-clearance.html')}">駐車スペースとの寸法差を確かめる</a> ／ <a href="#buyer-total-cost">3・5・10年の総費用を比べる</a>${firstExact ? ` ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(exactKeys[0])}">左の仕様の見積・ローン</a> ／ <a href="${safe(firstExact.checklist)}">左の仕様の現車チェック</a>` : ''} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
     result.querySelector('[data-fuel-planning]')?.addEventListener('input', event => {
       const field = event.target
       if (field.value === '') {

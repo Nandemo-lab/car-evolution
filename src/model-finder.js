@@ -66,6 +66,7 @@ function searchTokens(car, generation, specs = []) {
     .filter(Boolean).map(normalizeModelQuery)
   return [
     car.maker,
+    car.brand,
     car.vehicleName,
     ...(car.aliases || []).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
       knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
@@ -95,10 +96,23 @@ const intentWords = new Map([
   ['中古', /中古|used/i], ['グレード', /グレード|grade/i],
   ['燃費', /燃費|fuel/i], ['荷室', /荷室|ラゲッジ|cargo/i],
   ['駐車', /駐車|parking|サイズ|size/i], ['安全装備', /安全|装備|safety/i],
+  ['比較', /比較|違い|選び|vs|compare/i],
+  ['購入', /購入|中古|選び|見積|買い|used|buy|loan|cost/i],
+  ['乗り換え', /乗り換え|乗換|売却|下取|購入|trade|resale/i],
 ].map(([word, pattern]) => [normalizeModelQuery(word), pattern]))
 
+function joinKnownEnglishNames(query) {
+  return String(query).normalize('NFKC')
+    .replace(/\bN[\s-]+BOX\b/gi, 'NBOX')
+    .replace(/\bCX[\s-]+5\b/gi, 'CX5')
+    .replace(/\bCR[\s-]+V\b/gi, 'CRV')
+}
+
 function queryTerms(query) {
-  return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+  const joinedNames = joinKnownEnglishNames(query)
+  const aliases = { hybrid: normalizeModelQuery('ハイブリッド'), gasoline: normalizeModelQuery('ガソリン') }
+  return joinedNames.trim().split(/[\s/／,、]+/).map(normalizeModelQuery)
+    .map(term => aliases[term] || term).filter(Boolean)
 }
 
 function guideText(guide) {
@@ -161,7 +175,7 @@ function guideBelongsToCar(guide, car) {
 // Resolve only unambiguous published names. An isolated model code or a
 // misspelling must never silently become the other car in a comparison.
 export function findNamedVehiclePair(cars, query) {
-  const terms = String(query).normalize('NFKC').trim().split(/\s+|[、,／/]+|と|\bvs\.?\b/i).map(normalizeModelQuery).filter(Boolean)
+  const terms = joinKnownEnglishNames(query).trim().split(/\s+|[、,／/]+|と|\bvs\.?\b/i).map(normalizeModelQuery).filter(Boolean)
     .filter(term => !['比較', 'と', '対', 'versus'].map(normalizeModelQuery).includes(term))
   if (terms.length !== 2) return null
   const resolved = terms.map(term => {
@@ -179,12 +193,17 @@ export function findModels(cars, query) {
   return cars.flatMap(car => car.generations.filter((g, index) => {
     const specs = availableComparisonSpecs(car.slug, index)
     const tokens = searchTokens(car, g, specs)
+    const namedCar = [car.vehicleName, car.slug, ...(car.aliases || []), ...(japaneseNames[car.slug] || '').split(/\s+/)]
+      .some(name => name && terms.includes(normalizeModelQuery(name)))
+    const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+    const generationLabelMatches = term => namedCar && term.length >= 2 &&
+      [normalizeModelQuery(g.title)].some(label => label === `${term}系` || label === `${term}型`)
     // Grade names are searchable only when an exact manufacturer catalog row
     // belongs to this published generation. A trim name alone cannot identify
     // a vehicle and never creates a guessed grade for another model year.
     const gradeTokens = specs
       .flatMap(spec => String(spec.grade).split(/[\s/／・,、]+/))
-      .map(normalizeModelQuery).filter(token => token.length >= 2)
+      .map(normalizeModelQuery).filter(token => token.length >= 2 || namedCar && yearSpecified && /^[a-z]$/.test(token))
     const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
     if (!identity) return false
     const year = terms.map(term => /^(?:19|20)\d{2}年?$/.test(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
@@ -202,7 +221,7 @@ export function findModels(cars, query) {
     }
     return terms.every(term => /^(?:19|20)\d{2}年?$/.test(term)
       ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
-      : tokenMatches(term, tokens) || gradeTokens.includes(term))
+      : tokenMatches(term, tokens) || generationLabelMatches(term) || gradeTokens.includes(term))
   }).map(g => ({car, generation:g})))
 }
 
@@ -249,6 +268,7 @@ export function findModelDestinations(cars, query, limit = 8) {
       kind: '任意比較',
     }
     const sharedGuide = !pairYear && (left.guides || []).find(guide => guide.href?.startsWith('/') &&
+      guideBelongsToCar(guide, left) && guideBelongsToCar(guide, right) &&
       (right.guides || []).some(other => other.href === guide.href))
     return [
       ...(sharedGuide ? [{ href: sharedGuide.href, label: sharedGuide.label || sharedGuide.title, meta: sharedGuide.description || '車種間の比較記事', kind: '比較' }] : []),
@@ -277,9 +297,20 @@ export function findModelDestinations(cars, query, limit = 8) {
         kind: '歴代',
       })
     }
+    const yearTerm = terms.find(term => /^(?:19|20)\d{2}年?$/.test(term))?.slice(0, 4)
+    const generationMarkers = [generation.title, ...expandCompactCodes(generation.code || '').split(/[\s/／・,、]+/)]
+      .map(normalizeModelQuery).filter(marker => marker.length >= 3)
+    const specs = availableComparisonSpecs(car.slug, car.generations.indexOf(generation))
+    const gradeTerms = terms.filter(term => !/^(?:19|20)\d{2}年?$/.test(term) &&
+      specs.some(spec => String(spec.grade).split(/[\s/／・,、]+/).map(normalizeModelQuery).includes(term)) &&
+      !searchTokens(car, generation, specs).includes(term))
+    const shortGrade = gradeTerms.some(term => term.length === 1)
     const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car) &&
       intentFilters.every(pattern => pattern.test(guideText(guide))))
       .map((guide, order) => ({ guide, order, searchable: normalizeModelQuery([guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')) }))
+      .filter(item => !shortGrade && (!yearTerm || item.searchable.includes(yearTerm) ||
+        generationMarkers.some(marker => item.searchable.includes(marker))) &&
+        gradeTerms.every(term => item.searchable.includes(term)))
       .sort((a, b) => {
         const score = item => codeTerms.filter(term => item.searchable.includes(term)).length
         return score(b) - score(a) || a.order - b.order

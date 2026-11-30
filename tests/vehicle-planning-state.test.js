@@ -93,3 +93,18 @@ test('cleared price, annual cost, or parking value cannot reappear on the next s
   assert.deepEqual(readPlanningState(store), { costByGrade: { [rows[0].key]: { downPaymentYen: 500123 } } })
   assert.equal(removePlanningValue('email', store), false)
 })
+
+test('a changed three-car shortlist keeps the newest quoted grade and its other cost fields', () => {
+  const store = storage()
+  for (const row of rows) updatePlanningState({ purchaseByGrade: { [row.key]: 2500000 },
+    costByGrade: { [row.key]: { taxYen: 30000, insuranceYen: 50000 } } }, store)
+  const newest = 'aqua:1:2021-10139542'
+  updatePlanningState({ purchaseByGrade: { [newest]: 3000123 },
+    costByGrade: { [newest]: { taxYen: 40000 } } }, store)
+  assert.equal(readPlanningState(store).purchaseByGrade[newest], 3000123)
+  assert.equal(readPlanningState(store).costByGrade[newest].taxYen, 40000)
+  assert.equal(Object.keys(readPlanningState(store).purchaseByGrade).length, 3)
+  assert.equal(Object.keys(readPlanningState(store).costByGrade).length, 3)
+  updatePlanningState({ costByGrade: { [newest]: { insuranceYen: 60000 } } }, store)
+  assert.deepEqual(readPlanningState(store).costByGrade[newest], { taxYen: 40000, insuranceYen: 60000 })
+})

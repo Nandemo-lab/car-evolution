@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
+import { officialSourceLinks, fetchOfficialSource } from './official-source-hosts.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
@@ -11,10 +12,9 @@ const references = new Map()
 for (const pathname of paths) {
   if (pathname === '/' || trust.has(pathname)) continue
   const html = await readFile(join(dist, pathname.replace(/^\//, '')), 'utf8')
-  const urls = [...html.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"/gi)].map(match => match[1])
+  // Only visit cited manufacturer/public sources; never request advertising, pixels or analytics.
+  const urls = officialSourceLinks(html)
   for (const url of urls) {
-    const parsed = new URL(url)
-    if (parsed.hostname === 'carvista.jp' || /(?:^|\.)x\.com$/.test(parsed.hostname)) continue
     if (!references.has(url)) references.set(url, [])
     references.get(url).push(pathname)
   }
@@ -29,12 +29,7 @@ const worker = async () => {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 20000)
     try {
-      const response = await fetch(entry.url, {
-        redirect: 'follow',
-        signal: controller.signal,
-        headers: { 'user-agent': 'Mozilla/5.0 CarVista source verifier' },
-      })
-      results.push({ ...entry, status: response.status, finalUrl: response.url, outcome: response.ok ? 'reachable' : [401, 403, 429].includes(response.status) ? 'blocked' : 'failed' })
+      results.push({ ...entry, ...await fetchOfficialSource(entry.url, fetch, controller.signal) })
     } catch (error) {
       results.push({ ...entry, status: 0, outcome: 'failed', error: error.name })
     } finally {
