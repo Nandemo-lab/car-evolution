@@ -1,6 +1,91 @@
 // Existing comparisons need a decision the family can test with their actual
 // vehicle, seats and possessions. No new vehicle specification is inferred.
 export const familyPurchaseFollowup = {
+  'move-la150-nbox-jf1-2015-used-parking': {
+    heading: '2015年登録と改良年を分ける',
+    body: '初度登録が同じ2015年でも、ムーヴLA150SとN-BOX JF1の発売・改良時期と装備は一致しません。車台番号に対応する年次の装備表を開き、狭い車庫でヒンジドアとスライドドアを左右とも試してください。ドア修理歴と保証範囲は販売個体ごとの見積書へ記録します。',
+    href: '/used-car-estimate-repair-warranty-total.html', label: '中古車の修理と保証を比べる',
+  },
+  'nbox-jf1-hustler-mr31-used-door': {
+    heading: '後席のドア方式を駐車位置で試す',
+    body: 'JF1のスライドドアとMR31Sのヒンジドアは、隣車や壁がある側に子どもを乗せる日に差が出ます。両車を普段の車庫方向へ止め、チャイルドシートを使う席で大人が立つ場所と荷物を置く場所を確認してください。電動ドアや安全支援の有無は年式別の装備表と実車で照合します。',
+    href: '/compact-slide-vs-hinged-door.html', label: 'ドア方式と停車条件を確認',
+  },
+  'move-2014-vs-2025-sliding-door': {
+    heading: '世代差より先に毎日の乗降を再現',
+    body: '2014年型と2025年型のムーヴを同じ駐車向きで止め、後席の左右から子どもを乗せる動作と、大人が車内を回る経路を試します。新しいスライドドアの装備条件を旧型へ当てはめず、候補個体のグレードと電動設定、保証内容を注文書で確認してください。',
+    href: '/used-power-sliding-door-check.html', label: '電動ドアを現車点検',
+  },
+  'aqua-mxpk-corollacross-family-hybrid': {
+    heading: '二人通勤と家族移動を別に数える',
+    body: 'アクアMXPKとカローラクロスでは動力名が同じハイブリッドでも、車庫でのドア開閉と後席の使い方が違います。一人通勤の距離と家族同乗日の荷物を分け、候補の年式・駆動・燃費測定方式を揃えた費用を計算してください。2023年改良のカローラクロスの装備を旧年式へ適用しません。',
+    href: '/hybrid-wltc-reading-guide.html', label: '燃費を同条件で読む',
+  },
+  'vezel-rv-corolla-cross-family-suv': {
+    heading: 'ヴェゼルの年次を購入前に固定',
+    body: 'ヴェゼルRVの2024年型と2026年型ではe:HEV Xの後席USBや前席ヒーターの設定が異なります。カローラクロスと比較する前に販売個体の年式とグレードを確定し、子どもを座らせた状態で荷室の荷物とバックゲートを両車で試してください。制作画像のサイズ比を実寸に用いません。',
+    href: '/vezel-2026-ehev-x-vs-z-grade.html', label: '2026年ヴェゼルのX/Zを区別',
+  },
+  'n-box-jf1-used-check': {
+    heading: 'JF1とJF2、改良前後を販売個体に戻す',
+    body: '広告に初代N-BOXと書かれていても2WDのJF1と4WDのJF2、2015年改良前後は別に確認します。車台番号、正式グレード、左右ドアの電動設定を年次別資料に照合し、現車で開閉、後席スライド、荷室に積む荷物を試してください。走行距離だけで電装品の状態を推定しません。',
+    href: '/used-car-condition-checklist.html', label: '現車点検の手順へ',
+  },
+  'crosstrek-gu-corolla-cross-parking': {
+    heading: '車庫の制限と後席の余白を分ける',
+    body: '候補グレードの公式全幅・全高を機械式駐車場の管理条件と照合し、クリアしてから両実車のミラーやドアが通路を塞がないか試します。冬に使うならタイヤを交換した状態で駆動方式と足元を確認し、後席の子どもと荷物を配置したままバックゲートを開けてください。',
+    href: '/parking-width-1850-suv.html', label: 'SUVの幅制限を照合',
+  },
+  'solio-ma36-voxy80-family-seats': {
+    heading: '6人目が必要な日の費用を残す',
+    body: 'ソリオMA36系を選ぶ場合は5席を超える乗員の移動方法を先に決め、ヴォクシー80系では購入個体の7人・8人仕様を車検証で確認します。両車の年式と保証条件を揃えずに車両本体価格だけで比べず、3列目を使用したときの荷物と送迎回数を実車で試してください。',
+    href: '/third-row-everyday-or-occasional.html', label: '3列目の利用頻度から選ぶ',
+  },
+  'spacia-mk94-wagonr-smile-parking': {
+    heading: '立体駐車場では全高と人の通路を別に確認',
+    body: 'スペーシアMK94SとワゴンRスマイルの対象グレードの全高を公式諸元と駐車場規約に照らします。入庫できても後席のスライドドアを開ける側に子どもと荷物を持つ人が立てるかは現車で試してください。ルーフ用品やタイヤの変更がある個体は寸法を再確認します。',
+    href: '/high-roof-kei-parking-height.html', label: '軽ハイト車の高さ制限を確認',
+  },
+  'serena-c28-stepwgn-rp6-third-row': {
+    heading: '2026年特別仕様を通常車と混ぜない',
+    body: 'C28セレナとRP6ステップワゴンを同じ動力と席数で比べる前に、2026年BLACK EDITIONなど専用装備を含む見積もりか明記します。3列目に家族が座ったまま荷物を積み、最後列への通路、ゲート後方の余白を両車の実車で確認してください。代表制作画像で装備差を確定しません。',
+    href: '/stepwgn-2026-spada-black-edition.html', label: 'STEP WGNの特別仕様を確認',
+  },
+  'rav4-50-forester-sl-awd': {
+    heading: 'RAV4の50系と6代目を分ける',
+    body: '中古50系RAV4と現行フォレスターSLのAWDを比較するなら、購入する個体の年式、動力、冬タイヤを固定します。新しい6代目RAV4のZ・Adventureの寸法や価格を50系へ移さず、車庫や家族同乗時の荷物を両実車で確認してください。修理と保証は販売個体の見積書に含めます。',
+    href: '/rav4-60-2025-z-vs-adventure-grade.html', label: '6代目のZ/Adventureは別に確認',
+  },
+  'tanto-la650-nbox-jf5-boarding': {
+    heading: '乗降開口を車庫側から使う',
+    body: 'LA650SタントとJF5 N-BOXの後席を普段の駐車方向へ向け、子どもを乗せる大人の立つ位置と座席への手の届き方を確かめます。助手席を動かす展示状態と家族が乗る状態を分け、両車の年式・グレード別ドア装備と修理歴は注文書と現車で照合してください。',
+    href: '/rainy-day-child-boarding-doors.html', label: '送迎時の乗降を確認',
+  },
+  'freed-2024-serena-c28-three-row': {
+    heading: '2026年のフリード5人仕様を3列と比べない',
+    body: 'C28セレナと比較するフリードが2024年型か2026年改良型かを先に決めます。2026年AIR EXには2列5人仕様とBLACK STYLEがあるため、3列目を使う目的なら6・7人仕様の注文書へ戻してください。セレナも動力と定員を固定し、全員着座で旅行鞄を積みます。',
+    href: '/freed-2026-air-ex-black-style-vs-standard.html', label: '2026年AIR EXの装備差を確認',
+  },
+  'forester-sl-crosstrek-gu-garage-choice': {
+    heading: '背の違いだけで車庫を決めない',
+    body: '候補グレードの全長・全幅・全高を駐車場の規約と照合し、ミラーを畳んで入るだけでなく、実際に降りる側のドアとゲート後方の余白を試してください。家族を後席へ乗せ、冬の荷物を置いた状態でも視界を確認します。AWDの名称から制動距離を推定しません。',
+    href: '/winter-family-suv-checklist.html', label: '冬の使用条件を整理',
+  },
+  'roox-bb-nbox-jf5-new-kei': {
+    heading: '2026年ルークスXターボを旧設定へ遡らせない',
+    body: '2025年発売のBB系ルークスと2023年JF5 N-BOXを比べる場合、後から加わった2026年Xターボを発売時のXと混ぜません。どちらも乗員4人を配置し、チャイルドシートを使ったまま荷物を積み、左右スライドドアと運転支援の装備を正式グレード別に確認してください。',
+    href: '/roox-bb-2026-x-turbo-vs-highwaystar.html', label: '追加されたターボの条件を確認',
+  },
+  'sienta10-stepwgn-rp6-narrow-garage': {
+    heading: '駐車後の送迎動作まで固定する',
+    body: 'シエンタ10系とRP6ステップワゴンの年式・席数を指定してから、車庫に家族を乗せた状態で止めます。左右のスライドドア、3列目を使う日と使わない日の荷室、ゲート後方の通路を試してください。車両の全長だけで開閉余裕を保証せず、駐車場の上限を公式諸元で先に確認します。',
+    href: '/minivan-back-gate-parking-space.html', label: '後方余裕の測り方へ',
+  },
+  'prius-60-aqua-mxpk-hybrid-use': {
+    heading: '後席を使う頻度と通勤燃料を分ける',
+    body: 'プリウス60系と2代目アクアの通勤距離だけで車を決めず、後席を使う週末の回数と積む荷物を記録します。アクア2026年GR SPORTを候補に含めるなら、通常Zとのタイヤ寸法や足まわりの差を別見積もりにし、選ぶ年式・駆動・測定方式で燃料費を計算してください。',
+    href: '/aqua-2026-gr-sport-vs-z.html', label: '2026年GR SPORTの費用条件を確認',
+  },
   'raize-a202-corollacross-family-parking': {
     heading: '車庫幅より先に乗降側を決める',
     body: '普段後席に座る人と、ベビーカーを持つ人の降りる側を決め、ライズとカローラクロスをそれぞれ同じ車庫向きに止めて試します。ライズの2026年Z“POWERFUL”を候補にする場合は、2021年ハイブリッドZの写真で専用外装を判定せず、公式の年次別写真と見積書を照合してください。',

@@ -2,6 +2,28 @@
 // alternate grade. Each guide points to the manufacturer's real grade photos.
 export const gradeDecisionGuides = [
   {
+    slug: 'rav4-60-2025-z-vs-adventure-grade', car: 'rav4',
+    title: 'RAV4 6代目のZとAdventure｜全幅25mm差と40万円差をどう選ぶ',
+    intro: '2025年12月発売時の6代目RAV4、ZとAdventureのHEV・E-Four同士を比べます。50系のAdventureや後発のPHEVとは分けて確認します。',
+    answer: '発売時のトヨタ公式資料ではZは全幅1,855mm、Adventureは1,880mm。どちらもHEV・E-Fourで、希望小売価格はZ 490万円、Adventure 450万円です。Adventureの専用ノーズと大型アーチモールは車庫幅と乗降余地に関わるため、40万円差を外観の好みだけで判断しません。',
+    image: '/images/cars/rav4/axan64-2025-hev-z.webp', imageLabel: '2025年のRAV4 6代目HEV Zを題材にした制作画像。Adventureの顔や専用アーチを示さず、完全照合は未確認です。',
+    facts: [['対象', '2025年12月17日発売時の6代目HEV・E-Four Z/Adventure'],['寸法', 'Zは全長4,600×全幅1,855×全高1,680mm、Adventureは全長4,620×全幅1,880×全高1,680mm'],['発売時価格', 'Z 4,900,000円、Adventure 4,500,000円。リサイクル料金などは別'],['Zの外装', 'ボディ同色バンパー、メッシュグリルなどのSUVハンマーヘッド意匠'],['Adventureの外装', '専用の高いノーズピーク、大型アーチモール、専用内装色ミネラル']],
+    inspection: '同じ6代目でも2026年改良やPHEV予定車と発売時のHEVを混ぜません。Z公式代表写真はオプション装着車なので、標準の顔や装備は注文書と装備表へ戻します。Adventureもタイヤ、外装用品を後付けした別仕様との取り違えを避け、純正グレードを確認します。',
+    decision: 'まず車庫の幅制限を調べ、Adventureの1,880mmが許容されるか確認します。そのうえで隣車がいる状態の後席乗降、バックゲート、同じ荷物を積む実車テストを行い、40万円の車両価格差に選ぶ用品と保険を足して総額で比べてください。駆動名だけで雪道の制動を保証しません。',
+    sources: [['トヨタ 2025年新型RAV4発売・グレード別寸法と価格','https://global.toyota/jp/newsroom/toyota/43738655.html'],['トヨタ 2026年RAV4一部改良・改良後の対象時期','https://global.toyota/jp/newsroom/toyota/44936457.html']], related: '/rav4-50-vs-60.html',
+  },
+  {
+    slug: 'freed-2026-air-ex-black-style-vs-standard', car: 'freed',
+    title: 'フリード2026年AIR EX BLACK STYLEと通常車｜ナビを含む総額',
+    intro: '2026年11月発売のe:HEV AIR EX 5人・FFを基準に、BLACK STYLEと通常AIR EXを比べます。席数や動力を変えた価格比較は行いません。',
+    answer: 'Honda公式価格ではe:HEV AIR EX 5人・FFが344万4100円、BLACK STYLEが335万6100円で、特別仕様車の方が8万8000円低い設定です。ただし通常AIR EXは9インチHonda CONNECTナビ＋ETC2.0などを標準化し、BLACK STYLEは対象外。黒い外装だけでなくナビの希望仕様を揃えた総額を比べます。',
+    image: '/images/cars/freed/gen3-2024.webp', imageLabel: '2024年発売のフリードを題材にした代表制作画像。2026年BLACK STYLE専用グリルや装備を示しません。',
+    facts: [['対象', '2026年11月20日発売のe:HEV AIR EX、5人乗り・FF同士'],['希望小売価格', '通常車3,444,100円、BLACK STYLE3,356,100円。税・登録など諸費用は別'],['通常車', '9インチHonda CONNECTナビ＋ETC2.0車載器などを標準化'],['BLACK STYLE', '黒い専用グリル、エンブレム、ミラー、ルーフ内張り、専用シートなど'],['装備の分岐', 'BLACK STYLEは標準ナビ追加の対象外で、ナビ装着用スペシャルパッケージを設定']],
+    inspection: '販売票の車名だけでナビを標準と思わず、通常車とBLACK STYLEそれぞれの装備表、ナビ本体・ETCの有無を注文書へ記載します。公式写真のBLACK STYLEと代表制作画像を混ぜず、外装の黒い部品、2列5人と3列6/7人の席数を販売個体で照合してください。',
+    decision: '同じe:HEV・FF・5人仕様を選び、ナビとETCを使う場合の本体・取付費込みの支払総額を見積もります。黒い内外装の好みだけでなく、後席を使う家族に必要なリアクーラーと荷室を実車で試し、3列目が必要なら6/7人仕様から選び直してください。',
+    sources: [['Honda 2024年フリード発売・従来仕様','https://global.honda/jp/news/2024/4240627-freed.html'],['Honda 2026年フリードBLACK STYLE装備・価格','https://global.honda/jp/news/2026/4261119-freed.html']], related: '/freed-2026-air-ex-five-vs-crosstar.html',
+  },
+  {
     slug: 'vezel-2026-ehev-x-vs-z-grade', car: 'vezel',
     title: 'ヴェゼル2026年e:HEV XとZの違い｜快適装備・外装・価格',
     intro: '2026年10月改良後のe:HEV Xとe:HEV Zを同じFF同士で確認します。2024年改良やPLaYパッケージの外装を混ぜません。',
