@@ -26,6 +26,7 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
 ]
+if (!process.env.MOBILE_QA_PATHS && base !== 'https://carvista.jp') pages.push('/choose-two-vehicles.html')
 const widths = [375, 390, 430]
 const results = []
 const outputDir = process.env.MOBILE_QA_OUTPUT_DIR || 'mobile-evidence'
@@ -156,9 +157,23 @@ try {
         const cleared = (await page.locator('#used-offer-result').innerText()) === ''
         return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円') && cleared, message, cleared }
       })() : null
+      const chooseProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        await page.locator('[name="leftCar"]').selectOption('voxy')
+        await page.locator('[name="leftGeneration"]').selectOption('3')
+        await page.locator('[name="rightCar"]').selectOption('sienta')
+        await page.locator('[name="rightGeneration"]').selectOption('2')
+        await page.locator('#custom-compare button[type="submit"]').click()
+        const before = await page.locator('#custom-compare-result').innerText()
+        const url = await page.locator('#share-comparison').getAttribute('href')
+        await page.goto(base + path + url, { waitUntil: 'networkidle' })
+        const after = await page.locator('#custom-compare-result').innerText()
+        return { passed: before.includes('4,695 mm') && before.includes('4,260 mm') && after.includes('4,695 mm') &&
+          await page.locator('[name="leftGeneration"]').inputValue() === '3' && url === '?left=voxy%3A3&right=sienta%3A2',
+          sharedUrl: url, restored: after.includes('4,260 mm') }
+      })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, chooseProbe, errors })
       await page.close()
     }
     await context.close()
@@ -202,7 +217,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.chooseProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
