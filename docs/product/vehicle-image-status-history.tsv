@@ -24,3 +24,5 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/cars/voxy/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	2022年S-Z公式写真と制作画像の3眼状灯体、菱形発光列とグリルが異なる。TOP派生を表示停止。	https://global.toyota/jp/album/images/36614622/	ec91e2f
 /images/top-cards/voxy.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	元画像の不一致をTOP用派生も継承。表示停止し制作ファイルは保全。	https://global.toyota/jp/album/images/36614622/	ec91e2f
 /images/cars/n-box/home-card.webp	UNVERIFIED	PARTIAL	AFTER_BASELINE	2026-11-30	2023年N-BOX標準車公式写真を制作画像と実見対照。丸灯、点状グリル、箱型車体の共通特徴のみ照合し、バンパー・ホイールと詳細仕様は未確定。	https://global.honda/jp/news/2023/4231005-n-box/image_download.html	fac61c91
+/images/cars/aqua/mxpk11-2021-z-ff-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2021年Z 2WDオプション装着の公式前面写真と輪郭・灯火・開口を目視。ホイールと全オプションは未証明。	https://global.toyota/pages/news/images/2021/07/19/1330/001.jpg	02a0a466
+/images/cars/n-one/jg3-2020-original-ff-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2020年Original FF公式白色写真と丸灯・黒いパネル・箱型輪郭を目視。制作色と車輪細部は未証明。	https://global.honda/jp/news/2020/4201119-n-one/image_download.html	02a0a466
