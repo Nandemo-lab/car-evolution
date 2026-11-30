@@ -1,6 +1,14 @@
 // Configure only destinations approved by the publisher and partner.
 export const affiliateDestinations = {
-  usedCarSearch: null,
+  usedCarSearch: {
+    partner: 'a8_s00000001263004',
+    program: '04-0916',
+    status: 'approved',
+    enabled: false,
+    // Obtain the exact A8 creative and current terms from the registered
+    // CarVista account before requesting separate approval for publication.
+    creativeHtml: null,
+  },
   valuation: {
     partner: 'a8_s00000014380003',
     status: 'approved',
@@ -18,6 +26,41 @@ const valuationPages = new Set([
   '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html',
   '/tanto-la600s-vs-la650s.html',
 ])
+
+// A stock inquiry is a purchase action, not a valuation action. Keep it
+// separate from both the six existing valuation placements and Gulliver's
+// unrelated appraisal program.
+export const purchasePages = new Set([
+  '/noah-80-used-check.html',
+  '/voxy-80-used-check.html',
+  '/n-box-jf1-used-check.html',
+  '/n-box-jf3-used-check.html',
+  '/serena-c27-powertrain-used-check.html',
+  '/serena-c28-seats-check.html',
+  '/noah-voxy-80-used-compare.html',
+  '/sienta-freed-family-compare.html',
+  '/roomy-solio-family-compare.html',
+  '/voxy80-serena-c27-family-compare.html',
+  '/sienta-170-funbase-used-check.html',
+  '/n-box-jf5-used-check.html',
+  '/voxy-90-grade-seats-check.html',
+])
+
+const purchaseAdvice = {
+  '/noah-80-used-check.html': '80系の前後期と7・8人乗りを確認したら、希望する座席仕様の在庫を探し、支払総額と保証を販売店に確認しましょう。',
+  '/voxy-80-used-check.html': 'ZSと標準車、前後期、7・8人乗りを分けて候補を絞り、現車の装備と保証を照合しましょう。',
+  '/n-box-jf1-used-check.html': '初代JF1／JF2の標準車とCustom、2015年改良前後を分け、スライドドアと後席を現車で試しましょう。',
+  '/n-box-jf3-used-check.html': '2代目JF3／JF4の2020年改良前後と標準車・Customを分け、後席と保証の条件を確認しましょう。',
+  '/serena-c27-powertrain-used-check.html': 'C27のガソリン系とe-POWERを混同せず、2019年改良と座席仕様を対象車ごとに確認しましょう。',
+  '/serena-c28-seats-check.html': 'C28の定員とLUXIONの装備を別に照合し、3列目を実際に動かして候補を選びましょう。',
+  '/noah-voxy-80-used-compare.html': '兄弟車の顔だけで選ばず、同じ定員・動力・改良年の2台で保証と支払総額を比べましょう。',
+  '/sienta-freed-family-compare.html': '5人・6人・7人乗りを用途別に決め、チャイルドシートを使う位置と荷室を現車で確かめましょう。',
+  '/roomy-solio-family-compare.html': '2020年の改良・世代交代を分け、左右ドアと後席の使い勝手を同じ荷物で比べましょう。',
+  '/voxy80-serena-c27-family-compare.html': '動力と乗車定員を揃え、3列目への動線、保証、諸費用込みの見積もりを比べましょう。',
+  '/sienta-170-funbase-used-check.html': 'FUNBASEの2列仕様と3列車を混同せず、普段の荷物と乗車人数で候補を分けましょう。',
+  '/n-box-jf5-used-check.html': '標準車・Custom・JOYと年次装備を分け、後席とスライドドアの状態を現車で確かめましょう。',
+  '/voxy-90-grade-seats-check.html': 'S-G・S-Zの定員とオプションを実車で確認し、家族の座り方と保証を比べましょう。',
+}
 
 // Candidate locations stay invisible until their search intent, A8 terms,
 // creative and publication are separately approved by the OWNER.
@@ -67,7 +110,8 @@ function approvedLink(destination, linkText, key, pagePath) {
     const creative = destination.creativeHtml
     if (typeof creative !== 'string' || !/^\s*<a\s/i.test(creative) ||
         !/href=["']https:\/\//i.test(creative) || /<script|\son\w+\s*=|javascript:/i.test(creative)) return ''
-    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${pagePath ? 'replacement-decision' : 'guide'}">${creative}</div>`
+    const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
+    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}">${creative}</div>`
   }
   let url
   try { url = new URL(destination.url) } catch { return '' }
@@ -79,12 +123,14 @@ function approvedLink(destination, linkText, key, pagePath) {
 export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath } = {}) {
   const content = journeys.map(({ key, title, advice, linkText }) => {
     if (key === 'valuation' && !valuationPages.has(pagePath)) return ''
+    if (key === 'usedCarSearch' && !purchasePages.has(pagePath)) return ''
     const link = approvedLink(destinations[key], linkText, key, pagePath)
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
     const worksheet = key === 'valuation' && comparisonWorksheet[pagePath]
       ? `<p><a href="${comparisonWorksheet[pagePath]}">購入見積書と売却手取りの差額を先に比べる</a></p>` : ''
-    return link ? `<details${key === 'valuation' ? ' open' : ''} data-vehicle-intent="${key}"><summary>${title}</summary><p>${key === 'valuation' ? replacementAdvice[pagePath] ?? advice : advice}</p>${worksheet}${link}</details>` : ''
+    const contextualAdvice = key === 'valuation' ? replacementAdvice[pagePath] ?? advice : purchaseAdvice[pagePath] ?? advice
+    return link ? `<details open data-vehicle-intent="${key}"><summary>${title}</summary><p>${contextualAdvice}</p>${worksheet}${link}</details>` : ''
   }).join('')
   if (!content) return ''
   return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">中古車購入・売却の準備</h2><div>${content}</div></aside>`

@@ -567,6 +567,41 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'sienta-170-funbase-used-check.html': {
+    name: 'シエンタ170系FUNBASEと3列仕様の確認',
+    title: `シエンタ170系FUNBASE中古車｜5人乗りと3列の違い | ${SITE_NAME}`,
+    description: '2018年改良シエンタの2列5人乗りFUNBASEと3列6・7人乗りを区別。荷室、乗降、年次装備を購入候補車で確認。',
+    image: '/images/cars/sienta/gen2-2015.webp',
+    models: [{ name: 'シエンタ170系', url: '/cars/sienta.html' }],
+  },
+  'stepwgn-rp-family-used-check.html': {
+    name: 'ステップワゴンRP系の家族向け中古車確認',
+    title: `ステップワゴンRP系中古車｜2017年改良と後席・荷室 | ${SITE_NAME}`,
+    description: '5代目ステップワゴンRP系の標準車とSPADA、2017年改良、後席とわくわくゲートの動作を現車で確かめる。',
+    image: '/images/cars/stepwgn/gen5-2015.webp',
+    models: [{ name: 'ステップワゴン5代目', url: '/cars/stepwgn.html' }],
+  },
+  'n-box-jf5-used-check.html': {
+    name: 'N-BOX 3代目JF5/JF6の中古車確認',
+    title: `N-BOX JF5/JF6中古車｜標準車・Customと年次装備 | ${SITE_NAME}`,
+    description: '2023年発売の3代目N-BOXについて、標準車・Custom、2024年JOY、2026年改良を分け、後席と装備を現車で確認。',
+    image: '/images/cars/n-box/gen3-2023.webp',
+    models: [{ name: 'N-BOX JF5/JF6', url: '/cars/n-box.html' }],
+  },
+  'spacia-mk94s-family-used-check.html': {
+    name: 'スペーシアMK94Sの家族向け中古車確認',
+    title: `スペーシアMK94S中古車｜後席フラップと荷室を確認 | ${SITE_NAME}`,
+    description: '2023年発売の3代目スペーシアを2代目MK53Sと分け、マルチユースフラップ、スライドドア、荷室と装備を実車で確認。',
+    image: '/images/cars/spacia/gen3-2023.webp',
+    models: [{ name: 'スペーシア3代目', url: '/cars/spacia.html' }],
+  },
+  'voxy-90-grade-seats-check.html': {
+    name: 'ヴォクシー90系S-G・S-Zの座席と装備確認',
+    title: `ヴォクシー90系S-G・S-Z｜7人・8人乗りと装備 | ${SITE_NAME}`,
+    description: '2022年発売時のヴォクシーS-G・S-Zの代表仕様を基に、7人・8人乗りとグレード・オプションを候補車で確認する手順。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー90系', url: '/cars/voxy.html' }],
+  },
   'sienta-freed-family-compare.html': {
     name: 'シエンタ10系とフリード3代目の家族向け比較',
     title: `シエンタとフリード｜5・6・7人乗りと荷室の選び方 | ${SITE_NAME}`,
@@ -999,6 +1034,11 @@ function seoInjectPlugin() {
       }
 
       if (EDITORIAL_GUIDES[filename]) {
+        const decision = vehicleDecisionHtml(undefined, { pagePath: `/${filename}` })
+        if (decision) {
+          if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"')) throw new Error(`Unexpected purchase placement in ${filename}`)
+          html = html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>')
+        }
         return { html, tags: withAdSenseVerification(buildEditorialGuideTags(filename)) }
       }
 
