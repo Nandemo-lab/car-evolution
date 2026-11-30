@@ -1,7 +1,7 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { canonicalLinks, inspectSitemap, pathForLocalLink } from './site-integrity.mjs'
+import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure } from './site-integrity.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -80,13 +80,13 @@ for (const [pathname, html] of htmlByPath) {
     }
   }
 
-  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]))
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => attrs(match[0])).filter(link => link.href)
   for (const link of links) {
     const href = link.href
     if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) continue
     if (href.startsWith('#')) {
-      if (!ids.has(href.slice(1))) failures.push({ type: 'anchor-missing', page: pathname, href })
+      const issue = staticFragmentFailure(html, href)
+      if (issue) failures.push({ ...issue, page: pathname, href, target: pathname })
       continue
     }
     const target = pathForLocalLink(pathname, href)
@@ -94,10 +94,9 @@ for (const [pathname, html] of htmlByPath) {
     if (!sitemapPaths.has(target) && !['/favicon.ico', '/favicon.png', '/apple-touch-icon.png', '/site.webmanifest'].includes(target)) {
       failures.push({ type: 'internal-target-outside-sitemap', page: pathname, href, target })
     }
-    const fragment = href.includes('#') ? href.split('#')[1] : ''
-    if (fragment && htmlByPath.has(target)) {
-      const targetIds = new Set([...htmlByPath.get(target).matchAll(/\sid="([^"]+)"/g)].map(match => match[1]))
-      if (!targetIds.has(fragment)) warnings.push({ type: 'target-anchor-not-static', page: pathname, href })
+    if (htmlByPath.has(target)) {
+      const issue = staticFragmentFailure(htmlByPath.get(target), href)
+      if (issue) failures.push({ ...issue, page: pathname, href, target })
     }
   }
 

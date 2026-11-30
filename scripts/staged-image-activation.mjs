@@ -5,6 +5,20 @@ import { fileURLToPath } from 'node:url'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const manufacturerHosts = {
+  Honda: ['global.honda', 'honda.co.jp'], Nissan: ['global.nissannews.com', 'nissan.co.jp', 'nissan-global.com'],
+  Suzuki: ['suzuki.co.jp'], Toyota: ['global.toyota', 'toyota.jp'],
+  Mazda: ['newsroom.mazda.com', 'mazda.co.jp'], Mitsubishi: ['mitsubishi-motors.com', 'mitsubishi-motors.co.jp'],
+  Subaru: ['subaru.co.jp', 'subaru.jp'], Daihatsu: ['daihatsu.com', 'daihatsu.co.jp'],
+}
+
+function officialPhotoHost(url, maker) {
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'https:' && (manufacturerHosts[maker] || [])
+      .some(host => parsed.hostname === host || parsed.hostname.endsWith(`.${host}`))
+  } catch { return false }
+}
 
 export function auditStagedActivation(models, evidence, { hasFile = existsSync, readFile = readFileSync } = {}) {
   const errors = []
@@ -30,7 +44,7 @@ export function auditStagedActivation(models, evidence, { hasFile = existsSync, 
       const asset = resolve(root, `public${path}`)
       if (!hasFile(asset)) { gaps.push(`${path}: image missing`); continue }
       if (row.result !== 'APPROVED') { gaps.push(`${path}: visual result ${row.result}`); continue }
-      if (!/^https:\/\//.test(row.official_photo_url) || !row.confirmed_grade ||
+      if (!officialPhotoHost(row.official_photo_url, model.maker) || !row.confirmed_grade ||
           !row.confirmed_color || !row.visual_cues || !/^\d{4}-\d\d-\d\d$/.test(row.reviewed_at) ||
           /未確定|照合待ち|制作前/.test(`${row.confirmed_grade} ${row.confirmed_color}`)) {
         errors.push(`incomplete visual approval: ${path}`)

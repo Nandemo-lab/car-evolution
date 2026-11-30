@@ -40,3 +40,20 @@ test('hash and individual photo approval guard a prepared model', () => {
   evidence[0].result = 'WAITING'
   assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, false)
 })
+
+test('an unrelated or lookalike photo domain cannot approve a draft vehicle', () => {
+  const model = structuredClone(unpublishedVehicles[0])
+  model.generations = model.generations.map(stage => ({ ...stage, verifiedSpec: { grade: 'G' } }))
+  const bytes = Buffer.from('image')
+  const evidence = model.images.plannedFiles.map(file => ({ path: `/images/cars/${model.slug}/${file.filename}`,
+    result: 'APPROVED', sha256: createHash('sha256').update(bytes).digest('hex'),
+    official_photo_url: file.referenceURL, confirmed_grade: 'G FF', confirmed_color: '白',
+    visual_cues: '正面の灯火とグリルを照合', reviewed_at: '2026-11-30' }))
+  const io = { hasFile: () => true, readFile: () => bytes }
+  evidence[0].official_photo_url = 'https://global.honda.example.com/photo'
+  assert.match(auditStagedActivation([model], evidence, io).errors.join('\n'), /incomplete visual approval/)
+  evidence[0].official_photo_url = 'https://unrelated.example/photo'
+  assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, false)
+  evidence[0].official_photo_url = model.images.plannedFiles[0].referenceURL
+  assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, true)
+})
