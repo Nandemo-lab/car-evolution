@@ -57,10 +57,12 @@ if (form) {
 
   const verifiedRows = verifiedVehicleRows(cars)
   const initial = parseComparisonQuery(location.search, cars)
-  const hasSharedCandidates = new URLSearchParams(location.search).has('candidates')
+  const incoming = new URLSearchParams(location.search)
+  const hasSharedCandidates = incoming.has('candidates')
   const exactInitial = exactComparisonKeys(initial, verifiedRows)
-  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows)
+  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(incoming.get('candidates'), verifiedRows)
     : exactInitial.length ? exactInitial : readJourneyCandidates(verifiedRows, session()) ?? restoreCandidateList(verifiedRows, local())
+  const invalidSharedCandidates = Boolean(incoming.get('candidates')) && !candidateKeys.length
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -82,6 +84,12 @@ if (form) {
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   const candidateList = finder.querySelector('[data-candidate-list]')
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
+  planning.section.addEventListener('buyer-planning-clear', () => {
+    const fuelForm = result.querySelector('[data-fuel-planning]')
+    if (!fuelForm) return
+    for (const name of ['distanceKm', 'yenPerLitre', 'leftPriceYen', 'rightPriceYen']) fuelForm.elements[name].value = ''
+    result.querySelector('[data-fuel-result]').textContent = ''
+  })
   planning.section.addEventListener('input', event => {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
@@ -170,21 +178,30 @@ if (form) {
     renderCandidates()
     finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
   })
-  const incoming = new URLSearchParams(location.search)
+  let invalidSharedFilter = false
   for (const input of filterControls.querySelectorAll('select,input')) {
     const value = incoming.get(input.name)
     if (value == null) continue
-    if (input.type === 'checkbox') input.checked = value === '1'
+    if (input.type === 'checkbox') {
+      input.checked = value === '1'
+      if (value !== '0' && value !== '1') invalidSharedFilter = true
+    }
     else {
       input.value = value
-      if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) input.value = ''
+      if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) {
+        input.value = ''
+        invalidSharedFilter = true
+      }
     }
   }
-  if (candidateKeys.length || [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
+  if (invalidSharedCandidates || invalidSharedFilter || candidateKeys.length ||
+      [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
     finder.open = true
     renderCandidates()
   }
   else updateCandidateList()
+  if (invalidSharedCandidates || invalidSharedFilter) finder.querySelector('[data-save-status]').textContent =
+    '共有された候補または絞り込み条件に、掲載済みの確認済み仕様と一致しない値がありました。該当条件を外しました。車種と年式・グレードを選び直してください。'
 
   function clearResult() {
     result.innerHTML = '<h2>比較結果</h2><p>2台を選んで比較してください。</p>'

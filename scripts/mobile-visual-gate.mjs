@@ -300,14 +300,28 @@ try {
         const finalRoute = await page.locator('[data-offer-next] a').first().getAttribute('href')
         await page.goto(base + finalRoute, { waitUntil: 'networkidle' })
         const finalCandidates = await page.locator('[data-candidate-list] li').count() === 2
+        await page.locator('[data-compare-shortlist]').click()
+        await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
+        await page.locator('[data-planning-form] [name="distanceKm"]').fill('22000')
+        await page.locator('[data-clear-assumptions]').click()
+        const clearedAssumptions = await page.locator('[data-planning-form] [name="distanceKm"]').inputValue() === '' &&
+          await page.locator('[data-fuel-planning] [name="distanceKm"]').inputValue() === '' &&
+          await page.evaluate(() => sessionStorage.getItem('carvista.buyer-planning.v1') === null)
+        const malformedPage = await context.newPage()
+        await malformedPage.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3Ainvented&seats=999', { waitUntil: 'networkidle' })
+        const invalidShareGuidance = await malformedPage.locator('[data-save-status]').innerText()
+        const invalidShareRejected = await malformedPage.locator('[data-candidate-list] li').count() === 0 &&
+          invalidShareGuidance.includes('選び直してください')
+        await malformedPage.close()
         return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
           fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年') &&
           ownership.includes('3年') && ownership.includes('10年') && ownership.includes('借入利息') && savedKeys === 2 && sharedNoInputs &&
           fuelToOwnership && ownershipToFuel && exactArticlePair && parkingInherited && candidatesRetained && exactChecklist && budgetInherited && finalCandidates &&
+          clearedAssumptions && invalidShareRejected &&
           termComparison.includes('3年') && termComparison.includes('10年'),
           candidateCount, restored, parkingSelected, checklistSelected, compared, fuel,
           ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, fuelToOwnership, ownershipToFuel, exactArticlePair, parkingInherited,
-          candidatesRetained, exactChecklist, budgetInherited, finalCandidates,
+          candidatesRetained, exactChecklist, budgetInherited, finalCandidates, clearedAssumptions, invalidShareRejected,
           termComparison: termComparison.slice(0, 180) }
       })() : null
       const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {

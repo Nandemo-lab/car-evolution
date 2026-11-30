@@ -95,6 +95,9 @@ const intentWords = new Map([
   ['中古', /中古|used/i], ['グレード', /グレード|grade/i],
   ['燃費', /燃費|fuel/i], ['荷室', /荷室|ラゲッジ|cargo/i],
   ['駐車', /駐車|parking|サイズ|size/i], ['安全装備', /安全|装備|safety/i],
+  ['比較', /比較|違い|選び|vs|compare/i],
+  ['購入', /購入|中古|選び|見積|買い|used|buy|loan|cost/i],
+  ['乗り換え', /乗り換え|乗換|売却|下取|購入|trade|resale/i],
 ].map(([word, pattern]) => [normalizeModelQuery(word), pattern]))
 
 function queryTerms(query) {

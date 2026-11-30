@@ -2,6 +2,7 @@ import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure } from './site-integrity.mjs'
+import { isOfficialVehicleSource } from './official-source-hosts.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -115,7 +116,7 @@ for (const [pathname, html] of htmlByPath) {
     }
   }
   const externalLinks = [...html.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"/gi)].map(match => match[1])
-  if (isContent && externalLinks.length === 0) failures.push({ type: 'source-missing', page: pathname })
+  if (isContent && !externalLinks.some(isOfficialVehicleSource)) failures.push({ type: 'official-source-missing', page: pathname })
   if (isContent && !/FAST ANSWER|最短結論|最短の見分け方|先に結論|先に確認すること|class="(?:facelift|comparison|guide)-answer"/.test(html)) {
     warnings.push({ type: 'answer-label-missing', page: pathname })
   }

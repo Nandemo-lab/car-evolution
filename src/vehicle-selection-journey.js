@@ -31,10 +31,19 @@ export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {
   const values = new URLSearchParams(comparison)
   const accepted = selectCandidateKeys(keys.join(','), rows)
   if (accepted.length) values.set('candidates', accepted.join(','))
+  const numericLimits = { seats: [1, 10], yearMin: [1990, 2035], lengthMax: [2000, 7000],
+    widthMax: [1200, 2600], heightMax: [1100, 3500] }
   for (const [name, value] of Object.entries(filters)) {
-    if (!['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors'].includes(name)) continue
-    if (value === true) values.set(name, '1')
-    else if (value !== false && value != null && String(value).trim()) values.set(name, String(value).trim())
+    if (name === 'slidingDoors') { if (value === true) values.set(name, '1'); continue }
+    if (value == null || value === false || value === '') continue
+    if (Object.hasOwn(numericLimits, name)) {
+      const number = Number(value)
+      const [min, max] = numericLimits[name]
+      if (Number.isInteger(number) && number >= min && number <= max &&
+        (name !== 'seats' || rows.some(row => row.spec?.seats === number))) values.set(name, String(number))
+    } else if (name === 'maker' && rows.some(row => (row.car?.brand || row.car?.maker) === value)) values.set(name, String(value))
+    else if (name === 'drive' && rows.some(row => row.spec?.drive === value)) values.set(name, String(value))
+    else if (name === 'powertrain' && ['ガソリン', 'ハイブリッド', 'プラグインハイブリッド'].includes(value)) values.set(name, value)
   }
   return `?${values}`
 }

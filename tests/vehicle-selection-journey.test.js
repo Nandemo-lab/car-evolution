@@ -5,7 +5,8 @@ import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 
 const rows = ['voxy:3:representative', 'sienta:2:2022-hybrid-z-5-ff', 'noah:3:representative']
-  .map(key => ({ key, car: { slug: key.split(':')[0] }, index: Number(key.split(':')[1]), spec: { id: key.split(':')[2] } }))
+  .map(key => ({ key, car: { slug: key.split(':')[0], maker: 'トヨタ' }, index: Number(key.split(':')[1]),
+    spec: { id: key.split(':')[2], seats: 7, drive: 'FF' } }))
 
 test('candidate URL accepts only unique exact published grade keys, at most three', () => {
   assert.deepEqual(selectCandidateKeys(rows.map(row => row.key).join(','), rows), rows.map(row => row.key))
@@ -25,6 +26,13 @@ test('share URL contains only selected grades and known nonpersonal filters', ()
   assert.equal(values.get('right'), 'sienta:2')
   assert.equal(values.get('seats'), '7')
   assert.equal(values.has('query'), false)
+  const untrusted = new URLSearchParams(candidateShareQuery([rows[0].key], rows, {
+    maker: 'email@example.com', drive: 'unknown', seats: '99', yearMin: '2020<script>',
+    lengthMax: 'NaN', slidingDoors: '1', powertrain: 'private',
+  }))
+  for (const name of ['maker', 'drive', 'seats', 'yearMin', 'lengthMax', 'slidingDoors', 'powertrain']) {
+    assert.equal(untrusted.has(name), false, name)
+  }
   assert.equal(specJourneyLinks('unknown', rows), null)
   assert.equal(specJourneyLinks(rows[1].key, rows).parking, '/parking-clearance.html?spec=sienta%3A2%3A2022-hybrid-z-5-ff')
 })

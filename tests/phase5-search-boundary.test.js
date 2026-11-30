@@ -43,3 +43,13 @@ test('short B4 is a Legacy name, while image-pending models never enter live sea
     assert.deepEqual(carRoutes(query), [], query)
   }
 })
+
+test('purchase and comparison intent return the named published car and relevant guides', () => {
+  for (const query of ['ノア 比較', 'ノア 購入', 'ノア 乗り換え']) {
+    const results = findModelDestinations(cars, query)
+    assert.equal(results[0]?.href, '/cars/noah.html', query)
+    assert.ok(results.every(item => item.href.startsWith('/') && !item.href.includes('undefined')), query)
+  }
+  assert.deepEqual(carRoutes('架空車 購入'), [])
+  assert.deepEqual(carRoutes('B43W 購入'), [], 'staged vehicles remain excluded')
+})

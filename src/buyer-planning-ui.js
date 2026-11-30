@@ -122,6 +122,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     clearPlanningState(storage())
     for (const field of form.querySelectorAll('input')) field.value = ''
     result.textContent = 'このタブの入力条件を消去しました。'
+    section.dispatchEvent(new Event('buyer-planning-clear'))
   })
   return { section, renderInputs }
 }
