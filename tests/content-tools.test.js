@@ -112,6 +112,7 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
   const seen = new Map()
   for (const car of cars) {
     const image = getDiscoveryImage(car)
+    if (car.slug === 'voxy') { assert.equal(image, null); continue }
     const bytes = readFileSync(new URL(`../public${image}`, import.meta.url))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.ok(!seen.has(hash), `${car.slug} duplicates ${seen.get(hash)}`)
@@ -122,7 +123,8 @@ test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直�
   const images=cars.map(car=>getDiscoveryImage(car))
   assert.equal(images.length,43)
   assert.equal(new Set(images).size,43)
-  for(const image of images){
+  assert.equal(images.filter(Boolean).length,42)
+  for(const image of images.filter(Boolean)){
     assert.match(image,/^\/images\/top-cards\/[a-z0-9-]+\.webp$/)
     const file=new URL(`../public${image}`,import.meta.url)
     assert.ok(existsSync(file),image)
@@ -405,7 +407,16 @@ test('42比較ページの初期HTMLに本文・出典・画像・メモが揃�
     assert.ok(html.includes(renderedData.answer.title),file)
     assert.ok(html.includes('lc-visual-first'), `${file}: visual-first layout`)
     assert.ok(html.includes('data-download-inspection'),file)
-    for(const car of data.cars) assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+    for(const car of data.cars) {
+      if (car.image === null) {
+        assert.equal(file, 'prius-50-vs-60.js', `${file}: unreviewed image omission`)
+        assert.equal(car.id, 'prius50')
+        assert.match(html, /画像照合中/)
+        assert.doesNotMatch(html, /(?:src|href)="(?:null|undefined)"/)
+      } else {
+        assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+      }
+    }
     for(const source of data.sources) assert.ok(html.includes(source.href),file)
     const built=readFileSync(new URL(`../dist/${file.replace('.js','.html')}`,import.meta.url),'utf8')
     assert.ok(built.includes('data-prerendered="true"'),file)
@@ -512,6 +523,7 @@ test('TOP車種カードは全車フロント右向き・フロント優勢3/4�
   for(const car of cars){
     assert.deepEqual(topCardVisualAudit[car.slug],{direction:'front-right',angle:'front-dominant-3q'},car.slug)
     const image=getDiscoveryImage(car)
+    if (car.slug === 'voxy') { assert.equal(image, null); continue }
     assert.ok(image && existsSync(new URL(`../public${image}`,import.meta.url)),`${car.slug}: missing audited TOP asset`)
   }
   const corollaCross=cars.find(car=>car.slug==='corolla-cross')

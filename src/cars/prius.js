@@ -117,10 +117,10 @@ export default {
     {
       eyebrow: '50 SERIES · FACELIFT GUIDE',
       title: '50系 前期・後期の違い',
-      description: '2018年12月を境に変わったヘッドランプ、グリル、バンパーを統一画像で比較。中古車写真から見分ける要点を確認できます。',
+      description: '2018年改良で変わったヘッドランプ、グリル、バンパーをToyota公式資料で確認。後期の制作画像は公式写真との不一致で掲載を保留しています。',
       href: '/prius-50-zenki-kouki.html',
       cta: '前期・後期を見分ける',
-      image: '/images/cars/prius/gen4-2018-zvw51-post-facelift.png',
+      image: null,
     },
   ],
   seo: {
