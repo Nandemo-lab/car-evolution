@@ -1,0 +1,33 @@
+name: Candidate mobile check
+on:
+  pull_request:
+    branches: [codex/family-content-20261130]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.64.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:cloudflare
+      - name: Start isolated local preview
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-candidate-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Check selection, parking and new visual guides on three phone widths
+        env:
+          MOBILE_QA_PATHS: /choose-two-vehicles.html,/parking-clearance.html,/freed-2024-serena-c28-three-row.html,/spacia-mk94-roox-b45-rear-seat.html
+        run: node scripts/mobile-visual-gate.mjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: candidate-mobile-evidence
+          path: mobile-evidence/
+          retention-days: 7

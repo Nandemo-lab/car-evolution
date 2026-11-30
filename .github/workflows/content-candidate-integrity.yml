@@ -3,6 +3,7 @@ on:
   pull_request:
     branches:
       - feature/model-search-after-content
+      - codex/family-content-20261130
   workflow_dispatch:
 permissions:
   contents: read
