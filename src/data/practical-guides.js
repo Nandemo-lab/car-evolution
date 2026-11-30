@@ -64,7 +64,7 @@ export const practicalGuides = [
     fact: 'どちらも後席の乗降を意識した車ですが、人数条件が最初の分岐です。ソリオの荷室と後席は席をどの位置にするかで荷物との両立が変わり、N-BOXの後席を倒した写真では4人乗車時の荷室を示せません。',
     exercise: '直近三か月の5人同乗の頻度を確認し、必要ならソリオの5人全員の着座位置と荷物量を試す。4人以下の利用が主体なら、N-BOXのスライドドアを実際の駐車枠で開け、買い物や送迎で荷物を置く順番を再現します。',
     pitfall: '子どもは小さいから定員を超えてよい、という判断はしません。定員に関する例外やチャイルドシートの法令・適合は個別確認が必要で、車種を選ぶ際は全員に使える座席を用意してください。',
-    related: ['/roomy-solio-family-compare.html', '/nbox-jf5-spacia-mk94-family-cargo.html'],
+    related: ['/roomy-solio-family-compare.html', '/nbox-jf5-spacia-mk94-family-cargo.html', '/family-two-car-roles-kei-minivan.html'],
   },
   {
     slug: 'high-roof-kei-parking-height', title: '背の高い軽自動車と立体駐車場｜高さ制限の調べ方', cars: ['nbox', 'aqua'],
@@ -104,7 +104,7 @@ export const practicalGuides = [
     fact: 'スペーシアの大きな荷物を積む紹介写真は後席の格納条件を示すものです。フリードの5人乗りと6人・7人乗りは座席構成が異なります。自転車を積む際に後席をどこまで使えるか、購入候補の実車で確認します。',
     exercise: '自転車の全長、高さ、ハンドル幅を測り、取り外す部品と固定具を決める。普段の乗車人数を維持した状態で開口と床面の通し方を試し、ロード時に隣の駐車車両へ当たらないか確認します。',
     pitfall: '車内に積載物を固定しないまま走行しないでください。自転車を積めたとしても、着座席やシートベルトを塞ぐならその積み方は採用しません。収納写真の車両は用品・グレードの条件を確認します。',
-    related: ['/nbox-jf5-spacia-mk94-family-cargo.html', '/freed-2024-seats-used-check.html'],
+    related: ['/nbox-jf5-spacia-mk94-family-cargo.html', '/freed-2024-seats-used-check.html', '/stroller-and-shopping-cargo-plan.html'],
   },
   {
     slug: 'suv-child-seat-loading-height', title: 'SUVのチャイルドシート乗せ降ろし｜後席ドアと床の確認', cars: ['vezel', 'corollacross'],
@@ -174,7 +174,7 @@ export const practicalGuides = [
     fact: 'RAV4はガソリンとハイブリッドなどの構成、ステップワゴンはガソリンとe:HEVを設定します。駆動方式や装備は同じ型式のすべての個体で共通ではありません。キャンプ場までの道路条件と候補の仕様を分けて確認します。',
     exercise: '硬い箱の外寸、長いポール、濡れる道具をリストにして、使用する全席を起こしたまま収納を現車で再現します。荷物の固定、後方視界、バックゲートを開けられる区画の奥行きを家族の車庫でも確かめてください。',
     pitfall: '屋根に荷物を載せる場合は車両・キャリアの許容条件と駐車場高さが別途必要です。車中泊を検討するなら、座席を倒した状態と通常の走行状態を混同しません。',
-    related: ['/winter-family-suv-checklist.html', '/family-car-bicycle-loading.html'],
+    related: ['/winter-family-suv-checklist.html', '/family-car-bicycle-loading.html', '/stroller-and-shopping-cargo-plan.html'],
   },
   {
     slug: 'used-power-sliding-door-check', title: '中古車の電動スライドドア確認｜軽ハイトワゴンの現車手順', cars: ['nbox', 'spacia'],
@@ -254,7 +254,7 @@ export const practicalGuides = [
     fact: 'Hondaは2023年N-BOXの室内と静粛性、スズキは同年スペーシアの後席と収納の工夫を発売資料で説明しています。スペーシアの後席フラップ等は設定グレードに条件があります。二台の実用装備を候補車の仕様表と車検証で確認します。',
     exercise: '実際に乗る4人を普段の着座位置へ座らせ、旅行バッグ・雨具・飲み物を載せます。後席足元と荷室に置く物を分け、シートベルトや後方視界を妨げず固定できるか、休憩時にバッグを取り出せるか試してください。',
     pitfall: 'シートや足元に物を無固定で重ねず、車両・用品の積載条件を守ります。4人乗りという定員は、後席を荷物のために倒した状態でも4人乗れるという意味ではありません。高速での快適性や燃費も試乗・仕様条件から個別判断してください。',
-    related: ['/family-car-bicycle-loading.html', '/kei-car-or-compact-family-five.html'],
+    related: ['/family-car-bicycle-loading.html', '/kei-car-or-compact-family-five.html', '/family-two-car-roles-kei-minivan.html'],
   },
 ]
 

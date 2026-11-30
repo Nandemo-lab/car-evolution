@@ -1,10 +1,26 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path), 'utf8').trimEnd().split(/\r?\n/).map(line => line.split('\t'))
 const known = new Set(['VERIFIED', 'PARTIAL', 'MISMATCH', 'HOLD', 'UNVERIFIED', 'CORRECTED'])
+
+export function auditMismatchSourceReferences(registry, sources) {
+  const mismatches = new Set(registry.slice(1).filter(row => row[3] === 'MISMATCH').map(row => row[0]))
+  return sources.flatMap(([file, content]) => [...mismatches]
+    .filter(path => content.includes(`'${path}'`) || content.includes(`"${path}"`))
+    .map(path => `mismatched image referenced in ${file}: ${path}`))
+}
+
+function sourceFiles(path, prefix = '') {
+  return readdirSync(path, { withFileTypes: true }).flatMap(entry => {
+    const relative = `${prefix}${entry.name}`
+    if (entry.isDirectory()) return sourceFiles(resolve(path, entry.name), `${relative}/`)
+    return /\.(?:js|jsx|ts|tsx)$/.test(entry.name)
+      ? [[relative, readFileSync(resolve(path, entry.name), 'utf8')]] : []
+  })
+}
 
 export function auditImageEvidence({ registry, baseline, history, manifest }) {
   const errors = []
@@ -58,12 +74,17 @@ export function auditImageEvidence({ registry, baseline, history, manifest }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const registry = read('docs/product/vehicle-image-verification-registry.tsv')
   const result = auditImageEvidence({
-    registry: read('docs/product/vehicle-image-verification-registry.tsv'),
+    registry,
     baseline: read('docs/product/vehicle-image-status-baseline-2026-11-30.tsv'),
     history: read('docs/product/vehicle-image-status-history.tsv'),
     manifest: readFileSync(resolve(root, 'docs/operations/approved-asset-sha256.txt'), 'utf8'),
   })
+  result.errors.push(...auditMismatchSourceReferences(registry, [
+    ['vite.config.js', readFileSync(resolve(root, 'vite.config.js'), 'utf8')],
+    ...sourceFiles(resolve(root, 'src'), 'src/'),
+  ]))
   if (process.argv[2] === '--inventory' && process.argv[3]) {
     writeFileSync(resolve(process.argv[3]), 'path\treview_state\tnote\n' + result.unregistered.map(path =>
       `${path}\tUNREGISTERED\t既存357画像の保全対象。外観仕様照合または非車両画像の対象外判定を個別に行う。`).join('\n') + '\n')

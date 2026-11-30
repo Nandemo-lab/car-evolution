@@ -119,7 +119,7 @@ export const unpublishedVehicles = [...queuedWithImagePlans, ...nextUnpublishedV
     generations: item.generations.map((generation, index) => ({ ...generation,
       verifiedSpec: unpublishedStageSpecs.find(spec => spec.slug === item.slug && spec.generationIndex === index) ?? null,
     })),
-    sources: [...new Set([...item.sources, ...unpublishedStageSpecs.filter(spec => spec.slug === item.slug).map(spec => spec.source)])],
+    sources: [...new Set([...item.sources, ...unpublishedStageSpecs.filter(spec => spec.slug === item.slug).flatMap(spec => [spec.source, ...(spec.supportingSources || [])])])],
   }))
 
 // Editorial search only. The live search deliberately imports src/cars instead.

@@ -2,6 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { historyGuides } from '../src/data/history-guide-data.js'
+import { historyVerificationSteps } from '../src/data/history-verification-steps.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const clean = value => String(value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
@@ -12,9 +13,16 @@ for (const item of historyGuides.slice(0, limit)) {
   const { default: car } = await import(pathToFileURL(resolve(`src/cars/${item.car}.js`)).href)
   const [left, right] = item.pair.map(index => car.generations[index])
   if (!left?.image || !right?.image || left.image === right.image || item.sources.length < 2) throw Error(`Incomplete evidence for ${item.slug}`)
+  if (!historyVerificationSteps[item.slug]) throw Error(`Missing source-specific verification for ${item.slug}`)
   const cues = generation => generation.annotations?.map(annotation => clean(annotation.label)).filter(Boolean).slice(0, 2).join('、') || '発売時点の公式写真で確認'
   const figure = (generation, side) => `<figure class="guide-visual"><img loading="lazy" decoding="async" src="${escape(generation.image)}" alt="${escape(generation.era)} ${escape(generation.title)}の${escape(cues(generation))}を見比べるための制作画像"><figcaption>${escape(generation.era)} ${escape(generation.title)}を題材にした制作画像。${escape(side)}の発売時点を代表する実車の仕様・外装・寸法の証明には使えません。</figcaption></figure>`
   const sources = item.sources.map(([label, url]) => `<li><a href="${escape(url)}" rel="noopener noreferrer">${escape(label)}</a></li>`).join('')
+  const adjacent = historyGuides
+    .filter(other => other !== item && other.car === item.car && other.pair.some(index => item.pair.includes(index)))
+    .slice(0, 3)
+  const neighborLinks = adjacent.length
+    ? `<section><h2>前後の世代も確認する</h2><p>この比較に登場した世代から続けて確認できます。型式が連続していても、改良と全面改良は別の時期です。</p><div class="guide-actions">${adjacent.map(other => `<a href="/${escape(other.slug)}.html">${escape(other.title)}</a>`).join('')}</div></section>`
+    : ''
   const html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav>
@@ -23,8 +31,10 @@ for (const item of historyGuides.slice(0, limit)) {
 <section><h2>外観を並べて、見る場所を決める</h2><div class="sibling-grid">${figure(left, '左')}${figure(right, '右')}</div><p>${escape(item.visual)}</p><p>二枚の倍率や画角は寸法比較ではありません。実車の同じ年次・グレードの公式写真を開き、フロント、側面、後端の順に照合してください。外装交換車、エアロ、特別仕様車では、この代表的な顔と異なる場合があります。</p></section>
 <section><h2>発売時期・型式の確認表</h2><div class="table-scroll"><table><thead><tr><th scope="col">確認項目</th><th scope="col">左：${escape(left.era)}</th><th scope="col">右：${escape(right.era)}</th></tr></thead><tbody><tr><th scope="row">発売起点</th><td>${escape(left.startYear)}年</td><td>${escape(right.startYear)}年</td></tr><tr><th scope="row">代表型式</th><td>${escape(left.code || '公式資料で確認')}</td><td>${escape(right.code || '公式資料で確認')}</td></tr><tr><th scope="row">画像で見る場所</th><td>${escape(cues(left))}</td><td>${escape(cues(right))}</td></tr><tr><th scope="row">中古車で確定する資料</th><td>車検証の型式と年次別装備表</td><td>車検証の型式と年次別装備表</td></tr></tbody></table></div><p>型式は世代を示す代表例で、グレード、動力、駆動方式ごとに枝番が変わります。発売年は登録年とは異なり、切替年には旧型と新型が並ぶこともあります。</p></section>
 <section><h2>モデルチェンジで変わった範囲</h2><p>${escape(item.change)}</p><p>メーカーの発売資料は、その発表時点のグレードと装備の説明です。数年後の改良、販売店の用品、特別仕様車は同じ条件で比較できないため、買う車両の年次に対応するカタログを優先します。</p></section>
+<section><h2>公式資料と候補車を照合する順番</h2><p>${escape(historyVerificationSteps[item.slug])}</p></section>
 <section><h2>購入する一台へ置き換える</h2><p>${escape(item.decision)}</p><ol class="steps"><li>候補車の車検証から型式・初度登録年月・駆動方式を控える。</li><li>グレードと外装部品の交換歴を確かめ、同じ年次の公式写真・装備表で照合する。</li><li>現車の乗降、荷物、整備履歴と保証条件を確認し、諸費用込みの見積もりを並べる。</li></ol></section>
 <section><h2>歴代と次の比較へ</h2><p>この二世代だけで候補を決めず、${escape(car.vehicleName)}のほかの世代と年次改良も確認できます。確認済み仕様がある場合は、別の比較画面で寸法や定員の差を同じ条件で確かめてください。未確認の項目を画像から推測しません。</p><div class="guide-actions"><a href="/cars/${escape(item.car)}.html">${escape(car.vehicleName)}の歴代モデルを見る</a><a href="${escape(item.related)}">関連する世代・購入比較</a><a href="/choose-two-vehicles.html?left=${escape(item.car)}%3A${item.pair[0]}&amp;right=${escape(item.car)}%3A${item.pair[1]}">この二世代を仕様で比較する</a></div></section>
+${neighborLinks}
 <section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `

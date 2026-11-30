@@ -1,6 +1,7 @@
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { findGenerationsByYear } from './vehicle-year-finder.js'
+import { availableComparisonSpecs } from './compare-selection.js'
 
 const japaneseNames = {
   alphard: 'アルファード',
@@ -148,11 +149,19 @@ export function findNamedVehiclePair(cars, query) {
 export function findModels(cars, query) {
   const terms = queryTerms(query).filter(term => !intentWords.has(term))
   if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
-  return cars.flatMap(car => car.generations.filter(g => {
+  return cars.flatMap(car => car.generations.filter((g, index) => {
     const tokens = searchTokens(car, g)
+    // Grade names are searchable only when an exact manufacturer catalog row
+    // belongs to this published generation. A trim name alone cannot identify
+    // a vehicle and never creates a guessed grade for another model year.
+    const gradeTokens = availableComparisonSpecs(car.slug, index)
+      .flatMap(spec => String(spec.grade).split(/[\s/／・,、]+/))
+      .map(normalizeModelQuery).filter(token => token.length >= 2)
+    const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
+    if (!identity) return false
     return terms.every(term => /^(?:19|20)\d{2}年?$/.test(term)
       ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
-      : tokenMatches(term, tokens))
+      : tokenMatches(term, tokens) || gradeTokens.includes(term))
   }).map(g => ({car, generation:g})))
 }
 
@@ -161,25 +170,33 @@ export function findModelDestinations(cars, query, limit = 8) {
   const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
     ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))
   if (bothSiblings) {
-    const is80 = /80|zrr8|zwr8/.test(normalized)
-    const differentGeneration = /(?:60|70|zrr6|zrr7|azr6)/.test(normalized)
-    if (differentGeneration) return [{
+    const generic = {
       href: `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: 'noah', rightCar: 'voxy' })}`,
       label: 'ノアとヴォクシーの世代を選んで比較',
-      meta: '指定した世代の画像・型式を確認', kind: '任意比較',
-    }]
-    return [{
-      href: is80 ? '/noah-voxy-80-used-compare.html' : '/compare-voxy-noah.html',
-      label: is80 ? 'ノア80系・ヴォクシー80系の中古車比較' : 'ノア90系・ヴォクシー90系の外観比較',
-      meta: is80 ? '購入候補2台の仕様・見積もりを確認' : '現行90系兄弟車の顔つきを比較',
-      kind: '比較',
-    }].slice(0, limit)
+      meta: '年式・型式を確認して世代を指定', kind: '任意比較',
+    }
+    const is80 = /80系|zrr8|zwr8/.test(normalized)
+    const is90 = /90系|mzra9|zwr9/.test(normalized)
+    if (is80 && !is90) return [{
+      href: '/noah-voxy-80-used-compare.html', label: 'ノア80系・ヴォクシー80系の中古車比較',
+      meta: '購入候補2台の仕様・見積もりを確認', kind: '比較',
+    }, generic].slice(0, limit)
+    if (is90 && !is80) return [{
+      href: '/compare-voxy-noah.html', label: 'ノア90系・ヴォクシー90系の外観比較',
+      meta: '現行90系兄弟車の顔つきを比較', kind: '比較',
+    }, generic].slice(0, limit)
+    // A pair of names alone does not identify a generation. Offer explicit
+    // choices rather than treating an older or mixed query as a 90-series car.
+    return [generic].slice(0, limit)
   }
   const terms = queryTerms(query)
   const sameCarComparison = sameCarGenerationComparison(cars, terms)
   if (sameCarComparison) return [sameCarComparison]
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
-  const pair = findNamedVehiclePair(cars, query)
+  const pairYear = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+  const pair = findNamedVehiclePair(cars, pairYear
+    ? String(query).replace(/(?:19|20)\d{2}年?/g, ' ')
+    : query)
   if (pair) {
     const [left, right] = pair
     const comparison = {
@@ -188,7 +205,7 @@ export function findModelDestinations(cars, query, limit = 8) {
       meta: '画像・型式と確認済み仕様を同じ画面で見る',
       kind: '任意比較',
     }
-    const sharedGuide = (left.guides || []).find(guide => guide.href?.startsWith('/') &&
+    const sharedGuide = !pairYear && (left.guides || []).find(guide => guide.href?.startsWith('/') &&
       (right.guides || []).some(other => other.href === guide.href))
     return [
       ...(sharedGuide ? [{ href: sharedGuide.href, label: sharedGuide.label || sharedGuide.title, meta: sharedGuide.description || '車種間の比較記事', kind: '比較' }] : []),

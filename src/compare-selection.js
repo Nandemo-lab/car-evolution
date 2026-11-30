@@ -1,3 +1,5 @@
+import { phase4CatalogSpecs } from './phase4-catalog-specs.js'
+
 // Exact catalog grades only. Other generations must not inherit these dimensions.
 export const exactSpecs = {
   'voxy:3': { grade: '2022年1月 S-G ガソリン 2WD・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, powertrain: '2.0L ガソリン', slidingDoors: true, doorSource: 'https://global.toyota/jp/newsroom/toyota/36614622.html', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141626/' },
@@ -373,6 +375,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase3ExactSpecs[key] ?? []),
     ...(phase3MoreSpecs[key] ?? []),
     ...(phase3HistoricalSpecs[key] ?? []),
+    ...(phase4CatalogSpecs[key] ?? []),
   ]
 }
 

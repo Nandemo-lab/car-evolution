@@ -1,0 +1,58 @@
+import { historyGuides } from './data/history-guide-data.js'
+import { gradeDecisionGuides } from './data/grade-decision-guides.js'
+import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
+
+// The early-generation stories and this grade tranche have no other natural
+// entry point from the model catalogue. Keep this list explicit: a newly
+// drafted guide should not become public just because it was added to data.
+const featured = new Set([
+  'alphard-10-vs-20-exterior', 'harrier-10-vs-30-exterior',
+  'none-jg1-vs-jg3-exterior', 'prius-10-vs-20-exterior',
+  'prius-20-vs-30-exterior', 'serena-c23-vs-c24-exterior',
+  'serena-c24-vs-c25-exterior', 'spacia-mk32s-vs-mk53s-exterior',
+  'stepwgn-rf1-vs-rf3-exterior', 'stepwgn-rf3-vs-rg-exterior',
+  'stepwgn-rg-vs-rk-exterior', 'tanto-l350s-vs-l375s-exterior',
+  'vitz-10-vs-90-exterior', 'vitz-90-vs-130-exterior',
+  'voxy-80-standard-vs-zs',
+  'serena-c28-luxion-vs-highwaystar-v', 'serena-c28-2022-vs-2025-face',
+  'stepwgn-rp6-spada-vs-premium-line', 'hustler-mr52-tough-wild-vs-hybrid-x',
+  'n-one-jg3-original-vs-rs', 'vezel-2024-hunt-vs-play',
+  'sienta-10-z-vs-g-grade', 'vellfire-40-z-premier-vs-executive-lounge',
+  'wagon-r-smile-2021-vs-2024-face',
+  'move-la850-x-vs-rs-grade', 'rav4-50-adventure-vs-gz-face',
+  'cx5-kf-field-journey-vs-sports-appearance',
+  'forester-sl-premium-vs-sport-powertrain',
+  'delica-d5-2019-urban-gear-vs-standard',
+  'tanto-2022-funcross-vs-custom',
+  'spacia-mk94-gear-vs-custom',
+])
+
+export function relatedEditorialGuides(car, slug = car.slug) {
+  const existing = new Set((car.guides || []).map(guide => guide.href))
+  return [
+    ...historyGuides.filter(item => item.car === slug && featured.has(item.slug)).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.answer,
+      image: car.generations[item.pair[1]]?.image,
+    })),
+    ...gradeDecisionGuides.filter(item => item.car === slug && featured.has(item.slug)).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.answer,
+      image: item.image,
+    })),
+    ...vehicleCostGuides.filter(item => item.car === slug).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.description,
+      image: item.image,
+    })),
+    ...(slug === 'voxy' ? [{
+      href: '/voxy-80-standard-vs-zs.html',
+      label: 'ヴォクシー80系の標準車とZS',
+      description: '2014年型の標準ボディとエアロ仕様を、同世代の前期後期と分けて確認。',
+      image: '/images/cars/voxy/80-zs-pre-facelift-v1.png',
+    }] : []),
+  ].filter(item => !existing.has(item.href))
+}

@@ -39,6 +39,23 @@ test('「と」でつないだ2車種名も両車名を正確に確認して比�
   assert.equal(findModelDestinations(cars, '架空車とシエンタ').some(item => item.kind === '任意比較'), false)
 })
 
+test('2車種と登録年の検索は、切替年から世代を推測せず両車種だけを選ぶ', () => {
+  const choices = findModelDestinations(cars, 'フリード シエンタ 2024年')
+  assert.equal(choices.length, 1)
+  const url = new URL(choices[0].href, 'https://carvista.jp')
+  assert.deepEqual([url.searchParams.get('leftCar'), url.searchParams.get('rightCar')], ['freed', 'sienta'])
+  assert.equal(url.searchParams.has('left'), false)
+  assert.equal(findModelDestinations(cars, '架空車 シエンタ 2024年').some(item => item.kind === '任意比較'), false)
+})
+
+test('公式個別諸元にあるグレード名だけを指定世代へ結び付ける', () => {
+  assert.ok(findModels(cars, 'VOXY 2022 S-Z').some(item => item.car.slug === 'voxy' && item.generation.title === '90系'))
+  assert.ok(findModels(cars, 'VOXY S-Z').every(item => item.generation.title === '90系'))
+  assert.deepEqual(findModels(cars, 'VOXY 2014 S-Z'), [])
+  assert.deepEqual(findModels(cars, 'S-Z'), [], 'グレード名だけで車種を断定しない')
+  assert.deepEqual(findModels(cars, 'VOXY 存在しないグレード'), [])
+})
+
 test('意図に合うガイドがないとき、無関係な記事に誘導しない', () => {
   const fuel = findModelDestinations(cars, 'NBOX JF1 燃費')
   assert.equal(fuel[0].href, '/cars/n-box.html')
@@ -46,4 +63,6 @@ test('意図に合うガイドがないとき、無関係な記事に誘導し�
   assert.ok(findModelDestinations(cars, 'VOXY 90系 グレード').every(item => !item.href.includes('60-vs-70')))
   assert.deepEqual(findModelDestinations(cars, '2018年 前期'), [])
   assert.ok(findModelDestinations(cars, 'ノア ヴォクシー 70系').every(item => !item.href.includes('90-used') && !item.href.includes('compare-voxy-noah.html')))
+  assert.equal(findModelDestinations(cars, 'ノア ヴォクシー 90系')[0]?.href, '/compare-voxy-noah.html')
+  assert.equal(findModelDestinations(cars, 'ノア ヴォクシー 80系 90系')[0]?.kind, '任意比較')
 })

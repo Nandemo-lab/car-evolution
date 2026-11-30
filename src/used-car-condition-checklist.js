@@ -43,5 +43,13 @@ if (form) {
     fieldset.append(source)
     items.append(fieldset)
   })
+  const requestedSpec = new URLSearchParams(location.search).get('spec')
+  const selectedRow = rows.find(row => row.key === requestedSpec)
+  if (selectedRow) {
+    carInput.value = selectedRow.car.slug
+    carInput.dispatchEvent(new Event('change'))
+    gradeInput.value = selectedRow.key
+    gradeInput.dispatchEvent(new Event('change'))
+  }
   form.addEventListener('reset', () => queueMicrotask(() => { gradeInput.replaceChildren(new Option('車種を先に選ぶ', '')); items.replaceChildren() }))
 }

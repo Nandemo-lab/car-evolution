@@ -1,6 +1,14 @@
 import { readdir } from 'node:fs/promises'
 import { availableComparisonSpecs, compareSelection } from '../src/compare-selection.js'
 
+const catalogCars = {
+  alphard: ['ALPHARD', 'ALPHARD_G', 'ALPHARD_HYBRID'],
+  harrier: ['HARRIER', 'HARRIER_HYBRID'], prius: ['PRIUS', 'PRIUS_PHV'],
+  rav4: ['RAV4', 'RAV4_PHV'], vellfire: ['VELLFIRE', 'VELLFIRE_HYBRID'],
+  yaris: ['YARIS', 'VITZ'],
+  'corolla-cross': ['COROLLA_CROSS'],
+}
+
 // The UI may omit an unverified field. A populated field must describe one
 // explicit catalog grade, not a whole generation or a mix of specifications.
 export function validateExactSpec(spec, generation, label) {
@@ -25,6 +33,18 @@ export function validateExactSpec(spec, generation, label) {
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
     if (url.protocol !== 'https:' || !/^(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+  }
+  // Catalog pages identify one model and release month. A valid Toyota URL
+  // for another sibling car must never certify this grade's measurements.
+  if (spec.source) {
+    const catalog = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/?$/.exec(spec.source)
+    const slug = label.split(':')[0]
+    if (catalog) {
+      const expected = catalogCars[slug] ?? [slug.replaceAll('-', '_').toUpperCase()]
+      if (!expected.includes(catalog[1])) report('catalog vehicle differs from selected car')
+      const month = (spec.grade ?? '').match(/^(\d{4})年(\d{1,2})月/)
+      if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
+    }
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')
   if (spec.drive !== undefined && !['FF', '2WD', '4WD', 'AWD', 'E-Four'].includes(spec.drive)) report('unknown drive designation')

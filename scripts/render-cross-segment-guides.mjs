@@ -1,0 +1,45 @@
+import { writeFile, access } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
+
+const root = new URL('../', import.meta.url)
+const safe = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
+
+export async function renderCrossGuide(guide) {
+  const cars = await Promise.all(guide.cars.map(async item => {
+    const car = (await import(new URL(`../src/cars/${item.slug}.js`, import.meta.url))).default
+    const generation = car.generations[item.generation]
+    if (!generation?.image) throw new Error(`${guide.slug}: no published generation image for ${item.slug}`)
+    await access(new URL(`../public${generation.image}`, import.meta.url))
+    return { ...item, index: item.generation, car, generation }
+  }))
+  const comparisonQuery = new URLSearchParams({
+    left: `${cars[0].slug}:${cars[0].index}`,
+    right: `${cars[1].slug}:${cars[1].index}`,
+  })
+  const figures = cars.map(item => `<figure class="guide-visual"><img loading="lazy" src="${safe(item.generation.image)}" alt="${safe(item.label)}の世代を表す制作ビジュアル" width="1600" height="900"><figcaption>${safe(item.label)}の制作ビジュアル。写真による個別の年式・グレード・仕様の証明ではありません。</figcaption></figure>`).join('')
+  const modelRows = cars.map(item => `<tr><th scope="row">${safe(item.label)}</th><td>${safe(item.fact)}</td><td><a href="${safe(item.source)}" rel="noopener noreferrer">メーカー発表資料</a></td></tr>`).join('')
+  const questions = guide.questions.map(([question, method]) => `<tr><th scope="row">${safe(question)}</th><td>${safe(method)}</td></tr>`).join('')
+  const related = guide.next.map(item => `<li><a href="${safe(item.href)}">${safe(item.text)}</a></li>`).join('')
+  return `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head><body>
+<main class="sibling-guide sienta-code-guide" data-guide-id="${safe(guide.slug)}">
+<nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav>
+<header class="guide-hero"><h1>${safe(guide.title)}</h1><p>${safe(guide.lead)}</p></header>
+<section class="guide-answer"><h2>先に結論</h2><p>${safe(guide.answer)}</p></section>
+<section aria-label="両車の世代を表す画像">${figures}<p>制作画像とメーカーの実車写真は異なります。外観の判断には型式、登録時期、対象グレードの公式写真を合わせてください。</p></section>
+<section><h2>対象車と公式資料を固定する</h2><div class="table-scroll"><table><thead><tr><th scope="col">車種・世代</th><th scope="col">今回の資料で確認できること</th><th scope="col">公式資料</th></tr></thead><tbody>${modelRows}</tbody></table></div><p>発表時の一般説明を、後年の全グレードや中古車の個体装備へ広げません。数値は同じ年式・型式・グレード・駆動方式で確認できる場合だけ<a href="/choose-two-vehicles.html?${safe(comparisonQuery)}">2台比較</a>に表示します。</p></section>
+<section><h2>現車と見積もりで比べる3点</h2><div class="table-scroll"><table><thead><tr><th scope="col">判断すること</th><th scope="col">確認方法</th></tr></thead><tbody>${questions}</tbody></table></div></section>
+<section><h2>どちらを候補に残すか</h2><p>${safe(guide.decision)}</p><ol class="steps"><li>車検証または注文書で型式、初度登録、定員、駆動方式を確認する。</li><li>選んだグレードのメーカー資料と現車装備を照合し、試乗・荷物・車庫の条件をそろえる。</li><li>支払総額、修復歴、整備記録、保証を1台ごとに書き出す。実際の状態や価格は個体ごとに異なる。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリスト</a> ｜ <a href="/parking-clearance.html">駐車枠と寸法を確認</a> ｜ <a href="/choose-two-vehicles.html?${safe(comparisonQuery)}">世代を指定して比較</a></p></section>
+<section><h2>関連ガイド</h2><ul>${related}</ul><p><a href="/cars/${safe(cars[0].slug)}.html">${safe(cars[0].car.vehicleName)}の歴代</a> ／ <a href="/cars/${safe(cars[1].slug)}.html">${safe(cars[1].car.vehicleName)}の歴代</a></p></section>
+<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+`
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
+  for (const guide of crossSegmentGuides) {
+    const html = await renderCrossGuide(guide)
+    await writeFile(new URL(`../${guide.slug}.html`, import.meta.url), html)
+    console.log(guide.slug)
+  }
+}

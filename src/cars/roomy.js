@@ -23,6 +23,7 @@ export default {
     { title: '中古車は顔よりグレード条件を先に固定', description: '標準／カスタム、自然吸気／ターボ、2WD／4WDをそろえ、製造時期と装備表を販売店へ照会します。画像だけでターボや安全装備の適用を断定しません。', meta: '外装系統 → 動力 → 駆動 → 装備' },
   ] },
   guides: [
+    { href: '/roomy-m900-move-la850-five-vs-four.html', label: 'ルーミーと新型ムーヴの定員', description: '5人乗りと軽4人乗りの境界、スライドドアと車庫を確認。', image: '/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp' },
     { href: '/roomy-solio-family-compare.html', label: 'ソリオと家族の中古車を比較', description: '2020年改良ルーミーと4代目ソリオの後席・荷室と支払総額を比べる。' },
     { href: '/roomy-tank-thor-justy.html', label: '4兄弟の違いを見る', title: 'ROOMY・TANK・THOR・JUSTYの違い', description: '型式、車名、標準／カスタムを混同しない確認順。', image: '/images/cars/roomy/top-card-front-right-v2.png' },
     { href: '/cars/solio.html', label: 'SOLIOの歴代を見る', title: 'SOLIO 歴代・型式', description: 'コンパクトなスライドドア車を型式と世代で比較。', image: '/images/cars/solio/top-card-front-right-v2.png' },

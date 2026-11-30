@@ -200,6 +200,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/stepwgn-rp6-delicad5-cv1w-outdoor-family.html', label: 'ステップワゴンとデリカD:5', description: '家族の遠出で3列目・荷物・駆動条件を比べる。', image: '/images/cars/stepwgn/gen6-2022.webp' },
     { href: '/stepwgn-rp6-air-vs-spada.html', label: '6代目AIRとSPADAを選ぶ', description: '2022年型のフロント・室内とキャプテンシートの条件を確認。', image: '/images/cars/stepwgn/gen6-2022.webp' },
     { href: '/stepwgn-2022-gas-vs-ehev-choice.html', label: '2022年型ガソリンとe:HEV', description: 'AIR/SPADAと座席を固定して動力と支払条件を比較。', image: '/images/cars/stepwgn/gen6-2022.webp' },
     { href:'/stepwgn-rk-vs-rp.html', label:'ステップワゴン RK・RPの違い', description:'4代目と5代目の標準車を画像、型式、装備で比較する。', image:'/images/cars/stepwgn/gen5-2015.webp' },

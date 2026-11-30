@@ -199,6 +199,7 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   guides: [
+    { href: '/serena-c28-elgrand-e53-third-row.html', label: 'セレナから新型エルグランドへの乗り換え', description: '3列目を使う日の荷室と売却後の実質負担を確認。', image: '/images/cars/serena/gen6-2022.webp' },
     { href: '/serena-c28-2026-black-edition.html', label: 'C28 Black Editionの専用装備', description: '2026年の期間限定車と通常ハイウェイスターV、LUXIONを分ける。', image: '/images/cars/serena/gen6-2022.webp' },
     { href: '/serena-c28-x-vs-highwaystar.html', label: 'C28標準XとハイウェイスターV', description: '外装系列を動力・座席数と分け、2022年発表時の条件で比較。', image: '/images/cars/serena/gen6-2022.webp' },
     { href: '/serena-c28-gas-vs-epower-choice.html', label: 'C28ガソリンとe-POWERの発売時期', description: '2022年12月と2023年4月の区切り、LUXIONの条件を確認。', image: '/images/cars/serena/gen6-2022.webp' },

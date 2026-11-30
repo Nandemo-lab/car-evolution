@@ -3,4 +3,5 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/top-cards/serena.webp	VERIFIED	PARTIAL	BEFORE_BASELINE	2026-11-30	元のTOP画像の誤判定をWebP派生にも継承していたため訂正。個別装備は未確認。	https://global.nissannews.com/ja-JP/releases/221128-01-j	0dbe83c
 /images/cars/serena/c27-highwaystar-post-facelift-v1.png	HOLD	PARTIAL	BEFORE_BASELINE	2026-11-30	2019年改良C27の大型グリルと制作画像の外観特徴のみ部分照合。灯火と型式は未確認。	https://global.nissannews.com/ja-JP/releases/190801-02-j	c3fa096
 /images/cars/serena/gen5-2016.webp	HOLD	PARTIAL	BEFORE_BASELINE	2026-11-30	制作画像に2018年追加e-POWER意匠を認識。2016年発売時の仕様画像として使用しない。	https://global.nissannews.com/ja-JP/releases/180228-01-j	c3fa096
+/images/cars/n-box/gen3-2026.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	2026年標準車公式写真の点状グリル・丸型灯体に対して制作画像は旧世代系の横バーと異なる灯体を描く。比較記事の代表画像を2023年制作画像へ変更し、当該2026年画像を参照から外した。	https://global.honda/jp/news/2026/4260716-n-box/image_download.html	7e8c515
 /images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp	VERIFIED	PARTIAL	BEFORE_BASELINE	2026-11-30	2020年改良写真を2026年色と装備の証拠に流用。色・灯火・ホイールは1対1未照合。	https://toyota.jp/pages/contents/roomy/001_p_006/pdf/roomy_spec_202610.pdf	2a9e906

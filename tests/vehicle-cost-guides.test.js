@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { vehicleCostGuides } from '../src/data/vehicle-cost-guides.js'
+import { availableComparisonSpecs } from '../src/compare-selection.js'
+import { comparableFuelEconomy } from '../src/compare-selection.js'
+import { renderVehicleCostGuide } from '../src/cost-guide-html.js'
+import { annualFuelComparison } from '../src/vehicle-running-cost.js'
+
+test('six distinct cost questions retain year/grade/drive and their two manufacturer sources', async () => {
+  assert.equal(vehicleCostGuides.length, 6)
+  assert.equal(new Set(vehicleCostGuides.map(guide => guide.slug)).size, vehicleCostGuides.length)
+  assert.equal(new Set(vehicleCostGuides.map(guide => `${guide.car}:${guide.left}:${guide.right}`)).size, vehicleCostGuides.length)
+  for (const guide of vehicleCostGuides) {
+    const specs = availableComparisonSpecs(guide.car, guide.generation)
+    const a = specs.find(row => row.id === guide.left), b = specs.find(row => row.id === guide.right)
+    assert.ok(a && b && a !== b, guide.slug)
+    assert.ok(a.source !== b.source && [a, b].every(row => /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\//.test(row.source)), guide.slug)
+    assert.ok(comparableFuelEconomy(a, b), guide.slug)
+    assert.ok([a, b].every(row => /^\d{4}年/.test(row.grade) && row.code && row.drive && Number.isInteger(row.seats)), guide.slug)
+    const car = (await import(`../src/cars/${guide.car}.js`)).default
+    const expected = renderVehicleCostGuide(guide, car, a, b)
+    const actual = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
+    assert.equal(actual, expected, `${guide.slug} must be regenerated when source specs or prose change`)
+    assert.ok(actual.includes(`leftGrade=${encodeURIComponent(a.id)}`) && actual.includes(`rightGrade=${encodeURIComponent(b.id)}`), guide.slug)
+  }
+})
+
+test('guide generation refuses a missing or mixed-cycle grade rather than silently publishing a number', async () => {
+  const guide = vehicleCostGuides[0]
+  const car = (await import('../src/cars/noah.js')).default
+  const current = availableComparisonSpecs('noah', 3).find(row => row.id === guide.left)
+  const past = availableComparisonSpecs('noah', 2).find(row => row.id === '2014-10090269')
+  assert.throws(() => renderVehicleCostGuide(guide, car, current, undefined), /published grades/)
+  assert.throws(() => renderVehicleCostGuide(guide, car, current, past), /同一測定方式/)
+})
+
+test('revised existing guides link exact grades and their worked examples match the calculator', async () => {
+  const cases = [
+    ['yaris-2020-gas-vs-hybrid-choice.html', 'yaris', 3, '2020-10127869', 'representative', 12000, ['95,327', '56,983']],
+    ['aqua-2021-ff-vs-efour-choice.html', 'aqua', 1, '2021-10139542', '2021-10139546', 10000, ['49,133', '56,667']],
+    ['hybrid-wltc-reading-guide.html', 'rav4', 0, '2019-10120928', '2019-10120932', 15000, ['161,392', '119,159']],
+  ]
+  for (const [filename, slug, generation, left, right, distanceKm, totals] of cases) {
+    const html = await readFile(new URL(`../${filename}`, import.meta.url), 'utf8')
+    const specs = availableComparisonSpecs(slug, generation)
+    const a = specs.find(row => row.id === left), b = specs.find(row => row.id === right)
+    const calculated = annualFuelComparison({ distanceKm, yenPerLitre: 170, leftEconomy: a.fuelEconomy, rightEconomy: b.fuelEconomy })
+    assert.deepEqual([calculated.leftAnnualYen.toLocaleString('ja-JP'), calculated.rightAnnualYen.toLocaleString('ja-JP')], totals)
+    for (const value of totals) assert.ok(html.includes(value), filename)
+    assert.ok(html.includes(`leftGrade=${left}`) && html.includes(`rightGrade=${right}`), filename)
+    assert.ok(html.includes(a.source) && html.includes(b.source), filename)
+  }
+})

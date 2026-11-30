@@ -17,8 +17,13 @@ import { vehicleDecisionHtml } from './src/affiliate.js'
 import { historyGuides } from './src/data/history-guide-data.js'
 import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 import { practicalGuides, cars as practicalCars } from './src/data/practical-guides.js'
+import { parkingScenarios } from './src/data/parking-scenarios.js'
 import { gradeDecisionGuides } from './src/data/grade-decision-guides.js'
+import { relatedEditorialGuides } from './src/related-editorial-guides.js'
 import { powertrainGuides } from './src/data/powertrain-guides.js'
+import { vehicleCostGuides } from './src/data/vehicle-cost-guides.js'
+import { crossSegmentGuides } from './src/data/cross-segment-guides.js'
+import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -329,8 +334,9 @@ function buildStaticVehicleFallback(car, slug, cars) {
   const evolution = car.evolutionNotes?.length
     ? `<h2>世代ごとに変わったこと</h2><div>${car.evolutionNotes.map(item => `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p><p>${escapeHtml(item.meta)}</p></article>`).join('')}</div>`
     : ''
-  const guides = car.guides?.length
-    ? `<h2>関連ガイド</h2><ul>${car.guides.map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label || item.title)}</a> — ${escapeHtml(item.description || '')}</li>`).join('')}</ul>`
+  const linkedGuides = [...(car.guides || []), ...relatedEditorialGuides(car, slug)]
+  const guides = linkedGuides.length
+    ? `<h2>関連ガイド</h2><ul>${linkedGuides.map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label || item.title)}</a> — ${escapeHtml(item.description || '')}</li>`).join('')}</ul>`
     : ''
   const sources = (resolveReferences(car)?.items || []).map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.label)}</a></li>`).join('')
   const fallbackClass = `static-crawl-fallback${isSingleGeneration ? ' static-crawl-fallback--single-generation' : ''}`
@@ -572,6 +578,24 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(parkingScenarios.map(item => [`${item.slug}.html`, {
+    name: item.title, title: `${item.title} | ${SITE_NAME}`, description: item.description,
+    image: item.image, models: item.vehicles.map(key => {
+      const slug = key.split(':')[0]
+      return { name: slug, url: `/cars/${slug}.html` }
+    }),
+  }])),
+  ...Object.fromEntries(vehicleCostGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | CarVista`, description: guide.description,
+    image: guide.image, models: [{ name: guide.title, url: `/cars/${guide.car}.html` }],
+  }])),
+  ...Object.fromEntries(crossSegmentGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | ${SITE_NAME}`,
+    description: guide.description,
+    image: guide.heroImage,
+    models: guide.cars.map(item => ({ name: item.label, url: `/cars/${item.slug}.html` })),
+  }])),
   ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,
@@ -580,6 +604,10 @@ const EDITORIAL_GUIDES = {
     models: item.cars.map(id => ({ name: practicalCars[id].name, url: practicalCars[id].url })),
   }])),
   ...Object.fromEntries(powertrainGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | CarVista`, description: guide.description,
+    image: guide.image, models: guide.models,
+  }])),
+  ...Object.fromEntries(safetyDecisionGuides.map(guide => [`${guide.slug}.html`, {
     name: guide.title, title: `${guide.title} | CarVista`, description: guide.description,
     image: guide.image, models: guide.models,
   }])),
@@ -747,7 +775,9 @@ const EDITORIAL_GUIDES = {
     name: 'N-BOX 2023年型と2026年改良型の外観',
     title: `N-BOX 2023年型と2026年改良型｜標準車・Customの違い | ${SITE_NAME}`,
     description: '3代目N-BOXの2023年発売時と2026年改良を比較。標準車とCustomを混同せず、公式写真と候補車で外観・装備を照合。',
-    image: '/images/cars/n-box/gen3-2026.webp',
+    // 2026 artwork does not depict the official 2026 standard front accurately.
+    // Keep this guide's representative image at the 2023 launch condition.
+    image: '/images/cars/n-box/gen3-2023.webp',
     models: [{ name: 'N-BOX 3代目', url: '/cars/n-box.html' }],
   },
   'voxy90-serena-c28-family-compare.html': {

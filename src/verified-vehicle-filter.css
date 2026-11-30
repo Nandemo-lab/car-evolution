@@ -11,3 +11,11 @@
 .size-bars div{display:flex;flex-direction:column;gap:3px}
 .size-bars meter{width:100%;height:16px}
 @media(max-width:600px){.size-bars{grid-template-columns:1fr}.vehicle-filter-controls{grid-template-columns:1fr}}
+.candidate-shortlist{margin:18px 0;padding:14px;border:1px solid #626b71;border-radius:6px}
+.candidate-shortlist ol{padding-left:1.5em}
+.candidate-shortlist li{padding:12px 0;border-top:1px solid #626b71;overflow-wrap:anywhere}
+.candidate-shortlist li:first-child{border-top:0}
+.candidate-shortlist li span{display:block;margin:4px 0}
+.candidate-shortlist button,.fuel-planning button{font:inherit;min-height:44px;margin:3px;padding:7px 12px}
+.candidate-shortlist a,.fuel-planning a{overflow-wrap:anywhere}
+.fuel-planning{margin:22px 0;padding:14px;border:1px solid #626b71;border-radius:6px}

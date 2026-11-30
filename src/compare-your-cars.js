@@ -5,6 +5,8 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill } from './verified-vehicle-filter.js'
+import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks } from './vehicle-selection-journey.js'
+import { annualFuelComparison } from './vehicle-running-cost.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -50,6 +52,7 @@ if (form) {
   }
 
   const verifiedRows = verifiedVehicleRows(cars)
+  let candidateKeys = selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows)
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -64,30 +67,87 @@ if (form) {
       <label>全幅の上限（mm） <input name="widthMax" type="number" min="1200" max="2600" inputmode="numeric" placeholder="例：1800"></label>
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label>
-    </div><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>`
+    </div><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
+    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>候補はこの画面と共有URLだけで扱い、保存・外部送信しません。比較する2台を選び、次に駐車枠と現車を確認できます。</p><div data-candidate-list aria-live="polite"></div></section>`
   form.after(finder)
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
-  filterControls.addEventListener('input', () => {
-    const filters = Object.fromEntries([...filterControls.querySelectorAll('select,input')].map(input => [input.name, input.type === 'checkbox' ? input.checked : input.value]))
-    const candidates = filterVerifiedVehicles(verifiedRows, filters)
-    const visible = candidates.slice(0, 40)
-    candidateResults.innerHTML = candidates.length ? `<p>${candidates.length}件の確認済み仕様。${candidates.length > visible.length ? '先頭40件を表示。条件を追加してください。' : ''}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>` : '<p>確認済みの対象仕様はありません。別の条件をお試しください。</p>'
-  })
-  candidateResults.addEventListener('click', event => {
-    const button = event.target.closest('button[data-verified-key]')
-    if (!button) return
-    const item = verifiedRows.find(row => row.key === button.dataset.verifiedKey)
-    if (!item) return
-    const pair = selectors[Number(button.dataset.verifiedSide)]
+  const candidateList = finder.querySelector('[data-candidate-list]')
+  const selectedFilters = () => Object.fromEntries([...filterControls.querySelectorAll('select,input')]
+    .map(input => [input.name, input.type === 'checkbox' ? input.checked : input.value]))
+  const sharedQuery = selection => candidateShareQuery(candidateKeys, verifiedRows, selectedFilters(), selection ? comparisonQuery(...selection) : '')
+  function updateCandidateList() {
+    const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
+    candidateList.innerHTML = selected.length ? `<ol>${selected.map(item => {
+      const links = specJourneyLinks(item.key, verifiedRows)
+      return `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}｜${safe(item.spec.grade)}</strong>
+        <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
+        <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
+        <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
+    }).join('')}</ol><button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と絞り込み条件をURLで共有</a>。3台目は左右の選択ボタンで入れ替えられます。</p>`
+      : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
+  }
+  function selectVerifiedRow(item, side) {
+    const pair = selectors[side]
+    if (!item || !pair) return
     pair.car.value = item.car.slug
     populateGenerations(pair)
     pair.generation.value = String(item.index)
     populateSpecs(pair)
     pair.spec.value = item.spec.id
     clearResult()
+  }
+  function renderCandidates() {
+    const filters = selectedFilters()
+    const candidates = filterVerifiedVehicles(verifiedRows, filters)
+    const visible = candidates.slice(0, 40)
+    candidateResults.innerHTML = candidates.length ? `<p>${candidates.length}件の確認済み仕様。${candidates.length > visible.length ? '先頭40件を表示。条件を追加してください。' : ''}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+    updateCandidateList()
+  }
+  filterControls.addEventListener('input', renderCandidates)
+  candidateResults.addEventListener('click', event => {
+    const add = event.target.closest('button[data-verified-add]')
+    if (add) {
+      candidateKeys = addCandidate(candidateKeys, add.dataset.verifiedAdd, verifiedRows)
+      renderCandidates()
+      return
+    }
+    const button = event.target.closest('button[data-verified-key]')
+    if (!button) return
+    const item = verifiedRows.find(row => row.key === button.dataset.verifiedKey)
+    selectVerifiedRow(item, Number(button.dataset.verifiedSide))
     form.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   })
+  candidateList.addEventListener('click', event => {
+    const remove = event.target.closest('button[data-list-remove]')
+    if (remove) { candidateKeys = candidateKeys.filter(key => key !== remove.dataset.listRemove); renderCandidates(); return }
+    const select = event.target.closest('button[data-list-key]')
+    if (select) {
+      selectVerifiedRow(verifiedRows.find(row => row.key === select.dataset.listKey), Number(select.dataset.listSide))
+      form.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      return
+    }
+    if (event.target.closest('button[data-compare-shortlist]') && candidateKeys.length >= 2) {
+      candidateKeys.slice(0, 2).forEach((key, index) => selectVerifiedRow(verifiedRows.find(row => row.key === key), index))
+      form.requestSubmit()
+      result.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    }
+  })
+  const incoming = new URLSearchParams(location.search)
+  for (const input of filterControls.querySelectorAll('select,input')) {
+    const value = incoming.get(input.name)
+    if (value == null) continue
+    if (input.type === 'checkbox') input.checked = value === '1'
+    else {
+      input.value = value
+      if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) input.value = ''
+    }
+  }
+  if (candidateKeys.length || [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
+    finder.open = true
+    renderCandidates()
+  }
+  else updateCandidateList()
 
   function clearResult() {
     result.innerHTML = '<h2>比較結果</h2><p>2台を選んで比較してください。</p>'
@@ -151,7 +211,19 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(comparisonQuery(...selection))}">この比較条件のURLを開く</a></p>`
+    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="10000" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="170" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力は保存・送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    result.querySelector('[data-fuel-planning]')?.addEventListener('submit', event => {
+      event.preventDefault()
+      const fields = event.currentTarget.elements
+      const output = result.querySelector('[data-fuel-result]')
+      try {
+        const estimate = annualFuelComparison({ distanceKm: fields.distanceKm.value, yenPerLitre: fields.yenPerLitre.value,
+          leftEconomy: compared[0].spec.fuelEconomy, rightEconomy: compared[1].spec.fuelEconomy,
+          leftPriceYen: fields.leftPriceYen.value, rightPriceYen: fields.rightPriceYen.value })
+        const yen = value => value.toLocaleString('ja-JP')
+        output.innerHTML = `<p>左：約${yen(estimate.leftAnnualYen)}円/年、右：約${yen(estimate.rightAnnualYen)}円/年。${estimate.lowerFuelSide ? `${estimate.lowerFuelSide === 'left' ? '左' : '右'}が約${yen(estimate.differenceYen)}円/年少ない試算です。` : '燃料費は同じ試算額です。'}${estimate.recoveryYears != null ? ` 燃料費差だけによる購入総額差の回収：約${estimate.recoveryYears.toFixed(1)}年。` : ' 購入額の差を燃料費だけで回収する条件は表示できません。'}</p>`
+      } catch (error) { output.textContent = error.message }
+    })
     if (userAction) trackEvent('compare_custom_generations', { left: compared[0].slug, right: compared[1].slug })
   }
 
@@ -159,7 +231,7 @@ if (form) {
     event.preventDefault()
     const selection = selectedVehicles()
     render(selection, true)
-    if (compareSelection(...selection)) history.replaceState(null, '', comparisonQuery(...selection))
+    if (compareSelection(...selection)) history.replaceState(null, '', sharedQuery(selection))
   })
   swap?.addEventListener('click', () => {
     const previous = selectors.map(({ car, generation, spec }) => [car.value, generation.value, spec.value])
@@ -173,7 +245,7 @@ if (form) {
     })
     if (compareSelection(...selectedVehicles())) {
       render(selectedVehicles(), true)
-      history.replaceState(null, '', comparisonQuery(...selectedVehicles()))
+      history.replaceState(null, '', sharedQuery(selectedVehicles()))
     }
     else clearResult()
   })
