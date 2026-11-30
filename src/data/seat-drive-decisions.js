@@ -2,6 +2,18 @@
 // interior measurements or equipment from the exterior illustrations.
 export const seatDriveDecisions = [
   {
+    slug: 'rav4-50-x-gas-ff-vs-4wd-used', car: 'rav4', generation: 0,
+    image: '/images/cars/rav4/axah54-2019-hybrid-g.webp',
+    title: 'RAV4 50系XガソリンFFと4WD｜2019年型の駆動・燃費と中古車確認',
+    description: '2019年RAV4 Xの2.0Lガソリン・5人乗りをFFとダイナミックトルクコントロール4WDで固定。個別諸元の重量・WLTC、車庫と冬道、購入総額を比較。',
+    left: '2019-10120928', right: '2019-10120927',
+    lead: '2019年RAV4 Xの中古車では、同じ顔でもFFと4WDが混在します。AdventureやG Z packageのダイナミックトルクベクタリングAWD、ハイブリッドのE-Fourとは装置が違います。',
+    answer: '2019年4月のX・2.0Lガソリン・5人乗り同士では、FFが1,500kg・WLTC 15.8km/L、4WDが1,570kg・15.2km/L。両車の全長4,600mm×全幅1,855mm×全高1,685mm、最小回転半径5.5mは一致します。価格や雪道の安全性はこの公表差だけでは決められません。',
+    situation: '自宅や通勤先で雪が残る坂、雨の日の路面、除雪状況を記録し、同じ冬タイヤを前提に試乗します。4WDという文字だけで制動距離を短くできるとは考えません。車庫の幅・隣車のドア・後部ゲートは実車で確認します。',
+    check: '車検証ではFFの6BA-MXAA52と4WDの6BA-MXAA54を照合します。ただしMXAA54にはG Z packageやAdventureもあるため型式だけでXと断定せず、注文書の正式グレードとAWD装置を確かめます。掲載画像はHYBRID Gの制作物でガソリンXの純正外観ではありません。中古車のタイヤ、整備、保証、用品を加え、3年・5年の見積総額を比べます。',
+    related: '/rav4-50-vs-60.html', relatedLabel: '50系と60系の違いを確認',
+  },
+  {
     slug: 'noah-90-hybrid-sg-seven-eight-seats', car: 'noah', generation: 3,
     image: '/images/cars/noah/gen4-2022-front.webp',
     title: 'ノア90系ハイブリッドS-Gの7人乗り・8人乗り｜座席の選び方',
