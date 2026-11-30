@@ -10,6 +10,7 @@ on:
       - codex/phase4-growth-20261130
       - codex/phase5-growth-20261130
       - codex/phase6-operations-20261130
+      - codex/phase6-integrated-20261130
   workflow_dispatch:
 permissions:
   contents: read
