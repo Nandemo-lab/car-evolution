@@ -10,12 +10,13 @@
   --cv-secondary: #b7b9b6;
   --cv-line: #343638;
   --cv-gold: #d6bd83;
-  --cv-radius: 6px;
+  --cv-radius: 4px;
   --cv-font: "Zen Kaku Gothic New CV", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   font-family: var(--cv-font);
   background: var(--cv-paper);
   color: var(--cv-ink);
 }
+
 body { background: var(--cv-paper); color: var(--cv-ink); font-family: var(--cv-font); font-weight: 400; font-synthesis: none; }
 button, input, select, textarea { font-family: var(--cv-font); }
 main { overflow-wrap: anywhere; }
@@ -170,4 +171,131 @@ main a:focus-visible, main button:focus-visible, main input:focus-visible, main 
   .year-finder button { grid-column: 1 / -1; }
   .guide-hero h1, .spacia-code-guide .guide-hero h1 { font-size: clamp(26px, 7vw, 32px); }
   .comparison-hero h1 { font-size: clamp(26px, 7vw, 32px); }
+}
+
+/* Isolated detail study: keep the production structure, imagery and controls.
+   Emphasis follows the user's task rather than repeating a card treatment. */
+main { overflow-wrap: break-word; }
+main :is(p, li, dd, figcaption) { letter-spacing: .02em; }
+main :is(h1, h2, h3, h4) { font-weight: 500; line-height: 1.38; }
+
+/* Home: a heading and its count are one thought; the form is the next action. */
+.home-hero { padding-bottom: 30px; }
+.home-hero-evolution-head { font-family: var(--cv-font); letter-spacing: .05em; }
+.home-hero-evolution-caption strong { font-weight: 500; }
+.all-cars { padding-left: 20px; padding-right: 20px; }
+.all-cars-header {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline; column-gap: 12px; row-gap: 0;
+  margin-bottom: 0;
+}
+.all-cars-header .section-eyebrow { display: none; }
+.all-cars-heading { grid-column: 1; grid-row: 1; font-size: 24px; font-weight: 700; line-height: 1.35; }
+.all-cars-count { grid-column: 2; grid-row: 1; margin: 0; font-size: 13px; font-weight: 400; color: var(--cv-secondary); opacity: 1; white-space: nowrap; }
+.all-cars-intro { grid-column: 1 / -1; grid-row: 2; margin-top: 8px; font-size: 15px; line-height: 1.7; }
+.model-finder { margin-top: 22px; padding: 0 0 0; border-top: 0; }
+.model-finder > label { margin-bottom: 7px; font-size: 17px; font-weight: 500; }
+.model-finder input { min-height: 46px; padding: 8px 13px; border-color: #494c4e; background: #1a1c1e; }
+.model-finder input::placeholder { color: #a9aaa8; }
+.model-finder button { min-height: 46px; min-width: 66px; padding: 8px 12px; border-radius: 4px; font-size: 15px; font-weight: 700; }
+.model-finder .model-finder-help { margin-top: 7px; font-size: 12px; line-height: 1.6; }
+.year-finder { margin: 27px 0 0; padding: 0; border-top: 0; }
+.year-finder-heading h3 { font-size: 18px; font-weight: 500; }
+.year-finder-heading > p:last-child { margin-top: 5px; font-size: 13px; line-height: 1.6; }
+.year-finder form { margin-top: 12px; gap: 9px; }
+.year-finder label { font-size: 13px; font-weight: 400; }
+.year-finder select { min-height: 46px; border-color: #494c4e; background-color: #1a1c1e; font-size: 15px; }
+.year-finder button {
+  justify-self: start; min-height: 44px; width: auto; padding: 0 2px;
+  border: 0; border-radius: 0; color: var(--cv-gold); background: transparent;
+  font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px;
+}
+.year-finder button:hover, .year-finder button:focus-visible { background: transparent; color: #f0d79f; }
+.year-finder-result { margin-top: 3px; }
+.year-finder-result > p { font-size: 12px; line-height: 1.6; }
+.model-directory-wrap { margin: 28px 0 24px; border: 0; }
+.model-directory-wrap summary { min-height: 44px; display: flex; align-items: center; padding: 0; font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+.maker-filter { margin-bottom: 25px; padding: 0; border: 0; }
+.maker-filter > span { font-size: 14px; }
+.maker-filter > div { gap: 10px; }
+.maker-filter button { min-height: 44px; padding: 0 3px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font: 500 13px/1 var(--cv-font); }
+.maker-filter button[aria-pressed="true"] { border-color: var(--cv-gold); background: none; color: var(--cv-ink); }
+.maker-filter > p { font-size: 12px; }
+
+/* Vehicle history: the selected era is clear without another badge or frame. */
+.timeline-heading strong { font-size: 19px; font-weight: 500; }
+.timeline-current { padding: 0; border: 0; background: none; font-size: 12px; }
+.timeline-item { border-radius: 4px; }
+.timeline-item[aria-current="true"] { border-color: var(--cv-gold); }
+.page-share { border-bottom: 0; }
+.page-share button { min-height: 44px; border-radius: 4px; }
+.vehicle-decision .comparison-cta { border: 0; padding: 16px 0; }
+.vehicle-decision details { border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; }
+.vehicle-decision details a { border: 0; border-radius: 0; padding-left: 0; padding-right: 0; color: var(--cv-gold); }
+
+/* Comparison: retain equal image widths; let copy and spacing do the work. */
+.comparison-eyebrow { font-family: var(--cv-font); }
+.comparison-hero h1 { font-weight: 700; }
+.comparison-intro, .comparison-reading article p, .comparison-card-note, .lc-lead { font-size: 15px; line-height: 1.75; }
+.comparison-hero .comparison-actions button { border-radius: 4px; }
+.comparison-grid { gap: 10px; }
+.comparison-card { border-radius: 4px; }
+.comparison-card-copy { padding: 11px 5px 15px; }
+.comparison-card-name { font-size: 17px; font-weight: 500; }
+.comparison-answer, .comparison-decision, .comparison-specs, .comparison-sources { padding-top: 34px; padding-bottom: 34px; }
+.comparison-reading h2, .comparison-focus h2, .comparison-next h2, .comparison-answer h2, .comparison-decision h2, .comparison-specs h2, .comparison-sources h2 { font-weight: 500; }
+.comparison-decision article, .comparison-spec-list article, .verification-flow li, .comparison-focus figure { border: 0; padding-top: 12px; padding-bottom: 17px; }
+.comparison-decision article + article, .comparison-spec-list article + article, .verification-flow li + li { border-top: 1px solid var(--cv-line); }
+.comparison-next-grid a, .comparison-next-grid > div { border: 0; }
+.comparison-next-grid a + a { border-top: 1px solid var(--cv-line); }
+.lc-section h2 { font-weight: 500; }
+.lc-answer strong { font-weight: 500; }
+.lc-car { border-bottom: 0; }
+.lc-car-copy { padding-left: 0; padding-right: 0; }
+.lc-image-cue { border-top: 0; }
+.lc-quick-facts article, .lc-grid article { border: 0; }
+.lc-quick-facts article + article, .lc-grid article + article { border-top: 1px solid var(--cv-line); }
+.lc-related-card { border: 0; }
+.lc-related-card + .lc-related-card { border-top: 1px solid var(--cv-line); }
+
+/* Facelift pages: photographs lead, the answer is a paragraph, not a frame. */
+.facelift-answer { gap: 8px; margin-bottom: 40px; padding-top: 0; padding-bottom: 0; border: 0; }
+.facelift-answer strong { font-size: clamp(18px, 2.9vw, 24px); font-weight: 500; line-height: 1.5; }
+.facelift-answer span { font-size: 15px; font-weight: 400; line-height: 1.75; }
+.facelift-compare { padding-bottom: 44px; }
+.facelift-compare h2, .facelift-timeline h2, .facelift-checklist h2 { font-size: clamp(22px, 3.5vw, 28px); font-weight: 500; }
+.facelift-card { border: 0; border-radius: 4px; background: none; }
+.facelift-card-copy { padding: 13px 3px 18px; }
+.facelift-card-label { color: var(--cv-secondary); font-family: var(--cv-font); font-size: 12px; letter-spacing: .02em; }
+.facelift-card h2 { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.facelift-card-copy > p:not(.facelift-card-label) { font-size: 15px; font-weight: 400; line-height: 1.75; }
+.facelift-card ul { margin-top: 12px; border: 0; }
+.facelift-card li { padding: 8px 0; border: 0; font-size: 14px; font-weight: 400; line-height: 1.7; }
+.facelift-card li::before { content: none; }
+
+/* Editorial guides: avoid a coloured callout inside every section. */
+.guide-hero h1, .spacia-code-guide .guide-hero h1 { font-weight: 700; }
+.guide-hero p, .guide-answer p, .sibling-guide article p, .sibling-guide section > p, .steps { font-size: 15px; line-height: 1.75; }
+.guide-answer { border: 0; padding: 0; }
+.guide-answer h2 { color: var(--cv-ink); font-size: 18px; font-weight: 500; letter-spacing: .02em; }
+.sibling-guide section > h2 { font-weight: 500; }
+.sibling-grid article { border: 0; padding: 14px 0; }
+.sibling-grid article + article { border-top: 1px solid var(--cv-line); }
+.guide-actions a { border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: var(--cv-gold); font-weight: 500; padding: 10px 0; }
+
+@media (max-width: 699px) {
+  .home-hero { padding-left: 18px; padding-right: 18px; }
+  .all-cars { padding-left: 18px; padding-right: 18px; padding-top: 18px; }
+  .all-cars-header { margin-bottom: 0; }
+  .model-finder { margin-top: 18px; padding: 0; }
+  .model-finder > div:first-of-type { gap: 8px; }
+  .year-finder { margin-top: 28px; padding: 0; }
+  .year-finder form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .year-finder button { grid-column: 1 / -1; }
+  .facelift-answer { margin-bottom: 36px; padding-top: 0; padding-bottom: 0; }
+  .facelift-answer strong { font-size: 18px; }
+  .facelift-compare h2 { font-size: 22px; }
+  .facelift-card-copy { padding: 10px 2px 16px; }
+  .facelift-card h2 { font-size: 17px; }
+  .guide-hero h1, .spacia-code-guide .guide-hero h1 { font-size: clamp(28px, 7vw, 32px); }
 }
