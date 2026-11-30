@@ -113,6 +113,12 @@ export default {
   ],
   "links": [
     {
+      "title": "50系XのFF・4WDを購入候補で比べる",
+      "text": "50系ガソリンXの型式と駆動を固定し、同じ2019年諸元で中古車を確認。",
+      "href": "/rav4-50-x-gas-ff-vs-4wd-used.html",
+      "image": "/images/cars/rav4/axah54-2019-hybrid-g.webp"
+    },
+    {
       "title": "ハリアー60系・80系の違い",
       "text": "都市型SUVの車幅と使い方も比べる。",
       "href": "/harrier-60-vs-80.html",

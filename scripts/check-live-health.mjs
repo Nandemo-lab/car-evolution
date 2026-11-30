@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { writeFile } from 'node:fs/promises'
 import { canonicalLinks, inspectSitemap } from './site-integrity.mjs'
 
 const fixedPaths = ['/', '/cars/voxy.html']
@@ -10,6 +11,30 @@ export function dailySample(paths, date = new Date()) {
   const day = Math.floor(date.getTime() / 86400000)
   // Spread the samples across the sitemap, shifting each day without randomness.
   return [...new Set([0, 1, 2, 3].map(slot => candidates[(day + Math.floor(slot * candidates.length / 4)) % candidates.length]))]
+}
+
+export function healthIncidentBody(report, runUrl) {
+  const errors = Array.isArray(report?.errors) ? report.errors : []
+  const details = errors.slice(0, 8).map(error => `- ${String(error).replace(/[\r\n`]/g, ' ').slice(0, 240)}`)
+  const categories = new Set(errors.map(error => {
+    if (error.includes('/sitemap.xml: invalid sitemap')) return 'サイトマップの内容と公開済みURLを確認する'
+    if (/canonical missing|noindex/.test(error)) return '該当ページのcanonical・robots・配信ヘッダーを確認する'
+    if (/HTTP \d{3}/.test(error)) return '該当URLのHTTP応答と直近の配信差分を確認する'
+    return '接続・DNS・配信サービスの状態を確認する'
+  }))
+  return [
+    '公開HTMLとサイトマップの読み取り検査で障害を検出しました。広告・計測リンクは開いていません。',
+    `実行記録: ${runUrl}`,
+    '',
+    '検出箇所:',
+    ...(details.length ? details : ['- 詳細レポートを取得できませんでした。実行ログを確認してください。']),
+    '',
+    '原因の切り分け:',
+    ...[...categories].map(item => `- ${item}`),
+    '',
+    '復旧確認: 原因への対応後、同じURLとサイトマップを再検査してください。正常時の次回実行でこのIssueを閉じます。公開版の切り戻しやDNS操作は承認済み手順に従ってください。',
+    'このIssueが開いている間は同じ障害通知を重複作成しません。',
+  ].join('\n')
 }
 
 export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvista.jp', date = new Date()) {
@@ -52,5 +77,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (attempt < 2) await new Promise(done => setTimeout(done, 3000))
   }
   console.log(JSON.stringify(result))
+  if (process.env.HEALTH_REPORT_PATH) await writeFile(process.env.HEALTH_REPORT_PATH, JSON.stringify(result))
   if (result.errors.length) process.exitCode = 1
 }

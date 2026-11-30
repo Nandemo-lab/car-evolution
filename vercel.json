@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "node scripts/ignore-vercel-preview.mjs",
   "headers": [
     {
       "source": "/(.*)",
