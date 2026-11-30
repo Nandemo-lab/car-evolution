@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { affiliateDestinations, pendingValuationPages, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+import { affiliateDestinations, isAuthenticA8Creative, pendingValuationPages, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+import { referralClickDetails } from '../src/referral-events.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {
   assert.equal(vehicleDecisionHtml(), '')
@@ -74,4 +75,32 @@ test('only selected replacement pages can show the approved valuation creative',
   assert.match(voxy, /\/voxy-80-used-check\.html#replacement-cost-heading/)
   assert.equal((voxy.match(/px\.a8\.net/g) ?? []).length, 1) // the approved creative is unchanged
   assert.doesNotMatch(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/noah.html' }), /voxy-80-used-check/)
+})
+
+test('A8 creative must keep its supplied link and impression pixel together', () => {
+  assert.ok(isAuthenticA8Creative(affiliateDestinations.valuation.creativeHtml))
+  const exact = affiliateDestinations.valuation.creativeHtml
+  for (const tampered of [
+    exact.replace('https://px.a8.net/', 'https://example.test/'),
+    exact.replace('https://www19.a8.net/', 'https://example.test/'),
+    exact.replace('4BGVY4+36WOJ6+32YG+HYFLU" alt', 'OTHER" alt'),
+    exact + '<a href="https://example.test/">extra ad</a>',
+    exact.replace('src="https://www19.a8.net/0.gif', 'src="javascript:alert(1)'),
+  ]) {
+    assert.equal(isAuthenticA8Creative(tampered), false)
+    const html = vehicleDecisionHtml({ valuation: { ...affiliateDestinations.valuation, creativeHtml: tampered } }, { pagePath: '/cars/noah.html' })
+    assert.equal(html, '')
+  }
+})
+
+test('referral event only measures a clicked ad anchor and keeps approved dimensions', () => {
+  const anchor = { closest: () => anchor }
+  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision' }, contains: item => item === anchor }
+  assert.deepEqual(referralClickDetails(wrapper, anchor, '/cars/noah.html'), {
+    name: 'click_vehicle_valuation', parameters: { partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision' },
+  })
+  assert.equal(referralClickDetails(wrapper, { closest: () => null }, '/cars/noah.html'), null)
+  assert.equal(referralClickDetails(wrapper, { closest: () => ({}) }, '/cars/noah.html'), null)
+  assert.equal(referralClickDetails(wrapper, anchor, '/cars/noah.html?email=abc'), null)
+  assert.equal(referralClickDetails({ ...wrapper, dataset: { ...wrapper.dataset, partner: 'a8 bad' } }, anchor, '/cars/noah.html'), null)
 })

@@ -1,6 +1,7 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { dirname, join, normalize } from 'node:path'
+import { join } from 'node:path'
+import { canonicalLinks, inspectSitemap, pathForLocalLink } from './site-integrity.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -8,10 +9,11 @@ const origin = 'https://carvista.jp'
 const live = process.argv.includes('--live')
 
 const sitemapXml = await readFile(join(dist, 'sitemap.xml'), 'utf8')
-const sitemapUrls = [...sitemapXml.matchAll(/<loc>(https:\/\/carvista\.jp(?:\/[^<]*)?)<\/loc>/g)].map(match => match[1])
-const sitemapPaths = new Set(sitemapUrls.map(url => new URL(url).pathname))
+const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1])
+const sitemapIntegrity = inspectSitemap(sitemapXml, origin)
+const sitemapPaths = sitemapIntegrity.paths
 const trustPaths = new Set(['/about.html', '/contact.html', '/editorial-policy.html', '/privacy.html'])
-const failures = []
+const failures = [...sitemapIntegrity.failures]
 const warnings = []
 const pages = []
 
@@ -23,12 +25,6 @@ const getHtml = async pathname => {
   return response.text()
 }
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(match => [match[1], match[2] ?? match[3] ?? '']))
-const stripHash = value => value.split('#')[0].split('?')[0]
-const normalizePath = (from, value) => {
-  if (value.startsWith('/')) return stripHash(value)
-  const base = dirname(from === '/' ? '/index.html' : from)
-  return `/${normalize(join(base, stripHash(value))).replaceAll('\\', '/').replace(/^\/+/, '')}`
-}
 const exists = async path => {
   try { await access(path); return true } catch { return false }
 }
@@ -47,15 +43,18 @@ const invalidDisplayPattern = /\bundefined\b|\bnull\b|\bNaN\b|\[object Object\]|
 
 const htmlByPath = new Map()
 for (const url of sitemapUrls) {
-  const pathname = new URL(url).pathname
+  let parsed
+  try { parsed = new URL(url) } catch { continue }
+  if (parsed.origin !== origin || !sitemapPaths.has(parsed.pathname)) continue
+  const pathname = parsed.pathname
   const html = await getHtml(pathname)
   htmlByPath.set(pathname, html)
 }
 
 for (const [pathname, html] of htmlByPath) {
   const expectedCanonical = `${origin}${pathname}`
-  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] ?? html.match(/<link\s+href="([^"]+)"\s+rel="canonical"/i)?.[1]
-  if (canonical !== expectedCanonical) failures.push({ type: 'canonical', page: pathname, expected: expectedCanonical, actual: canonical })
+  const canonicals = canonicalLinks(html)
+  if (canonicals.length !== 1 || canonicals[0] !== expectedCanonical) failures.push({ type: 'canonical', page: pathname, expected: expectedCanonical, actual: canonicals })
   if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push({ type: 'h1-count', page: pathname, count: (html.match(/<h1\b/gi) || []).length })
   if (/<meta\s+name="robots"[^>]*noindex/i.test(html)) failures.push({ type: 'noindex', page: pathname })
   const renderedHtml = visibleHtml(html)
@@ -74,7 +73,9 @@ for (const [pathname, html] of htmlByPath) {
     if (!Object.hasOwn(image, 'alt')) failures.push({ type: 'alt-missing', page: pathname, src: image.src })
     if (/^(?:undefined|null)$/i.test(image.alt ?? '')) failures.push({ type: 'alt-invalid', page: pathname, src: image.src, alt: image.alt })
     if (image.src?.startsWith('/')) {
-      const imagePath = join(dist, image.src.replace(/^\//, ''))
+      const target = pathForLocalLink(pathname, image.src)
+      if (!target) { failures.push({ type: 'image-url-invalid', page: pathname, src: image.src }); continue }
+      const imagePath = join(dist, target.replace(/^\//, ''))
       if (!await exists(imagePath)) failures.push({ type: 'image-missing', page: pathname, src: image.src })
     }
   }
@@ -88,7 +89,8 @@ for (const [pathname, html] of htmlByPath) {
       if (!ids.has(href.slice(1))) failures.push({ type: 'anchor-missing', page: pathname, href })
       continue
     }
-    const target = normalizePath(pathname, href)
+    const target = pathForLocalLink(pathname, href)
+    if (!target) { failures.push({ type: 'internal-link-invalid', page: pathname, href }); continue }
     if (!sitemapPaths.has(target) && !['/favicon.ico', '/favicon.png', '/apple-touch-icon.png', '/site.webmanifest'].includes(target)) {
       failures.push({ type: 'internal-target-outside-sitemap', page: pathname, href, target })
     }

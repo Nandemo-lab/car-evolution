@@ -96,6 +96,21 @@ function guideBelongsToCar(guide, car) {
   return needles.some(needle => haystack.includes(needle))
 }
 
+// Resolve only unambiguous published names. An isolated model code or a
+// misspelling must never silently become the other car in a comparison.
+export function findNamedVehiclePair(cars, query) {
+  const terms = String(query).normalize('NFKC').trim().split(/\s+|[、,／/]+|\bvs\.?\b/i).map(normalizeModelQuery).filter(Boolean)
+    .filter(term => !['比較', 'と', '対', 'versus'].map(normalizeModelQuery).includes(term))
+  if (terms.length !== 2) return null
+  const resolved = terms.map(term => {
+    if (term.length < 2 || /\d/.test(term) && !/^[a-z]*\d+[a-z]*$/.test(term)) return null
+    const matching = cars.filter(car => [car.vehicleName, car.slug, ...(car.aliases || []), ...(japaneseNames[car.slug] || '').split(/\s+/)]
+      .some(name => name && normalizeModelQuery(name) === term))
+    return matching.length === 1 ? matching[0] : null
+  })
+  return resolved.every(Boolean) && resolved[0].slug !== resolved[1].slug ? resolved : null
+}
+
 export function findModels(cars, query) {
   const terms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
   if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
@@ -119,6 +134,22 @@ export function findModelDestinations(cars, query, limit = 8) {
       meta: is80 ? '購入候補2台の仕様・見積もりを確認' : '現行90系兄弟車の顔つきを比較',
       kind: '比較',
     }].slice(0, limit)
+  }
+  const pair = findNamedVehiclePair(cars, query)
+  if (pair) {
+    const [left, right] = pair
+    const comparison = {
+      href: `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: left.slug, rightCar: right.slug })}`,
+      label: `${left.vehicleName}と${right.vehicleName}の世代を選んで比較`,
+      meta: '画像・型式と確認済み仕様を同じ画面で見る',
+      kind: '任意比較',
+    }
+    const sharedGuide = (left.guides || []).find(guide => guide.href?.startsWith('/') &&
+      (right.guides || []).some(other => other.href === guide.href))
+    return [
+      ...(sharedGuide ? [{ href: sharedGuide.href, label: sharedGuide.label || sharedGuide.title, meta: sharedGuide.description || '車種間の比較記事', kind: '比較' }] : []),
+      comparison,
+    ].slice(0, limit)
   }
   const matches = findModels(cars, query)
   // A model code or a numbered generation identifies a particular vehicle.

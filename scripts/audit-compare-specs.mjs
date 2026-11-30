@@ -1,0 +1,50 @@
+import { readdir } from 'node:fs/promises'
+import { compareSelection } from '../src/compare-selection.js'
+
+// The UI may omit an unverified field. A populated field must describe one
+// explicit catalog grade, not a whole generation or a mix of specifications.
+export function validateExactSpec(spec, generation, label) {
+  const errors = []
+  const report = message => errors.push(`${label}: ${message}`)
+  if (!/^\d{4}年\d{1,2}月\s+\S/.test(spec.grade ?? '')) report('catalog month and grade missing')
+  if (!/^[A-Z0-9]+-[A-Z0-9]+$/.test(spec.code ?? '')) report('exact type code missing')
+  const bareCode = (spec.code ?? '').split('-').at(-1)
+  if (bareCode && !generation.code?.includes(bareCode)) report('type code differs from generation')
+  const gradeYear = Number((spec.grade ?? '').match(/^\d{4}/)?.[0])
+  if (Number.isFinite(gradeYear) && Number(generation.startYear) > gradeYear) report('grade predates generation')
+  for (const [key, min, max] of [
+    ['length', 2500, 6000], ['width', 1200, 2300], ['height', 1000, 2600],
+    ['wheelbase', 1800, 4000], ['turningRadius', 3, 9], ['seats', 2, 11],
+  ]) {
+    if (spec[key] !== undefined && (typeof spec[key] !== 'number' || !Number.isFinite(spec[key]) || spec[key] < min || spec[key] > max)) report(`${key} out of range`)
+  }
+  if (!['length', 'width', 'height', 'seats'].some(key => Number.isFinite(spec[key]))) report('no verified comparable dimensions or capacity')
+  for (const key of ['source', 'doorSource']) {
+    if (key === 'doorSource' && spec.slidingDoors === undefined) continue
+    if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
+    let url
+    try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
+    if (url.protocol !== 'https:' || !/^(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+  }
+  if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')
+  return errors
+}
+
+if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {
+  const files = (await readdir(new URL('../src/cars/', import.meta.url))).filter(name => name.endsWith('.js'))
+  const cars = await Promise.all(files.map(async name => ({ ...(await import(`../src/cars/${name}`)).default, slug: name.slice(0, -3) })))
+  const generations = cars.flatMap(car => car.generations.map((generation, index) => ({ car, generation, index })))
+  const sentinel = generations[0]
+  const errors = []
+  let verified = 0
+  for (const selection of generations) {
+    const other = selection === sentinel ? generations[1] : sentinel
+    const item = compareSelection(selection, other)?.[0]
+    if (!item) { errors.push(`${selection.car.slug}:${selection.index}: comparison unavailable`); continue }
+    if (!item.spec) continue
+    verified++
+    errors.push(...validateExactSpec(item.spec, selection.generation, `${selection.car.slug}:${selection.index}`))
+  }
+  console.log(JSON.stringify({ generationCount: generations.length, exactSpecs: verified, errors }, null, 2))
+  if (errors.length) process.exitCode = 1
+}

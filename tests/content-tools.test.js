@@ -27,12 +27,14 @@ test('ユーザー入力をHTMLとして扱わない', () => {
 })
 const cars = await Promise.all(readdirSync(new URL('../src/cars/',import.meta.url)).filter(p=>p.endsWith('.js')).map(async p=>({...((await import(`../src/cars/${p}`)).default),slug:p.replace('.js','')})))
 
-test('未完成の新規5車種は画像と公式資料を持つ隔離下書きで公開一覧に入らない', () => {
-  assert.equal(unpublishedVehicles.length, 5)
+test('未完成の新規18車種は画像と公式資料を持つ隔離下書きで公開一覧に入らない', () => {
+  assert.equal(unpublishedVehicles.length, 18)
   for (const draft of unpublishedVehicles) {
     assert.ok(draft.sources.length >= 2)
     assert.equal(draft.images.status, 'missing')
     assert.equal(draft.images.subjects.length, 2)
+    assert.equal(draft.images.plannedFiles.length, 2)
+    assert.ok(draft.images.plannedFiles.every((plan, index) => plan.referenceURL === draft.sources[index] && plan.distinguishingCues))
     assert.ok(existsSync(new URL(`../drafts/models/${draft.slug}.html`, import.meta.url)))
     assert.ok(!existsSync(new URL(`../src/cars/${draft.slug}.js`, import.meta.url)))
     assert.ok(!existsSync(new URL(`../cars/${draft.slug}.html`, import.meta.url)))
@@ -72,6 +74,38 @@ test('寸法と定員は公式資料で年式・グレードを固定した世�
   assert.deepEqual([harrier.spec.code, harrier.spec.length, harrier.spec.wheelbase, harrier.spec.seats], ['6BA-MXUA80', 4740, 2690, 5])
   assert.equal(rav4.spec.slidingDoors, undefined) // Unsupported details stay unknown.
   assert.equal(compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec, null)
+})
+
+test('兄弟車・ミニバン・SUVの追加諸元は指定世代と正式なグレードに限る', () => {
+  const expected = [
+    ['alphard', 1, 'DBA-ANH20W', 4865, 1840, 1900, 2950, 5.9, 7],
+    ['alphard', 2, 'DBA-AGH30W', 4950, 1850, 1935, 3000, 5.8, 7],
+    ['vellfire', 0, 'DBA-ANH20W', 4885, 1840, 1900, 2950, 5.9, 7],
+    ['vellfire', 1, 'DBA-AGH30W', 4935, 1850, 1880, 3000, 5.8, 7],
+    ['noah', 1, 'DBA-ZRR70G', 4595, 1695, 1850, 2825, 5.5, 8],
+    ['corolla-cross', 0, '6AA-ZVG13', 4455, 1825, 1620, 2640, 5.2, 5],
+    ['noah', 2, 'DBA-ZRR80G', 4695, 1695, 1825, 2850, 5.5, 8],
+    ['noah', 3, '6BA-MZRA90W', 4695, 1730, 1895, 2850, 5.5, 7],
+    ['voxy', 1, 'DBA-ZRR70G', 4595, 1695, 1850, 2825, 5.5, 8],
+    ['voxy', 2, 'DBA-ZRR80G', 4695, 1695, 1825, 2850, 5.5, 7],
+    ['sienta', 0, 'UA-NCP81G', 4100, 1695, 1670, 2700, 5.2, 7],
+    ['sienta', 1, 'DBA-NSP170G', 4235, 1695, 1675, 2750, 5.2, 7],
+    ['alphard', 3, '3BA-AGH40W', 4995, 1850, 1935, 3000, 5.9, 7],
+    ['vellfire', 2, '5BA-TAHA40W', 4995, 1850, 1945, 3000, 5.9, 7],
+  ]
+  for (const [slug, index, ...values] of expected) {
+    const car = cars.find(item => item.slug === slug)
+    const selection = { car, generation: car.generations[index], index }
+    const other = { car: cars.find(item => item.slug === 'voxy'), generation: cars.find(item => item.slug === 'voxy').generations[3], index: 3 }
+    const spec = compareSelection(selection, other)[0].spec
+    assert.deepEqual([spec.code, spec.length, spec.width, spec.height, spec.wheelbase, spec.turningRadius, spec.seats], values)
+    assert.match(spec.grade, /20\d\d年\d{1,2}月/)
+    assert.match(spec.source, /^https:\/\/toyota\.jp\/ucar\/catalog\//)
+    assert.equal(spec.slidingDoors, undefined)
+  }
+  const alphard = cars.find(item => item.slug === 'alphard')
+  const voxy = cars.find(item => item.slug === 'voxy')
+  assert.equal(compareSelection({ car: alphard, generation: alphard.generations[0] }, { car: voxy, generation: voxy.generations[0] })[0].spec, null)
 })
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
@@ -493,10 +527,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開候補156 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補172 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,156)
+  assert.equal(urls.length,172)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -597,7 +631,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,156)
+  assert.equal(urls.length,172)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')

@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
+
+const generation = { code: 'MZRA90W / ZWR90W', startYear: '2022' }
+const spec = {
+  grade: '2022年1月 S-G ガソリン 2WD・7人乗り', code: '6BA-MZRA90W',
+  length: 4695, width: 1730, height: 1895, seats: 7,
+  source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141626/',
+}
+
+test('exact catalog specification accepts verified optional fields', () => {
+  assert.deepEqual(validateExactSpec(spec, generation, 'voxy:3'), [])
+})
+
+test('incorrect type and unverified sliding door are rejected', () => {
+  const errors = validateExactSpec({ ...spec, code: '6BA-MXUA80', slidingDoors: true }, generation, 'voxy:3')
+  assert.ok(errors.some(error => error.includes('type code differs')))
+  assert.ok(errors.some(error => error.includes('sliding-door source missing')))
+})
+
+test('third-party source and impossible dimensions are rejected', () => {
+  const errors = validateExactSpec({ ...spec, length: 46950, source: 'https://example.com/specs' }, generation, 'voxy:3')
+  assert.ok(errors.some(error => error.includes('length out of range')))
+  assert.ok(errors.some(error => error.includes('official HTTPS')))
+})

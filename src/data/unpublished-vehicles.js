@@ -1,13 +1,15 @@
 // Editorial staging only. These entries are deliberately outside src/cars and
 // cars/: neither the home catalogue nor the sitemap can publish them.
 // Generate review-only HTML with scripts/render-unpublished-vehicles.mjs.
+import { nextUnpublishedVehicles } from './unpublished-candidates.js'
+
 const imageBrief = (model, left, right, codeLeft, codeRight) => ({
   status: 'missing', count: 2, format: '1600×900, 16:9, front-right three-quarter, identical camera/lens/lighting/scale',
   subjects: [left, right],
   instruction: `${model}の${left}（${codeLeft}）と${right}（${codeRight}）を別々の比較用画像として制作。国内仕様の標準グレード・2WD・同一カラーを公式資料で特定し、同じ左前方3/4視点、車体占有率と床面を統一。ナンバー・ロゴ・余分な部品を追加しない。前後期やグレード専用パーツを世代差として混ぜない。画像は実車写真・仕様証明ではない旨を掲載する。制作後にメーカー写真と車体、灯火、グリル、ドア形状を一枚ずつ人手照合。`,
 })
 
-export const unpublishedVehicles = [
+const firstFiveUnpublishedVehicles = [
   {
     slug: 'fit', name: 'フィット', maker: 'Honda', category: 'コンパクト',
     uniqueQuestion: '2013年型と2020年型は顔と視界がどう違うか。標準車とCROSSTARを混ぜずに確認する。',
@@ -15,7 +17,7 @@ export const unpublishedVehicles = [
       { label: '3代目', period: '2013年9月〜2020年1月', exampleCode: 'GK3（ガソリンFF代表）', appearance: '鋭いヘッドライトとウェッジ状の側面。2017年改良前後も区別する。' },
       { label: '4代目', period: '2020年2月〜', exampleCode: 'GR1（ガソリンFF代表）／GR3（e:HEV FF代表）', appearance: '丸みのある前面と視界を意識した前柱。HOMEとCROSSTARの外装を混ぜない。' },
     ],
-    sources: ['https://www.honda.co.jp/auto-archive/fit/', 'https://www.honda.co.jp/Fit/webcatalog/type/new_old_compare/', 'https://www.honda.co.jp/factbook/auto/fit/202002/P32.pdf'],
+    sources: ['https://global.honda/jp/news/2013/4130905-fit.html', 'https://global.honda/jp/news/2020/4200213-fit.html', 'https://www.honda.co.jp/factbook/auto/fit/202002/P32.pdf'],
     images: imageBrief('フィット', '2013年発売時の3代目13G・F FF', '2020年発売時の4代目HOMEガソリンFF', 'GK3', 'GR1'),
   },
   {
@@ -35,7 +37,7 @@ export const unpublishedVehicles = [
       { label: '初代', period: '2013年〜2019年3月', exampleCode: 'B21W（代表）', appearance: '標準車のグリル・ヘッドライトを確認。ハイウェイスターは別の前面。' },
       { label: '2代目', period: '2019年3月〜', exampleCode: 'B43W（標準車FF代表）', appearance: '標準Xとハイウェイスターのバンパー・グリルを同列に置かない。' },
     ],
-    sources: ['https://global.nissannews.com/ja-JP/releases/190328-00-j', 'https://www2.nissan.co.jp/INFO/E_NOTE/DAYZ/index.html', 'https://www.nissan.co.jp/RECALL/DATA/info230512.html'],
+    sources: ['https://global.nissannews.com/ja-JP/releases/130606-01-j', 'https://global.nissannews.com/ja-JP/releases/190328-00-j', 'https://www.nissan.co.jp/RECALL/DATA/info230512.html'],
     images: imageBrief('デイズ', '2013年発売時初代X FF', '2019年発売時2代目X FF', 'B21W', 'B43W'),
   },
   {
@@ -45,7 +47,7 @@ export const unpublishedVehicles = [
       { label: '2017年型', period: '2017年1月〜2023年', exampleCode: 'ZC83S（ガソリンFF代表）', appearance: '標準車XGのフェイスを固定し、SPORTの専用バンパーを比較に混ぜない。' },
       { label: '2023年型', period: '2023年12月〜', exampleCode: 'ZCEDS（HYBRID MZ FF代表）', appearance: 'ボディを包むラウンド形状と新しい前面。旧型RSを比較対象にしない。' },
     ],
-    sources: ['https://www.suzuki.co.jp/suzuki_digital_library/1_auto/swift.html', 'https://www.suzuki.co.jp/release/a/2023/1206/', 'https://www.suzuki.co.jp/car/swift/detail/pdf/detail.pdf'],
+    sources: ['https://www.suzuki.co.jp/release/a/2016/1227/', 'https://www.suzuki.co.jp/release/a/2023/1206/', 'https://www.suzuki.co.jp/car/swift/detail/pdf/detail.pdf'],
     images: imageBrief('スイフト', '2017年発売時標準XG FF', '2023年発売時HYBRID MZ FF', 'ZC83S', 'ZCEDS'),
   },
   {
@@ -59,3 +61,38 @@ export const unpublishedVehicles = [
     images: imageBrief('C-HR', '2016年発売時GハイブリッドFF', '2019年改良後GハイブリッドFF', 'ZYX10', 'ZYX11（要年次照合）'),
   },
 ]
+
+// The original 16-image production handoff in drafts/image-prompts/five-models.md
+// remains authoritative. These file plans connect each queued image to the
+// corresponding launch release without claiming an unverified grade or color.
+const queuedWithImagePlans = firstFiveUnpublishedVehicles.map(item => ({
+  ...item,
+  images: {
+    ...item.images,
+    plannedFiles: item.generations.map((generation, index) => ({
+      filename: `${item.slug}-${index + 1}-draft.webp`,
+      subject: item.images.subjects[index],
+      generationOrPhase: generation.label,
+      referenceYear: generation.period.match(/\d{4}/)?.[0] ?? '未確認',
+      referenceCode: generation.exampleCode,
+      grade: '公式の発売時写真でグレード照合待ち',
+      bodyColor: '両段階で公式設定を照合してから固定',
+      distinguishingCues: generation.appearance,
+      referenceURL: item.sources[index],
+      capture: '前方斜め3/4。2台を同じ画角、車体占有率、床面、光で制作。',
+      review: '公式写真と灯火・グリル・側面・年次・グレードを照合。制作画像を実車仕様の証拠にしない。',
+    })),
+  },
+}))
+
+export const unpublishedVehicles = [...queuedWithImagePlans, ...nextUnpublishedVehicles]
+
+// Editorial search only. The live search deliberately imports src/cars instead.
+export function findUnpublishedCandidates(query) {
+  const terms = String(query || '').normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean)
+  if (!terms.length) return []
+  return unpublishedVehicles.filter(item => {
+    const haystack = [item.name, item.slug, item.maker, item.category, ...item.generations.flatMap(stage => [stage.label, stage.exampleCode])].join(' ').normalize('NFKC').toLowerCase()
+    return terms.every(term => haystack.includes(term))
+  })
+}
