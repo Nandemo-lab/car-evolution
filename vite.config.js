@@ -14,6 +14,8 @@ import { generationComparisonHtml } from './src/generation-comparison-html.js'
 import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './src/facelift-detail-tools.js'
 import { voxy80Enhancement } from './src/facelift-enhancements.js'
 import { vehicleDecisionHtml } from './src/affiliate.js'
+import { historyGuides } from './src/data/history-guide-data.js'
+import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -567,6 +569,69 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'trade-in-vs-separate-sale.html': {
+    name: '下取りと別売却の負担額比較',
+    title: `車の下取りと別売却を比較｜買い替えの実質負担額 | ${SITE_NAME}`,
+    description: '購入先の下取りと別の売却先、それぞれの購入額と手取り額から負担差を比較。値引き、契約、引き渡し条件をそろえるための手順も説明します。',
+    image: '/images/cars/voxy/gen4-2022.webp',
+    models: [{ name: 'ヴォクシー歴代', url: '/cars/voxy.html' }, { name: 'シエンタ歴代', url: '/cars/sienta.html' }],
+  },
+  'used-car-condition-checklist.html': {
+    name: '中古車の現車確認チェックリスト',
+    title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,
+    description: '中古車を見るときに初度登録、走行距離、修復歴、整備記録、保証、支払総額を同じ順番で確認。制作比較画像と現車の証拠を区別する一時的なチェックリストです。',
+    image: '/images/cars/n-box/gen3-2023.webp',
+    models: [{ name: 'N-BOX歴代', url: '/cars/n-box.html' }, { name: 'スペーシア歴代', url: '/cars/spacia.html' }],
+  },
+  'used-car-estimate-compare.html': {
+    name: '中古車の見積もり比較と支払総額の確認',
+    title: `中古車の見積もり比較｜支払総額・整備費・下取りの差額 | ${SITE_NAME}`,
+    description: '中古車2件の支払総額、別途整備費、下取り額を端末内で比較。保証、修復歴、走行距離と納車条件の確認方法も自動車公正取引協議会の表示ルールに沿って整理します。',
+    image: '/images/cars/noah/gen4-2022.webp',
+    models: [{ name: 'ノア歴代モデル', url: '/cars/noah.html' }, { name: 'ヴォクシー歴代モデル', url: '/cars/voxy.html' }],
+  },
+  "nbox-jf5-spacia-mk94-family-cargo.html": { name: "N-BOX JF5とスペーシア MK94S｜送迎と荷物の積み替え", title: "N-BOX JF5とスペーシア MK94S｜送迎と荷物の積み替え | CarVista", description: "ベビーカーを積んだまま買い物袋を置けるか、後席を子どもの位置に合わせて確かめたい家族向け。 N-BOX JF5とスペーシア MK94Sをメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/n-box/gen3-2023.webp", models: [{ name: "N-BOX JF5", url: "/cars/n-box.html" }, { name: "スペーシア MK94S", url: "/cars/spacia.html" }] },
+  "nbox-jf5-delicamini-ba-daytrip.html": { name: "N-BOX JF5とデリカミニ BA系｜日常送迎と週末の外遊び", title: "N-BOX JF5とデリカミニ BA系｜日常送迎と週末の外遊び | CarVista", description: "平日の狭い駐車枠を基準にするか、週末の大きな荷物と外装の好みを重視するかを整理。 N-BOX JF5とデリカミニ BA系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/n-box/gen3-2023.webp", models: [{ name: "N-BOX JF5", url: "/cars/n-box.html" }, { name: "デリカミニ BA系", url: "/cars/delica-mini.html" }] },
+  "spacia-mk94-wagonr-smile-parking.html": { name: "スペーシア MK94SとワゴンRスマイル 2024年改良｜立体駐車場と後席の乗降", title: "スペーシア MK94SとワゴンRスマイル 2024年改良｜立体駐車場と後席の乗降 | CarVista", description: "軽スライドドア車でも駐車場の高さ制限と隣接車との間隔は家庭ごとに異なる。 スペーシア MK94SとワゴンRスマイル 2024年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/spacia/gen3-2023.webp", models: [{ name: "スペーシア MK94S", url: "/cars/spacia.html" }, { name: "ワゴンRスマイル 2024年改良", url: "/cars/wagon-r-smile.html" }] },
+  "solio-ma37-freed-gt-sixth-seat.html": { name: "ソリオ MA37Sとフリード 2024年型｜5人家族と6人目の同乗", title: "ソリオ MA37Sとフリード 2024年型｜5人家族と6人目の同乗 | CarVista", description: "日常は5人でも祖父母を乗せる頻度で、二列の小型車と三列車の必要性が変わる。 ソリオ MA37Sとフリード 2024年型をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/solio/gen4-2020.webp", models: [{ name: "ソリオ MA37S", url: "/cars/solio.html" }, { name: "フリード 2024年型", url: "/cars/freed.html" }] },
+  "roomy-m900-freed-gt-family-door.html": { name: "ルーミー M900Aとフリード 2024年型｜子ども2人の乗降と三列目", title: "ルーミー M900Aとフリード 2024年型｜子ども2人の乗降と三列目 | CarVista", description: "送迎の動線だけなら両車に候補があり、帰省で増える同乗者が境界になる。 ルーミー M900Aとフリード 2024年型をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp", models: [{ name: "ルーミー M900A", url: "/cars/roomy.html" }, { name: "フリード 2024年型", url: "/cars/freed.html" }] },
+  "sienta10-serena-c28-baggage-third-row.html": { name: "シエンタ 10系とセレナ C28｜三列目を使う日の荷室", title: "シエンタ 10系とセレナ C28｜三列目を使う日の荷室 | CarVista", description: "三列目を起こした状態で旅行バッグとベビーカーを同時に積めるかを先に確かめる。 シエンタ 10系とセレナ C28をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/sienta/gen3-2022.webp", models: [{ name: "シエンタ 10系", url: "/cars/sienta.html" }, { name: "セレナ C28", url: "/cars/serena.html" }] },
+  "sienta10-stepwgn-rp6-narrow-garage.html": { name: "シエンタ 10系とステップワゴン RP6系｜狭い車庫と後席アクセス", title: "シエンタ 10系とステップワゴン RP6系｜狭い車庫と後席アクセス | CarVista", description: "二列目の子どもを乗せてから大人が後ろへ進む動線を、車庫幅と合わせて調べる。 シエンタ 10系とステップワゴン RP6系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/sienta/gen3-2022.webp", models: [{ name: "シエンタ 10系", url: "/cars/sienta.html" }, { name: "ステップワゴン RP6系", url: "/cars/stepwgn.html" }] },
+  "voxy90-alphard40-family-budget.html": { name: "ヴォクシー 90系とアルファード 40系｜送迎中心と後席快適性", title: "ヴォクシー 90系とアルファード 40系｜送迎中心と後席快適性 | CarVista", description: "ミニバンを比較するとき、後席の装備に使う予算が普段の乗車用途に見合うか分けて考える。 ヴォクシー 90系とアルファード 40系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/voxy/gen4-2022.webp", models: [{ name: "ヴォクシー 90系", url: "/cars/voxy.html" }, { name: "アルファード 40系", url: "/cars/alphard.html" }] },
+  "raize-a202-corollacross-family-parking.html": { name: "ライズ A202Aとカローラクロス 2023年改良｜街の車庫と週末の荷物", title: "ライズ A202Aとカローラクロス 2023年改良｜街の車庫と週末の荷物 | CarVista", description: "普段の狭い車庫を優先するか、週末に使う後席と荷室の余裕を優先するか決める。 ライズ A202Aとカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png", models: [{ name: "ライズ A202A", url: "/cars/raize.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "kicks-p15-corollacross-family-rear-seat.html": { name: "キックス P15とカローラクロス 2023年改良｜後席と電動パワートレーン", title: "キックス P15とカローラクロス 2023年改良｜後席と電動パワートレーン | CarVista", description: "2020年型キックスP15と2023年改良カローラクロスは、動力の仕組みと後席条件を分けて比較する。 キックス P15とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/kicks/kicks-p15-2020-studio-v1.webp", models: [{ name: "キックス P15", url: "/cars/kicks.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "vezel-rv-cx5-kf-stroller-cargo.html": { name: "ヴェゼル RV系とCX-5 KF系｜家族用SUVのベビーカー収納", title: "ヴェゼル RV系とCX-5 KF系｜家族用SUVのベビーカー収納 | CarVista", description: "SUVの外観が似ていても、ベビーカーの積み下ろし姿勢と後席の子どもの乗降は個別に確認する。 ヴェゼル RV系とCX-5 KF系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png", models: [{ name: "ヴェゼル RV系", url: "/cars/vezel.html" }, { name: "CX-5 KF系", url: "/cars/cx-5.html" }] },
+  "rav4-50-corollacross-family-garage.html": { name: "RAV4 50系とカローラクロス 2023年改良｜SUVの車庫幅と旅行荷物", title: "RAV4 50系とカローラクロス 2023年改良｜SUVの車庫幅と旅行荷物 | CarVista", description: "大きめのSUVが必要な日数と、毎日通る駐車場の制約を並べて判断する。 RAV4 50系とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/rav4/axah54-2019-hybrid-g.webp", models: [{ name: "RAV4 50系", url: "/cars/rav4.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "harrier80-corollacross-family-boarding.html": { name: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ", title: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ | CarVista", description: "上質な内装を重視する日と、子どもの毎日の乗降のしやすさを比べる。 ハリアー 80系とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/harrier/gen4-2020-mxua80.png", models: [{ name: "ハリアー 80系", url: "/cars/harrier.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "forester-sl-cx5-kf-winter-family.html": { name: "フォレスター SL系とCX-5 KF系｜雪道を想定した家族のSUV", title: "フォレスター SL系とCX-5 KF系｜雪道を想定した家族のSUV | CarVista", description: "冬の走行があるならSUVという車種名だけで安全を決めず、駆動方式と冬用タイヤを個体ごとに確認する。 フォレスター SL系とCX-5 KF系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/forester/forester-current-studio-v1.webp", models: [{ name: "フォレスター SL系", url: "/cars/forester.html" }, { name: "CX-5 KF系", url: "/cars/cx-5.html" }] },
+  "prius60-sienta10-commute-family.html": { name: "プリウス 60系とシエンタ 10系｜通勤と家族送迎の両立", title: "プリウス 60系とシエンタ 10系｜通勤と家族送迎の両立 | CarVista", description: "長距離通勤と子どもの乗降を一台で担うなら、燃費の印象とドア・座席の実用性を分けて比較する。 プリウス 60系とシエンタ 10系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/prius/gen5-2023-mxwh60.png", models: [{ name: "プリウス 60系", url: "/cars/prius.html" }, { name: "シエンタ 10系", url: "/cars/sienta.html" }] },
+  "tanto-la650-delicamini-b3-used-family.html": { name: "タント LA650系とデリカミニ B3系｜軽スライドドア中古車の乗降", title: "タント LA650系とデリカミニ B3系｜軽スライドドア中古車の乗降 | CarVista", description: "中古の軽を探すとき、スライドドア周辺の状態と年式ごとの装備を同時に確かめる。 タント LA650系とデリカミニ B3系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/tanto/gen4-2019-la650s.png", models: [{ name: "タント LA650系", url: "/cars/tanto.html" }, { name: "デリカミニ B3系", url: "/cars/delica-mini.html" }] },
+  "wagonrsmile-none-jg3-door-choice.html": { name: "ワゴンRスマイル 2024年改良とN-ONE JG3｜スライドドアとヒンジドア", title: "ワゴンRスマイル 2024年改良とN-ONE JG3｜スライドドアとヒンジドア | CarVista", description: "かわいい軽を選ぶときは見た目の好みと後席の開け方を別々の条件で判断する。 ワゴンRスマイル 2024年改良とN-ONE JG3をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/wagon-r-smile/mx91s-2024-hybrid-x-ff-v1.png", models: [{ name: "ワゴンRスマイル 2024年改良", url: "/cars/wagon-r-smile.html" }, { name: "N-ONE JG3", url: "/cars/n-one.html" }] },
+  "aqua-mxpk-corollacross-family-hybrid.html": { name: "アクア MXPK系とカローラクロス 2023年改良｜通勤中心のハイブリッド車と家族SUV", title: "アクア MXPK系とカローラクロス 2023年改良｜通勤中心のハイブリッド車と家族SUV | CarVista", description: "どちらもトヨタのハイブリッドを選べるが、日常の後席利用と車庫の制約は同じではない。 アクア MXPK系とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/aqua/mxpk11-2021-z-ff-v1.png", models: [{ name: "アクア MXPK系", url: "/cars/aqua.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "prius60-harrier80-commute-space.html": { name: "プリウス 60系とハリアー 80系｜長距離通勤と後席の快適さ", title: "プリウス 60系とハリアー 80系｜長距離通勤と後席の快適さ | CarVista", description: "長い通勤と家族の週末利用を兼ねるとき、運転席の姿勢と後席の乗降を同じ日に試す。 プリウス 60系とハリアー 80系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/prius/gen5-2023-mxwh60.png", models: [{ name: "プリウス 60系", url: "/cars/prius.html" }, { name: "ハリアー 80系", url: "/cars/harrier.html" }] },
+  "delicamini-b3-hustler-mr92-outdoor.html": { name: "デリカミニ B3系とハスラー MR92S｜外遊びに使う軽自動車", title: "デリカミニ B3系とハスラー MR92S｜外遊びに使う軽自動車 | CarVista", description: "遊び道具を積む頻度だけでなく、平日の子どもの乗降がどのドア方式に合うか確認する。 デリカミニ B3系とハスラー MR92Sをメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/delica-mini/b38a-2023-t-premium.webp", models: [{ name: "デリカミニ B3系", url: "/cars/delica-mini.html" }, { name: "ハスラー MR92S", url: "/cars/hustler.html" }] },
+  "roox-bb-nbox-jf5-new-kei.html": { name: "ルークス BB系とN-BOX JF5｜2025年型と2023年型の軽送迎", title: "ルークス BB系とN-BOX JF5｜2025年型と2023年型の軽送迎 | CarVista", description: "新しいルークスBB系とN-BOX JF5を比べるなら、発売年と装備を混同せず後席の実用性を確かめる。 ルークス BB系とN-BOX JF5をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/roox/bb2a-2025-highway-star.webp", models: [{ name: "ルークス BB系", url: "/cars/roox.html" }, { name: "N-BOX JF5", url: "/cars/n-box.html" }] },
+  "solio-ma37-aqua-mxpk-city-family.html": { name: "ソリオ MA37Sとアクア MXPK系｜一台で送迎と通勤を担う小型車", title: "ソリオ MA37Sとアクア MXPK系｜一台で送迎と通勤を担う小型車 | CarVista", description: "毎日の通勤と子どもの送迎を一台で済ませるなら、運転時間より先に後席の使い方を決める。 ソリオ MA37Sとアクア MXPK系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/solio/gen4-2020.webp", models: [{ name: "ソリオ MA37S", url: "/cars/solio.html" }, { name: "アクア MXPK系", url: "/cars/aqua.html" }] },
+  "alphard40-serena-c28-third-row-value.html": { name: "アルファード 40系とセレナ C28｜三列目を毎週使う場合の見積", title: "アルファード 40系とセレナ C28｜三列目を毎週使う場合の見積 | CarVista", description: "上質な二列目への予算と、三列目・荷室を頻繁に使う実務を分けて考える。 アルファード 40系とセレナ C28をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/alphard/gen4-2023.webp", models: [{ name: "アルファード 40系", url: "/cars/alphard.html" }, { name: "セレナ C28", url: "/cars/serena.html" }] },
+  ...Object.fromEntries(gradeVisualGuides.map(item => [`${item.slug}.html`, {
+    name: item.title,
+    title: `${item.title} | ${SITE_NAME}`,
+    description: item.answer,
+    image: item.images[0],
+    models: [{ name: item.title, url: `/cars/${item.car}.html` }],
+  }])),
+  ...Object.fromEntries(historyGuides.filter(item => existsSync(resolve(root, `${item.slug}.html`))).map(item => {
+    const html = readFileSync(resolve(root, `${item.slug}.html`), 'utf8')
+    const image = html.match(/<img[^>]+src="(\/images\/[^\"]+)"/)?.[1]
+    if (!image) throw Error(`History guide missing visual: ${item.slug}`)
+    return [`${item.slug}.html`, {
+      name: item.name,
+      title: `${item.title} | ${SITE_NAME}`,
+      description: item.answer,
+      image,
+      models: [{ name: item.name, url: `/cars/${item.car}.html` }],
+    }]
+  })),
   'parking-clearance.html': {
     name: '車体寸法と駐車スペースの確認',
     title: `車体寸法と駐車スペースを比較｜全長・全幅・全高の差 | ${SITE_NAME}`,

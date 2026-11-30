@@ -2,6 +2,8 @@
 // cars/: neither the home catalogue nor the sitemap can publish them.
 // Generate review-only HTML with scripts/render-unpublished-vehicles.mjs.
 import { nextUnpublishedVehicles } from './unpublished-candidates.js'
+import { queuedImageHistory } from './queued-image-history.js'
+import { unpublishedStageSpecs } from './unpublished-stage-specs.js'
 
 const imageBrief = (model, left, right, codeLeft, codeRight) => ({
   status: 'missing', count: 2, format: '1600×900, 16:9, front-right three-quarter, identical camera/lens/lighting/scale',
@@ -62,30 +64,63 @@ const firstFiveUnpublishedVehicles = [
   },
 ]
 
-// The original 16-image production handoff in drafts/image-prompts/five-models.md
-// remains authoritative. These file plans connect each queued image to the
-// corresponding launch release without claiming an unverified grade or color.
-const queuedWithImagePlans = firstFiveUnpublishedVehicles.map(item => ({
-  ...item,
-  images: {
-    ...item.images,
-    plannedFiles: item.generations.map((generation, index) => ({
-      filename: `${item.slug}-${index + 1}-draft.webp`,
-      subject: item.images.subjects[index],
-      generationOrPhase: generation.label,
-      referenceYear: generation.period.match(/\d{4}/)?.[0] ?? '未確認',
-      referenceCode: generation.exampleCode,
-      grade: '公式の発売時写真でグレード照合待ち',
-      bodyColor: '両段階で公式設定を照合してから固定',
-      distinguishingCues: generation.appearance,
-      referenceURL: item.sources[index],
-      capture: '前方斜め3/4。2台を同じ画角、車体占有率、床面、光で制作。',
-      review: '公式写真と灯火・グリル・側面・年次・グレードを照合。制作画像を実車仕様の証拠にしない。',
-    })),
-  },
-}))
+// Match all sixteen existing jobs by their original filenames. The two-stage
+// examples above are retained as the comparison question, not extra images.
+const queuedWithImagePlans = firstFiveUnpublishedVehicles.map(item => {
+  const stages = queuedImageHistory.filter(stage => stage.slug === item.slug)
+  if (stages.length < 2) throw Error(`Missing original image plan: ${item.slug}`)
+  return {
+    ...item,
+    generations: stages.map(stage => {
+      const detailed = item.generations.find(generation => generation.period.startsWith(stage.period.match(/\d{4}/)?.[0] ?? '----'))
+      return { label: stage.label, period: detailed?.period ?? stage.period,
+        exampleCode: stage.exampleCode, appearance: stage.appearance }
+    }),
+    sources: [...new Set([...stages.map(stage => stage.source), ...item.sources])],
+    images: {
+      ...item.images,
+      count: stages.length,
+      subjects: stages.map(stage => stage.subject),
+      instruction: `${item.name}の既存制作仕様${stages.length}枚を、一枚ずつ同じ視点・車体占有率・床面・光で制作する。歴代と改良段階を混ぜず、各画像の年次・グレード・駆動方式を公式資料と照合。画像は実車の仕様証明にしない。`,
+      plannedFiles: stages.map(stage => ({
+        filename: stage.filename,
+        subject: stage.subject,
+        generationOrPhase: stage.label,
+        referenceYear: stage.period.match(/\d{4}/)?.[0] ?? '未確認',
+        referenceCode: stage.exampleCode,
+        grade: stage.grade,
+        bodyColor: '白は比較表現色。正式な塗色名・装着可能色は公式資料で照合待ち',
+        distinguishingCues: stage.appearance,
+        referenceURL: stage.source,
+        capture: '左前方斜め3/4。各世代で同じ画角、車体占有率、床面、光で制作。',
+        review: '公式写真と灯火・グリル・側面・年次・グレードを照合。制作画像を実車仕様の証拠にしない。',
+      })),
+    },
+  }
+})
+
+// Only already published destinations can be offered as related comparisons.
+// These links are editorial preparation; this module is excluded from Vite.
+const relatedPublished = {
+  fit: ['yaris', 'aqua'], note: ['aqua', 'yaris'], dayz: ['n-box', 'tanto'],
+  swift: ['yaris', 'aqua'], 'c-hr': ['vezel', 'corolla-cross'],
+  civic: ['yaris', 'insight'], leaf: [], mazda3: ['yaris', 'insight'],
+  'yaris-cross': ['raize', 'corolla-cross'], 'x-trail': ['rav4', 'forester'],
+  alto: ['n-one', 'move'], 'outlander-phev': ['rav4', 'forester'],
+  impreza: ['crosstrek', 'yaris'], brz: [], odyssey: ['stepwgn', 'serena'],
+  'mira-es': ['n-one', 'move'], 'wagon-r': ['wagon-r-smile', 'solio'],
+  'corolla-touring': ['levorg'],
+}
 
 export const unpublishedVehicles = [...queuedWithImagePlans, ...nextUnpublishedVehicles]
+  .map(item => ({ ...item,
+    plannedRoute: `/cars/${item.slug}.html`,
+    relatedPublished: relatedPublished[item.slug] || [],
+    generations: item.generations.map((generation, index) => ({ ...generation,
+      verifiedSpec: unpublishedStageSpecs.find(spec => spec.slug === item.slug && spec.generationIndex === index) ?? null,
+    })),
+    sources: [...new Set([...item.sources, ...unpublishedStageSpecs.filter(spec => spec.slug === item.slug).map(spec => spec.source)])],
+  }))
 
 // Editorial search only. The live search deliberately imports src/cars instead.
 export function findUnpublishedCandidates(query) {

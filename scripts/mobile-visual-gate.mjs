@@ -135,7 +135,7 @@ try {
         return { passed: modelMatches > 0 && (production || siblingResult === '/noah-voxy-80-used-compare.html') && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
-      const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html'].includes(path) ? await (async () => {
+      const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/trade-in-vs-separate-sale.html'].includes(path) ? await (async () => {
         await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
         try {
           await page.locator('[name="purchaseWithTrade"]').fill('250.5')
@@ -147,15 +147,25 @@ try {
           return { passed: message.includes('170.5万円') && message.includes('150.3万円') && message.includes('20.2万円'), message }
         } finally { await page.evaluate(() => { window.gtag = window.__originalGtagForQA; delete window.__originalGtagForQA }) }
       })() : null
-      const offerProbe = !production && path === '/noah-voxy-80-used-compare.html' ? await (async () => {
+      const offerProbe = !production && ['/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html'].includes(path) ? await (async () => {
+        const standalone = path === '/used-car-estimate-compare.html'
+        const formId = standalone ? '#standalone-offer-form' : '#used-offer-form'
+        const resultId = standalone ? '#standalone-offer-result' : '#used-offer-result'
         for (const [name, amount] of Object.entries({ priceA: '250.5', repairA: '12.3', tradeA: '80', priceB: '240', repairB: '30', tradeB: '70' })) {
           await page.locator(`[name="${name}"]`).fill(amount)
         }
-        await page.locator('#used-offer-form button').click()
-        const message = await page.locator('#used-offer-result').innerText()
+        await page.locator(`${formId} button`).click()
+        const message = await page.locator(resultId).innerText()
         await page.locator('[name="priceB"]').fill('241')
-        const cleared = (await page.locator('#used-offer-result').innerText()) === ''
+        const cleared = (await page.locator(resultId).innerText()) === ''
         return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円') && cleared, message, cleared }
+      })() : null
+      const checklistProbe = !production && path === '/used-car-condition-checklist.html' ? await (async () => {
+        const first = page.locator('.purchase-checklist input[type="checkbox"]').first()
+        await first.check()
+        const checked = await first.isChecked()
+        await page.locator('.purchase-checklist button[type="reset"]').click()
+        return { passed: checked && !(await first.isChecked()) }
       })() : null
       const chooseProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
         await page.locator('[name="leftCar"]').selectOption('voxy')
@@ -178,14 +188,14 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, chooseProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, checklistProbe, chooseProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html']) {
+    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
@@ -222,7 +232,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.chooseProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1

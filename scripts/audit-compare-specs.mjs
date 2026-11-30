@@ -1,5 +1,5 @@
 import { readdir } from 'node:fs/promises'
-import { compareSelection } from '../src/compare-selection.js'
+import { availableComparisonSpecs, compareSelection } from '../src/compare-selection.js'
 
 // The UI may omit an unverified field. A populated field must describe one
 // explicit catalog grade, not a whole generation or a mix of specifications.
@@ -9,12 +9,12 @@ export function validateExactSpec(spec, generation, label) {
   if (!/^\d{4}年\d{1,2}月\s+\S/.test(spec.grade ?? '')) report('catalog month and grade missing')
   if (!/^[A-Z0-9]+-[A-Z0-9]+$/.test(spec.code ?? '')) report('exact type code missing')
   const bareCode = (spec.code ?? '').split('-').at(-1)
-  if (bareCode && !generation.code?.includes(bareCode)) report('type code differs from generation')
+  if (bareCode && !generation.code?.includes(bareCode) && !generation.comparisonCodes?.includes(bareCode)) report('type code differs from generation')
   const gradeYear = Number((spec.grade ?? '').match(/^\d{4}/)?.[0])
   if (Number.isFinite(gradeYear) && Number(generation.startYear) > gradeYear) report('grade predates generation')
   for (const [key, min, max] of [
     ['length', 2500, 6000], ['width', 1200, 2300], ['height', 1000, 2600],
-    ['wheelbase', 1800, 4000], ['turningRadius', 3, 9], ['seats', 2, 11],
+    ['wheelbase', 1800, 4000], ['turningRadius', 3, 9], ['seats', 2, 11], ['weight', 500, 3500],
   ]) {
     if (spec[key] !== undefined && (typeof spec[key] !== 'number' || !Number.isFinite(spec[key]) || spec[key] < min || spec[key] > max)) report(`${key} out of range`)
   }
@@ -27,6 +27,7 @@ export function validateExactSpec(spec, generation, label) {
     if (url.protocol !== 'https:' || !/^(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')
+  if (spec.drive !== undefined && !['FF', '2WD', '4WD', 'AWD', 'E-Four'].includes(spec.drive)) report('unknown drive designation')
   return errors
 }
 
@@ -34,16 +35,24 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const files = (await readdir(new URL('../src/cars/', import.meta.url))).filter(name => name.endsWith('.js'))
   const cars = await Promise.all(files.map(async name => ({ ...(await import(`../src/cars/${name}`)).default, slug: name.slice(0, -3) })))
   const generations = cars.flatMap(car => car.generations.map((generation, index) => ({ car, generation, index })))
-  const sentinel = generations[0]
   const errors = []
   let verified = 0
+  const fingerprints = new Set()
   for (const selection of generations) {
-    const other = selection === sentinel ? generations[1] : sentinel
-    const item = compareSelection(selection, other)?.[0]
-    if (!item) { errors.push(`${selection.car.slug}:${selection.index}: comparison unavailable`); continue }
-    if (!item.spec) continue
-    verified++
-    errors.push(...validateExactSpec(item.spec, selection.generation, `${selection.car.slug}:${selection.index}`))
+    const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    const ids = new Set()
+    for (const spec of candidates) {
+      verified++
+      const label = `${selection.car.slug}:${selection.index}:${spec.id}`
+      errors.push(...validateExactSpec(spec, selection.generation, label))
+      if (!/^[a-z0-9-]+$/.test(spec.id ?? '') || ids.has(spec.id)) errors.push(`${label}: variant ID invalid or repeated`)
+      ids.add(spec.id)
+      const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.source}`
+      if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated source-grade configuration`)
+      fingerprints.add(fingerprint)
+      const other = selection === generations[0] ? generations[1] : generations[0]
+      if (!compareSelection({ ...selection, specId: spec.id }, other)?.[0]?.spec) errors.push(`${label}: comparison unavailable`)
+    }
   }
   console.log(JSON.stringify({ generationCount: generations.length, exactSpecs: verified, errors }, null, 2))
   if (errors.length) process.exitCode = 1

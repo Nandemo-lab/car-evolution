@@ -20,7 +20,7 @@ const generations = [
     facelift: { fromYear: '2003', toYear: '2006', points: ['フロントグリルとバンパー意匠を変更', 'ヘッドランプとリヤコンビランプを改良', '内外装と装備を更新'] },
   },
   {
-    numeral: 'III', era: '3代目', title: '60系', code: 'ZSU60W',
+    numeral: 'III', era: '3代目', title: '60系', code: 'ZSU60W / ZSU65W',
     startYear: '2013', yearRange: '2013–2020', period: '2013年12月〜2020年6月',
     image: '/images/cars/harrier/gen3-2013-zsu60w.png',
     annotations: [
@@ -30,7 +30,7 @@ const generations = [
     facelift: { fromYear: '2013', toYear: '2017', points: ['フロントマスクと灯火類の意匠を刷新', 'ターボ車を追加', 'Toyota Safety Sense Pを設定'] },
   },
   {
-    numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80',
+    numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80 / AXUH80 / AXUH85',
     startYear: '2020', yearRange: '2020–現在', period: '2020年6月〜現在',
     image: '/images/cars/harrier/gen4-2020-mxua80.png',
     annotations: [

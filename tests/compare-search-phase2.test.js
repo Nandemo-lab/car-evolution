@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { findNamedVehiclePair, findModelDestinations } from '../src/model-finder.js'
-import { verifiedSeatCandidates } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparisonQuery, compareSelection, parseComparisonQuery, verifiedSeatCandidates } from '../src/compare-selection.js'
 
 const cars = await Promise.all(readdirSync(new URL('../src/cars/', import.meta.url))
   .filter(file => file.endsWith('.js'))
@@ -39,12 +39,30 @@ test('seating filter includes only verified exact catalog grades', () => {
     for (const candidate of candidates) {
       assert.equal(candidate.spec.seats, count)
       assert.match(candidate.spec.grade, /(?:19|20)\d\d年\d{1,2}月/)
-      assert.match(candidate.spec.source, /^https:\/\/toyota\.jp\/ucar\/catalog\//)
+      assert.match(candidate.spec.source, /^https:\/\/toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)/)
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
   }
   assert.deepEqual(verifiedSeatCandidates(cars, 6), [])
   assert.deepEqual(verifiedSeatCandidates(cars, ''), [])
+})
+
+test('distinct catalog grade can be selected, swapped and shared without misidentifying a generation', () => {
+  const sienta = cars.find(item => item.slug === 'sienta')
+  const voxy = cars.find(item => item.slug === 'voxy')
+  const left = { car: sienta, generation: sienta.generations[2], index: 2, specId: '2022-hybrid-z-5-ff' }
+  const right = { car: voxy, generation: voxy.generations[3], index: 3, specId: '2022-hybrid-sz-ff' }
+  assert.equal(availableComparisonSpecs('sienta', 2).length, 4)
+  assert.equal(compareSelection(left, right)[0].spec.seats, 5)
+  assert.equal(compareSelection(right, left)[0].spec.seats, 7)
+  const query = comparisonQuery(left, right)
+  assert.deepEqual(parseComparisonQuery(query, cars).map(item => item.specId), [left.specId, right.specId])
+  const invalid = new URLSearchParams(query)
+  invalid.set('leftGrade', 'unknown')
+  assert.equal(parseComparisonQuery(`?${invalid}`, cars), null)
+  const representative = { ...left, specId: 'representative' }
+  assert.equal(compareSelection(representative, representative), null, 'same generation and identical grade is rejected')
+  assert.equal(compareSelection(left, { ...left, specId: 'representative' })?.[0]?.spec?.seats, 5)
 })
 
 test('eleven manufacturer catalog grades belong to the selected generations only', async () => {

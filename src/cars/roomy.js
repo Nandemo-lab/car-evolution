@@ -8,7 +8,7 @@ export default {
   eyebrow: 'CARVISTA', vehicleName: 'ROOMY', brand: 'トヨタ', maker: 'Toyota', order: 25,
   aliases: ['ルーミー', 'るーみー', 'ROOMY', 'M900A', 'M910A'],
   designRole: 'コンパクトな両側スライドドアワゴン。', designIdentity: ['Tall cabin', 'Sliding doors', 'Compact footprint'], designAvoid: ['Tank badge', 'Thor face', 'Aftermarket aero'],
-  representativeGrade: '2026年8月改良 カスタムG-T・2WD', representativeColor: 'Plum Brown Crystal Mica', heroScrim: '10, 9, 13', referenceLengthMm: 3705,
+  representativeGrade: '2020年以降のカスタム系を参考にした制作例（2026年仕様は個別照合）', representativeColor: '制作画像の紫系色・正式色名未照合', heroScrim: '10, 9, 13', referenceLengthMm: 3705,
   references: { checkedAt: '2026年10月30日', items: [
     { generations: '初代', label: 'Toyota 2016年ROOMY発売資料', url: 'https://global.toyota/jp/detail/14142573' },
     { generations: '初代', label: 'Toyota 2020年ROOMYマイナーチェンジ資料', url: 'https://global.toyota/jp/newsroom/toyota/33670235.html' },
@@ -16,7 +16,7 @@ export default {
     { generations: '現行諸元', label: 'Toyota ROOMY主要諸元', url: 'https://toyota.jp/pages/contents/roomy/001_p_006/pdf/roomy_spec_202610.pdf' },
   ] },
   tagline: '1世代のまま継続。2020年の顔変更と標準／カスタムを分ける。', heroImage: '/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp', homeCardImage: '/images/cars/roomy/top-card-front-right-v3.png',
-  generationGuide: { title: 'ROOMYは2016年から続く1世代', intro: '2020年登録車は改良前後を型式だけで断定せず、車台番号に対応する装備表とスライドドアの作動を確認する。 M900Aは2WD、M910Aは4WDの型式軸です。掲載画像は2026年8月改良のカスタムG-T・2WD代表。標準車G／Xとカスタムでは顔が異なるため、カスタムの外観を全グレード共通とは扱いません。', layout: 'chronology', items: [
+  generationGuide: { title: 'ROOMYは2016年から続く1世代', intro: '2020年登録車は改良前後を型式だけで断定せず、車台番号に対応する装備表とスライドドアの作動を確認する。 M900Aは2WD、M910Aは4WDの型式軸です。掲載画像はカスタム系の制作例であり、2026年8月改良のカスタムG-T・2WDの色や細部装備は証明しません。標準車G／Xとカスタムでは顔が異なるため、カスタムの外観を全グレード共通とは扱いません。', layout: 'chronology', items: [
     { title: '2016年11月9日：初代を発売', description: '1.0L自然吸気とターボ、2WDと4WDを設定。背の高い室内と両側スライドドアを持ちます。カスタム系と標準系はグリル・バンパー意匠が異なります。', meta: 'M900A／M910A · 5人乗り' },
     { title: '2020年9月15日：マイナーチェンジ', description: 'フロントフェイスを刷新し、衝突回避支援機能を更新。2020年以前と以後の写真は、まずカスタム同士・標準車同士に条件をそろえて比較します。', meta: '同一世代内の外観改良' },
     { title: '2026年8月31日：安全・装備を更新', description: 'パーキングサポートブレーキなどを全車標準化し、ディスプレイオーディオを設定。フルモデルチェンジではなく、型式M900A／M910Aのまま続く一部改良です。', meta: '世代交代ではない' },

@@ -22,7 +22,7 @@ with REGISTRY.open(encoding="utf-8", newline="") as source:
 groups = defaultdict(list)
 worklist = []
 for row in rows:
-    if row["status"] != "HOLD":
+    if row["status"] not in ("HOLD", "PARTIAL", "MISMATCH", "UNVERIFIED"):
         continue
     parts = row["path"].split("/")
     model = parts[3] if len(parts) > 4 else parts[-1].split(".")[0]
@@ -58,7 +58,7 @@ for (maker, model), items in sorted(groups.items()):
             f'<h3>{html.escape(Path(path).name)}</h3>'
             f'<p>掲載: {html.escape(row["pages"])}</p>'
             f'<p>型式・年式・外観特徴: 個別資料で未確定</p>'
-            f'<p>判定: 判断不能（HOLD）</p>'
+            f'<p>判定: 要確認（{html.escape(row["status"])}）</p>'
             f'<p><a href="{html.escape(row["evidence_url"], quote=True)}" target="_blank" rel="noopener noreferrer">メーカー資料の起点</a> · {html.escape(row["evidence_scope"])}</p>'
             f'<p>根拠不足: {html.escape(row["notes"])}</p>'
             '</article>'
@@ -78,8 +78,8 @@ article h3{font-size:15px}article p{margin:7px 0;font-size:13px}small{font-size:
 nav = ' '.join(f'<a href="#{html.escape(m + "-" + model, quote=True)}">{html.escape(m)} / {html.escape(model)} ({len(items)})</a>' for (m, model), items in sorted(groups.items()))
 document = ('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex"><title>車両画像の仕様照合ボード</title>' + style +
-            f'<h1>車両画像の仕様照合ボード: HOLD {sum(map(len, groups.values()))}件</h1>'
+            f'<h1>車両画像の仕様照合ボード: 未完了 {sum(map(len, groups.values()))}件</h1>'
             '<p>メーカー・車種をまとめて比較するためのローカル画面。型式、年式、灯火、グリル、バンパーを公式写真と個別に照合する。類似やファイル名だけでVERIFIEDにしない。</p>'
             f'<nav>{nav}</nav>' + ''.join(cards) + '</html>')
 OUTPUT.write_text(document, encoding="utf-8")
-print(f"Review board: {len(groups)} groups, {sum(map(len, groups.values()))} HOLD images, {OUTPUT}; {WORKLIST}")
+print(f"Review board: {len(groups)} groups, {sum(map(len, groups.values()))} pending images, {OUTPUT}; {WORKLIST}")

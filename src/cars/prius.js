@@ -20,7 +20,7 @@ const generations = [
     facelift: { fromYear: '2003', toYear: '2005', points: ['ヘッドランプとテールランプの意匠を変更', 'フロントグリルとバンパーを改良', '内装色・装備を見直し'] },
   },
   {
-    numeral: 'III', era: '3代目', title: '30系', code: 'ZVW30',
+    numeral: 'III', era: '3代目', title: '30系', code: 'ZVW30', comparisonCodes: ['ZVW35'],
     startYear: '2009', yearRange: '2009–2015', period: '2009年5月〜2015年12月',
     image: '/images/cars/prius/gen3-2009-zvw30.png',
     annotations: [
@@ -40,7 +40,7 @@ const generations = [
     facelift: { fromYear: '2015', toYear: '2018', note: '掲載Assetは2015年発売時の前期型。後期型との詳細比較は別Asset案件です。', points: ['前後ランプの造形を親しみやすい意匠へ変更', 'フロントバンパーを刷新', 'Toyota Safety Senseを全車標準化'] },
   },
   {
-    numeral: 'V', era: '現行モデル', title: '60系', code: 'MXWH60 / MXWH65 / ZVW60 / ZVW65',
+    numeral: 'V', era: '現行モデル', title: '60系', code: 'MXWH60 / MXWH61 / MXWH65 / ZVW60 / ZVW65',
     startYear: '2023', yearRange: '2023–現在', period: '2023年1月〜現在',
     image: '/images/cars/prius/gen5-2023-mxwh60.png',
     annotations: [
