@@ -217,17 +217,6 @@ export function findModelDestinations(cars, query, limit = 8) {
         kind: '歴代',
       })
     }
-    const carMatches = matches.filter(item => item.car.slug === car.slug)
-    const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
-    if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
-      const index = car.generations.indexOf(generation)
-      const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
-      if (index >= 0 && !seen.has(href)) {
-        seen.add(href)
-        results.push({ href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
-          meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' })
-      }
-    }
     const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car) &&
       intentFilters.every(pattern => pattern.test(guideText(guide))))
       .map((guide, order) => ({ guide, order, searchable: normalizeModelQuery([guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')) }))
@@ -250,6 +239,21 @@ export function findModelDestinations(cars, query, limit = 8) {
         meta: guide.description || `${car.vehicleName}の比較ガイド`,
         kind: '比較',
       })
+    }
+    const carMatches = matches.filter(item => item.car.slug === car.slug)
+    const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+    if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
+      const index = car.generations.indexOf(generation)
+      const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
+      if (index >= 0 && !seen.has(href)) {
+        seen.add(href)
+        const comparison = { href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
+          meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' }
+        // Small result panels favor exact guides; larger panels keep one place
+        // for the requested generation's comparison entry.
+        if (limit >= 5 && results.length >= limit) results.splice(limit - 1, 0, comparison)
+        else results.push(comparison)
+      }
     }
     if (results.length >= limit) break
   }

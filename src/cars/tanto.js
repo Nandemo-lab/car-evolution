@@ -76,6 +76,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/tanto-la650-standard-vs-custom.html', label: '4代目標準タントとカスタム', description: '2019年発売資料の外装系列と用品・動力の条件を分ける。', image: '/images/cars/tanto/gen4-2019-la650s.png' },
     { href: '/n-box-jf3-used-check.html', label: 'N-BOX 2代目の中古車も比べる', description: '同じ軽スーパーハイトでも後席構造とドアを使う家族の条件で比較。' },
     { eyebrow: 'FACELIFT GUIDE', title: 'LA600S 前期・後期の違い', description: '2015年12月改良前後の標準車。外観写真とSAⅡ表記だけでは判断できない理由、内装と車両情報の確認点を比較します。', href: '/tanto-la600s-zenki-kouki.html', image: '/images/cars/tanto/la600s-2015-post-facelift-v1.png' },
     {

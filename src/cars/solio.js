@@ -163,8 +163,10 @@ export default {
     ],
   },
   guides: [
+    { href: '/solio-2025-standard-vs-bandit.html', label: '2025年標準車とバンディット', description: '同じ改良期の顔と対象グレード・快適装備を分けて選ぶ。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-ma37-2020-vs-2025-face.html', label: 'MA37Sの2025年改良前後', description: '4代目のまま変わった標準車・バンディットの顔と対象グレードの装備を分離。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-ma34s-vs-ma15s-door.html', label: 'MA34SとMA15Sの違い', description: '旧型の車名変更と2011年の両側スライドドア採用を区別。', image: '/images/cars/solio/gen2-2010.webp' },
+    { href: '/solio-2020-mild-vs-2022-hybrid.html', label: 'マイルドハイブリッドとHYBRID SZ', description: '2020年と2022年のシステム・AGSと燃費の条件を区別。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/roomy-solio-family-compare.html', label: 'ルーミーと後席・荷室を比較', description: '2020年の世代交代と改良時期を分け、家族の荷物で試す。' },
     { href: '/solio-family-used-check.html', label: '家族で使う中古車の現車確認', description: 'MA36S・MA37Sの荷室、後席、スライドドアを同条件で試す。', image: '/images/cars/solio/gen4-2020.webp' },
     { href: '/solio-model-code-years.html', label: '歴代ソリオの型式・サイズ表', description: 'MA15S、MA26S／36S／46S、MA27S／37Sの代表仕様を公式資料で照合。', image: '/images/cars/solio/gen4-2020.webp' },

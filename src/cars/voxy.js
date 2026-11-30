@@ -212,6 +212,7 @@ export default {
   },
   guides: [
     { href: '/voxy-90-sg-vs-sz-grade.html', label: '90系S-GとS-Zの装備条件', description: 'オットマン、ステップ、バックドアを発売時オプション条件で確認。', image: '/images/cars/voxy/gen4-2022.webp' },
+    { href: '/voxy-90-gas-vs-hybrid-choice.html', label: '90系 S-Zのガソリンとハイブリッド', description: '2022年S-Z・2WD・7人で型式、車重、見積条件を揃える。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy80-serena-c27-family-compare.html', label: 'ヴォクシー80系とセレナC27を家族で比較', description: '後席の動線、ガソリンとハイブリッド／e-POWER、支払総額を同条件で比べる。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ノア80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/voxy-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後と座席・ドア・電源を候補車ごとに照合。', image: '/images/cars/voxy/gen3-2014.webp' },

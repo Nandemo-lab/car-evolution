@@ -66,6 +66,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/harrier-80-hev-vs-phev-2022.html', label: '80系HEVと2022年PHEV', description: '改良発売時期、給電と専用外装を分ける。', image: '/images/cars/harrier/gen4-2020-mxua80.png' },
     { href: '/harrier80-rav4-50-use-compare.html', label: 'ハリアー80系とRAV4 50系', title: 'ハリアーとRAV4の外観・荷室比較', description: '同年代のSUVを外観だけでなく荷物と後席で比べる。', image: '/images/cars/harrier/gen4-2020-mxua80.png' },
 {"href":"/vezel-ru-vs-rv.html","label":"ヴェゼルRU系とRV系の違い","title":"ヴェゼルRU系とRV系の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/vezel/rv5-2021-ehev-z.webp"},
 {"href":"/rav4-50-vs-60.html","label":"RAV4 50系と60系の違い","title":"RAV4 50系と60系の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/rav4/axan64-2025-hev-z.webp"},

@@ -106,6 +106,7 @@ export default {
     { title: '5代目・60系', text: 'モノフォルムを低くワイドに再構成。環境性能に加え、デザインと走りの魅力を前面に出しました。', meta: '2023年 · 2.0L / 1.8L hybrid' },
   ],
   guides: [
+    { href: '/prius-60-hev-vs-phev-choice.html', label: '60系HEVとPHEVを充電環境で比較', description: '2023年の発売期・型式を固定し、充電費用と車両総額を分ける。', image: '/images/cars/prius/gen5-2023-mxwh60.png' },
     { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認', description: '改良年、運転支援、電池の診断・保証と支払総額を比べる。', image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png' },
     { href:'/prius-30-zenki-kouki.html', label:'プリウス 30系 前期・後期の違い', description:'2011年12月改良前後をS・2WDの同条件画像で比較する。', image:'/images/cars/prius/zvw30-post-facelift-comparison-v1.png' },
     { href:'/prius-30-vs-50.html', label:'プリウス 30系・50系の違い', description:'3代目と4代目を画像、型式、サイズで比較する。', image:'/images/cars/prius/gen4-2015-zvw51-pre-facelift.png' },

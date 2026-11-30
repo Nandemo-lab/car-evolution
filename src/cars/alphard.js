@@ -284,6 +284,7 @@ export default {
   },
   guides: [
     { href: '/alphard-40-z-vs-executive-lounge.html', label: '40系ZとExecutive Lounge', description: '2023年発売時の後席・装着オプション・駆動条件を分けて比較。', image: '/images/cars/alphard/gen4-2023.webp' },
+    { href: '/alphard-40-hev-vs-phev-seats.html', label: '40系HEVとPHEVの定員差', description: '2025年PHEVは6人乗り。2023年HEVの7人乗りと分ける。', image: '/images/cars/alphard/gen4-2023.webp' },
     { href: '/compare-alphard-vellfire.html', label: 'ALPHARD・VELLFIREの違い', description: '兄弟車の表情とデザインの狙いを、同じ視点で比べる。' },
     { href: '/alphard-20-vs-30.html', label: 'アルファード20系・30系の違い', description: '2代目と3代目を外観・サイズ・乗り心地で比較する。', image: '/images/cars/alphard/gen3-2015.webp' },
     { href: '/alphard-30-vs-40.html', label: 'アルファード30系・40系の違い', description: '3代目と4代目を外観・サイズ・装備で比較する。', image: '/images/cars/alphard/gen4-2023.webp' },

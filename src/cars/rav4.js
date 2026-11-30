@@ -32,6 +32,6 @@ export default {
     { title: '2025年：6代目60系', description: '国内はHEVを先行し、PHEVを後から追加。薄い灯火と直線的な面が視覚上の目印ですが、Z・Adventure・GR SPORTの外装差を世代差に含めません。', meta: 'AXAN64／AXAP64' },
     { title: '中古車の確認順', description: 'グリルと灯火で世代候補を絞り、車検証の型式、駆動方式、動力方式、グレード、製造時期を販売店に確認します。用品や外装交換車は写真だけで断定しません。', meta: '顔 → 型式 → 動力 → グレード' },
   ] },
-  guides: [{ href: '/rav4-50-vs-60.html', label: 'RAV4 50系・60系の違い', title: 'RAV4 50系と60系の違い', description: '2.5Lハイブリッド・E-Fourで比較条件を固定。', image: '/images/cars/rav4/axan64-2025-hev-z.webp' }, { href: '/harrier80-rav4-50-use-compare.html', label: 'RAV4とハリアー80系', title: 'RAV4とハリアーの外観・荷室比較', description: '同年代のSUVで後席と荷室の使い方を比べる。', image: '/images/cars/rav4/axah54-2019-hybrid-g.webp' }],
+  guides: [{ href: '/rav4-50-hybrid-vs-phv-choice.html', label: '50系ハイブリッドとPHV', description: '2019年発売車と2020年追加PHVの充電・購入条件を分ける。', image: '/images/cars/rav4/axah54-2019-hybrid-g.webp' }, { href: '/rav4-50-vs-60.html', label: 'RAV4 50系・60系の違い', title: 'RAV4 50系と60系の違い', description: '2.5Lハイブリッド・E-Fourで比較条件を固定。', image: '/images/cars/rav4/axan64-2025-hev-z.webp' }, { href: '/harrier80-rav4-50-use-compare.html', label: 'RAV4とハリアー80系', title: 'RAV4とハリアーの外観・荷室比較', description: '同年代のSUVで後席と荷室の使い方を比べる。', image: '/images/cars/rav4/axah54-2019-hybrid-g.webp' }],
   seo: { title: 'RAV4 歴代・型式｜50系・60系の見分け方 | CarVista', description: 'トヨタRAV4の歴代、型式、国内販売の空白、50系・60系の外観とグレード差、中古車の確認順を公式資料で整理します。' }, defaultIndex: 1, generations,
 }

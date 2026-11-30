@@ -18,6 +18,8 @@ import { historyGuides } from './src/data/history-guide-data.js'
 import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 import { practicalGuides, cars as practicalCars } from './src/data/practical-guides.js'
 import { gradeDecisionGuides } from './src/data/grade-decision-guides.js'
+import { powertrainGuides } from './src/data/powertrain-guides.js'
+
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
 const mobileNavigationCss = readFileSync(resolve(root, 'src/mobile-navigation.css'), 'utf8')
@@ -576,6 +578,10 @@ const EDITORIAL_GUIDES = {
     description: `${item.lead} ${item.answer}`.slice(0, 150),
     image: practicalCars[item.cars[0]].image,
     models: item.cars.map(id => ({ name: practicalCars[id].name, url: practicalCars[id].url })),
+  }])),
+  ...Object.fromEntries(powertrainGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | CarVista`, description: guide.description,
+    image: guide.image, models: guide.models,
   }])),
   'trade-in-vs-separate-sale.html': {
     name: '下取りと別売却の負担額比較',

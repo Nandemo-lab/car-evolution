@@ -19,6 +19,6 @@ export default {
     { title: '外観で迷う条件', description: '用品のサイドデカール、DELICA文字、ルーフレールは装着条件があります。グリルと灯火、型式、グレード、用品明細を合わせます。', meta: '純正標準外装と用品を分離' },
     { title: '中古車の確認順', description: 'B3／BAの型式、G／T、2WD／4WD、Premium系、パッケージ、製造時期を確認。車高はルーフレールやキャリアも含め実測します。', meta: '型式 → 過給 → 駆動 → 装備' },
   ] },
-  guides: [{ href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
+  guides: [{ href: '/delica-mini-2023-g-vs-t-turbo.html', label: '2023年GとターボTの選び方', description: 'グレード・駆動・装備を分けて中古車を確認。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp' }, { href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
   seo: { title: 'デリカミニ 歴代・型式｜B3系・BA系の違い | CarVista', description: '三菱デリカミニの初代B3系と2代目BA系、2025年特別仕様と世代交代、グレード・駆動差、中古車確認順を公式資料で整理します。' }, defaultIndex: 1, generations,
 }
