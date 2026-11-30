@@ -213,9 +213,16 @@ try {
         return { passed: candidates > 0 && Boolean(selected), candidates, selected }
       })() : null
       const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        // The comparison probe above can leave two candidates in this tab.
+        // Start this separate journey from the UI's explicit empty shortlist.
+        const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
+        if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
+        await page.locator('[data-clear-candidates]').click()
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
-        await page.locator('[data-verified-candidates] button[data-verified-add]').nth(0).click()
-        await page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])').first().click()
+        const addable = page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])')
+        if (await addable.count() < 2) throw new Error('Expected at least two verified seven-seat grades after clearing the shortlist')
+        await addable.first().click()
+        await addable.first().click()
         const share = await page.locator('[data-share-candidates]').getAttribute('href')
         const candidateCount = await page.locator('[data-candidate-list] li').count()
         const parking = await page.locator('[data-candidate-list] a[href^="/parking-clearance.html?spec="]').first().getAttribute('href')
