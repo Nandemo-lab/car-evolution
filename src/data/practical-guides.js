@@ -34,7 +34,7 @@ export const practicalGuides = [
     fact: 'フリードの6人乗り仕様と7人乗り仕様は2列目の構成が異なります。シエンタの5人乗りは3列目がありません。「家族が増えたら使う席」を広告写真の広さから推測せず、販売車の車検証と座席表で照合します。',
     exercise: '普段使う二台のチャイルドシートを、メーカーの適合表に従って候補車へ正しく取り付ける。両側のスライドドアから子どもを乗せ、大人が乗る席のシートベルトに無理なく届くか、ベビーカーを荷室へ出し入れできるかを同時に試します。',
     pitfall: '年齢で必要な拘束装置は変わります。ISOFIX位置、固定方式、助手席への装着条件、3列目への移動経路は車両とシート双方の説明書が優先です。店舗の見本品だけで適合を決めません。',
-    related: ['/freed-2024-noah90-three-row.html', '/sienta-10-seats-used-check.html', '/three-child-seats-minivan-layout.html', '/twins-double-stroller-family-car.html'],
+    related: ['/freed-2024-noah90-three-row.html', '/sienta-10-seats-used-check.html', '/three-child-seats-minivan-layout.html', '/twins-double-stroller-family-car.html', '/rear-facing-child-seat-front-seat-space.html'],
   },
   {
     slug: 'eight-passenger-minivan-seat-plan', title: '8人乗りミニバンの座席選び｜7人乗りとの確認順', cars: ['noah', 'serena'],
@@ -224,7 +224,7 @@ export const practicalGuides = [
     fact: 'N-BOXのスライドドアとシエンタの座席構成はメーカー資料で確認できますが、年式とグレードによって用品や安全装備は異なります。二台の画像は購入車の保管場所や維持費を示すものではありません。',
     exercise: '一週間の移動を「平日の送迎」「大人だけの通勤」「全員での週末」に分け、各日の利用者と行き先を表にする。二つの駐車枠で全高、ドア開閉、バックゲート、出し入れの順番をそれぞれ確認します。',
     pitfall: '税金、保険、車検、駐車費は二台分になります。地域と契約で金額が変わるので、記事の推定額で決めず、各車の見積書と保険見積もりを取って比較してください。',
-    related: ['/kei-car-or-compact-family-five.html', '/used-car-estimate-compare.html'],
+    related: ['/kei-car-or-compact-family-five.html', '/used-car-estimate-compare.html', '/two-car-child-seat-transfer-check.html'],
   },
   {
     slug: 'wheelchair-passenger-slope-vehicle', title: '車いすに乗ったまま移動する車の選び方｜スロープ車の確認', cars: ['freed', 'noah'],
@@ -278,6 +278,26 @@ export const practicalGuides = [
     related: ['/wheelchair-passenger-slope-vehicle.html', '/elderly-passenger-low-step-check.html', '/parking-clearance.html'],
     additionalSources: [{ url: 'https://www.honda.co.jp/customer/auto/freed/faq/qa078/', label: 'Honda：フリード2列仕様の荷室寸法と測定条件' }, { url: 'https://toyota.jp/sienta/usability/', label: 'トヨタ：シエンタの座席アレンジと荷室' }],
   },
+  {
+    slug: 'rear-facing-child-seat-front-seat-space', title: '後ろ向きチャイルドシートで前席は座れる？｜家族車の現車確認', cars: ['freed', 'sienta'],
+    lead: '乳児用シートを後ろ向きに置くとき、後席の取付可否と、前席の大人が無理なく座れるかは別々に確かめます。',
+    visual: 'フリードとシエンタの側面画像から後席ドアの位置を探します。ただし制作画像に座席の前後移動範囲やシートの装着姿勢は表れません。候補車の後席に実物を取り付け、前席と同時に試すための入口です。',
+    answer: '適合表に載る車でも、使う乳児用シートの型番、後席の位置、前席に座る人の体格で必要な空間は変わります。2024年フリードと2022年シエンタには席数の異なる仕様があります。車とシート双方の説明書で正しい取付位置・角度を確認してから、運転席と助手席に普段の人が座れるかを実車で試します。',
+    fact: 'フリードの5人仕様と6人・7人仕様、シエンタの5人仕様と7人仕様は、同じ車名でも座席構成が違います。発売資料は個別のチャイルドシート型番と運転者の座席位置の適合を保証していません。販売店では購入予定の席数、駆動方式、年式に合う実車を指定します。',
+    exercise: '普段使う乳児用シートを説明書どおりに後席へ取り付け、許された角度を維持します。シートに触れないことを含む車両・製品の注意事項を守りながら、前席を普段の運転・乗車位置に戻し、ベルト、ペダル操作、後席への乗降を確認します。もう一人の子どもの席とベビーカーの置き場も同時に試します。',
+    pitfall: '展示車で前席を極端に前へ寄せて「取付可能」と判定しません。エアバッグや助手席取付の可否、ISOFIXとシートベルト固定の条件は説明書が優先です。小さな子どもの安全に関わるため、適合が不明なら製品メーカー・販売店へ型番で確認してください。',
+    related: ['/two-child-seats-family-car.html', '/three-child-seats-minivan-layout.html', '/stroller-and-shopping-cargo-plan.html'],
+  },
+  {
+    slug: 'two-car-child-seat-transfer-check', title: '2台の車でチャイルドシートを付け替える前に｜適合と送迎を確認', cars: ['nbox', 'sienta'],
+    lead: '平日の軽自動車と週末の家族車でシートを移す家庭向けに、どちらの車でも同じ装置を正しく使えるかを調べます。',
+    visual: 'N-BOXとシエンタの外観からドアと荷室の位置を確認できますが、画像ではISOFIXの位置、後席ベルトの経路、両車での製品適合は分かりません。両方の車両説明書と製品適合表を先にそろえます。',
+    answer: 'シートの型番が一台目に適合していても、二台目に取り付けられるとは限りません。2023年N-BOXは4人乗り、2022年シエンタは5人・7人乗りを設定しています。二台それぞれの対象年式・座席位置について取付適合を照合し、シートを移した後にもう一度正しく装着できる運用か試してください。',
+    fact: '車名だけでなく年式、座席列と取付方式ごとに適合条件を固定します。N-BOXからシエンタへ移した日に利用する大人と子どもの全席、そして後席を使用した状態の荷物置き場も必要です。公式の発売資料は座席構成の入口であり、手持ちの拘束装置の適合表そのものではありません。',
+    exercise: '製品の型番を控え、車両二台の年式と装着予定の座席位置を適合表で確認します。説明書に従って一台目から外して二台目へ取り付け、必要な部品の置き忘れ、取付角度、固定状態、乗せ降ろしを確認してください。翌朝に誰がどの車を使うかを書き、シートがない車に子どもを乗せる予定が生じないかも試します。',
+    pitfall: '固定方式や座席位置の確認を飛ばして、前回と同じ締め方でよいと決めません。移し替え作業の時間を見積もり、頻繁な付け替えが難しい場合は両車に適合する別の運用を販売店や製品メーカーと検討します。定員やシート装着条件は両方の車で守ってください。',
+    related: ['/family-two-car-roles-kei-minivan.html', '/two-child-seats-family-car.html', '/kei-car-or-compact-family-five.html'],
+  },
 ]
 
 export const practicalSteps = {
@@ -306,4 +326,6 @@ export const practicalSteps = {
   'four-adults-kei-roadtrip-cargo': ['大人4人の座席位置と全員の荷物を実物で用意する。', 'N-BOX・スペーシアの後席を倒さず、ベルトと視界を保って積む。', 'グレード装備と保証を確認し、同じ道で試乗してから見積もりを比べる。'],
   'twins-double-stroller-family-car': ['双子用ベビーカーと二台のチャイルドシートの型番・寸法・適合表を揃える。', 'フリードとセレナの購入する座席仕様で二人を正しく座らせ、後席を動かさず荷室へベビーカーを積む。', '同乗する大人と荷物、車庫の後方余地を確かめ、同じ用品条件で見積もる。'],
   'folded-wheelchair-cargo-family': ['車いすに座ったまま乗るか、通常座席へ移って折り畳んで運ぶかを決める。', '車いすの実寸と質量を測り、フリード・シエンタの候補仕様で本人・介助者の席を残して実車に積む。', '固定・後方視界・バックゲートの余白と中古車の装備、保証を専門窓口で確かめる。'],
+  'rear-facing-child-seat-front-seat-space': ['乳児用シートの型番と車両二台の対象年式・座席仕様を固定する。', '説明書に従って後ろ向きに装着し、前席を普段の人の位置に戻す。', '同乗者の席と荷物、正しい角度、運転操作が同時に成り立つ候補だけ残す。'],
+  'two-car-child-seat-transfer-check': ['シート型番と両車の年式・取付予定席を適合表で確認する。', '説明書どおりに二台へ順に取り付け、移し忘れる部品や装着時間を確かめる。', '平日の送迎担当と車の割当てを確認し、常に適合する席が使える運用にする。'],
 }

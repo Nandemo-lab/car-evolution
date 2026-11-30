@@ -64,6 +64,7 @@ const generations = [
     era: '現行モデル',
     title: 'GT1-8型',
     code: 'GT1〜GT8',
+    comparisonCodes: ['GT1', 'GT5'],
     startYear: '2024',
     yearRange: '2024–現在',
     period: '2024年〜現在',

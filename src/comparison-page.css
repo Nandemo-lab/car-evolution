@@ -94,6 +94,9 @@ body { margin: 0; background: #0b0c0e; }
 .comparison-next-grid a { min-height: 148px; display: flex; flex-direction: column; align-items: flex-start; color: inherit; padding: 20px; border: 1px solid rgba(244,243,240,.13); border-radius: 15px; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .comparison-next-grid .comparison-next-card { min-height: 124px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; }
 .comparison-next-card > img { width: 112px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: linear-gradient(110deg, #111419 8%, #20252b 38%, #111419 68%); }
+.comparison-next-card > .comparison-next-image-hold { width: 112px; aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(110deg, #111419 8%, #20252b 38%, #111419 68%); color: rgba(244,243,240,.7); font-size: 11px; }
+.lc-car-visual .generation-guide-image-hold, .facelift-card-image .generation-guide-image-hold { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: radial-gradient(circle at 50% 42%, #20242a, #0b0c0e 68%); color: #f4f3f0; text-align: center; }
+.lc-car-visual .generation-guide-image-hold span, .facelift-card-image .generation-guide-image-hold span { color: rgba(244,243,240,.68); font-size: 12px; }
 .comparison-next-card > span { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .comparison-next-card small { margin-top: 7px; color: rgba(244,243,240,.62); font-size: 12px; line-height: 1.6; }
 .comparison-next-grid > div { min-height: 148px; display: flex; flex-direction: column; align-items: flex-start; color: inherit; padding: 20px; border: 1px solid rgba(244,243,240,.13); border-radius: 15px; }
