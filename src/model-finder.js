@@ -101,6 +101,14 @@ function queryTerms(query) {
   return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
 }
 
+// Explicit comparison separators should not become an unknown chassis code or
+// a search term. Keep this parser scoped to pair resolution; ordinary model
+// names and guide intents still use the existing token rules.
+function comparisonTerms(query) {
+  return String(query).normalize('NFKC').trim().split(/\s*vs\.?\s*|と|[\s/／,、]+/i)
+    .map(normalizeModelQuery).filter(term => term && term !== '比較')
+}
+
 function guideText(guide) {
   return [guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')
 }
@@ -207,7 +215,7 @@ export function findModels(cars, query) {
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
-  const exactPair = namedGenerationPair(cars, queryTerms(query).filter(term => !['比較', 'vs', 'と'].includes(term)))
+  const exactPair = namedGenerationPair(cars, comparisonTerms(query))
   if (exactPair) return [exactPair].slice(0, limit)
   const normalized = normalizeModelQuery(query)
   const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
@@ -233,7 +241,7 @@ export function findModelDestinations(cars, query, limit = 8) {
     return [generic].slice(0, limit)
   }
   const terms = queryTerms(query)
-  const sameCarComparison = sameCarGenerationComparison(cars, terms)
+  const sameCarComparison = sameCarGenerationComparison(cars, comparisonTerms(query))
   if (sameCarComparison) return [sameCarComparison]
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
   const pairYear = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
