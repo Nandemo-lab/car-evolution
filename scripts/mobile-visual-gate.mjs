@@ -243,6 +243,7 @@ try {
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
         const fuel = await page.locator('[data-fuel-result]').innerText()
         await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
+        await page.locator('details.comparison-notebook:has([data-planning-form]) > summary').click()
         await page.locator('[data-planning-form] [name="spaceLength"]').fill('5800')
         await page.locator('[data-planning-form] [name="spaceWidth"]').fill('2600')
         await page.locator('[data-planning-form] [name="distanceKm"]').fill('12000')
