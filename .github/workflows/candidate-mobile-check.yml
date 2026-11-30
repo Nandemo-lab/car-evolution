@@ -1,7 +1,7 @@
 name: Candidate mobile check
 on:
   pull_request:
-    branches: [codex/family-content-20261130]
+    branches: [codex/family-content-20261130, codex/integrated-growth-20261130]
 permissions:
   contents: read
 jobs:

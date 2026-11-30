@@ -567,6 +567,13 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'used-car-estimate-compare.html': {
+    name: '中古車の見積もり比較と支払総額の確認',
+    title: `中古車の見積もり比較｜支払総額・整備費・下取りの差額 | ${SITE_NAME}`,
+    description: '中古車2件の支払総額、別途整備費、下取り額を端末内で比較。保証、修復歴、走行距離と納車条件の確認方法も自動車公正取引協議会の表示ルールに沿って整理します。',
+    image: '/images/cars/noah/gen4-2022.webp',
+    models: [{ name: 'ノア歴代モデル', url: '/cars/noah.html' }, { name: 'ヴォクシー歴代モデル', url: '/cars/voxy.html' }],
+  },
   'parking-clearance.html': {
     name: '車体寸法と駐車スペースの確認',
     title: `車体寸法と駐車スペースを比較｜全長・全幅・全高の差 | ${SITE_NAME}`,
