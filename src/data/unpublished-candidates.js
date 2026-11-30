@@ -42,7 +42,7 @@ export const nextUnpublishedVehicles = [
     uniqueQuestion: '2010年型と2017年型の世代差を比較し、2012年・2015年の初代改良を世代交代として扱わない。2026年国内投入の3代目は別の比較対象とする。',
     stages: [
       { label: '初代発売時', period: '2010年12月〜2017年9月', code: 'ZAA-ZE0（2010年G・FF）', grade: '2010年12月 G・FF', appearance: '丸い灯火と高い屋根の輪郭を確認。2015年改良車の装備を発売時仕様に混ぜない。', subject: '2010年発売時の初代リーフG' },
-      { label: '2代目発売時', period: '2017年10月〜2025年（国内3代目投入前）', code: 'ZE1系（発売時のグレード別詳細は照合待ち）', appearance: 'より薄い灯火とVモーションの前面を確認。後年のe+と2026年の3代目を発売時仕様として扱わない。', subject: '2017年発売時の2代目リーフG' },
+      { label: '2代目発売時', period: '2017年10月〜2025年（国内3代目投入前）', code: 'ZAA-ZE1（2017年G・FF）', grade: '2017年10月 G・FF', appearance: 'より薄い灯火とVモーションの前面を確認。後年のe+と2026年の3代目を発売時仕様として扱わない。', subject: '2017年発売時の2代目リーフG' },
     ],
     sources: ['https://global.nissannews.com/ja-JP/releases/101203-01-j', 'https://global.nissannews.com/ja-JP/releases/170906-01-j', 'https://history.nissan.co.jp/LEAF/ZE0/1012/PDF/leaf_specification.pdf'],
   }),
@@ -50,8 +50,8 @@ export const nextUnpublishedVehicles = [
     slug: 'mazda3', name: 'MAZDA3', maker: 'Mazda', category: 'コンパクト',
     uniqueQuestion: '2013年アクセラスポーツと2019年MAZDA3 FASTBACKのデザインを、セダンを混ぜずに比較する。名称変更と世代交代を区別する。',
     stages: [
-      { label: '3代目アクセラ', period: '2013年11月〜2019年5月', code: 'アクセラスポーツのグレード別型式は照合待ち', appearance: '5ドア車体のサイドとリヤ形状を確認。セダンや2016年改良型を発売時写真に代用しない。', subject: '2013年発売時のアクセラスポーツ標準仕様' },
-      { label: 'MAZDA3 FASTBACK', period: '2019年5月〜', code: 'FASTBACKの年式・エンジン別型式は照合待ち', appearance: '滑らかな側面と絞り込まれた後部形状を確認。SEDANやSKYACTIV-X後発仕様と分ける。', subject: '2019年発売時のMAZDA3 FASTBACK 1.5L' },
+      { label: '3代目アクセラ', period: '2013年11月〜2019年5月', code: 'DBA-BM5FS（15S FF 6MT）', grade: '2013年11月 アクセラスポーツ15S・FF・6MT', appearance: '5ドア車体のサイドとリヤ形状を確認。セダンや2016年改良型を発売時写真に代用しない。', subject: '2013年発売時のアクセラスポーツ15S FF 6MT' },
+      { label: 'MAZDA3 FASTBACK', period: '2019年5月〜', code: '6BA-BP5P（15S FF 6MT）', grade: '2019年5月 FASTBACK 15S・FF・6MT', appearance: '滑らかな側面と絞り込まれた後部形状を確認。SEDANやSKYACTIV-X後発仕様と分ける。', subject: '2019年発売時のMAZDA3 FASTBACK 15S FF 6MT' },
     ],
     sources: ['https://newsroom.mazda.com/ja/publicity/release/2013/201310/131009a.html', 'https://newsroom.mazda.com/ja/publicity/release/2019/201905/190524a.html'],
   }),
@@ -68,7 +68,7 @@ export const nextUnpublishedVehicles = [
     slug: 'x-trail', name: 'エクストレイル', maker: 'Nissan', category: 'SUV',
     uniqueQuestion: 'T32とT33の外観差を、T32の2017年改良による前面差と分けて判別する。',
     stages: [
-      { label: '3代目', period: '2013年12月〜2022年', code: 'T32（2WDガソリン代表）', appearance: '先代の角ばった外観から丸みを増した前面。2017年の改良前後は別に確認。', subject: '2013年発売時の3代目20X・2WD' },
+      { label: '3代目', period: '2013年12月〜2022年', code: 'DBA-T32（20X 2列5人・FF）', grade: '2013年12月 20X・2列5人・FF', appearance: '先代の角ばった外観から丸みを増した前面。2017年の改良前後は別に確認。', subject: '2013年発売時の3代目20X・2列5人・FF' },
       { label: '4代目', period: '2022年7月〜', code: '6AA-T33（X e-POWER・2WD）', appearance: '上下に分かれる前照灯と幅広いVモーショングリル。e-4ORCEとの駆動差に注意。', subject: '2022年発売時の4代目X e-POWER・2WD' },
     ],
     sources: ['https://global.nissannews.com/ja-JP/releases/131024-01-j', 'https://global.nissannews.com/ja-JP/releases/220720-01-j', 'https://history.nissan.co.jp/ARCHIVES/PDF/X-TRAIL/T33/20220720/x-trail_specsheet.pdf'],
@@ -86,8 +86,8 @@ export const nextUnpublishedVehicles = [
     slug: 'outlander-phev', name: 'アウトランダーPHEV', maker: 'Mitsubishi', category: 'SUV',
     uniqueQuestion: '2013年型と2021年型の車体・前面の違いを、旧型の途中改良と切り離して見る。',
     stages: [
-      { label: '初代PHEV', period: '2013年1月〜2021年', code: 'GG2W（初期型代表。グレード照合待ち）', appearance: '初期型は2015年のダイナミックシールド導入前。後期型の前面を代用しない。', subject: '2013年発売時の初代PHEV・標準外装' },
-      { label: '2代目PHEV', period: '2021年12月〜', code: 'GN0W（日本仕様。グレード照合待ち）', appearance: '大型のダイナミックシールドと上下に分かれた前照灯。', subject: '2021年発売時の2代目PHEV・標準外装' },
+      { label: '初代PHEV', period: '2013年1月〜2021年', code: 'DLA-GG2W（G・4WD）', grade: '2013年1月 G・4WD・5人', appearance: '初期型は2015年のダイナミックシールド導入前。後期型の前面を代用しない。', subject: '2013年発売時の初代PHEV G・4WD' },
+      { label: '2代目PHEV', period: '2021年12月〜', code: '5LA-GN0W（M・4WD）', grade: '2021年12月 M・4WD・5人', appearance: '大型のダイナミックシールドと上下に分かれた前照灯。', subject: '2021年発売時の2代目PHEV M・4WD' },
     ],
     sources: ['https://www.mitsubishi-motors.com/jp/newsroom/stories/phev1/index.html', 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2021/20211028_1.html'],
   }),
@@ -95,7 +95,7 @@ export const nextUnpublishedVehicles = [
     slug: 'impreza', name: 'インプレッサ', maker: 'Subaru', category: 'コンパクト',
     uniqueQuestion: '2016年型のSPORTと2023年型を比較する。セダンG4やXVを混ぜない。',
     stages: [
-      { label: '5代目SPORT', period: '2016年10月〜2023年', code: 'GT系（2.0i-L EyeSightの詳細型式照合待ち）', appearance: 'ハッチバック車体を固定。セダンG4とは後部形状が異なる。', subject: '2016年発売時のインプレッサSPORT 2.0i-L' },
+      { label: '5代目SPORT', period: '2016年10月〜2023年', code: 'DBA-GT6（2.0i-L EyeSight・FF）', grade: '2016年10月 SPORT 2.0i-L EyeSight・FF', appearance: 'ハッチバック車体を固定。セダンG4とは後部形状が異なる。', subject: '2016年発売時のインプレッサSPORT 2.0i-L・FF' },
       { label: '6代目', period: '2023年4月〜', code: 'GU系（STの詳細型式照合待ち）', appearance: 'ハッチバックの新しい前面と灯火。CROSSTREKの樹脂フェンダーと混ぜない。', subject: '2023年発売時のインプレッサST' },
     ],
     sources: ['https://www.subaru.co.jp/press/news/2016_10_13_3045/', 'https://www.subaru.co.jp/news/2023_04_20_132329/'],
@@ -113,8 +113,8 @@ export const nextUnpublishedVehicles = [
     slug: 'odyssey', name: 'オデッセイ', maker: 'Honda', category: 'ミニバン',
     uniqueQuestion: '国内5代目の発売時と2023年再発売型は世代交代ではないことを明示して比較する。',
     stages: [
-      { label: '5代目発売時', period: '2013年11月〜', code: 'RC1（ガソリン2WD代表）', appearance: '低床のスライドドア車体。ABSOLUTE専用グリルを標準車へ混ぜない。', subject: '2013年発売時の5代目G・2WD' },
-      { label: '2023年再発売時', period: '2023年12月〜', code: 'グレード別型式は仕様表照合待ち', appearance: '同じ5代目系の改良。e:HEV ABSOLUTEの外装と発売時Gを同一条件と誤認しない。', subject: '2023年再発売時のe:HEV ABSOLUTE' },
+      { label: '5代目発売時', period: '2013年11月〜', code: 'DBA-RC1（G・FF・8人）', grade: '2013年11月 G・FF・8人', appearance: '低床のスライドドア車体。ABSOLUTE専用グリルを標準車へ混ぜない。', subject: '2013年発売時の5代目G・FF・8人' },
+      { label: '2023年再発売時', period: '2023年12月〜', code: 'RC5（e:HEV ABSOLUTE・FF代表）', appearance: '同じ5代目系の改良。e:HEV ABSOLUTEの外装と発売時Gを同一条件と誤認しない。', subject: '2023年再発売時のe:HEV ABSOLUTE' },
     ],
     sources: ['https://global.honda/jp/news/2013/4131031-odyssey.html', 'https://global.honda/jp/news/2023/4231207-odyssey.html'],
   }),

@@ -11,7 +11,7 @@ import { withFaceliftEnhancement } from '../src/facelift-enhancements.js'
 import { resolveReferences } from '../src/official-sources.js'
 import { homeCatalog, homeCarsHtml } from '../src/home-cars-html.js'
 import { assignAnnotationLanes } from '../src/annotation-layout.js'
-import { topCardVisualAudit, getDiscoveryImage } from '../src/discovery.js'
+import { topCardVisualAudit, discoveryCardVisualHtml, getDiscoveryImage } from '../src/discovery.js'
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
 import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
@@ -73,7 +73,10 @@ test('寸法と定員は公式資料で年式・グレードを固定した世�
   assert.deepEqual([rav4.spec.code, rav4.spec.length, rav4.spec.wheelbase, rav4.spec.seats], ['6AA-AXAH54', 4600, 2690, 5])
   assert.deepEqual([harrier.spec.code, harrier.spec.length, harrier.spec.wheelbase, harrier.spec.seats], ['6BA-MXUA80', 4740, 2690, 5])
   assert.equal(rav4.spec.slidingDoors, undefined) // Unsupported details stay unknown.
-  assert.equal(compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec, null)
+  const newerRav4 = compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec
+  assert.deepEqual([newerRav4.code, newerRav4.seats, newerRav4.drive], ['6AA-AXAN64', 5, '4WD'])
+  assert.match(newerRav4.grade, /^2025年12月 Z ハイブリッド/)
+  assert.match(newerRav4.source, /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-RAV4\/202512\//)
 })
 
 test('兄弟車・ミニバン・SUVの追加諸元は指定世代と正式なグレードに限る', () => {
@@ -112,6 +115,7 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
   const seen = new Map()
   for (const car of cars) {
     const image = getDiscoveryImage(car)
+    if (car.slug === 'voxy') { assert.equal(image, null); continue }
     const bytes = readFileSync(new URL(`../public${image}`, import.meta.url))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.ok(!seen.has(hash), `${car.slug} duplicates ${seen.get(hash)}`)
@@ -122,11 +126,23 @@ test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直�
   const images=cars.map(car=>getDiscoveryImage(car))
   assert.equal(images.length,43)
   assert.equal(new Set(images).size,43)
-  for(const image of images){
+  assert.equal(images.filter(Boolean).length,42)
+  for(const image of images.filter(Boolean)){
     assert.match(image,/^\/images\/top-cards\/[a-z0-9-]+\.webp$/)
     const file=new URL(`../public${image}`,import.meta.url)
     assert.ok(existsSync(file),image)
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
+  }
+})
+test('VOXY画像保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
+  const voxy = cars.find(car => car.slug === 'voxy')
+  assert.equal(getDiscoveryImage(voxy), null)
+  assert.match(discoveryCardVisualHtml(voxy), /画像照合中.*公式写真で確認/)
+  for (const car of cars) {
+    const html = discoveryCardVisualHtml(car)
+    assert.doesNotMatch(html, /src="(?:null|undefined)"/)
+    if (getDiscoveryImage(car)) assert.match(html, /<img\b[^>]*src="\/images\//)
+    else assert.doesNotMatch(html, /<img\b/)
   }
 })
 test('TOPはライセンス同梱のローカル書体を読み込む', () => {
@@ -196,7 +212,7 @@ test('VOXY・NOAH比較は判断を先に、詳細条件を初期HTML内の段�
   assert.match(js,/data-comparison-view="single"/)
   assert.match(js,/data-comparison-view-target/)
   assert.match(js,/\/images\/top-cards\/noah\.webp/)
-  assert.match(js,/\/images\/top-cards\/voxy\.webp/)
+  assert.doesNotMatch(js,/\/images\/top-cards\/voxy\.webp/, 'unverified VOXY TOP image must not leak into comparison navigation')
 })
 test('型式・全角・日本語・複数条件・該当なしを区別する', () => {
   assert.equal(findModels(cars,'ＪＦ１')[0].car.slug,'n-box')
@@ -405,7 +421,16 @@ test('42比較ページの初期HTMLに本文・出典・画像・メモが揃�
     assert.ok(html.includes(renderedData.answer.title),file)
     assert.ok(html.includes('lc-visual-first'), `${file}: visual-first layout`)
     assert.ok(html.includes('data-download-inspection'),file)
-    for(const car of data.cars) assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+    for(const car of data.cars) {
+      if (car.image === null) {
+        assert.equal(file, 'prius-50-vs-60.js', `${file}: unreviewed image omission`)
+        assert.equal(car.id, 'prius50')
+        assert.match(html, /画像照合中/)
+        assert.doesNotMatch(html, /(?:src|href)="(?:null|undefined)"/)
+      } else {
+        assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+      }
+    }
     for(const source of data.sources) assert.ok(html.includes(source.href),file)
     const built=readFileSync(new URL(`../dist/${file.replace('.js','.html')}`,import.meta.url),'utf8')
     assert.ok(built.includes('data-prerendered="true"'),file)
@@ -512,6 +537,7 @@ test('TOP車種カードは全車フロント右向き・フロント優勢3/4�
   for(const car of cars){
     assert.deepEqual(topCardVisualAudit[car.slug],{direction:'front-right',angle:'front-dominant-3q'},car.slug)
     const image=getDiscoveryImage(car)
+    if (car.slug === 'voxy') { assert.equal(image, null); continue }
     assert.ok(image && existsSync(new URL(`../public${image}`,import.meta.url)),`${car.slug}: missing audited TOP asset`)
   }
   const corollaCross=cars.find(car=>car.slug==='corolla-cross')
@@ -624,7 +650,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
   const policy=readFileSync(new URL('../dist/editorial-policy.html',import.meta.url),'utf8')
   assert.ok(policy.includes('忍者AdMaxの広告枠も停止'))
   assert.ok(policy.includes('AdSense広告スクリプトの読み込みは停止'))
-  assert.ok(policy.includes('最終更新：2026年11月27日'))
+  assert.ok(policy.includes('最終更新：2026年12月1日'))
   const aqua=readFileSync(new URL('../src/cars/aqua.js',import.meta.url),'utf8')
   assert.ok(aqua.includes('https://toyota.jp/pages/contents/aqua/002_p_010/pdf/aqua_spec_202509.pdf'))
   assert.ok(!aqua.includes('/request/webcatalog/aqua/aqua_main_202509.pdf'))

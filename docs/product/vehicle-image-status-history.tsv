@@ -17,3 +17,12 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/cars/vellfire/gen3-2023.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2023年または2022年公式アルバムの同年・明示グレードの外観写真で車種と前面・側面の共通特徴だけを個別照合。灯火・車輪・オプション・型式は未確認。	https://global.toyota/jp/album/images/39287263/	f769ae4
 /images/cars/vellfire/hero-gen3-3q.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2023年または2022年公式アルバムの同年・明示グレードの外観写真で車種と前面・側面の共通特徴だけを個別照合。灯火・車輪・オプション・型式は未確認。	https://global.toyota/jp/album/images/39287263/	f769ae4
 /images/cars/vellfire/top-card-v2.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2023年または2022年公式アルバムの同年・明示グレードの外観写真で車種と前面・側面の共通特徴だけを個別照合。灯火・車輪・オプション・型式は未確認。	https://global.toyota/jp/album/images/39287263/	f769ae4
+/images/cars/rav4/axah54-2019-hybrid-g.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2019年HYBRID Gの前3/4公式写真と銀色車体、グリル、灯体配置を目視照合。細部と型式は未確認。	https://global.toyota/jp/album/images/27546080/	ec91e2f
+/images/cars/rav4/axan64-2025-hev-z.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2025年Z HEV公式写真と薄型灯体、格子状開口、側面を目視照合。灯体内構造と型式は未確認。	https://global.toyota/jp/album/images/43738655/	ec91e2f
+/images/cars/prius/gen4-2015-zvw51-pre-facelift.png	HOLD	PARTIAL	AFTER_BASELINE	2026-11-30	2015年A Touring Selection公式写真と縦に折れる灯体、下部開口と側面を目視照合。詳細装備は未確認。	https://global.toyota/jp/album/images/21810973/	ec91e2f
+/images/cars/prius/gen4-2018-zvw51-post-facelift.png	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	2018年A Touring Selection公式写真に対し制作画像は2015年前期の縦長灯体を残す。後期比較表示を停止。	https://global.toyota/jp/album/images/25674138/	ec91e2f
+/images/cars/voxy/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	2022年S-Z公式写真と制作画像の3眼状灯体、菱形発光列とグリルが異なる。TOP派生を表示停止。	https://global.toyota/jp/album/images/36614622/	ec91e2f
+/images/top-cards/voxy.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-11-30	元画像の不一致をTOP用派生も継承。表示停止し制作ファイルは保全。	https://global.toyota/jp/album/images/36614622/	ec91e2f
+/images/cars/n-box/home-card.webp	UNVERIFIED	PARTIAL	AFTER_BASELINE	2026-11-30	2023年N-BOX標準車公式写真を制作画像と実見対照。丸灯、点状グリル、箱型車体の共通特徴のみ照合し、バンパー・ホイールと詳細仕様は未確定。	https://global.honda/jp/news/2023/4231005-n-box/image_download.html	fac61c91
+/images/cars/aqua/mxpk11-2021-z-ff-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2021年Z 2WDオプション装着の公式前面写真と輪郭・灯火・開口を目視。ホイールと全オプションは未証明。	https://global.toyota/pages/news/images/2021/07/19/1330/001.jpg	02a0a466
+/images/cars/n-one/jg3-2020-original-ff-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2020年Original FF公式白色写真と丸灯・黒いパネル・箱型輪郭を目視。制作色と車輪細部は未証明。	https://global.honda/jp/news/2020/4201119-n-one/image_download.html	02a0a466

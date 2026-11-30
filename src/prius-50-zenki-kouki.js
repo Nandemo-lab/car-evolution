@@ -12,17 +12,17 @@ const phases = [
     points: ['ヘッドランプ外側が縦へ折れ曲がる稲妻形', '中央エンブレムから左右へ伸びる細い上部開口', '縦長の外側灯火と大きな台形ロアグリル'],
   },
   {
-    label: '後期', period: '2018年12月17日発売〜2023年1月', image: '/images/cars/prius/gen4-2018-zvw51-post-facelift.png',
+    label: '後期', period: '2018年12月17日発売〜2023年1月', image: null,
     title: '短く水平基調になったランプと刷新バンパー',
     lead: '2018年12月のマイナーチェンジ後。比較条件は同じZVW51 A Touring Selection・2WDです。ランプを短い水平基調へ改め、グリルとバンパー、外側の縦型加飾を一体で刷新しました。',
     points: ['下へ伸びない、短く水平基調のヘッドランプ', 'エンブレムを中心に整えた薄い上部グリル', 'ワイドなロア開口と縦型の外側ガーニッシュ'],
   },
 ]
 
-const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="PRIUS 50系 ${phase.label}の左前3/4比較画像" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div></article>`
+const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image">${phase.image ? `<img src="${phase.image}" alt="PRIUS 50系 ${phase.label}の左前3/4比較画像" fetchpriority="high" decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p>` : '<div class="generation-guide-image-hold"><strong>後期画像は照合中</strong><span>公式写真で灯体を確認</span></div>'}</div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div></article>`
 
 document.querySelector('#prius-facelift-page').innerHTML = `
-  <header class="comparison-hero facelift-hero"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">IDENTIFICATION GUIDE · 50 SERIES PRIUS</p><h1>PRIUS 50系<br />前期・後期の違い</h1><p class="comparison-intro">4代目PRIUS（50系）は、2018年12月17日のマイナーチェンジでフロントマスクを刷新。同じA Touring Selection・2WD、同じスタジオ条件の画像で、年式固有の違いだけを比較します。</p><div class="comparison-actions"><button class="share-button" type="button">共有する</button><button class="copy-button" type="button">URLをコピー</button></div></header>
+  <header class="comparison-hero facelift-hero"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">IDENTIFICATION GUIDE · 50 SERIES PRIUS</p><h1>PRIUS 50系<br />前期・後期の違い</h1><p class="comparison-intro">4代目PRIUS（50系）は、2018年12月17日のマイナーチェンジでフロントマスクを刷新。後期の制作画像は公式写真との灯体差が確認されたため掲載を保留し、Toyota公式資料のA Touring Selection・2WDの外観と変更点を案内します。</p><div class="comparison-actions"><button class="share-button" type="button">共有する</button><button class="copy-button" type="button">URLをコピー</button></div></header>
   <section class="facelift-answer" aria-label="最短の見分け方"><p>FAST ANSWER</p><strong>ヘッドランプが縦へ長く折れ曲がれば前期、短く水平基調なら後期。</strong><span>ランプだけで迷う場合は、バンパー外側の縦型部分と下部開口も一組で確認します。登録年だけで断定せず、初度登録年月と車検証の型式も照合してください。</span></section>
   <section class="facelift-compare" aria-label="前期と後期の詳細比較"><p class="comparison-eyebrow">SAME ANGLE · DETAILED COMPARE</p><h2>同じA Touring Selection・2WDで、2018年改良だけを読む</h2><p class="facelift-section-intro">比較対象はZVW51 A Touring Selection・2WD、ホワイトパールクリスタルシャイン。E-Four、特別仕様車、メーカーオプションやカスタマイズパーツの差は、前後期固有の変更として扱っていません。</p><div class="facelift-grid">${phases.map(card).join('')}</div></section>
   <section class="facelift-timeline" aria-label="PRIUS 50系の年式タイムライン"><p class="comparison-eyebrow">TIMELINE BRANCH</p><h2>50系は2018年12月17日で分ける</h2><div class="timeline-track"><article><span>2015.12.09</span><h3>4代目を発売</h3><p>TNGAを初採用。2WDはZVW50/ZVW51、E-FourはZVW55です。</p></article><article><span>2015.12〜2018.12改良前</span><h3>前期</h3><p>縦へ伸びる稲妻形ヘッドランプが外観上の代表的な識別点です。</p></article><article class="timeline-change"><span>2018.12.17</span><h3>マイナーチェンジ</h3><p>グリル、バンパー、ランプ類を変更。A Touring Selection・2WDも継続設定されました。</p></article><article><span>2018.12.17発売〜2023.01</span><h3>後期</h3><p>4代目はToyota公式カタログ上で2023年1月まで。5代目は同月10日に発売されました。</p></article></div></section>

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'tanto-la650-spacia-mk94-opening.html': ['tanto-la650-2021-acc-electric-parking', 'タントLA650系を家族の送迎で選ぶ際、助手席側の開口だけで運転支援の有無を決めません。2021年改良ではXターボ・カスタムRS系の電動パーキング標準化と、X・カスタムX系のスマートクルーズパックのオプション設定を分けて確認します。'],
   'sienta-170-funbase-used-check.html': ['sienta-170-2015-vs-2018-safety', 'FUNBASEの2018年登場と安全装備の改良は別の確認点です。2015年型ではSafety Sense Cはオプション、2018年改良では昼間歩行者検知を追加。中古の個体ごとに装備表を照合します。'],
   'sienta-10-seats-used-check.html': ['sienta-170-2015-vs-2018-safety', '10系から170系も購入候補に戻すなら、古い世代の安全支援を現行型と同じ機能名だけで比較しません。2015年のオプション条件と2018年の改良内容を先に切り分けます。'],
   'noah-80-used-check.html': ['noah-voxy-80-2016-vs-2017-safety', '80系ノアの中古車では2016年のSafety Sense C設定と2017年改良後のグレード・福祉仕様の脚注を確認。発売年と車名だけで搭載を断定しないよう、装備表と個体の状態を並べます。'],
@@ -21,7 +22,7 @@ export const safetyLinks = {
   'prius-30-50-used-check.html': ['prius-50-2015-2018-2020-safety', '50系プリウスを候補にするなら2015年のSafety Sense PのS/Eオプション条件、2018年のTSS全車標準化、2020年のICS全車標準化を区切って装備表と個体を確認します。'],
   'rav4-50-corollacross-family-garage.html': ['rav4-2019-2020-parking-safety', 'RAV4 2019年型はICSのメーカーオプション条件、2020年8月の改良は全車標準化という差があります。車庫の寸法とは別に、候補車の駐車支援装着を資料で確かめてください。'],
   'rav4-50-hybrid-vs-phv-choice.html': ['rav4-2019-2020-parking-safety', 'RAV4の動力方式を比較した後は、2019年発売車と2020年8月改良車でインテリジェントクリアランスソナーの装着条件が異なることを確認。PHVの装備をガソリン・ハイブリッドへ転用しません。'],
-  'yaris-2020-gas-vs-hybrid-choice.html': ['yaris-2020-2021-2024-safety', 'ヤリスのガソリンとハイブリッドを比べる際、2021年の全車速追従レーダークルーズ標準化と2024年の交差点検知範囲拡大も別の年式条件です。動力方式だけで安全装備を判断しません。'],
+  'yaris-2020-gas-vs-hybrid-choice.html': ['yaris-2020-2021-2024-safety', '2021年ヤリスの全車速追従レーダークルーズ標準化はハイブリッド車とガソリン1.5L・CVT車に限られ、停止保持機能はありません。2024年の交差点検知範囲拡大も別年次です。1.0LやMTへ装備を一般化せず、型式と注文書を確認します。'],
   'vitz-130-vs-yaris-210-exterior.html': ['yaris-2020-2021-2024-safety', 'ヴィッツからヤリス210系へ乗り換える場合、ヤリス2020年発売、2021年改良、2024年改良で運転支援の発表内容が異なります。車名変更だけで最新機能が付くとは限りません。'],
   'solio-family-used-check.html': ['solio-ma37-2020-2025-safety', 'ソリオMA37Sの2020年発売車と2025年改良車はACCの停止保持や交差点対応などの条件が異なります。G・HYBRID MXのセーフティ サポート非装着も含め、グレードと個体の装備表を確認します。'],
   'solio-ma37-2020-vs-2025-face.html': ['solio-ma37-2020-2025-safety', '2025年改良車を顔つきで区別した後も、停止保持機能付ACCやブラインドスポットの搭載条件を外観から決められません。2020年型の非装着仕様も含め公式装備表で確認してください。'],
