@@ -197,10 +197,12 @@ try {
         await page.locator('#swap-comparison').click()
         const swapped = await page.locator('#custom-compare-result').innerText()
         const swappedUrl = await page.locator('#share-comparison').getAttribute('href')
+        const shared = new URLSearchParams(url)
+        const reversed = new URLSearchParams(swappedUrl)
         return { passed: before.includes('4,695 mm') && before.includes('4,260 mm') && after.includes('4,695 mm') &&
-          await page.locator('[name="rightGeneration"]').inputValue() === '3' && url === '?left=voxy%3A3&right=sienta%3A2' &&
-          await page.locator('[name="leftCar"]').inputValue() === 'sienta' && swapped.includes('右が435 mm') &&
-          swappedUrl === '?left=sienta%3A2&right=voxy%3A3',
+          await page.locator('[name="rightGeneration"]').inputValue() === '3' && shared.get('left') === 'voxy:3' && shared.get('right') === 'sienta:2' &&
+          shared.get('candidates')?.split(',').length === 2 && await page.locator('[name="leftCar"]').inputValue() === 'sienta' && swapped.includes('右が435 mm') &&
+          reversed.get('left') === 'sienta:2' && reversed.get('right') === 'voxy:3' && reversed.get('candidates')?.split(',').length === 2,
           sharedUrl: url, restored: after.includes('4,260 mm'), swappedUrl }
       })() : null
       const verifiedFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
