@@ -11,7 +11,7 @@ const brief = (slug, name, stages, sources) => ({
     generationOrPhase: stage.label,
     referenceYear: stage.period.match(/\d{4}/)?.[0] ?? '未確認',
     referenceCode: stage.code,
-    grade: '制作前に公式グレード別写真で固定（未確定）',
+    grade: stage.grade || '制作前に公式グレード別写真で固定（未確定）',
     bodyColor: '両段階で公式設定の同一色を確認して固定（未確定）',
     distinguishingCues: stage.appearance,
     referenceURL: sources[index],
@@ -77,10 +77,10 @@ export const nextUnpublishedVehicles = [
     slug: 'alto', name: 'アルト', maker: 'Suzuki', category: '軽自動車',
     uniqueQuestion: '2014年型と2021年型を標準車同士で比較し、アルトワークスの専用外装を混ぜない。',
     stages: [
-      { label: '8代目', period: '2014年12月〜2021年', code: 'HA36S（2WD標準車代表）', appearance: '直線的なボディと丸みのあるヘッドライト。ワークスの前面と区別。', subject: '2014年発売時の標準アルトL・2WD' },
+      { label: '8代目', period: '2014年12月〜2021年', code: 'DBA-HA36S（L CVT・FF）', grade: '2014年12月 L CVT・FF', appearance: '直線的なボディと丸みのあるヘッドライト。ワークスの前面と区別。', subject: '2014年発売時の標準アルトL・2WD' },
       { label: '9代目', period: '2021年12月〜', code: 'HA37S（標準車2WD代表）', appearance: 'より高いルーフと丸みのある全体形状。HYBRIDの型式とは区別。', subject: '2021年発売時の標準アルトL・2WD' },
     ],
-    sources: ['https://www.suzuki.co.jp/release/a/2014/1222/index.html', 'https://www.suzuki.co.jp/release/a/2021/1210/'],
+    sources: ['https://www.suzuki.co.jp/release/a/2014/1222/index.html', 'https://www.suzuki.co.jp/release/a/2021/1210/', 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/alto/28.pdf'],
   }),
   draft({
     slug: 'outlander-phev', name: 'アウトランダーPHEV', maker: 'Mitsubishi', category: 'SUV',
@@ -131,18 +131,18 @@ export const nextUnpublishedVehicles = [
     slug: 'wagon-r', name: 'ワゴンR', maker: 'Suzuki', category: '軽自動車',
     uniqueQuestion: '標準ワゴンRの5代目・6代目を、スティングレーやワゴンRスマイルと混同せず比べる。',
     stages: [
-      { label: '5代目', period: '2012年9月〜2017年1月', code: 'MH34S（FX 2WD代表）', appearance: '標準FXの灯火・グリルを固定。スティングレーの専用フェイスを除く。', subject: '2012年発売時の5代目FX・2WD' },
-      { label: '6代目', period: '2017年2月〜', code: 'MH35S（FA 2WD代表）', appearance: '標準FAの矩形の灯火。HYBRID FZ、スティングレーの異なる前面を除く。', subject: '2017年発売時の6代目FA・2WD' },
+      { label: '5代目', period: '2012年9月〜2017年1月', code: 'DBA-MH34S（FX CVT・FF）', grade: '2012年9月 FX CVT・FF', appearance: '標準FXの灯火・グリルを固定。スティングレーの専用フェイスを除く。', subject: '2012年発売時の5代目FX・2WD' },
+      { label: '6代目', period: '2017年2月〜', code: 'DBA-MH35S（FA CVT・FF）', grade: '2017年2月 FA CVT・FF', appearance: '標準FAの矩形の灯火。HYBRID FZ、スティングレーの異なる前面を除く。', subject: '2017年発売時の6代目FA・2WD' },
     ],
-    sources: ['https://www.suzuki.co.jp/release/a/2012/0906/index.html', 'https://www.suzuki.co.jp/release/a/2016/0201/'],
+    sources: ['https://www.suzuki.co.jp/release/a/2012/0906/index.html', 'https://www.suzuki.co.jp/release/a/2016/0201/', 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonr/72.pdf', 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonr/74_75.pdf'],
   }),
   draft({
     slug: 'corolla-touring', name: 'カローラ ツーリング', maker: 'Toyota', category: 'ワゴン',
-    uniqueQuestion: '2019年国内発売型と2022年改良を同じ世代として比較し、カローラスポーツと区別する。',
+    uniqueQuestion: '2019年国内発売時のハイブリッドG-Xと2022年改良後のハイブリッドGを同じ世代の別グレードとして比較し、カローラスポーツと区別する。',
     stages: [
-      { label: '国内発売時', period: '2019年9月〜2022年9月', code: '年式・グレード別型式は仕様表照合待ち', appearance: '国内向けワゴンの長いルーフとリヤ形状を固定。セダンとハッチバックを代用しない。', subject: '2019年発売時のツーリング標準グレード' },
-      { label: '2022年改良後', period: '2022年10月〜', code: '年式・グレード別型式は仕様表照合待ち', appearance: 'パワートレーンと装備の改良は世代交代ではない。外装差は公式写真で個別照合。', subject: '2022年改良後のツーリング同グレード' },
+      { label: '国内発売時', period: '2019年9月〜2022年9月', code: '6AA-ZWE211W（2019年10月 ハイブリッドG-X・FF）', grade: '2019年10月 ハイブリッド G-X・FF', appearance: '国内向けワゴンの長いルーフとリヤ形状を固定。セダンとハッチバックを代用しない。', subject: '2019年10月型のツーリング ハイブリッドG-X・FF' },
+      { label: '2022年改良後', period: '2022年10月〜', code: '6AA-ZWE219W（2022年10月 ハイブリッドG・FF）', grade: '2022年10月 ハイブリッド G・FF', appearance: 'パワートレーンと装備の改良は世代交代ではない。G-XとGは同一グレードではなく、外装差は公式写真で個別照合。', subject: '2022年10月型のツーリング ハイブリッドG・FF' },
     ],
-    sources: ['https://global.toyota/jp/newsroom/toyota/29375724.html', 'https://global.toyota/jp/newsroom/toyota/37986465.html'],
+    sources: ['https://global.toyota/jp/newsroom/toyota/29375724.html', 'https://global.toyota/jp/newsroom/toyota/37986465.html', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_TOURING/201910/10124325/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_TOURING/202210/10145591/'],
   }),
 ]

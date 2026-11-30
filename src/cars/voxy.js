@@ -65,7 +65,7 @@ const generations = [
     period: '2001年〜2007年',
     image: '/images/cars/voxy/gen1-2001.webp',
     annotations: [
-      { x: 33, y: 53.1, label: '3本クロームグリル', dir: 'bottom', labelX: 33 },
+      { x: 33, y: 53.1, label: '横基調の<wbr>細いグリル', dir: 'bottom', labelX: 33 },
       { x: 62, y: 23.4, label: '箱型シルエット', dir: 'top', labelX: 63.5 },
     ],
     facelift: {
@@ -83,8 +83,8 @@ const generations = [
     period: '2007年〜2014年',
     image: '/images/cars/voxy/gen2-2007.webp',
     annotations: [
-      { x: 29.5, y: 50.1, label: '大型クローム<wbr>エンブレム', dir: 'bottom', labelX: 21.9 },
-      { x: 34, y: 53.9, label: 'ハニカムメッシュ<wbr>グリル', dir: 'bottom', labelX: 46.2 },
+      { x: 29.5, y: 50.1, label: '中央の丸い<wbr>エンブレム', dir: 'bottom', labelX: 21.9 },
+      { x: 34, y: 53.9, label: '横方向の<wbr>グリル開口', dir: 'bottom', labelX: 46.2 },
       { x: 40.8, y: 41.8, label: '丸みを帯びた<wbr>フェイス', dir: 'top', labelX: 55.3 },
     ],
     facelift: {
@@ -102,7 +102,7 @@ const generations = [
     period: '2014年〜2021年',
     image: '/images/cars/voxy/gen3-2014.webp',
     annotations: [
-      { x: 30.4, y: 45.2, label: '鋭角的な<wbr>V字グリル', dir: 'bottom', labelX: 30.4 },
+      { x: 30.4, y: 45.2, label: '上下に広い<wbr>前面開口', dir: 'bottom', labelX: 30.4 },
       { x: 46.4, y: 53.2, label: 'スイープ<wbr>ヘッドライト', dir: 'bottom', labelX: 54.4 },
     ],
     facelift: {
@@ -114,7 +114,7 @@ const generations = [
     numeral: 'IV',
     era: '現行モデル',
     title: '90系',
-    code: 'MZRA90W / ZWR90W ほか',
+    code: 'MZRA90W / MZRA95W / ZWR90W / ZWR95W ほか',
     startYear: '2022',
     yearRange: '2022–現在',
     period: '2022年〜現在',
@@ -160,14 +160,10 @@ export default {
   // NOAH's "王道・落ち着いた" one (see noah.js) -- Elegant/Luxury/Formal
   // are NOAH/Alphard's register, not VOXY's.
   designAvoid: ['Elegant', 'Luxury', 'Formal'],
-  // Fixed across every generation's image so Hero/Compare/Timeline
-  // never accidentally mix grades or colors -- see
-  // docs/brand/design-identity.md. "Attitude Black Mica" is a real
-  // catalog color name for this nameplate; the word "Attitude" itself
-  // in Toyota's own naming reinforces this vehicle's Sharp/Aggressive
-  // register, not just a color pick.
-  representativeGrade: 'Standard model',
-  representativeColor: 'Attitude Black Mica',
+  // The four illustrative images do not share one proven grade or a
+  // catalog paint code. Toyota's dated albums identify different grades.
+  representativeGrade: '世代別の制作画像（グレード未固定）',
+  representativeColor: '黒系の比較表現色（正式塗色名は未照合）',
   // Hero vignette tint (see .hero-vignette in car-page.css) -- a few RGB
   // units cooler/steelier than the neutral base (11,12,14), matching
   // Sharp/Aggressive. Whisper-subtle by design, not a color filter.
@@ -180,18 +176,20 @@ export default {
   // metadata only -- never render this as a spec on the page.
   referenceLengthMm: 4695,
   references: {
-    checkedAt: '2026年8月9日',
+    checkedAt: '2026年11月30日',
     items: [
-      { generations: '60系・70系', label: 'トヨタ認定中古車 ヴォクシー車両情報', url: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/' },
-      { generations: '80系', label: 'トヨタ旧車情報 ヴォクシー', url: 'https://toyota.jp/carlineup/archive/voxy/' },
-      { generations: '90系', label: 'トヨタ WEBカタログ ヴォクシー', url: 'https://toyota.jp/request/webcatalog/voxy/?id=voxy_catalog' },
+      { generations: '60系・2001年発売時', label: 'Toyota公式 ヴォクシー／ノア 2001年画像アルバム', url: 'https://global.toyota/jp/album/images/21792373/' },
+      { generations: '70系・2007年発売時', label: 'Toyota公式 ヴォクシー／ノア 2007年画像アルバム', url: 'https://global.toyota/jp/album/images/21781368/' },
+      { generations: '80系・2014年発売時', label: 'Toyota公式 ヴォクシー／ノア 2014年画像アルバム', url: 'https://global.toyota/jp/album/images/21775271/' },
+      { generations: '80系・2017年改良', label: 'Toyota公式 ヴォクシー／ノア 2017年改良発表', url: 'https://global.toyota/jp/newsroom/toyota/21823080.html' },
+      { generations: '90系・2022年発売時', label: 'Toyota公式 ヴォクシー／ノア 2022年画像アルバム', url: 'https://global.toyota/jp/album/images/36614622/' },
     ],
   },
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/voxy/hero-gen4-3q.webp',
   generationGuide: {
     title: 'ヴォクシー歴代4世代の顔と型式を見分ける',
-    intro: '60系・70系・80系・90系の順に、ライトとグリルの形を見比べます。外観は候補を絞る手掛かりにし、最後は車検証の型式で確定してください。前期・後期やグレード差は個別ページで分けて確認します。',
+    intro: '60系・70系・80系・90系の順に、ライトとグリルの形を見比べます。制作画像の灯体・ホイール・色は、特定の年式やグレードを証明しません。外観で候補を絞ったら、実車写真・装備表・車検証の型式で確定してください。前期・後期やグレード差は個別ページで分けて確認します。',
     items: [
       { title: '60系', description: '3本の横基調グリルと、大きな一体型ヘッドランプを持つ初代。', meta: '2001年〜2007年 · AZR60G / AZR65G' },
       { title: '70系', description: 'ライトとグリルが分かれて見える、丸みを残したフロント。', meta: '2007年〜2014年 · ZRR70G / ZRR75G' },
@@ -201,7 +199,7 @@ export default {
   },
   quickGuide: {
     title: '60系・70系・80系・90系を3点で確認',
-    intro: '80系中古車を他社ミニバンと比べる場合、チャイルドシートを付けた状態の3列目への通路を実車で試します。 選択中の世代画像から、ライト・グリル・型式を短く確認できます。',
+    intro: '80系中古車を他社ミニバンと比べる場合、チャイルドシートを付けた状態の3列目への通路を実車で試します。選択中の世代画像は外観の手掛かりです。型式とグレードは車両資料で確認できます。',
     items: [
       { title: '60／70系', text: 'AZR60系は一体型大灯体、ZRR70系は上下に分かれて見える顔が手掛かりです。' },
       { title: '80系', text: '縦方向に存在感のある顔。2017年7月前後はZS同士で比較。中古車では型式・定員を資料で確認し、2列目、左右ドア、電源、修復歴と保証を実車で比べます。' },
@@ -213,6 +211,8 @@ export default {
     ],
   },
   guides: [
+    { href: '/voxy-90-sg-vs-sz-grade.html', label: '90系S-GとS-Zの装備条件', description: 'オットマン、ステップ、バックドアを発売時オプション条件で確認。', image: '/images/cars/voxy/gen4-2022.webp' },
+    { href: '/voxy-90-gas-vs-hybrid-choice.html', label: '90系 S-Zのガソリンとハイブリッド', description: '2022年S-Z・2WD・7人で型式、車重、見積条件を揃える。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy80-serena-c27-family-compare.html', label: 'ヴォクシー80系とセレナC27を家族で比較', description: '後席の動線、ガソリンとハイブリッド／e-POWER、支払総額を同条件で比べる。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ノア80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/voxy-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後と座席・ドア・電源を候補車ごとに照合。', image: '/images/cars/voxy/gen3-2014.webp' },

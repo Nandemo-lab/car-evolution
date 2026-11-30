@@ -5,6 +5,8 @@ on:
       - feature/model-search-after-content
       - codex/family-content-20261130
       - codex/integrated-growth-20261130
+      - codex/phase2-growth-20261130
+      - codex/phase3-growth-20261130
   workflow_dispatch:
 permissions:
   contents: read

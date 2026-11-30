@@ -1,0 +1,49 @@
+import { availableComparisonSpecs } from './compare-selection.js'
+
+// A row represents one year/grade/drive combination backed by its own source.
+// Missing facts remain unknown; a model name or body shape never fills a gap.
+export function verifiedVehicleRows(cars) {
+  return cars.flatMap(car => car.generations.flatMap((generation, index) =>
+    availableComparisonSpecs(car.slug, index)
+      .filter(spec => spec.source && spec.grade && spec.code)
+      .map(spec => ({ car, generation, index, spec,
+        key: `${car.slug}:${index}:${spec.id}`,
+        year: Number(/^\d{4}年/.exec(spec.grade)?.[0].slice(0, 4)) || null,
+      }))))
+}
+
+export function filterVerifiedVehicles(rows, filters = {}) {
+  return rows.filter(({ car, spec, year }) => {
+    if (filters.maker && (car.brand || car.maker) !== filters.maker) return false
+    if (filters.seats && spec.seats !== Number(filters.seats)) return false
+    for (const key of ['length', 'width', 'height']) {
+      if (filters[`${key}Max`] && !(Number.isFinite(spec[key]) && spec[key] <= Number(filters[`${key}Max`]))) return false
+    }
+    if (filters.drive && spec.drive !== filters.drive) return false
+    if (filters.powertrain) {
+      const powertrain = spec.powertrain || ''
+      if (filters.powertrain === 'ハイブリッド' && (!powertrain.includes('ハイブリッド') || powertrain.includes('プラグイン'))) return false
+      if (filters.powertrain !== 'ハイブリッド' && !powertrain.includes(filters.powertrain)) return false
+    }
+    if (filters.yearMin && !(year && year >= Number(filters.yearMin))) return false
+    if (filters.yearMax && !(year && year <= Number(filters.yearMax))) return false
+    if (filters.slidingDoors && !(spec.slidingDoors === true && spec.doorSource)) return false
+    return true
+  })
+}
+
+export function validGenerationPrefill(value, car) {
+  return /^(0|[1-9]\d?)$/.test(value || '') && Number(value) < (car?.generations?.length ?? 0)
+}
+
+export function checkedVehicleQuestions(spec) {
+  if (!spec?.source || !spec.grade || !spec.code) return []
+  const questions = [
+    `車検証の型式と販売店のグレード表記が、${spec.grade}・${spec.code}と一致するか`,
+    Number.isInteger(spec.seats) ? `この個体の乗車定員が${spec.seats}人で、後席・シートベルトの構成が一致するか` : null,
+    spec.drive ? `この個体の駆動方式が${spec.drive}で、売買書面にも同じ条件が記載されているか` : null,
+    spec.powertrain ? `動力方式が${spec.powertrain}で、整備記録と保証の対象範囲を確認したか` : null,
+    spec.slidingDoors === true && spec.doorSource ? '左右スライドドアの開閉・安全装置・オプション装備を実車で確認したか' : null,
+  ]
+  return questions.filter(Boolean)
+}

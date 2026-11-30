@@ -1,0 +1,38 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import voxy from '../src/cars/voxy.js'
+import sienta from '../src/cars/sienta.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill } from '../src/verified-vehicle-filter.js'
+
+const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
+
+test('filters exact grade records without filling unknown specs from the model', () => {
+  assert.ok(rows.length > 2)
+  assert.equal(new Set(rows.map(row => row.key)).size, rows.length)
+  const short = filterVerifiedVehicles(rows, { seats: '7', lengthMax: '4300', yearMin: '2020' })
+  assert.ok(short.some(row => row.car.slug === 'sienta' && row.spec.code === '5BA-MXPC10G'))
+  assert.ok(short.every(row => row.spec.seats === 7 && row.spec.length <= 4300 && row.year >= 2020))
+  assert.ok(filterVerifiedVehicles(rows, { drive: 'E-Four' }).every(row => row.spec.drive === 'E-Four'))
+})
+
+test('door filter requires explicit positive evidence tied to the selected grade', () => {
+  const result = filterVerifiedVehicles(rows, { slidingDoors: true })
+  assert.ok(result.length > 0)
+  assert.ok(result.every(row => row.spec.slidingDoors === true && row.spec.doorSource))
+  assert.ok(result.length < rows.length)
+})
+
+test('model questions distinguish source-backed grade fields from unknown fields', () => {
+  const grade = rows.find(row => row.spec.drive === 'E-Four')
+  assert.ok(grade)
+  const questions = checkedVehicleQuestions(grade.spec)
+  assert.ok(questions.some(question => question.includes(grade.spec.code)))
+  assert.ok(questions.some(question => question.includes('E-Four')))
+  assert.deepEqual(checkedVehicleQuestions({ grade: 'unknown' }), [])
+  assert.ok(!questions.some(question => question.includes('故障')))
+})
+
+test('a search link only preselects an existing generation with a canonical index', () => {
+  assert.equal(validGenerationPrefill('3', voxy), true)
+  for (const value of ['03', '-1', '9', '3junk', 'undefined', '', null]) assert.equal(validGenerationPrefill(value, voxy), false, String(value))
+})

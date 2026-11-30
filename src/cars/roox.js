@@ -20,6 +20,6 @@ export default {
     { title: '2025年：ルークス BB系', description: 'BB1A／BB2A等へフルモデルチェンジ。かどまる四角の意匠が目印ですが、標準車、ハイウェイスター、AUTECH LINEを同じ顔として扱いません。', meta: 'BB1A〜BB6A · 4代目' },
     { title: '中古車の確認順', description: '正式車名、型式、NA／ターボ、2WD／4WD、標準系／ハイウェイスターを照合。2025年登録だけでBB系と決めず、製造時期と車台番号を販売店へ確認します。', meta: '名称 → 型式 → 動力 → 外装系統' },
   ] },
-  guides: [{ href: '/roox-b4-vs-bb.html', label: 'ルークスB4系・BB系の違い', title: 'ルークス旧型と新型の違い', description: 'ハイウェイスターGターボ・2WDで新旧を比較。', image: '/images/cars/roox/bb2a-2025-highway-star.webp' }],
+  guides: [{ href: '/roox-bb-standard-vs-highwaystar.html', label: 'BB系標準車とハイウェイスター', description: '2025年型のS／XとGターボ、運転支援仕様を分けて確認。', image: '/images/cars/roox/bb2a-2025-highway-star.webp' }, { href: '/roox-b4-vs-bb.html', label: 'ルークスB4系・BB系の違い', title: 'ルークス旧型と新型の違い', description: 'ハイウェイスターGターボ・2WDで新旧を比較。', image: '/images/cars/roox/bb2a-2025-highway-star.webp' }],
   seo: { title: 'ルークス 歴代・型式｜B4系・BB系の違い | CarVista', description: '日産ルークスの初代、デイズ ルークス、B4系、BB系を整理。名称、型式、改良、標準車とハイウェイスター、中古車の確認順を解説します。' }, defaultIndex: 1, generations,
 }

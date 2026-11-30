@@ -20,6 +20,6 @@ export default {
     { title: '写真で迷う条件', description: 'KF後期のSports Appearanceは黒い外装部品が特徴ですが、それ自体は世代判定ではなくグレード条件です。グリル、灯火、車体寸法候補を見た後に型式を確認します。', meta: '世代差とグレード差を分離' },
     { title: '中古車の確認順', description: '型式、初度登録、燃料、駆動方式、グレード、商品改良時期を車両情報と整備記録で照合。ディーゼルとガソリンの維持条件も同じ表に混ぜません。', meta: '型式 → 燃料 → 駆動 → 改良時期' },
   ] },
-  guides: [{ href: '/cx-5-kf-vs-km.html', label: 'CX-5 KF系・KM系の違い', title: 'CX-5 KF系とKM系の違い', description: '2.5L・4WDでそろえ、サイズと装備を比較。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }],
+  guides: [{ href: '/cx5-kf-gas-vs-diesel-2020.html', label: 'KF系ガソリンとディーゼル', description: '2020年Smart Edition・FF・6ATを固定し、WLTCと燃料を比較。', image: '/images/cars/cx-5/kf5p-sports-appearance.webp' }, { href: '/cx-5-kf-vs-km.html', label: 'CX-5 KF系・KM系の違い', title: 'CX-5 KF系とKM系の違い', description: '2.5L・4WDでそろえ、サイズと装備を比較。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }],
   seo: { title: 'CX-5 歴代・型式｜KE・KF・KM系の違い | CarVista', description: 'マツダCX-5の初代KE、2代目KF、3代目KMを整理。改良境界、外観、動力・グレード差、中古車確認順を公式資料で解説します。' }, defaultIndex: 1, generations,
 }

@@ -163,6 +163,8 @@ export default {
     ],
   },
   guides: [
+    { href: '/freed-2024-air-vs-crosstar.html', label: '2024年AIRとCROSSTARの外装', description: '専用パーツと3列目設定を分けて確かめる。', image: '/images/cars/freed/gen3-2024.webp' },
+    { href: '/freed-2024-gas-vs-ehev-choice.html', label: '3代目ガソリンとe:HEVの選び方', description: 'AIR/CROSSTAR、席数、FF/4WDを先に揃えて選ぶ。', image: '/images/cars/freed/gen3-2024.webp' },
     { href: '/sienta-freed-family-compare.html', label: 'シエンタ10系と座席・荷室を比較', description: '2列5人と3列6・7人の使い方を、荷物を積んだ状態で比較。' },
     { href: '/freed-2024-seats-used-check.html', label: '2024年型の5・6・7人乗り確認', description: 'AIR・AIR EX・CROSSTARの定員、2列・3列と現車確認。', image: '/images/cars/freed/gen3-2024.webp' },
     { href:'/freed-model-code-years.html', label:'フリードの型式・年式一覧', description:'GB3からGT8まで、動力・駆動方式と改良の違いを確認。', image:'/images/cars/freed/gen3-2024.webp' },

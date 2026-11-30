@@ -200,6 +200,8 @@ export default {
     ],
   },
   guides: [
+    { href: '/stepwgn-rp6-air-vs-spada.html', label: '6代目AIRとSPADAを選ぶ', description: '2022年型のフロント・室内とキャプテンシートの条件を確認。', image: '/images/cars/stepwgn/gen6-2022.webp' },
+    { href: '/stepwgn-2022-gas-vs-ehev-choice.html', label: '2022年型ガソリンとe:HEV', description: 'AIR/SPADAと座席を固定して動力と支払条件を比較。', image: '/images/cars/stepwgn/gen6-2022.webp' },
     { href:'/stepwgn-rk-vs-rp.html', label:'ステップワゴン RK・RPの違い', description:'4代目と5代目の標準車を画像、型式、装備で比較する。', image:'/images/cars/stepwgn/gen5-2015.webp' },
     {
       eyebrow: '5TH VS 6TH · GENERATION GUIDE', title: '5代目RP系と6代目の違い', description: 'RP1〜RP5とRP6〜RP8を、外観・サイズ・装備で比較。',

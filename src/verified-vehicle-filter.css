@@ -1,0 +1,13 @@
+.vehicle-filter-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.vehicle-filter-controls label{display:flex;flex-direction:column;gap:5px}
+.vehicle-filter-controls input,.vehicle-filter-controls select{min-height:44px;max-width:100%;font:inherit;padding:6px;background:#171d22;color:inherit;border:1px solid #939ca3;border-radius:4px}
+.vehicle-filter-controls input[type=checkbox]{min-height:20px;width:20px;accent-color:#b9a06c}
+[data-verified-candidates] li{margin:12px 0;line-height:1.8}
+[data-verified-candidates] button{font:inherit;min-height:44px;margin:2px 4px;padding:6px 10px}
+.size-visual{margin:22px 0;padding:12px;border:1px solid #626b71;border-radius:6px}
+.size-visual li{list-style:none;padding:12px 0;border-top:1px solid #626b71}
+.size-visual ul{padding:0}
+.size-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.size-bars div{display:flex;flex-direction:column;gap:3px}
+.size-bars meter{width:100%;height:16px}
+@media(max-width:600px){.size-bars{grid-template-columns:1fr}.vehicle-filter-controls{grid-template-columns:1fr}}

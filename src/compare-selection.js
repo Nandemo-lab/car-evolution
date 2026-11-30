@@ -175,13 +175,212 @@ export const additionalExactSpecs = {
   ],
 }
 
+// Phase 3: independently checked manufacturer catalog grades. Fuel economy is test-cycle specific.
+export const phase3ExactSpecs = {
+  'noah:3': [
+    { id: '2022-10141632', grade: '2022年1月 ハイブリッドS-G 1.8L ハイブリッド FF・7人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1630, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141632/' },
+    { id: '2022-10141633', grade: '2022年1月 ハイブリッドS-G 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141633/' },
+    { id: '2022-10141634', grade: '2022年1月 ハイブリッドS-G 1.8L ハイブリッド FF・8人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1630, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141634/' },
+    { id: '2022-10141635', grade: '2022年1月 ハイブリッドZ 1.8L ハイブリッド FF・7人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1670, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141635/' },
+    { id: '2022-10141636', grade: '2022年1月 ハイブリッドZ 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1710, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141636/' },
+    { id: '2022-10141637', grade: '2022年1月 ハイブリッドG 1.8L ハイブリッド FF・7人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1630, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141637/' },
+    { id: '2022-10141638', grade: '2022年1月 ハイブリッドG 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141638/' },
+    { id: '2022-10141640', grade: '2022年1月 ハイブリッドX 1.8L ハイブリッド FF・7人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1630, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141640/' },
+    { id: '2022-10141641', grade: '2022年1月 ハイブリッドX 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141641/' },
+    { id: '2022-10141642', grade: '2022年1月 ハイブリッドX 1.8L ハイブリッド FF・8人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1630, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141642/' },
+    { id: '2022-10141643', grade: '2022年1月 S-Z 2.0L ガソリン FF・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1640, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141643/' },
+    { id: '2022-10141644', grade: '2022年1月 S-Z 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1700, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141644/' },
+    { id: '2022-10141646', grade: '2022年1月 S-G 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141646/' },
+    { id: '2022-10141648', grade: '2022年1月 S-G 2.0L ガソリン 4WD・8人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141648/' },
+    { id: '2022-10141649', grade: '2022年1月 Z 2.0L ガソリン FF・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1640, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141649/' },
+    { id: '2022-10141650', grade: '2022年1月 Z 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1700, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141650/' },
+    { id: '2022-10141651', grade: '2022年1月 G 2.0L ガソリン FF・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.1 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141651/' },
+    { id: '2022-10141652', grade: '2022年1月 G 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141652/' },
+    { id: '2022-10141654', grade: '2022年1月 G 2.0L ガソリン 4WD・8人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141654/' },
+    { id: '2022-10141656', grade: '2022年1月 X 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141656/' },
+    { id: '2022-10141658', grade: '2022年1月 X 2.0L ガソリン 4WD・8人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1670, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141658/' },
+  ],
+  'prius:4': [
+    { id: '2023-10147105', grade: '2023年1月 Z 2.0L ハイブリッド E-Four・5人乗り', code: '6AA-MXWH65', length: 4600, width: 1780, height: 1430, wheelbase: 2750, turningRadius: 5.4, seats: 5, weight: 1480, drive: 'E-Four', powertrain: '2.0L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202301/10147105/' },
+    { id: '2023-10147106', grade: '2023年1月 G 2.0L ハイブリッド FF・5人乗り', code: '6AA-MXWH60', length: 4600, width: 1780, height: 1430, wheelbase: 2750, turningRadius: 5.4, seats: 5, weight: 1400, drive: 'FF', powertrain: '2.0L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 28.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202301/10147106/' },
+    { id: '2023-10147107', grade: '2023年1月 G 2.0L ハイブリッド E-Four・5人乗り', code: '6AA-MXWH65', length: 4600, width: 1780, height: 1430, wheelbase: 2750, turningRadius: 5.4, seats: 5, weight: 1460, drive: 'E-Four', powertrain: '2.0L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202301/10147107/' },
+    { id: '2023-10147109', grade: '2023年1月 U 1.8L ハイブリッド E-Four・5人乗り', code: '6AA-ZVW65', length: 4600, width: 1780, height: 1420, wheelbase: 2750, turningRadius: 5.3, seats: 5, weight: 1420, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 30.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202301/10147109/' },
+  ],
+  'aqua:1': [
+    { id: '2022-10146642', grade: '2022年11月 G 1.5L ハイブリッド E-Four・5人乗り', code: '6AA-MXPK16', length: 4050, width: 1695, height: 1505, wheelbase: 2600, turningRadius: 5.2, seats: 5, weight: 1220, drive: 'E-Four', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 30 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202211/10146642/' },
+    { id: '2022-10146644', grade: '2022年11月 B 1.5L ハイブリッド E-Four・5人乗り', code: '6AA-MXPK15', length: 4050, width: 1695, height: 1505, wheelbase: 2600, turningRadius: 5.2, seats: 5, weight: 1190, drive: 'E-Four', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 30.1 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202211/10146644/' },
+    { id: '2021-10139542', grade: '2021年7月 X 1.5L ハイブリッド FF・5人乗り', code: '6AA-MXPK11', length: 4050, width: 1695, height: 1485, wheelbase: 2600, turningRadius: 5.2, seats: 5, weight: 1120, drive: 'FF', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 34.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139542/' },
+    { id: '2021-10139546', grade: '2021年7月 X 1.5L ハイブリッド E-Four・5人乗り', code: '6AA-MXPK16', length: 4050, width: 1695, height: 1505, wheelbase: 2600, turningRadius: 5.2, seats: 5, weight: 1220, drive: 'E-Four', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 30 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139546/' },
+  ],
+  'sienta:2': [
+    { id: '2022-10144747', grade: '2022年8月 ハイブリッドX 1.5L ハイブリッド FF・7人乗り', code: '6AA-MXPL10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 7, weight: 1350, drive: 'FF', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 28.5 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144747/' },
+    { id: '2022-10144749', grade: '2022年8月 ハイブリッドX 1.5L ハイブリッド FF・5人乗り', code: '6AA-MXPL10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 5, weight: 1330, drive: 'FF', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 28.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144749/' },
+    { id: '2022-10144757', grade: '2022年8月 ハイブリッドG 1.5L ハイブリッド E-Four・7人乗り', code: '6AA-MXPL15G', length: 4260, width: 1695, height: 1715, wheelbase: 2750, turningRadius: 5, seats: 7, weight: 1410, drive: 'E-Four', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 25.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144757/' },
+    { id: '2022-10144762', grade: '2022年8月 Z 1.5L ガソリン FF・5人乗り', code: '5BA-MXPC10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 5, weight: 1280, drive: 'FF', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144762/' },
+    { id: '2022-10144763', grade: '2022年8月 G 1.5L ガソリン FF・7人乗り', code: '5BA-MXPC10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 7, weight: 1300, drive: 'FF', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144763/' },
+    { id: '2022-10144765', grade: '2022年8月 X 1.5L ガソリン FF・7人乗り', code: '5BA-MXPC10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 7, weight: 1290, drive: 'FF', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144765/' },
+    { id: '2022-10144766', grade: '2022年8月 X 1.5L ガソリン FF・5人乗り', code: '5BA-MXPC10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5, seats: 5, weight: 1270, drive: 'FF', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144766/' },
+  ],
+}
+
+// Additional distinct grade, drivetrain and model-year configurations checked from Toyota catalog pages.
+export const phase3MoreSpecs = {
+  'voxy:3': [
+    { id: '2022-10141620', grade: '2022年1月 ハイブリッドS-Z 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1710, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141620/' },
+    { id: '2022-10141622', grade: '2022年1月 ハイブリッドS-G 1.8L ハイブリッド E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1690, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141622/' },
+    { id: '2022-10141623', grade: '2022年1月 ハイブリッドS-G 1.8L ハイブリッド FF・8人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1640, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141623/' },
+    { id: '2022-10141625', grade: '2022年1月 S-Z 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1700, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141625/' },
+    { id: '2022-10141627', grade: '2022年1月 S-G 2.0L ガソリン 4WD・7人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141627/' },
+    { id: '2022-10141629', grade: '2022年1月 S-G 2.0L ガソリン 4WD・8人乗り', code: '6BA-MZRA95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141629/' },
+  ],
+  'rav4:0': [
+    { id: '2019-10120925', grade: '2019年4月 G Zパッケージ 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1690, wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1620, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120925/' },
+    { id: '2019-10120927', grade: '2019年4月 X 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1570, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120927/' },
+    { id: '2019-10120928', grade: '2019年4月 X 2.0L ガソリン FF・5人乗り', code: '6BA-MXAA52', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1500, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120928/' },
+    { id: '2019-10120931', grade: '2019年4月 ハイブリッドX 2.5L ハイブリッド E-Four・5人乗り', code: '6AA-AXAH54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1670, drive: 'E-Four', powertrain: '2.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 20.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120931/' },
+    { id: '2019-10120932', grade: '2019年4月 ハイブリッドX 2.5L ハイブリッド FF・5人乗り', code: '6AA-AXAH52', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1620, drive: 'FF', powertrain: '2.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 21.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120932/' },
+  ],
+  'yaris:3': [
+    { id: '2020-10127864', grade: '2020年2月 ハイブリッドX 1.5L ハイブリッド FF・5人乗り', code: '6AA-MXPH10', length: 3940, width: 1695, height: 1500, wheelbase: 2550, turningRadius: 4.8, seats: 5, weight: 1050, drive: 'FF', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 36 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127864/' },
+    { id: '2020-10127865', grade: '2020年2月 ハイブリッドX 1.5L ハイブリッド E-Four・5人乗り', code: '6AA-MXPH15', length: 3940, width: 1695, height: 1515, wheelbase: 2550, turningRadius: 5.1, seats: 5, weight: 1160, drive: 'E-Four', powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 30.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127865/' },
+    { id: '2020-10127869', grade: '2020年2月 G 1.5L ガソリン FF・5人乗り', code: '5BA-MXPA10', length: 3940, width: 1695, height: 1500, wheelbase: 2550, turningRadius: 4.8, seats: 5, weight: 1000, drive: 'FF', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 21.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127869/' },
+    { id: '2020-10127871', grade: '2020年2月 G 1.0L ガソリン FF・5人乗り', code: '5BA-KSP210', length: 3940, width: 1695, height: 1500, wheelbase: 2550, turningRadius: 4.8, seats: 5, weight: 970, drive: 'FF', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 20.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127871/' },
+    { id: '2020-10127873', grade: '2020年2月 X Bパッケージ 1.0L ガソリン FF・5人乗り', code: '5BA-KSP210', length: 3940, width: 1695, height: 1500, wheelbase: 2550, turningRadius: 4.8, seats: 5, weight: 940, drive: 'FF', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 20.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127873/' },
+  ],
+  'harrier:3': [
+    { id: '2020-10130073', grade: '2020年6月 Z レザーパッケージ 2.0L ガソリン FF・5人乗り', code: '6BA-MXUA80', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130073/' },
+    { id: '2020-10130076', grade: '2020年6月 G レザーパッケージ 2.0L ガソリン FF・5人乗り', code: '6BA-MXUA80', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1580, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130076/' },
+    { id: '2020-10130079', grade: '2020年6月 S 2.0L ガソリン FF・5人乗り', code: '6BA-MXUA80', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1530, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130079/' },
+    { id: '2020-10130080', grade: '2020年6月 Z レザーパッケージ 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXUA85', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1660, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130080/' },
+    { id: '2020-10130081', grade: '2020年6月 Z 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXUA85', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1650, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130081/' },
+    { id: '2020-10130082', grade: '2020年6月 G レザーパッケージ 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXUA85', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1640, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130082/' },
+    { id: '2020-10130086', grade: '2020年6月 S 2.0L ガソリン 4WD・5人乗り', code: '6BA-MXUA85', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1590, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130086/' },
+  ],
+  'alphard:3': [
+    { id: '2023-10149468', grade: '2023年6月 Z 2.5L ガソリン 4WD・7人乗り', code: '3BA-AGH45W', length: 4995, width: 1850, height: 1935, wheelbase: 3000, turningRadius: 5.9, seats: 7, weight: 2120, drive: '4WD', powertrain: '2.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.3 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/202306/10149468/' },
+  ],
+  'alphard:2': [
+    { id: '2022-10143000', grade: '2022年5月 2.5S タイプゴールドIII 2.5L ガソリン FF・7人乗り', code: '3BA-AGH30W', length: 4950, width: 1850, height: 1935, wheelbase: 3000, turningRadius: 5.8, seats: 7, weight: 1970, drive: 'FF', powertrain: '2.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/202205/10143000/' },
+    { id: '2022-10143002', grade: '2022年5月 2.5S タイプゴールドIII 2.5L ガソリン 4WD・7人乗り', code: '3BA-AGH35W', length: 4950, width: 1850, height: 1950, wheelbase: 3000, turningRadius: 5.8, seats: 7, weight: 2030, drive: '4WD', powertrain: '2.5L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/202205/10143002/' },
+  ],
+  'corolla-cross:0': [
+    { id: '2021-10139982', grade: '2021年9月 ハイブリッド Z 1.8L ハイブリッド FF・5人乗り', code: '6AA-ZVG11', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1410, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139982/' },
+    { id: '2021-10139983', grade: '2021年9月 ハイブリッド S 1.8L ハイブリッド FF・5人乗り', code: '6AA-ZVG11', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1380, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139983/' },
+    { id: '2021-10139984', grade: '2021年9月 ハイブリッド G 1.8L ハイブリッド FF・5人乗り', code: '6AA-ZVG11', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1380, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139984/' },
+    { id: '2021-10139986', grade: '2021年9月 ハイブリッド S 1.8L ハイブリッド E-Four・5人乗り', code: '6AA-ZVG15', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1490, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 24.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139986/' },
+    { id: '2021-10139987', grade: '2021年9月 ハイブリッド G 1.8L ハイブリッド E-Four・5人乗り', code: '6AA-ZVG15', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1490, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 24.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139987/' },
+    { id: '2021-10139989', grade: '2021年9月 S 1.8L ガソリン FF・5人乗り', code: '3BA-ZSG10', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1330, drive: 'FF', powertrain: '1.8L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139989/' },
+    { id: '2021-10139990', grade: '2021年9月 G 1.8L ガソリン FF・5人乗り', code: '3BA-ZSG10', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1330, drive: 'FF', powertrain: '1.8L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139990/' },
+    { id: '2021-10139991', grade: '2021年9月 G X 1.8L ガソリン FF・5人乗り', code: '3BA-ZSG10', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1330, drive: 'FF', powertrain: '1.8L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 14.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202109/10139991/' },
+  ],
+  'roomy:0': [
+    { id: '2016-10107114', grade: '2016年11月 カスタムG S 1.0L ガソリン FF・5人乗り', code: 'DBA-M900A', length: 3725, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1080, drive: 'FF', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 24.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107114/' },
+    { id: '2016-10107116', grade: '2016年11月 G-T 1.0L ターボガソリン FF・5人乗り', code: 'DBA-M900A', length: 3700, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1100, drive: 'FF', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 21.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107116/' },
+    { id: '2016-10107120', grade: '2016年11月 X S 1.0L ガソリン FF・5人乗り', code: 'DBA-M900A', length: 3700, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1070, drive: 'FF', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 24.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107120/' },
+    { id: '2016-10107121', grade: '2016年11月 X 1.0L ガソリン FF・5人乗り', code: 'DBA-M900A', length: 3700, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1070, drive: 'FF', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 24.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107121/' },
+    { id: '2016-10107125', grade: '2016年11月 カスタムG S 1.0L ガソリン 4WD・5人乗り', code: 'DBA-M910A', length: 3725, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1130, drive: '4WD', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107125/' },
+    { id: '2016-10107127', grade: '2016年11月 G S 1.0L ガソリン 4WD・5人乗り', code: 'DBA-M910A', length: 3700, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1130, drive: '4WD', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107127/' },
+    { id: '2016-10107133', grade: '2016年11月 X 1.0L ガソリン 4WD・5人乗り', code: 'DBA-M910A', length: 3700, width: 1670, height: 1735, wheelbase: 2490, turningRadius: 4.6, seats: 5, weight: 1130, drive: '4WD', powertrain: '1.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 22 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ROOMY/201611/10107133/' },
+  ],
+  'raize:0': [
+    { id: '2019-10127081', grade: '2019年11月 G 1.0L ターボガソリン FF・5人乗り', code: '5BA-A200A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 970, drive: 'FF', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127081/' },
+    { id: '2019-10127082', grade: '2019年11月 X S 1.0L ターボガソリン FF・5人乗り', code: '5BA-A200A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 970, drive: 'FF', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127082/' },
+    { id: '2019-10127083', grade: '2019年11月 X 1.0L ターボガソリン FF・5人乗り', code: '5BA-A200A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 970, drive: 'FF', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127083/' },
+    { id: '2019-10127086', grade: '2019年11月 G 1.0L ターボガソリン 4WD・5人乗り', code: '5BA-A210A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 1040, drive: '4WD', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127086/' },
+    { id: '2019-10127087', grade: '2019年11月 X S 1.0L ターボガソリン 4WD・5人乗り', code: '5BA-A210A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 1040, drive: '4WD', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127087/' },
+    { id: '2019-10127088', grade: '2019年11月 X 1.0L ターボガソリン 4WD・5人乗り', code: '5BA-A210A', length: 3995, width: 1695, height: 1620, wheelbase: 2525, turningRadius: 4.9, seats: 5, weight: 1040, drive: '4WD', powertrain: '1.0L ターボガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/201911/10127088/' },
+  ],
+}
+
+// Facelift, seating and powertrain configurations from individual manufacturer catalog pages.
+export const phase3HistoricalSpecs = {
+  'noah:2': [
+    { id: '2014-10090269', grade: '2014年4月 Si 2.0L ガソリン FF・7人乗り', code: 'DBA-ZRR80W', length: 4710, width: 1730, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 16 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090269/' },
+    { id: '2014-10090271', grade: '2014年4月 Si 2.0L ガソリン 4WD・7人乗り', code: 'DBA-ZRR85W', length: 4710, width: 1730, height: 1870, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090271/' },
+    { id: '2014-10090272', grade: '2014年4月 Si 2.0L ガソリン FF・8人乗り', code: 'DBA-ZRR80W', length: 4710, width: 1730, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 16 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090272/' },
+    { id: '2014-10090274', grade: '2014年4月 Si 2.0L ガソリン 4WD・8人乗り', code: 'DBA-ZRR85W', length: 4710, width: 1730, height: 1870, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090274/' },
+    { id: '2014-10090285', grade: '2014年4月 G 2.0L ガソリン 4WD・7人乗り', code: 'DBA-ZRR85G', length: 4695, width: 1695, height: 1865, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1660, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090285/' },
+    { id: '2014-10090287', grade: '2014年4月 G 2.0L ガソリン 4WD・8人乗り', code: 'DBA-ZRR85G', length: 4695, width: 1695, height: 1865, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1660, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201404/10090287/' },
+  ],
+  'voxy:2': [
+    { id: '2014-10086723', grade: '2014年2月 ハイブリッドX 1.8L ハイブリッド FF・7人乗り', code: 'DAA-ZWR80G', length: 4695, width: 1695, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1610, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'JC08', kmPerL: 23.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201402/10086723/' },
+    { id: '2014-10086686', grade: '2014年1月 ZS 2.0L ガソリン 4WD・7人乗り', code: 'DBA-ZRR85W', length: 4710, width: 1730, height: 1870, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086686/' },
+    { id: '2014-10086689', grade: '2014年1月 ZS 2.0L ガソリン FF・8人乗り', code: 'DBA-ZRR80W', length: 4710, width: 1730, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 16 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086689/' },
+    { id: '2014-10086691', grade: '2014年1月 ZS 2.0L ガソリン 4WD・8人乗り', code: 'DBA-ZRR85W', length: 4710, width: 1730, height: 1870, wheelbase: 2850, turningRadius: 5.5, seats: 8, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086691/' },
+    { id: '2014-10086694', grade: '2014年1月 V 2.0L ガソリン 4WD・7人乗り', code: 'DBA-ZRR85G', length: 4695, width: 1695, height: 1865, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1660, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 14.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086694/' },
+    { id: '2020-10129966', grade: '2020年4月 ハイブリッドZS 1.8L ハイブリッド FF・7人乗り', code: '6AA-ZWR80W', length: 4710, width: 1735, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1620, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 19 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202004/10129966/' },
+    { id: '2020-10129967', grade: '2020年4月 ZS 2.0L ガソリン FF・7人乗り', code: '3BA-ZRR80W', length: 4710, width: 1735, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 13.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202004/10129967/' },
+    { id: '2020-10129968', grade: '2020年4月 ZS 2.0L ガソリン 4WD・7人乗り', code: '3BA-ZRR85W', length: 4710, width: 1735, height: 1870, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1680, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 12.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202004/10129968/' },
+  ],
+  'corolla-cross:0': [
+    { id: '2025-10158207', grade: '2025年5月 ハイブリッド S 1.8L ハイブリッド FF・5人乗り', code: '6AA-ZVG13', length: 4455, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1370, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158207/' },
+    { id: '2025-10158208', grade: '2025年5月 ハイブリッド S 1.8L ハイブリッド E-Four・5人乗り', code: '6AA-ZVG16', length: 4455, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1470, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 24.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158208/' },
+    { id: '2025-10158209', grade: '2025年5月 ハイブリッド G 1.8L ハイブリッド FF・5人乗り', code: '6AA-ZVG13', length: 4455, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1370, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158209/' },
+    { id: '2025-10158210', grade: '2025年5月 ハイブリッド G 1.8L ハイブリッド E-Four・5人乗り', code: '6AA-ZVG16', length: 4455, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1470, drive: 'E-Four', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 24.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158210/' },
+    { id: '2023-10150893', grade: '2023年10月 Z 2.0L ガソリン FF・5人乗り', code: '4BA-MXGA10', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1380, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 16.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202310/10150893/' },
+    { id: '2023-10150895', grade: '2023年10月 G X 2.0L ガソリン FF・5人乗り', code: '4BA-MXGA10', length: 4490, width: 1825, height: 1620, wheelbase: 2640, turningRadius: 5.2, seats: 5, weight: 1360, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 16.6 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202310/10150895/' },
+  ],
+}
+
+// Verified additions to the existing representative catalog grades; these do not count as new configurations.
+export const representativeSpecDetails = {
+  'voxy:3': { weight: 1610, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 15 } },
+  'sienta:2': { weight: 1300, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.3 } },
+  'rav4:0': { weight: 1690, drive: 'E-Four', fuelEconomy: { cycle: 'WLTC', kmPerL: 20.6 } },
+  'harrier:3': { weight: 1570, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.4 } },
+  'alphard:1': { weight: 1890, drive: 'FF' },
+  'alphard:2': { weight: 1980, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 11.6 } },
+  'corolla-cross:0': { weight: 1400, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 26.4 } },
+  'noah:1': { weight: 1590, drive: 'FF' },
+  'vellfire:0': { weight: 1890, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 10.8 } },
+  'vellfire:1': { weight: 1980, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 11.6 } },
+  'noah:2': { weight: 1570, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 16 } },
+  'noah:3': { weight: 1600, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 15 } },
+  'voxy:1': { weight: 1590, drive: 'FF' },
+  'voxy:2': { weight: 1570, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 16 } },
+  'sienta:0': { weight: 1210, drive: 'FF' },
+  'sienta:1': { weight: 1320, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 20.2 } },
+  'alphard:3': { weight: 2060, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.6 } },
+  'vellfire:2': { weight: 2180, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.3 } },
+  'aqua:0': { weight: 1080, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 35.4 } },
+  'aqua:1': { weight: 1130, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 33.6 } },
+  'yaris:2': { weight: 990, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 20.6 } },
+  'yaris:3': { weight: 1060, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 35.8 } },
+  'prius:2': { weight: 1350, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 30.4 } },
+  'prius:3': { weight: 1360, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 37.2 } },
+  'prius:4': { weight: 1420, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 28.6 } },
+  'harrier:2': { weight: 1580, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 16 } },
+  'roomy:0': { weight: 1070, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 24.6 } },
+  'esquire:0': { weight: 1570, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 16 } },
+  'raize:0': { weight: 1050, drive: '4WD', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 } },
+  'noah:0': { weight: 1480, drive: 'FF' },
+  'voxy:0': { weight: 1480, drive: 'FF' },
+  'alphard:0': { weight: 1780, drive: 'FF' },
+  'harrier:0': { weight: 1650, drive: 'FF' },
+  'harrier:1': { weight: 1760, drive: '4WD' },
+  'prius:0': { weight: 1240, drive: 'FF' },
+  'prius:1': { weight: 1270, drive: 'FF' },
+  'yaris:0': { weight: 870, drive: 'FF' },
+  'yaris:1': { weight: 1030, drive: 'FF' },
+}
+
 export function availableComparisonSpecs(slug, index) {
   const key = `${slug}:${index}`
   const representative = exactSpecs[key]
   return [
-    ...(representative ? [{ ...representative, id: 'representative' }] : []),
+    ...(representative ? [{ ...representative, ...representativeSpecDetails[key], id: 'representative' }] : []),
     ...(additionalExactSpecs[key] ?? []),
+    ...(phase3ExactSpecs[key] ?? []),
+    ...(phase3MoreSpecs[key] ?? []),
+    ...(phase3HistoricalSpecs[key] ?? []),
   ]
+}
+
+/** No cross-cycle fuel-economy arithmetic, even when both values are present. */
+export function comparableFuelEconomy(left, right) {
+  const a = left?.fuelEconomy, b = right?.fuelEconomy
+  if (!a || !b || a.cycle !== b.cycle) return null
+  return { cycle: a.cycle, difference: Math.round((a.kmPerL - b.kmPerL) * 10) / 10 }
 }
 
 export function parseComparisonQuery(query, cars) {

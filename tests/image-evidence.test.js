@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import serena from '../src/cars/serena.js'
 import roomy from '../src/cars/roomy.js'
+import voxy from '../src/cars/voxy.js'
 
 const registry = readFileSync(new URL('../docs/product/vehicle-image-verification-registry.tsv', import.meta.url), 'utf8')
   .trim().split(/\r?\n/).slice(1).map(line => line.split('\t'))
@@ -56,4 +57,21 @@ test('2026 Roomy artwork does not certify the color or optional exterior of a ca
   assert.match(roomy.representativeColor, /未照合/)
   assert.doesNotMatch(roomy.representativeColor, /Plum Brown Crystal Mica/)
   assert.match(roomy.generationGuide.intro, /色や細部装備は証明しません/)
+})
+
+test('illustrative Voxy generations have year-matched Toyota albums without claiming one grade or paint', () => {
+  for (const [path, source] of [
+    ['/images/cars/voxy/gen1-2001.webp', '/21792373/'],
+    ['/images/cars/voxy/gen2-2007.webp', '/21781368/'],
+    ['/images/cars/voxy/gen3-2014.webp', '/21775271/'],
+    ['/images/cars/voxy/gen4-2022.webp', '/36614622/'],
+  ]) {
+    const row = byPath.get(path)
+    assert.equal(row[3], 'HOLD')
+    assert.ok(row[4].endsWith(source), path)
+    assert.match(row[6], /1対1/)
+  }
+  assert.match(voxy.representativeColor, /未照合/)
+  assert.match(voxy.generationGuide.intro, /制作画像の灯体・ホイール・色は/)
+  assert.doesNotMatch(voxy.representativeGrade, /Standard model/)
 })

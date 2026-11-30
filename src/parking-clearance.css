@@ -3,5 +3,6 @@
 #parking-clearance-form label{display:grid;gap:5px;font-size:15px}
 #parking-clearance-form input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid #646668;border-radius:4px;background:#1c1e20;color:#f5f1e9;font:inherit}
 #parking-clearance-form input:focus-visible,#parking-clearance-form button:focus-visible{outline:2px solid #d4b77c;outline-offset:2px}
+#parking-clearance-form select{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid #646668;border-radius:4px;background:#1c1e20;color:#f5f1e9;font:inherit}
 #parking-clearance-form button{min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:#d4b77c;color:#171717;font:inherit;font-weight:600;cursor:pointer}
 #parking-clearance-result{margin-top:24px}
