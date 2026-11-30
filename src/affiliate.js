@@ -82,8 +82,12 @@ const replacementAdvice = {
 }
 
 const comparisonWorksheet = {
-  '/cars/voxy.html': '/voxy-80-used-check.html#replacement-cost-heading',
-  '/voxy-80-zenki-kouki.html': '/voxy-80-used-check.html#replacement-cost-heading',
+  '/cars/noah.html': { href: '/trade-in-vs-separate-sale.html', label: '下取りと別売却の実質負担を先に比べる' },
+  '/cars/voxy.html': { href: '/voxy-80-used-check.html#replacement-cost-heading', label: '購入見積書と売却手取りの差額を先に比べる' },
+  '/cars/tanto.html': { href: '/trade-in-vs-separate-sale.html', label: '下取りと別売却の実質負担を先に比べる' },
+  '/noah-80-vs-90.html': { href: '/trade-in-vs-separate-sale.html', label: '下取りと別売却の実質負担を先に比べる' },
+  '/voxy-80-zenki-kouki.html': { href: '/voxy-80-used-check.html#replacement-cost-heading', label: '購入見積書と売却手取りの差額を先に比べる' },
+  '/tanto-la600s-vs-la650s.html': { href: '/trade-in-vs-separate-sale.html', label: '下取りと別売却の実質負担を先に比べる' },
 }
 
 const journeys = [
@@ -147,7 +151,7 @@ export function vehicleDecisionHtml(destinations = affiliateDestinations, { page
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
     const worksheet = key === 'valuation' && comparisonWorksheet[pagePath]
-      ? `<p><a href="${comparisonWorksheet[pagePath]}">購入見積書と売却手取りの差額を先に比べる</a></p>` : ''
+      ? `<p><a href="${comparisonWorksheet[pagePath].href}">${comparisonWorksheet[pagePath].label}</a></p>` : ''
     const contextualAdvice = key === 'valuation' ? replacementAdvice[pagePath] ?? advice : purchaseAdvice[pagePath] ?? advice
     return link ? `<details open data-vehicle-intent="${key}"><summary>${title}</summary><p>${contextualAdvice}</p>${worksheet}${link}</details>` : ''
   }).join('')

@@ -650,7 +650,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
   const policy=readFileSync(new URL('../dist/editorial-policy.html',import.meta.url),'utf8')
   assert.ok(policy.includes('忍者AdMaxの広告枠も停止'))
   assert.ok(policy.includes('AdSense広告スクリプトの読み込みは停止'))
-  assert.ok(policy.includes('最終更新：2026年11月27日'))
+  assert.ok(policy.includes('最終更新：2026年12月1日'))
   const aqua=readFileSync(new URL('../src/cars/aqua.js',import.meta.url),'utf8')
   assert.ok(aqua.includes('https://toyota.jp/pages/contents/aqua/002_p_010/pdf/aqua_spec_202509.pdf'))
   assert.ok(!aqua.includes('/request/webcatalog/aqua/aqua_main_202509.pdf'))

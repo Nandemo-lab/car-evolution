@@ -73,6 +73,12 @@ test('only selected replacement pages can show the approved valuation creative',
   assert.match(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/noah-80-vs-90.html' }), /売却手取り/)
   const voxy = vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/voxy.html' })
   assert.match(voxy, /\/voxy-80-used-check\.html#replacement-cost-heading/)
+  for (const path of ['/cars/noah.html', '/cars/tanto.html', '/noah-80-vs-90.html', '/tanto-la600s-vs-la650s.html']) {
+    const html = vehicleDecisionHtml({ valuation: approved }, { pagePath: path })
+    assert.match(html, /\/trade-in-vs-separate-sale\.html/, path)
+    assert.ok(html.indexOf('trade-in-vs-separate-sale.html') < html.indexOf('data-referral="valuation"'), path)
+    assert.equal((html.match(/px\.a8\.net/g) ?? []).length, 1, path)
+  }
   assert.equal((voxy.match(/px\.a8\.net/g) ?? []).length, 1) // the approved creative is unchanged
   assert.doesNotMatch(vehicleDecisionHtml({ valuation: approved }, { pagePath: '/cars/noah.html' }), /voxy-80-used-check/)
 })
