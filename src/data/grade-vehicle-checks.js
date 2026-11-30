@@ -1,6 +1,7 @@
 // Concrete condition checks that distinguish an official launch photo from
 // the used vehicle or quote. The representative artwork is not evidence.
 export const gradeVehicleChecks = {
+  'solio-2025-standard-vs-bandit': 'スズキの2025年公式写真は標準HYBRID MZとバンディットHYBRID MVであり、標準MGやMXの装備写真ではありません。Z12EとCVTは同じ改良期の条件ですが、停止保持付きACC、電動パーキング、ブレーキホールドはグレード条件を確認します。車庫で後席へ子どもを乗せる側のドアを操作し、MZとMVの同じ駆動・ナビ・用品を選んだ見積書で差額を確かめてください。2020年型の制作画像を2025年の純正フロントとして扱いません。',
   'serena-c28-luxion-vs-highwaystar-v': '2022年発売時のLUXIONとハイウェイスターVは同じe-POWERでも運転支援の設定が違います。ProPILOT 2.0を必要条件にする場合は、注文書の正式グレード、利用条件と現車の操作部を確認し、ハイウェイスターVの外観から搭載を推定しないでください。2025年末の顔の改良、2026年のLUXION価格・装備変更は別時点です。中古在庫を比較するなら登録年月と仕様変更時点を揃え、3列目を使う家族の定員、荷室、保証を現車で確認します。',
   'rav4-50-adventure-vs-gz-face': 'トヨタの2019年発売写真のAdventureはオプション装着車です。AdventureとG“Z package”はともにダイナミックトルクベクタリングAWDを設定し、19インチホイールだけでは外装系列を識別できません。グリル、スキッドプレート、フェンダーの大型モールを公式写真と現車で一組として比較し、社外用品や交換部品があれば車台番号に対応するグレードと整備記録を優先してください。2025年発売の6代目Adventureの寸法を2019年50系へ流用しません。',
   'vellfire-40-z-premier-vs-executive-lounge': 'トヨタの2023年発売資料にあるZ Premier代表写真は2.4Lターボガソリン・2WD・オプション装着車です。Executive LoungeのHEVとその写真を並べると、動力、駆動、装備まで同時に変わります。後席の価値を比べるなら、Z PremierもHEVに指定して2WD同士またはE-Four同士の注文書を取り、同じ座席に家族を座らせて操作部と足元を試してください。ターボに魅力を感じる場合はグレード差の計算から外し、走行と燃料費を別に比べます。',

@@ -1,6 +1,18 @@
 // Two use cases on selected existing articles, tied to the manufacturer's
 // stated variants. They are decisions to test, never predicted cost outcomes.
 export const powertrainUseCases = {
+  'alphard-40-hev-vs-phev-seats': {
+    topic: '七人目の席と充電設備を別に決める',
+    a: '親族を含め7人で移動する日：2023年HEVの候補グレードで車検証の定員を確認し、全員着座の荷物と3列目への通路を現車で試す。',
+    b: '普段6人以内で静かな送迎を優先する日：2025年PHEV Executive Loungeの6席と、駐車場で充電できる時間・工事費・ケーブル保管場所を確認する。',
+    decision: 'トヨタの2025年発表ではPHEVは6人乗りとして追加され、HEVも1月7日に一部改良されています。2023年発売時HEVの写真と2025年PHEVの写真を比べて席の差だけを動力差としないでください。6席で足りない日はPHEVを候補から外し、充電できない週も含めて費用を見積もります。',
+  },
+  'stepwgn-2022-gas-vs-ehev-choice': {
+    topic: 'AIRかSPADAを先に決めて乗り比べる',
+    a: '街中の送迎を中心に使う：AIRまたはSPADAの同じ席数・駆動でガソリン車を選び、停車と発進、2列目から3列目への通路を家族と試す。',
+    b: '高速道路や長い移動が多い：同じタイプ・席数のe:HEVも同じ経路で試し、年間距離と年次別の同一燃費測定方式で燃料費を別に計算する。',
+    decision: 'Hondaの発売資料にAIRとSPADA、ガソリンとe:HEVがあることは、すべての駆動・席数の組み合わせが買えるという意味ではありません。見積書で対象仕様を固定し、2026年BLACK EDITIONなど後発の特別装備を2022年発売時へ遡らせず、バックドアを自宅車庫で開けてください。',
+  },
   'solio-2020-mild-vs-2022-hybrid': {
     topic: 'CVTと5AGSを使う道で試す',
     a: '毎日短距離を送迎する：2020年型の対象マイルドハイブリッドを選び、坂道と駐車時の発進、後席の乗降を現車で確認する。',
