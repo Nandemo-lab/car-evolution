@@ -407,7 +407,16 @@ test('42比較ページの初期HTMLに本文・出典・画像・メモが揃�
     assert.ok(html.includes(renderedData.answer.title),file)
     assert.ok(html.includes('lc-visual-first'), `${file}: visual-first layout`)
     assert.ok(html.includes('data-download-inspection'),file)
-    for(const car of data.cars) assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+    for(const car of data.cars) {
+      if (car.image === null) {
+        assert.equal(file, 'prius-50-vs-60.js', `${file}: unreviewed image omission`)
+        assert.equal(car.id, 'prius50')
+        assert.match(html, /画像照合中/)
+        assert.doesNotMatch(html, /(?:src|href)="(?:null|undefined)"/)
+      } else {
+        assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+      }
+    }
     for(const source of data.sources) assert.ok(html.includes(source.href),file)
     const built=readFileSync(new URL(`../dist/${file.replace('.js','.html')}`,import.meta.url),'utf8')
     assert.ok(built.includes('data-prerendered="true"'),file)
