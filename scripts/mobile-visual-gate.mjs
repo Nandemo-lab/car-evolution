@@ -204,7 +204,8 @@ try {
           sharedUrl: url, restored: after.includes('4,260 mm'), swappedUrl }
       })() : null
       const verifiedFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
-        await page.locator('details.comparison-notebook:has(> .vehicle-filter-controls) > summary').click()
+        const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
+        if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
         const candidates = await page.locator('[data-verified-candidates] button[data-verified-key]').count()
         await page.locator('[data-verified-candidates] button[data-verified-side="0"]').first().click()
