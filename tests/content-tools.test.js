@@ -64,6 +64,14 @@ test('寸法と定員は公式資料で年式・グレードを固定した世�
   assert.deepEqual([sienta.spec.length, sienta.spec.width, sienta.spec.height, sienta.spec.seats], [4260, 1695, 1695, 7])
   assert.match(voxy.spec.source, /^https:\/\/toyota\.jp\//)
   assert.equal(compareSelection({ car: pair[0].car, generation: pair[0].car.generations[0] }, pair[1])[0].spec, null)
+  assert.deepEqual([voxy.spec.wheelbase, voxy.spec.turningRadius, voxy.spec.slidingDoors], [2850, 5.5, true])
+  assert.deepEqual([sienta.spec.wheelbase, sienta.spec.turningRadius, sienta.spec.slidingDoors], [2750, 5.0, true])
+  const suvPair = parseComparisonQuery('?left=rav4:0&right=harrier:3', cars)
+  const [rav4, harrier] = compareSelection(...suvPair)
+  assert.deepEqual([rav4.spec.code, rav4.spec.length, rav4.spec.wheelbase, rav4.spec.seats], ['6AA-AXAH54', 4600, 2690, 5])
+  assert.deepEqual([harrier.spec.code, harrier.spec.length, harrier.spec.wheelbase, harrier.spec.seats], ['6BA-MXUA80', 4740, 2690, 5])
+  assert.equal(rav4.spec.slidingDoors, undefined) // Unsupported details stay unknown.
+  assert.equal(compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec, null)
 })
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
@@ -485,10 +493,10 @@ test('個別の配列形式出典を優先し、確認日を捏造しない',()=
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
-test('公開候補151 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
+test('公開候補156 URLの初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(urls.length,151)
+  assert.equal(urls.length,156)
   for(const url of urls){
     const pathname=new URL(url).pathname
     const html=readFileSync(new URL(`../dist${pathname==='/'?'/index.html':pathname}`,import.meta.url),'utf8')
@@ -589,7 +597,7 @@ test('制作方針は現在の広告運用と公式出典に一致する',()=>{
 test('全公開ページは独立したスマホ用ホームヘッダー・先頭ボタンを初期HTMLに持つ',()=>{
   const sitemap=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...sitemap.matchAll(/<loc>https:\/\/carvista\.jp(.*?)<\/loc>/g)].map(match=>match[1]||'/')
-  assert.equal(urls.length,151)
+  assert.equal(urls.length,156)
   for(const url of urls){
     const file=url==='/'?'index.html':url.replace(/^\//,'')
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')

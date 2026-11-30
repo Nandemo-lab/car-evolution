@@ -1,7 +1,9 @@
 // Exact catalog grades only. Other generations must not inherit these dimensions.
 const exactSpecs = {
-  'voxy:3': { grade: '2022年1月 S-G ガソリン 2WD・7人乗り', length: 4695, width: 1730, height: 1895, seats: 7, powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141626/' },
-  'sienta:2': { grade: '2022年8月 Z ガソリン 2WD・7人乗り', length: 4260, width: 1695, height: 1695, seats: 7, powertrain: '1.5L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144761/' },
+  'voxy:3': { grade: '2022年1月 S-G ガソリン 2WD・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, powertrain: '2.0L ガソリン', slidingDoors: true, doorSource: 'https://global.toyota/jp/newsroom/toyota/36614622.html', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141626/' },
+  'sienta:2': { grade: '2022年8月 Z ガソリン 2WD・7人乗り', code: '5BA-MXPC10G', length: 4260, width: 1695, height: 1695, wheelbase: 2750, turningRadius: 5.0, seats: 7, powertrain: '1.5L ガソリン', slidingDoors: true, doorSource: 'https://global.toyota/jp/newsroom/toyota/37542166.html', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144761/' },
+  'rav4:0': { grade: '2019年4月 HYBRID G E-Four・5人乗り', code: '6AA-AXAH54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, powertrain: '2.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120929/' },
+  'harrier:3': { grade: '2020年6月 G ガソリン 2WD・5人乗り', code: '6BA-MXUA80', length: 4740, width: 1855, height: 1660, wheelbase: 2690, turningRadius: 5.5, seats: 5, powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130078/' },
 }
 
 export function parseComparisonQuery(query, cars) {

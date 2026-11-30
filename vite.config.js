@@ -567,6 +567,11 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'forester-sl-harrier80-family-suv.html': { name: 'フォレスターSLとハリアー80系｜家族のSUVを外観・荷室で比べる', title: 'フォレスターSLとハリアー80系｜家族のSUVを外観・荷室で比べる | CarVista', description: '2025年フォレスターSLと2020年ハリアー80系を画像とメーカー資料で比較。AWD、荷室、乗降を同じ条件で確認します。', image: '/images/cars/forester/forester-current-studio-v1.webp', models: [{ name: 'フォレスター6代目', url: '/cars/forester.html' }, { name: 'ハリアー80系', url: '/cars/harrier.html' }] },
+  'cx5-kf-harrier80-exterior.html': { name: 'CX-5 KFとハリアー80系｜外観・荷室・動力の選び方', title: 'CX-5 KFとハリアー80系｜外観・荷室・動力の選び方 | CarVista', description: 'CX-5 KF系とハリアー80系の外観を比較。発売年・装備やガソリン／ディーゼルの条件を混同せず、候補車の荷室で確かめます。', image: '/images/cars/cx-5/kf5p-sports-appearance.webp', models: [{ name: 'CX-5 KF系', url: '/cars/cx-5.html' }, { name: 'ハリアー80系', url: '/cars/harrier.html' }] },
+  'nbox-jf5-roox-b45a-family.html': { name: 'N-BOX JF5とルークスB45A｜軽スーパーハイトの比較', title: 'N-BOX JF5とルークスB45A｜軽スーパーハイトの比較 | CarVista', description: '2023年型N-BOX標準車と2023年型ルークス ハイウェイスターの外観と乗降を比較。グレード差を混同せず確認。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'N-BOX JF5系・標準車', url: '/cars/n-box.html' }, { name: 'ルークスB45A・ハイウェイスター', url: '/cars/roox.html' }] },
+  'delica-mini-spacia-mk94-door-use.html': { name: 'デリカミニとスペーシア3代目｜後席ドアと荷室の比較', title: 'デリカミニとスペーシア3代目｜後席ドアと荷室の比較 | CarVista', description: '2023年型デリカミニT Premiumと3代目スペーシアの外観・乗降を比較。異なるグレードを明示して荷室と駐車場で試す。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp', models: [{ name: 'デリカミニ 2023年型 T Premium', url: '/cars/delica-mini.html' }, { name: 'スペーシア3代目・標準車', url: '/cars/spacia.html' }] },
+  'prius60-corolla-cross-family-choice.html': { name: 'プリウス60系とカローラクロス｜後席・荷物・用途で選ぶ', title: 'プリウス60系とカローラクロス｜後席・荷物・用途で選ぶ | CarVista', description: '2023年プリウス60系とカローラクロスの制作画像で外観を比較。後席、荷室、駐車枠、年次別グレードを確認する。', image: '/images/cars/prius/gen5-2023-mxwh60.png', models: [{ name: 'プリウス60系 2023年型', url: '/cars/prius.html' }, { name: 'カローラクロス 2023年型 HYBRID Z', url: '/cars/corolla-cross.html' }] },
   'hustler-2014-vs-2026-exterior.html': {
     name: 'ハスラー初代と2代目改良型の外観',
     title: `ハスラー初代と2026年型の違い｜丸い灯火とボディ形状 | ${SITE_NAME}`,

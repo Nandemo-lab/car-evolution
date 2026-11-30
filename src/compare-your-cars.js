@@ -37,15 +37,19 @@ if (form) {
     result.innerHTML = `<h2>比較結果</h2><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
       ${row('代表画像', compared.map(item => `<figure class="guide-visual"><img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy"><figcaption>比較用の制作画像。実車の仕様は証明できません。</figcaption></figure>`))}
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
-      ${row('代表型式', compared.map(item => safe(item.code || '未確認')))}
+      ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
       ${row('外観の手がかり', compared.map(item => safe(item.features.join('／') || '車種ページの公式資料を確認')))}
       ${row('数値の対象仕様', compared.map(item => safe(item.spec?.grade || '年式・グレードを特定した諸元は未確認')))}
+      ${row('数値の対象型式', compared.map(item => safe(item.spec?.code || '未確認')))}
       ${row('全長', compared.map(item => dimension(item, 'length')))}
       ${row('全幅', compared.map(item => dimension(item, 'width')))}
       ${row('全高', compared.map(item => dimension(item, 'height')))}
+      ${row('ホイールベース', compared.map(item => dimension(item, 'wheelbase')))}
+      ${row('最小回転半径', compared.map(item => item.spec?.turningRadius != null ? `${item.spec.turningRadius.toFixed(1)} m` : '未確認'))}
       ${row('乗車定員', compared.map(item => item.spec ? `${item.spec.seats}人` : '未確認'))}
       ${row('パワートレーン', compared.map(item => safe(item.spec?.powertrain || '未確認')))}
-      ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}`))}
+      ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
+      ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
     </tbody></table></div><p>数値は記載した年式・グレード・駆動方式にだけ対応します。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a id="share-comparison" href="${safe(comparisonQuery(...selection))}">この比較条件のURLを開く</a></p>`
     trackEvent('compare_custom_generations', { left: compared[0].slug, right: compared[1].slug })
   }
