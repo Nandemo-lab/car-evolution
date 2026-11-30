@@ -13,7 +13,7 @@ import { homeCatalog, homeCarsHtml } from '../src/home-cars-html.js'
 import { assignAnnotationLanes } from '../src/annotation-layout.js'
 import { topCardVisualAudit, getDiscoveryImage } from '../src/discovery.js'
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
-import { compareSelection } from '../src/compare-selection.js'
+import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
@@ -45,6 +45,25 @@ test('任意比較は異なる2車種と同一車種の別世代を許し同じ�
   assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: noah, generation: noah.generations[0] })?.length, 2)
   assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[1] })?.[1].href, '/cars/voxy.html')
   assert.equal(compareSelection({ car: voxy, generation: voxy.generations[0] }, { car: voxy, generation: voxy.generations[0] }), null)
+})
+
+test('比較URLは掲載済み車種の有効な別世代だけを復元する', () => {
+  const pair = parseComparisonQuery('?left=voxy:3&right=sienta:2', cars)
+  assert.deepEqual(pair?.map(item => item.car.slug), ['voxy', 'sienta'])
+  assert.equal(comparisonQuery(...pair), '?left=voxy%3A3&right=sienta%3A2')
+  assert.equal(parseComparisonQuery('?left=voxy:3&right=voxy:3', cars), null)
+  assert.equal(parseComparisonQuery('?left=fit:0&right=voxy:3', cars), null)
+  assert.equal(parseComparisonQuery('?left=voxy:99&right=sienta:2', cars), null)
+  assert.equal(parseComparisonQuery('?left=voxy:3&right=javascript:0', cars), null)
+})
+
+test('寸法と定員は公式資料で年式・グレードを固定した世代だけに出す', () => {
+  const pair = parseComparisonQuery('?left=voxy:3&right=sienta:2', cars)
+  const [voxy, sienta] = compareSelection(...pair)
+  assert.deepEqual([voxy.spec.length, voxy.spec.width, voxy.spec.height, voxy.spec.seats], [4695, 1730, 1895, 7])
+  assert.deepEqual([sienta.spec.length, sienta.spec.width, sienta.spec.height, sienta.spec.seats], [4260, 1695, 1695, 7])
+  assert.match(voxy.spec.source, /^https:\/\/toyota\.jp\//)
+  assert.equal(compareSelection({ car: pair[0].car, generation: pair[0].car.generations[0] }, pair[1])[0].spec, null)
 })
 
 test('TOP車種カードで別車種が同一画像データを共有しない', () => {
