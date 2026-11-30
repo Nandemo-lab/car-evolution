@@ -24,7 +24,7 @@ html[data-review="a"] .home-hero-era,html[data-review="b"] .home-hero-era,html[d
 html[data-review="a"] .home-hero-era img,html[data-review="b"] .home-hero-era img,html[data-review="c"] .home-hero-era img{object-fit:cover;transform:scale(var(--hero-car-scale,1))}
 html[data-review="a"] .home-hero-era-label,html[data-review="b"] .home-hero-era-label,html[data-review="c"] .home-hero-era-label{text-shadow:0 1px 5px #000;font-size:11px;gap:3px}
 html[data-review="a"] .home-hero-era-label strong,html[data-review="b"] .home-hero-era-label strong,html[data-review="c"] .home-hero-era-label strong{font-size:14px}
-html[data-review="a"] .home-hero-era-label span,html[data-review="b"] .home-hero-era-label span,html[data-review="c"] .home-hero-era-label span{font-size:9px}
+html[data-review="a"] .home-hero-era-label span,html[data-review="b"] .home-hero-era-label span,html[data-review="c"] .home-hero-era-label span{font-size:11px}
 html[data-review="a"] .home-hero-evolution-caption,html[data-review="b"] .home-hero-evolution-caption,html[data-review="c"] .home-hero-evolution-caption{display:block;margin:8px 0 0;font-size:13px;line-height:1.5;letter-spacing:normal;opacity:1}
 html[data-review="a"] .home-hero-evolution-caption>span,html[data-review="b"] .home-hero-evolution-caption>span,html[data-review="c"] .home-hero-evolution-caption>span{display:none}
 html[data-review="a"] .home-hero-evolution-caption strong,html[data-review="b"] .home-hero-evolution-caption strong,html[data-review="c"] .home-hero-evolution-caption strong{font-weight:500;color:var(--review-gold)}
@@ -38,10 +38,11 @@ html[data-review="a"] .model-finder>label,html[data-review="b"] .model-finder>la
 html[data-review="a"] .model-finder>div:first-of-type,html[data-review="b"] .model-finder>div:first-of-type,html[data-review="c"] .model-finder>div:first-of-type{display:flex;gap:7px}
 html[data-review="a"] .model-finder input,html[data-review="b"] .model-finder input,html[data-review="c"] .model-finder input{min-width:0;min-height:46px;background:#1a1b1d;border:1px solid #44474a;border-radius:3px;color:#f0f0ed;padding:10px 12px;font-size:16px}
 html[data-review="a"] .model-finder button,html[data-review="b"] .model-finder button,html[data-review="c"] .model-finder button{min-width:62px;min-height:46px;padding:7px 13px;background:var(--review-gold);color:#161616;border:0;border-radius:3px;font-size:14px;font-weight:600}
-html[data-review="a"] .model-finder-help,html[data-review="b"] .model-finder-help,html[data-review="c"] .model-finder-help{font-size:12px;line-height:1.5;color:var(--review-muted)}
+html[data-review="a"] .model-finder-help,html[data-review="b"] .model-finder-help,html[data-review="c"] .model-finder-help{font-size:13px;line-height:1.5;color:var(--review-muted)}
 html[data-review="a"] .year-finder,html[data-review="b"] .year-finder,html[data-review="c"] .year-finder{background:none;border:0;border-radius:0}
 html[data-review="a"] .year-finder-heading h3,html[data-review="b"] .year-finder-heading h3,html[data-review="c"] .year-finder-heading h3{font-size:16px;font-weight:500}
-html[data-review="a"] .year-finder-heading p,html[data-review="b"] .year-finder-heading p,html[data-review="c"] .year-finder-heading p{font-size:12px;line-height:1.5;color:var(--review-muted)}
+html[data-review="a"] .year-finder-heading p,html[data-review="b"] .year-finder-heading p,html[data-review="c"] .year-finder-heading p{font-size:13px;line-height:1.5;color:var(--review-muted)}
+html[data-review="a"] .year-finder-result>p,html[data-review="b"] .year-finder-result>p,html[data-review="c"] .year-finder-result>p{font-size:13px;line-height:1.55}
 html[data-review="a"] .year-finder select,html[data-review="b"] .year-finder select,html[data-review="c"] .year-finder select{min-height:46px;background-color:#1a1b1d;border:1px solid #44474a;border-radius:3px;color:var(--review-ink);font-size:14px}
 html[data-review="a"] .year-finder button,html[data-review="b"] .year-finder button,html[data-review="c"] .year-finder button{min-height:44px;background:none;border:1px solid #aaa8a2;border-radius:3px;color:var(--review-ink);font-size:13px;font-weight:500}
 html[data-review="a"] .maker-filter,html[data-review="b"] .maker-filter,html[data-review="c"] .maker-filter{border:0;padding:0}
