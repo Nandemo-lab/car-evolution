@@ -242,9 +242,41 @@ try {
         await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
         const fuel = await page.locator('[data-fuel-result]').innerText()
+        await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
+        await page.locator('[data-planning-form] [name="spaceLength"]').fill('5800')
+        await page.locator('[data-planning-form] [name="spaceWidth"]').fill('2600')
+        await page.locator('[data-planning-form] [name="distanceKm"]').fill('12000')
+        await page.locator('[data-planning-form] [name="purchaseBudgetMan"]').fill('350')
+        for (const index of [0, 1]) {
+          for (const [field, amount] of Object.entries({ purchaseYen: '3000000', downPaymentYen: '1000000', annualRatePercent: '2', taxYen: '35000', insuranceYen: '65000',
+            maintenanceYen: '70000', resale3Yen: '1800000', resale5Yen: '1300000', resale10Yen: '300000' })) {
+            await page.locator(`[data-planning-form] [name="${field}${index}"]`).fill(amount)
+          }
+        }
+        await page.locator('[data-planning-form] button[type="submit"]').click()
+        const ownership = await page.locator('[data-planning-result]').innerText()
+        await page.locator('[data-save-candidates]').click()
+        const savedKeys = await page.evaluate(() => JSON.parse(localStorage.getItem('carvista.verified-candidates.v1') || 'null')?.keys?.length)
+        const sharedNoInputs = !(await page.locator('[data-share-candidates]').getAttribute('href')).includes('purchaseBudgetMan')
+        await page.goto(base + '/parking-clearance.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const parkingInherited = await page.locator('[name="spaceLength"]').inputValue() === '5800' &&
+          await page.locator('[name="spaceWidth"]').inputValue() === '2600'
+        await page.goto(base + '/used-car-estimate-compare.html?spec=noah%3A3%3A2022-10141632', { waitUntil: 'networkidle' })
+        const budgetInherited = (await page.locator('#auto-loan-form').innerText()).includes('350万円') &&
+          await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === '300'
+        await page.locator('#auto-loan-form [name="downMan"]').fill('100')
+        await page.locator('#auto-loan-form [name="annualRatePercent"]').fill('2')
+        await page.locator('#auto-loan-form [name="months"]').fill('60')
+        await page.locator('#auto-loan-form button').click()
+        const termComparison = await page.locator('#auto-loan-terms').innerText()
+        await page.goto(base + '/choose-two-vehicles.html?candidates=noah%3A3%3A2022-10141632%2Cnoah%3A3%3A2022-10141633', { waitUntil: 'networkidle' })
         return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
-          fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年'),
-          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel }
+          fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年') &&
+          ownership.includes('3年') && ownership.includes('10年') && ownership.includes('借入利息') && savedKeys === 2 && sharedNoInputs &&
+          parkingInherited && budgetInherited && termComparison.includes('3年') && termComparison.includes('10年'),
+          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel,
+          ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, parkingInherited, budgetInherited,
+          termComparison: termComparison.slice(0, 180) }
       })() : null
       const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {
         const picker = page.locator('#parking-verified-spec')

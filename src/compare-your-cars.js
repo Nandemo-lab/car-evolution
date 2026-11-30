@@ -5,14 +5,18 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill } from './verified-vehicle-filter.js'
-import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks } from './vehicle-selection-journey.js'
+import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates } from './vehicle-selection-journey.js'
 import { annualFuelComparison } from './vehicle-running-cost.js'
+import { readPlanningState, updatePlanningState } from './vehicle-planning-state.js'
+import { mountBuyerPlanning } from './buyer-planning-ui.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
 const bySlug = new Map(cars.map(car => [car.slug, car]))
 const safe = value => escapeText(String(value ?? ''))
+const local = () => { try { return localStorage } catch { return null } }
+const session = () => { try { return sessionStorage } catch { return null } }
 
 const form = document.querySelector('#custom-compare')
 if (form) {
@@ -52,7 +56,8 @@ if (form) {
   }
 
   const verifiedRows = verifiedVehicleRows(cars)
-  let candidateKeys = selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows)
+  const hasSharedCandidates = new URLSearchParams(location.search).has('candidates')
+  let candidateKeys = hasSharedCandidates ? selectCandidateKeys(new URLSearchParams(location.search).get('candidates'), verifiedRows) : restoreCandidateList(verifiedRows, local())
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -68,11 +73,12 @@ if (form) {
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label>
     </div><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
-    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>候補はこの画面と共有URLだけで扱い、保存・外部送信しません。比較する2台を選び、次に駐車枠と現車を確認できます。</p><div data-candidate-list aria-live="polite"></div></section>`
+    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
   form.after(finder)
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   const candidateList = finder.querySelector('[data-candidate-list]')
+  const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
   const selectedFilters = () => Object.fromEntries([...filterControls.querySelectorAll('select,input')]
     .map(input => [input.name, input.type === 'checkbox' ? input.checked : input.value]))
   const sharedQuery = selection => candidateShareQuery(candidateKeys, verifiedRows, selectedFilters(), selection ? comparisonQuery(...selection) : '')
@@ -83,9 +89,10 @@ if (form) {
       return `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}｜${safe(item.spec.grade)}</strong>
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
-        <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
+        <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
     }).join('')}</ol><button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と絞り込み条件をURLで共有</a>。3台目は左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
+    planning.renderInputs()
   }
   function selectVerifiedRow(item, side) {
     const pair = selectors[side]
@@ -132,6 +139,16 @@ if (form) {
       form.requestSubmit()
       result.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }
+  })
+  finder.querySelector('[data-save-candidates]').addEventListener('click', () => {
+    finder.querySelector('[data-save-status]').textContent = saveCandidateList(candidateKeys, verifiedRows, local())
+      ? '現在の候補をこの端末に保存しました。' : '候補がないか、この端末では保存機能を利用できません。'
+  })
+  finder.querySelector('[data-clear-candidates]').addEventListener('click', () => {
+    const cleared = clearSavedCandidates(local())
+    candidateKeys = []
+    renderCandidates()
+    finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
   })
   const incoming = new URLSearchParams(location.search)
   for (const input of filterControls.querySelectorAll('select,input')) {
@@ -182,6 +199,8 @@ if (form) {
       const max = Math.max(...values)
       return [`<li><strong>${label}：${safe(numericDifference(key, unit))}</strong><div class="size-bars">${values.map((value, index) => `<div><span>${index === 0 ? '左' : '右'} ${value.toLocaleString('ja-JP')} ${unit}</span><meter min="0" max="${max}" value="${value}">${value} ${unit}</meter></div>`).join('')}</div></li>`]
     })
+    const planningState = readPlanningState(session())
+    const selectedGradeKeys = selection.map(item => `${item.car.slug}:${item.index}:${item.specId || ''}`)
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
     const economyDifference = economy
       ? economy.difference === 0 ? `${economy.cycle}モードでは同じ数値`
@@ -211,7 +230,16 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="10000" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="170" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力は保存・送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${economy ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : ''}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p><a href="/parking-clearance.html">駐車スペースとの寸法差を確かめる</a> ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    result.querySelector('[data-fuel-planning]')?.addEventListener('input', event => {
+      const field = event.target
+      if (field.value === '' || !field.checkValidity()) return
+      if (['distanceKm', 'yenPerLitre'].includes(field.name)) updatePlanningState({ [field.name]: Number(field.value) }, session())
+      if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
+        const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
+        if (verifiedRows.some(row => row.key === key)) updatePlanningState({ purchaseByGrade: { [key]: Number(field.value) } }, session())
+      }
+    })
     result.querySelector('[data-fuel-planning]')?.addEventListener('submit', event => {
       event.preventDefault()
       const fields = event.currentTarget.elements

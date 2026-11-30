@@ -1,6 +1,7 @@
 import { writeFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
+import { crossSegmentPurchaseExamples } from '../src/data/cross-segment-purchase-examples.js'
 
 const root = new URL('../', import.meta.url)
 const safe = value => String(value).replace(/[&<>"']/g, char =>
@@ -31,7 +32,7 @@ export async function renderCrossGuide(guide) {
 <section><h2>対象車と公式資料を固定する</h2><div class="table-scroll"><table><thead><tr><th scope="col">車種・世代</th><th scope="col">今回の資料で確認できること</th><th scope="col">公式資料</th></tr></thead><tbody>${modelRows}</tbody></table></div><p>発表時の一般説明を、後年の全グレードや中古車の個体装備へ広げません。数値は同じ年式・型式・グレード・駆動方式で確認できる場合だけ<a href="/choose-two-vehicles.html?${safe(comparisonQuery)}">2台比較</a>に表示します。</p></section>
 <section><h2>現車と見積もりで比べる3点</h2><div class="table-scroll"><table><thead><tr><th scope="col">判断すること</th><th scope="col">確認方法</th></tr></thead><tbody>${questions}</tbody></table></div></section>
 <section><h2>どちらを候補に残すか</h2><p>${safe(guide.decision)}</p><ol class="steps"><li>車検証または注文書で型式、初度登録、定員、駆動方式を確認する。</li><li>選んだグレードのメーカー資料と現車装備を照合し、試乗・荷物・車庫の条件をそろえる。</li><li>支払総額、修復歴、整備記録、保証を1台ごとに書き出す。実際の状態や価格は個体ごとに異なる。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリスト</a> ｜ <a href="/parking-clearance.html">駐車枠と寸法を確認</a> ｜ <a href="/choose-two-vehicles.html?${safe(comparisonQuery)}">世代を指定して比較</a></p></section>
-<section><h2>関連ガイド</h2><ul>${related}</ul><p><a href="/cars/${safe(cars[0].slug)}.html">${safe(cars[0].car.vehicleName)}の歴代</a> ／ <a href="/cars/${safe(cars[1].slug)}.html">${safe(cars[1].car.vehicleName)}の歴代</a></p></section>
+${crossSegmentPurchaseExamples[guide.slug] ? `<section><h2>見積もり前に残る判断</h2><p>${safe(crossSegmentPurchaseExamples[guide.slug])}</p></section>\n` : ''}<section><h2>関連ガイド</h2><ul>${related}</ul><p><a href="/cars/${safe(cars[0].slug)}.html">${safe(cars[0].car.vehicleName)}の歴代</a> ／ <a href="/cars/${safe(cars[1].slug)}.html">${safe(cars[1].car.vehicleName)}の歴代</a></p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
 }

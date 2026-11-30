@@ -3,6 +3,7 @@ import './sienta-10-model-codes.css'
 import './parking-clearance.css'
 import { parkingClearance } from './parking-clearance.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
+import { readPlanningState, updatePlanningState } from './vehicle-planning-state.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -10,6 +11,16 @@ const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slu
 const form = document.querySelector('#parking-clearance-form')
 const result = document.querySelector('#parking-clearance-result')
 if (form && result) {
+  const session = () => { try { return sessionStorage } catch { return null } }
+  const saved = readPlanningState(session())
+  for (const name of ['spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin']) {
+    if (saved[name] != null) form.elements[name].value = saved[name]
+    form.elements[name].addEventListener('input', () => {
+      if (form.elements[name].value !== '' && form.elements[name].checkValidity()) {
+        updatePlanningState({ [name]: Number(form.elements[name].value) }, session())
+      }
+    })
+  }
   const picker = document.querySelector('#parking-verified-spec')
   const source = document.querySelector('#parking-spec-source')
   const verified = verifiedVehicleRows(cars).filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))

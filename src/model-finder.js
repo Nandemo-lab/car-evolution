@@ -69,6 +69,7 @@ function searchTokens(car, generation) {
     japaneseNames[car.slug],
     generation.title,
     generation.code,
+    ...(generation.comparisonCodes || []),
     generation.era,
   ]
     .filter(Boolean)
@@ -115,6 +116,28 @@ function sameCarGenerationComparison(cars, terms) {
     href: `/choose-two-vehicles.html?${new URLSearchParams({ left: `${car.slug}:${left}`, right: `${car.slug}:${right}` })}`,
     label: `${car.vehicleName} ${car.generations[left].title}と${car.generations[right].title}を比較`,
     meta: '指定された2世代の画像と確認済み仕様を比較', kind: '任意比較',
+  }
+}
+
+function namedGenerationPair(cars, terms) {
+  if (terms.length !== 4) return null
+  const resolve = (name, generationName) => {
+    const candidates = cars.filter(car => [car.vehicleName, car.slug, ...(car.aliases || []),
+      ...(japaneseNames[car.slug] || '').split(/\s+/)]
+      .some(alias => alias && normalizeModelQuery(alias) === name))
+    if (candidates.length !== 1) return null
+    const car = candidates[0]
+    const matches = car.generations.map((generation, index) => ({ generation, index }))
+      .filter(({ generation }) => [generation.title, generation.era].some(value => normalizeModelQuery(value) === generationName))
+    return matches.length === 1 ? { car, ...matches[0] } : null
+  }
+  const left = resolve(terms[0], terms[1])
+  const right = resolve(terms[2], terms[3])
+  if (!left || !right || left.car.slug === right.car.slug) return null
+  return {
+    href: `/choose-two-vehicles.html?${new URLSearchParams({ left: `${left.car.slug}:${left.index}`, right: `${right.car.slug}:${right.index}` })}`,
+    label: `${left.car.vehicleName} ${left.generation.title}と${right.car.vehicleName} ${right.generation.title}を比較`,
+    meta: '両車の指定世代を画像・確認済み仕様で比較', kind: '任意比較',
   }
 }
 
@@ -166,6 +189,8 @@ export function findModels(cars, query) {
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
+  const exactPair = namedGenerationPair(cars, queryTerms(query).filter(term => !['比較', 'vs', 'と'].includes(term)))
+  if (exactPair) return [exactPair].slice(0, limit)
   const normalized = normalizeModelQuery(query)
   const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
     ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))

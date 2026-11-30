@@ -39,7 +39,8 @@ for (const name of names) {
   const html = await readFile(join(dist, name), 'utf8')
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, text, grams: grams(text) })
+  const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
@@ -52,7 +53,15 @@ for (const page of pages) {
   page.nearest = nearest
 }
 
-const report = pages.map(({ text, grams: _, ...page }) => page).sort((a, b) => a.chars - b.chars)
+const answers = new Map()
+for (const page of pages) {
+  if (page.answer.length < 60) continue
+  const group = answers.get(page.answer) || []
+  group.push(page.url)
+  answers.set(page.answer, group)
+}
+const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
+const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
 const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || page.images === 0 || page.sources === 0 || page.nearest.score > .82)
-console.log(JSON.stringify({ audited: report.length, failures, weakest: report.slice(0, 10) }, null, 2))
-if (failures.length) process.exitCode = 1
+console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
+if (failures.length || duplicateAnswers.length) process.exitCode = 1

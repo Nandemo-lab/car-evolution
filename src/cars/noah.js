@@ -74,6 +74,7 @@ const generations = [
     era: '3代目',
     title: '80系',
     code: 'ZRR80G / ZRR80W / ZRR85G / ZRR85W / ZWR80G',
+    comparisonCodes: ['ZWR80W'],
     startYear: '2014',
     yearRange: '2014–2021',
     period: '2014年〜2021年',

@@ -21,6 +21,7 @@ const generations = [
   },
   {
     numeral: 'III', era: '3代目', title: '60系', code: 'ZSU60W / ZSU65W',
+    comparisonCodes: ['ASU60W', 'ASU65W'],
     startYear: '2013', yearRange: '2013–2020', period: '2013年12月〜2020年6月',
     image: '/images/cars/harrier/gen3-2013-zsu60w.png',
     annotations: [

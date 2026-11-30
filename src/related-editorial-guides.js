@@ -1,6 +1,8 @@
 import { historyGuides } from './data/history-guide-data.js'
 import { gradeDecisionGuides } from './data/grade-decision-guides.js'
 import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
+import { seatDriveDecisions } from './data/seat-drive-decisions.js'
+import { visualChangeGuides } from './data/visual-change-guides.js'
 
 // The early-generation stories and this grade tranche have no other natural
 // entry point from the model catalogue. Keep this list explicit: a newly
@@ -30,6 +32,12 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...visualChangeGuides.filter(item => item.car === slug).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.answer,
+      image: item.image,
+    })),
     ...historyGuides.filter(item => item.car === slug && featured.has(item.slug)).map(item => ({
       href: `/${item.slug}.html`,
       label: item.title,
@@ -47,6 +55,12 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       label: item.title,
       description: item.description,
       image: item.image,
+    })),
+    ...seatDriveDecisions.filter(item => item.car === slug).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.description,
+      image: car.generations[item.generation]?.image,
     })),
     ...(slug === 'voxy' ? [{
       href: '/voxy-80-standard-vs-zs.html',

@@ -1,6 +1,7 @@
 // Only keys from the published, source-backed grade registry may enter a list.
 // The URL is the entire state: no cookies, localStorage or remote requests.
 export const MAX_CANDIDATES = 3
+const SAVED_CANDIDATES_KEY = 'carvista.verified-candidates.v1'
 
 export function selectCandidateKeys(raw, rows) {
   const keys = String(raw || '').split(',').filter(Boolean)
@@ -35,4 +36,27 @@ export function specJourneyLinks(key, rows) {
     checklist: `/used-car-condition-checklist.html?${parameter}`,
     detail: row.car.href || `/cars/${row.car.slug}.html`,
   }
+}
+
+// Explicit opt-in only. Never persist a price, parking address or other
+// visitor-supplied information with the three published catalog keys.
+export function saveCandidateList(keys, rows, storage) {
+  const accepted = selectCandidateKeys(keys.join(','), rows)
+  if (!accepted.length) return false
+  try {
+    storage.setItem(SAVED_CANDIDATES_KEY, JSON.stringify({ version: 1, keys: accepted }))
+    return true
+  } catch { return false }
+}
+
+export function restoreCandidateList(rows, storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(SAVED_CANDIDATES_KEY) || 'null')
+    if (saved?.version !== 1 || !Array.isArray(saved.keys) || saved.keys.some(key => typeof key !== 'string')) return []
+    return selectCandidateKeys(saved.keys.join(','), rows)
+  } catch { return [] }
+}
+
+export function clearSavedCandidates(storage) {
+  try { storage.removeItem(SAVED_CANDIDATES_KEY); return true } catch { return false }
 }

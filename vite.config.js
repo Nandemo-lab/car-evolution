@@ -19,9 +19,11 @@ import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 import { practicalGuides, cars as practicalCars } from './src/data/practical-guides.js'
 import { parkingScenarios } from './src/data/parking-scenarios.js'
 import { gradeDecisionGuides } from './src/data/grade-decision-guides.js'
+import { visualChangeGuides } from './src/data/visual-change-guides.js'
 import { relatedEditorialGuides } from './src/related-editorial-guides.js'
 import { powertrainGuides } from './src/data/powertrain-guides.js'
 import { vehicleCostGuides } from './src/data/vehicle-cost-guides.js'
+import { seatDriveDecisions } from './src/data/seat-drive-decisions.js'
 import { crossSegmentGuides } from './src/data/cross-segment-guides.js'
 import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
 
@@ -589,6 +591,11 @@ const EDITORIAL_GUIDES = {
     name: guide.title, title: `${guide.title} | CarVista`, description: guide.description,
     image: guide.image, models: [{ name: guide.title, url: `/cars/${guide.car}.html` }],
   }])),
+  ...Object.fromEntries(seatDriveDecisions.map(guide => [`${guide.slug}.html`, {
+    name: guide.title, title: `${guide.title} | ${SITE_NAME}`, description: guide.description,
+    image: guide.image,
+    models: [{ name: guide.title, url: `/cars/${guide.car}.html` }],
+  }])),
   ...Object.fromEntries(crossSegmentGuides.map(guide => [`${guide.slug}.html`, {
     name: guide.title,
     title: `${guide.title} | ${SITE_NAME}`,
@@ -663,6 +670,13 @@ const EDITORIAL_GUIDES = {
     models: [{ name: item.title, url: `/cars/${item.car}.html` }],
   }])),
   ...Object.fromEntries(gradeDecisionGuides.map(item => [`${item.slug}.html`, {
+    name: item.title,
+    title: `${item.title} | ${SITE_NAME}`,
+    description: item.answer,
+    image: item.image,
+    models: [{ name: item.title, url: `/cars/${item.car}.html` }],
+  }])),
+  ...Object.fromEntries(visualChangeGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,
     description: item.answer,

@@ -4,6 +4,7 @@ const generations = [
     era: '初代・現行',
     title: '10系',
     code: 'ZSG10 / MXGA10 / ZVG11 / ZVG13 / ZVG15 / ZVG16',
+    comparisonCodes: ['MXGH15'],
     startYear: '2021',
     yearRange: '2021–現在',
     period: '2021年9月〜現在',

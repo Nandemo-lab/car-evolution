@@ -84,10 +84,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   result.errors.push(...auditMismatchSourceReferences(registry, [
     ['vite.config.js', readFileSync(resolve(root, 'vite.config.js'), 'utf8')],
     ...sourceFiles(resolve(root, 'src'), 'src/'),
+    ...readdirSync(root).filter(name => name.endsWith('.html')).map(name => [name, readFileSync(resolve(root, name), 'utf8')]),
   ]))
   if (process.argv[2] === '--inventory' && process.argv[3]) {
     writeFileSync(resolve(process.argv[3]), 'path\treview_state\tnote\n' + result.unregistered.map(path =>
-      `${path}\tUNREGISTERED\t既存357画像の保全対象。外観仕様照合または非車両画像の対象外判定を個別に行う。`).join('\n') + '\n')
+      `${path}\tUNREGISTERED\t既存357画像の保全対象。外観仕様照合または非車両画像の対象外判定を個別に行う。`).join('\n') + (result.unregistered.length ? '\n' : ''))
   }
   console.log(JSON.stringify({ approved: result.approved, registered: result.registered, unregistered: result.unregistered.length, statuses: result.statuses, errors: result.errors }, null, 2))
   if (result.errors.length) process.exitCode = 1
