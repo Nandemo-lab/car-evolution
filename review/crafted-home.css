@@ -1,0 +1,103 @@
+/* Review only. Loaded after the production CSS in an isolated preview bundle. */
+:root { --detail-text: #f1f0ed; --detail-muted: #b9bab8; --detail-gold: #d6bd83; }
+#home { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: normal; }
+#home :is(h1,h2,h3,p,li,small,button,input,select,summary) { letter-spacing: normal; }
+#home :is(button,input,select) { font-family: inherit; }
+
+/* The editorial opening keeps the existing copy and sequence. */
+.home-hero { padding-bottom: 25px; }
+.home-eyebrow--mark { display: none; }
+.home-hero-title { font-family: inherit; font-size: clamp(29px, 3.2vw, 40px); font-weight: 600; letter-spacing: -.035em; }
+.home-hero-tagline { font-size: clamp(17px, 2.1vw, 20px); font-weight: 500; line-height: 1.4; }
+.home-hero-desc { font-size: 14px; line-height: 1.65; color: var(--detail-muted); }
+.home-cta {
+  display: inline-flex; justify-content: space-between; gap: 19px; align-items: center;
+  min-height: 44px; padding: 0 0 1px; margin-top: 15px;
+  border: 0; border-radius: 0; border-bottom: 1px solid #867e6c;
+  background: none; color: var(--detail-text); font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .16s, color .16s;
+}
+.home-cta:hover, .home-cta:focus-visible { border-color: var(--detail-gold); background: none; color: var(--detail-gold); transform: none; }
+.home-cta-arrow { font-family: Arial, sans-serif; font-size: 18px; line-height: 1; animation: none; transform: translateY(-1px); }
+
+/* The three photographs remain a single comparison; their captions use a shared baseline. */
+.home-hero-evolution-head { margin: 0 0 10px; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.3; letter-spacing: 0; color: #c0c0bd; opacity: 1; }
+.home-hero-evolution-head span:first-child { display: none; }
+.home-hero-evolution-head span:last-child { font-size: 12px; letter-spacing: 0; }
+.home-hero-evolution-grid { gap: 6px; }
+.home-hero-era { border-radius: 2px; background: #151619; }
+.home-hero-era-label { left: 5px; right: 5px; bottom: 5px; justify-content: center; align-items: baseline; gap: 4px; font-family: inherit; text-shadow: 0 1px 5px #000; }
+.home-hero-era-label span { font-size: 10px; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+.home-hero-era-label strong { font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+.home-hero-era-label em { font-family: inherit; font-size: 10px; font-weight: 500; }
+.home-hero-evolution-caption { margin-top: 13px; opacity: 1; color: var(--detail-muted); }
+.home-hero-evolution-caption strong { display: inline-flex; align-items: baseline; gap: 7px; font-size: 13px; font-weight: 500; color: var(--detail-text); }
+.home-hero-evolution-caption b { display: inline-block; font: 16px/1 Arial,sans-serif; transition: transform .16s; }
+.home-hero-evolution:hover .home-hero-evolution-caption b { transform: translateX(3px); }
+
+/* One heading combines the catalogue label and count; search immediately follows. */
+.all-cars { padding-top: 24px; }
+.all-cars-header { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; margin-bottom: 0; }
+.all-cars-header .section-eyebrow { display: none; }
+.all-cars-heading { grid-column: 1; grid-row: 1; font-family: inherit; font-size: 23px; font-weight: 600; line-height: 1.35; }
+.all-cars-count { grid-column: 2; grid-row: 1; margin: 0; color: #a8a9a7; font-size: 12px; font-weight: 400; opacity: 1; white-space: nowrap; }
+.all-cars-intro { grid-column: 1 / -1; grid-row: 2; margin: 7px 0 0; color: var(--detail-muted); font-size: 13px; line-height: 1.6; }
+
+/* One tactile control surface, with a clear input and a compact primary action. */
+.model-finder { margin: 22px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.model-finder > label { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+.model-finder > div:first-of-type { display: flex; gap: 0; border: 1px solid #666967; border-radius: 5px; background: #1b1d1e; transition: border-color .15s, box-shadow .15s; }
+.model-finder > div:first-of-type:focus-within { border-color: var(--detail-gold); box-shadow: 0 0 0 2px rgba(214,189,131,.18); }
+.model-finder input { min-height: 48px; border: 0; border-radius: 4px 0 0 4px; padding: 0 12px 0 37px; background: transparent; color: var(--detail-text); font-size: 16px; outline: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.6' fill='none' stroke='%23aeb0ae' stroke-width='1.4'/%3E%3Cpath d='m10.6 10.6 3.3 3.3' fill='none' stroke='%23aeb0ae' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.model-finder input:focus-visible { outline: none; }
+.model-finder input::placeholder { color: #a6a8a6; }
+.model-finder button { align-self: center; min-height: 40px; min-width: 59px; margin-right: 4px; padding: 0 12px; border: 0; border-radius: 3px; background: var(--detail-gold); color: #171512; font-size: 14px; font-weight: 600; transition: background .15s, transform .15s; }
+.model-finder button:hover { background: #ebd6a3; }
+.model-finder button:active { transform: scale(.96); }
+.model-finder .model-finder-help { margin: 8px 0 0; color: #aaa9a6; font-size: 12px; line-height: 1.55; }
+.model-finder ul { margin-top: 9px; border-top: 0; }
+.model-finder li a { border-bottom-color: #303235; }
+
+/* Year lookup is secondary to car-name search, without becoming a second hero. */
+.year-finder { margin: 31px 0 0; padding: 0; border: 0; background: none; }
+.year-finder-heading h3 { font-size: 17px; font-weight: 500; }
+.year-finder-heading > p:last-child { margin: 4px 0 0; font-size: 12px; color: #aaa9a6; line-height: 1.55; }
+.year-finder form { gap: 8px; margin-top: 13px; }
+.year-finder label { gap: 5px; font-size: 12px; font-weight: 400; color: #c4c4c1; }
+.year-finder select { min-height: 46px; padding-left: 12px; border: 1px solid #666967; border-radius: 4px; background-color: #1b1d1e; font-size: 14px; }
+.year-finder select:focus-visible { border-color: var(--detail-gold); }
+.year-finder button { min-height: 44px; border-radius: 4px; padding: 0 17px; justify-self: start; background: #373632; color: var(--detail-text); border: 1px solid #7d7360; font-size: 13px; font-weight: 500; }
+.year-finder button:hover { background: #4a453a; }
+.year-finder-result { margin-top: 10px; }
+.year-finder-result > p { max-width: 43ch; font-size: 12px; color: #aaa9a6; line-height: 1.6; }
+.model-directory-wrap { margin: 21px 0 27px; border: 0; padding: 0; }
+.model-directory-wrap summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: #d6bd83; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.model-directory-wrap summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Mazda's two-level action pattern informed the primary/secondary controls;
+   Apple's selector rhythm informed the row. Neither source asset is used. */
+.maker-filter { margin: 0 0 23px; padding: 0; border: 0; }
+.maker-filter > span { margin: 0 0 8px; font-size: 13px; color: #aaa9a6; }
+.maker-filter > div { display: flex; gap: 18px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+.maker-filter button { position: relative; flex: none; min-height: 44px; padding: 0 1px; border: 0; border-radius: 0; background: transparent; color: #b5b5b2; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.maker-filter button[aria-pressed="true"] { border: 0; background: transparent; color: var(--detail-text); }
+.maker-filter button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--detail-gold); }
+.maker-filter button:hover { color: var(--detail-text); }
+.maker-filter > p { margin-top: 3px; font-size: 12px; }
+
+@media (max-width: 699px) {
+  .home-hero { padding: 38px 19px 20px; }
+  .home-hero-layout { gap: 27px; }
+  .home-hero-copy { text-align: left; }
+  .home-hero-title { font-size: 31px; }
+  .home-hero-tagline { margin-top: 7px; }
+  .home-hero-desc { margin: 9px 0 0; }
+  .home-cta { margin-top: 9px; }
+  .home-hero-evolution-head { margin-bottom: 9px; }
+  .home-hero-evolution-caption > span { display: none; }
+  .all-cars { padding: 26px 19px 30px; }
+  .all-cars-heading { font-size: 22px; }
+  .year-finder form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .year-finder button { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .home-cta, .home-hero-evolution-caption b, .model-finder button { transition: none; } }
