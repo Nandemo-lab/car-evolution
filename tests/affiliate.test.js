@@ -21,7 +21,7 @@ test('only configured HTTPS partners render a labeled sponsored link', () => {
 })
 
 test('IDOM stock inquiry remains invisible without exact A8 creative and publication approval', () => {
-  assert.equal(affiliateDestinations.usedCarSearch.partner, 'a8_s00000001263004')
+  assert.equal(affiliateDestinations.usedCarSearch.partner, 'a8_idom_stock_inquiry_04_0916')
   assert.equal(affiliateDestinations.usedCarSearch.program, '04-0916')
   assert.equal(affiliateDestinations.usedCarSearch.status, 'approved')
   assert.equal(affiliateDestinations.usedCarSearch.enabled, false)
@@ -37,7 +37,7 @@ test('an approved A8 creative is shown once only on a purchase-intent page, with
     const html = vehicleDecisionHtml({ usedCarSearch: candidate }, { pagePath })
     assert.equal((html.match(/px\.a8\.net/g) || []).length, 1)
     assert.match(html, /data-referral="usedCarSearch"/)
-    assert.match(html, /data-partner="a8_s00000001263004"/)
+    assert.match(html, /data-partner="a8_idom_stock_inquiry_04_0916"/)
     assert.match(html, /data-placement="purchase-decision"/)
     assert.match(html, /PR・広告/)
     assert.doesNotMatch(html, /data-referral="valuation"/)

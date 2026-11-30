@@ -1,7 +1,7 @@
 // Configure only destinations approved by the publisher and partner.
 export const affiliateDestinations = {
   usedCarSearch: {
-    partner: 'a8_s00000001263004',
+    partner: 'a8_idom_stock_inquiry_04_0916',
     program: '04-0916',
     status: 'approved',
     enabled: false,
