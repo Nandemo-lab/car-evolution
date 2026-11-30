@@ -9,8 +9,5 @@
 .sienta-code-guide th,.sienta-code-guide td{padding:11px 8px;border-bottom:1px solid #3b434b}
 .sienta-code-guide th{font-weight:600}
 .sienta-code-guide .source-note{font-size:13px;line-height:1.65}
-/* The new comparison form must remain tappable after the example images load. */
-.sienta-code-guide #custom-compare{position:relative;z-index:1;background:#101113}
-.sienta-code-guide #custom-compare button{position:relative;z-index:1}
 @media(max-width:600px){.sienta-code-guide .guide-hero h1{font-size:26px}.sienta-code-guide section{margin:32px 0}}
 @media(max-width:600px){.sibling-guide{padding-top:72px}.sienta-code-guide table{min-width:0;font-size:13px}.sienta-code-guide th,.sienta-code-guide td{padding:10px 6px}}

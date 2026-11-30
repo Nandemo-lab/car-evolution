@@ -162,15 +162,6 @@ try {
         await page.locator('[name="leftGeneration"]').selectOption('3')
         await page.locator('[name="rightCar"]').selectOption('sienta')
         await page.locator('[name="rightGeneration"]').selectOption('2')
-        console.log('comparison hit-test', await page.evaluate(() => {
-          const button = document.querySelector('#custom-compare button')
-          const box = button.getBoundingClientRect()
-          const element = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
-          return { viewport: innerWidth, button: { x: box.x, y: box.y, width: box.width, height: box.height },
-            atButton: element?.outerHTML.slice(0, 200), formZ: getComputedStyle(button.closest('form')).zIndex,
-            image: document.querySelector('.guide-visual img')?.getBoundingClientRect().toJSON() }
-        }))
-        await page.screenshot({ path: `${outputDir}/comparison-before-click-${width}.png`, fullPage: true })
         await page.locator('#custom-compare button[type="submit"]').click()
         const before = await page.locator('#custom-compare-result').innerText()
         const url = await page.locator('#share-comparison').getAttribute('href')
