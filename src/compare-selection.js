@@ -108,7 +108,7 @@ export const additionalExactSpecs = {
     { id: '2011-hybrid-x-4wd', grade: '2011年11月 ハイブリッド X 4WD・7人乗り', code: 'DAA-ATH20W', length: 4870, width: 1830, height: 1905, wheelbase: 2950, seats: 7, weight: 2080, drive: '4WD', powertrain: '2.4L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/201111/10072135/' },
   ],
   'rav4:0': [
-    { id: '2019-gas-g-4wd', grade: '2019年4月 G ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, seats: 5, weight: 1590, drive: '4WD', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120926/' },
+    { id: '2019-gas-g-4wd', grade: '2019年4月 G ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1590, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120926/' },
     { id: '2019-adventure-4wd', grade: '2019年4月 Adventure ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4610, width: 1865, height: 1690, wheelbase: 2690, seats: 5, weight: 1630, drive: '4WD', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120921/' },
     { id: '2020-phv-gz-4wd', grade: '2020年6月 PHV G Z 4WD・5人乗り', code: '6LA-AXAP54', length: 4600, width: 1855, height: 1690, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1900, drive: '4WD', powertrain: '2.5L プラグインハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4_PHV/202006/10129964/' },
   ],

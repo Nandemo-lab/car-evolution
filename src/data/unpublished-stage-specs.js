@@ -2,6 +2,23 @@
 // Never import these rows into public comparison until the corresponding
 // images, generation mapping and release review are complete.
 export const unpublishedStageSpecs = [
+  { slug: 'odyssey', generationIndex: 1, year: 2023, grade: 'e:HEV ABSOLUTE', code: '6AA-RC5', drive: 'FF',
+    length: 4860, width: 1820, height: 1695, wheelbase: 2900, turningRadius: 5.4, seats: 7, weightKg: 1920,
+    powertrain: '2.0L e:HEV・電気式無段変速機',
+    conditions: '2023年12月発表・国内再発売期のe:HEV ABSOLUTE・FF・7人乗り。Hondaの同発表モデル公式アーカイブを照合。EXやBLACK EDITIONは車重が1950kgで、2013年のガソリンGとは別条件。',
+    source: 'https://www.honda.co.jp/auto-archive/odyssey/2025/common/pdf/odyssey_spec_list.pdf',
+    supportingSources: ['https://global.honda/jp/news/2023/4231207-odyssey.html'] },
+  { slug: 'brz', generationIndex: 0, year: 2012, grade: 'S 6MT', code: 'DBA-ZC6', drive: 'FR',
+    length: 4240, width: 1775, height: 1300, wheelbase: 2570, turningRadius: 5.4, seats: 4, weightKg: 1230,
+    powertrain: 'FA20 2.0L 水平対向ガソリン・6MT',
+    conditions: '2012年3月発売時の初代S・後輪駆動6MT。公式カタログSのMT列で車重1230kg。ATやRAの重量、後期型の灯火を混ぜない。',
+    source: 'https://ucar.subaru.jp/img/catalog/201202_brz.pdf' },
+  { slug: 'brz', generationIndex: 1, year: 2021, grade: 'S 6MT', code: '3BA-ZD8', drive: 'FR',
+    length: 4265, width: 1775, height: 1310, wheelbase: 2575, turningRadius: 5.4, seats: 4, weightKg: 1270,
+    powertrain: 'FA24 2.4L 水平対向ガソリン・6MT',
+    conditions: '2021年7月発表の2代目S・後輪駆動6MT。1270kgはSの6MT列、全高1310mmはルーフアンテナ込み。6ATや限定仕様と混同しない。',
+    source: 'https://scdam.subaru.jp/20210629/20210629122318brz_specifications.pdf',
+    supportingSources: ['https://www.subaru.co.jp/press/news/2021_07_29_10329/'] },
   { slug: 'alto', generationIndex: 1, year: 2021, grade: 'L CVT', code: '3BA-HA37S', drive: 'FF',
     length: 3395, width: 1475, height: 1525, wheelbase: 2460, seats: 4, weightKg: 680,
     powertrain: 'R06A 0.658L ガソリン・CVT',

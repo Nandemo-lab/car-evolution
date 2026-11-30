@@ -9,6 +9,7 @@ const storage = () => {
     removeItem: key => data.delete(key), raw: data }
 }
 const rows = [{ key: 'noah:3:2022-10141632' }, { key: 'voxy:3:2022-10141626' }, { key: 'sienta:2:2022-10144761' }]
+const replacement = 'freed:2:2024-air-ex-ff'
 
 test('local candidate save is explicit, limited to three published grades and clearable', () => {
   const store = storage()
@@ -58,6 +59,24 @@ test('operating cost assumptions remain grade specific, bounded and session only
     [rows[1].key]: { maintenanceYen: 75000 },
   })
   assert.ok(!JSON.stringify([...store.raw.values()]).includes('secret@example.com'))
+})
+
+test('replacing a compared car retains the newly entered price and costs', () => {
+  const store = storage()
+  for (const [index, row] of rows.entries()) {
+    updatePlanningState({ purchaseByGrade: { [row.key]: 2000000 + index },
+      costByGrade: { [row.key]: { taxYen: 30000 + index } } }, store)
+  }
+  updatePlanningState({ purchaseByGrade: { [replacement]: 2500000 },
+    costByGrade: { [replacement]: { taxYen: 40000 } } }, store)
+  const after = readPlanningState(store)
+  assert.equal(after.purchaseByGrade[replacement], 2500000)
+  assert.deepEqual(after.costByGrade[replacement], { taxYen: 40000 })
+  assert.equal(Object.keys(after.purchaseByGrade).length, 3)
+  assert.equal(Object.keys(after.costByGrade).length, 3)
+  assert.equal(after.purchaseByGrade[rows[0].key], undefined)
+  updatePlanningState({ costByGrade: { [replacement]: { insuranceYen: 60000 } } }, store)
+  assert.deepEqual(readPlanningState(store).costByGrade[replacement], { taxYen: 40000, insuranceYen: 60000 })
 })
 
 test('article comparison selections recover two exact grade candidates without local save', () => {
