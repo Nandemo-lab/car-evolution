@@ -157,6 +157,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/spacia-mk94-standard-vs-custom.html', label: '3代目標準車とカスタム', description: '2023年発売時の外装系列とHYBRID X／XSターボの写真条件を分ける。', image: '/images/cars/spacia/gen3-2023.webp' },
     { href: '/spacia-2013-vs-2023-standard.html', label: '初代と3代目の標準車', description: '間のMK53Sを飛ばして10年の違いを確認。カスタム専用顔は混ぜません。' },
     { href: '/n-box-jf3-used-check.html', label: 'N-BOX 2代目の中古車確認', description: '競合のJF3/JF4は2020年改良を別に確認。MK53Sと左右ドア・後席を同条件で試す。' },
     { href: '/spacia-mk53s-used-check.html', label: '2代目MK53Sの中古車確認', description: '標準・カスタムと電動ドア・安全装備・後席を現車で照合。', image: '/images/cars/spacia/gen2-2017.webp' },

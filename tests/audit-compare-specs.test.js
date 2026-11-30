@@ -31,3 +31,9 @@ test('weight and drive are checked rather than inferred', () => {
   assert.ok(errors.some(error => error.includes('weight out of range')))
   assert.ok(errors.some(error => error.includes('unknown drive designation')))
 })
+
+test('fuel economy has explicit measurement cycle and bounded value', () => {
+  assert.deepEqual(validateExactSpec({ ...spec, fuelEconomy: { cycle: 'WLTC', kmPerL: 23.2 } }, generation, 'voxy:3'), [])
+  assert.ok(validateExactSpec({ ...spec, fuelEconomy: { kmPerL: 23.2 } }, generation, 'voxy:3').some(error => error.includes('known cycle')))
+  assert.ok(validateExactSpec({ ...spec, fuelEconomy: { cycle: 'WLTC', kmPerL: 123 } }, generation, 'voxy:3').some(error => error.includes('known cycle')))
+})

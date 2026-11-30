@@ -164,8 +164,14 @@ try {
         const first = page.locator('.purchase-checklist input[type="checkbox"]').first()
         await first.check()
         const checked = await first.isChecked()
+        await page.locator('#check-car').selectOption('voxy')
+        const grade = await page.locator('#check-grade option:not([value=""])').first().getAttribute('value')
+        await page.locator('#check-grade').selectOption(grade)
+        const specific = await page.locator('#check-model-items fieldset').count() === 1 &&
+          await page.locator('#check-model-items a[href^="https://toyota.jp/"]').count() > 0
         await page.locator('.purchase-checklist button[type="reset"]').click()
-        return { passed: checked && !(await first.isChecked()) }
+        return { passed: checked && specific && !(await first.isChecked()) &&
+          await page.locator('#check-model-items fieldset').count() === 0, specific }
       })() : null
       const chooseProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
         await page.locator('[name="leftCar"]').selectOption('voxy')
@@ -186,9 +192,31 @@ try {
           swappedUrl === '?left=sienta%3A2&right=voxy%3A3',
           sharedUrl: url, restored: after.includes('4,260 mm'), swappedUrl }
       })() : null
+      const verifiedFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        await page.locator('details.comparison-notebook:has(.vehicle-filter-controls) summary').click()
+        await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
+        const candidates = await page.locator('[data-verified-candidates] button[data-verified-key]').count()
+        await page.locator('[data-verified-candidates] button[data-verified-side="0"]').first().click()
+        const selected = await page.locator('[name="leftCar"]').inputValue()
+        return { passed: candidates > 0 && Boolean(selected), candidates, selected }
+      })() : null
+      const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {
+        const picker = page.locator('#parking-verified-spec')
+        const grade = await picker.locator('option:not([value=""])').first().getAttribute('value')
+        await picker.selectOption(grade)
+        const source = await page.locator('#parking-spec-source a[href^="https://toyota.jp/"]').count()
+        const selectedLength = await page.locator('[name="carLength"]').inputValue()
+        await page.locator('[name="spaceLength"]').fill('6000')
+        await page.locator('[name="spaceWidth"]').fill('3000')
+        await page.locator('[name="limitHeight"]').fill('2500')
+        await page.locator('[name="sideMargin"]').fill('300')
+        await page.locator('#parking-clearance-form button[type="submit"]').click()
+        const output = await page.locator('#parking-clearance-result').innerText()
+        return { passed: source === 1 && Number(selectedLength) > 0 && output.includes('実際に駐車・乗降できるという判定ではありません'), source }
+      })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, checklistProbe, chooseProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, checklistProbe, chooseProbe, verifiedFilterProbe, parkingSpecProbe, errors })
       await page.close()
     }
     await context.close()
@@ -232,7 +260,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.parkingSpecProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1

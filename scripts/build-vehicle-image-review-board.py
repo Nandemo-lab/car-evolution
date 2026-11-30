@@ -36,11 +36,11 @@ for row in rows:
         "model_code_hint_unverified": "|".join(codes), "year_hint_unverified": "|".join(years),
         "official_source_url": row["evidence_url"], "official_source_scope": row["evidence_scope"],
         "visual_features_observed": "未記録", "comparison_result": "判断不能",
-        "reason": row["notes"], "reviewed_at": "",
+        "reason": row["notes"], "reviewed_at": "未実施",
     })
 
 with WORKLIST.open("w", encoding="utf-8", newline="") as target:
-    writer = csv.DictWriter(target, fieldnames=list(worklist[0]), delimiter="\t")
+    writer = csv.DictWriter(target, fieldnames=list(worklist[0]), delimiter="\t", lineterminator="\n")
     writer.writeheader()
     writer.writerows(worklist)
 

@@ -83,6 +83,40 @@ function tokenMatches(term, tokens) {
   return !/\d/.test(term) && term.length >= 4 && tokens.some(token => token.length >= 4 && !/\d/.test(token) && withinOneEdit(term, token))
 }
 
+const intentWords = new Map([
+  ['前期', /前期|zenki|facelift/i], ['後期', /後期|kouki|facelift/i],
+  ['前期後期', /前期|後期|zenki|kouki|facelift/i],
+  ['中古', /中古|used/i], ['グレード', /グレード|grade/i],
+  ['燃費', /燃費|fuel/i], ['荷室', /荷室|ラゲッジ|cargo/i],
+  ['駐車', /駐車|parking|サイズ|size/i], ['安全装備', /安全|装備|safety/i],
+].map(([word, pattern]) => [normalizeModelQuery(word), pattern]))
+
+function queryTerms(query) {
+  return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+}
+
+function guideText(guide) {
+  return [guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')
+}
+
+function sameCarGenerationComparison(cars, terms) {
+  if (terms.length !== 3) return null
+  const candidates = cars.filter(car => [car.vehicleName, car.slug, ...(car.aliases || []), ...(japaneseNames[car.slug] || '').split(/\s+/)]
+    .some(name => name && normalizeModelQuery(name) === terms[0]))
+  if (candidates.length !== 1) return null
+  const car = candidates[0]
+  const indices = terms.slice(1).map(term => car.generations
+    .map((generation, index) => ({ generation, index }))
+    .filter(({ generation }) => [generation.title, generation.era].some(value => normalizeModelQuery(value) === term)))
+  if (indices.some(matches => matches.length !== 1) || indices[0][0].index === indices[1][0].index) return null
+  const [left, right] = indices.map(matches => matches[0].index)
+  return {
+    href: `/choose-two-vehicles.html?${new URLSearchParams({ left: `${car.slug}:${left}`, right: `${car.slug}:${right}` })}`,
+    label: `${car.vehicleName} ${car.generations[left].title}と${car.generations[right].title}を比較`,
+    meta: '指定された2世代の画像と確認済み仕様を比較', kind: '任意比較',
+  }
+}
+
 function guideBelongsToCar(guide, car) {
   const haystack = normalizeModelQuery([
     guide.href,
@@ -99,7 +133,7 @@ function guideBelongsToCar(guide, car) {
 // Resolve only unambiguous published names. An isolated model code or a
 // misspelling must never silently become the other car in a comparison.
 export function findNamedVehiclePair(cars, query) {
-  const terms = String(query).normalize('NFKC').trim().split(/\s+|[、,／/]+|\bvs\.?\b/i).map(normalizeModelQuery).filter(Boolean)
+  const terms = String(query).normalize('NFKC').trim().split(/\s+|[、,／/]+|と|\bvs\.?\b/i).map(normalizeModelQuery).filter(Boolean)
     .filter(term => !['比較', 'と', '対', 'versus'].map(normalizeModelQuery).includes(term))
   if (terms.length !== 2) return null
   const resolved = terms.map(term => {
@@ -112,7 +146,7 @@ export function findNamedVehiclePair(cars, query) {
 }
 
 export function findModels(cars, query) {
-  const terms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+  const terms = queryTerms(query).filter(term => !intentWords.has(term))
   if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
   return cars.flatMap(car => car.generations.filter(g => {
     const tokens = searchTokens(car, g)
@@ -128,6 +162,12 @@ export function findModelDestinations(cars, query, limit = 8) {
     ['ヴォクシー', 'ボクシー', 'voxy'].some(name => normalized.includes(normalizeModelQuery(name)))
   if (bothSiblings) {
     const is80 = /80|zrr8|zwr8/.test(normalized)
+    const differentGeneration = /(?:60|70|zrr6|zrr7|azr6)/.test(normalized)
+    if (differentGeneration) return [{
+      href: `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: 'noah', rightCar: 'voxy' })}`,
+      label: 'ノアとヴォクシーの世代を選んで比較',
+      meta: '指定した世代の画像・型式を確認', kind: '任意比較',
+    }]
     return [{
       href: is80 ? '/noah-voxy-80-used-compare.html' : '/compare-voxy-noah.html',
       label: is80 ? 'ノア80系・ヴォクシー80系の中古車比較' : 'ノア90系・ヴォクシー90系の外観比較',
@@ -135,6 +175,10 @@ export function findModelDestinations(cars, query, limit = 8) {
       kind: '比較',
     }].slice(0, limit)
   }
+  const terms = queryTerms(query)
+  const sameCarComparison = sameCarGenerationComparison(cars, terms)
+  if (sameCarComparison) return [sameCarComparison]
+  if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
   const pair = findNamedVehiclePair(cars, query)
   if (pair) {
     const [left, right] = pair
@@ -152,6 +196,7 @@ export function findModelDestinations(cars, query, limit = 8) {
     ].slice(0, limit)
   }
   const matches = findModels(cars, query)
+  const intentFilters = terms.map(term => intentWords.get(term)).filter(Boolean)
   // A model code or a numbered generation identifies a particular vehicle.
   // Do not fill the limited results with unrelated guides for that car.
   const specificTerms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/)
@@ -172,7 +217,19 @@ export function findModelDestinations(cars, query, limit = 8) {
         kind: '歴代',
       })
     }
-    const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car))
+    const carMatches = matches.filter(item => item.car.slug === car.slug)
+    const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+    if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
+      const index = car.generations.indexOf(generation)
+      const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
+      if (index >= 0 && !seen.has(href)) {
+        seen.add(href)
+        results.push({ href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
+          meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' })
+      }
+    }
+    const guides = (car.guides || []).filter(guide => guideBelongsToCar(guide, car) &&
+      intentFilters.every(pattern => pattern.test(guideText(guide))))
       .map((guide, order) => ({ guide, order, searchable: normalizeModelQuery([guide.href, guide.label, guide.title, guide.description].filter(Boolean).join(' ')) }))
       .sort((a, b) => {
         const score = item => codeTerms.filter(term => item.searchable.includes(term)).length

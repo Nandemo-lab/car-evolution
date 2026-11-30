@@ -28,6 +28,10 @@ export function validateExactSpec(spec, generation, label) {
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')
   if (spec.drive !== undefined && !['FF', '2WD', '4WD', 'AWD', 'E-Four'].includes(spec.drive)) report('unknown drive designation')
+  if (spec.fuelEconomy !== undefined) {
+    const { cycle, kmPerL } = spec.fuelEconomy ?? {}
+    if (!['WLTC', 'JC08', '10・15'].includes(cycle) || !Number.isFinite(kmPerL) || kmPerL < 3 || kmPerL > 50) report('fuel economy must carry a known cycle and plausible km/L')
+  }
   return errors
 }
 
@@ -38,6 +42,7 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const errors = []
   let verified = 0
   const fingerprints = new Set()
+  const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
     const ids = new Set()
@@ -50,6 +55,8 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.source}`
       if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated source-grade configuration`)
       fingerprints.add(fingerprint)
+      if (sourceUrls.has(spec.source)) errors.push(`${label}: manufacturer grade URL reused`)
+      sourceUrls.add(spec.source)
       const other = selection === generations[0] ? generations[1] : generations[0]
       if (!compareSelection({ ...selection, specId: spec.id }, other)?.[0]?.spec) errors.push(`${label}: comparison unavailable`)
     }

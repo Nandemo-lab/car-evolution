@@ -199,6 +199,8 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   guides: [
+    { href: '/serena-c28-2026-black-edition.html', label: 'C28 Black Editionの専用装備', description: '2026年の期間限定車と通常ハイウェイスターV、LUXIONを分ける。', image: '/images/cars/serena/gen6-2022.webp' },
+    { href: '/serena-c28-x-vs-highwaystar.html', label: 'C28標準XとハイウェイスターV', description: '外装系列を動力・座席数と分け、2022年発表時の条件で比較。', image: '/images/cars/serena/gen6-2022.webp' },
     { href: '/serena-c28-seats-check.html', label: 'C28の座席・LUXIONを確認', description: '8人乗りe-POWERとLUXIONを区別し、3列目スライドを実車で試す。' },
     { href:'/serena-c25-vs-c26.html', label:'セレナ C25・C26の違い', description:'3代目と4代目の標準系を画像、型式、装備で比較する。', image:'/images/cars/serena/gen4-2010.webp' },
     { href:'/serena-c26-vs-c27.html', label:'セレナ C26・C27の違い', description:'4代目と5代目を外観、型式、装備で比較する。', image:'/images/cars/serena/gen5-2016.webp' },

@@ -2,10 +2,33 @@ import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './parking-clearance.css'
 import { parkingClearance } from './parking-clearance.js'
+import { verifiedVehicleRows } from './verified-vehicle-filter.js'
+
+const modules = import.meta.glob('./cars/*.js', { eager: true })
+const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
 
 const form = document.querySelector('#parking-clearance-form')
 const result = document.querySelector('#parking-clearance-result')
 if (form && result) {
+  const picker = document.querySelector('#parking-verified-spec')
+  const source = document.querySelector('#parking-spec-source')
+  const verified = verifiedVehicleRows(cars).filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))
+  for (const row of verified) picker.add(new Option(`${row.car.vehicleName} ${row.spec.grade}`, row.key))
+  let chosen = null
+  picker.addEventListener('change', () => {
+    chosen = verified.find(row => row.key === picker.value) || null
+    if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; return }
+    for (const [input, key] of [['carLength', 'length'], ['carWidth', 'width'], ['carHeight', 'height']]) form.elements[input].value = chosen.spec[key]
+    source.replaceChildren()
+    source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
+    const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
+  })
+  for (const name of ['carLength', 'carWidth', 'carHeight']) form.elements[name].addEventListener('input', () => {
+    if (!chosen) return
+    chosen = null
+    picker.value = ''
+    source.textContent = '外寸を手入力で変更しました。購入する個体のメーカー諸元表と照合してください。'
+  })
   form.addEventListener('submit', event => {
     event.preventDefault()
     try {
@@ -24,6 +47,9 @@ if (form && result) {
         clearance.meetsEnteredSideMarginIfCentered ? '入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。' :
           '左右中央置きの仮定でも、入力した片側余白を確保できません。'
       result.append(note)
+      const weightNote = document.createElement('p')
+      weightNote.textContent = chosen?.spec.weight != null ? `メーカー資料の車両重量は${chosen.spec.weight.toLocaleString('ja-JP')} kgです。機械式駐車場の重量制限と装着品を別に確認してください。` : '機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。'
+      result.append(weightNote)
     } catch (error) {
       result.replaceChildren()
       const p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = error instanceof Error ? error.message : '入力を確認してください'; result.append(p)

@@ -8,7 +8,7 @@
     "build": "vite build",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "postbuild": "npm run quality:gate",
-    "quality:gate": "node --test tests/*.test.js && node scripts/audit-content-value.mjs && node scripts/audit-full-site.mjs && node scripts/audit-affiliate-readiness.mjs && node scripts/audit-compare-specs.mjs && node scripts/audit-image-integrity.mjs && node scripts/audit-unpublished-boundary.mjs",
+    "quality:gate": "node --test tests/*.test.js && node scripts/audit-content-value.mjs && node scripts/audit-full-site.mjs && node scripts/audit-affiliate-readiness.mjs && node scripts/audit-compare-specs.mjs && node scripts/audit-image-integrity.mjs && node scripts/audit-image-evidence-history.mjs && node scripts/audit-unpublished-boundary.mjs && node scripts/staged-model-readiness.mjs && node scripts/audit-static-capacity.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "audit:content": "node scripts/audit-content-value.mjs",

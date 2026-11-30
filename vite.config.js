@@ -16,7 +16,8 @@ import { voxy80Enhancement } from './src/facelift-enhancements.js'
 import { vehicleDecisionHtml } from './src/affiliate.js'
 import { historyGuides } from './src/data/history-guide-data.js'
 import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
-
+import { practicalGuides, cars as practicalCars } from './src/data/practical-guides.js'
+import { gradeDecisionGuides } from './src/data/grade-decision-guides.js'
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
 const mobileNavigationCss = readFileSync(resolve(root, 'src/mobile-navigation.css'), 'utf8')
@@ -569,6 +570,13 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
+    name: item.title,
+    title: `${item.title} | ${SITE_NAME}`,
+    description: `${item.lead} ${item.answer}`.slice(0, 150),
+    image: practicalCars[item.cars[0]].image,
+    models: item.cars.map(id => ({ name: practicalCars[id].name, url: practicalCars[id].url })),
+  }])),
   'trade-in-vs-separate-sale.html': {
     name: '下取りと別売却の負担額比較',
     title: `車の下取りと別売却を比較｜買い替えの実質負担額 | ${SITE_NAME}`,
@@ -618,6 +626,13 @@ const EDITORIAL_GUIDES = {
     title: `${item.title} | ${SITE_NAME}`,
     description: item.answer,
     image: item.images[0],
+    models: [{ name: item.title, url: `/cars/${item.car}.html` }],
+  }])),
+  ...Object.fromEntries(gradeDecisionGuides.map(item => [`${item.slug}.html`, {
+    name: item.title,
+    title: `${item.title} | ${SITE_NAME}`,
+    description: item.answer,
+    image: item.image,
     models: [{ name: item.title, url: `/cars/${item.car}.html` }],
   }])),
   ...Object.fromEntries(historyGuides.filter(item => existsSync(resolve(root, `${item.slug}.html`))).map(item => {

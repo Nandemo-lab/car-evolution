@@ -154,6 +154,8 @@ export default {
     ],
   },
   guides: [
+    { href: '/nbox-jf5-standard-vs-custom.html', label: 'JF5標準車とCustomの外観', description: '2023年発売時の丸穴グリルと横一文字ライトを、装備・年次と分けて比較。', image: '/images/cars/n-box/gen3-2023.webp' },
+    { href: '/n-box-jf1-used-check.html', label: '初代JF1/JF2の中古車確認', description: '2015年改良前後、後席スライドの装着と電動ドアの動作を現車・装備表で確かめる。', image: '/images/cars/n-box/gen1-2011.webp' },
     { href: '/n-box-jf3-used-check.html', label: '2代目JF3/JF4の中古車確認', description: '2020年改良、標準車とCustom、後席・保証を対象車ごとに確認。' },
     { href: '/n-box-model-code-years.html', label: 'N-BOXの型式・年式一覧', description: 'JF1〜JF6で世代とFF／4WDを確認し、改良やグレードとの違いを整理する。', image: '/images/cars/n-box/gen3-2023.webp' },
     { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2 前期・後期の違い', description: '2015年2月改良前後を標準N-BOX同士で比較する。', image: '/images/cars/n-box/jf1-2015-post-facelift-v1.png' },

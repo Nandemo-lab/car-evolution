@@ -3,7 +3,7 @@ const generations = [
     numeral: 'I',
     era: '初代・現行',
     title: '10系',
-    code: 'ZSG10 / ZVG11 / ZVG13 / ZVG15 / ZVG16',
+    code: 'ZSG10 / MXGA10 / ZVG11 / ZVG13 / ZVG15 / ZVG16',
     startYear: '2021',
     yearRange: '2021–現在',
     period: '2021年9月〜現在',
