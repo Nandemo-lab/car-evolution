@@ -137,6 +137,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/sienta10-nbox-jf5-four-or-seven-seats.html', label: 'シエンタとN-BOXの同乗人数', description: '軽4人、シエンタ5人／7人の座席と荷物を同時に確認。', image: '/images/cars/sienta/gen3-2022.webp' },
     { href: '/sienta-10-gas-vs-hybrid-choice.html', label: '10系Z・7人乗りの動力方式', description: '同じ2022年Z・2WDのガソリンとハイブリッドを比較。', image: '/images/cars/sienta/gen3-2022.webp' },
     { href: '/sienta-freed-family-compare.html', label: 'フリードと家族の使い方で比較', description: '5人乗りの荷室と7人乗りの3列目を、2024年型フリードの座席と比べる。' },
     { href: '/sienta-10-model-codes.html', label: '10系の型式と駆動方式', description: 'MXPC10G・MXPL10G・MXPL15Gを公式諸元表で確認する。', image: '/images/cars/sienta/gen3-2022.webp' },

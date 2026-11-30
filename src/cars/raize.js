@@ -18,6 +18,7 @@ export default {
     { title: '購入前に確認すること', description: '車検証の型式、2WD／4WD、ガソリン／ハイブリッド、グレード、純正外装を順に確認します。Zの17インチや専用加飾を全グレード標準と考えないでください。', meta: '型式 → 駆動 → 動力 → グレード' },
   ] },
   guides: [
+    { href: '/raize-a202-vezel-rv-city-suv-choice.html', label: 'ライズとヴェゼルの街乗りSUV比較', description: '2021年ライズHEVと改良ヴェゼルの駆動・後席を分ける。', image: '/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png' },
     { href: '/cars/rav4.html', label: 'RAV4の歴代を見る', title: 'RAV4 歴代・型式', description: 'より大きいToyota SUVを比較。', image: '/images/cars/rav4/top-card-front-right-v1.png' },
     { href: '/cars/corolla-cross.html', label: 'COROLLA CROSSを見る', title: 'COROLLA CROSS 改良履歴', description: 'ひと回り大きいハイブリッドSUV候補。', image: '/images/cars/corolla-cross/top-card-front-right-v2.png' },
   ],

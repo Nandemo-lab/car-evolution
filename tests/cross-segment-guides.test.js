@@ -5,7 +5,7 @@ import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
 import { renderCrossGuide } from '../scripts/render-cross-segment-guides.mjs'
 
 test('each comparison has a distinct purchase decision, two official sources and two published cars', async () => {
-  assert.equal(crossSegmentGuides.length, 12)
+  assert.equal(crossSegmentGuides.length, 22)
   assert.equal(new Set(crossSegmentGuides.map(guide => guide.slug)).size, crossSegmentGuides.length)
   const pairs = new Set()
   for (const guide of crossSegmentGuides) {
@@ -16,7 +16,7 @@ test('each comparison has a distinct purchase decision, two official sources and
     assert.ok(!pairs.has(pair), 'a car pair needs one distinct search intent')
     pairs.add(pair)
     for (const item of guide.cars) {
-      assert.match(item.source, /^https:\/\/(?:global\.honda\/|global\.toyota\/|global\.nissannews\.com\/|faq2\.nissan\.co\.jp\/|www\.subaru\.co\.jp\/|newsroom\.mazda\.com\/|www\.daihatsu\.com\/)/)
+      assert.match(item.source, /^https:\/\/(?:global\.honda\/|global\.toyota\/|global\.nissannews\.com\/|faq2\.nissan\.co\.jp\/|www\.subaru\.co\.jp\/|newsroom\.mazda\.com\/|www\.daihatsu\.com\/|www\.mitsubishi-motors\.com\/)/)
       const module = await import(`../src/cars/${item.slug}.js`)
       assert.ok(module.default.generations[item.generation]?.image)
     }

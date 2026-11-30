@@ -82,6 +82,7 @@ export default {
     layout: 'chronology',
   },
   guides: [
+    { href: '/crv-rs-corollacross-2025-family-suv.html', label: 'CR-V RSとカローラクロスの後席', description: '2026年CR-Vと2025年改良SUVを荷物・車庫で比べる。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/corolla-cross-2025-z-vs-gr-sport.html', label: '2025年ZとGR SPORT', description: '5月Z・FFと8月GR SPORT・4WDの外観、全高、WLTCを分ける。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/corolla-cross-2023-vs-2025.html', label: '2023年仕様・2025年改良の違い', title: 'カローラ クロス2023年と2025年の違い', description: 'ハイブリッドZ・2WDを固定し、外観と装備の境界を比較。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/rav4-50-vs-60.html', label: 'RAV4 50系・60系の違い', title: 'RAV4 50系と60系の違い', description: 'ひと回り大きいToyota SUVを比較。', image: '/images/cars/rav4/axan64-2025-hev-z.webp' },

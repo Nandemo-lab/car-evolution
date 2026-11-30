@@ -26,6 +26,7 @@ export default {
     { title: '中古車の確認順', description: 'まずVITZ／YARISの車名、次に型式、ドア数、エンジン、駆動方式、製造時期を確認します。RS、GR SPORT、GRヤリス、ヤリス クロスを同じ外装条件に混ぜません。', meta: '車名 → 型式 → 動力 → グレード' },
   ] },
   guides: [
+    { href: '/yaris-210-nbox-jf5-family-commute.html', label: 'ヤリスとN-BOXで通勤・送迎', description: '一人の通勤と週末の子どもの乗降を同じ条件で比べる。', image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png' },
     { href: '/yaris-2020-gas-vs-hybrid-choice.html', label: '2020年ヤリスのガソリンとハイブリッド', description: '排気量・駆動方式とWLTC対象条件を区別。', image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png' },
     { href: '/vitz-130-vs-yaris-210-exterior.html', label: 'ヴィッツ130系とヤリス210系', description: '国内の車名変更とフルモデルチェンジを、2014年・2017年改良と分けて見ます。' },
     { href: '/cars/aqua.html', label: 'AQUAの歴代を見る', title: 'AQUA 歴代・型式', description: 'ハイブリッド専用の同クラス候補。', image: '/images/cars/aqua/mxpk11-2021-z-ff-v1.png' },

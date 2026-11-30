@@ -3,6 +3,16 @@ import { readFile, writeFile } from 'node:fs/promises'
 // Each old page leads to a different decision. These are editorial follow-ups,
 // rather than a blanket list of unrelated vehicle links.
 const nextDecisions = {
+  'sienta-10-seats-used-check.html': ['sienta10-nbox-jf5-four-or-seven-seats.html', 'シエンタ10系の5人／7人仕様を区別した後、普段4人以内の家庭はN-BOX JF5との送迎・車庫・荷物を同じ条件で試します。'],
+  'raize-a202-kicks-p15-city-suv.html': ['raize-a202-vezel-rv-city-suv-choice.html', 'ライズと旧キックスP15の市街地比較に続き、ヴェゼルRVも候補にするなら2021年HEVと2026年改良車の駆動方式・後席を分けて確認します。'],
+  'rav4-50-cx5-kf-suv-use.html': ['rav4-60-cx5-km-2026-new-suv.html', 'この旧50系・KFの比較値を現行60系・KMへ転用せず、両車とも世代交代後の対象グレードで荷室と駆動を見直します。'],
+  'vezel-rv-corolla-cross-family-suv.html': ['crv-rs-corollacross-2025-family-suv.html', 'カローラクロスとヴェゼルのサイズ比較に加え、より広い後席を求めるならCR-V RSと2025年型カローラクロスの同じ乗員・荷物で確認します。'],
+  'aqua-mxpk-yaris-210-city-use.html': ['yaris-210-nbox-jf5-family-commute.html', 'ヤリスとアクアの2台を通勤で比べた後、子どもの送迎が増えるならN-BOX JF5のスライドドア開口も同じ車庫で試します。'],
+  'roomy-m900-sienta-10-family-size.html': ['roomy-m900-move-la850-five-vs-four.html', 'シエンタほどの3列目が不要でも、5人目の同乗があるなら軽ムーヴの4人定員では足りません。ルーミーとムーヴのドアと席数を確認します。'],
+  'serena-c28-seats-check.html': ['serena-c28-elgrand-e53-third-row.html', 'セレナC28の3列目を毎日使うなら、新型エルグランドE53でも最後列を起こした状態の荷室を測り、乗り換え費用と分けて判断します。'],
+  'delica-d5-serena-c28-family-trip.html': ['stepwgn-rp6-delicad5-cv1w-outdoor-family.html', 'デリカとセレナで遠出を考えた後、ステップワゴンRP系も候補に残すなら舗装路・雪道の使い分け、3列目を使った荷室を同条件で試します。'],
+  'forester-sl-cx5-kf-winter-family.html': ['rav4-60-forester-sl-awd-2025-choice.html', 'フォレスターSLと旧型CX-5 KFを冬の条件で比べた後、新型RAV4 60系も候補にするなら旧50系の動力や寸法を流用しません。'],
+  'harrier80-corollacross-family-boarding.html': ['crv-rs-harrier80-2026-family-choice.html', 'ハリアー80系で後席の乗降を確認した後、2026年型CR-V RSの後席スライドと荷室の両立を同じ乗員と荷物で試します。'],
   'alphard-30-vs-40.html': ['elgrand-e53-alphard40-2026-minivan-choice.html', 'アルファード40系の後席を選ぶ前に、2026年エルグランドE53も3列目を使う状態で同じ荷物を積み、最大荷室写真だけで判断しません。'],
   'alphard-40-z-vs-executive-lounge.html': ['elgrand-e53-alphard40-2026-minivan-choice.html', 'ZとExecutive Loungeの違いを確認した後、エルグランドE53の対象グレードと3列目の席位置を固定して後席と荷室を試します。'],
   'rav4-50-vs-60.html': ['rav4-60-crv-rs-2026-suv-choice.html', 'RAV4 60系のHEVと後日追加のPHEVを分けてから、2026年CR-V RSとの後席・荷室を同じ乗員位置で試します。'],
