@@ -73,7 +73,10 @@ test('寸法と定員は公式資料で年式・グレードを固定した世�
   assert.deepEqual([rav4.spec.code, rav4.spec.length, rav4.spec.wheelbase, rav4.spec.seats], ['6AA-AXAH54', 4600, 2690, 5])
   assert.deepEqual([harrier.spec.code, harrier.spec.length, harrier.spec.wheelbase, harrier.spec.seats], ['6BA-MXUA80', 4740, 2690, 5])
   assert.equal(rav4.spec.slidingDoors, undefined) // Unsupported details stay unknown.
-  assert.equal(compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec, null)
+  const newerRav4 = compareSelection({ car: suvPair[0].car, generation: suvPair[0].car.generations[1] }, suvPair[1])[0].spec
+  assert.deepEqual([newerRav4.code, newerRav4.seats, newerRav4.drive], ['6AA-AXAN64', 5, '4WD'])
+  assert.match(newerRav4.grade, /^2025年12月 Z ハイブリッド/)
+  assert.match(newerRav4.source, /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-RAV4\/202512\//)
 })
 
 test('兄弟車・ミニバン・SUVの追加諸元は指定世代と正式なグレードに限る', () => {
@@ -198,7 +201,7 @@ test('VOXY・NOAH比較は判断を先に、詳細条件を初期HTML内の段�
   assert.match(js,/data-comparison-view="single"/)
   assert.match(js,/data-comparison-view-target/)
   assert.match(js,/\/images\/top-cards\/noah\.webp/)
-  assert.match(js,/\/images\/top-cards\/voxy\.webp/)
+  assert.doesNotMatch(js,/\/images\/top-cards\/voxy\.webp/, 'unverified VOXY TOP image must not leak into comparison navigation')
 })
 test('型式・全角・日本語・複数条件・該当なしを区別する', () => {
   assert.equal(findModels(cars,'ＪＦ１')[0].car.slug,'n-box')
@@ -407,7 +410,16 @@ test('42比較ページの初期HTMLに本文・出典・画像・メモが揃�
     assert.ok(html.includes(renderedData.answer.title),file)
     assert.ok(html.includes('lc-visual-first'), `${file}: visual-first layout`)
     assert.ok(html.includes('data-download-inspection'),file)
-    for(const car of data.cars) assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+    for(const car of data.cars) {
+      if (car.image === null) {
+        assert.equal(file, 'prius-50-vs-60.js', `${file}: unreviewed image omission`)
+        assert.equal(car.id, 'prius50')
+        assert.match(html, /画像照合中/)
+        assert.doesNotMatch(html, /(?:src|href)="(?:null|undefined)"/)
+      } else {
+        assert.ok(existsSync(new URL(`../public${car.image}`,import.meta.url)),car.image)
+      }
+    }
     for(const source of data.sources) assert.ok(html.includes(source.href),file)
     const built=readFileSync(new URL(`../dist/${file.replace('.js','.html')}`,import.meta.url),'utf8')
     assert.ok(built.includes('data-prerendered="true"'),file)

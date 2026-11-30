@@ -61,7 +61,7 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 22)
+  assert.equal(unpublishedStageSpecs.length, 24)
   assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
@@ -74,7 +74,11 @@ test('staged grade specifications remain attached to a matching official year an
     for (const url of spec.supportingSources || []) assert.ok(vehicle.sources.includes(url) && url.startsWith('https://'), `${spec.slug}: supporting source`)
     assert.equal(stage.verifiedSpec, spec)
     for (const key of ['length', 'width', 'height', 'wheelbase', 'weightKg']) assert.ok(Number.isInteger(spec[key]) && spec[key] > 0, `${spec.slug}: ${key}`)
-    assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10 && spec.seats >= 2 && spec.seats <= 8)
+    // Suzuki's archived 2021 Alto spec sheet omits this radius. Preserve the
+    // missing value instead of estimating it from another year or grade.
+    if (spec.slug === 'alto' && spec.year === 2021 && spec.grade === 'L CVT') assert.equal(spec.turningRadius, undefined)
+    else assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10, `${spec.slug}: turning radius`)
+    assert.ok(spec.seats >= 2 && spec.seats <= 8, `${spec.slug}: seats`)
     assert.ok(['FF', '4WD'].includes(spec.drive) && spec.grade && spec.powertrain)
     const identity = [spec.slug, spec.year, spec.grade, spec.drive, spec.code].join('/')
     assert.ok(!identities.has(identity), `duplicate exact grade: ${identity}`)
