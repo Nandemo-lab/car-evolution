@@ -74,10 +74,19 @@ export const topCardVisualAudit = Object.fromEntries([
 // camera, vehicle occupancy, wheel baseline and studio floor across all
 // published vehicles. Page Hero and comparison imagery remain independent.
 export function getDiscoveryImage(car) {
+  // 2022 VOXYのTOP派生は公式S-Zと灯体・グリルが異なるため掲載を保留。
+  if (car.slug === 'voxy') return null
   return topCardImages[car.slug] || car.homeCardImage || car.heroImage
 }
 
 export function getDiscoveryStyle(car) {
   const scale = car.topCardScale || topCardPresentation[car.slug] || 1
   return `--top-card-scale:${scale}`
+}
+
+export function discoveryCardVisualHtml(car) {
+  const image = getDiscoveryImage(car)
+  return image
+    ? `<img src="${image}" style="${getDiscoveryStyle(car)}" alt="${car.vehicleName}" loading="lazy" decoding="async" />`
+    : '<span class="timeline-thumb-placeholder"><b>画像照合中</b><small>公式写真で確認</small></span>'
 }

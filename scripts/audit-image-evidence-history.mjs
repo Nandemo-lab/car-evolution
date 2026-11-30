@@ -8,10 +8,18 @@ const known = new Set(['VERIFIED', 'PARTIAL', 'MISMATCH', 'HOLD', 'UNVERIFIED', 
 
 export function auditMismatchSourceReferences(registry, sources) {
   const mismatches = new Set(registry.slice(1).filter(row => row[3] === 'MISMATCH').map(row => row[0]))
+  const basenameCounts = new Map()
+  for (const [path] of registry.slice(1)) {
+    const basename = path.split('/').at(-1)
+    basenameCounts.set(basename, (basenameCounts.get(basename) || 0) + 1)
+  }
   return sources.flatMap(([file, content]) => [...mismatches]
-    // The filename also catches a path assembled from a directory and basename.
-    // These sources are restricted to publishable code and HTML, excluding the registry itself.
-    .filter(path => content.includes(path.split('/').at(-1)))
+    // Unique filenames also catch a path assembled from a directory and basename.
+    // Shared generic filenames must carry their parent folder to avoid false matches.
+    .filter(path => {
+      const basename = path.split('/').at(-1)
+      return content.includes(path) || ((basenameCounts.get(basename) || 0) === 1 && content.includes(basename))
+    })
     .map(path => `mismatched image referenced in ${file}: ${path}`))
 }
 

@@ -61,8 +61,8 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 22)
-  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
+  assert.equal(unpublishedStageSpecs.length, 27)
+  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['odyssey', 'brz', 'note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
     const vehicle = unpublishedVehicles.find(item => item.slug === spec.slug)
@@ -74,8 +74,10 @@ test('staged grade specifications remain attached to a matching official year an
     for (const url of spec.supportingSources || []) assert.ok(vehicle.sources.includes(url) && url.startsWith('https://'), `${spec.slug}: supporting source`)
     assert.equal(stage.verifiedSpec, spec)
     for (const key of ['length', 'width', 'height', 'wheelbase', 'weightKg']) assert.ok(Number.isInteger(spec[key]) && spec[key] > 0, `${spec.slug}: ${key}`)
-    assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10 && spec.seats >= 2 && spec.seats <= 8)
-    assert.ok(['FF', '4WD'].includes(spec.drive) && spec.grade && spec.powertrain)
+    if (spec.turningRadius === undefined) assert.deepEqual([spec.slug, spec.generationIndex, spec.grade], ['alto', 1, 'L CVT'])
+    else assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10)
+    assert.ok(spec.seats >= 2 && spec.seats <= 8)
+    assert.ok(['FF', '4WD', 'FR'].includes(spec.drive) && spec.grade && spec.powertrain)
     const identity = [spec.slug, spec.year, spec.grade, spec.drive, spec.code].join('/')
     assert.ok(!identities.has(identity), `duplicate exact grade: ${identity}`)
     identities.add(identity)
@@ -104,6 +106,25 @@ test('five newly fixed draft specifications preserve year, grade, drive and opti
     const draft = readFileSync(new URL(`../drafts/models/${slug}.html`, import.meta.url), 'utf8')
     assert.ok(draft.includes(row.conditions), slug)
   }
+})
+
+test('BRZ draft comparison keeps the two official six-speed columns separate', () => {
+  const [first, second] = [0, 1].map(generationIndex => unpublishedStageSpecs.find(spec => spec.slug === 'brz' && spec.generationIndex === generationIndex))
+  assert.deepEqual([first.code, first.length, first.weightKg, second.code, second.length, second.weightKg],
+    ['DBA-ZC6', 4240, 1230, '3BA-ZD8', 4265, 1270])
+  assert.equal(first.drive, 'FR')
+  assert.equal(second.drive, 'FR')
+  assert.match(second.conditions, /6ATや限定仕様/)
+  assert.match(readFileSync(new URL('../drafts/models/brz.html', import.meta.url), 'utf8'), /scdam\.subaru\.jp/)
+})
+
+test('2023 return of Odyssey stays within the RC5 editorial draft', () => {
+  const row = unpublishedStageSpecs.find(spec => spec.slug === 'odyssey' && spec.generationIndex === 1)
+  assert.deepEqual([row.year, row.grade, row.code, row.seats, row.weightKg], [2023, 'e:HEV ABSOLUTE', '6AA-RC5', 7, 1920])
+  assert.match(row.conditions, /EXやBLACK EDITIONは車重が1950kg/)
+  const draft = readFileSync(new URL('../drafts/models/odyssey.html', import.meta.url), 'utf8')
+  assert.match(draft, /6AA-RC5/)
+  assert.match(draft, /公開検索・比較・サイトマップへ登録しません/)
 })
 
 test('built catalogue and sitemap exclude unfinished candidates', () => {
