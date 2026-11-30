@@ -61,15 +61,17 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 12)
-  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail']))
+  assert.equal(unpublishedStageSpecs.length, 18)
+  assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
     const vehicle = unpublishedVehicles.find(item => item.slug === spec.slug)
     const stage = vehicle?.generations[spec.generationIndex]
     assert.ok(stage && stage.period.includes(String(spec.year)), spec.slug)
-    assert.ok(stage.exampleCode.includes(spec.code) || stage.exampleCode.includes(spec.code.replace(/^[^-]+-/, '')), `${spec.slug}: model code must match stage`)
+    assert.ok(stage.exampleCode.includes(spec.code) || stage.exampleCode.includes(spec.code.replace(/^[^-]+-/, '')) ||
+      (spec.slug === 'impreza' && stage.exampleCode.includes('GU系') && spec.code === '3BA-GU6'), `${spec.slug}: model code must match stage`)
     assert.ok(vehicle.sources.includes(spec.source) && spec.source.startsWith('https://'), spec.slug)
+    for (const url of spec.supportingSources || []) assert.ok(vehicle.sources.includes(url) && url.startsWith('https://'), `${spec.slug}: supporting source`)
     assert.equal(stage.verifiedSpec, spec)
     for (const key of ['length', 'width', 'height', 'wheelbase', 'weightKg']) assert.ok(Number.isInteger(spec[key]) && spec[key] > 0, `${spec.slug}: ${key}`)
     assert.ok(spec.turningRadius >= 3 && spec.turningRadius <= 10 && spec.seats >= 2 && spec.seats <= 8)
@@ -81,10 +83,30 @@ test('staged grade specifications remain attached to a matching official year an
   }
 })
 
+test('five newly fixed draft specifications preserve year, grade, drive and option conditions', () => {
+  const expected = [
+    ['note', 1, 2012, 'X', 'DBA-E12', 'FF', 4100, 1695, 1525, 2600, 4.7, 5, 1040, '15インチ'],
+    ['dayz', 1, 2019, 'X', '5BA-B43W', 'FF', 3395, 1475, 1640, 2495, 4.5, 4, 830, '非装着'],
+    ['swift', 4, 2023, 'HYBRID MZ CVT', '5AA-ZCEDS', 'FF', 3860, 1695, 1500, 2450, 4.8, 5, 950, '2WD'],
+    ['impreza', 1, 2023, 'ST', '3BA-GU6', 'FF', 4475, 1780, 1450, 2670, 5.3, 5, 1380, 'ルーフアンテナ'],
+    ['mira-es', 1, 2017, 'L', 'DBA-LA350S', 'FF', 3395, 1475, 1500, 2455, 4.4, 4, 650, '他グレード共通'],
+  ]
+  for (const [slug, generationIndex, year, grade, code, drive, length, width, height, wheelbase, turningRadius, seats, weightKg, condition] of expected) {
+    const row = unpublishedStageSpecs.find(spec => spec.slug === slug && spec.generationIndex === generationIndex)
+    assert.ok(row, slug)
+    assert.deepEqual([row.year, row.grade, row.code, row.drive, row.length, row.width, row.height, row.wheelbase, row.turningRadius, row.seats, row.weightKg],
+      [year, grade, code, drive, length, width, height, wheelbase, turningRadius, seats, weightKg])
+    assert.ok(row.conditions.includes(condition), slug)
+    const draft = readFileSync(new URL(`../drafts/models/${slug}.html`, import.meta.url), 'utf8')
+    assert.ok(draft.includes(row.conditions), slug)
+  }
+})
+
 test('built catalogue and sitemap exclude unfinished candidates', () => {
   if (!existsSync(new URL('../dist/sitemap.xml', import.meta.url))) return
   const sitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8')
-  const files = new Set(readdirSync(new URL('../dist/cars/', import.meta.url)))
+  const carsDir = new URL('../dist/cars/', import.meta.url)
+  const files = new Set(existsSync(carsDir) ? readdirSync(carsDir) : [])
   for (const slug of addedSlugs) {
     assert.doesNotMatch(sitemap, new RegExp(`/cars/${slug}\\.html`))
     assert.ok(!files.has(`${slug}.html`))

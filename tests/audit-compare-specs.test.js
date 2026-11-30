@@ -13,6 +13,14 @@ test('exact catalog specification accepts verified optional fields', () => {
   assert.deepEqual(validateExactSpec(spec, generation, 'voxy:3'), [])
 })
 
+test('official URL must identify the stated model and release month', () => {
+  const sibling = { ...spec, source: spec.source.replace('car-VOXY/', 'car-NOAH/') }
+  assert.ok(validateExactSpec(sibling, generation, 'voxy:3').some(error => error.includes('catalog vehicle differs')))
+  const otherMonth = { ...spec, source: spec.source.replace('/202201/', '/202202/') }
+  assert.ok(validateExactSpec(otherMonth, generation, 'voxy:3').some(error => error.includes('release month differs')))
+  assert.deepEqual(validateExactSpec(spec, generation, 'voxy:3'), [])
+})
+
 test('incorrect type and unverified sliding door are rejected', () => {
   const errors = validateExactSpec({ ...spec, code: '6BA-MXUA80', slidingDoors: true }, generation, 'voxy:3')
   assert.ok(errors.some(error => error.includes('type code differs')))

@@ -41,10 +41,10 @@ export const nextUnpublishedVehicles = [
     slug: 'leaf', name: 'リーフ', maker: 'Nissan', category: '電気自動車',
     uniqueQuestion: '2010年型と2017年型の世代差を比較し、2012年・2015年の初代改良を世代交代として扱わない。2026年国内投入の3代目は別の比較対象とする。',
     stages: [
-      { label: '初代発売時', period: '2010年12月〜2017年9月', code: 'ZE0系（初期型。年次別詳細は照合待ち）', appearance: '丸い灯火と高い屋根の輪郭を確認。2015年改良車の装備を発売時仕様に混ぜない。', subject: '2010年発売時の初代リーフG' },
+      { label: '初代発売時', period: '2010年12月〜2017年9月', code: 'ZAA-ZE0（2010年G・FF）', grade: '2010年12月 G・FF', appearance: '丸い灯火と高い屋根の輪郭を確認。2015年改良車の装備を発売時仕様に混ぜない。', subject: '2010年発売時の初代リーフG' },
       { label: '2代目発売時', period: '2017年10月〜2025年（国内3代目投入前）', code: 'ZE1系（発売時のグレード別詳細は照合待ち）', appearance: 'より薄い灯火とVモーションの前面を確認。後年のe+と2026年の3代目を発売時仕様として扱わない。', subject: '2017年発売時の2代目リーフG' },
     ],
-    sources: ['https://global.nissannews.com/ja-JP/releases/101203-01-j', 'https://global.nissannews.com/ja-JP/releases/170906-01-j'],
+    sources: ['https://global.nissannews.com/ja-JP/releases/101203-01-j', 'https://global.nissannews.com/ja-JP/releases/170906-01-j', 'https://history.nissan.co.jp/LEAF/ZE0/1012/PDF/leaf_specification.pdf'],
   }),
   draft({
     slug: 'mazda3', name: 'MAZDA3', maker: 'Mazda', category: 'コンパクト',

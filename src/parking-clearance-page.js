@@ -23,6 +23,11 @@ if (form && result) {
     source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
     const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
   })
+  const requestedSpec = new URLSearchParams(location.search).get('spec')
+  if (verified.some(row => row.key === requestedSpec)) {
+    picker.value = requestedSpec
+    picker.dispatchEvent(new Event('change'))
+  }
   for (const name of ['carLength', 'carWidth', 'carHeight']) form.elements[name].addEventListener('input', () => {
     if (!chosen) return
     chosen = null

@@ -7,6 +7,7 @@ on:
       - codex/integrated-growth-20261130
       - codex/phase2-growth-20261130
       - codex/phase3-growth-20261130
+      - codex/phase4-growth-20261130
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +23,13 @@ jobs:
       - run: npm ci
       - name: Build and check every candidate URL, local link, image, canonical and sitemap
         run: npm run build:cloudflare
+      - name: Compare candidate URLs with current published sitemap
+        run: |
+          curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
+          node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence
+      - name: Preserve publication and indexing review files
+        uses: actions/upload-artifact@v5
+        with:
+          name: candidate-release-diff
+          path: release-evidence/
+          retention-days: 7

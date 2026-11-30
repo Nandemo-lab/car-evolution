@@ -160,6 +160,17 @@ try {
         const cleared = (await page.locator(resultId).innerText()) === ''
         return { passed: message.includes('182.8万円') && message.includes('200万円') && message.includes('17.2万円') && cleared, message, cleared }
       })() : null
+      const loanProbe = !production && path === '/used-car-estimate-compare.html' ? await (async () => {
+        await page.locator('#auto-loan-form [name="principalMan"]').fill('150')
+        await page.locator('#auto-loan-form [name="annualRatePercent"]').fill('1.32')
+        await page.locator('#auto-loan-form [name="months"]').fill('60')
+        await page.locator('#auto-loan-form button').click()
+        const message = await page.locator('#auto-loan-result').innerText()
+        await page.locator('#auto-loan-form [name="annualRatePercent"]').fill('2')
+        const cleared = (await page.locator('#auto-loan-result').innerText()) === ''
+        return { passed: message.includes('25,848円') && message.includes('総返済額') && cleared,
+          message: message.slice(0, 140), cleared }
+      })() : null
       const checklistProbe = !production && path === '/used-car-condition-checklist.html' ? await (async () => {
         const first = page.locator('.purchase-checklist input[type="checkbox"]').first()
         await first.check()
@@ -200,6 +211,41 @@ try {
         const selected = await page.locator('[name="leftCar"]').inputValue()
         return { passed: candidates > 0 && Boolean(selected), candidates, selected }
       })() : null
+      const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
+        await page.locator('[data-verified-candidates] button[data-verified-add]').nth(0).click()
+        await page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])').first().click()
+        const share = await page.locator('[data-share-candidates]').getAttribute('href')
+        const candidateCount = await page.locator('[data-candidate-list] li').count()
+        const parking = await page.locator('[data-candidate-list] a[href^="/parking-clearance.html?spec="]').first().getAttribute('href')
+        const checklist = await page.locator('[data-candidate-list] a[href^="/used-car-condition-checklist.html?spec="]').first().getAttribute('href')
+        const deepLinkPage = await context.newPage()
+        await deepLinkPage.goto(base + parking, { waitUntil: 'networkidle' })
+        const parkingSelected = Boolean(await deepLinkPage.locator('#parking-verified-spec').inputValue())
+        await deepLinkPage.goto(base + checklist, { waitUntil: 'networkidle' })
+        const checklistSelected = await deepLinkPage.locator('#check-model-items fieldset').count() === 1
+        await deepLinkPage.close()
+        await page.goto(base + path + share, { waitUntil: 'networkidle' })
+        const restored = await page.locator('[data-candidate-list] li').count() === 2 &&
+          await page.locator('.vehicle-filter-controls select[name="seats"]').inputValue() === '7'
+        await page.locator('[data-compare-shortlist]').click()
+        const compared = await page.locator('#custom-compare-result table').count() === 1
+        // Same model and generation with two distinct official WLTC grades.
+        await page.locator('[name="leftCar"]').selectOption('noah')
+        await page.locator('[name="leftGeneration"]').selectOption('3')
+        await page.locator('[name="leftSpec"]').selectOption('2022-10141632')
+        await page.locator('[name="rightCar"]').selectOption('noah')
+        await page.locator('[name="rightGeneration"]').selectOption('3')
+        await page.locator('[name="rightSpec"]').selectOption('2022-10141633')
+        await page.locator('#custom-compare button[type="submit"]').click()
+        await page.locator('[data-fuel-planning] [name="distanceKm"]').fill('12000')
+        await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
+        await page.locator('[data-fuel-planning] button[type="submit"]').click()
+        const fuel = await page.locator('[data-fuel-result]').innerText()
+        return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
+          fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年'),
+          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel }
+      })() : null
       const parkingSpecProbe = !production && path === '/parking-clearance.html' ? await (async () => {
         const picker = page.locator('#parking-verified-spec')
         const grade = await picker.locator('option:not([value=""])').first().getAttribute('value')
@@ -216,7 +262,7 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, checklistProbe, chooseProbe, verifiedFilterProbe, parkingSpecProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, errors })
       await page.close()
     }
     await context.close()
@@ -260,7 +306,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.parkingSpecProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1

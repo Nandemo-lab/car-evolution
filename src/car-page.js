@@ -3,6 +3,7 @@ import './car-page.css'
 import './click-glow.js'
 import { getDiscoveryImage, getDiscoveryStyle, getSlugFromPath, relatedCars } from './discovery.js'
 import { trackEvent } from './analytics.js'
+import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
@@ -324,14 +325,16 @@ function renderNextDiscovery(config) {
 }
 
 function renderGuideLinks(config) {
-  if (!config.guides?.length) return
+  const pageSlug = location.pathname.match(/^\/cars\/([^/]+)\.html$/)?.[1]
+  const guides = [...(config.guides || []), ...relatedEditorialGuides(config, pageSlug)]
+  if (!guides.length) return
 
   const section = document.createElement('section')
   section.className = 'vehicle-guides'
   section.setAttribute('aria-labelledby', 'vehicle-guides-title')
   section.innerHTML = `
     <div class="vehicle-guides-heading"><p>GUIDES</p><h2 id="vehicle-guides-title">見分け方・比較ガイド</h2><span>${config.vehicleName}を、目的別にさらに詳しく見る。</span></div>
-    <div class="vehicle-guides-grid">${config.guides.map((guide) => {
+    <div class="vehicle-guides-grid">${guides.map((guide) => {
       const alt = guide.alt ?? guide.title ?? guide.label ?? ''
       const label = guide.label ?? guide.title ?? ''
       return `<a href="${guide.href}" class="${guide.image ? '' : 'vehicle-guide-text-only'}" data-vehicle-guide>${guide.image ? `<img src="${guide.image}" alt="${alt}" loading="lazy" decoding="async" />` : ''}<span class="vehicle-guides-copy"><strong>${label}</strong><span>${guide.description}</span><b>見る →</b></span></a>`

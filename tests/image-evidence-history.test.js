@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { auditImageEvidence } from '../scripts/audit-image-evidence-history.mjs'
+import { auditImageEvidence, auditMismatchSourceReferences } from '../scripts/audit-image-evidence-history.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8').trimEnd().split(/\r?\n/).map(line => line.split('\t'))
 const inputs = () => ({
@@ -20,9 +20,37 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.equal(result.registered, 241)
   assert.equal(result.unregistered.length, 116)
   assert.equal(result.statuses.UNVERIFIED, 4)
+  assert.equal(result.statuses.MISMATCH, 1)
   assert.ok(result.unregistered.includes('/images/cars/voxy/gen1-2001.png'))
   const history = inputs().history.slice(1)
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
+})
+
+test('mismatched artwork cannot be used by a published data module or article', () => {
+  const registry = inputs().registry
+  const bad = '/images/cars/n-box/gen3-2026.webp'
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/cars/example.js', `image: '${bad}'`]]), [
+    `mismatched image referenced in src/cars/example.js: ${bad}`,
+  ])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/cars/n-box/gen3-2023.webp'"]]), [])
+})
+
+test('human review rows retain an individual source, visible cue and unresolved scope', () => {
+  const byPath = new Map(inputs().registry.slice(1).map(row => [row[0], row]))
+  const worklist = read('../docs/product/vehicle-image-review-worklist.tsv').slice(1)
+  const reviewed = worklist.filter(row => row[10] !== '未実施')
+  assert.ok(reviewed.length >= 30)
+  for (const row of reviewed) {
+    const [path, , , , year, source, scope, visual, result, reason, date] = row
+    assert.ok(byPath.has(path), path)
+    assert.match(year, /^\d{4}/, path)
+    assert.match(source, /^https:\/\//, path)
+    assert.ok(scope && !scope.includes('メーカー／車種群の参照起点'), path)
+    assert.ok(visual && visual !== '未記録' && reason.length > 20, path)
+    assert.match(date, /^\d{4}-\d\d-\d\d$/, path)
+    assert.ok(['部分照合', '資料不足', '不一致'].includes(result), path)
+    if (result === '不一致') assert.equal(byPath.get(path)[3], 'MISMATCH', path)
+  }
 })
 
 test('promotion and demotion require a status transition; protected images cannot silently disappear', () => {
