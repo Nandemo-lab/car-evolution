@@ -2,6 +2,30 @@
 // interior measurements or equipment from the exterior illustrations.
 export const seatDriveDecisions = [
   {
+    slug: 'alphard-30-type-gold3-ff-vs-4wd-parking', car: 'alphard', generation: 2,
+    image: '/images/cars/alphard/gen3-2015.webp',
+    title: 'アルファード30系タイプゴールドIII FFと4WD｜全高15mm差と駐車場',
+    description: '2022年アルファード30系2.5SタイプゴールドIII・7人乗りをFFと4WDで固定。公式全高1935/1950mm、重量、燃費と機械式駐車場の確認順。',
+    left: '2022-10143000', right: '2022-10143002',
+    lead: '同じ2022年5月の2.5SタイプゴールドIIIでも、駆動方式により全高が異なります。2023年登場の40系や3.5L、ハイブリッドの寸法を混ぜず、7人乗りガソリン仕様のFFと4WDを揃えます。',
+    answer: 'トヨタ個別諸元ではFFの全高1,935mm・1,970kg、4WDは全高1,950mm・2,030kg。両車とも全長4,950mm、全幅1,850mm、最小回転半径5.8m、WLTC 10.6km/Lです。公表全高15mm差は機械式駐車場の制限が近い場合に重要で、ルーフ用品や設備の余裕を含みません。',
+    situation: '自宅と外出先の駐車設備で高さ・車幅・車両重量の上限を確認し、アンテナ、ルーフ用品、タイヤ条件も管理者に伝えます。3列目を使う日の7人と荷物を同時に載せ、後部ゲートを開く余裕も試してください。雪道の必要性はタイヤ・除雪状況と合わせて検討します。',
+    check: '車検証のAGH30W／AGH35W、正式グレード、乗車定員を照合します。掲載画像は30系代表制作物で2022年タイプゴールドIIIの専用外装や実車全高を示しません。4WDが必要でも機械式駐車場の高さ・重量に適合しなければ候補を見直し、見積書では整備・保証とタイヤ費用を含めて比較します。',
+    related: '/parking-height-1900-minivan.html', relatedLabel: 'ミニバンと機械式駐車場',
+  },
+  {
+    slug: 'harrier-80-z-leather-gas-ff-vs-4wd', car: 'harrier', generation: 3,
+    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    title: 'ハリアー80系ZレザーパッケージFFと4WD｜2020年型の型式・燃費',
+    description: '2020年ハリアー80系Zレザーパッケージ・2.0Lガソリン・5人乗りをFFと4WDで固定。公式重量とWLTC、車庫・冬道・中古車費用の確認。',
+    left: '2020-10130073', right: '2020-10130080',
+    lead: 'ハリアー80系のZレザーパッケージの中古車を探すとき、2.0LガソリンのFF／4WDとハイブリッドのE-Four、後年のPHEVを混ぜると費用も駆動も比較できません。2020年発売時の同一グレードに揃えます。',
+    answer: '公式個別諸元ではFFが1,600kg・WLTC 15.4km/L、4WDが1,660kg・14.7km/L。車体寸法4,740×1,855×1,660mm、定員5人、最小回転半径5.7mは同じです。燃費差を冬道の安全性や将来の中古価格の差へ換算することはできません。',
+    situation: '普段の道路と雪・雨の日の坂を分け、同じタイヤを使う前提で試乗します。室内や荷室の写真は同じグレードの代表ですが、駆動による積載条件や用品を見落とさないよう家族の荷物を現車に積みます。車庫ではミラーとドアを開く余裕、後部ゲートと高さ制限を確認してください。',
+    check: '車検証でFFのMXUA80と4WDのMXUA85を照合。ただし同じ型式には他グレードもあるのでZレザーパッケージの正式名称、オプション、整備履歴を販売書面に対応させます。タイヤ、保証、保険、税金、諸費用を含む同じ期間の見積もりにして、カタログ燃費だけで決めません。',
+    related: '/winter-family-suv-checklist.html', relatedLabel: '雪の日に使う家族SUV',
+  },
+  {
     slug: 'rav4-50-x-gas-ff-vs-4wd-used', car: 'rav4', generation: 0,
     image: '/images/cars/rav4/axah54-2019-hybrid-g.webp',
     title: 'RAV4 50系XガソリンFFと4WD｜2019年型の駆動・燃費と中古車確認',
