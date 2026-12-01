@@ -13,7 +13,7 @@
 | A | スイフト | 1 | 国内HT型と世界戦略車4世代の混同を解く |
 | A | C-HR | 2 | 2019年改良前後を同じG条件で見分けられる |
 
-外観照合は、メーカーが公開した**同年次・同グレード・装備条件の前方斜め写真**を人が見て行う。写真URLが「未確保」のジョブは、完成プロンプトを実行する前に資料を確保する。型式/駆動が写真から読み取れない場合は公式仕様資料と写真の掲載条件を別々に照合する。メーカー画像のファイルハッシュ一致は外観照合の代替にしない。
+外観照合は、メーカーが公開した**同年次・同グレード・装備条件の前方斜め写真**を人が見て行う。写真URLが「未確保」のジョブは、完成プロンプトを実行する前に資料を確保する。URLがあっても駆動、変速機、オプション不一致と記載したものは制作停止。型式/駆動が写真から読み取れない場合は公式仕様資料と写真の掲載条件を別々に照合する。メーカー画像のファイルハッシュ一致は外観照合の代替にしない。
 
 先行10枚は公開除外の制作予定。現行の諸元確定は41/42であり、初代フィットA・Fパッケージの装着時車重は不明。画像制作に車重を必要条件として入れず、数値を記載する場合はF装着車の公式値を確認する。画像参考は形状を調べる資料で、複製または転載許諾を意味しない。正式色名・装着オプション・商用利用可否を未確認のまま断定しない。
 
@@ -25,7 +25,7 @@
 
 - **優先度**：A。歴代4世代の外観差と購入判断を一連で示せる。掲載予定：`/cars/fit.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：A・Fパッケージ FF。照合用諸元資料：[https://www.honda.co.jp/factbook/auto/fit/200106/17.html](https://www.honda.co.jp/factbook/auto/fit/200106/17.html)。`諸元未確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://global.honda/jp/news/2001/4010621-fit/image_download.html](https://global.honda/jp/news/2001/4010621-fit/image_download.html)。判定：外観グレード一致・色未確定。発売時A・Fパッケージ「フロント7:3」「リア7:3」。FFの外観差は確認できない。F装着時車重と写真の正式塗色名は未確定。
+- **メーカー写真資料**：[https://global.honda/jp/news/2001/4010621-fit/image_download.html](https://global.honda/jp/news/2001/4010621-fit/image_download.html)。判定：外観グレード一致・色未確定。発売時A・Fパッケージ「フロント7:3」「リア7:3」。FFの外観差は確認できない。F装着時車重と写真の正式塗色名は未確定。
 - **メーカー候補資料**：[https://global.honda/jp/news/2001/4010621-fit.html](https://global.honda/jp/news/2001/4010621-fit.html)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/fit/fit-gd1-2001-a-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -41,7 +41,7 @@
 
 - **優先度**：A。歴代4世代の外観差と購入判断を一連で示せる。掲載予定：`/cars/fit.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：G CVT・FF・DBA-GE6。照合用諸元資料：[https://www.honda.co.jp/factbook/auto/fit/200710/20.html](https://www.honda.co.jp/factbook/auto/fit/200710/20.html)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://global.honda/jp/news/2007/4071018-fit/image_download.html](https://global.honda/jp/news/2007/4071018-fit/image_download.html)。判定：年式・G(FF)・写真塗色一致。「G(FF) フロント7:3 (シャーベットブルー・メタリック)」を使用。隣接する「オプション装着車」は採用しない。写真の車両のCVT条件は諸元資料と別途照合。
+- **メーカー写真資料**：[https://global.honda/jp/news/2007/4071018-fit/image_download.html](https://global.honda/jp/news/2007/4071018-fit/image_download.html)。判定：年式・G(FF)・写真塗色一致。「G(FF) フロント7:3 (シャーベットブルー・メタリック)」を使用。隣接する「オプション装着車」は採用しない。写真の車両のCVT条件は諸元資料と別途照合。
 - **メーカー候補資料**：[https://global.honda/jp/news/2007/4071018-fit.html](https://global.honda/jp/news/2007/4071018-fit.html)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/fit/fit-ge6-2007-g-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -57,7 +57,7 @@
 
 - **優先度**：A。歴代4世代の外観差と購入判断を一連で示せる。掲載予定：`/cars/fit.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：13G・Fパッケージ CVT・FF・DBA-GK3。照合用諸元資料：[https://toyota.jp/ucar/catalog/brand-HONDA/car-FIT/201309/10084603/](https://toyota.jp/ucar/catalog/brand-HONDA/car-FIT/201309/10084603/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://global.honda/jp/news/2013/4130905-fit/image_download.html](https://global.honda/jp/news/2013/4130905-fit/image_download.html)。判定：年式・13G F・写真塗色一致。「13G・Fパッケージ (プレミアムホワイト・パール)」を使用。HYBRID・Fや13G・L/Sは採用しない。掲載写真のCVT/FF条件は諸元資料と別途照合。
+- **メーカー写真資料**：[https://global.honda/jp/news/2013/4130905-fit/image_download.html](https://global.honda/jp/news/2013/4130905-fit/image_download.html)。判定：年式・13G F・写真塗色一致。「13G・Fパッケージ (プレミアムホワイト・パール)」を使用。HYBRID・Fや13G・L/Sは採用しない。掲載写真のCVT/FF条件は諸元資料と別途照合。
 - **メーカー候補資料**：[https://global.honda/jp/news/2013/4130905-fit.html](https://global.honda/jp/news/2013/4130905-fit.html)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/fit/fit-gk3-2013-13g-f-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -73,7 +73,7 @@
 
 - **優先度**：A。歴代4世代の外観差と購入判断を一連で示せる。掲載予定：`/cars/fit.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：HOME 1.3L CVT・FF・6BA-GR1。照合用諸元資料：[https://toyota.jp/ucar/catalog/brand-HONDA/car-FIT/202002/10128443/](https://toyota.jp/ucar/catalog/brand-HONDA/car-FIT/202002/10128443/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：未確保。判定：候補は別パワートレーン・制作停止。https://global.honda/jp/news/2020/4200213-fit/image_download.html に並ぶHOME写真はe:HEV HOME(FF)であり、指定のガソリンHOME GR1と同一視しない。ガソリンHOMEのメーカー同条件写真を別途探す。
+- **メーカー写真資料**：未確保。判定：候補は別パワートレーン・制作停止。https://global.honda/jp/news/2020/4200213-fit/image_download.html に並ぶHOME写真はe:HEV HOME(FF)であり、指定のガソリンHOME GR1と同一視しない。ガソリンHOMEのメーカー同条件写真を別途探す。
 - **メーカー候補資料**：[https://global.honda/jp/news/2020/4200213-fit.html](https://global.honda/jp/news/2020/4200213-fit.html)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/fit/fit-gr1-2020-home-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -83,13 +83,13 @@
 
 > 日本国内向けフィットの4代目、2020年、HOME 1.3L CVT・FF・6BA-GR1を、メーカー写真で確かめた同条件の外観と装備だけに基づいて描写する。識別ポイントは「丸みのある顔、水平に広がる視界。CROSSTARの専用外装を混ぜない」。前期/後期、別グレード、特別仕様、別駆動の専用外装を混ぜない。公式写真で確認できない部品を補わず、その場合は生成を停止する。ボディは制作直前に公式写真と照合した塗色。正式塗色名を推測しない。CarVista既存画像のチャコール背景、柔らかな上部照明、自然な接地影、同じ車体占有率を使い、左前方3/4、水平カメラ、1600×900 px、16:9。文字・ロゴ・実在ナンバー・ウォーターマークは入れない。公式写真の画素や構図を複製せず独立した比較用の描写にする。
 
-**個別の合格条件**：丸みのある顔、水平に広がる視界。CROSSTARの専用外装を混ぜないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。同条件の前斜め写真を確保し、装備差を解消するまでは制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
+**個別の合格条件**：丸みのある顔、水平に広がる視界。CROSSTARの専用外装を混ぜないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。駆動・変速機・オプションの不一致を解消した同条件写真を確保するまで制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
 
 ### 05. ノート 初代（2005） — `note-e11-2005-15s-v-2wd-review.png`
 
 - **優先度**：A。ガソリンからe-POWERへの世代差を比較できる。掲載予定：`/cars/note.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：15S Vパッケージ・FF・DBA-E11。照合用諸元資料：[https://gazoo.com/catalog/maker/NISSAN/NOTE/200501/10025826/](https://gazoo.com/catalog/maker/NISSAN/NOTE/200501/10025826/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：未確保。判定：候補・オプション装着車。https://global.nissannews.com/ja-JP/releases/050120-01 の「NOTE 15S Vパッケージ」はオプション装着車。標準装備と同一視しない。2005年12月の改良後写真は発売時に使わない。
+- **メーカー写真資料**：[https://global.nissannews.com/ja-JP/releases/050120-01](https://global.nissannews.com/ja-JP/releases/050120-01)。判定：グレード写真あり・オプション不一致で制作停止。2005年1月の「NOTE 15S Vパッケージ」前斜め写真は＜オプション装着車＞と明記。色名と該当オプションを確認できず、標準装備と同一視しない。2005年12月の改良後写真は発売時に使わない。
 - **メーカー候補資料**：[https://global.nissannews.com/ja-JP/releases/050120-01](https://global.nissannews.com/ja-JP/releases/050120-01)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/note/note-e11-2005-15s-v-2wd-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -99,13 +99,13 @@
 
 > 日本国内向けノートの初代、2005年、15S Vパッケージ・FF・DBA-E11を、メーカー写真で確かめた同条件の外観と装備だけに基づいて描写する。識別ポイントは「大きな縦長のランプ、丸みのある5ドア。オプション装着車の部品を標準と誤認しない」。前期/後期、別グレード、特別仕様、別駆動の専用外装を混ぜない。公式写真で確認できない部品を補わず、その場合は生成を停止する。ボディは制作直前に公式写真と照合した塗色。正式塗色名を推測しない。CarVista既存画像のチャコール背景、柔らかな上部照明、自然な接地影、同じ車体占有率を使い、左前方3/4、水平カメラ、1600×900 px、16:9。文字・ロゴ・実在ナンバー・ウォーターマークは入れない。公式写真の画素や構図を複製せず独立した比較用の描写にする。
 
-**個別の合格条件**：大きな縦長のランプ、丸みのある5ドア。オプション装着車の部品を標準と誤認しないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。同条件の前斜め写真を確保し、装備差を解消するまでは制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
+**個別の合格条件**：大きな縦長のランプ、丸みのある5ドア。オプション装着車の部品を標準と誤認しないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。駆動・変速機・オプションの不一致を解消した同条件写真を確保するまで制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
 
 ### 06. ノート 2代目（2012） — `note-e12-2012-x-2wd-review.png`
 
 - **優先度**：A。ガソリンからe-POWERへの世代差を比較できる。掲載予定：`/cars/note.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：X・FF・DBA-E12。照合用諸元資料：[https://history.nissan.co.jp/NOTE/E12/1208/PDF/note_specification.pdf](https://history.nissan.co.jp/NOTE/E12/1208/PDF/note_specification.pdf)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：未確保。判定：候補はX DIG-S・制作停止。https://global.nissannews.com/ja-JP/releases/120828-01-j の掲載写真車はX DIG-S。指定のX HR12DEに転用せず、別の公式同条件写真を探す。
+- **メーカー写真資料**：未確保。判定：候補はX DIG-S・制作停止。https://global.nissannews.com/ja-JP/releases/120828-01-j の掲載写真車はX DIG-S。指定のX HR12DEに転用せず、別の公式同条件写真を探す。
 - **メーカー候補資料**：[https://global.nissannews.com/ja-JP/releases/120828-01-j](https://global.nissannews.com/ja-JP/releases/120828-01-j)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/note/note-e12-2012-x-2wd-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -115,13 +115,13 @@
 
 > 日本国内向けノートの2代目、2012年、X・FF・DBA-E12を、メーカー写真で確かめた同条件の外観と装備だけに基づいて描写する。識別ポイントは「抑揚のある側面、初期の前面。2016年e-POWER追加後の顔と混同しない」。前期/後期、別グレード、特別仕様、別駆動の専用外装を混ぜない。公式写真で確認できない部品を補わず、その場合は生成を停止する。ボディは制作直前に公式写真と照合した塗色。正式塗色名を推測しない。CarVista既存画像のチャコール背景、柔らかな上部照明、自然な接地影、同じ車体占有率を使い、左前方3/4、水平カメラ、1600×900 px、16:9。文字・ロゴ・実在ナンバー・ウォーターマークは入れない。公式写真の画素や構図を複製せず独立した比較用の描写にする。
 
-**個別の合格条件**：抑揚のある側面、初期の前面。2016年e-POWER追加後の顔と混同しないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。同条件の前斜め写真を確保し、装備差を解消するまでは制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
+**個別の合格条件**：抑揚のある側面、初期の前面。2016年e-POWER追加後の顔と混同しないを同条件の公式前斜め写真で人が確認し、写真の年式・グレード・装備・塗色との一致を記録する。駆動・変速機・オプションの不一致を解消した同条件写真を確保するまで制作・採用を保留。 画像完成後に表示先でスマホ表示と画像参照を確認する。
 
 ### 07. ノート 3代目（2020） — `note-e13-2020-x-2wd-review.png`
 
 - **優先度**：A。ガソリンからe-POWERへの世代差を比較できる。掲載予定：`/cars/note.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：X・FF・6AA-E13。照合用諸元資料：[https://gazoo.com/catalog/maker/NISSAN/NOTE/202012/10132548/](https://gazoo.com/catalog/maker/NISSAN/NOTE/202012/10132548/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://www2.nissan.co.jp/SP/NEWCOMPACT/UNVEIL/IMAGES/DOWNLOAD/note_pressrelease.pdf](https://www2.nissan.co.jp/SP/NEWCOMPACT/UNVEIL/IMAGES/DOWNLOAD/note_pressrelease.pdf)。判定：グレード一致・塗色/装備照合待ち。2020年11月の公式PDFに前斜めの「ノート X」写真。2020年発表時の4WDは後日追加予定だが、写真の塗色・オプション条件は未明示のため推測しない。
+- **メーカー写真資料**：[https://www2.nissan.co.jp/SP/NEWCOMPACT/UNVEIL/IMAGES/DOWNLOAD/note_pressrelease.pdf](https://www2.nissan.co.jp/SP/NEWCOMPACT/UNVEIL/IMAGES/DOWNLOAD/note_pressrelease.pdf)。判定：グレード一致・塗色/装備照合待ち。2020年11月の公式PDFに前斜めの「ノート X」写真。2020年発表時の4WDは後日追加予定だが、写真の塗色・オプション条件は未明示のため推測しない。
 - **メーカー候補資料**：[https://global.nissannews.com/ja-JP/releases/201124-01-j](https://global.nissannews.com/ja-JP/releases/201124-01-j)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/note/note-e13-2020-x-2wd-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -137,7 +137,7 @@
 
 - **優先度**：A。国内HT型と世界戦略車4世代の混同を解く。掲載予定：`/cars/swift.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：HYBRID MZ CVT・FF・5AA-ZCEDS。照合用諸元資料：[https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/swift/211.pdf](https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/swift/211.pdf)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://www.suzuki.co.jp/release/a/2023/1206/pdf/1206.pdf](https://www.suzuki.co.jp/release/a/2023/1206/pdf/1206.pdf)。判定：年式・HYBRID MZ写真あり、FF/装備未照合。2023年発売のHYBRID MZ前斜め写真。MZは2WD/4WDとも設定されるので、写真の駆動・装備条件は未確定。写真の正式塗色名も推測しない。
+- **メーカー写真資料**：[https://www.suzuki.co.jp/release/a/2023/1206/pdf/1206.pdf](https://www.suzuki.co.jp/release/a/2023/1206/pdf/1206.pdf)。判定：年式・HYBRID MZ写真あり、FF/装備未照合。2023年発売のHYBRID MZ前斜め写真。MZは2WD/4WDとも設定されるので、写真の駆動・装備条件は未確定。写真の正式塗色名も推測しない。
 - **メーカー候補資料**：[https://www.suzuki.co.jp/release/a/2023/1206/](https://www.suzuki.co.jp/release/a/2023/1206/)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/aqua/nhp10-2011-s-ff-v1.png`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/swift/swift-zceds-2023-hybrid-mz-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -153,7 +153,7 @@
 
 - **優先度**：A。2019年改良前後を同じG条件で見分けられる。掲載予定：`/cars/c-hr.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：G ハイブリッド・FF・DAA-ZYX10。照合用諸元資料：[https://toyota.jp/ucar/catalog/brand-TOYOTA/car-CHR/201612/10107793/](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-CHR/201612/10107793/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://global.toyota/jp/album/images/21821172/](https://global.toyota/jp/album/images/21821172/)。判定：年式・G標準写真と色名あり。2016年12月アルバムの「G（メタルストリームメタリック）」はオプション装着車表記がない。ラディアントグリーンのGはオプション装着車なので使わない。G=ハイブリッドの発売時ラインアップを公式資料と照合。
+- **メーカー写真資料**：[https://global.toyota/jp/album/images/21821172/](https://global.toyota/jp/album/images/21821172/)。判定：年式・G標準写真と色名あり。2016年12月アルバムの「G（メタルストリームメタリック）」はオプション装着車表記がない。ラディアントグリーンのGはオプション装着車なので使わない。G=ハイブリッドの発売時ラインアップを公式資料と照合。
 - **メーカー候補資料**：[https://global.toyota/jp/newsroom/toyota/21821172.html](https://global.toyota/jp/newsroom/toyota/21821172.html)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/rav4/axah54-2019-hybrid-g.webp`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/c-hr/c-hr-zyx10-2016-g-hybrid-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
@@ -169,7 +169,7 @@
 
 - **優先度**：A。2019年改良前後を同じG条件で見分けられる。掲載予定：`/cars/c-hr.html` の歴代比較・関連記事導線（現状は公開除外）。
 - **制作条件**：G ハイブリッド・FF・6AA-ZYX11。照合用諸元資料：[https://toyota.jp/ucar/catalog/brand-TOYOTA/car-CHR/201910/10126140/](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-CHR/201910/10126140/)。`諸元確定` は台帳判定であり、写真照合の完了を意味しない。
-- **メーカー同条件写真**：[https://global.toyota/jp/album/images/30070314/](https://global.toyota/jp/album/images/30070314/)。判定：年式・G標準写真と色名あり。2019年10月アルバムの「G（オレンジメタリック）」または「G（オキサイドブロンズメタリック）」はオプション装着車表記がない。同アルバムのツートーンG/GR SPORTは使わない。
+- **メーカー写真資料**：[https://global.toyota/jp/album/images/30070314/](https://global.toyota/jp/album/images/30070314/)。判定：年式・G標準写真と色名あり。2019年10月アルバムの「G（オレンジメタリック）」または「G（オキサイドブロンズメタリック）」はオプション装着車表記がない。同アルバムのツートーンG/GR SPORTは使わない。
 - **メーカー候補資料**：[https://toyota.jp/pages/contents/carlineup/archive/chr/2019-10/pdf/chr_main_s_201910.pdf](https://toyota.jp/pages/contents/carlineup/archive/chr/2019-10/pdf/chr_main_s_201910.pdf)。発売情報/資料入口であり、上記の同条件写真と同一視しない。
 - **既存画像スタイル参考**：`public/images/cars/rav4/axah54-2019-hybrid-g.webp`。背景・画角・光だけを参照。車体形状は参照しない。
 - **保存名**：`public/images/cars/c-hr/c-hr-zyx11-2019-g-hybrid-ff-review.png`（レビュー用。現行公開ファイルへ上書きしない）。
