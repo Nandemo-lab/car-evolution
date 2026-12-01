@@ -3,7 +3,7 @@ const { mkdirSync, writeFileSync } = require('node:fs')
 const out = 'top-refresh-evidence'
 mkdirSync(out, { recursive: true })
 ;(async () => {
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined })
   const results = []
   try {
     for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
@@ -30,9 +30,16 @@ mkdirSync(out, { recursive: true })
           compareLoaded:[...document.querySelectorAll('.home-evolution-era img')].every(img=>img.naturalWidth>0),
           cardsLoaded:[...document.querySelectorAll('.maker-cars .mini-card img')].every(img=>img.naturalWidth>0),
           canonical:!!document.querySelector('link[rel=canonical]'), jsonLd:!!document.querySelector('script[type="application/ld+json"]'),
-          titleText:document.querySelector('h1').innerText, description:document.querySelector('.home-hero-desc').innerText}
+          titleText:document.querySelector('h1').innerText, description:document.querySelector('.home-hero-desc').innerText,
+          titleLineRects:[...document.querySelector('h1').childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>{const range=document.createRange();range.selectNodeContents(node);return range.getClientRects().length}),
+          cardCount:document.querySelectorAll('.maker-cars .mini-card[href]').length,
+          cardImages:document.querySelectorAll('.maker-cars .mini-card[href] img').length,
+          heldCards:[...document.querySelectorAll('.maker-cars .mini-card[href]')].filter(card=>card.querySelector('.mini-card-text-visual')).map(card=>card.getAttribute('href')),
+          comparisonHref:document.querySelector('.home-evolution-link').getAttribute('href')}
       })
       if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.cardsLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
+      if (width < 700 && data.titleLineRects.some(count=>count!==1)) throw Error(`Catchphrase wrapped beyond two lines at ${width}px: ${JSON.stringify(data.titleLineRects)}`)
+      if (data.cardCount!==43 || data.cardImages!==36 || data.heldCards.length!==7 || data.comparisonHref!=='/cars/voxy.html') throw Error(`Card count, explicit image holds or comparison link changed: ${JSON.stringify(data)}`)
       if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
       results.push({width,...data,errors})
       if (width === 390 || width === 1440) {
@@ -63,6 +70,11 @@ mkdirSync(out, { recursive: true })
         await page.locator('#home-menu-toggle').click()
         await page.locator('#maker-filter button[data-maker="NISSAN"]').click()
         if (await page.locator('.maker-group:visible').count() !== 1) throw Error('Maker filter did not isolate Nissan')
+        const makerTabs = await page.locator('#maker-filter > div').evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,buttonHeight:el.querySelector('button').getBoundingClientRect().height}))
+        if (makerTabs.scroll<=makerTabs.client || makerTabs.buttonHeight<44) throw Error(`Manufacturer tabs are not horizontally scrollable/tappable: ${JSON.stringify(makerTabs)}`)
+        await page.locator('#maker-filter button[data-maker="SUBARU"]').scrollIntoViewIfNeeded()
+        await page.locator('#maker-filter button[data-maker="SUBARU"]').click()
+        if (await page.locator('.maker-group:visible').count() !== 1 || !await page.locator('.maker-group:visible .maker-name').innerText().then(text=>text==='SUBARU')) throw Error('Scrolled manufacturer tab failed')
         results.at(-1).interactions = 'search 6/6, year, menu, manufacturer passed'
       }
       await page.close()
