@@ -18,7 +18,11 @@ test('each comparison has a distinct purchase decision, two official sources and
     for (const item of guide.cars) {
       assert.match(item.source, /^https:\/\/(?:global\.honda\/|global\.toyota\/|global\.nissannews\.com\/|faq2\.nissan\.co\.jp\/|www\.subaru\.co\.jp\/|newsroom\.mazda\.com\/|www\.daihatsu\.com\/|www\.mitsubishi-motors\.com\/)/)
       const module = await import(`../src/cars/${item.slug}.js`)
-      assert.ok(module.default.generations[item.generation]?.image)
+      assert.ok(module.default.generations[item.generation], `${guide.slug}: unknown generation`)
+      if (!module.default.generations[item.generation].image) {
+        assert.equal(item.slug, 'harrier', 'other missing artwork needs individual review')
+        assert.equal(item.generation, 3)
+      }
     }
   }
 })
@@ -28,7 +32,11 @@ test('rendered article shares the actual two generation indices and has static l
     const html = await renderCrossGuide(guide)
     assert.match(html, new RegExp(`left=${guide.cars[0].slug}%3A${guide.cars[0].generation}`))
     assert.match(html, new RegExp(`right=${guide.cars[1].slug}%3A${guide.cars[1].generation}`))
-    assert.equal((html.match(/<img /g) || []).length, 2)
+    const missing = (await Promise.all(guide.cars.map(async item =>
+      (await import(`../src/cars/${item.slug}.js`)).default.generations[item.generation].image))).filter(image => !image).length
+    assert.equal((html.match(/<img /g) || []).length, 2 - missing)
+    assert.equal((html.match(/制作画像は外観不一致のため掲載を停止/g) || []).length, missing)
+    assert.doesNotMatch(html, /src="(?:null|undefined)"/)
     assert.equal((html.match(/メーカー発表資料/g) || []).length, 2)
     assert.equal(html, await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8'))
   }

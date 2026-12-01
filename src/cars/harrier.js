@@ -36,7 +36,7 @@ const generations = [
     numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80 / MXUA85 / AXUH80 / AXUH85',
     comparisonCodes: ['AXUP85'],
     startYear: '2020', yearRange: '2020–現在', period: '2020年6月〜現在',
-    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    image: null,
     annotations: [
       { x: 35, y: 47, label: '鋭いL字発光の<br>薄型ヘッドランプ', dir: 'top', labelX: 27 },
       { x: 61, y: 30, label: '低くワイドになった<br>ファストバック調シルエット', dir: 'top', labelX: 67 },
@@ -58,10 +58,10 @@ export default {
   heroScrim: '10, 13, 15',
   referenceLengthMm: 4740,
   tagline: '都市型SUVは、流麗さを磨き続ける。',
-  heroImage: '/images/cars/harrier/gen4-2020-mxua80.png',
+  heroImage: null,
   generationGuide: {
     title: '10・30・60・80系を見分ける代表ポイント',
-    intro: '国内ハリアーは1997年の初代10系から、2代目30系、国内専用として再出発した3代目60系、現行80系へ進化しました。ここでは国内販売モデルだけを対象に、販売期間と代表型式、フロントマスク、ランプ、キャビン形状の違いを統一画像で比較します。',
+    intro: '国内ハリアーは1997年の初代10系から、2代目30系、国内専用として再出発した3代目60系、現行80系へ進化しました。ここでは国内販売モデルだけを対象に、販売期間と代表型式、フロントマスク、ランプ、キャビン形状の違いを公式資料と型式で確認します。80系の制作画像は外観不一致のため掲載を停止しています。',
     items: [
       { title: '10系', description: '直立気味のキャビン、上下に分かれたフロントマスク、厚い樹脂クラッディングが初代の目印です。', meta: '1997年〜2003年 · MCU10W' },
       { title: '30系', description: '縦長のプロジェクターランプと、初代より低く流麗になったボディで判別できます。', meta: '2003年〜2013年 · MCU35W' },
@@ -70,8 +70,8 @@ export default {
     ],
   },
   guides: [
-    { href: '/harrier-80-hev-vs-phev-2022.html', label: '80系HEVと2022年PHEV', description: '改良発売時期、給電と専用外装を分ける。', image: '/images/cars/harrier/gen4-2020-mxua80.png' },
-    { href: '/harrier80-rav4-50-use-compare.html', label: 'ハリアー80系とRAV4 50系', title: 'ハリアーとRAV4の外観・荷室比較', description: '同年代のSUVを外観だけでなく荷物と後席で比べる。', image: '/images/cars/harrier/gen4-2020-mxua80.png' },
+    { href: '/harrier-80-hev-vs-phev-2022.html', label: '80系HEVと2022年PHEV', description: '改良発売時期、給電と専用外装を分ける。', image: null },
+    { href: '/harrier80-rav4-50-use-compare.html', label: 'ハリアー80系とRAV4 50系', title: 'ハリアーとRAV4の外観・荷室比較', description: '同年代のSUVを外観だけでなく荷物と後席で比べる。', image: null },
 {"href":"/vezel-ru-vs-rv.html","label":"ヴェゼルRU系とRV系の違い","title":"ヴェゼルRU系とRV系の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/vezel/rv5-2021-ehev-z.webp"},
 {"href":"/rav4-50-vs-60.html","label":"RAV4 50系と60系の違い","title":"RAV4 50系と60系の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/rav4/axan64-2025-hev-z.webp"},
 {"href":"/cx-5-kf-vs-km.html","label":"CX-5 KF系とKM系の違い","title":"CX-5 KF系とKM系の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/cx-5/kmysdp-2026-l.webp"},
@@ -79,7 +79,7 @@ export default {
     { href:'/harrier-30-vs-60.html', label:'ハリアー 30系・60系の違い', description:'2代目と3代目を画像、型式、サイズで比較する。', image:'/images/cars/harrier/gen3-2013-zsu60w.png' },
     {
       label: '60系・80系の違い', eyebrow: '60 VS 80 · GENERATION GUIDE', title: '60系と80系の違い', description: '3代目と4代目を外観・サイズ・装備で比較。',
-      href: '/harrier-60-vs-80.html', cta: '世代の違いを見る', image: '/images/cars/harrier/gen4-2020-mxua80.png',
+      href: '/harrier-60-vs-80.html', cta: '世代の違いを見る', image: null,
     },
     {
       label: '60系 前期・後期の違い',
@@ -93,7 +93,7 @@ export default {
   ],
   seo: {
     title: 'HARRIER 歴代モデル・10系/30系/60系/80系の違い — CarVista',
-    description: 'トヨタ ハリアー歴代4世代を統一画像で比較。初代10系から30系、60系、現行80系まで、販売期間、代表型式、見分け方とデザインの進化が一目でわかります。',
+    description: 'トヨタ ハリアー歴代4世代を公式資料と型式で比較。初代10系から30系、60系、現行80系まで、販売期間、代表型式、見分け方とデザインの進化が一目でわかります。',
   },
   defaultIndex: 3,
   generations,

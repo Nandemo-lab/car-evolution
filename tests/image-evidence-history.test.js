@@ -16,12 +16,12 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 162)
+  assert.equal(result.statuses.PARTIAL, 163)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
-  assert.equal(result.statuses.UNVERIFIED, 10)
-  assert.equal(result.statuses.MISMATCH, 66)
-  assert.equal(result.statuses.HOLD, 76)
+  assert.equal(result.statuses.UNVERIFIED, 8)
+  assert.equal(result.statuses.MISMATCH, 69)
+  assert.equal(result.statuses.HOLD, 74)
   assert.equal(Object.values(result.statuses).reduce((total, count) => total + count, 0), 357)
   for (const path of ['/images/cars/spacia/gen3-2023.webp', '/images/cars/spacia/compare-standard-v1.png', '/images/cars/spacia/hero-mk94s-3q.webp', '/images/cars/n-box/gen2-2017.webp', '/images/cars/n-box/gen3-2023.webp', '/images/cars/alphard/30-pre-facelift-v1.png', '/images/cars/alphard/30-post-facelift-v1.png', '/images/cars/noah/gen3-2014.webp']) {
     assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
@@ -49,6 +49,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/voxy/gen1-2001.png' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/serena/top-card-front-right-v2.png' && row[3] === 'MISMATCH'))
+  assert.ok(inputs().registry.some(row => row[0] === '/images/cars/harrier/gen4-2020-mxua80.png' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/solio/gen4-2020.png' && row[3] === 'PARTIAL'))
   const history = inputs().history.slice(1)
   const phase12RegistryCommits = new Set(['c5474c9', 'ab8d422', 'fc4c22d', 'd27f02d', '1d76b70', 'f0607d8', '56d56df'])
@@ -62,6 +63,15 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   const phase13Commits = new Set(['61bc7de', 'e844997', 'ad343b9', '333f1d6'])
   assert.equal(history.filter(row => phase13Commits.has(row[7]) && row[2] !== row[1]).length, 42)
   assert.equal(history.filter(row => phase13Commits.has(row[7]) && row[2] === 'VERIFIED').length, 0)
+  const newReviews = history.filter(row => row[7] === '0bd41e7')
+  assert.deepEqual(newReviews.map(row => [row[0], row[1], row[2]]), [
+    ['/generations/voxy-2014.png', 'UNVERIFIED', 'MISMATCH'],
+    ['/generations/voxy-2022.png', 'UNVERIFIED', 'MISMATCH'],
+    ['/images/cars/solio/gen4-2020.webp', 'HOLD', 'PARTIAL'],
+  ])
+  assert.deepEqual(history.filter(row => row[7] === '82fd8ec').map(row => [row[0], row[1], row[2]]), [
+    ['/images/cars/harrier/gen4-2020-mxua80.png', 'HOLD', 'MISMATCH'],
+  ])
 })
 
 test('newly registered artwork needs an explicit transition before promotion', () => {

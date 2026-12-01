@@ -229,3 +229,7 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/cars/esquire/gen1-2014.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	不一致理由:年式・前期後期。制作画像は幅広の縦桟グリルと小型灯体で2017年後期の顔に近く、2014年発売車の狭いグリルと大型灯体ではない。公開車種ページと2014年ガイド2本から参照を停止。	https://toyota.jp/carlineup/archive/esquire/	333f1d6
 /images/cars/esquire/hero-gen1-3q.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	後期型のフロント特徴は大枠で近いが、グリル寸法と灯体内部・下部開口は一致未確認。2014年発売時の顔として説明しない。	https://global.toyota/jp/newsroom/toyota/21823080.html	333f1d6
 /images/cars/esquire/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	後期型のフロント特徴は大枠で近いが、グリル寸法と灯体内部・下部開口は一致未確認。2014年発売時の顔として説明しない。	https://global.toyota/jp/newsroom/toyota/21823080.html	333f1d6
+/generations/voxy-2014.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	実車の細長い灯体と多段グリルに対し模式図は角型白灯体・無地車体で外観意匠が不一致。公開参照なし。	https://global.toyota/pages/global_toyota/your-vehicle/VOXY80_2.pdf#page=1	0bd41e7
+/generations/voxy-2022.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	実車の上下分割灯体と大型グリルに対し模式図は単一発光線・無地前面で年式外観が不一致。公開参照なし。	https://global.toyota/pages/global_toyota/your-vehicle/VOXY90_1.pdf#page=1	0bd41e7
+/images/cars/solio/gen4-2020.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2020年標準ソリオの車体・横桟グリルは概形一致。灯体・下部開口・車輪は完全一致せず部分照合。	https://www.suzuki.co.jp/release/a/2020/1125/pdf/1125.pdf#page=1	0bd41e7
+/images/cars/harrier/gen4-2020-mxua80.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	2020年型メーカー公式正面図と比較し灯体・上部横桟・バンパー開口が一致せず、全公開参照を停止。画像ファイルは保全。	https://global.toyota/pages/global_toyota/your-vehicle/HARRIER80_1.pdf#page=1	82fd8ec

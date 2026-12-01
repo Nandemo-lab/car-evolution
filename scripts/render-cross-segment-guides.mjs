@@ -12,15 +12,17 @@ export async function renderCrossGuide(guide) {
   const cars = await Promise.all(guide.cars.map(async item => {
     const car = (await import(new URL(`../src/cars/${item.slug}.js`, import.meta.url))).default
     const generation = car.generations[item.generation]
-    if (!generation?.image) throw new Error(`${guide.slug}: no published generation image for ${item.slug}`)
-    await access(new URL(`../public${generation.image}`, import.meta.url))
+    if (!generation) throw new Error(`${guide.slug}: unknown generation for ${item.slug}`)
+    if (generation.image) await access(new URL(`../public${generation.image}`, import.meta.url))
     return { ...item, index: item.generation, car, generation }
   }))
   const comparisonQuery = new URLSearchParams({
     left: `${cars[0].slug}:${cars[0].index}`,
     right: `${cars[1].slug}:${cars[1].index}`,
   })
-  const figures = cars.map(item => `<figure class="guide-visual"><img loading="lazy" src="${safe(item.generation.image)}" alt="${safe(item.label)}の世代を表す制作ビジュアル" width="1600" height="900"><figcaption>${safe(item.label)}の制作ビジュアル。写真による個別の年式・グレード・仕様の証明ではありません。</figcaption></figure>`).join('')
+  const figures = cars.map(item => item.generation.image
+    ? `<figure class="guide-visual"><img loading="lazy" src="${safe(item.generation.image)}" alt="${safe(item.label)}の世代を表す制作ビジュアル" width="1600" height="900"><figcaption>${safe(item.label)}の制作ビジュアル。写真による個別の年式・グレード・仕様の証明ではありません。</figcaption></figure>`
+    : `<p class="guide-visual">${safe(item.label)}の制作画像は外観不一致のため掲載を停止しています。<a href="${safe(item.source)}">メーカー公式写真</a>と対象年式の現車で灯火・グリルを照合してください。</p>`).join('')
   const modelRows = cars.map(item => `<tr><th scope="row">${safe(item.label)}</th><td>${safe(item.fact)}</td><td><a href="${safe(item.source)}" rel="noopener noreferrer">メーカー発表資料</a></td></tr>`).join('')
   const questions = guide.questions.map(([question, method]) => `<tr><th scope="row">${safe(question)}</th><td>${safe(method)}</td></tr>`).join('')
   const related = guide.next.map(item => `<li><a href="${safe(item.href)}">${safe(item.text)}</a></li>`).join('')
