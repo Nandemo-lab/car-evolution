@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'harrier-30-2003-vs-2007-grille.html': ['harrier-60-2013-2017-safety-sense-parking', '30系から60系へ乗り換えるなら、2013年発売の60系と2017年6月改良車を同じ安全装備として扱いません。2017年のToyota Safety Sense P全車標準と、別条件のICS・電動パーキングを分け、型式と装備票を照合してください。'],
+  'vezel-ru-2013-vs-2018-face.html': ['vezel-ru-2013-2018-honda-sensing', 'RU系ヴェゼルは2013年発売時のタイプ別あんしんパッケージと、2018年2月改良時のHonda SENSING全タイプ標準を区別します。顔つきでは装着を確定できないため、2018年登録車は改良月と注文書のタイプを確認してください。'],
+  'cx5-kf-2017-vs-2021-face.html': ['cx5-kf-2017-feb-aug-safety', 'KF系CX-5の2017年2月発売車と同年8月の先進安全技術全機種標準化は別の仕様です。顔の2017年・2021年差だけではALHやMRCC装着を判断できず、2017年式は発売月とグレード別装備表を照合します。'],
+  'cx5-kf-gas-vs-diesel-2020.html': ['cx5-kf-2017-feb-aug-safety', 'CX-5 KFの燃料方式を選ぶ前に、安全支援を2017年2月発売車と8月標準化車で分けます。先進ライト等の全車標準化と、ALH・MRCCの個別装備条件を同一視せず、候補車の年次カタログを確認してください。'],
   'n-one-jg1-2012-vs-2017-style.html': ['n-one-jg1-jg3-honda-sensing-mt', 'N-ONE初代JG1の前期後期を外観で見分けた後、2代目JG3を選ぶ場合はHonda SENSINGを別の世代条件として確認します。2020年型RS 6MTにもACCはありますが、渋滞追従ACCと誤発進抑制等は6MT対象外です。'],
   'move-la150-2014-vs-2017-face.html': ['move-la150-2014-2015-2017-smart-assist', 'ムーヴLA150の2014年発売、2015年のスマートアシストII採用、2017年のIII採用は別の境界です。後期の顔つきだけで歩行者対応とパノラマモニター装着を断定せず、グレードと装備表を照合します。'],
   'roox-b4-2020-vs-2023-face.html': ['roox-b4-2020-2023-propilot-mirror', 'B4系ルークスは2020年発売時から対象のプロパイロットエディションがあります。2023年のインテリジェントルームミラーはメーカーオプションで、自動防眩式ミラー全車標準とは別の装備です。外観差と装備差を分けます。'],

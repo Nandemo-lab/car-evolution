@@ -2,6 +2,66 @@
 // Images illustrate the vehicle family; they are never proof of a safety option.
 export const safetyDecisionGuides = [
   {
+    slug: 'harrier-60-2013-2017-safety-sense-parking',
+    title: 'ハリアー60系の2013・2017年型｜Safety Sense Pと駐車支援',
+    description: '2017年6月改良でToyota Safety Sense P全車標準、電動パーキング・ブレーキホールド設定、ICS強化。2013年発売車と混ぜない。',
+    image: '/images/cars/harrier/gen3-2017-zsu60w-post-facelift.png',
+    models: [{ name: 'ハリアー60系', url: '/cars/harrier.html' }],
+    answer: '2017年6月改良でToyota Safety Sense Pを全車標準にしました。電動パーキングとブレーキホールド、強化されたインテリジェントクリアランスソナー（ICS）はそれぞれ別の装備条件です。2013年発売の60系へ2017年の全車標準や駐車時の制御を遡らせません。',
+    decision: '歩行者や高速道路での支援を必要とするなら、2017年改良後のSafety Sense Pの装備表を基準にします。駐車時の誤操作に備えたい場合はICSを別欄に記録し、2017年改良でのセンサー数・制御条件の拡充を現車の年次に対応させます。外観の後期型らしさだけで機能の装着や正常作動を確定しないでください。',
+    fieldCheck: '2017年登録車でも6月改良の前後があります。ターボ/ガソリン/ハイブリッドと正式グレードを固定し、電子パーキングの操作部、ブレーキホールド、ソナーのセンサーと警告表示、修理歴を販売店で確認します。安全支援を意図的に作動させる危険な試験はしません。',
+    rows: [
+      ['2013年発売の60系', '独立した先進装備を設定。後年のSafety Sense P全車標準とは異なる発売時条件。', '初度登録年と装備表から個体ごとに確定。'],
+      ['2017年6月改良', 'Toyota Safety Sense Pを全車標準。', '改良時期、車台番号、センサー周辺の整備歴を照合。'],
+      ['駐車と停車', '電動パーキング・HOLDの設定、ICSの低速時制御とセンサーの強化を発表。', 'Safety Sense Pという名称からICSやHOLD装着を推定しない。'],
+    ],
+    sources: [
+      ['トヨタ2013年新型ハリアー発売', 'https://global.toyota/jp/newsroom/toyota/21777239.html'],
+      ['トヨタ2017年ハリアー改良・安全装備', 'https://global.toyota/jp/newsroom/toyota/21822546.html'],
+    ],
+    related: [['60系の前期後期外観', '/harrier-60-zenki-kouki.html'], ['60系と80系の世代', '/harrier-60-vs-80.html']],
+  },
+  {
+    slug: 'vezel-ru-2013-2018-honda-sensing',
+    title: 'ヴェゼルRU系2013・2018年型｜Honda SENSINGの境界',
+    description: '2013年型のタイプ別「あんしんパッケージ」と2018年型Honda SENSING全タイプ標準を区別。',
+    image: '/images/cars/vezel/gen1-2013-hybrid-z-ff-v1.png',
+    models: [{ name: 'ヴェゼルRU系', url: '/cars/vezel.html' }],
+    answer: '2013年発売の初代RU系ではシティブレーキアクティブシステム等の「あんしんパッケージ」をタイプ別設定。2018年2月のマイナーチェンジでHonda SENSINGの8機能をガソリン・ハイブリッド全タイプに標準と発表しました。「RU系ならHonda SENSING標準」とは読めません。',
+    decision: 'ACCやLKASなどの機能が必要なら、2018年2月改良後の仕様を候補にしたうえで正式タイプと装備表を確認します。2013年型の「あんしんパッケージ」とHonda SENSINGを同じ名称の装備として扱わず、必要な機能を一つずつ列挙して比較してください。後期の外観に交換した前期車の可能性も考え、車台番号で確認します。',
+    fieldCheck: '2018年の登録月だけで改良後と決めません。2013年型はあんしんパッケージの装着有無、2018年型は販売店の装備照会とカメラ周辺修理履歴を確認します。2021年発売の2代目RV系にもHonda SENSINGという同名の表記があるため、機能の世代差と作動条件を別に確認してください。',
+    rows: [
+      ['2013年12月発売', 'シティブレーキアクティブとサイドエアバッグ等のあんしんパッケージをタイプ別設定。', '中古個体の装着有無を装備票で確定。'],
+      ['2018年2月改良', 'Honda SENSINGの8機能をガソリン・ハイブリッド全タイプ標準に。', '2017年式へ遡らせず、改良時期と型式を確認。'],
+      ['2021年RV系との違い', '全面改良後は別世代の装備と車体。', '機能名が似ていても年次別の取扱説明書で比較。'],
+    ],
+    sources: [
+      ['Honda2013年初代ヴェゼル発売', 'https://global.honda/jp/news/2013/4131219-vezel.html'],
+      ['Honda2018年ヴェゼル改良・全タイプ標準', 'https://global.honda/jp/news/2018/4180215-vezel.html'],
+    ],
+    related: [['RU前期後期の外観', '/vezel-ru-2013-vs-2018-face.html'], ['RUとRVの世代差', '/vezel-ru-vs-rv.html']],
+  },
+  {
+    slug: 'cx5-kf-2017-feb-aug-safety',
+    title: 'CX-5 KFの2017年2月・8月型｜i-ACTIVSENSE標準化の境界',
+    description: '2017年2月発売の2代目KFと、8月の全機種先進安全技術標準化を分け、ALHやMRCCの個体条件も照合。',
+    image: '/images/cars/cx-5/kf5p-sports-appearance.webp',
+    models: [{ name: 'CX-5 KF系', url: '/cars/cx-5.html' }],
+    answer: '2代目CX-5 KFは2017年2月発売。マツダは同年8月にi-ACTIVSENSEの先進ライトと車線逸脱警報等を全機種標準装備したと発表しました。2017年登録なら全車が8月仕様とは決められず、ALHやMRCCの個別設定も「i-ACTIVSENSEあり」という中古広告だけで確定できません。',
+    decision: '夜間の照明支援を優先するなら、2017年8月以降の全機種標準化の対象か年次カタログで確認します。渋滞時の追従を求めるなら、発売時に公表されたMRCCの0～100km/h追従と、選んだグレードの装着条件を別に照合。パッケージ名の有無と実際に必要な機能名を分けてください。',
+    fieldCheck: '2017年の初度登録だけで2月発売仕様か8月標準化仕様かを判断せず、車台番号・正式グレード・装備表を販売店へ照会します。フロントカメラ、レーダー、ヘッドランプの交換・修理記録を確認。安全運転支援の作動を保証する記事ではなく、危険な試験をしません。',
+    rows: [
+      ['2017年2月発売', '2代目KFへ全面改良。MRCCの追従範囲など先進装備を設定。', '選択グレードの装備表で個別機能を確認。'],
+      ['2017年8月', '先進ライト、車線逸脱警報等を全機種標準化。', '発売月の違いを中古個体へ対応させる。'],
+      ['ALHとMRCC', 'ALHや運転支援の設定は「全機種標準」の対象項目と同一とは限らない。', '必要機能ごとにグレード・オプション・修理歴を照合。'],
+    ],
+    sources: [
+      ['マツダ新型CX-5発表・2017年2月発売', 'https://newsroom.mazda.com/ja/publicity/release/2016/201612/161215a.html'],
+      ['マツダ2017年8月先進安全技術の全機種標準化', 'https://newsroom.mazda.com/ja/publicity/release/2017/201708/170803a.html'],
+    ],
+    related: [['KFの2017年・2021年の顔', '/cx5-kf-2017-vs-2021-face.html'], ['KFガソリンとディーゼル', '/cx5-kf-gas-vs-diesel-2020.html']],
+  },
+  {
     slug: 'n-one-jg1-jg3-honda-sensing-mt',
     title: 'N-ONE JG1とJG3の安全装備｜6MTのACC条件も確認',
     description: '2012年初代と2020年2代目の発売資料を分け、JG3のHonda SENSING全タイプ標準とCVT/6MTのACC差を確認。',
