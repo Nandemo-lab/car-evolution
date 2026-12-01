@@ -14,7 +14,7 @@ test('manufacturer-scoped decisions include launch date and conditional equipmen
     assert.ok(item.rows.length >= 3)
     assert.ok(item.sources.length > 0)
     assert.ok(item.sources.every(([, url]) => /^https:\/\/(?:global\.toyota|global\.nissannews|global\.honda|www\.honda\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|toyota\.jp|faq2\.nissan\.co\.jp|www\.subaru\.co\.jp|newsroom\.mazda\.com)/.test(url)))
-    assert.ok(item.image ? html.includes('制作ビジュアルです。年式や安全装備の証明には使用しません') : html.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止'))
+    assert.ok(item.image ? html.includes('制作ビジュアルです。年式や安全装備の証明には使用しません') : html.includes(item.imageOmittedReason || '公式カタログとの外観照合で不一致が確認されたため掲載を停止'))
     assert.ok(html.includes('標準、メーカーオプション、非装着を区別する'))
     assert.ok(Object.values(safetyLinks).some(([slug]) => slug === item.slug), `no incoming article link: ${item.slug}`)
   }
