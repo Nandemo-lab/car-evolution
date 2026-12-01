@@ -39,6 +39,16 @@ export function selectCandidateKeys(raw, rows) {
   return keys.every(key => published.has(key)) ? keys : []
 }
 
+// A previously published grade can later be withheld. Recover the other
+// still-published choices from this device, while keeping shared URL parsing
+// strict and refusing duplicated or overlong saved lists.
+export function recoverSavedCandidateKeys(keys, rows) {
+  if (!Array.isArray(keys) || keys.length > MAX_CANDIDATES ||
+      keys.some(key => typeof key !== 'string') || new Set(keys).size !== keys.length) return null
+  const published = new Set(rows.map(row => row.key))
+  return keys.filter(key => published.has(key))
+}
+
 export function addCandidate(keys, key, rows) {
   if (!rows.some(row => row.key === key) || keys.includes(key) || keys.length >= MAX_CANDIDATES) return keys
   return [...keys, key]
@@ -120,8 +130,8 @@ export function saveCandidateList(keys, rows, storage) {
 export function restoreCandidateList(rows, storage) {
   try {
     const saved = JSON.parse(storage.getItem(SAVED_CANDIDATES_KEY) || 'null')
-    if (saved?.version !== 1 || !Array.isArray(saved.keys) || saved.keys.some(key => typeof key !== 'string')) return []
-    return selectCandidateKeys(saved.keys.join(','), rows)
+    if (saved?.version !== 1) return []
+    return recoverSavedCandidateKeys(saved.keys, rows) ?? []
   } catch { return [] }
 }
 

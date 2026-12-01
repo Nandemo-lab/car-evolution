@@ -45,6 +45,21 @@ test('saved candidate data cannot load unknown, duplicate or excessive grade key
   }
 })
 
+test('a withdrawn grade drops out of saved choices without losing the remaining exact published grades', () => {
+  const store = storage()
+  const before = rows.map(row => row.key)
+  assert.ok(saveCandidateList(before, rows, store))
+  assert.ok(writeJourneyCandidates(before, rows, store))
+  const after = rows.filter(row => row.key !== rows[1].key)
+  assert.deepEqual(restoreCandidateList(after, store), [rows[0].key, rows[2].key])
+  assert.deepEqual(readJourneyCandidates(after, store), [rows[0].key, rows[2].key])
+  // Visitor-supplied URLs are deliberately stricter than on-device recovery.
+  assert.deepEqual(new URLSearchParams(candidateShareQuery(before, after)).get('candidates'), null)
+  assert.deepEqual(restoreCandidateList(rows, store), before, 'reading does not silently rewrite saved data')
+  store.setItem('carvista.buyer-candidates-session.v1', JSON.stringify({ version: 1, keys: [rows[0].key, rows[0].key] }))
+  assert.equal(readJourneyCandidates(rows, store), null, 'duplicated session choices are rejected')
+})
+
 test('session planning state accepts only bounded numeric assumptions and at most three grade prices', () => {
   assert.deepEqual(cleanPlanningState({ spaceLength: '5200', spaceWidth: 2500, distanceKm: '12000', yenPerLitre: '170',
     purchaseBudgetMan: 350, email: 'person@example.com',

@@ -1,4 +1,4 @@
-import { selectCandidateKeys } from './vehicle-selection-journey.js'
+import { selectCandidateKeys, recoverSavedCandidateKeys } from './vehicle-selection-journey.js'
 
 // Session-only handoff for visitor-entered planning assumptions. These values
 // are never put in analytics or automatically included in shareable URLs.
@@ -93,9 +93,9 @@ export function removePlanningValue(name, storage, key = null) {
 export function readJourneyCandidates(rows, storage) {
   try {
     const saved = JSON.parse(storage.getItem(JOURNEY_KEY) || 'null')
-    if (saved?.version !== 1 || !Array.isArray(saved.keys) || saved.keys.some(key => typeof key !== 'string')) return null
-    const accepted = selectCandidateKeys(saved.keys.join(','), rows)
-    return accepted.length === saved.keys.length ? accepted : null
+    if (saved?.version !== 1) return null
+    const accepted = recoverSavedCandidateKeys(saved.keys, rows)
+    return accepted && (accepted.length || saved.keys.length === 0) ? accepted : null
   } catch { return null }
 }
 
