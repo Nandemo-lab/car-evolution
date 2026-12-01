@@ -50,7 +50,7 @@ const discoveryCars = Object.entries(carModules).map(([path, mod]) => ({
 //   representativeColor: 'Attitude Black Mica',         // fixed color shown across every generation's image
 //   heroScrim: '9, 12, 19',     // optional -- R,G,B tint for the hero vignette, see .hero-vignette in car-page.css
 //   tagline: 'かたちは、時代を語る。',
-//   heroImage: '/images/cars/voxy/hero-gen4-3q.png',
+//   heroImage: '<reviewed and approved hero image path>',
 //   defaultIndex: 3,
 //   generations: [
 //     {

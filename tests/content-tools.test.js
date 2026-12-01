@@ -115,7 +115,7 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
   const seen = new Map()
   for (const car of cars) {
     const image = getDiscoveryImage(car)
-    if (['voxy', 'noah'].includes(car.slug)) { assert.equal(image, null); continue }
+    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     const bytes = readFileSync(new URL(`../public${image}`, import.meta.url))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.ok(!seen.has(hash), `${car.slug} duplicates ${seen.get(hash)}`)
@@ -125,8 +125,8 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
 test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直接配信しない', () => {
   const images=cars.map(car=>getDiscoveryImage(car))
   assert.equal(images.length,43)
-  assert.equal(new Set(images).size,42)
-  assert.equal(images.filter(Boolean).length,41)
+  assert.equal(new Set(images).size,37)
+  assert.equal(images.filter(Boolean).length,36)
   for(const image of images.filter(Boolean)){
     assert.match(image,/^\/images\/top-cards\/[a-z0-9-]+\.webp$/)
     const file=new URL(`../public${image}`,import.meta.url)
@@ -134,10 +134,12 @@ test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直�
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
   }
 })
-test('VOXY画像保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
-  const voxy = cars.find(car => car.slug === 'voxy')
-  assert.equal(getDiscoveryImage(voxy), null)
-  assert.match(discoveryCardVisualHtml(voxy), /画像照合中.*公式写真で確認/)
+test('不一致TOP画像の保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
+  for (const slug of ['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn']) {
+    const car = cars.find(item => item.slug === slug)
+    assert.equal(getDiscoveryImage(car), null, slug)
+    assert.match(discoveryCardVisualHtml(car), /画像照合中.*公式写真で確認/, slug)
+  }
   for (const car of cars) {
     const html = discoveryCardVisualHtml(car)
     assert.doesNotMatch(html, /src="(?:null|undefined)"/)
@@ -518,7 +520,6 @@ test('新規歴代車種もTOP専用のフロント右向き三四半角アセ�
     rav4:'/images/cars/rav4/top-card-front-right-v1.png',
     'cx-5':'/images/cars/cx-5/top-card-front-right-v2.png',
     roox:'/images/cars/roox/top-card-front-right-v1.png',
-    'delica-mini':'/images/cars/delica-mini/top-card-front-right-v2.png',
     jimny:'/images/cars/jimny/top-card-front-right-v2.png',
     hustler:'/images/cars/hustler/top-card-front-right-v2.png',
     roomy:'/images/cars/roomy/top-card-front-right-v3.png',
@@ -534,13 +535,14 @@ test('新規歴代車種もTOP専用のフロント右向き三四半角アセ�
     assert.equal(card?.homeCardImage,image,slug)
     assert.ok(existsSync(new URL(`../public${image}`,import.meta.url)),image)
   }
+  assert.equal(homeCatalog(cars).find(item=>item.slug==='delica-mini')?.homeCardImage,null)
 })
 test('TOP車種カードは全車フロント右向き・フロント優勢3/4の目視監査を必須にする',()=>{
   assert.deepEqual(Object.keys(topCardVisualAudit).sort(),cars.map(car=>car.slug).sort())
   for(const car of cars){
     assert.deepEqual(topCardVisualAudit[car.slug],{direction:'front-right',angle:'front-dominant-3q'},car.slug)
     const image=getDiscoveryImage(car)
-    if (['voxy', 'noah'].includes(car.slug)) { assert.equal(image, null); continue }
+    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     assert.ok(image && existsSync(new URL(`../public${image}`,import.meta.url)),`${car.slug}: missing audited TOP asset`)
   }
   const corollaCross=cars.find(car=>car.slug==='corolla-cross')
@@ -719,7 +721,7 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     // it prevents the old 120–200 character crawler shell from returning.
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
     const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com)\//.test(body)),`${pathname}: no image or manufacturer fallback`)
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp)\//.test(body)),`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)

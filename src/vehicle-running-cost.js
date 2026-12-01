@@ -1,6 +1,24 @@
 const valid = (value, minimum, maximum) => Number.isFinite(Number(value)) && Number(value) >= minimum && Number(value) <= maximum
 const supplied = value => value != null && String(value).trim() !== ''
 
+// The pairwise fuel calculator and the shortlist cost planner must agree on
+// the same usable official fuel figures. Historic 10・15 figures can still be
+// shown as catalog facts, but are not converted into a purchase cost here.
+export function fuelCostEligibility(specs) {
+  if (!Array.isArray(specs) || specs.length < 2) return '対象仕様を2台以上選んでください。'
+  if (specs.some(spec => /プラグイン|PHEV|PHV|ディーゼル|電気自動車|BEV/i.test(spec?.powertrain || ''))) {
+    return 'プラグイン車・ディーゼル車・電気自動車は、この共通燃料単価による試算の対象外です。'
+  }
+  if (specs.some(spec => !['WLTC', 'JC08'].includes(spec?.fuelEconomy?.cycle) ||
+      !Number.isFinite(spec?.fuelEconomy?.kmPerL) || spec.fuelEconomy.kmPerL < 1 || spec.fuelEconomy.kmPerL > 100)) {
+    return '対象仕様の公式燃費がWLTCまたはJC08でそろっていません。旧10・15モードや未確認値は、この費用試算に使いません。'
+  }
+  if (new Set(specs.map(spec => spec.fuelEconomy.cycle)).size > 1) {
+    return '燃費測定方式が異なるため、燃料費を直接比較できません。'
+  }
+  return null
+}
+
 export function annualFuelComparison({ distanceKm, yenPerLitre, leftEconomy, rightEconomy, leftPriceYen, rightPriceYen }) {
   if (!valid(distanceKm, 1, 100000) || !valid(yenPerLitre, 1, 1000)) throw new RangeError('年間走行距離と燃料単価を確認してください')
   if (!leftEconomy || !rightEconomy || leftEconomy.cycle !== rightEconomy.cycle ||

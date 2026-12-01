@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { findNamedVehiclePair, findModelDestinations } from '../src/model-finder.js'
 import { availableComparisonSpecs, comparisonQuery, compareSelection, parseComparisonQuery, verifiedSeatCandidates } from '../src/compare-selection.js'
+import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 const cars = await Promise.all(readdirSync(new URL('../src/cars/', import.meta.url))
   .filter(file => file.endsWith('.js'))
@@ -39,7 +40,7 @@ test('seating filter includes only verified exact catalog grades', () => {
     for (const candidate of candidates) {
       assert.equal(candidate.spec.seats, count)
       assert.match(candidate.spec.grade, /(?:19|20)\d\d年\d{1,2}月/)
-      assert.match(candidate.spec.source, /^https:\/\/(?:toyota\.jp\/(?:ucar\/catalog\/|pages\/contents\/)|www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/|www\.autech\.co\.jp\/history\/sv\/|history\.nissan\.co\.jp\/(?:ARCHIVES\/PDF\/(?:SERENA\/C2[678]|KICKS\/P1[56]|ELGRAND\/E52|ROOX\/BA[12])\/|SERENA\/C26\/1011\/PDF\/|ELGRAND\/E52\/1008\/PDF\/)|www\.honda\.co\.jp\/(?:auto-archive\/(?:cr-v|stepwgn|nbox)\/|factbook\/auto\/(?:STEPWGN|VEZEL|INSIGHT|CR-V|FREED|nbox|Super-ONE)\/|(?:INSIGHT|CR-V)\/common\/pdf\/)|www-asia\.nissan-cdn\.net\/content\/dam\/Nissan\/jp\/vehicles\/elgrand\/2607\/pdf\/|www\.mazda\.co\.jp\/content\/dam\/mazda\/official\/mazda-co-jp\/cars\/(?:passenger\/)?cx-5\/|www\.mitsubishi-motors\.co\.jp\/lineup\/delica_d5\/spec\/pdf\/|u-catch\.daihatsu\.co\.jp\/catalog\/(?:TANTO|MOVE)\/|ucar\.subaru\.jp\/php\/catalog\/grade\.php\?(?:baitai=iphone&)?cat_id=\d+$)/)
+      assert.deepEqual(validateExactSpec(candidate.spec, candidate.generation, candidate.car.slug), [])
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
   }

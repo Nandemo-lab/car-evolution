@@ -79,14 +79,14 @@ export const safetyDecisionGuides = [
     models: [{ name: '初代アクアNHP10', url: '/cars/aqua.html' }],
     answer: '2015年11月改良のToyota Safety Sense Cは一部グレード標準ですがS・Lはオプションです。2018年4月改良ではプリクラッシュセーフティに昼間の歩行者検知を追加し、インテリジェントクリアランスソナー（ICS）は新規オプション。安全パッケージ名だけでは歩行者検知や駐車時支援の装着を確定できません。',
     decision: '中古アクアのS/Lを費用で選ぶ場合は2015年以降でもSafety Sense C非装着個体を候補から区別してください。昼間歩行者検知が必要なら2018年4月改良以降かを確認し、ICSが必要ならオプションか特別仕様S“Style Black”かの注文書と現車センサーを照合します。2018年のSafety Sense名称統一を機能の一律アップグレードと誤解しません。',
-    fieldCheck: '後付け部品・用品とメーカーオプションを混ぜないよう、装備照会、カメラ・レーザー周辺の修理、前後ソナーの有無を確認。2015年～2018年生産の一部Safety Sense装着車にはメーカーの機能アップグレード案内もあるため、実施履歴と現状を販売店に確認します。',
+    fieldCheck: '2017年6月の外観改良と7月発売予定のCrossover専用グリル・アーチは、2018年4月の昼間歩行者検知やICSオプションの境界ではありません。Crossover風の外装を装着した中古車も、安全機能を外観から推定しないでください。後付用品とメーカーオプションを分け、装備照会、カメラ・レーザー周辺の修理、前後ソナーの有無を確認。2015～2018年生産の一部Safety Sense装着車はメーカーの機能アップグレードの実施履歴も販売店に確認します。',
     rows: [
       ['2011年12月発売', '初代NHP10が発売。後年のToyota Safety Sense Cの装備は発売時の全車共通ではない。', '年式と正式グレードで安全装備を確認。'],
       ['2015年11月改良', 'Safety Sense Cを設定、S・Lはオプション。', 'S/Lの非装着車を標準車と混同しない。'],
       ['2018年4月改良', '昼間の歩行者検知を追加。ICSは新規オプション、S“Style Black”は特別装備。', '歩行者検知とICSを別欄に分けて確認する。'],
     ],
-    sources: [['トヨタ2011年新型アクア発売', 'https://global.toyota/jp/newsroom/toyota/21780024.html'], ['トヨタ2015年Safety Sense C設定とS/Lの例外', 'https://global.toyota/jp/newsroom/toyota/21810780.html'], ['トヨタ2018年歩行者検知とICSオプション', 'https://global.toyota/jp/newsroom/toyota/21939068.html']],
-    related: [['NHP10の2014年と2017年の外観', '/aqua-nhp10-2014-vs-2017-face.html'], ['初代と2代目の違い', '/aqua-2011-vs-2021-exterior.html']],
+    sources: [['トヨタ2011年新型アクア発売', 'https://global.toyota/jp/newsroom/toyota/21780024.html'], ['トヨタ2015年Safety Sense C設定とS/Lの例外', 'https://global.toyota/jp/newsroom/toyota/21810780.html'], ['トヨタ2017年外観改良とCrossover', 'https://global.toyota/en/detail/17135783'], ['トヨタ2018年歩行者検知とICSオプション', 'https://global.toyota/jp/newsroom/toyota/21939068.html']],
+    related: [['NHP10の2014年と2017年の外観', '/aqua-nhp10-2014-vs-2017-face.html'], ['2017年Crossover専用外装と通常G', '/aqua-2017-crossover-vs-g-exterior.html'], ['初代と2代目の違い', '/aqua-2011-vs-2021-exterior.html']],
   },
   {
     slug: 'freed-gb5-2016-2019-sensing-reverse',
@@ -152,7 +152,7 @@ export const safetyDecisionGuides = [
     image: '/images/cars/cx-5/kf5p-sports-appearance.webp',
     models: [{ name: 'CX-5 KF系', url: '/cars/cx-5.html' }],
     answer: '2代目CX-5 KFは2017年2月発売。マツダは同年8月にi-ACTIVSENSEの先進ライトと車線逸脱警報等を全機種標準装備したと発表しました。2017年登録なら全車が8月仕様とは決められず、ALHやMRCCの個別設定も「i-ACTIVSENSEあり」という中古広告だけで確定できません。',
-    decision: '夜間の照明支援を優先するなら、2017年8月以降の全機種標準化の対象か年次カタログで確認します。渋滞時の追従を求めるなら、発売時に公表されたMRCCの0～100km/h追従と、選んだグレードの装着条件を別に照合。パッケージ名の有無と実際に必要な機能名を分けてください。',
+    decision: 'マツダの2017年8月発表が全機種標準化したと明記するのは『先進ライト』と『車線逸脱警報システム』です。先進ライトという総称からALHの装着を個体ごとに推定できません。夜間の照明支援を優先するなら、車台番号に対応する装備表とヘッドライト交換歴で必要な機能名を確認します。渋滞時の追従を求めるなら、発売時のMRCCの0～100km/h追従と当該グレードの装着条件を別に照合。LEDの見た目やi-ACTIVSENSEという総称で決めません。',
     fieldCheck: '2017年の初度登録だけで2月発売仕様か8月標準化仕様かを判断せず、車台番号・正式グレード・装備表を販売店へ照会します。フロントカメラ、レーダー、ヘッドランプの交換・修理記録を確認。安全運転支援の作動を保証する記事ではなく、危険な試験をしません。',
     rows: [
       ['2017年2月発売', '2代目KFへ全面改良。MRCCの追従範囲など先進装備を設定。', '選択グレードの装備表で個別機能を確認。'],
@@ -173,7 +173,7 @@ export const safetyDecisionGuides = [
     models: [{ name: 'N-ONE JG1/JG3', url: '/cars/n-one.html' }],
     answer: '2020年11月発売の2代目JG3にはHonda SENSINGを全タイプ標準装備。RSの6MTにもACCとLKASがありますが、渋滞追従機能付きACCはCVT車の設定です。2012年発売の初代JG1が同じ安全装備を備えるとは読めず、世代と変速機を分けて比較します。',
     decision: 'MTの運転感覚を重視してRS 6MTを選ぶなら、ACC自体の搭載と渋滞追従の非搭載を別の欄に記録してください。渋滞で停止付近までの追従を優先するならCVT車の装備表を確認。後方誤発進抑制なども6MTには付かない機能があり、「Honda SENSING全タイプ標準」だけで機能一覧を揃えません。',
-    fieldCheck: '初代の丸い外観は2代目にも受け継がれます。外観だけでJG1/JG3や安全機能を判断せず、型式と発売年、RSの6MT/CVTを確認します。候補のスイッチ、取扱説明書、警告灯、フロントカメラの修理履歴を販売店で照合し、公道で危険な作動試験をしません。',
+    fieldCheck: '初代の丸い外観は2代目にも受け継がれます。外観だけでJG1/JG3や安全機能を判断せず、型式と発売年、RSの6MT/CVTを確認します。候補のスイッチ、取扱説明書、警告灯、フロントカメラの修理履歴を販売店で照合し、公道で危険な作動試験をしません。Hondaの個別諸元では2012年Premium Tourer FFはDBA-JG1・CVT・全高1,610mm・JC08モード22.4km/L、2020年RS FFの6MTは6BA-JG3・全高1,545mm・WLTCモード21.6km/L。ターボ同士でも変速機と燃費測定法が違うため、車庫の全高を先に確認し、燃費を直接引き算しません。',
     rows: [
       ['2012年初代JG1', '初代発売資料ではHSA等の装備を案内。後年のHonda SENSINGを遡って適用しない。', '販売時期・正式タイプと装備表で個体の安全支援を確認。'],
       ['2020年2代目JG3', 'Honda SENSING全タイプ標準、RSにはFFターボと6MTを設定。', 'タイプ名、変速機、年次別の機能一覧を照合。'],
@@ -183,6 +183,8 @@ export const safetyDecisionGuides = [
       ['Honda2012年初代N-ONE発売', 'https://global.honda/jp/news/2012/4121101-n-one.html'],
       ['Honda2020年2代目N-ONE発売・ACC脚注', 'https://global.honda/jp/news/2020/4201119-n-one.html'],
       ['Honda2020年受注・6MT非装着機能の脚注', 'https://global.honda/jp/news/2020/4201221.html'],
+      ['Honda2012年Premium Tourer個別諸元', 'https://www.honda.co.jp/factbook/auto/n-one/201211/20121101_N-ONE.pdf#page=19'],
+      ['Honda2020年RS 6MT個別諸元', 'https://www.honda.co.jp/factbook/auto/n-one/202011/202011_N-ONE.pdf#page=20'],
     ],
     related: [['JG1の前期後期の外観', '/n-one-jg1-2012-vs-2017-style.html'], ['JG3 OriginalとRS', '/n-one-jg3-original-vs-rs.html']],
   },
@@ -360,6 +362,7 @@ export const safetyDecisionGuides = [
     models: [{ name: 'シエンタ170系', url: '/cars/sienta.html' }],
     answer: '「170系なら全車に同じ衝突回避支援がある」とは判断できません。2015年発売時はToyota Safety Sense Cがオプション設定。2018年9月の改良では昼間歩行者検知を追加したToyota Safety Senseを設定しました。候補車の生産・登録時期と装備表を先に合わせます。',
     decision: '通学路で歩行者との交差が多い用途なら、まず「昼間の歩行者検知」が必要条件か決めます。2015年発売車に後年の検知対象を遡って当てはめず、2018年改良車でも現車が対象仕様かを確認。販売店には車台番号に対応する年次カタログと安全装備一覧、修理歴を同時に示してもらうと、外観が似た候補の比較が具体的になります。',
+    fieldCheck: '2018年9月11日の改良では、従来の3列6人／7人乗りに加えて2列5人乗りのFUNBASE X／Gが新設定されました。昼間歩行者検知と乗車定員は別の確認項目です。初度登録が2018年でも改良前後やFUNBASEかを年だけで決めず、車台番号、車検証の定員、実際の座席を照合します。',
     rows: [
       ['2015年7月の発売時', 'Toyota Safety Sense Cはオプション設定。車名と年式だけでは装着を確定できません。', '販売票の装備欄、前方センサー、取扱説明書と販売店の装備照会を突き合わせる。'],
       ['2018年9月の改良時', '昼間の歩行者検知を追加したToyota Safety Senseを設定。仕様表の対象グレードを確認します。', '初度登録が2018年でも改良前後を断定せず、車台番号と該当年次のカタログを照合する。'],
@@ -369,7 +372,7 @@ export const safetyDecisionGuides = [
       ['2015年新型発売資料', 'https://global.toyota/jp/newsroom/toyota/21805713.html'],
       ['2018年マイナーチェンジ資料', 'https://global.toyota/jp/newsroom/toyota/24507657.html'],
     ],
-    related: [['前期後期の外観と販売時期', '/sienta-gen2-zenki-kouki.html'], ['シエンタ170系の中古確認', '/sienta-170-funbase-used-check.html']],
+    related: [['前期後期の外観と販売時期', '/sienta-gen2-zenki-kouki.html'], ['シエンタ170系の中古確認', '/sienta-170-funbase-used-check.html'], ['2018年式と改良月の照合', '/used-car-registration-year-facelift-check.html']],
   },
   {
     slug: 'noah-voxy-80-2016-vs-2017-safety',
@@ -389,7 +392,7 @@ export const safetyDecisionGuides = [
       ['2017年マイナーチェンジ資料', 'https://global.toyota/jp/newsroom/toyota/21823080.html'],
       ['2022年新型発売資料', 'https://global.toyota/jp/newsroom/toyota/36614622.html'],
     ],
-    related: [['ノア80系の中古確認', '/noah-80-used-check.html'], ['ヴォクシー80系の中古確認', '/voxy-80-used-check.html']],
+    related: [['ノア80系の中古確認', '/noah-80-used-check.html'], ['ヴォクシー80系の中古確認', '/voxy-80-used-check.html'], ['2019年の昼間歩行者検知と駐車支援', '/noah-voxy-80-2019-pedestrian-parking-safety.html']],
   },
   {
     slug: 'nbox-jf3-jf5-honda-sensing',
@@ -414,14 +417,14 @@ export const safetyDecisionGuides = [
     image: '/images/cars/freed/gen3-2024.webp',
     models: [{ name: 'フリードGB5～8', url: '/cars/freed.html' }, { name: 'フリードGT1～8', url: '/cars/freed.html' }],
     answer: 'Hondaの一覧でGB5～8の17モデル、20モデルとGT1～8の25モデルは別の列です。GT側には渋滞運転支援や近距離衝突軽減ブレーキ、タイプ別のブラインドスポット情報が記載されます。必要な機能を年式とタイプに結び付けて確認します。',
-    decision: '高速道路での渋滞走行が多ければ、ACCの有無だけではなくGT系の「渋滞追従機能付きACC」とトラフィックジャムアシストを別に見ます。車線変更時の補助が目的ならブラインドスポットインフォメーションのタイプ別設定、駐車場からの後退が気になるなら後退出庫サポートのメーカーオプション条件を確認。選んだ車両で利用できる範囲に絞ってください。',
+    decision: '高速道路での渋滞走行が多ければ、GT系の「渋滞追従機能付きACC」とトラフィックジャムアシストを別に見ます。旧型2019年改良はHonda SENSING全タイプ標準化と後方誤発進抑制追加であり、GT系の渋滞支援と同一ではありません。Hondaの発売表でFREED CROSSTARは6人、FREED＋ CROSSTARは5人。旧型候補の正式車名と座席数を先に固定し、GT系ではブラインドスポット情報と後退出庫サポートのタイプ別・オプション条件を別欄で照合します。',
     rows: [
       ['GB5～8 17/20モデル', 'CMBS、歩行者事故低減ステアリング、LKASなどを掲載。後方誤発進抑制は20モデルと17モデルで掲載状況が異なります。', '初度登録年だけでなくモデル年、Honda SENSINGの個別機能、装備・修理記録を照合する。'],
       ['GT1～8 25モデル～', '渋滞追従機能付きACCやトラフィックジャムアシストなどを掲載。BSIはタイプ別設定、後退出庫サポートはタイプ別メーカーオプション。', 'GTでも全タイプ同一とは扱わず、AIR/EX/CROSSTAR、動力方式とメーカーオプションを確認する。'],
       ['見積もり比較', '運転支援名称が近くても標準・タイプ別・オプションという提供条件は異なります。', '装着を必要とする項目を購入候補2台で同じ表に書き、作動条件は取扱説明書で確認する。'],
     ],
-    sources: [['Honda フリード世代別安全装備表', 'https://www.honda.co.jp/customer/auto/freed/faq/qa001/']],
-    related: [['GB5中古車確認', '/freed-gb5-used-check.html'], ['2024年型の座席確認', '/freed-2024-seats-used-check.html']],
+    sources: [['Honda フリード世代別安全装備表', 'https://www.honda.co.jp/customer/auto/freed/faq/qa001/'], ['Honda 2019年改良とタイプ別定員', 'https://global.honda/jp/news/2019/4191018-freed.html']],
+    related: [['GB5中古車確認', '/freed-gb5-used-check.html'], ['2024年型の座席確認', '/freed-2024-seats-used-check.html'], ['2019年クロスターの5／6人', '/freed-2019-crosstar-plus-five-six.html']],
   },
   {
     slug: 'spacia-mk53s-2020-safety-options',
@@ -430,7 +433,7 @@ export const safetyDecisionGuides = [
     image: '/images/cars/spacia/gen2-2017.webp',
     models: [{ name: 'スペーシアMK53S', url: '/cars/spacia.html' }],
     answer: '2020年8月の改良では夜間歩行者検知に対応するデュアルカメラブレーキサポートとカーテンエアバッグを追加。ただしスズキ セーフティ サポート非装着車は除外され、全車速追従ACCはHYBRID Xのアップグレードパッケージなど装着条件があります。',
-    decision: '2020年登録のMK53Sでも仕様変更より前の車両と後の車両があり、外観や初度登録月だけで装備を確定できません。とくに標準スペーシアHYBRID Xで全車速追従ACCを使いたいならアップグレードパッケージの有無が購入条件になります。カスタム・ギアと同じ「スペーシア」の括りで標準扱いせず、販売店の装備照会を依頼します。',
+    decision: '2020年登録のMK53Sでも改良前後があり、外観や初度登録月だけで装備を確定できません。HYBRID Gのスズキ セーフティ サポート非装着車は、通常のGより当時82,500円低い設定で、デュアルカメラブレーキサポート、後退時ブレーキサポート、リヤパーキングセンサー、SRSカーテンエアバッグ等が非装着項目です。価格の安さより必要な安全装備を先に確認します。HYBRID Xの全車速追従ACCはアップグレードパッケージ条件で、カスタム・ギアと同じ標準扱いにせず販売店へ車台番号から照会してください。',
     fieldCheck: 'スズキの2020年発表脚注ではブレーキサポートとカーテンエアバッグはセーフティ サポート非装着車を除外します。ACCはカスタム／ギアでは標準、標準車HYBRID Xではアップグレードパッケージのメーカーオプションです。HYBRID Gや非装着車をXの装着例に混ぜず、正式グレードとオプション注文書を照合してください。標識認識の追加も全方位モニター用カメラパッケージの条件付きです。',
     rows: [
       ['ブレーキ・エアバッグ', '改良の発表は「非装着車を除く」と明記しています。年式だけで全車標準とは言えません。', '販売票の安全装備欄と年次カタログ、警告灯、修理歴を確認する。'],
@@ -487,7 +490,8 @@ export const safetyDecisionGuides = [
     image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png',
     models: [{ name: 'プリウス50系', url: '/cars/prius.html' }],
     answer: '2015年発売時のToyota Safety Sense PはA/Aプレミアムに標準、S/Eではメーカーオプション。2018年12月の改良でToyota Safety Senseは全車標準、2020年7月にはインテリジェントクリアランスソナーが全車標準になりました。同じ50系でも必要な機能で候補年式を分けます。',
-    decision: '中古のSグレードを予算候補にするなら、2015年式と2018年改良車で「TSS搭載」の前提が違います。駐車場での静止物支援が必要なら2020年改良のICS全車標準化も別に確認。2016年のS Safety Plusなど特別仕様車もあるため、単に年式だけで決めず、対象車のグレード名、車台番号、装備表、修理・校正履歴を同じ表へ記録します。',
+    decision: '中古Sを選ぶなら2015年のTSSオプション、2017年S“Safety Plus”のTSS P・ICS特別装備、2018年全車TSS標準、2020年7月全車ICS標準とS“Safety Plus Ⅱ”のBSM・後方左右接近警報を別にします。2020年のICSをⅡだけの装備と誤認せず、プラスサポート用スマートキーは販売店装着オプションとして照会。候補車の車台番号、装備表、センサー修理と保証を同じ表に記録します。',
+    fieldCheck: '2020年7月の公式発表はインテリジェントクリアランスソナー全車標準化だけでなく、夜間歩行者と昼間自転車への検知範囲拡大、LTA・RSA追加も記載しています。2018年改良後のToyota Safety Senseという同じ呼称だけで2020年の検知対象まで備えるとみなさず、個体の発売時期・グレード・装置状態を分けて確認します。',
     rows: [
       ['2015年12月発売', 'Safety Sense PはA/Aプレミアムに標準、S/Eはメーカーオプション。', 'S/Eの中古車はオプション装着を個体ごとに照会する。'],
       ['2018年12月改良', '歩行者検知を含むToyota Safety Senseを全車標準と発表。', '改良月と車台番号・発売時のカタログを確認し、2018年登録車を一律に改良後としない。'],
@@ -496,9 +500,9 @@ export const safetyDecisionGuides = [
     sources: [
       ['2015年新型発売', 'https://global.toyota/jp/newsroom/toyota/21810973.html'],
       ['2018年マイナーチェンジ', 'https://global.toyota/jp/newsroom/toyota/25674138.html'],
-      ['2020年一部改良', 'https://global.toyota/jp/newsroom/toyota/33011923.html'],
+      ['2020年一部改良', 'https://global.toyota/jp/newsroom/toyota/33011923.html'], ['2017年S Safety Plus特別仕様', 'https://global.toyota/jp/newsroom/toyota/19810209.html'],
     ],
-    related: [['30系と50系の中古確認', '/prius-30-50-used-check.html'], ['50系から60系の世代差', '/prius-50-vs-60.html']],
+    related: [['30系と50系の中古確認', '/prius-30-50-used-check.html'], ['2017年と2020年Safety Plusの装備', '/prius-50-safety-plus-2017-vs-2020.html'], ['50系から60系の世代差', '/prius-50-vs-60.html'], ['2018年式と改良月の照合', '/used-car-registration-year-facelift-check.html']],
   },
   {
     slug: 'rav4-2019-2020-parking-safety',
@@ -508,7 +512,7 @@ export const safetyDecisionGuides = [
     models: [{ name: 'RAV4 50系', url: '/cars/rav4.html' }],
     answer: '2019年の新型RAV4ではICSがメーカーオプションとして選ばれていた一方、2020年8月の一部改良でインテリジェントクリアランスソナーを全車標準化しました。2019年型の中古車に駐車支援があるかは、グレードとオプション装着を確認します。',
     decision: '自宅の駐車枠が狭く、静止物に対するパーキングサポートブレーキを購入条件にするなら、2019年車は装着オプションの有無、2020年8月改良車は発表時期と車台番号を確かめます。2019年の受注状況でICSオプション選択率が約8割と公表されていますが、個々の車両にある証明にはなりません。車両の修理歴とセンサー周辺の状態も確認してください。',
-    fieldCheck: 'トヨタの2020年改良資料ではICSを全車標準化する一方、パノラミックビューモニターは別に「設定」と記載します。全周囲の表示機能まで全車標準と読み替えず、注文書と車内の表示画面を確認してください。2019年型のICS選択率は販売全体の傾向で、目の前の中古車の装着証拠ではありません。バンパー交換車ではセンサー修理記録を確認し、実際の車庫寸法は別に測ります。',
+    fieldCheck: '2020年改良でICSは全車標準化ですが、パノラミックビューモニターは別の設定です。2019年のICS選択率も購入個体の証拠にはなりません。さらに2022年10月のRAV4は交差点右折時の対向直進車などプリクラッシュセーフティの検知範囲を拡大。2020年OFFROAD packageのルーフ用品や2022年Ⅱの凹凸黒塗装と安全改良を混同しないでください。バンパー交換車のセンサー修理記録を確認し、車庫寸法は現車の用品込みで測ります。',
     rows: [
       ['2019年4月発売', 'ICSなど駐車支援を採用。メーカーオプションの選択状況は別の受注発表に記載。', '候補車の装備表とオプション一覧でICSを確認する。'],
       ['2020年8月改良', 'インテリジェントクリアランスソナー全車標準化を発表。', '発売月と車台番号を照合。2020年登録車も改良前後を一律に扱わない。'],
@@ -517,9 +521,9 @@ export const safetyDecisionGuides = [
     sources: [
       ['2019年新型発売', 'https://global.toyota/jp/newsroom/toyota/27546080.html'],
       ['2019年受注・オプション', 'https://global.toyota/jp/newsroom/toyota/28133228.html'],
-      ['2020年一部改良', 'https://global.toyota/jp/newsroom/toyota/33118328.html'],
+      ['2020年一部改良', 'https://global.toyota/jp/newsroom/toyota/33118328.html'], ['2022年RAV4安全改良とOFFROAD package Ⅱ', 'https://global.toyota/jp/newsroom/toyota/38084550.html'],
     ],
-    related: [['RAV4の歴代と寸法', '/cars/rav4.html'], ['駐車枠の寸法確認', '/parking-clearance.html']],
+    related: [['RAV4の歴代と寸法', '/cars/rav4.html'], ['2020年と2022年OFFROAD package', '/rav4-50-offroad-package-2020-vs-2022.html'], ['駐車枠の寸法確認', '/parking-clearance.html']],
   },
   {
     slug: 'yaris-2020-2021-2024-safety',

@@ -28,6 +28,15 @@ test('Japanese car names resolve the same verified grades as the home search', (
   assert.ok(filterVerifiedVehicles(noahRows, { vehicleQuery: '不明な車名' }).length === 0)
 })
 
+test('a single-letter grade is an exact token, combined with model and year bounds', () => {
+  const matches = filterVerifiedVehicles(rows, { vehicleQuery: 'シエンタ Z', yearMin: '2022', yearMax: '2024' })
+  assert.ok(matches.length > 0)
+  assert.ok(matches.every(row => row.car.slug === 'sienta' && row.year >= 2022 && row.year <= 2024))
+  assert.ok(matches.every(row => /(?:^|[\s・･,、（）()／/])Z(?:$|[\s・･,、（）()／/])/.test(row.spec.grade)))
+  assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'シエンタ Q' }), [])
+  assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'シエンタ ン' }), [])
+})
+
 test('a vehicle-page generation route narrows verified grades to that model and generation', () => {
   const noahRows = verifiedVehicleRows([{ ...noah, slug: 'noah' }])
   const matched = filterVerifiedVehicles(noahRows, { vehicleQuery: 'NOAH 80系' })

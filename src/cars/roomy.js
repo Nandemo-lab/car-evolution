@@ -26,7 +26,7 @@ export default {
     { href: '/roomy-m900-move-la850-five-vs-four.html', label: 'ルーミーと新型ムーヴの定員', description: '5人乗りと軽4人乗りの境界、スライドドアと車庫を確認。', image: '/images/cars/roomy/m900a-2026-custom-gt-ff-v1.webp' },
     { href: '/roomy-solio-family-compare.html', label: 'ソリオと家族の中古車を比較', description: '2020年改良ルーミーと4代目ソリオの後席・荷室と支払総額を比べる。' },
     { href: '/roomy-tank-thor-justy.html', label: '4兄弟の違いを見る', title: 'ROOMY・TANK・THOR・JUSTYの違い', description: '型式、車名、標準／カスタムを混同しない確認順。', image: '/images/cars/roomy/top-card-front-right-v2.png' },
-    { href: '/cars/solio.html', label: 'SOLIOの歴代を見る', title: 'SOLIO 歴代・型式', description: 'コンパクトなスライドドア車を型式と世代で比較。', image: '/images/cars/solio/top-card-front-right-v2.png' },
+    { href: '/cars/solio.html', label: 'SOLIOの歴代を見る', title: 'SOLIO 歴代・型式', description: 'コンパクトなスライドドア車を型式と世代で比較。' },
     { href: '/cars/sienta.html', label: 'SIENTAの歴代を見る', title: 'SIENTA 歴代・型式', description: '3列シートも候補に含める場合の比較先。', image: '/images/cars/sienta/top-card-front-right-v2.png' },
   ],
   seo: { title: 'ルーミー 歴代・型式 M900A/M910Aと2020年改良の違い | CarVista', description: 'トヨタ ルーミーの2016年発売、2020年マイナーチェンジ、2026年改良を整理。標準車とカスタム、型式、動力・駆動の確認順を公式資料で解説します。' },

@@ -74,8 +74,8 @@ export const topCardVisualAudit = Object.fromEntries([
 // camera, vehicle occupancy, wheel baseline and studio floor across all
 // published vehicles. Page Hero and comparison imagery remain independent.
 export function getDiscoveryImage(car) {
-  // 2022 VOXYのTOP派生は公式S-Zと灯体・グリルが異なるため掲載を保留。
-  if (car.slug === 'voxy' || car.slug === 'noah') return null
+  // 公式写真との灯体・前面照合で不一致となったTOP派生は掲載を保留。
+  if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) return null
   return topCardImages[car.slug] || car.homeCardImage || car.heroImage
 }
 

@@ -1,6 +1,7 @@
 const generations = [
   {
     numeral: 'I', era: '初代', title: '10系', code: 'MCU10W',
+    comparisonCodes: ['SXU10W', 'SXU15W', 'ACU10W', 'ACU15W', 'MCU15W'],
     startYear: '1997', yearRange: '1997–2003', period: '1997年12月〜2003年2月',
     image: '/images/cars/harrier/gen1-1997-mcu10w.png',
     annotations: [
@@ -11,6 +12,7 @@ const generations = [
   },
   {
     numeral: 'II', era: '2代目', title: '30系', code: 'MCU35W',
+    comparisonCodes: ['ACU30W', 'ACU35W', 'GSU30W', 'GSU35W', 'MHU38W'],
     startYear: '2003', yearRange: '2003–2013', period: '2003年2月〜2013年7月',
     image: '/images/cars/harrier/gen2-2003-mcu35w.png',
     annotations: [
@@ -21,7 +23,7 @@ const generations = [
   },
   {
     numeral: 'III', era: '3代目', title: '60系', code: 'ZSU60W / ZSU65W',
-    comparisonCodes: ['ASU60W', 'ASU65W'],
+    comparisonCodes: ['ASU60W', 'ASU65W', 'AVU65W'],
     startYear: '2013', yearRange: '2013–2020', period: '2013年12月〜2020年6月',
     image: '/images/cars/harrier/gen3-2013-zsu60w.png',
     annotations: [
@@ -32,6 +34,7 @@ const generations = [
   },
   {
     numeral: 'IV', era: '現行モデル', title: '80系', code: 'MXUA80 / MXUA85 / AXUH80 / AXUH85',
+    comparisonCodes: ['AXUP85'],
     startYear: '2020', yearRange: '2020–現在', period: '2020年6月〜現在',
     image: '/images/cars/harrier/gen4-2020-mxua80.png',
     annotations: [
