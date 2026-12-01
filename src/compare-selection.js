@@ -434,8 +434,11 @@ export function verifiedSeatCandidates(cars, seats) {
 
 export function compareSelection(left, right) {
   if (!left?.car || !right?.car || !left.generation || !right.generation) return null
-  if (left.car.slug === right.car.slug && left.generation === right.generation &&
-      (!left.specId || left.specId === right.specId)) return null
+  if (left.car.slug === right.car.slug && left.generation === right.generation) {
+    const index = left.index ?? left.car.generations.indexOf(left.generation)
+    const defaultId = availableComparisonSpecs(left.car.slug, index)[0]?.id
+    if ((left.specId || defaultId) === (right.specId || defaultId)) return null
+  }
   return [left, right].map(({ car, generation, index, specId }) => ({
     name: car.vehicleName, slug: car.slug, era: generation.era, title: generation.title,
     code: generation.code, period: generation.period, image: generation.image,
