@@ -55,6 +55,7 @@
 .home-refresh .home-evolution-era--70 img { transform: scale(1); }
 .home-refresh .home-evolution-era--80 img { transform: scale(1.23); }
 .home-refresh .home-evolution-era--90 img { transform: scale(1.44); }
+@media (min-width: 700px) { .home-refresh .home-evolution-era--70 img { transform: translateY(18px) scale(1); } }
 .home-refresh .home-evolution-era span { display: block; color: #d8d8d8; font: 400 17px/1.15 'Inter', sans-serif; }
 .home-refresh .home-evolution-era strong { display: block; margin-top: 2px; color: #f5f5f3; font: 700 26px/1.1 'Noto Sans JP', sans-serif; }
 .home-refresh .home-evolution-link { display: table; margin: 25px auto 0; padding-bottom: 5px; border-bottom: 1px solid #c9ac73; font-size: 17px; text-decoration: none; }

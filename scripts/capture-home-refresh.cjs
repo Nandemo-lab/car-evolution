@@ -13,6 +13,8 @@ mkdirSync(out, { recursive: true })
       await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' })
       await page.locator('.home-evolution').scrollIntoViewIfNeeded()
       await page.locator('.home-evolution-era img').evaluateAll(async imgs => Promise.all(imgs.map(img => img.decode().catch(() => {}))))
+      await page.locator('.maker-cars .mini-card').first().scrollIntoViewIfNeeded()
+      await page.locator('.maker-cars .mini-card img').evaluateAll(async imgs => Promise.all(imgs.slice(0,4).map(img => img.decode().catch(() => {}))))
       await page.evaluate(() => window.scrollTo(0,0))
       await page.screenshot({path: `${out}/home-${width}.png`, fullPage:true, animations:'disabled'})
       const data = await page.evaluate(() => {
@@ -28,6 +30,16 @@ mkdirSync(out, { recursive: true })
       if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
       if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
       results.push({width,...data,errors})
+      if (width === 390 || width === 1440) {
+        for (const slug of ['kicks','cr-v','insight','super-one']) {
+          const card = page.locator(`.mini-card[href="/cars/${slug}.html"]`)
+          await card.scrollIntoViewIfNeeded()
+          const image = card.locator('img')
+          await image.evaluate(img => img.decode())
+          if (!await image.evaluate(img => img.naturalWidth > 0)) throw Error(`${slug} TOP image did not load at ${width}px`)
+          await card.screenshot({path:`${out}/card-${slug}-${width}.png`})
+        }
+      }
       if (width === 390) {
         for (const [query, slug] of [['VOXY','voxy'],['ヴォクシー','voxy'],['N-BOX','n-box'],['JF1','n-box'],['ZRR80','voxy'],['ぼくしー','voxy']]) {
           await page.locator('#model-query').fill(query)
