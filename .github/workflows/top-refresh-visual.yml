@@ -43,7 +43,7 @@ jobs:
             for (const width of [390,1440]) {
               const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'})
               await page.goto('http://127.0.0.1:4174/',{waitUntil:'networkidle'})
-              await page.screenshot({path:`top-refresh-evidence/before-${width}.png`,clip:{x:0,y:0,width,height:width===390?1150:1700},animations:'disabled'})
+              await page.screenshot({path:`top-refresh-evidence/before-${width}.png`,fullPage:true,animations:'disabled'})
               await page.close()
             }
             await browser.close()
