@@ -116,7 +116,6 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
   const seen = new Map()
   for (const car of cars) {
     const image = getDiscoveryImage(car)
-    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     const bytes = readFileSync(new URL(`../public${image}`, import.meta.url))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.ok(!seen.has(hash), `${car.slug} duplicates ${seen.get(hash)}`)
@@ -126,20 +125,20 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
 test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直接配信しない', () => {
   const images=cars.map(car=>getDiscoveryImage(car))
   assert.equal(images.length,43)
-  assert.equal(new Set(images).size,37)
-  assert.equal(images.filter(Boolean).length,36)
+  assert.equal(new Set(images).size,43)
+  assert.equal(images.filter(Boolean).length,43)
   for(const image of images.filter(Boolean)){
-    assert.match(image,/^\/images\/top-cards\/[a-z0-9-]+\.webp$/)
+    assert.match(image,/^\/images\/top-cards\/(?:reviewed-20261202\/)?[a-z0-9-]+\.webp$/)
     const file=new URL(`../public${image}`,import.meta.url)
     assert.ok(existsSync(file),image)
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
   }
 })
-test('不一致TOP画像の保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
+test('再考証したTOP画像は関連車カードにも表示され、保留表示を残さない', () => {
   for (const slug of ['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn']) {
     const car = cars.find(item => item.slug === slug)
-    assert.equal(getDiscoveryImage(car), null, slug)
-    assert.match(discoveryCardVisualHtml(car), /画像照合中.*公式写真で確認/, slug)
+    assert.equal(getDiscoveryImage(car), `/images/top-cards/reviewed-20261202/${slug}.webp`, slug)
+    assert.match(discoveryCardVisualHtml(car), /<img\b/, slug)
   }
   for (const car of cars) {
     const html = discoveryCardVisualHtml(car)
@@ -476,7 +475,7 @@ test('ホームはJavaScript実行前から43車種すべての歴代ページ�
     assert.ok(catalog.some(car=>car.slug===slug && car.href===`/cars/${slug}.html`),slug)
     assert.ok(html.includes(`href="/cars/${slug}.html"`),slug)
   }
-  assert.ok(html.includes('43 Models'))
+  assert.ok(html.includes('全43車種'))
   assert.ok(!html.includes('mini-card-kind'))
   assert.ok(!html.includes('>新旧比較<'))
 })
@@ -543,7 +542,6 @@ test('TOP車種カードは全車フロント右向き・フロント優勢3/4�
   for(const car of cars){
     assert.deepEqual(topCardVisualAudit[car.slug],{direction:'front-right',angle:'front-dominant-3q'},car.slug)
     const image=getDiscoveryImage(car)
-    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     assert.ok(image && existsSync(new URL(`../public${image}`,import.meta.url)),`${car.slug}: missing audited TOP asset`)
   }
   const corollaCross=cars.find(car=>car.slug==='corolla-cross')
@@ -746,14 +744,17 @@ test('SERENA C26後期HOLD画像は公開HTMLから参照しない',()=>{
 test('公開車両画像は考証台帳に登録され、未確認を検証済みとして扱わない',()=>{
   const registry=readFileSync(new URL('../docs/product/vehicle-image-verification-registry.tsv',import.meta.url),'utf8')
     .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'))
-  const byPath=new Map(registry.map(row=>[row[0],row]))
+  const reviewed=readFileSync(new URL('../docs/product/top-reviewed-image-verification.tsv',import.meta.url),'utf8')
+    .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'))
+  assert.equal(reviewed.length,7)
+  const byPath=new Map([...registry,...reviewed].map(row=>[row[0],row]))
   const published=new Set()
   for(const file of readdirSync(new URL('../dist',import.meta.url),{recursive:true}).filter(name=>name.endsWith('.html'))){
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
   }
   assert.ok(published.size>=179)
-  assert.ok(registry.length>=published.size)
+  assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)
     assert.ok(['VERIFIED','CORRECTED','PARTIAL','MISMATCH','UNVERIFIED','HOLD'].includes(byPath.get(image)[3]),`${image}: invalid status`)
@@ -859,7 +860,8 @@ test('ホームは入力欄を先に示しno-JS型式一覧も持つ',()=>{
 test('TOPの信頼情報は読めるコントラストと一致するアクセシブル名を持つ',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/home.css',import.meta.url),'utf8')
-  assert.ok(html.includes('<a class="home-hero-evolution" href="/cars/voxy.html">'))
+  assert.ok(html.includes('class="home-evolution" id="home-evolution"'))
+  assert.ok(html.includes('id="home-menu-toggle"'))
   assert.ok(!html.includes('aria-label="VOXYの歴代モデルを見る"'))
   assert.match(css,/\.policy-text\s*\{[^}]*color:\s*rgba\(244,243,240,\.62\)/s)
   assert.match(css,/\.site-updates time\s*\{[^}]*rgba\(244,243,240,\.62\)/s)
