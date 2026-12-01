@@ -5,6 +5,7 @@ import { phase9CatalogSpecs } from '../src/phase9-catalog-specs.js'
 import { phase9MoreCatalogSpecs } from '../src/phase9-more-catalog-specs.js'
 import { phase9ThirdCatalogSpecs } from '../src/phase9-third-catalog-specs.js'
 import { phase9FourthCatalogSpecs } from '../src/phase9-fourth-catalog-specs.js'
+import { phase9FifthCatalogSpecs } from '../src/phase9-fifth-catalog-specs.js'
 import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
@@ -28,7 +29,7 @@ test('phase 9 covers distinct previously empty model generations using one offic
     assert.ok(spec.length > 3000 && spec.width > 1400 && spec.seats >= 4)
     assert.ok(spec.weight === undefined || spec.weight > 700)
   }
-  assert.equal(verifiedVehicleRows(cars).length, 595)
+  assert.equal(verifiedVehicleRows(cars).length, 597)
 })
 
 test('new grade selection survives a shared comparison link without substituting a representative', () => {
@@ -56,7 +57,7 @@ test('Subaru catalog rows cover eleven previously unverified generations without
     sources.add(row.source)
     assert.ok(row.length > 4000 && row.seats === 5 && row.weight > 1000)
   }
-  assert.equal(verifiedVehicleRows(cars).length, 595)
+  assert.equal(verifiedVehicleRows(cars).length, 597)
 })
 
 test('third catalog cycle retains only manufacturer configurations with a stable source', () => {
@@ -69,7 +70,7 @@ test('third catalog cycle retains only manufacturer configurations with a stable
   }
   assert.equal(phase9ThirdCatalogSpecs['cx-5:1'][0].codeSource, 'https://www.mlit.go.jp/common/001191068.pdf')
   assert.equal(availableComparisonSpecs('delica-d5', 1).some(row => row.id === 'mitsubishi-202411-delica-d5-p-4wd-7'), false)
-  assert.equal(verifiedVehicleRows(cars).length, 595)
+  assert.equal(verifiedVehicleRows(cars).length, 597)
 })
 
 test('fourth catalog cycle covers three unrepresented generations from fixed manufacturer grade documents', () => {
@@ -81,5 +82,16 @@ test('fourth catalog cycle covers three unrepresented generations from fixed man
     assert.ok(row.width >= 1475 && row.weight > 800)
     assert.match(row.source, /^https:\/\/(?:u-catch\.daihatsu\.co\.jp|www\.mitsubishi-motors\.co\.jp)\//)
   }
-  assert.equal(verifiedVehicleRows(cars).length, 595)
+  assert.equal(verifiedVehicleRows(cars).length, 597)
+})
+
+test('fifth catalog cycle adds one Nissan Kicks specification per missing generation', () => {
+  assert.deepEqual(Object.keys(phase9FifthCatalogSpecs).sort(), ['kicks:0', 'kicks:1'])
+  for (const [key, [row]] of Object.entries(phase9FifthCatalogSpecs)) {
+    const [slug, index] = key.split(':')
+    assert.equal(availableComparisonSpecs(slug, Number(index)).find(spec => spec.id === row.id), row)
+    assert.match(row.source, /\/ARCHIVES\/PDF\/KICKS\/P1[56]\/20\d{6}\/kicks_specsheet\.pdf#page=2$/)
+    assert.ok(row.seats === 5 && row.length > 4200 && row.fuelEconomy.cycle === 'WLTC')
+  }
+  assert.equal(verifiedVehicleRows(cars).length, 597)
 })

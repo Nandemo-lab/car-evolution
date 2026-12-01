@@ -45,6 +45,7 @@ const featured = new Set([
   'jimny-jb64-rear-seat-cargo-choice',
   'rav4-50-2019-deck-board-stroller',
   'delica-mini-2023-rear-seat-cargo-balance',
+  'esquire-2014-xi-seven-eight-seats',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
