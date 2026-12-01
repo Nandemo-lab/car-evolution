@@ -21,7 +21,18 @@ test('eight distinct buyer questions use exact published grade rows and generati
     for (const source of [left.source, right.source]) assert.ok(actual.includes(source), item.slug)
     assert.ok(actual.includes(`leftGrade=${encodeURIComponent(lId)}`) && actual.includes(`rightGrade=${encodeURIComponent(rId)}`), item.slug)
     assert.ok(actual.includes('購入総額は借入元金と重複計上しません'), item.slug)
+    assert.ok(item.worked.includes('仮定') && item.worked.length > 110, item.slug)
+    assert.ok(actual.includes('見積りを自分の条件へ置き換える例') && actual.includes(item.worked), item.slug)
   }
+})
+
+test('worked examples distinguish quoted cost from fuel calculation and parking constraint', () => {
+  const rav4 = buyerDecisionGuides.find(item => item.slug === 'hybrid-purchase-gap-total-ownership')
+  assert.ok(rav4.worked.includes('約33787円') && rav4.worked.includes('約8.9年'))
+  const yaris = buyerDecisionGuides.find(item => item.slug === 'commute-distance-change-car-fuel-budget')
+  assert.ok(yaris.worked.includes('約4719円') && yaris.worked.includes('約6607円'))
+  const parking = buyerDecisionGuides.find(item => item.slug === 'seven-seat-compact-vs-minivan-total-budget')
+  assert.ok(parking.worked.includes('合計5mm') && parking.worked.includes('幅30mm超過') && parking.worked.includes('保証しません'))
 })
 
 test('the existing estimate hub links every buyer guide without producing orphans', async () => {
