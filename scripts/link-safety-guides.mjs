@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'forester-sl-crosstrek-gu-garage-choice.html': ['crosstrek-gu-2023-2024-eyesight-x', 'クロストレックGU系をフォレスターSLと比較する際は、2022年発表の新世代アイサイトと広角単眼カメラ、2024年追加のPremium S:HEV EXだけに設定されたアイサイトXを分けて確認します。車体サイズで運転支援の装着を判定しません。'],
   'raize-2019-g-ff-4wd-city-suv.html': ['raize-2019-2021-smart-assist-acc', 'ライズ2019年型と2021年改良車では、スマートアシストの標準化、夜間歩行者検知、ACC停止保持の条件が異なります。駆動方式の比較に加え、個体の電動パーキングと装備表を照合してください。'],
   'kicks-p15-crosstrek-gu-suv-drive.html': ['kicks-p15-2020-2022-propilot-fcw', 'キックスP15のプロパイロットは2020年発売時から全車標準。2022年改良では前方衝突予測警報FCWを全グレード標準化し、周囲確認装備には上位グレード条件があります。駆動比較と安全装備の年式差を分けます。'],
   'legacy-bp5-levorg-vn-wagon-replacement.html': ['levorg-vm-vn-eyesight-x-used', 'レヴォーグへ乗り換える際は、VM系のEyeSight ver.3、VN系の新世代アイサイト、搭載グレードに限るアイサイトXを区別します。安全装備名だけで同じ運転支援を保証できません。'],

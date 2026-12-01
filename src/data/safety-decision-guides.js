@@ -2,6 +2,26 @@
 // Images illustrate the vehicle family; they are never proof of a safety option.
 export const safetyDecisionGuides = [
   {
+    slug: 'crosstrek-gu-2023-2024-eyesight-x',
+    title: 'クロストレックGU系2023年型と2024年S:HEV｜アイサイトXの条件',
+    description: '2022年発表の新世代アイサイトと広角単眼カメラ、2024年発表のPremium S:HEV EXのアイサイトXを別に確認。',
+    image: '/images/cars/crosstrek/crosstrek-current-studio-v1.webp',
+    models: [{ name: 'クロストレックGU系', url: '/cars/crosstrek.html' }],
+    answer: '2022年12月に価格発表された国内クロストレックには新世代アイサイトと広角単眼カメラが採用されました。2024年12月追加のストロングハイブリッドでは、Premium S:HEV EXにアイサイトXを設定。広角単眼カメラがあるだけで渋滞時ハンズオフや車線変更支援を備えるとは判断できません。',
+    decision: '混雑した高速道路を使うなら、アイサイトXの対象であるPremium S:HEV EXを年次と正式グレードで確認します。一方、新世代アイサイトと広角単眼カメラ自体は当初の2023年型にも採用され、Xを求めない用途なら通常のTouring/Limitedも検討できます。衝突回避支援と高度運転支援は機能目的が違うため、必要な操作を別欄で比べます。',
+    fieldCheck: 'メーカーの発表は2022年12月の価格発表と2024年12月の追加モデルを指します。初度登録年や「クロストレック」という車名だけで特定しません。S:HEVとS:HEV EXの表記、12.3インチメーター、装備表、車台番号を販売店で照合し、カメラ周辺の修理記録と地図更新・作動条件は取扱説明書に従います。',
+    rows: [
+      ['2022年発表の国内モデル', 'TouringとLimitedにFWD/AWDを設定。新世代アイサイトに広角単眼カメラを加える。', '駆動方式とグレードを固定し、アイサイトXの装着を誤認しない。'],
+      ['2024年追加のS:HEV', '2.5Lストロングハイブリッドをラインアップ上位に追加。', 'マイルドハイブリッドの年次・動力と区別して見積もる。'],
+      ['Premium S:HEV EX', 'アイサイトX、渋滞時ハンズオフ、アクティブレーンチェンジを設定。', 'S:HEVの全グレードに拡大せず正式なEX表記と現車装備を照合する。'],
+    ],
+    sources: [
+      ['SUBARU2022年クロストレック価格発表', 'https://www.subaru.co.jp/news/2022_12_01_135725/'],
+      ['SUBARU2024年ストロングハイブリッド追加', 'https://www.subaru.co.jp/news/2024_12_05_160746/'],
+    ],
+    related: [['フォレスターとの家族用途', '/forester-sl-crosstrek-gu-garage-choice.html'], ['クロストレックの歴代', '/cars/crosstrek.html']],
+  },
+  {
     slug: 'raize-2019-2021-smart-assist-acc',
     title: 'ライズ2019年型と2021年改良車｜スマートアシスト・ACCの差',
     description: '2019年発売時の設定装備と2021年11月の全車標準化、夜間歩行者検知、ACC停止保持を別々に照合する。',
