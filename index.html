@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" as="image" href="/src/assets/home/voxy-90-forest-20261202-mobile.webp" media="(max-width: 699px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/src/assets/home/voxy-90-forest-20261202.webp" media="(min-width: 700px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" href="/src/assets/home/voxy-90-forest-20261202.avif" media="(min-width: 700px)" fetchpriority="high" />
     <!-- title/description/canonical/OGP/Twitter/JSON-LD are injected at
          build+dev time by the seo-inject Vite plugin (see vite.config.js),
          which aggregates every src/cars/*.js file for the JSON-LD list of
@@ -22,6 +22,7 @@
       <header class="home-hero">
         <picture>
           <source media="(max-width: 699px)" srcset="/src/assets/home/voxy-90-forest-20261202-mobile.webp" />
+          <source media="(min-width: 700px)" type="image/avif" srcset="/src/assets/home/voxy-90-forest-20261202.avif" />
           <img class="home-hero-image" src="/src/assets/home/voxy-90-forest-20261202.webp" width="1672" height="941" alt="黒いVOXY 90系を左前から描いた制作ビジュアル" fetchpriority="high" decoding="async" />
         </picture>
         <div class="home-hero-inner">

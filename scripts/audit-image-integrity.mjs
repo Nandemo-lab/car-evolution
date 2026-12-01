@@ -4,7 +4,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const assetPattern = /\.(?:png|webp|jpe?g|svg|ico)$/i
+const assetPattern = /\.(?:png|webp|avif|jpe?g|svg|ico)$/i
 
 async function imagePaths(directory) {
   const paths = []
@@ -29,12 +29,13 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   // TOP-only assets are independent of the original 357 and have their own
   // manifest. Vite fingerprints hero output names, so verify their bytes too.
   const heroManifest = await readFile(join(root, 'docs/operations/top-hero-asset-sha256.txt'), 'utf8')
-  const heroes = new Map([...heroManifest.matchAll(/^([a-f0-9]{64})  (src\/assets\/home\/voxy-90-forest-20261202(?:-mobile)?\.webp)$/gm)].map(([, hash, path]) => [path, hash]))
-  if (heroes.size !== 2) errors.push('independent TOP hero manifest must contain desktop and mobile')
+  const heroes = new Map([...heroManifest.matchAll(/^([a-f0-9]{64})  (src\/assets\/home\/voxy-90-forest-20261202(?:-mobile)?\.(?:webp|avif))$/gm)].map(([, hash, path]) => [path, hash]))
+  if (heroes.size !== 3) errors.push('independent TOP hero manifest must contain desktop WebP, mobile WebP and desktop AVIF')
   const heroBuilt = new Set()
   for (const [source, expected] of heroes) {
-    const name = source.split('/').pop().replace('.webp', '')
-    const built = builtPaths.filter(path => path.startsWith(`assets/${name}-`) && path.endsWith('.webp') && (name.endsWith('-mobile') || !path.startsWith(`assets/${name}-mobile-`)))
+    const extension = source.slice(source.lastIndexOf('.'))
+    const name = source.split('/').pop().slice(0, -extension.length)
+    const built = builtPaths.filter(path => path.startsWith(`assets/${name}-`) && path.endsWith(extension) && (name.endsWith('-mobile') || !path.startsWith(`assets/${name}-mobile-`)))
     if (built.length !== 1) errors.push(`expected one built ${name}, found ${built.length}`)
     for (const path of built) heroBuilt.add(path)
     for (const [kind, path] of [['source', join(root, source)], ['build', join(buildDir, built[0] || '__missing__')]]) {
