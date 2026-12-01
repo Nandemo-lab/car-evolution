@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, verifiedResultPage } from '../src/vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, verifiedResultPage } from '../src/vehicle-selection-journey.js'
 
 test('large verified searches expose every exact grade through bounded pages', () => {
   const matches = Array.from({ length: 97 }, (_, index) => ({ key: `noah:3:grade-${index}` }))
@@ -14,6 +14,17 @@ import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-
 
 const rows = ['voxy:3:representative', 'sienta:2:2022-hybrid-z-5-ff', 'noah:3:representative']
   .map(key => ({ key, car: { slug: key.split(':')[0] }, index: Number(key.split(':')[1]), spec: { id: key.split(':')[2] } }))
+
+test('comparison handoff keeps each verified grade on its own inspection checklist', () => {
+  assert.deepEqual(comparisonChecklistLinks([rows[0].key, rows[1].key], rows), [
+    { side: '左', href: `/used-car-condition-checklist.html?spec=${encodeURIComponent(rows[0].key)}` },
+    { side: '右', href: `/used-car-condition-checklist.html?spec=${encodeURIComponent(rows[1].key)}` },
+  ])
+  assert.deepEqual(comparisonChecklistLinks(['forged:0:grade', rows[1].key], rows), [
+    { side: '右', href: `/used-car-condition-checklist.html?spec=${encodeURIComponent(rows[1].key)}` },
+  ])
+  assert.deepEqual(comparisonChecklistLinks([rows[0].key], rows), [])
+})
 
 test('candidate URL accepts only unique exact published grade keys, at most three', () => {
   assert.deepEqual(selectCandidateKeys(rows.map(row => row.key).join(','), rows), rows.map(row => row.key))

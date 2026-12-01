@@ -136,6 +136,15 @@ export function specJourneyLinks(key, rows) {
   }
 }
 
+// Keep onward inspection links tied to the two exact grades on screen.
+export function comparisonChecklistLinks(keys, rows) {
+  if (!Array.isArray(keys) || keys.length !== 2) return []
+  return keys.flatMap((key, index) => {
+    const href = specJourneyLinks(key, rows)?.checklist
+    return href ? [{ side: index === 0 ? '左' : '右', href }] : []
+  })
+}
+
 // Explicit opt-in only. Never persist a price, parking address or other
 // visitor-supplied information with the three published catalog keys.
 export function saveCandidateList(keys, rows, storage) {

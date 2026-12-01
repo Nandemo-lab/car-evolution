@@ -6,6 +6,7 @@ import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { readPlanningState, updatePlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
+import { bindResultFreshness } from './calculation-freshness.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -14,6 +15,9 @@ const form = document.querySelector('#parking-clearance-form')
 const result = document.querySelector('#parking-clearance-result')
 if (form && result) {
   const session = () => { try { return sessionStorage } catch { return null } }
+  // A previous clearance belongs to the previous vehicle and parking inputs.
+  // Never leave it visible after the visitor changes either side of the comparison.
+  const invalidateResult = bindResultFreshness(form, result, '入力条件が変わりました。寸法の差を確認し直してください。')
   const saved = readPlanningState(session())
   for (const name of ['spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin']) {
     if (saved[name] != null) form.elements[name].value = saved[name]
@@ -51,6 +55,7 @@ if (form && result) {
     }
   }
   picker.addEventListener('change', () => {
+    invalidateResult()
     chosen = verified.find(row => row.key === picker.value) || null
     journeyChoice = chosen
     if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }

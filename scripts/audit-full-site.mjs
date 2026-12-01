@@ -1,8 +1,9 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure } from './site-integrity.mjs'
+import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
 import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
+import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -17,6 +18,10 @@ const trustPaths = new Set(['/about.html', '/contact.html', '/editorial-policy.h
 const failures = [...sitemapIntegrity.failures]
 const warnings = []
 const pages = []
+const publishedKeys = live ? null : new Set(verifiedVehicleRows(await Promise.all(
+  (await readdir(join(root, 'src/cars'))).filter(name => name.endsWith('.js'))
+    .map(async name => ({ ...(await import(`../src/cars/${name}`)).default, slug: name.slice(0, -3) }))
+)).map(row => row.key))
 const imageRegistry = new Map((await readFile(join(root, 'docs/product/vehicle-image-verification-registry.tsv'), 'utf8'))
   .trimEnd().split(/\r?\n/).slice(1).map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 
@@ -94,6 +99,10 @@ for (const [pathname, html] of htmlByPath) {
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => attrs(match[0])).filter(link => link.href)
   for (const link of links) {
     const href = link.href
+    if (publishedKeys) {
+      const issue = toolSpecLinkFailure(href, publishedKeys)
+      if (issue) failures.push({ ...issue, page: pathname })
+    }
     if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) continue
     if (href.startsWith('#')) {
       const issue = staticFragmentFailure(html, href)

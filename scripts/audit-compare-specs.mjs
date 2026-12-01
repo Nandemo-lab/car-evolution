@@ -127,6 +127,16 @@ export function validateExactSpec(spec, generation, label) {
       } else if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
         const match = /^(AIR ガソリン|e:HEV AIR) \/ FF \/ (5BA-GT1|6AA-GT5)$/.exec(spec.sourceColumn)
         if (!match || !spec.grade.startsWith('2024年6月 ') || !spec.grade.includes(match[1]) || spec.drive !== 'FF' || spec.code !== match[2]) report('Honda grade table column differs from selected grade')
+      } else if (slug === 'insight' && spec.source === 'https://www.honda.co.jp/auto-archive/insight/2022/common/pdf/insight_spec_list.pdf#page=1') {
+        if (spec.sourceColumn !== 'EX・BLACK STYLE / FF / 6AA-ZE4 / 5 / 235/40R18' ||
+            !spec.grade.startsWith('2020年5月 EX・BLACK STYLE ') || spec.drive !== 'FF' ||
+            spec.code !== '6AA-ZE4' || spec.seats !== 5 || spec.weight !== 1400 ||
+            spec.length !== 4675 || spec.width !== 1820 || spec.height !== 1410 ||
+            spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 24.4 ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2020/4200529-insight.html') {
+          report('Honda INSIGHT 2020 EX BLACK STYLE tire and economy column differs')
+        }
       } else if (slug === 'insight' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/INSIGHT\/(?:199909\/020\.html|200902\/19\.html|201812\/P28\.pdf)$/.test(spec.source)) {
         const match = /^(IMA (?:5MT|CVT)|G|LS|LX|EX) \/ FF \/ (HN-ZE1|DAA-ZE2|6AA-ZE4) \/ ([25])$/.exec(spec.sourceColumn)
         const year = spec.source.includes('/199909/') ? '1999年9月 ' : spec.source.includes('/200902/') ? '2009年2月 ' : '2018年12月 '
@@ -263,6 +273,17 @@ export function validateExactSpec(spec, generation, label) {
             spec.code !== '5AA-SLG' || spec.seats !== 5 ||
             spec.codeSource !== 'https://ucar.subaru.jp/php/catalog/grade.php?baitai=iphone&cat_id=10163393') {
           report('Subaru FORESTER PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'elgrand' && spec.source === 'https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/elgrand/2607/pdf/elgrand_2607_specsheet_01_v1.pdf#page=2') {
+        if (spec.sourceColumn !== 'G e-4ORCE / 4WD / 6AA-NE53 / 7 / ProPILOT 2.0' ||
+            !spec.grade.startsWith('2026年7月 G e-4ORCE ') ||
+            !spec.grade.includes('プロパイロット 2.0装備車') ||
+            spec.code !== '6AA-NE53' || spec.drive !== '4WD' || spec.seats !== 7 ||
+            spec.length !== 4995 || spec.width !== 1895 || spec.height !== 1970 ||
+            spec.wheelbase !== 3000 || spec.turningRadius !== 5.8 ||
+            spec.weight !== undefined || spec.fuelEconomy !== undefined ||
+            !spec.sourceCondition?.includes('車重・燃費は資料にないため非表示')) {
+          report('Nissan ELGRAND 2026 ProPILOT 2.0 height or option condition differs')
         }
       } else if (slug === 'elgrand' && spec.source === 'https://history.nissan.co.jp/ELGRAND/E52/1008/PDF/elgrand_specification.pdf#page=2') {
         const match = /^(250XG|350Highway STAR Premium) \/ (QR25DE|VQ35DE) \/ 4WD \/ (DBA-TNE52|DBA-PNE52) \/ ([78])$/.exec(spec.sourceColumn)
@@ -432,6 +453,16 @@ export function validateExactSpec(spec, generation, label) {
               (match[1] === 'ROADEST D-Power package' && (spec.code !== 'LDA-CV1W' || spec.weight !== 1890 || !spec.grade.includes('電動テールゲート非装着') || spec.fuelEconomy?.cycle !== 'JC08')) :
               match[1] === 'P' ? spec.source.split('#')[1] !== 'page=1' : spec.source.split('#')[1] !== 'page=2')) {
           report('Mitsubishi PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf#page=1') {
+        if (spec.sourceColumn !== 'e:HEV RS / 4WD / 6AA-RS6 / 5 / standard' ||
+            !spec.grade.startsWith('2026年2月 e:HEV RS 4WD・') ||
+            spec.code !== '6AA-RS6' || spec.drive !== '4WD' || spec.seats !== 5 ||
+            spec.length !== 4700 || spec.width !== 1865 || spec.height !== 1680 ||
+            spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 || spec.weight !== 1800 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.0 ||
+            !spec.sourceCondition?.includes('BLACK EDITIONではない')) {
+          report('Honda CR-V 2026 RS AWD column differs from manufacturer specification')
         }
       } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/factbook/auto/CR-V/200610/18.html') {
         const columns = [
@@ -1146,6 +1177,26 @@ export function validateExactSpec(spec, generation, label) {
             !/^https:\/\/www\.suzuki\.co\.jp\/ucar\/detail\/\d+\/index\.html$/.test(spec.seatSource)) {
           report('Suzuki HUSTLER 2015 S-Ene Charge environmental report column differs')
         }
+      } else if (slug === 'levorg' && spec.source === 'https://www.subaru.jp/levorg/specification/docs/specifications.pdf#page=1') {
+        if (spec.sourceColumn !== 'STI Sport R EX / 2.4L / 5BA-VNH / AWD / 5 / standard' ||
+            !spec.grade.startsWith('2025年10月 STI Sport R EX 2.4Lターボ・') ||
+            spec.code !== '5BA-VNH' || spec.drive !== 'AWD' || spec.seats !== 5 ||
+            spec.length !== 4755 || spec.width !== 1795 || spec.height !== 1500 ||
+            spec.wheelbase !== 2670 || spec.turningRadius !== 5.5 || spec.weight !== 1640 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 11.0 ||
+            !spec.sourceCondition?.includes('サンルーフ装着時の+10kgを除く')) report('SUBARU LEVORG 2025 STI Sport R EX source column differs')
+      } else if (slug === 'crosstrek' && spec.source === 'https://scdam.subaru.jp/20241108/20241108171116crosstrek_specifications.pdf#page=1') {
+        const columns = {
+          'Touring / AWD / 5AA-GUE / 5 / standard': ['Touring', 'AWD', '5AA-GUE', 1600, 15.8],
+          'Limited / FWD / 5AA-GUD / 5 / standard': ['Limited', 'FF', '5AA-GUD', 1560, 16.4],
+        }
+        const [trim, drive, code, weight, economy] = columns[spec.sourceColumn] ?? []
+        if (!trim || !spec.grade.startsWith(`2024年12月 ${trim} e-BOXER・`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 5 ||
+            spec.length !== 4480 || spec.width !== 1800 || spec.height !== 1575 ||
+            spec.wheelbase !== 2670 || spec.turningRadius !== 5.4 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+            !spec.sourceCondition?.includes('標準装備値')) report('SUBARU CROSSTREK 2024 PDF grade or bracketed drivetrain differs')
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
         const [tablePath, month] = suzukiGradeTables[slug] ?? []
