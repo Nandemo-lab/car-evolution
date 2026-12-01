@@ -84,6 +84,28 @@ try {
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
         } : null,
       }), production)
+      const withheldCompareProbe = !production && path === '/cars/harrier.html' ? await (async () => {
+        const stage = page.locator('#compare-stage')
+        const fallback = page.locator('.compare-image-unavailable')
+        const initialWithheld = !(await stage.isVisible()) && await fallback.isVisible() &&
+          await page.locator('#compare-base-image').getAttribute('src') === null &&
+          await page.locator('#compare-overlay-image').getAttribute('src') === null
+        await page.locator('#compare-pair-toggle').click()
+        const pickerWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+        await page.locator('#compare-picker-left [data-index="0"]').click()
+        await page.locator('#compare-pair-toggle').click()
+        await page.locator('#compare-picker-right [data-index="1"]').click()
+        const imagesRestored = await stage.isVisible() && !(await fallback.isVisible()) &&
+          Boolean(await page.locator('#compare-base-image').getAttribute('src')) &&
+          Boolean(await page.locator('#compare-overlay-image').getAttribute('src'))
+        await page.locator('#compare-pair-toggle').click()
+        await page.locator('#compare-picker-right [data-index="3"]').click()
+        const stoppedAgain = !(await stage.isVisible()) && await fallback.isVisible() &&
+          await page.locator('#compare-base-image').getAttribute('src') === null &&
+          await page.locator('#compare-overlay-image').getAttribute('src') === null
+        return { passed: initialWithheld && pickerWidth <= width + 1 && imagesRestored && stoppedAgain,
+          initialWithheld, pickerWidth, imagesRestored, stoppedAgain }
+      })() : null
       // A disposable internal link inside the wrapper must never be counted
       // as an A8 click. Never click the real creative or send a test event.
       const analyticsProbe = production && path === '/cars/noah.html' ? await page.evaluate(() => {
@@ -487,7 +509,7 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, withheldCompareProbe, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
       await page.close()
     }
     await context.close()
@@ -531,7 +553,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.withheldCompareProbe?.passed === false || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
