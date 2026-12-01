@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addCandidate, candidateShareQuery, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks } from '../src/vehicle-selection-journey.js'
+import { addCandidate, candidateShareQuery, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks } from '../src/vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from '../src/vehicle-running-cost.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 
@@ -37,6 +37,14 @@ test('changing several filters flags stale shortlist grades while preserving exa
     { total: 3, matching: 1, outside: [rows[0].key, rows[2].key] })
   assert.deepEqual(shortlistFilterStatus(keys, rows, rows), { total: 3, matching: 3, outside: [] })
   assert.deepEqual(shortlistFilterStatus(['unknown'], rows, rows), { total: 0, matching: 0, outside: [] })
+})
+
+test('a shared generation comparison without grade parameters still hands off its actual representative grades', () => {
+  const selection = [rows[0], rows[2]].map(item => ({ car: item.car, index: item.index }))
+  const compared = [rows[0], rows[2]].map(item => ({ slug: item.car.slug, spec: item.spec }))
+  assert.deepEqual(resolvedComparisonKeys(selection, compared, rows), [rows[0].key, rows[2].key])
+  assert.deepEqual(resolvedComparisonKeys(selection, [{ ...compared[0], spec: { id: 'unpublished' } }, compared[1]], rows), ['', rows[2].key])
+  assert.deepEqual(resolvedComparisonKeys(selection, [{ ...compared[0], slug: 'sienta' }, compared[1]], rows), ['', rows[2].key])
 })
 
 test('fuel cost keeps test cycle fixed and recovers only a positive premium with savings', () => {

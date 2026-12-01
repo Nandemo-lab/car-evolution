@@ -1,0 +1,33 @@
+import { parkingClearance } from './parking-clearance.js'
+
+const mm = value => `${value.toLocaleString('ja-JP')} mm`
+const yen = value => `${value.toLocaleString('ja-JP')}円`
+
+// A budget is the visitor's upper limit, never a catalog price. Parking is
+// geometric clearance only; unknown dimensions do not become a pass.
+export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spaceLength, spaceWidth, limitHeight = '', sideMargin = '' }) {
+  const price = Number(purchaseYen)
+  const budget = purchaseBudgetMan === '' || purchaseBudgetMan == null ? null : Number(purchaseBudgetMan) * 10000
+  const budgetText = budget == null ? '予算上限は未入力' : !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ||
+    !Number.isSafeInteger(price) || price < 0 || price > 100000000 ? '入力条件を確認' :
+      budget >= price ? `予算上限との差：${yen(budget - price)}の余裕` : `予算上限を${yen(price - budget)}超過`
+
+  if (spaceLength === '' || spaceWidth === '' || spaceLength == null || spaceWidth == null) {
+    return { budgetText, parkingText: '駐車枠の奥行き・幅を両方入力して確認' }
+  }
+  if (!['length', 'width', 'height'].every(name => Number.isSafeInteger(spec?.[name]))) {
+    return { budgetText, parkingText: 'この年式・グレードの外寸がそろっていません' }
+  }
+  try {
+    const clearance = parkingClearance({ carLength: spec.length, carWidth: spec.width, carHeight: spec.height,
+      spaceLength: Number(spaceLength), spaceWidth: Number(spaceWidth),
+      limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) })
+    const signed = value => value < 0 ? `${mm(-value)}超過` : `${mm(value)}の差`
+    const dimensions = `奥行き${signed(clearance.lengthLeft)}、幅${signed(clearance.widthLeft)}`
+    const height = clearance.heightLeft === null ? '高さ制限は未入力' : `高さ${signed(clearance.heightLeft)}`
+    const margin = clearance.meetsEnteredSideMarginIfCentered ? '中央置きの片側余白を満たす計算' : '中央置きの片側余白が不足'
+    return { budgetText, parkingText: `${dimensions}、${height}。${margin}。実際の駐車・乗降は別途確認` }
+  } catch {
+    return { budgetText, parkingText: '駐車枠の入力条件を確認' }
+  }
+}

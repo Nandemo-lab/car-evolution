@@ -430,7 +430,10 @@ test('42比較ページの初期HTMLに本文・出典・画像・メモが揃�
     assert.ok(html.includes('data-download-inspection'),file)
     for(const car of data.cars) {
       if (car.image === null) {
-        assert.ok((file === 'prius-50-vs-60.js' && car.id === 'prius50') || (file === 'noah-70-vs-80.js' && car.id === 'noah70'), `${file}: unreviewed image omission`)
+        const approvedOmission = (file === 'prius-50-vs-60.js' && car.id === 'prius50') ||
+          (file === 'noah-70-vs-80.js' && car.id === 'noah70') ||
+          (file === 'harrier-60-vs-80.js' && car.id === 'harrier80' && data.imageNote.includes('公式2020年型と外観が異なるため停止'))
+        assert.ok(approvedOmission, `${file}: unreviewed image omission`)
         assert.match(html, /画像照合中/)
         assert.doesNotMatch(html, /(?:src|href)="(?:null|undefined)"/)
       } else {
@@ -725,7 +728,7 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     // This is a regression floor, not a claim that length equals quality:
     // it prevents the old 120–200 character crawler shell from returning.
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
-    const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || /制作画像[^<]{0,120}ため掲載を停止しました/.test(body) || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
+    const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(body) || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
     const catalogFallback=exactGradeTable.has(pathname) && body.includes('照合済み制作画像はありません') && body.includes('年式とグレードを固定した公表値') && (body.match(/<th scope="row">/g)||[]).length>=10
     assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com)\//.test(body)) || catalogFallback,`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
@@ -775,6 +778,11 @@ test('視覚比較は照合不能な画像を除外し、制作画像の限界�
       assert.match(html,/Honda公式の2026年N-BOX正面・側面・後面写真/,slug)
       assert.match(html,/global\.honda\/jp\/news\/2026\/4260716-n-box\/image_download\.html/)
       assert.doesNotMatch(html,/src="\/images\/cars\/n-box\/gen3-2026\.webp"/)
+    } else if (slug === 'harrier80-rav4-50-use-compare') {
+      assert.equal(visuals.length, 1, 'mismatched 2020 Harrier artwork must stay removed')
+      assert.match(html, /公式2020年型と外観が異なるため掲載を停止しました/, slug)
+      assert.match(html, /global\.toyota\/jp\/newsroom\/toyota\/32732514\.html/, slug)
+      assert.doesNotMatch(html, /src="\/images\/cars\/harrier\/gen4-2020-mxua80\.webp"/)
     } else assert.ok(visuals.length>=2,slug)
     assert.ok(visuals.every(match=>existsSync(new URL(`../public${match[1]}`,import.meta.url))),slug)
     assert.match(html,/実車の型式・年式・グレードの証明ではありません/,slug)
@@ -819,6 +827,15 @@ test('Phase 2対象7ページは初期HTMLに固有の比較条件と購入確�
     assert.ok(html.includes('中古車で確認すること'),page)
     assert.ok(/(?:6AA|5AA|5BA|6BA|3BA|DBA)-[A-Z0-9]+/.test(html),`${page}: representative model code missing`)
     assert.ok(html.includes('全長×全幅×全高'),page)
+  }
+  for (const [page, conditions] of [
+    ['compare-noah-serena-stepwgn', ['HYBRID Z・7人', 'ハイウェイスターV・8人', 'e:HEV SPADA・7人']],
+    ['compare-freed-sienta', ['AIR EX e:HEV・6人', 'HYBRID Z・7人']],
+    ['compare-n-box-spacia', ['標準NA・FF', 'HYBRID X・2WD']],
+  ]) {
+    const html=readFileSync(new URL(`../dist/${page}.html`,import.meta.url),'utf8')
+    assert.ok(!html.includes('代表的な仕様を同じ条件で比較') && !html.includes('代表的な仕様を同一条件で比較'),`${page}: unlike grade conditions must not be called the same`)
+    for (const condition of conditions) assert.ok(html.includes(condition),`${page}: missing fixed comparison condition ${condition}`)
   }
   const delica=readFileSync(new URL('../dist/cars/delica-d5.html',import.meta.url),'utf8')
   for(const phrase of ['2007年登場｜CV5W','2013年にCV1Wディーゼルを追加','2019年｜同一世代の大幅改良','フルモデルチェンジではありません']) assert.ok(delica.includes(phrase),phrase)

@@ -233,7 +233,7 @@ export const crossSegmentGuides = [
   },
   {
     slug: 'harrier80-cx5-km-2026-choice',
-    heroImage: '/images/cars/harrier/gen4-2020-mxua80.png',
+    heroImage: '/favicon.png',
     title: 'ハリアー80系と新型CX-5 KM｜年式をそろえて比較',
     description: '2020年型ハリアー80系と2026年新型CX-5 KMの後席、装備、駆動と中古購入条件を、世代・グレード別に比較。',
     lead: 'ハリアーの中古車と新型CX-5を比べる場合、装備や保証の差が世代差と個体差に分かれます。外観の好みと後席・荷室の用途を別々に試します。',
@@ -243,7 +243,7 @@ export const crossSegmentGuides = [
       { slug: 'cx-5', generation: 1, label: 'CX-5 KM系', source: 'https://newsroom.mazda.com/ja/publicity/release/2026/202605/260521a.html', fact: '2026年の3代目と新しい室内・荷室を確認。' },
     ],
     questions: [
-      ['外観と実用性を分ける', 'クーペ的なハリアー80系と新型CX-5 KMの制作画像で輪郭を見た後、後席に人を座らせた状態の荷室を現車で測る。'],
+      ['外観と実用性を分ける', 'ハリアー80系は制作画像の外観不一致により掲載停止中。両車の公式写真で輪郭を確認し、後席に人を座らせた状態の荷室を現車で測る。'],
       ['旧型在庫を区別', 'CX-5 KF中古車を新型KMの装備や室内写真で判断しない。ハリアーの2020年発売仕様と後年の改良仕様も区別。'],
       ['費用の条件', '中古ハリアーは走行距離・整備・保証、新型CX-5は納期とオプションを明記し、支払総額の差が何に由来するか分ける。'],
     ],

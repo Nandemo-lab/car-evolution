@@ -2,6 +2,7 @@ import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure } from './site-integrity.mjs'
+import { inspectPublicImageReferences } from './image-reference-policy.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -16,6 +17,8 @@ const trustPaths = new Set(['/about.html', '/contact.html', '/editorial-policy.h
 const failures = [...sitemapIntegrity.failures]
 const warnings = []
 const pages = []
+const imageRegistry = new Map((await readFile(join(root, 'docs/product/vehicle-image-verification-registry.tsv'), 'utf8'))
+  .trimEnd().split(/\r?\n/).slice(1).map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 
 const fileForPath = pathname => join(dist, pathname === '/' ? 'index.html' : pathname.replace(/^\//, ''))
 const getHtml = async pathname => {
@@ -52,6 +55,7 @@ for (const url of sitemapUrls) {
 }
 
 for (const [pathname, html] of htmlByPath) {
+  failures.push(...inspectPublicImageReferences(html, pathname, imageRegistry))
   const expectedCanonical = `${origin}${pathname}`
   const canonicals = canonicalLinks(html)
   if (canonicals.length !== 1 || canonicals[0] !== expectedCanonical) failures.push({ type: 'canonical', page: pathname, expected: expectedCanonical, actual: canonicals })

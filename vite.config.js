@@ -123,8 +123,8 @@ const COMPARISON_PAGES = {
   },
   'harrier-60-vs-80.html': {
     name: 'HARRIER 60系・80系の違い', title: 'ハリアー 60系と80系の違い・サイズ・見分け方 | CarVista',
-    description: 'トヨタHARRIER 60系と80系を同一条件の画像と公式諸元で比較。サイズ、外観、装備、中古車の見分け方を解説します。',
-    image: '/images/cars/harrier/gen4-2020-mxua80.png', models: [{ name: 'トヨタ HARRIER 60系', url: '/harrier-60-vs-80.html#harrier60' }, { name: 'トヨタ HARRIER 80系', url: '/harrier-60-vs-80.html#harrier80' }],
+    description: 'トヨタHARRIER 60系と80系を公式写真と諸元で比較。サイズ、外観、装備、中古車の見分け方を解説します。',
+    image: '/favicon.png', models: [{ name: 'トヨタ HARRIER 60系', url: '/harrier-60-vs-80.html#harrier60' }, { name: 'トヨタ HARRIER 80系', url: '/harrier-60-vs-80.html#harrier80' }],
   },
   'prius-50-vs-60.html': {
     name: 'PRIUS 50系・60系の違い', title: 'プリウス 50系と60系の違い・サイズ・見分け方 | CarVista',
@@ -912,7 +912,7 @@ const EDITORIAL_GUIDES = {
   "kicks-p15-corollacross-family-rear-seat.html": { name: "キックス P15とカローラクロス 2023年改良｜後席と電動パワートレーン", title: "キックス P15とカローラクロス 2023年改良｜後席と電動パワートレーン | CarVista", description: "2020年型キックスP15と2023年改良カローラクロスは、動力の仕組みと後席条件を分けて比較する。 キックス P15とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/kicks/kicks-p15-2020-studio-v1.webp", models: [{ name: "キックス P15", url: "/cars/kicks.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
   "vezel-rv-cx5-kf-stroller-cargo.html": { name: "ヴェゼル RV系とCX-5 KF系｜家族用SUVのベビーカー収納", title: "ヴェゼル RV系とCX-5 KF系｜家族用SUVのベビーカー収納 | CarVista", description: "SUVの外観が似ていても、ベビーカーの積み下ろし姿勢と後席の子どもの乗降は個別に確認する。 ヴェゼル RV系とCX-5 KF系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png", models: [{ name: "ヴェゼル RV系", url: "/cars/vezel.html" }, { name: "CX-5 KF系", url: "/cars/cx-5.html" }] },
   "rav4-50-corollacross-family-garage.html": { name: "RAV4 50系とカローラクロス 2023年改良｜SUVの車庫幅と旅行荷物", title: "RAV4 50系とカローラクロス 2023年改良｜SUVの車庫幅と旅行荷物 | CarVista", description: "2019年RAV4 HYBRID Gと2023年カローラクロスHEV Z・E-Fourの全幅差30mm。1850mm規約ではRAV4の公表幅が5mm超過する条件を確認。", image: "/images/cars/rav4/axah54-2019-hybrid-g.webp", models: [{ name: "RAV4 50系", url: "/cars/rav4.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
-  "harrier80-corollacross-family-boarding.html": { name: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ", title: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ | CarVista", description: "上質な内装を重視する日と、子どもの毎日の乗降のしやすさを比べる。 ハリアー 80系とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/harrier/gen4-2020-mxua80.png", models: [{ name: "ハリアー 80系", url: "/cars/harrier.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
+  "harrier80-corollacross-family-boarding.html": { name: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ", title: "ハリアー 80系とカローラクロス 2023年改良｜後席の乗降と車体サイズ | CarVista", description: "上質な内装を重視する日と、子どもの毎日の乗降のしやすさを比べる。 ハリアー 80系とカローラクロス 2023年改良をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/favicon.png", models: [{ name: "ハリアー 80系", url: "/cars/harrier.html" }, { name: "カローラクロス 2023年改良", url: "/cars/corolla-cross.html" }] },
   "forester-sl-cx5-kf-winter-family.html": { name: "フォレスター SL系とCX-5 KF系｜雪道を想定した家族のSUV", title: "フォレスター SL系とCX-5 KF系｜雪道を想定した家族のSUV | CarVista", description: "冬の走行があるならSUVという車種名だけで安全を決めず、駆動方式と冬用タイヤを個体ごとに確認する。 フォレスター SL系とCX-5 KF系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/forester/forester-current-studio-v1.webp", models: [{ name: "フォレスター SL系", url: "/cars/forester.html" }, { name: "CX-5 KF系", url: "/cars/cx-5.html" }] },
   "prius60-sienta10-commute-family.html": { name: "プリウス 60系とシエンタ 10系｜通勤と家族送迎の両立", title: "プリウス 60系とシエンタ 10系｜通勤と家族送迎の両立 | CarVista", description: "2023年プリウスZと2022年シエンタZガソリンを公式WLTCの同モードで比較。全幅85mm・全高265mm差と通勤燃料費、送迎時の後席を分けて判断。", image: "/images/cars/prius/gen5-2023-mxwh60.png", models: [{ name: "プリウス 60系", url: "/cars/prius.html" }, { name: "シエンタ 10系", url: "/cars/sienta.html" }] },
   "tanto-la650-delicamini-b3-used-family.html": { name: "タント LA650系とデリカミニ B3系｜軽スライドドア中古車の乗降", title: "タント LA650系とデリカミニ B3系｜軽スライドドア中古車の乗降 | CarVista", description: "中古の軽を探すとき、スライドドア周辺の状態と年式ごとの装備を同時に確かめる。 タント LA650系とデリカミニ B3系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/tanto/gen4-2019-la650s.png", models: [{ name: "タント LA650系", url: "/cars/tanto.html" }, { name: "デリカミニ B3系", url: "/cars/delica-mini.html" }] },
@@ -1072,8 +1072,8 @@ const EDITORIAL_GUIDES = {
   'harrier80-rav4-50-use-compare.html': {
     name: 'ハリアー80系とRAV4 50系の用途別比較',
     title: `ハリアー80系とRAV4 50系｜外観・荷室・使い勝手 | ${SITE_NAME}`,
-    description: '2020年ハリアーと2019年RAV4の代表画像を比較。顔、側面、後席と荷室の使い勝手、駆動方式を候補車で確認。',
-    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    description: '2020年ハリアーと2019年RAV4を公式資料で比較。顔、側面、後席と荷室の使い勝手、駆動方式を候補車で確認。',
+    image: '/favicon.png',
     models: [{ name: 'ハリアー80系', url: '/cars/harrier.html' }, { name: 'RAV4 50系', url: '/cars/rav4.html' }],
   },
   'freed2024-stepwgn2022-size-seats.html': {
@@ -1401,7 +1401,7 @@ function buildTrustPageTags(filename) {
 function buildEditorialGuideTags(filename) {
   const guide = EDITORIAL_GUIDES[filename]
   const url = `${SITE_ORIGIN}/${filename}`
-  const image = `${SITE_ORIGIN}${guide.image}`
+  const image = `${SITE_ORIGIN}${guide.image || '/favicon.png'}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -1513,12 +1513,18 @@ function seoInjectPlugin() {
   return {
     name: 'car-evolution-seo-inject',
     async transformIndexHtml(html, ctx) {
+      // The retained favicon.ico bytes have an invalid ICO directory entry.
+      // Keep the approved binary untouched and direct every built page to the
+      // separately approved PNG until a replacement image is reviewed.
+      html = html.replaceAll('/favicon.ico', '/favicon.png')
       const filename = ctx.filename.split(/[\\/]/).pop()
       const mobileNavigation = `<header class="mobile-site-header" data-mobile-site-header aria-hidden="true"><a class="mobile-site-logo" href="/" aria-label="CarVista ホームへ">CARVISTA</a><a class="mobile-home-link" href="/" aria-label="ホームへ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>ホーム</span></a></header><button class="mobile-scroll-top" type="button" data-scroll-top aria-label="ページ先頭へ" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 10 6-6 6 6M12 4v16"/></svg></button>`
       if (!html.includes('data-mobile-site-header')) html = html.replace('</body>', `${mobileNavigation}</body>`)
       // Retain inert ownership metadata; do not load advertising JavaScript.
       const withAdSenseVerification = (tags) => [
-        ...tags,
+        ...tags.map(tag => typeof tag.attrs?.content === 'string' && tag.attrs.content.endsWith('/favicon.ico')
+          ? { ...tag, attrs: { ...tag.attrs, content: `${SITE_ORIGIN}/favicon.png` } }
+          : tag),
         {
           tag: 'style',
           children: mobileNavigationCss,

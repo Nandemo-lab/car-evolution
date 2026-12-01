@@ -5,10 +5,10 @@ import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
-test('eight distinct buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 8)
-  assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, 8)
-  assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, 8)
+test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
+  assert.equal(buyerDecisionGuides.length, 12)
+  assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
+  assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
     const [[lSlug, lGeneration, lId], [rSlug, rGeneration, rId]] = [item.left, item.right]
     const leftCar = (await import(`../src/cars/${lSlug}.js`)).default
@@ -20,6 +20,9 @@ test('eight distinct buyer questions use exact published grade rows and generati
     assert.equal(actual, renderBuyerDecisionGuide(item, leftCar, rightCar, left, right), item.slug)
     for (const source of [left.source, right.source]) assert.ok(actual.includes(source), item.slug)
     assert.ok(actual.includes(`leftGrade=${encodeURIComponent(lId)}`) && actual.includes(`rightGrade=${encodeURIComponent(rId)}`), item.slug)
+    for (const slug of new Set([lSlug, rSlug])) {
+      assert.equal((actual.match(new RegExp(`href="/cars/${slug}\\.html"`, 'g')) ?? []).length, 1, `${item.slug}: one generation link per model`)
+    }
     assert.ok(actual.includes('購入総額は借入元金と重複計上しません'), item.slug)
     assert.ok(item.worked.includes('仮定') && item.worked.length > 110, item.slug)
     assert.ok(actual.includes('見積りを自分の条件へ置き換える例') && actual.includes(item.worked), item.slug)

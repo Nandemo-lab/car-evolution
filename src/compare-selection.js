@@ -39,6 +39,7 @@ import { phase13NissanSerenaSpecs } from './phase13-nissan-serena-specs.js'
 import { phase13DaihatsuSpecs } from './phase13-daihatsu-specs.js'
 import { phase13MazdaSpecs } from './phase13-mazda-specs.js'
 import { phase13Rav4Specs } from './phase13-rav4-specs.js'
+import { phase14LuxurySpecs } from './phase14-luxury-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -105,7 +106,7 @@ export const additionalExactSpecs = {
   ],
   'noah:3': [
     { id: '2022-hybrid-sz-ff', grade: '2022年1月 ハイブリッド S-Z 2WD・7人乗り', code: '6AA-ZWR90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1670, drive: 'FF', powertrain: '1.8L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141630/' },
-    { id: '2022-gas-x-ff', grade: '2022年1月 X ガソリン 2WD・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141655/' },
+    { id: '2022-gas-x-ff', grade: '2022年1月 X ガソリン 2WD・7人乗り', code: '6BA-MZRA90W', length: 4695, width: 1730, height: 1895, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.1 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141655/' },
     { id: '2022-hybrid-sz-efour', grade: '2022年1月 ハイブリッド S-Z E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, seats: 7, weight: 1710, drive: 'E-Four', powertrain: '1.8L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141631/' },
   ],
   'noah:2': [
@@ -211,7 +212,7 @@ export const additionalExactSpecs = {
     { id: '2011-hybrid-x-4wd', grade: '2011年11月 ハイブリッド X 4WD・7人乗り', code: 'DAA-ATH20W', length: 4870, width: 1830, height: 1905, wheelbase: 2950, seats: 7, weight: 2080, drive: '4WD', powertrain: '2.4L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201111/10072095/' },
   ],
   'vellfire:2': [
-    { id: '2023-hybrid-z-premier-ff', grade: '2023年6月 ハイブリッド Z Premier 2WD・7人乗り', code: '6AA-AAHH40W', length: 4995, width: 1850, height: 1945, wheelbase: 3000, seats: 7, weight: 2190, drive: 'FF', powertrain: '2.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/202306/10149474/' },
+    { id: '2023-hybrid-z-premier-ff', grade: '2023年6月 ハイブリッド Z Premier 2WD・7人乗り', code: '6AA-AAHH40W', length: 4995, width: 1850, height: 1945, wheelbase: 3000, turningRadius: 5.9, seats: 7, weight: 2190, drive: 'FF', powertrain: '2.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.7 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/202306/10149474/' },
     { id: '2023-gas-z-premier-4wd', grade: '2023年6月 Z Premier ターボガソリン 4WD・7人乗り', code: '5BA-TAHA45W', length: 4995, width: 1850, height: 1945, wheelbase: 3000, seats: 7, weight: 2240, drive: '4WD', powertrain: '2.4L ターボガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/202306/10149477/' },
   ],
   'esquire:0': [
@@ -458,6 +459,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase13DaihatsuSpecs[key] ?? []),
     ...(phase13MazdaSpecs[key] ?? []),
     ...(phase13Rav4Specs[key] ?? []),
+    ...(phase14LuxurySpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

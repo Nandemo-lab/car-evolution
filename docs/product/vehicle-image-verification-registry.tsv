@@ -1,14 +1,14 @@
 path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
-/apple-touch-icon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.ico			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.svg			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
+/apple-touch-icon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/favicon.ico			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ICOのディレクトリ構造を検査。PNGデータは含むがサイズとオフセット値が壊れており、アイコンとして正常に復号できない。画像ファイルは保全し、ページ参照をPNGへ切り替える。	2026-12-01
+/favicon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/favicon.svg			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	SVGソースを実見。矩形と円だけのサイトアイコンで、実車外観の照合対象外。ファイルは保全。	2026-12-01
 /generations/voxy-2001.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/21792373/	2001年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
 /generations/voxy-2007.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/21781368/	2007年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
-/generations/voxy-2014.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/21775271/	2014年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
-/generations/voxy-2022.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/36614622/	2022年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
-/icon-192.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/icon-512.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
+/generations/voxy-2014.png	非掲載の旧制作素材	TOYOTA	MISMATCH	https://global.toyota/pages/global_toyota/your-vehicle/VOXY80_2.pdf#page=1	トヨタ2014年型VOXY公式救援資料p1の前3/4実車写真と模式画像を個別目視比較	模式画像は白い矩形灯体・無地の車体側面・単純な角型前面。公式2014年型の細長い灯体・複層グリル・車体ラインと一致せず、世代外観の識別画像として不適切。公開ソース参照0を確認。ファイル保全。	2026-12-01
+/generations/voxy-2022.png	非掲載の旧制作素材	TOYOTA	MISMATCH	https://global.toyota/pages/global_toyota/your-vehicle/VOXY90_1.pdf#page=1	トヨタ2022年型VOXY公式救援資料p1の前3/4実車写真と模式画像を個別目視比較	模式画像は横一線の白い発光帯と角型灯体・無地の前面を描く。公式2022年型の上下に分かれた灯体と大型グリルに一致せず、年式の見分け方に使えない。公開ソース参照0を確認。ファイル保全。	2026-12-01
+/icon-192.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/icon-512.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
 /images/cars/alphard/30-post-facelift-v1.png	/alphard-30-zenki-kouki.html	TOYOTA	PARTIAL	https://global.toyota/jp/newsroom/toyota/20433735.html	2018年改良アルファードの公式写真と制作画像を実見	改良後の縦桟大面積グリル、細長い灯体と大きな両端開口は共通。黒色車・車輪・灯体内部・グレード・発売月の完全一致は証明できない。	2026-12-01
 /images/cars/alphard/30-pre-facelift-v1.png	/alphard-30-zenki-kouki.html	TOYOTA	PARTIAL	https://global.toyota/jp/newsroom/toyota/21800077.html	2015年アルファードG Fパッケージ公式前方斜め写真と制作画像を実見	縦の大面積グリルと曲線灯体、側面輪郭に共通点。黒色画像と公式白色車は同条件でなく、灯体内部・バンパー・グレードと駆動方式を確定しない。	2026-12-01
 /images/cars/alphard/compare-front-detail-v2.png		TOYOTA	PARTIAL	https://global.toyota/jp/album/images/39287263/	2023年公式アルファードの前方外観写真と制作前面拡大を個別目視比較	金色車の格子状グリルと細い灯体、縦長の両端開口は世代の特徴として共通。制作画像の格子数、灯体内部、開口輪郭と装備は公式と完全一致しない。	2026-12-01
@@ -79,7 +79,7 @@ path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
 /images/cars/harrier/gen2-2003-mcu35w.png	/cars/harrier.html|/harrier-30-vs-60.html	TOYOTA	HOLD	https://global.toyota/jp/newsroom/toyota/32865761.html	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/harrier/gen3-2013-zsu60w.png	/cars/harrier.html|/harrier-30-vs-60.html|/harrier-60-zenki-kouki.html	TOYOTA	HOLD	https://global.toyota/jp/newsroom/toyota/32865761.html	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/harrier/gen3-2017-zsu60w-post-facelift.png	/harrier-60-vs-80.html|/harrier-60-zenki-kouki.html	TOYOTA	HOLD	https://global.toyota/jp/newsroom/toyota/32865761.html	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
-/images/cars/harrier/gen4-2020-mxua80.png	/cars/harrier.html|/cx-5-kf-vs-km.html|/harrier-60-vs-80.html|/rav4-50-vs-60.html	TOYOTA	HOLD	https://global.toyota/jp/newsroom/toyota/32865761.html	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/harrier/gen4-2020-mxua80.png	/cars/harrier.html|/cx-5-kf-vs-km.html|/harrier-60-vs-80.html|/rav4-50-vs-60.html	TOYOTA	MISMATCH	https://global.toyota/pages/global_toyota/your-vehicle/HARRIER80_1.pdf#page=1	2020年6月発行のトヨタ公式80系救助図・車両正面と制作画像を実見比較	制作画像は前面の横長黒色桟・灯体内形・バンパー大開口が公式図と一致しない。80系2020年型の外観資料として公開参照を停止。画像ファイルは保全。	2026-12-01
 /images/cars/harrier/home-card-v2.png			PARTIAL	https://global.toyota/jp/album/images/32732514/	2020年6月新型ハリアーの公式写真とフロント・サイド実見比較。	車体輪郭と細灯体の大枠のみ一致。バンパー・ロアグリル・ホイールの細部が公式Zグレードと異なるため、車種の参考図に限定し年式やグレードの外観証明には使わない。	2026-12-01
 /images/cars/harrier/top-card-front-right-v2.png	/index.html	TOYOTA	PARTIAL	https://global.toyota/jp/album/images/32732514/	2020年の公式Z・白色の側面写真とZ Leather Package・黒色の前3/4写真を制作画像と画面照合	白いSUVの流線形側面、細い横長灯体、下段の黒い開口と縦の外側開口が共通。実写とのグリル・灯火内部・ホイールの同一性は未証明、Z Leather Packageやハイブリッド仕様を画像で証明しない。	2026-12-01
 /images/cars/harrier/top-card-v3.png			PARTIAL	https://global.toyota/jp/album/images/32732514/	2020年6月新型ハリアーの公式写真とフロント・サイド実見比較。	車体輪郭と細灯体の大枠のみ一致。バンパー・ロアグリル・ホイールの細部が公式Zグレードと異なるため、車種の参考図に限定し年式やグレードの外観証明には使わない。	2026-12-01
@@ -203,7 +203,7 @@ path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
 /images/cars/solio/gen3-2015.png	/solio-ma36s-zenki-kouki.html	SUZUKI	VERIFIED	https://www.suzuki.co.jp/release/a/2015/0826/	掲載車「ソリオ HYBRID MZ」：2015年発売時グリル、灯火、バンパー、15インチ系ホイール	公式プレス画像とHYBRID MZ前面外装を個別照合。BANDIT専用顔の混入なし。	2026-10-30
 /images/cars/solio/gen3-2015.webp	/cars/solio.html|/solio-ma15s-vs-ma36s.html|/solio-ma15s-zenki-kouki.html|/solio-ma36s-vs-ma37s.html	SUZUKI	VERIFIED	https://www.suzuki.co.jp/release/a/2015/0826/	/images/cars/solio/gen3-2015.png の公式照合済み外観と同じ構図・同じピクセル寸法のWebP派生	2026-11-29にPNG原版とWebPを画像デコード後に比較。元寸法1408×668のRGB平均差約1.15/255（圧縮差）。原版の型式・年式・外装照合結果を継承。追加の装備・色の断定には使わない。	2026-11-29
 /images/cars/solio/gen4-2020.png		SUZUKI	PARTIAL	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/wagonrsolio.html	スズキ公式デジタルライブラリーの発売年次別実車写真と当該制作画像を個別に目視比較。世代外観の判定で型式・グレード装備の完全照合ではない。	2020年ソリオ公式写真と三段の銀色グリル、二段の下部開口、箱型側面の世代特徴は近い。灯体細部・駆動・グレードを確定しない。	2026-12-01
-/images/cars/solio/gen4-2020.webp	/cars/solio.html|/solio-ma36s-vs-ma37s.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/solio/gen4-2020.webp	/cars/solio.html|/solio-ma36s-vs-ma37s.html	SUZUKI	PARTIAL	https://www.suzuki.co.jp/release/a/2020/1125/pdf/1125.pdf#page=1	スズキ2020年発表PDF p1標準ソリオHYBRID MZ前3/4写真と制作WebPを目視。PNG原版と同寸法デコードRGB平均差約1.1/255も確認	標準ソリオの白い背高車体、横桟グリル、スライドドア位置は概形が近い。巨大な黒い下部開口・灯体内部・ホイールは公式写真と1対1に一致しないため部分照合に限る。WebPの一致はファイル派生の根拠であり外観完全照合ではない。	2026-12-01
 /images/cars/solio/hero-ma37s-3q.png		SUZUKI	PARTIAL	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/wagonrsolio.html	スズキ公式デジタルライブラリーの発売年次別実車写真と当該制作画像を個別に目視比較。世代外観の判定で型式・グレード装備の完全照合ではない。	2020年公式写真と三段グリル・下部開口・側面の世代特徴のみ照合。制作画像の灯体、ホイール、MA37S型式の完全一致は未確認。	2026-12-01
 /images/cars/solio/hero-ma37s-3q.webp	/cars/solio.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/solio/ma15s-2013-post-update-v1.png	/solio-ma15s-zenki-kouki.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30

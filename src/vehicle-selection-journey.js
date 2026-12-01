@@ -59,6 +59,17 @@ export function exactComparisonKeys(selection, rows) {
   return selectCandidateKeys(keys.join(','), rows).length === 2 ? keys : []
 }
 
+// The comparison renderer can resolve a representative grade when a shared
+// URL has no Grade parameter. Use the resolved, published row on onward links.
+export function resolvedComparisonKeys(selection, compared, rows) {
+  if (!Array.isArray(selection) || !Array.isArray(compared) || selection.length !== 2 || compared.length !== 2) return []
+  const keys = compared.map((item, index) => item?.spec?.id &&
+    item.slug === selection[index]?.car?.slug && Number.isInteger(selection[index]?.index)
+    ? `${item.slug}:${selection[index].index}:${item.spec.id}` : '')
+  const published = new Set(rows.map(row => row.key))
+  return keys.map(key => published.has(key) ? key : '')
+}
+
 export function routeCandidatesForSpec(key, keys, rows) {
   if (!rows.some(row => row.key === key)) return []
   const accepted = selectCandidateKeys((keys || []).join(','), rows)
