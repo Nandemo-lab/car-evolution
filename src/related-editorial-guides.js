@@ -125,6 +125,18 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       description: '同年XとX FOURで荷室423L・276L、WLTC燃費23.0・19.2km/L。用途と費用を揃えて判断。',
       image: '',
     }] : []),
+    ...(slug === 'delica-d5' ? [{
+      href: '/delica-d5-2019-p-vs-g-power-equipment.html', label: '2019年デリカD:5のPとG-Power Package',
+      description: '同年の後側方警戒の標準・オプションと、11月以降の電動ステップ条件を区別。', image: '',
+    }] : []),
+    ...(slug === 'levorg' ? [{
+      href: '/levorg-vm-2014-16gt-vs-20gt-cost.html', label: '2014年レヴォーグVMの1.6GTと2.0GT',
+      description: 'JC08と使用燃料、発売時価格の条件を固定して購入・維持費を比べる。', image: '',
+    }] : []),
+    ...(slug === 'n-one' ? [{
+      href: '/n-one-jg1-2015-lowdown-vs-standard.html', label: '初代N-ONEの2015年LOWDOWN',
+      description: '全高1545mmの低全高車と通常車を、駐車場高さとグレード・駆動で分ける。', image: '',
+    }] : []),
     ...(slug === 'voxy' ? [{
       href: '/voxy-80-standard-vs-zs.html',
       label: 'ヴォクシー80系の標準車とZS',

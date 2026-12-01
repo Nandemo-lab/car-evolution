@@ -62,7 +62,7 @@ const pages = {
       NOAH: '端正で安定感のある、水平基調の表情。',
     },
     related: [
-      { href: '/compare-noah-serena-stepwgn.html', label: 'NOAH・SERENA・STEP WGNの違い', description: 'Mクラスミニバン3台の個性を並べて見る。', image: '/images/top-cards/noah.webp' },
+      { href: '/compare-noah-serena-stepwgn.html', label: 'NOAH・SERENA・STEP WGNの違い', description: 'Mクラスミニバン3台の個性を並べて見る。', image: null },
       { href: '/cars/voxy.html', label: 'VOXYの歴代・見分け方', description: '世代ごとの違いと型式を本体ページで確認する。', image: null },
     ],
   },

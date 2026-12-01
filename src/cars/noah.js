@@ -59,7 +59,7 @@ const generations = [
     period: '2007年〜2014年',
     // Recreated from the verified 70-series reference with the same
     // left-front three-quarter camera angle used by the other generations.
-    image: '/images/cars/noah/gen2-2007-unified.webp',
+    image: null,
     annotations: [
       { x: 30, y: 53, label: '格子ではなく面で魅せる<wbr>グリル', dir: 'bottom', labelX: 25 },
       { x: 45, y: 48, label: '包み込むように丸い<wbr>フェイス', dir: 'bottom', labelX: 62 },
@@ -175,10 +175,10 @@ export default {
     ],
   },
   tagline: 'NOAHは4世代。60系から90系へ。',
-  heroImage: '/images/cars/noah/hero-gen4-3q.webp',
+  heroImage: '/images/cars/noah/gen4-2022-front.webp',
   generationGuide: {
     title: 'ノア歴代4世代の顔と型式を見分ける',
-    intro: 'ノアは60系・70系・80系・90系の4世代です。顔つきは候補を絞る手掛かりにし、最後は車検証の型式で確定します。同じ世代でも標準ボディとエアロ仕様、前期・後期では顔が異なります。',
+    intro: 'ノアは60系・70系・80系の画像と90系の一部画像を掲載。70系の発売時制作画像は公式写真と前面が異なるため掲載停止し、公式資料と型式で確認します。顔つきは候補を絞る手掛かりにし、最後は車検証の型式で確定します。同じ世代でも標準ボディとエアロ仕様、前期・後期では顔が異なります。',
     items: [
       { title: '初代・60系', description: '横長の4本グリルと大きく丸いヘッドランプ、直立した背高ボディが目印です。掲載車は発売時世代のガソリン2WD代表仕様です。', meta: '2001年11月〜2007年6月 · AZR60G / AZR65G' },
       { title: '2代目・70系', description: '上下に厚みを持たせた横基調グリルと縦長のヘッドランプへ進化。親しみやすい表情を保ちながら、フロントの存在感を強めました。', meta: '2007年6月〜2014年1月 · ZRR70G / ZRR75G' },
@@ -234,7 +234,7 @@ export default {
       title: '60系と70系の型式・年式',
       label: '初代と2代目を見分ける',
       description: '2001年と2007年の世代交代、2004年と2010年の改良境界を公式資料で確認。',
-      image: '/images/cars/noah/gen2-2007-unified.webp',
+      image: null,
     },
     {
       href: '/noah-80-zenki-kouki.html',

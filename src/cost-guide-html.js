@@ -13,6 +13,7 @@ export function renderVehicleCostGuide(guide, car, left, right) {
   const comparison = `/choose-two-vehicles.html?${values}`
   const row = (label, key, unit = '') => `<tr><th scope="row">${label}</th><td>${esc(left[key])}${unit}</td><td>${esc(right[key])}${unit}</td></tr>`
   if (!guide.sensitivity) throw new Error(`${guide.slug}: scenario interpretation required`)
+  if (!guide.purchaseTest || !guide.purchaseTest.includes('仮定')) throw new Error(`${guide.slug}: concrete purchase comparison and assumption required`)
   const mileageRows = [5000, 15000, 25000].map(distanceKm => {
     const value = annualFuelComparison({ distanceKm, yenPerLitre: 170,
       leftEconomy: left.fuelEconomy, rightEconomy: right.fuelEconomy })
@@ -32,6 +33,7 @@ ${row('型式', 'code')}${row('駆動方式', 'drive')}${row('動力', 'powertra
 <section><h2>距離が変わると試算差はどう変わるか</h2><p>両車の燃費を上記の個別諸元に固定し、燃料単価を170円/Lに揃えた例です。年ごとの燃料使用量を別々に計算して円単位で丸めます。</p><div class="table-scroll"><table><thead><tr><th scope="col">年間走行距離</th><th scope="col">左の年間燃料費</th><th scope="col">右の年間燃料費</th><th scope="col">差の絶対値</th></tr></thead><tbody>${mileageRows}</tbody></table></div><p>${esc(guide.sensitivity)}</p><p>税、保険、車検、タイヤ、整備、価格差と実燃費は含まれません。走行距離と燃料単価は比較画面で自分の前提へ変更できます。</p></section>
 <section><h2>${esc(guide.situationTitle)}</h2><p>${esc(guide.situation)}</p></section>
 <section><h2>購入総額と燃料費をどう合わせるか</h2><p>${esc(guide.decision)}</p><p><a href="/used-car-estimate-compare.html">支払総額・整備費・下取りを別に比較</a>。燃料費差の試算だけで購入価格や年間維持費を保証しません。</p></section>
+<section><h2>見積書で判断が変わる例</h2><p>${esc(guide.purchaseTest)}</p><p>例示した購入価格、売却額、整備費、駐車契約はメーカー公表値ではありません。対象個体の見積書と現車に置き換えてください。</p></section>
 <section><h2>中古車の個体で確かめること</h2><p>${esc(guide.used)}</p><div class="guide-actions"><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="/cars/${esc(guide.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a></div></section>
 <section><h2>公式出典と計算条件</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のトヨタ個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のトヨタ個別諸元</a></li></ul><p>メーカーの試験値と当ページの仮定による試算を区別しています。計算結果は将来の購入負担や実燃費を保証しません。</p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
