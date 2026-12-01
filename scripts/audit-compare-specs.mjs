@@ -38,7 +38,7 @@ export function validateExactSpec(spec, generation, label) {
     if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
-    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   // Catalog pages identify one model and release month. A valid Toyota URL
   // for another sibling car must never certify this grade's measurements.
