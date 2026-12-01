@@ -29,6 +29,7 @@ const featured = new Set([
   'tanto-2022-funcross-vs-custom',
   'spacia-mk94-gear-vs-custom',
   'spacia-mk94-hybrid-g-vs-x-2023',
+  'spacia-mk94-2023-multi-use-flap',
   'jimny-jb64-vs-sierra-jb74-2018',
   'wagon-r-smile-mx81-g-vs-mx91-hybrid-x-2021',
   'harrier-80-2020-g-leather-vs-z-leather',
