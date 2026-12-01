@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import voxy from '../src/cars/voxy.js'
 import sienta from '../src/cars/sienta.js'
+import noah from '../src/cars/noah.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
@@ -13,6 +14,17 @@ test('filters exact grade records without filling unknown specs from the model',
   assert.ok(short.some(row => row.car.slug === 'sienta' && row.spec.code === '5BA-MXPC10G'))
   assert.ok(short.every(row => row.spec.seats === 7 && row.spec.length <= 4300 && row.year >= 2020))
   assert.ok(filterVerifiedVehicles(rows, { drive: 'E-Four' }).every(row => row.spec.drive === 'E-Four'))
+})
+
+test('Japanese car names resolve the same verified grades as the home search', () => {
+  const noahRows = verifiedVehicleRows([{ ...noah, slug: 'noah' }])
+  const filters = { vehicleQuery: 'ノア', seats: '7', yearMin: '2022' }
+  const result = filterVerifiedVehicles(noahRows, filters)
+  for (const grade of ['2022-10141632', '2022-10141633', '2022-10141635']) {
+    assert.ok(result.some(row => row.key === `noah:3:${grade}`), grade)
+  }
+  assert.ok(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー' }).some(row => row.car.slug === 'voxy'))
+  assert.ok(filterVerifiedVehicles(noahRows, { vehicleQuery: '不明な車名' }).length === 0)
 })
 
 test('door filter requires explicit positive evidence tied to the selected grade', () => {
