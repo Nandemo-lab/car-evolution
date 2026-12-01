@@ -313,7 +313,12 @@ export function findModelDestinations(cars, query, limit = 8) {
     if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
       const index = car.generations.indexOf(generation)
       const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
-      if (index >= 0 && !seen.has(href)) {
+      // A published model may have a known release year and chassis code but
+      // no grade-specific comparison row yet. Keep its history searchable
+      // without implying that an exact specification can be selected.
+      const hasVerifiedSpec = availableComparisonSpecs(car.slug, index)
+        .some(spec => spec.source && spec.grade && spec.code)
+      if (index >= 0 && hasVerifiedSpec && !seen.has(href)) {
         seen.add(href)
         const comparison = { href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
           meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' }
