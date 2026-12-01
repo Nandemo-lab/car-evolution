@@ -73,7 +73,7 @@
 .home-refresh :is(a,button,input,summary):focus-visible { outline: 2px solid #c9ac73; outline-offset: 3px; }
 @media (max-width: 699px) {
   .home-refresh .home-hero { height: 340px; }
-  .home-refresh .home-hero-image { height: 302px; object-position: left 46%; mask-image: linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%); }
+  .home-refresh .home-hero-image { height: 302px; object-position: 20% 46%; mask-image: linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%); }
   .home-refresh .home-hero::after { background: linear-gradient(90deg,rgba(3,6,7,.8) 0%,rgba(3,6,7,.6) 44%,transparent 76%); }
   .home-refresh .home-hero-inner { width: calc(100% - 44px); }
   .home-refresh .home-topbar { height: 62px; }

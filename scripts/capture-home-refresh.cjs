@@ -13,8 +13,12 @@ mkdirSync(out, { recursive: true })
       await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' })
       await page.locator('.home-evolution').scrollIntoViewIfNeeded()
       await page.locator('.home-evolution-era img').evaluateAll(async imgs => Promise.all(imgs.map(img => img.decode().catch(() => {}))))
-      await page.locator('.maker-cars .mini-card').first().scrollIntoViewIfNeeded()
-      await page.locator('.maker-cars .mini-card img').evaluateAll(async imgs => Promise.all(imgs.slice(0,4).map(img => img.decode().catch(() => {}))))
+      const allCardImages = page.locator('.maker-cars .mini-card img')
+      for (let i = 0; i < await allCardImages.count(); i++) {
+        const img = allCardImages.nth(i)
+        await img.scrollIntoViewIfNeeded()
+        await img.evaluate(node => node.decode())
+      }
       await page.evaluate(() => window.scrollTo(0,0))
       await page.screenshot({path: `${out}/home-${width}.png`, fullPage:true, animations:'disabled'})
       const data = await page.evaluate(() => {
@@ -24,10 +28,11 @@ mkdirSync(out, { recursive: true })
           shortcuts:box('.home-shortcuts'), compare:box('.home-evolution'), list:box('.all-cars'),
           heroLoaded:document.querySelector('.home-hero-image').naturalWidth>0,
           compareLoaded:[...document.querySelectorAll('.home-evolution-era img')].every(img=>img.naturalWidth>0),
+          cardsLoaded:[...document.querySelectorAll('.maker-cars .mini-card img')].every(img=>img.naturalWidth>0),
           canonical:!!document.querySelector('link[rel=canonical]'), jsonLd:!!document.querySelector('script[type="application/ld+json"]'),
           titleText:document.querySelector('h1').innerText, description:document.querySelector('.home-hero-desc').innerText}
       })
-      if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
+      if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.cardsLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
       if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
       results.push({width,...data,errors})
       if (width === 390 || width === 1440) {
