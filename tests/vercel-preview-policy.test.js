@@ -9,7 +9,9 @@ const cases = [
   ['production phase branch', 'production', 'codex/phase8-operations-20261201', true],
   ['preview main', 'preview', 'main', true],
   ['stable review preview', 'preview', 'codex/phase7-stable-review-carvista-20261130', true],
+  ['lettered stable review preview', 'preview', 'codex/phase8b-stable-review-carvista-20261201', true],
   ['phase development preview', 'preview', 'codex/phase8-operations-20261201', false],
+  ['lettered phase integration preview', 'preview', 'codex/phase8b-integrated-20261201', false],
   ['phase editorial preview', 'preview', 'codex/phase7-car-seo-20261201', false],
   ['unrelated review preview', 'preview', 'review/measured-home-20261130', true],
   ['missing environment fails open', '', 'codex/phase8-operations-20261201', true],
@@ -19,6 +21,12 @@ const cases = [
 test('Vercel preview policy preserves production and fixed reviews', () => {
   const command = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).ignoreCommand
   assert.equal(command, 'node scripts/ignore-vercel-preview.mjs')
+  const deploymentEnabled = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).git.deploymentEnabled
+  assert.deepEqual(deploymentEnabled, {
+    'codex/phase*-*': false,
+    'codex/phase*-stable-review-*': true,
+    main: true,
+  })
   for (const [name, deploymentEnv, branch, expected] of cases) {
     const env = { VERCEL_ENV: deploymentEnv, VERCEL_GIT_COMMIT_REF: branch }
     assert.equal(shouldBuildVercelDeployment(env), expected, name)
