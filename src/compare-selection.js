@@ -442,7 +442,7 @@ export function comparisonQuery(left, right) {
 /** Only exact catalog grade records may appear in the seating filter. */
 export function verifiedSeatCandidates(cars, seats) {
   const count = Number(seats)
-  if (![5, 7, 8].includes(count)) return []
+  if (![5, 6, 7, 8].includes(count)) return []
   return cars.flatMap(car => car.generations.flatMap((generation, index) => {
     return availableComparisonSpecs(car.slug, index)
       .filter(spec => spec.seats === count)

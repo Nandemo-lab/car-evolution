@@ -2,6 +2,9 @@
 // Rider configurations, not the base Elgrand dimensions. Unlisted fuel values
 // and the E50 vehicle weight remain unknown.
 export const phase10HeritageCatalogSpecs = {
+  'serena:0': [
+    { id: 'autech-199411-serena-c23-urban-resort-2wd', grade: '1994年11月 アーバンリゾート 2.0L ガソリン・2WD・6人乗り（AUTECH仕様）', code: 'E-KBC23', length: 4355, width: 1695, height: 1830, wheelbase: 2735, seats: 6, drive: '2WD', powertrain: 'SR20DE 2.0L ガソリン＋4速AT', source: 'https://www.autech.co.jp/history/sv/PDF/serena_urbanresort_1994.pdf#page=2' },
+  ],
   'elgrand:0': [
     { id: 'autech-199810-elgrand-e50-rider-2wd', grade: '1998年10月 ライダー 3.3L ガソリン・2WD・8人乗り（AUTECH仕様・型式はベース車）', code: 'E-ALE50', length: 4800, width: 1775, height: 1925, seats: 8, drive: '2WD', powertrain: '3.3L ガソリン＋4速AT', source: 'https://www.autech.co.jp/history/sv/elgrand_rider_1998.html' },
   ],
