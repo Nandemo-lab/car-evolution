@@ -1,6 +1,8 @@
 // A second, scenario-specific check on each existing family guide. Keep these
 // as observable actions rather than implying that an exterior image proves fit.
 export const practicalVerification = {
+  'parking-ramp-ground-clearance-hybrid': '空車の最低地上高は坂の始まりと終わりでバンパーや車底が接触しない保証ではありません。管理者に現地確認を許された安全な条件で販売店と試し、車両に接触跡がある中古車は整備記録と修理見積もりも確認してください。',
+  'compact-minivan-turning-radius-narrow-road': '最小回転半径の数値が小さい側でも、現地の出入口で無理なく安全に曲がれるかを販売店と確認します。公表の半径にはドア開閉や人の立ち位置を加味せず、道路幅や車庫の入庫許可を計算だけで断定しないでください。',
   'two-child-seats-family-car': '二台を装着した後に、後席に座る大人がベルトを自分で締められるか確認します。子どもが成長してシートの型が変わる時期も想定し、候補車と使用する拘束装置の適合表を年式ごとに保存してください。',
   'eight-passenger-minivan-seat-plan': '乗る人を実際に8席へ割り当て、3列目の人が乗降するときに2列目のチャイルドシートを外す必要がないか確かめます。8人乗車時の荷物を通路や足元へ押し込む前提で購入判断をしないでください。',
   'third-row-everyday-or-occasional': '3列目を毎日使うなら、雨の日に一人でシートを展開し乗員を案内する所要時間を試します。年数回だけなら、3列目を格納した普段の荷室と駐車場への収まりを先に比べます。',
