@@ -7,6 +7,7 @@ import { compareAutoLoanTerms } from './auto-loan-scenarios.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
+import { trackEvent } from './analytics.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -30,11 +31,29 @@ form?.addEventListener('submit', event => {
 
 const loanForm = document.getElementById('auto-loan-form')
 const loanResult = document.getElementById('auto-loan-result')
+const requestedSpec = new URLSearchParams(location.search).get('spec')
+const selectedRow = rows.find(row => row.key === requestedSpec)
 if (loanForm) {
   loanForm.elements.principalMan.required = false
   const saved = readPlanningState(session())
-  const requested = new URLSearchParams(location.search).get('spec')
-  const selected = rows.some(row => row.key === requested) ? requested : null
+  const selected = selectedRow?.key || null
+  if (selectedRow) {
+    const context = document.createElement('p')
+    context.setAttribute('data-offer-spec-context', '')
+    context.append(`対象仕様：${selectedRow.car.vehicleName} ${selectedRow.generation.title}、${selectedRow.spec.grade}（${selectedRow.spec.code}、${selectedRow.spec.seats}人、${selectedRow.spec.drive || '駆動方式未確認'}）。`)
+    const source = document.createElement('a')
+    source.href = selectedRow.spec.source
+    source.rel = 'noopener noreferrer'
+    source.textContent = 'メーカー公表の対象諸元を確認'
+    context.append(source, '。入力する購入価格とローン条件はメーカー諸元には含まれません。見積書と照合してください。')
+    loanForm.before(context)
+  } else if (requestedSpec) {
+    const warning = document.createElement('p')
+    warning.setAttribute('data-offer-spec-warning', '')
+    warning.setAttribute('role', 'status')
+    warning.textContent = 'URLの年式・グレードは確認済み仕様にありません。車種比較で対象仕様を選び直してください。金額は引き継ぎません。'
+    loanForm.before(warning)
+  }
   const price = selected && saved.purchaseByGrade?.[selected]
   const budget = saved.purchaseBudgetMan
   const guidance = document.createElement('p')
@@ -100,6 +119,7 @@ loanForm?.addEventListener('submit', event => {
     if (comparison) document.getElementById('auto-loan-terms').textContent = comparison.terms
       .map(item => `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円`)
       .join('／')
+    trackEvent('estimate_vehicle_loan', { mode: comparison ? 'purchase-total' : 'principal', selected_spec: Boolean(selectedRow) })
   } catch {
     loanResult.textContent = '借入額は0.1万円単位、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。'
   }
