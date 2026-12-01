@@ -719,7 +719,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     // This is a regression floor, not a claim that length equals quality:
     // it prevents the old 120–200 character crawler shell from returning.
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
-    assert.ok((body.match(/<img\b/g)||[]).length>=1,`${pathname}: no static comparison image`)
+    const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる')
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota)\//.test(body)),`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)

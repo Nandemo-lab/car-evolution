@@ -27,7 +27,7 @@ for (const item of practicalGuides) {
   if (!item.visual) throw new Error(`Missing image comparison: ${item.slug}`)
   if (practicalSteps[item.slug]?.length !== 3) throw new Error(`Missing decision steps: ${item.slug}`)
   if (!practicalVerification[item.slug]) throw new Error(`Missing scenario verification: ${item.slug}`)
-  const image = car => `<figure class="guide-visual"><img src="${escape(car.image)}" alt="${escape(car.name)}を題材にした比較用制作画像" loading="lazy" decoding="async" width="1600" height="900"><figcaption>${escape(car.name)}を題材にした制作画像です。年式・型式・グレード・装備や寸法比の証明には使用できません。</figcaption></figure>`
+  const image = car => car.image ? `<figure class="guide-visual"><img src="${escape(car.image)}" alt="${escape(car.name)}を題材にした比較用制作画像" loading="lazy" decoding="async" width="1600" height="900"><figcaption>${escape(car.name)}を題材にした制作画像です。年式・型式・グレード・装備や寸法比の証明には使用できません。</figcaption></figure>` : `<p>${escape(car.name)}の制作画像は公式カタログとの外観照合で不一致が確認されたため掲載を停止しました。メーカー公式資料と現車で外観を確認してください。</p>`
   const html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${escape(item.slug)}"><nav class="guide-nav" aria-label="サイト内の移動">${link('/', 'CarVista')} ${link('/', '車種を探す')}</nav>

@@ -75,7 +75,7 @@ export const seatDriveDecisions = [
   },
   {
     slug: 'corolla-cross-2021-hybrid-s-ff-efour-family', car: 'corolla-cross', generation: 0,
-    image: '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg',
+    image: '',
     title: 'カローラクロス2021年ハイブリッドSのFF・E-Four｜家族の用途と燃費',
     description: '2021年カローラクロスのハイブリッドS・5人乗りをFFとE-Fourで比較。公式WLTC燃費、重量、駐車枠と冬道の用途を別々に確認。',
     left: '2021-10139983', right: '2021-10139986',

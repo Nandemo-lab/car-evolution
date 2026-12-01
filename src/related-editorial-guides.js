@@ -1,5 +1,6 @@
 import { historyGuides } from './data/history-guide-data.js'
 import { gradeDecisionGuides } from './data/grade-decision-guides.js'
+import { safetyDecisionGuides } from './data/safety-decision-guides.js'
 import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
 import { seatDriveDecisions } from './data/seat-drive-decisions.js'
 import { visualChangeGuides } from './data/visual-change-guides.js'
@@ -37,6 +38,13 @@ const featured = new Set([
   'hustler-mr92-2020-hybrid-g-vs-x',
   'forester-sk-2018-xbreak-vs-advance',
   'cx5-kf-2020-proactive-vs-black-tone',
+  'jimny-jb64-2018-xl-vs-xc-safety',
+  'rav4-50-2019-x-vs-gz-parking-safety',
+  'serena-c27-2016-dual-backdoor-parking',
+  'stepwgn-2022-air-seven-vs-eight-seats',
+  'jimny-jb64-rear-seat-cargo-choice',
+  'rav4-50-2019-deck-board-stroller',
+  'delica-mini-2023-rear-seat-cargo-balance',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
@@ -55,6 +63,12 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       image: car.generations[item.pair[1]]?.image,
     })),
     ...gradeDecisionGuides.filter(item => item.car === slug && featured.has(item.slug)).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.answer,
+      image: item.image,
+    })),
+    ...safetyDecisionGuides.filter(item => item.models.some(model => model.url === `/cars/${slug}.html`)).map(item => ({
       href: `/${item.slug}.html`,
       label: item.title,
       description: item.answer,

@@ -20,8 +20,9 @@ test('ten distinct seat and drive decisions retain two exact official rows', asy
       assert.ok(html.includes(`${spec.weight} kg`) && html.includes(`${spec.seats}人`), guide.slug)
     }
     assert.ok(html.includes(`leftGrade=${left.id}`) && html.includes(`rightGrade=${right.id}`), guide.slug)
-    assert.ok(html.includes('証明しません') && html.includes('保証しません'), guide.slug)
-    await access(new URL(`../public${guide.image}`, import.meta.url))
+    assert.ok((html.includes('証明しません') || html.includes('外観照合で不一致')) && html.includes('保証しません'), guide.slug)
+    if (guide.image) await access(new URL(`../public${guide.image}`, import.meta.url))
+    else assert.ok(html.includes('掲載を停止しました') && html.includes(left.source), guide.slug)
   }
 })
 
