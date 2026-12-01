@@ -1,7 +1,7 @@
 /* The reference-led TOP is isolated from shared vehicle and guide styles. */
 #home.home-refresh { max-width: none; overflow: clip; color: #f5f5f3; background: #101112; }
 .home-refresh a { color: inherit; }
-.home-refresh .home-hero { display: block; min-height: 0; height: clamp(500px, 44vw, 620px); padding: 0; background: #101112; overflow: hidden; }
+.home-refresh .home-hero { display: block; min-height: 0; height: clamp(500px, 55.7vw, 620px); padding: 0; background: #101112; overflow: hidden; }
 .home-refresh .home-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 51%; transform: translateX(7%); mask-image: linear-gradient(90deg,transparent 0%,#000 11%); }
 .home-refresh .home-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,6,7,.43) 0%, transparent 53%); pointer-events: none; }
 .home-refresh .home-hero-inner { position: relative; z-index: 1; width: min(100% - 120px, 1200px); height: 100%; margin: auto; }
