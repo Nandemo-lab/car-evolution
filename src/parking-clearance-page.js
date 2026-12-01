@@ -41,7 +41,7 @@ if (form && result) {
     const keys = routeCandidatesForSpec(journeyChoice.key, readJourneyCandidates(rows, session()), rows)
     writeJourneyCandidates(keys, rows, session())
     const destinations = [
-      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, keys.length > 1 ? 'この候補の総費用を比較' : '候補を追加して総費用を比較'],
+      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(','), journey: 'return' })}`, keys.length > 1 ? 'この候補の総費用を比較' : '候補を追加して総費用を比較'],
       [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: journeyChoice.key })}`, '見積・ローンの確認'],
       [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: journeyChoice.key })}`, '先ほど選んだ年式・グレードの現車チェック'],
     ]
