@@ -188,7 +188,7 @@ html:is([data-vehicle="voxy"], [data-vehicle="noah"]) .timeline-item:not([aria-c
 .timeline-thumb-placeholder { width: 100%; height: 100%; }
 .timeline-thumb-placeholder b { font-size: 11px; }
 .timeline-thumb-placeholder small { font-size: 9px; color: rgba(244,243,240,.42); }
-.detail-visual.is-image-unavailable { min-height: 320px; background: radial-gradient(circle at 50% 42%, #20242a, #0b0c0e 68%); border-radius: 22px; }
+.detail-visual.is-image-unavailable { width: 100%; min-height: 320px; aspect-ratio: auto; background: radial-gradient(circle at 50% 42%, #20242a, #0b0c0e 68%); border-radius: 22px; }
 .detail-visual.is-image-unavailable .image-missing-label { padding: 24px; font-size: clamp(12px, 2.7vw, 16px); line-height: 1.7; }
 .timeline-tag {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px;
