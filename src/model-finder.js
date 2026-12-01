@@ -103,6 +103,14 @@ function queryTerms(query) {
   return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
 }
 
+// Catalog labels sometimes join a Japanese powertrain and a short trim code,
+// e.g. ハイブリッドS-G. Accept the normal spaced query as the same exact tokens.
+function gradeWords(grade) {
+  const original = String(grade)
+  const separated = original.replace(/([ぁ-んァ-ヶ])(?=[A-Za-z][A-Za-z-]{0,5}(?:[\s/／・,、]|$))/g, '$1 ')
+  return [...new Set([original, separated].flatMap(text => text.split(/[\s/／・,、]+/).map(normalizeModelQuery).filter(Boolean)))]
+}
+
 // Explicit comparison separators should not become an unknown chassis code or
 // a search term. Keep this parser scoped to pair resolution; ordinary model
 // names and guide intents still use the existing token rules.
@@ -192,9 +200,7 @@ export function findModels(cars, query) {
     // Grade names are searchable only when an exact manufacturer catalog row
     // belongs to this published generation. A trim name alone cannot identify
     // a vehicle and never creates a guessed grade for another model year.
-    const gradeTokens = specs
-      .flatMap(spec => String(spec.grade).split(/[\s/／・,、]+/))
-      .map(normalizeModelQuery).filter(token => token.length >= 2)
+    const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2)
     const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
     if (!identity) return false
     const year = terms.map(term => /^(?:19|20)\d{2}年?$/.test(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
@@ -203,7 +209,7 @@ export function findModels(cars, query) {
       // cannot identify a vehicle registered before its documented release.
       const gradeTerms = terms.filter(term => gradeTokens.includes(term) && !tokenMatches(term, tokens))
       if (gradeTerms.length && !specs.some(spec => Number(spec.grade.slice(0, 4)) === year &&
-        gradeTerms.every(term => String(spec.grade).split(/[\s/／・,、]+/).map(normalizeModelQuery).includes(term)))) return false
+        gradeTerms.every(term => gradeWords(spec.grade).includes(term)))) return false
       const exactCodeTerms = terms.filter(term => /[a-z]/.test(term) && /\d/.test(term) &&
         specs.some(spec => [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term)))
       if (exactCodeTerms.some(term => !specs.some(spec =>
@@ -214,6 +220,24 @@ export function findModels(cars, query) {
       ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
       : tokenMatches(term, tokens) || gradeTokens.includes(term))
   }).map(g => ({car, generation:g})))
+}
+
+// Fill a grade only when the user's year, code and trim words identify exactly
+// one published catalog row. A generation or a shared model code alone does
+// not identify a purchase candidate.
+export function exactGradeFromModelQuery(car, index, query) {
+  const specs = availableComparisonSpecs(car.slug, index).filter(spec => spec.source && spec.grade && spec.code)
+  const terms = queryTerms(query)
+  const years = terms.filter(term => /^(?:19|20)\d{2}年?$/.test(term)).map(term => Number(term.slice(0, 4)))
+  const codeTerms = terms.filter(term => /\d/.test(term) && /[a-z]/.test(term) && specs.some(spec =>
+    [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)))
+  const gradeTerms = terms.filter(term => term.length >= 2 && specs.some(spec => gradeWords(spec.grade).includes(term)) &&
+    !years.some(year => term.startsWith(String(year))) && !codeTerms.includes(term))
+  if (!codeTerms.length && !gradeTerms.length) return null
+  const matched = specs.filter(spec => years.every(year => Number(spec.grade.slice(0, 4)) === year) &&
+    codeTerms.every(term => [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)) &&
+    gradeTerms.every(term => gradeWords(spec.grade).includes(term)))
+  return matched.length === 1 ? matched[0].id : null
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
@@ -314,7 +338,9 @@ export function findModelDestinations(cars, query, limit = 8) {
     const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
     if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
       const index = car.generations.indexOf(generation)
-      const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
+      const gradeId = exactGradeFromModelQuery(car, index, query)
+      const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index),
+        ...(gradeId ? { leftGrade: gradeId } : {}) })}`
       // A published model may have a known release year and chassis code but
       // no grade-specific comparison row yet. Keep its history searchable
       // without implying that an exact specification can be selected.
@@ -323,7 +349,7 @@ export function findModelDestinations(cars, query, limit = 8) {
       if (index >= 0 && hasVerifiedSpec && !seen.has(href)) {
         seen.add(href)
         const comparison = { href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
-          meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' }
+          meta: gradeId ? '検索条件に一致する年式・グレードを選択済み。相手の車種を選ぶ' : '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' }
         // Small result panels favor exact guides; larger panels keep one place
         // for the requested generation's comparison entry.
         if (limit >= 5 && results.length >= limit) results.splice(limit - 1, 0, comparison)

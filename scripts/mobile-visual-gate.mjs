@@ -139,9 +139,12 @@ try {
         await page.locator('#model-finder button[type="submit"]').click()
         const modelMatches = await page.locator('#model-results a').count()
         let siblingResult = null
+        let exactGradeRoute = null
         if (!production) {
           await query.fill('ノア ヴォクシー 80系')
           siblingResult = await page.locator('#model-results a').first().getAttribute('href')
+          await query.fill('ノア 2022 6AA-ZWR90W ハイブリッド S-G 7人乗り')
+          exactGradeRoute = await page.locator('#model-results a[href*="leftGrade=2022-10141632"]').first().getAttribute('href')
         }
         await query.click()
         const inputVisibility = await query.evaluate(input => {
@@ -152,8 +155,9 @@ try {
         await page.locator('[data-year-value]').selectOption('2012')
         await page.locator('[data-year-finder-form] button[type="submit"]').click()
         const yearResult = await page.locator('[data-year-result]').innerText()
-        return { passed: modelMatches > 0 && (production || siblingResult === '/noah-voxy-80-used-compare.html') && /N-BOX|JF1/.test(yearResult) && inputVisibility,
-          modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
+        return { passed: modelMatches > 0 && (production || (siblingResult === '/noah-voxy-80-used-compare.html' &&
+          new URL(exactGradeRoute, base).searchParams.get('leftGrade') === '2022-10141632')) && /N-BOX|JF1/.test(yearResult) && inputVisibility,
+          modelMatches, siblingResult, exactGradeRoute, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
       const generationCandidatesProbe = !production && path === '/cars/noah.html' ? await (async () => {
         await page.locator('.timeline-item[data-gen="1"]').click()
@@ -399,7 +403,7 @@ try {
         await page.goto(base + '/choose-two-vehicles.html?left=e-sky%3A0&right=noah%3A3&rightGrade=2022-10141632', { waitUntil: 'networkidle' })
         const fallback = await page.locator('[data-cost-fallback]').count() === 1 &&
           await page.locator('[data-fuel-planning]').count() === 0 &&
-          await page.locator('[data-cost-fallback] a[href="/used-car-estimate-compare.html"]').count() === 1
+          await page.locator('[data-cost-fallback] a[href^="/used-car-estimate-compare.html?spec=noah%3A3%3A2022-10141632"]').count() === 1
         // The comparison now offers one parking link per vehicle. Follow the
         // explicitly selected NOAH grade rather than treating both as one link.
         const selectedParking = await page.locator('#custom-compare-result a[href^="/parking-clearance.html?spec=noah%3A3%3A2022-10141632"]').getAttribute('href')
