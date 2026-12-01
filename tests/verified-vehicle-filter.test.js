@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import voxy from '../src/cars/voxy.js'
 import sienta from '../src/cars/sienta.js'
 import noah from '../src/cars/noah.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill } from '../src/verified-vehicle-filter.js'
+import superOne from '../src/cars/super-one.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
 
@@ -39,6 +40,21 @@ test('door filter requires explicit positive evidence tied to the selected grade
   assert.ok(result.length > 0)
   assert.ok(result.every(row => row.spec.slidingDoors === true && row.spec.doorSource))
   assert.ok(result.length < rows.length)
+})
+
+test('powertrain filter separates pure gasoline, series hybrid, plug-in and battery EV', () => {
+  assert.equal(powertrainCategory('1.2L ガソリン'), 'ガソリン')
+  assert.equal(powertrainCategory('発電用ガソリンエンジン＋e-POWER'), 'ハイブリッド')
+  assert.equal(powertrainCategory('1.2L シリーズ式ハイブリッド'), 'ハイブリッド')
+  assert.equal(powertrainCategory('2.0L プラグインハイブリッド'), 'プラグインハイブリッド')
+  assert.equal(powertrainCategory('MCF7 電気モーター（BEV）'), '電気自動車')
+  assert.equal(powertrainCategory('1.8L 直噴ターボ'), null)
+  const electric = verifiedVehicleRows([{ ...superOne, slug: 'super-one' }])
+  assert.equal(filterVerifiedVehicles(electric, { powertrain: '電気自動車' }).length, 1)
+  assert.equal(filterVerifiedVehicles(electric, { powertrain: 'ガソリン' }).length, 0)
+  const hybrid = rows.find(row => row.spec.powertrain?.includes('ハイブリッド'))
+  assert.ok(hybrid)
+  assert.deepEqual(filterVerifiedVehicles([hybrid], { powertrain: 'ガソリン' }), [])
 })
 
 test('model questions distinguish source-backed grade fields from unknown fields', () => {

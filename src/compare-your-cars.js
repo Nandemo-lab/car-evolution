@@ -4,7 +4,7 @@ import './verified-vehicle-filter.css'
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill } from './verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill, powertrainCategory } from './verified-vehicle-filter.js'
 import { addCandidate, candidateShareQuery, exactComparisonKeys, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters } from './vehicle-selection-journey.js'
 import { annualFuelComparison } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -56,6 +56,8 @@ if (form) {
   }
 
   const verifiedRows = verifiedVehicleRows(cars)
+  const powertrainOptions = ['ガソリン', 'ハイブリッド', 'プラグインハイブリッド', 'ディーゼル', '電気自動車']
+    .filter(category => verifiedRows.some(row => powertrainCategory(row.spec.powertrain) === category))
   const initial = parseComparisonQuery(location.search, cars)
   const incoming = new URLSearchParams(location.search)
   const hasSharedCandidates = incoming.has('candidates')
@@ -71,7 +73,7 @@ if (form) {
       <label>メーカー <select name="maker"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.car.brand || row.car.maker))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
       <label>乗車定員 <select name="seats"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.seats).filter(Number.isInteger))].sort((a, b) => a - b).map(value => `<option value="${value}">${value}人</option>`).join('')}</select></label>
       <label>駆動方式 <select name="drive"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.drive).filter(Boolean))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
-      <label>動力方式 <select name="powertrain"><option value="">指定なし</option><option>ガソリン</option><option>ハイブリッド</option><option>プラグインハイブリッド</option></select></label>
+      <label>動力方式 <select name="powertrain"><option value="">指定なし</option>${powertrainOptions.map(category => `<option>${category}</option>`).join('')}</select></label>
       <label>発売年以降 <input name="yearMin" type="number" min="1990" max="2035" inputmode="numeric" placeholder="例：2020"></label>
       <label>全長の上限（mm） <input name="lengthMax" type="number" min="2000" max="7000" inputmode="numeric" placeholder="例：4700"></label>
       <label>全幅の上限（mm） <input name="widthMax" type="number" min="1200" max="2600" inputmode="numeric" placeholder="例：1800"></label>
