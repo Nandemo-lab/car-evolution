@@ -1,7 +1,7 @@
 const generations = [
   {
     numeral: 'I', era: '初代', title: '10系', code: 'MCU10W',
-    comparisonCodes: ['SXU10W', 'SXU15W'],
+    comparisonCodes: ['SXU10W', 'SXU15W', 'ACU10W', 'ACU15W', 'MCU15W'],
     startYear: '1997', yearRange: '1997–2003', period: '1997年12月〜2003年2月',
     image: '/images/cars/harrier/gen1-1997-mcu10w.png',
     annotations: [
@@ -12,7 +12,7 @@ const generations = [
   },
   {
     numeral: 'II', era: '2代目', title: '30系', code: 'MCU35W',
-    comparisonCodes: ['ACU30W', 'GSU35W', 'MHU38W'],
+    comparisonCodes: ['ACU30W', 'ACU35W', 'GSU30W', 'GSU35W', 'MHU38W'],
     startYear: '2003', yearRange: '2003–2013', period: '2003年2月〜2013年7月',
     image: '/images/cars/harrier/gen2-2003-mcu35w.png',
     annotations: [

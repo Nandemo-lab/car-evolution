@@ -16,12 +16,21 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 83)
+  assert.equal(result.statuses.PARTIAL, 97)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
   assert.equal(result.statuses.UNVERIFIED, 109)
-  assert.equal(result.statuses.MISMATCH, 23)
-  assert.equal(result.statuses.HOLD, 99)
+  assert.equal(result.statuses.MISMATCH, 25)
+  assert.equal(result.statuses.HOLD, 83)
+  for (const path of ['/images/cars/spacia/gen3-2023.webp', '/images/cars/spacia/compare-standard-v1.png', '/images/cars/spacia/hero-mk94s-3q.webp', '/images/cars/n-box/gen2-2017.webp', '/images/cars/n-box/gen3-2023.webp', '/images/cars/alphard/30-pre-facelift-v1.png', '/images/cars/alphard/30-post-facelift-v1.png', '/images/cars/noah/gen3-2014.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
+  }
+  for (const path of ['/images/top-cards/alphard.webp', '/images/top-cards/vellfire.webp', '/images/cars/wagon-r-smile/mx91s-2024-hybrid-x-ff-v1.png', '/images/top-cards/wagon-r-smile.webp', '/images/cars/roox/top-card-front-right-v1.png', '/images/top-cards/roox.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
+  }
+  for (const path of ['/images/cars/stepwgn/top-card-front-right-v2.png', '/images/top-cards/stepwgn.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'MISMATCH'), path)
+  }
   for (const path of ['/images/top-cards/aqua.webp', '/images/top-cards/n-box.webp', '/images/top-cards/sienta.webp', '/images/top-cards/corolla-cross.webp', '/images/cars/harrier/top-card-front-right-v2.png', '/images/top-cards/harrier.webp']) {
     assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
   }

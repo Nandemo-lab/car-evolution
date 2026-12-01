@@ -2,6 +2,32 @@
 // registered after its type, drive, seating and measurement column are checked.
 // Missing values stay absent; JC08 and WLTC figures are never interchanged.
 export const phase11CatalogSpecs = {
+  'n-box:0': [
+    {
+      id: 'honda-201510-nbox-turbo-l-awd-four',
+      grade: '2015年10月 N-BOX ターボLパッケージ・4WD・4人乗り（終了時・スライドリアシート非装着）',
+      code: 'DBA-JF2', length: 3395, width: 1475, height: 1800,
+      wheelbase: 2520, turningRadius: 4.7, seats: 4, weight: 1010,
+      drive: '4WD', powertrain: 'S07A 0.658L ガソリンターボ・7スピードモード付CVT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 21.4 },
+      source: 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1',
+      sourceColumn: 'N-BOX ターボLパッケージ / 4WD / DBA-JF2 / 4',
+    },
+  ],
+  'freed:0': [
+    {
+      id: 'honda-201608-freed-hybrid-ima-ff-six',
+      grade: '2016年8月 Hybrid 1.5L IMA・FF・6人乗り（終了時・メーカーオプションなし）',
+      code: 'DAA-GP3', length: 4215, width: 1695, height: 1715,
+      wheelbase: 2740, turningRadius: 5.2, seats: 6, drive: 'FF',
+      // The archived table combines the 6- and 7-seat Hybrid weights into an
+      // unlabelled sequence in its extracted text; leave weight unverified.
+      powertrain: 'LEA 1.496L ガソリン＋MF6補助モーター・IMA・CVT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 21.6 },
+      source: 'https://www.honda.co.jp/auto-archive/freed/2016/webcatalog/performance/pdf/freed-spec-list.pdf#page=1',
+      sourceColumn: 'Hybrid / FF / DAA-GP3 / 6',
+    },
+  ],
   'solio:2': [
     {
       id: 'suzuki-201611-solio-hybrid-sz-ff-5ags',
@@ -25,6 +51,20 @@ export const phase11CatalogSpecs = {
       source: 'https://www.suzuki.co.jp/car/afterservice/rescuemanual/pdf/solio_hybrid.pdf#page=17',
       gradeSource: 'https://www.suzuki.co.jp/release/a/2022/1215/',
       seatSource: 'https://www.suzuki.co.jp/car/solio/detail/pdf/detail.pdf#page=1',
+    },
+  ],
+  'stepwgn:4': [
+    {
+      id: 'honda-202001-stepwgn-ehev-spada-g-ff-seven',
+      grade: '2020年1月 e:HEV SPADA G Honda SENSING 2.0L・FF・7人乗り（メーカーオプションなし）',
+      code: '6AA-RP5', length: 4760, width: 1695, height: 1840,
+      wheelbase: 2890, turningRadius: 5.4, seats: 7, weight: 1790,
+      drive: 'FF', powertrain: 'LFA 1.993L ガソリン＋H4駆動モーター・e:HEV・電気式無段変速機',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 20.0 },
+      source: 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2022/common/pdf/stepwgn_spec_list.pdf#page=1',
+      sourceColumn: 'e:HEV SPADA G Honda SENSING / FF / 6AA-RP5 / 7',
+      // The 2022 archive PDF text layer transposes RP5 as PR5 in one type cell.
+      codeSource: 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2019/common/pdf/stepwgn_spec_list.pdf#page=1',
     },
   ],
   'serena:3': [
@@ -103,9 +143,12 @@ export const phase11CatalogSpecs = {
       grade: '2024年5月 X FOUR e-POWER e-4ORCE・4WD・5人乗り',
       code: '6AA-SNP15', length: 4290, width: 1760, height: 1605,
       wheelbase: 2620, turningRadius: 5.1, seats: 5, weight: 1480,
-      // The same maker PDF disagrees between MW48 (vehicle-type line) and MM48
-      // (motor-spec line). Keep the rear motor model unverified.
-      drive: '4WD', powertrain: 'HR12DE 1.198L 発電用ガソリン＋EM47前輪／後輪モーター（型式未確認）・シリーズ式e-POWER',
+      // This PDF's vehicle-type line says MW48, while its motor-spec line says
+      // MM48. Nissan's separate 2022 standard and 2024 90th spec sheets both
+      // identify the rear motor as MM48:
+      // https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P15/20220719/kicks_specsheet.pdf#page=2
+      // https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P15/20240516/kicks_90th_specsheet.pdf#page=2
+      drive: '4WD', powertrain: 'HR12DE 1.198L 発電用ガソリン＋EM47前輪／MM48後輪モーター・シリーズ式e-POWER',
       fuelEconomy: { cycle: 'WLTC', kmPerL: 19.2 },
       source: 'https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P15/20240516/kicks_specsheet.pdf#page=2',
       sourceColumn: 'X FOUR / 4WD / 6AA-SNP15 / 5',
@@ -148,6 +191,16 @@ export const phase11CatalogSpecs = {
     },
   ],
   'serena:5': [
+    {
+      id: 'nissan-202410-serena-x-gas-awd-eight',
+      grade: '2024年10月 X 2.0L ガソリン・4WD・8人乗り（同月諸元表）',
+      code: '5BA-NC28', length: 4690, width: 1695, height: 1895,
+      wheelbase: 2870, turningRadius: 5.7, seats: 8, weight: 1780,
+      drive: '4WD', powertrain: 'MR20DD 1.997L ガソリン・CVT（オートコントロール4WD）',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 11.6 },
+      source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20241003/serena_specsheet.pdf#page=3',
+      sourceColumn: 'X / 4WD（オートコントロール4WD） / 5BA-NC28 / 8',
+    },
     {
       id: 'nissan-202411-serena-e4orce-x-awd-seven',
       grade: '2024年11月 e-4ORCE X e-POWER 1.4L 発電・4WD・7人乗り',

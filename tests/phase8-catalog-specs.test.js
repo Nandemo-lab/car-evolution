@@ -13,7 +13,8 @@ test('two N-ONE generations have dated, distinct grades and official values', ()
     const [row] = phase8CatalogSpecs[key]
     assert.deepEqual(validateExactSpec(row, car.generations[index], key), [])
     assert.equal(availableComparisonSpecs('n-one', index).find(spec => spec.id === row.id), row)
-    assert.equal(verifiedVehicleRows([car]).filter(item => item.index === index).length, 2)
+    // Later, source-backed configurations may extend this generation.
+    assert.ok(verifiedVehicleRows([car]).filter(item => item.index === index).length >= 2)
   }
   const selected = [0, 1].map(index => ({ car, generation: car.generations[index], index, specId: phase8CatalogSpecs[`n-one:${index}`][0].id }))
   assert.deepEqual(parseComparisonQuery(comparisonQuery(...selected), [car]).map(row => row.specId), selected.map(row => row.specId))

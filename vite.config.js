@@ -582,6 +582,34 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'aqua-2018-crossover-glam-vs-crossover.html': {
+    name: '2018年アクアCrossover Glamと通常Crossover',
+    title: `アクアCrossover“Glam”｜2018年の通常Crossoverとの装備差 | ${SITE_NAME}`,
+    description: '2018年9月のGlamは通常Crossoverベースで茶黒内装、スマートエントリーとICSを特別装備。オリーブ色やオプション写真、2017年改良との差を照合。',
+    image: '/images/cars/aqua/nhp10-2011-s-ff-v1.png',
+    models: [{ name: '初代アクア', url: '/cars/aqua.html' }],
+  },
+  'sienta-2019-glamper-five-seven-seats.html': {
+    name: '2019年シエンタGLAMPERとFUNBASE',
+    title: `シエンタ“GLAMPER”｜2019年の5・6・7人乗りと用品 | ${SITE_NAME}`,
+    description: '2019年GLAMPERのGとFUNBASE Gは座席・動力・駆動で5、6、7人に分かれる。黒外装とコハク内装、TRD販売店用品を分けて中古車を照合。',
+    image: '/images/cars/sienta/gen2-2015.webp',
+    models: [{ name: '2代目シエンタ', url: '/cars/sienta.html' }],
+  },
+  'prius-50-black-edition-2021-s-a.html': {
+    name: '2021年プリウス50系Black Edition',
+    title: `プリウス50系Black Edition｜2021年SとA、PHVとの違い | ${SITE_NAME}`,
+    description: '2021年S/AツーリングBlack Editionの17インチと灯火、アルミペダルを確認。一部改良のDA標準化、プリウスPHV、後期安全特別仕様と分離。',
+    image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png',
+    models: [{ name: 'プリウス50系', url: '/cars/prius.html' }],
+  },
+  'sienta-2020-2021-safety-edition.html': {
+    name: 'シエンタSafety EditionとⅡの年次差',
+    title: `シエンタSafety EditionとⅡ｜2020・2021年の駐車支援 | ${SITE_NAME}`,
+    description: '2020年のパノラミックビュー対応ナビレディとUV・ヒーター、2021年Ⅱのバックカメラを含むナビレディと黒外装を分けて同じ定員で比較。',
+    image: '/images/cars/sienta/gen2-2015.webp',
+    models: [{ name: '2代目シエンタ', url: '/cars/sienta.html' }],
+  },
   'sienta-2025-juno-vs-seven-seat.html': {
     name: 'シエンタJUNOと7人乗り',
     title: `シエンタJUNOと7人乗り｜2025年の架装・座席と用途 | ${SITE_NAME}`,

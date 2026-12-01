@@ -5,7 +5,7 @@ import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 test('reviewed PDF columns remain tied to the actual type, grade, drive and seating', async () => {
-  assert.equal(Object.values(phase11CatalogSpecs).flat().length, 39)
+  assert.equal(Object.values(phase11CatalogSpecs).flat().length, 43)
   for (const [key, rows] of Object.entries(phase11CatalogSpecs)) {
     const [slug, index] = key.split(':')
     const car = (await import(`../src/cars/${slug}.js`)).default
@@ -52,6 +52,12 @@ test('CX-5 AWD and STEP WGN gasoline compare against their matching generation',
   const hybrid = availableComparisonSpecs('stepwgn', 5).find(row => row.id === 'honda-202205-ehev-air-ff-seven')
   assert.deepEqual(comparableFuelEconomy(hybrid, air), { cycle: 'WLTC', difference: 6.1 })
   assert.deepEqual([hybrid.code, air.code], ['6AA-RP8', '5BA-RP6'])
+  const oldHybrid = phase11CatalogSpecs['stepwgn:4'][0]
+  const oldGas = availableComparisonSpecs('stepwgn', 4).find(row => row.code === '6BA-RP3')
+  assert.equal(oldHybrid.code, '6AA-RP5')
+  assert.match(oldHybrid.powertrain, /LFA.+H4駆動モーター/)
+  assert.match(oldGas.powertrain, /ガソリンターボ/)
+  assert.equal(oldHybrid.fuelEconomy.cycle, 'WLTC')
 })
 
 test('VEZEL launch gasoline, i-DCD and e:HEV remain distinct types', () => {
@@ -75,13 +81,16 @@ test('FORESTER strong hybrid has its own SL type and measured cycle', () => {
 })
 
 test('SERENA e-POWER X and LUXION keep the 8/7-seat body differences', () => {
-  const [awd, x, luxion] = phase11CatalogSpecs['serena:5']
+  const [gasAwd, awd, x, luxion] = phase11CatalogSpecs['serena:5']
   const gasoline = availableComparisonSpecs('serena', 5).find(row => row.id === 'nissan-c28-202211-x-ff')
   assert.deepEqual([x.code, gasoline.code, luxion.code], ['6AA-GC28', '5BA-C28', '6AA-GC28'])
   assert.deepEqual([x.seats, luxion.seats], [8, 7])
   assert.deepEqual([luxion.length - x.length, luxion.width - x.width], [75, 20])
   assert.match(x.powertrain, /発電用ガソリン＋EM57駆動モーター/)
   assert.deepEqual([awd.code, awd.seats, awd.drive], ['6AA-SNC28', 7, '4WD'])
+  assert.deepEqual([gasAwd.code, gasAwd.seats, gasAwd.drive], ['5BA-NC28', 8, '4WD'])
+  assert.equal(awd.weight - gasAwd.weight, 120)
+  assert.deepEqual(comparableFuelEconomy(awd, gasAwd), { cycle: 'WLTC', difference: 5.4 })
   assert.deepEqual(comparableFuelEconomy(x, awd), { cycle: 'WLTC', difference: 2.3 })
 })
 
@@ -104,7 +113,7 @@ test('KICKS P15 and P16 4WD keep their generation-specific e-4ORCE powertrains a
   assert.deepEqual([first.weight - firstFf.weight, second.weight - secondFf.weight], [120, 120])
   assert.deepEqual(comparableFuelEconomy(firstFf, first), { cycle: 'WLTC', difference: 3.8 })
   assert.deepEqual(comparableFuelEconomy(secondFf, second), { cycle: 'WLTC', difference: 4.2 })
-  assert.match(first.powertrain, /HR12DE.+EM47.+型式未確認/)
+  assert.match(first.powertrain, /HR12DE.+EM47.+MM48/)
   assert.match(second.powertrain, /HR14DDe.+YM52.+MM48/)
 })
 
@@ -117,6 +126,24 @@ test('ELGRAND E52 2010 4WD grades keep 2.5L eight-seat and 3.5L seven-seat types
   assert.equal(premium.weight, 2110)
   assert.equal(xg.fuelEconomy.cycle, 'JC08')
   assert.equal(ff?.code, 'DBA-TE52')
+})
+
+test('FREED first-generation IMA and later i-DCD remain different systems and cycles', () => {
+  const first = phase11CatalogSpecs['freed:0'][0]
+  const second = phase11CatalogSpecs['freed:1'][0]
+  assert.deepEqual([first.code, first.seats, first.fuelEconomy.cycle], ['DAA-GP3', 6, 'JC08'])
+  assert.match(first.powertrain, /IMA・CVT/)
+  assert.match(second.powertrain, /7速DCT/)
+  assert.equal(first.weight, undefined)
+})
+
+test('first-generation N-BOX turbo 4WD uses its own JF2 column and JC08 value', () => {
+  const turbo = phase11CatalogSpecs['n-box:0'][0]
+  const existing = availableComparisonSpecs('n-box', 0).find(row => row.id !== turbo.id)
+  assert.deepEqual([turbo.code, turbo.drive, turbo.weight, turbo.fuelEconomy.kmPerL],
+    ['DBA-JF2', '4WD', 1010, 21.4])
+  assert.notEqual(existing.code, turbo.code)
+  assert.equal(comparableFuelEconomy(existing, turbo)?.cycle, 'JC08')
 })
 
 test('FREED second generation i-DCD 7DCT is distinct from gasoline CVT and FF/4WD differ', () => {
@@ -133,7 +160,7 @@ test('SERENA C26 S-HYBRID remains a mild hybrid, distinct from C28 series e-POWE
   const mild = phase11CatalogSpecs['serena:3'][0]
   const laterMild = phase11CatalogSpecs['serena:4'][0]
   const laterSeries = availableComparisonSpecs('serena', 4).find(row => row.code === '6AA-HC27')
-  const series = phase11CatalogSpecs['serena:5'][1]
+  const series = phase11CatalogSpecs['serena:5'][2]
   assert.equal(mild.code, 'DAA-HC26')
   assert.match(mild.powertrain, /SM23.+S-HYBRID/)
   assert.equal(laterMild.code, '5AA-GC27')
