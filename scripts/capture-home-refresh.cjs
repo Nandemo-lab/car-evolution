@@ -35,11 +35,14 @@ mkdirSync(out, { recursive: true })
           cardCount:document.querySelectorAll('.maker-cars .mini-card[href]').length,
           cardImages:document.querySelectorAll('.maker-cars .mini-card[href] img').length,
           heldCards:[...document.querySelectorAll('.maker-cars .mini-card[href]')].filter(card=>card.querySelector('.mini-card-text-visual')).map(card=>card.getAttribute('href')),
-          comparisonHref:document.querySelector('.home-evolution-link').getAttribute('href')}
+          comparisonHref:document.querySelector('.home-evolution-link').getAttribute('href'),
+          comparePhotoClear:[...document.querySelectorAll('.home-evolution-era')].every(era=>era.querySelector('.home-evolution-photo').getBoundingClientRect().bottom<=era.querySelector('span').getBoundingClientRect().top),
+          compareHeadingClear:document.querySelector('.home-evolution-heading').getBoundingClientRect().bottom<=document.querySelector('.home-evolution-photo').getBoundingClientRect().top}
       })
       if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.cardsLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
       if (width < 700 && data.titleLineRects.some(count=>count!==1)) throw Error(`Catchphrase wrapped beyond two lines at ${width}px: ${JSON.stringify(data.titleLineRects)}`)
       if (data.cardCount!==43 || data.cardImages!==36 || data.heldCards.length!==7 || data.comparisonHref!=='/cars/voxy.html') throw Error(`Card count, explicit image holds or comparison link changed: ${JSON.stringify(data)}`)
+      if (!data.comparePhotoClear || !data.compareHeadingClear) throw Error(`VOXY photos overlap the heading or labels at ${width}px`)
       if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
       results.push({width,...data,errors})
       if (width === 390 || width === 1440) {
