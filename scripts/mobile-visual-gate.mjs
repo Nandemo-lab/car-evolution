@@ -133,6 +133,22 @@ try {
         return { passed: modelMatches > 0 && (production || siblingResult === '/noah-voxy-80-used-compare.html') && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
+      const generationCandidatesProbe = !production && path === '/cars/noah.html' ? await (async () => {
+        await page.locator('.timeline-item[data-gen="1"]').click()
+        await page.locator('.timeline-item[data-gen="2"]').click()
+        const link = page.locator('[data-generation-candidates]')
+        await link.click()
+        await page.waitForLoadState('networkidle')
+        const route = new URL(page.url())
+        const routeExact = route.searchParams.get('leftCar') === 'noah' &&
+          route.searchParams.get('leftGeneration') === '2' && route.searchParams.get('vehicleQuery') === 'NOAH 80系'
+        const query = await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').inputValue()
+        const generationPrefilled = await page.locator('[name="leftCar"]').inputValue() === 'noah' &&
+          await page.locator('[name="leftGeneration"]').inputValue() === '2'
+        const verified = await page.locator('[data-verified-candidates] button[data-verified-add]').count()
+        return { passed: routeExact && generationPrefilled && query === 'NOAH 80系' && verified > 0,
+          routeExact, generationPrefilled, query, verified }
+      })() : null
       const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/trade-in-vs-separate-sale.html'].includes(path) ? await (async () => {
         await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
         try {
@@ -328,6 +344,18 @@ try {
           linksAfterEdit === 3 && loanHref.includes(encodeURIComponent(grade)) && manualSource.includes('手入力'),
         source, linksAfterEdit, loanHref }
       })() : null
+      const missingSpecProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
+        await page.goto(base + '/choose-two-vehicles.html?left=e-sky%3A0&right=noah%3A3&rightGrade=2022-10141632', { waitUntil: 'networkidle' })
+        const fallback = await page.locator('[data-cost-fallback]').count() === 1 &&
+          await page.locator('[data-fuel-planning]').count() === 0 &&
+          await page.locator('[data-cost-fallback] a[href="/used-car-estimate-compare.html"]').count() === 1
+        const selectedParking = await page.locator('#custom-compare-result a[href^="/parking-clearance.html?spec="]').getAttribute('href')
+        const noInventedSeats = !(await page.locator('#custom-compare-result').innerText()).includes('undefined人')
+        await page.goto(base + selectedParking, { waitUntil: 'networkidle' })
+        const parkingPrefilled = await page.locator('#parking-verified-spec').inputValue() === 'noah:3:2022-10141632'
+        return { passed: fallback && noInventedSeats && parkingPrefilled,
+          fallback, noInventedSeats, parkingPrefilled }
+      })() : null
       const threeCandidateFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
         // Follow the actual phone journey, including the navigation back from
         // parking. Search words stay in the tab, never in the shared URL.
@@ -359,8 +387,15 @@ try {
         await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
         const fuelCalculated = (await page.locator('[data-fuel-result]').innerText()).includes('円/年')
-        const parking = await page.locator('[data-candidate-list] a[href^="/parking-clearance.html?spec="]').first().getAttribute('href')
-        await page.goto(base + parking, { waitUntil: 'networkidle' })
+        await page.evaluate(() => window.addEventListener('carvista:analytics', event => {
+          sessionStorage.setItem('carvista.qa.purchase-step', JSON.stringify(event.detail))
+        }, { once: true }))
+        await page.locator('[data-candidate-list] a[href^="/parking-clearance.html?spec="]').first().click()
+        await page.waitForLoadState('networkidle')
+        const purchaseStep = await page.evaluate(() => JSON.parse(sessionStorage.getItem('carvista.qa.purchase-step') || 'null'))
+        const intentMeasured = purchaseStep?.name === 'open_vehicle_purchase_step' &&
+          purchaseStep.parameters?.step === 'parking' && purchaseStep.parameters?.source === 'candidate-list' &&
+          purchaseStep.parameters?.candidate_count === 3 && !JSON.stringify(purchaseStep).includes('3200000')
         await page.locator('#parking-clearance-form [name="spaceLength"]').fill('5800')
         await page.locator('#parking-clearance-form [name="spaceWidth"]').fill('2600')
         await page.locator('#parking-clearance-form [name="limitHeight"]').fill('2000')
@@ -379,12 +414,20 @@ try {
         const fuelInherited = await page.locator('[data-planning-form] [name="distanceKm"]').inputValue() === '12000'
         const offer = await page.locator('[data-candidate-list] a[href^="/used-car-estimate-compare.html?spec="]').first().getAttribute('href')
         await page.goto(base + offer, { waitUntil: 'networkidle' })
+        const gradeContext = (await page.locator('[data-offer-spec-context]').innerText()).includes('2022年1月 ハイブリッドS-G') &&
+          await page.locator('[data-offer-spec-context] a[href^="https://toyota.jp/"]').count() === 1
         const priceInherited = await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === '320'
+        await page.evaluate(() => window.addEventListener('carvista:analytics', event => {
+          if (event.detail.name === 'estimate_vehicle_loan') window.__qaLoanEvent = event.detail
+        }))
         await page.locator('#auto-loan-form [name="downMan"]').fill('100')
         await page.locator('#auto-loan-form [name="annualRatePercent"]').fill('2')
         await page.locator('#auto-loan-form [name="months"]').fill('60')
         await page.locator('#auto-loan-form button').click()
         const loanCalculated = (await page.locator('#auto-loan-result').innerText()).includes('総返済額')
+        const loanEvent = await page.evaluate(() => window.__qaLoanEvent)
+        const loanMeasured = loanEvent?.parameters?.mode === 'purchase-total' && loanEvent.parameters?.selected_spec === true &&
+          !JSON.stringify(loanEvent).includes('3200000')
         const checklist = await page.locator('[data-offer-next] a[href^="/used-car-condition-checklist.html?spec="]').getAttribute('href')
         await page.goto(base + checklist, { waitUntil: 'networkidle' })
         const checkSelected = await page.locator('#check-grade').inputValue() === keys[0]
@@ -396,14 +439,20 @@ try {
         const cleanSharedList = await page.locator('[data-candidate-list] li').count() === 3 &&
           await page.locator('.vehicle-filter-controls input[name="vehicleQuery"]').inputValue() === '' &&
           await page.locator('.vehicle-filter-controls select[name="seats"]').inputValue() === ''
+        await page.goto(base + '/used-car-estimate-compare.html?spec=unknown%3A0%3Agrade', { waitUntil: 'networkidle' })
+        const invalidSpecWarning = await page.locator('[data-offer-spec-warning]').count() === 1 &&
+          await page.locator('[data-offer-next]').count() === 0 &&
+          await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === ''
         return { passed: searchReached && threeSelected && pairCompared && fuelCalculated && parkingCalculated && restoredFilters &&
-          retainedThree && privateQuery && fuelInherited && priceInherited && loanCalculated && checkSelected && finalThree && cleanSharedList,
+          retainedThree && privateQuery && fuelInherited && priceInherited && loanCalculated && checkSelected && finalThree && cleanSharedList &&
+          intentMeasured && gradeContext && loanMeasured && invalidSpecWarning,
           searchReached, threeSelected, pairCompared, fuelCalculated, parkingCalculated, restoredFilters, retainedThree,
-          privateQuery, fuelInherited, priceInherited, loanCalculated, checkSelected, finalThree, cleanSharedList }
+          privateQuery, fuelInherited, priceInherited, loanCalculated, checkSelected, finalThree, cleanSharedList,
+          intentMeasured, gradeContext, loanMeasured, invalidSpecWarning }
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, threeCandidateFilterProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
       await page.close()
     }
     await context.close()
@@ -447,7 +496,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
