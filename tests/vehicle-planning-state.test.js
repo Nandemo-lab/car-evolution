@@ -24,14 +24,15 @@ test('local candidate save is explicit, limited to three published grades and cl
 
 test('same-tab filter choices survive tool navigation without entering the shared URL or local save', () => {
   const store = storage()
-  const choices = { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', heightMax: '1900', slidingDoors: true,
+  const choices = { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', yearMax: '2024', heightMax: '1900', slidingDoors: true,
     purchaseYen: '3000000' }
   assert.equal(writeJourneyFilters(choices, store), true)
-  assert.deepEqual(readJourneyFilters(store), { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', heightMax: '1900', slidingDoors: true })
+  assert.deepEqual(readJourneyFilters(store), { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', yearMax: '2024', heightMax: '1900', slidingDoors: true })
   assert.equal(store.getItem('carvista.verified-candidates.v1'), null)
   const shared = candidateShareQuery([rows[0].key], rows, choices)
   assert.ok(!shared.includes('vehicleQuery') && !shared.includes('purchaseYen'))
   assert.equal(new URLSearchParams(shared).get('seats'), '7')
+  assert.equal(new URLSearchParams(shared).get('yearMax'), '2024')
   store.setItem('carvista.vehicle-filters.v1', '{invalid')
   assert.deepEqual(readJourneyFilters(store), {})
 })

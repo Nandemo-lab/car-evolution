@@ -20,11 +20,11 @@ test('車名・世代・前期後期の意図を併用して、該当ガイド�
   assert.ok(findModelDestinations(cars, 'N-BOX 2017年').every(item => !item.href.includes('leftGeneration=')), '世代切替年は1世代に確定しない')
 })
 
-test('e SKYの発売済み年式と型式検索は車種へ案内し、未確認仕様の比較入口を作らない', () => {
+test('e SKYの発売済み年式と型式検索は車種と確認済み仕様の比較入口へ案内する', () => {
   for (const query of ['イースカイ 2026', 'KBAAS 2026']) {
     const choices = findModelDestinations(cars, query)
     assert.ok(choices.some(item => item.href === '/cars/e-sky.html'), query)
-    assert.ok(choices.every(item => !item.href.includes('leftCar=e-sky&leftGeneration=')), query)
+    assert.ok(choices.some(item => item.href.includes('leftCar=e-sky&leftGeneration=0')), query)
   }
   assert.deepEqual(findModels(cars, 'イースカイ 2025'), [])
 })

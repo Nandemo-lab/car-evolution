@@ -17,9 +17,11 @@ test('VOXY 90 production artwork cannot be presented as proof of three-eye LED e
   assert.doesNotMatch(lastGeneration.annotations.map(item => item.label).join(' '), /3眼|ダイヤモンドメッシュ/)
   assert.match(voxy.quickGuide.items.at(-1).text, /制作画像の灯体内部は実車の装備を示さない/)
   const registry = readFileSync(new URL('../docs/product/vehicle-image-verification-registry.tsv', import.meta.url), 'utf8')
-  for (const image of ['/gen4-2022.webp', '/hero-gen4-3q.webp']) {
+  for (const image of ['/gen4-2022.webp']) {
     const row = registry.split('\n').find(line => line.startsWith(`/images/cars/voxy${image}\t`))
     assert.ok(row)
     assert.match(row, /\tHOLD\t/)
   }
+  assert.equal(voxy.heroImage, null)
+  assert.match(registry.split('\n').find(line => line.startsWith('/images/cars/voxy/hero-gen4-3q.webp\t')), /\tMISMATCH\t/)
 })

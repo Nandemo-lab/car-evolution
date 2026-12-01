@@ -9,7 +9,8 @@
 // see car-page.css). labelX/dir place the caption in the open sky
 // (dir:'top') or floor (dir:'bottom') margin instead of on the car
 // body; a thin leader line connects dot to label.
-// gen4's photo was horizontally flipped (see public/images/cars/voxy/gen4-2022.png)
+// An older fourth-generation source illustration was horizontally flipped;
+// it is not approved for exterior identification.
 // to match the front-left camera angle of the other 3 generations, so
 // its coordinates are mirrored from the raw feature position.
 //
@@ -186,7 +187,7 @@ export default {
     ],
   },
   tagline: 'かたちは、時代を語る。',
-  heroImage: '/images/cars/voxy/hero-gen4-3q.webp',
+  heroImage: null,
   generationGuide: {
     title: 'ヴォクシー歴代4世代の顔と型式を見分ける',
     intro: '60系・70系・80系・90系の順に、ライトとグリルの形を見比べます。制作画像の灯体・ホイール・色は、特定の年式やグレードを証明しません。外観で候補を絞ったら、実車写真・装備表・車検証の型式で確定してください。前期・後期やグレード差は個別ページで分けて確認します。',

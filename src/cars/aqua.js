@@ -24,7 +24,7 @@ export default {
   guides: [
     { href: '/aqua-2021-ff-vs-efour-choice.html', label: '2021年ZのFFとE-Fourの全高', description: '同じ年次とグレードで全高、重量と駐車条件を比べる。', image: '/images/cars/aqua/mxpk11-2021-z-ff-v1.png' },
     { href: '/aqua-2011-vs-2021-exterior.html', label: '初代NHP10と2代目MXPK', description: '初代の二度の前面改良と2021年の世代交代を区別します。' },
-    { href: '/cars/prius.html', label: 'PRIUSの歴代を見る', title: 'PRIUS 歴代・型式', description: '同じToyotaハイブリッド専用車を比較。', image: '/images/cars/prius/top-card-front-right-v2.png' },
+    { href: '/cars/prius.html', label: 'PRIUSの歴代を見る', title: 'PRIUS 歴代・型式', description: '同じToyotaハイブリッド専用車を比較。' },
     { href: '/cars/yaris.html', label: 'YARIS／VITZを見る', title: 'YARIS／VITZ 歴代・型式', description: 'ガソリンとハイブリッドを選べる同クラス候補。', image: '/images/cars/yaris/mxph10-2020-hybrid-g-ff-v1.png' },
   ],
   seo: { title: 'アクア 歴代・型式 NHP10/MXPK10系の違い | CarVista', description: 'トヨタ アクアの初代NHP10と2代目MXPK10系を公式資料で整理。発売・改良時期、外観、駆動方式、専用外装と中古車確認順を解説します。' },

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks } from '../src/vehicle-selection-journey.js'
-import { annualFuelComparison } from '../src/vehicle-running-cost.js'
+import { annualFuelComparison, fuelCostEligibility } from '../src/vehicle-running-cost.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 
 const rows = ['voxy:3:representative', 'sienta:2:2022-hybrid-z-5-ff', 'noah:3:representative']
@@ -44,6 +44,17 @@ test('fuel cost keeps test cycle fixed and recovers only a positive premium with
   assert.throws(() => annualFuelComparison({ ...params, leftPriceYen: 2500000, rightPriceYen: '' }), /左右両方/)
   assert.throws(() => annualFuelComparison({ ...params, leftPriceYen: 2500000.5, rightPriceYen: 2500000 }), /購入総額/)
   assert.equal(annualFuelComparison({ ...params, leftEconomy: { cycle: 'WLTC', kmPerL: 16 }, rightEconomy: { cycle: 'WLTC', kmPerL: 24 }, leftPriceYen: 2200000, rightPriceYen: 2500000 }).recoveryYears, 300000 / 45000)
+})
+
+test('fuel cost is offered only for comparable gasoline-priced catalog modes', () => {
+  const modern = { powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 } }
+  const older = { powertrain: '1.5L ガソリン', fuelEconomy: { cycle: '10・15', kmPerL: 18 } }
+  assert.equal(fuelCostEligibility([modern, modern]), null)
+  assert.match(fuelCostEligibility([older, older]), /旧10・15/)
+  assert.match(fuelCostEligibility([modern, { ...modern, fuelEconomy: { cycle: 'JC08', kmPerL: 24 } }]), /測定方式/)
+  for (const powertrain of ['プラグインハイブリッド', 'ディーゼル', '電気自動車（BEV）']) {
+    assert.match(fuelCostEligibility([modern, { ...modern, powertrain }]), /対象外/)
+  }
 })
 
 test('running cost is unavailable for missing grade fuel values or mixed test cycles', () => {

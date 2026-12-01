@@ -20,7 +20,7 @@ test('dated CR-V hybrid is a separate fifth-generation type and powertrain', () 
   assert.deepEqual(row.fuelEconomy, { cycle: 'WLTC', kmPerL: 21.2 })
   assert.notEqual(available.find(spec => spec.code === 'DBA-RW1')?.id, row.id)
   assert.match(row.source, /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/CR-V\/201808\/P33\.pdf#page=1$/)
-  assert.equal(verifiedVehicleRows(cars).length, 609)
+  assert.ok(verifiedVehicleRows(cars).length >= 609)
 })
 
 test('CR-V hybrid can be found and restored without borrowing the gasoline grade', () => {

@@ -360,6 +360,7 @@ export const safetyDecisionGuides = [
     models: [{ name: 'シエンタ170系', url: '/cars/sienta.html' }],
     answer: '「170系なら全車に同じ衝突回避支援がある」とは判断できません。2015年発売時はToyota Safety Sense Cがオプション設定。2018年9月の改良では昼間歩行者検知を追加したToyota Safety Senseを設定しました。候補車の生産・登録時期と装備表を先に合わせます。',
     decision: '通学路で歩行者との交差が多い用途なら、まず「昼間の歩行者検知」が必要条件か決めます。2015年発売車に後年の検知対象を遡って当てはめず、2018年改良車でも現車が対象仕様かを確認。販売店には車台番号に対応する年次カタログと安全装備一覧、修理歴を同時に示してもらうと、外観が似た候補の比較が具体的になります。',
+    fieldCheck: '2018年9月11日の改良では、従来の3列6人／7人乗りに加えて2列5人乗りのFUNBASE X／Gが新設定されました。昼間歩行者検知と乗車定員は別の確認項目です。初度登録が2018年でも改良前後やFUNBASEかを年だけで決めず、車台番号、車検証の定員、実際の座席を照合します。',
     rows: [
       ['2015年7月の発売時', 'Toyota Safety Sense Cはオプション設定。車名と年式だけでは装着を確定できません。', '販売票の装備欄、前方センサー、取扱説明書と販売店の装備照会を突き合わせる。'],
       ['2018年9月の改良時', '昼間の歩行者検知を追加したToyota Safety Senseを設定。仕様表の対象グレードを確認します。', '初度登録が2018年でも改良前後を断定せず、車台番号と該当年次のカタログを照合する。'],
@@ -369,7 +370,7 @@ export const safetyDecisionGuides = [
       ['2015年新型発売資料', 'https://global.toyota/jp/newsroom/toyota/21805713.html'],
       ['2018年マイナーチェンジ資料', 'https://global.toyota/jp/newsroom/toyota/24507657.html'],
     ],
-    related: [['前期後期の外観と販売時期', '/sienta-gen2-zenki-kouki.html'], ['シエンタ170系の中古確認', '/sienta-170-funbase-used-check.html']],
+    related: [['前期後期の外観と販売時期', '/sienta-gen2-zenki-kouki.html'], ['シエンタ170系の中古確認', '/sienta-170-funbase-used-check.html'], ['2018年式と改良月の照合', '/used-car-registration-year-facelift-check.html']],
   },
   {
     slug: 'noah-voxy-80-2016-vs-2017-safety',
@@ -389,7 +390,7 @@ export const safetyDecisionGuides = [
       ['2017年マイナーチェンジ資料', 'https://global.toyota/jp/newsroom/toyota/21823080.html'],
       ['2022年新型発売資料', 'https://global.toyota/jp/newsroom/toyota/36614622.html'],
     ],
-    related: [['ノア80系の中古確認', '/noah-80-used-check.html'], ['ヴォクシー80系の中古確認', '/voxy-80-used-check.html']],
+    related: [['ノア80系の中古確認', '/noah-80-used-check.html'], ['ヴォクシー80系の中古確認', '/voxy-80-used-check.html'], ['2019年の昼間歩行者検知と駐車支援', '/noah-voxy-80-2019-pedestrian-parking-safety.html']],
   },
   {
     slug: 'nbox-jf3-jf5-honda-sensing',
@@ -488,6 +489,7 @@ export const safetyDecisionGuides = [
     models: [{ name: 'プリウス50系', url: '/cars/prius.html' }],
     answer: '2015年発売時のToyota Safety Sense PはA/Aプレミアムに標準、S/Eではメーカーオプション。2018年12月の改良でToyota Safety Senseは全車標準、2020年7月にはインテリジェントクリアランスソナーが全車標準になりました。同じ50系でも必要な機能で候補年式を分けます。',
     decision: '中古のSグレードを予算候補にするなら、2015年式と2018年改良車で「TSS搭載」の前提が違います。駐車場での静止物支援が必要なら2020年改良のICS全車標準化も別に確認。2016年のS Safety Plusなど特別仕様車もあるため、単に年式だけで決めず、対象車のグレード名、車台番号、装備表、修理・校正履歴を同じ表へ記録します。',
+    fieldCheck: '2020年7月の公式発表はインテリジェントクリアランスソナー全車標準化だけでなく、夜間歩行者と昼間自転車への検知範囲拡大、LTA・RSA追加も記載しています。2018年改良後のToyota Safety Senseという同じ呼称だけで2020年の検知対象まで備えるとみなさず、個体の発売時期・グレード・装置状態を分けて確認します。',
     rows: [
       ['2015年12月発売', 'Safety Sense PはA/Aプレミアムに標準、S/Eはメーカーオプション。', 'S/Eの中古車はオプション装着を個体ごとに照会する。'],
       ['2018年12月改良', '歩行者検知を含むToyota Safety Senseを全車標準と発表。', '改良月と車台番号・発売時のカタログを確認し、2018年登録車を一律に改良後としない。'],
@@ -498,7 +500,7 @@ export const safetyDecisionGuides = [
       ['2018年マイナーチェンジ', 'https://global.toyota/jp/newsroom/toyota/25674138.html'],
       ['2020年一部改良', 'https://global.toyota/jp/newsroom/toyota/33011923.html'],
     ],
-    related: [['30系と50系の中古確認', '/prius-30-50-used-check.html'], ['50系から60系の世代差', '/prius-50-vs-60.html']],
+    related: [['30系と50系の中古確認', '/prius-30-50-used-check.html'], ['50系から60系の世代差', '/prius-50-vs-60.html'], ['2018年式と改良月の照合', '/used-car-registration-year-facelift-check.html']],
   },
   {
     slug: 'rav4-2019-2020-parking-safety',

@@ -71,3 +71,13 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/cars/noah/hero-gen4-3q.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	公式2022年S-Zの灯火内部と前面横帯・開口構成が異なるためヒーロー掲載を停止し、部分照合済み90系画像へ切替。ファイルは保全。	https://global.toyota/jp/album/images/36614622/	26988a0f
 /images/cars/noah/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	トップカードで車種の顔として誤認させるため掲載停止。派生画像も別途停止し、ファイルは保全。	https://global.toyota/jp/album/images/36614622/	26988a0f
 /images/top-cards/noah.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	不一致原本から生成された画像。TOP／関連記事の参照を停止。ファイルは保全し、再生成対象から外した。	https://global.toyota/jp/album/images/36614622/	26988a0f
+/images/cars/vellfire/home-card.webp	UNVERIFIED	PARTIAL	AFTER_BASELINE	2026-12-01	黒い40系車体、横基調の大型グリル、中央エンブレムと側面窓配置が共通。生成画像の灯火内部、グリル段数、バンパー細部、ホイールは一致を立証できない。Z Premier、駆動方式、装備の証明に使わない。	https://global.toyota/jp/album/images/39287263/	71644bb
+/images/cars/voxy/gen4-2022.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	制作画像の上段灯火はオレンジ色、下部は独立した3眼状灯体。公式S-Zの白い上段灯火と下段灯体・前面形状に一致せず、90系の外観識別に使用しない。ファイルは保全。	https://global.toyota/jp/album/images/36614622/	71644bb
+/images/cars/voxy/hero-gen4-3q.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	制作画像に下部の菱形発光列と3眼状灯体があり、公式S-Z写真の前面灯体・バンパーと一致しない。外観識別への使用を停止しファイル保全。	https://global.toyota/jp/album/images/36614622/	71644bb
+/images/cars/voxy/hero-gen4-3q.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	PNGから作成されたWebPにも菱形発光列と3眼状灯体を確認。公式S-Zの灯体・バンパーと不一致。車種モジュールと運営・編集・プライバシー等のOG画像参照を停止。ファイルは保全。	https://global.toyota/jp/album/images/36614622/	71644bb
+/images/cars/prius/home-card-v3.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	2023年Z・HEV公式写真より制作画像の多段灯体と大きな銀縁ロアグリルが異なる。ホームカード参照停止、ファイル保全。	https://global.toyota/jp/album/images/38482486/	86de3cb
+/images/cars/vezel/top-card-2026-v3.png	UNVERIFIED	MISMATCH	AFTER_BASELINE	2026-12-01	公式Z系写真と下部の4個角形発光体・ヘッドランプ内部が異なる。2026年型ホームカード参照停止、ファイル保全。	https://www.honda.co.jp/VEZEL/webcatalog/design/	86de3cb
+/images/cars/prius/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	公式2023年Z黒色車との前面灯火・下部開口不一致。TOP原画を保全し、配信参照は停止。	https://global.toyota/jp/album/images/38482486/	6763112
+/images/top-cards/prius.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	TOP原画の多段灯体と銀縁開口を縮小後も保持。公式2023年Z写真と不一致につきTOP・OG配信停止。	https://global.toyota/jp/album/images/38482486/	6763112
+/images/cars/vezel/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	Honda公式Z系バンパー写真との下部4角形灯体・ヘッドランプ造形不一致。TOP原画保全、配信停止。	https://www.honda.co.jp/VEZEL/webcatalog/design/	6763112
+/images/top-cards/vezel.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	TOP原画の4角形下部灯体が派生WebPにも残り公式Z系と不一致。TOP・関連ガイド配信停止。	https://www.honda.co.jp/VEZEL/webcatalog/design/	6763112

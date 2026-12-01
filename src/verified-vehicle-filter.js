@@ -25,6 +25,16 @@ export function powertrainCategory(value) {
   return null
 }
 
+// A single-letter grade (G, X, Z, etc.) must match a grade token exactly.
+// Substring matching the whole description would also match unrelated model
+// names, type codes and equipment text, so keep the exception narrow.
+function matchesVehicleTerm(term, labels, grade) {
+  if (term.length >= 2) return labels.some(label => label.includes(term))
+  if (!/^[a-z]$/.test(term)) return false
+  return String(grade || '').normalize('NFKC').split(/[\s・･,、（）()／/]+/)
+    .some(token => normalizeModelQuery(token) === term)
+}
+
 export function filterVerifiedVehicles(rows, filters = {}) {
   return rows.filter(({ car, generation, spec, year }) => {
     if (filters.vehicleQuery) {
@@ -34,7 +44,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
         generation?.title, generation?.code,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
-      if (terms.some(term => term.length < 2 || !labels.some(label => label.includes(term)))) return false
+      if (terms.some(term => !matchesVehicleTerm(term, labels, spec.grade))) return false
     }
     if (filters.maker && (car.brand || car.maker) !== filters.maker) return false
     if (filters.seats && spec.seats !== Number(filters.seats)) return false

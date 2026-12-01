@@ -56,6 +56,58 @@ export function validateExactSpec(spec, generation, label) {
       if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
         const match = /^(AIR ガソリン|e:HEV AIR) \/ FF \/ (5BA-GT1|6AA-GT5)$/.exec(spec.sourceColumn)
         if (!match || !spec.grade.startsWith('2024年6月 ') || !spec.grade.includes(match[1]) || spec.drive !== 'FF' || spec.code !== match[2]) report('Honda grade table column differs from selected grade')
+      } else if (slug === 'insight' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/INSIGHT\/(?:199909\/020\.html|200902\/19\.html|201812\/P28\.pdf)$/.test(spec.source)) {
+        const match = /^(IMA (?:5MT|CVT)|G|LS|LX|EX) \/ FF \/ (HN-ZE1|DAA-ZE2|6AA-ZE4) \/ ([25])$/.exec(spec.sourceColumn)
+        const year = spec.source.includes('/199909/') ? '1999年9月 ' : spec.source.includes('/200902/') ? '2009年2月 ' : '2018年12月 '
+        const types = year === '1999年9月 ' ? ['IMA 5MT', 'IMA CVT'] : year === '2009年2月 ' ? ['G', 'LS'] : ['LX', 'EX']
+        if (!match || !types.includes(match[1]) || !spec.grade.startsWith(year) ||
+            !(match[1].startsWith('IMA ') ? spec.grade.includes(match[1].slice(4)) : spec.grade.includes(' ' + match[1] + ' ')) ||
+            spec.drive !== 'FF' || spec.code !== match[2] || spec.seats !== +match[3] ||
+            (year === '1999年9月 ' ? match[2] !== 'HN-ZE1' || match[3] !== '2' :
+              year === '2009年2月 ' ? match[2] !== 'DAA-ZE2' || match[3] !== '5' : match[2] !== '6AA-ZE4' || match[3] !== '5')) {
+          report('Honda INSIGHT grade table column differs from selected grade')
+        }
+      } else if (slug === 'n-one' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/n-one\/(?:201211\/20121101_N-ONE\.pdf#page=19|202011\/202011_N-ONE\.pdf#page=20)$/.test(spec.source)) {
+        const old = spec.source.includes('/201211/')
+        const expected = old ? 'Premium Tourer / FF / DBA-JG1 / 4' : 'RS / FF / 6BA-JG3 / 4'
+        if (spec.sourceColumn !== expected || !spec.grade.startsWith(old ? '2012年11月 Premium Tourer ' : '2020年11月 RS ') ||
+            spec.code !== (old ? 'DBA-JG1' : '6BA-JG3') || spec.drive !== 'FF' || spec.seats !== 4) {
+          report('Honda N-ONE PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'cx-5' && spec.source === 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/catalog_spec/cx-5_catalog.pdf#page=63') {
+        if (spec.sourceColumn !== 'G / 4WD / 5AA-KMYSDP / 5' || !spec.grade.startsWith('2026年5月 G ') ||
+            spec.drive !== '4WD' || spec.code !== '5AA-KMYSDP' || spec.seats !== 5 ||
+            spec.codeSource !== 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/catalog_spec/cx-5_catalog.pdf#page=74') {
+          report('Mazda CX-5 PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'stepwgn' && spec.source === 'https://www.honda.co.jp/factbook/auto/STEPWGN/220526/P34.pdf#page=1') {
+        if (spec.sourceColumn !== 'STEP WGN AIR / FF / 5BA-RP6 / 7' || !spec.grade.startsWith('2022年5月 STEP WGN AIR ') ||
+            spec.drive !== 'FF' || spec.code !== '5BA-RP6' || spec.seats !== 7) {
+          report('Honda STEP WGN PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'delica-d5' && /^https:\/\/www\.mitsubishi-motors\.co\.jp\/lineup\/delica_d5\/spec\/pdf\/delica_d5_(?:roadest_)?spec\.pdf#page=[12]$/.test(spec.source)) {
+        const match = /^(ROADEST G-Power package|P|URBAN GEAR G-Power Package) \/ (2WD|4WD) \/ (DBA-CV[25]W|3DA-CV1W) \/ ([78])$/.exec(spec.sourceColumn)
+        const isRoadest = spec.source.includes('roadest_')
+        if (!match || !spec.grade.startsWith(isRoadest ? '2016年9月 ' : '2024年11月 ') ||
+            !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4] ||
+            (isRoadest ? match[1] !== 'ROADEST G-Power package' || spec.source.split('#')[1] !== 'page=1' :
+              match[1] === 'P' ? spec.source.split('#')[1] !== 'page=1' : spec.source.split('#')[1] !== 'page=2')) {
+          report('Mitsubishi PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/factbook/auto/CR-V/201808/P33.pdf#page=1') {
+        const match = /^(HYBRID EX|EX) \/ (FF|4WD) \/ (6AA-RT[56]|DBA-RW[12]) \/ ([57])$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith(match[1] === 'HYBRID EX' ? '2018年11月 ' : '2018年8月 ') ||
+            !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4]) {
+          report('Honda CR-V PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'n-box' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/nbox\/(?:201708\/P26\.pdf#page=1|202310\/4231005-n-box\.pdf#page=37)$/.test(spec.source)) {
+        const match = /^(G・Lターボ Honda SENSING|N-BOX Custom G・Lターボ Honda SENSING|N-BOX|N-BOX CUSTOM ターボ) \/ (FF|4WD) \/ (DBA-JF[34]|6BA-JF[56]) \/ 4$/.exec(spec.sourceColumn)
+        const year = spec.source.includes('/201708/') ? '2017年8月 ' : '2023年10月 '
+        if (!match || !spec.grade.startsWith(year) || !spec.grade.includes(match[1]) ||
+            spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== 4 ||
+            (year === '2017年8月 ' ? !match[3].startsWith('DBA-') : !match[3].startsWith('6BA-'))) {
+          report('Honda N-BOX PDF grade table column differs from selected grade')
+        }
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
         const [tablePath, month] = suzukiGradeTables[slug] ?? []
@@ -91,8 +143,10 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       errors.push(...validateExactSpec(spec, selection.generation, label))
       if (!/^[a-z0-9-]+$/.test(spec.id ?? '') || ids.has(spec.id)) errors.push(`${label}: variant ID invalid or repeated`)
       ids.add(spec.id)
-      const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.source}`
-      if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated source-grade configuration`)
+      // A second manufacturer URL does not make the same stated configuration
+      // a second car. Transmission must be included in the grade when relevant.
+      const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.drive}|${spec.seats}`
+      if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated year-grade-code-drive-seat configuration`)
       fingerprints.add(fingerprint)
       const sourceKey = spec.sourceColumn ? `${spec.source}#${spec.sourceColumn}` : spec.source
       if (sourceUrls.has(sourceKey)) errors.push(`${label}: manufacturer grade source column reused`)

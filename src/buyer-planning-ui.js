@@ -1,4 +1,5 @@
 import { compareOwnershipCosts } from './ownership-cost.js'
+import { fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
 
 const yen = value => value.toLocaleString('ja-JP')
@@ -12,11 +13,13 @@ const number = (name, label, min, max, value = '') => `<label>${label}<input nam
 // usable for parking, the checklist and estimates, but not this cost total.
 export function planningEligibility(selected) {
   if (selected.length < 2) return '費用比較には確認済み仕様を2台以上、比較リストに追加してください。'
-  const unsupported = selected.find(item => /プラグイン|PHEV|ディーゼル|電気自動車|BEV/i.test(item.spec.powertrain || '') ||
-    !['JC08', 'WLTC'].includes(item.spec.fuelEconomy?.cycle) || !Number.isFinite(item.spec.fuelEconomy?.kmPerL))
-  if (unsupported) return `${unsupported.car.vehicleName} ${unsupported.spec.grade}には、この費用計算で比較できる同一燃料・公式燃費がありません。候補を変更するか、見積・ローンと現車チェックを個別に確認してください。`
-  const cycles = [...new Set(selected.map(item => item.spec.fuelEconomy.cycle))]
-  if (cycles.length !== 1) return `選んだ仕様の燃費測定方式が${cycles.join('と')}で異なります。同じ測定方式の候補に変更してから費用を比べてください。`
+  const reason = fuelCostEligibility(selected.map(item => item.spec))
+  if (reason) {
+    const unsupported = selected.find(item => fuelCostEligibility([item.spec, item.spec]))
+    const detail = unsupported ? `${unsupported.car.vehicleName} ${unsupported.spec.grade}：${reason}`
+      : `選んだ仕様の燃費測定方式が${[...new Set(selected.map(item => item.spec.fuelEconomy.cycle))].join('と')}で異なります。${reason}`
+    return `${detail} 候補を変更するか、見積・ローンと現車チェックを個別に確認してください。`
+  }
   return null
 }
 
