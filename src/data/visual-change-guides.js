@@ -196,8 +196,8 @@ export const visualChangeGuides = [
     facts: [['時期', '2012年11月2日発売の初代／2017年12月22日マイナーモデルチェンジ'],['Standard', 'シンプルで機能的な外装と内装'],['Select', 'ブラウンとクロームメッキの外装、ブラウンの内装'],['Premium', '加飾と黒系の内装'],['RS', 'スポーティな意匠と赤い室内アクセント。2020年2代目RSの6MTとは別']],
     inspection: '2017年の公式代表写真はStandard・Lです。初代G Lパッケージの2012年制作画像と並べると正式タイプ名が異なるため、加飾の差をすべて年次変更と読めません。型式・正式グレード・登録年・用品を照合します。',
     photoCheck: '2012年のG系と2017年のStandard系は名称が違います。2017年の四タイプを同時期の公式写真で比較し、2012年型との年次差とは別の表に分けます。特に2017年RSの赤い室内アクセントは2020年発売の2代目RS・6MT設定を示すものではありません。中古候補はシフト部、エンジン、型式を現車で確認します。',
-    decision: '日常利用で必要な静粛性、後席の広さと駐車枠を試し、ターボ／自然吸気・FF／4WD・装備・保証を同じ条件の見積もりで比較します。',
-    sources: [['Honda 2012年初代N-ONE発売','https://global.honda/jp/news/2012/4121101-n-one.html'],['Honda 2017年N-ONE改良・タイプ展開','https://global.honda/jp/news/2017/4171221-n-one.html']], related: '/none-jg1-vs-jg3-exterior.html',
+    decision: '日常利用で必要な静粛性、後席の広さと駐車枠を試し、ターボ／自然吸気・FF／4WD・装備・保証を同じ条件の見積もりで比較します。2015年の立体駐車場向けLOWDOWNはG系・Premium Tourer系のFF設定で全高1545mm。2017年のタイプ再編とは別に、屋根・足まわりと車台番号、駐車設備の実際の有効高を確認してください。',
+    sources: [['Honda 2012年初代N-ONE発売','https://global.honda/jp/news/2012/4121101-n-one.html'],['Honda 2015年LOWDOWN追加・グレード条件','https://global.honda/jp/news/2015/4150717-n-one.html'],['Honda 2017年N-ONE改良・タイプ展開','https://global.honda/jp/news/2017/4171221-n-one.html']], related: '/n-one-jg1-2015-lowdown-vs-standard.html',
   },
   {
     slug: 'hustler-mr31-2015-jstyleii-vs-x', car: 'hustler', title: '初代ハスラー2015年J STYLE IIとX｜専用グリル・安全装備',
