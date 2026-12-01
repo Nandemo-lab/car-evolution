@@ -383,6 +383,12 @@ try {
         await page.locator('[data-save-candidates]').click()
         await page.locator('[data-compare-shortlist]').click()
         const pairCompared = await page.locator('#custom-compare-result table').count() === 1
+        const cleanComparisonUrl = !new URL(page.url()).searchParams.has('vehicleQuery')
+        await page.reload({ waitUntil: 'networkidle' })
+        const reloadRecovered = await page.locator('.vehicle-filter-controls input[name="vehicleQuery"]').inputValue() === 'ノア' &&
+          await page.locator('.vehicle-filter-controls select[name="seats"]').inputValue() === '7' &&
+          await page.locator('.vehicle-filter-controls input[name="yearMin"]').inputValue() === '2022' &&
+          await page.locator('[data-candidate-list] li').count() === 3
         await page.locator('[data-fuel-planning] [name="distanceKm"]').fill('12000')
         await page.locator('[data-fuel-planning] [name="yenPerLitre"]').fill('180')
         await page.locator('[data-fuel-planning] button[type="submit"]').click()
@@ -443,10 +449,10 @@ try {
         const invalidSpecWarning = await page.locator('[data-offer-spec-warning]').count() === 1 &&
           await page.locator('[data-offer-next]').count() === 0 &&
           await page.locator('#auto-loan-form [name="purchaseMan"]').inputValue() === ''
-        return { passed: searchReached && threeSelected && pairCompared && fuelCalculated && parkingCalculated && restoredFilters &&
+        return { passed: searchReached && threeSelected && pairCompared && cleanComparisonUrl && reloadRecovered && fuelCalculated && parkingCalculated && restoredFilters &&
           retainedThree && privateQuery && fuelInherited && priceInherited && loanCalculated && checkSelected && finalThree && cleanSharedList &&
           intentMeasured && gradeContext && loanMeasured && invalidSpecWarning,
-          searchReached, threeSelected, pairCompared, fuelCalculated, parkingCalculated, restoredFilters, retainedThree,
+          searchReached, threeSelected, pairCompared, cleanComparisonUrl, reloadRecovered, fuelCalculated, parkingCalculated, restoredFilters, retainedThree,
           privateQuery, fuelInherited, priceInherited, loanCalculated, checkSelected, finalThree, cleanSharedList,
           intentMeasured, gradeContext, loanMeasured, invalidSpecWarning }
       })() : null
