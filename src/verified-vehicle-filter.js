@@ -1,4 +1,5 @@
 import { availableComparisonSpecs } from './compare-selection.js'
+import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
 
 // A row represents one year/grade/drive combination backed by its own source.
 // Missing facts remain unknown; a model name or body shape never fills a gap.
@@ -12,19 +13,36 @@ export function verifiedVehicleRows(cars) {
       }))))
 }
 
+// Use the stated drivetrain, not the presence of an engine word. Series
+// hybrids also contain a gasoline engine, while a BEV has no fuel economy.
+export function powertrainCategory(value) {
+  const text = String(value || '')
+  if (/プラグインハイブリッド|PHEV|PHV/i.test(text)) return 'プラグインハイブリッド'
+  if (/BEV|電気自動車/.test(text)) return '電気自動車'
+  if (/ハイブリッド|e:HEV|e-POWER|e-BOXER|ガソリン.*モーター/i.test(text)) return 'ハイブリッド'
+  if (/ディーゼル/.test(text)) return 'ディーゼル'
+  if (/ガソリン/.test(text)) return 'ガソリン'
+  return null
+}
+
 export function filterVerifiedVehicles(rows, filters = {}) {
-  return rows.filter(({ car, spec, year }) => {
+  return rows.filter(({ car, generation, spec, year }) => {
+    if (filters.vehicleQuery) {
+      const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
+        .map(normalizeModelQuery).filter(Boolean)
+      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...(car.aliases || []), car.brand || car.maker,
+        generation?.title, generation?.code,
+        spec.grade, spec.code, spec.code?.split('-').at(-1)]
+        .filter(Boolean).map(normalizeModelQuery)
+      if (terms.some(term => term.length < 2 || !labels.some(label => label.includes(term)))) return false
+    }
     if (filters.maker && (car.brand || car.maker) !== filters.maker) return false
     if (filters.seats && spec.seats !== Number(filters.seats)) return false
     for (const key of ['length', 'width', 'height']) {
       if (filters[`${key}Max`] && !(Number.isFinite(spec[key]) && spec[key] <= Number(filters[`${key}Max`]))) return false
     }
     if (filters.drive && spec.drive !== filters.drive) return false
-    if (filters.powertrain) {
-      const powertrain = spec.powertrain || ''
-      if (filters.powertrain === 'ハイブリッド' && (!powertrain.includes('ハイブリッド') || powertrain.includes('プラグイン'))) return false
-      if (filters.powertrain !== 'ハイブリッド' && !powertrain.includes(filters.powertrain)) return false
-    }
+    if (filters.powertrain && powertrainCategory(spec.powertrain) !== filters.powertrain) return false
     if (filters.yearMin && !(year && year >= Number(filters.yearMin))) return false
     if (filters.yearMax && !(year && year <= Number(filters.yearMax))) return false
     if (filters.slidingDoors && !(spec.slidingDoors === true && spec.doorSource)) return false

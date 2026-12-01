@@ -1,12 +1,13 @@
 import { copySafely, shareSafely } from './safe-share.js'
 import './car-page.css'
 import './click-glow.js'
-import { getDiscoveryImage, getDiscoveryStyle, getSlugFromPath, relatedCars } from './discovery.js'
+import { discoveryCardVisualHtml, getDiscoveryImage, getSlugFromPath, relatedCars } from './discovery.js'
 import { trackEvent } from './analytics.js'
 import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
+import { availableComparisonSpecs } from './compare-selection.js'
 
 // vite.config.js supplies a compact, data-derived HTML fallback for
 // non-JavaScript crawlers. The interactive catalogue takes over as soon as
@@ -138,7 +139,7 @@ export function initCarPage(config) {
   detailRefs.image.loading = 'lazy'
   detailRefs.image.decoding = 'async'
   withImageFallback(detailRefs.image)
-  const engine = createDetailEngine(detailRefs, generations, defaultIndex, config.vehicleName)
+  const engine = createDetailEngine(detailRefs, generations, defaultIndex, config.vehicleName, getSlugFromPath())
   engine.render(generations[defaultIndex], defaultIndex)
   renderQuickGuide(config)
 
@@ -310,7 +311,7 @@ function renderNextDiscovery(config) {
       ${cars.map((car) => `
         <a class="discovery-card" href="/cars/${car.slug}.html">
           <span class="discovery-card-photo">
-            <img src="${getDiscoveryImage(car)}" style="${getDiscoveryStyle(car)}" alt="${car.vehicleName}" loading="lazy" decoding="async" />
+            ${discoveryCardVisualHtml(car)}
           </span>
           <span class="discovery-card-meta">
             <span class="discovery-card-maker">${car.maker}</span>
@@ -408,7 +409,16 @@ function renderHero(config) {
   // Use the same art-directed 4:3 image set as TOP/NEXT DISCOVERY so every
   // vehicle page opens with a consistent camera angle, apparent size and
   // wheel baseline. The neutral generation images below remain untouched.
-  heroImage.src = getDiscoveryImage({ ...config, slug: getSlugFromPath() })
+  const image = getDiscoveryImage({ ...config, slug: getSlugFromPath() })
+  if (image) heroImage.src = image
+  else {
+    heroImage.removeAttribute('src')
+    heroImage.hidden = true
+    const hold = document.createElement('span')
+    hold.className = 'image-missing-label is-visible'
+    hold.textContent = '画像照合中・公式写真で確認'
+    heroImage.after(hold)
+  }
   heroImage.alt = config.vehicleName
   document.getElementById('hero-eyebrow').textContent = config.eyebrow
   document.getElementById('hero-title').textContent = config.vehicleName
@@ -592,12 +602,13 @@ function renderFacelift(refs, data) {
   refs.facelistList.classList.remove('is-open')
 }
 
-function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
+function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) {
   const SLIDE_PX = 20
   const SWAP_DELAY_MS = 260
   const GROUPS = [refs.image, refs.dots, refs.callouts, refs.text, refs.quickFacts]
   let currentIndex = defaultIndex
   let detailSweepTimer
+  let swapTimer
 
   // History assets are not all the legacy 1408x668 ratio. Newer masters
   // also use 4:3 and several intermediate ratios. Keep the 13/74/13
@@ -624,7 +635,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
     })
   }
 
-  function renderQuickFacts(gen) {
+  function renderQuickFacts(gen, index) {
     refs.quickFacts.replaceChildren()
     const heading = document.createElement('strong')
     heading.textContent = '画像で見るポイント'
@@ -635,7 +646,20 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
       list.appendChild(item)
     })
     refs.quickFacts.append(heading, list)
-    refs.quickFacts.hidden = list.children.length === 0
+    const verified = availableComparisonSpecs(slug, index).filter(spec => spec.source && spec.grade && spec.code)
+    if (verified.length) {
+      const link = document.createElement('a')
+      link.setAttribute('data-generation-candidates', '')
+      link.href = `/choose-two-vehicles.html?${new URLSearchParams({
+        leftCar: slug, leftGeneration: String(index), vehicleQuery: `${vehicleName} ${gen.title}`,
+      })}`
+      link.textContent = `${gen.title}の確認済み仕様${verified.length}件から購入候補を絞る`
+      link.addEventListener('click', () => trackEvent('open_generation_candidates', {
+        vehicle: vehicleName, generation: index + 1, verified_count: verified.length,
+      }))
+      refs.quickFacts.append(link)
+    }
+    refs.quickFacts.hidden = list.children.length === 0 && !verified.length
   }
 
   function render(gen, index) {
@@ -664,7 +688,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
     refs.period.textContent = gen.period
     renderDots(refs.dots, gen.annotations)
     renderCallouts(refs.callouts, gen.annotations)
-    renderQuickFacts(gen)
+    renderQuickFacts(gen, index)
     renderFacelift(refs, gen.facelift)
   }
 
@@ -689,9 +713,13 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
     detailSweepTimer = window.setTimeout(() => refs.detail.classList.remove('is-switching'), 620)
 
     // exit: content slides toward the direction of travel while fading out
+    // Keep the previous generation's links unavailable until their labels
+    // and destinations match the newly selected timeline item.
+    window.clearTimeout(swapTimer)
+    GROUPS.forEach((el) => { el.inert = true })
     setSlideState(goingForward ? -SLIDE_PX : SLIDE_PX, 0)
 
-    window.setTimeout(() => {
+    swapTimer = window.setTimeout(() => {
       render(gen, index)
       // jump to the entry position with no transition, then animate back to rest
       GROUPS.forEach((el) => { el.style.transition = 'none' })
@@ -699,6 +727,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName) {
       void refs.image.offsetWidth
       GROUPS.forEach((el) => { el.style.transition = '' })
       setSlideState(0, 1)
+      GROUPS.forEach((el) => { el.inert = false })
     }, SWAP_DELAY_MS)
   }
 

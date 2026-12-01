@@ -22,6 +22,11 @@ export default {
     { title: '2024年12月：フロント意匠を更新', description: '丸みのあるバンパーとグリルへ変更し、安全装備も更新。フルモデルチェンジではなく同一世代の一部仕様変更です。', meta: '同一世代内の改良' },
     { title: '中古車は型式・グレード・製造時期で確認', description: 'MX81S／MX91S、G／HYBRID S／X、2WD／4WDを固定し、車台番号による販売店照会を併用します。', meta: '写真だけで断定しない' },
   ] },
+  evolutionNotes: [
+    { title: '2024年の顔', text: '2024年12月の一部仕様変更でフロントバンパーとグリルを更新。2021年型と2024年型を比べるときは用品による顔の変更を除き、登録時期と純正外装を照合します。', meta: 'フルモデルチェンジではない' },
+    { title: 'GとHYBRID系', text: 'MX81SはガソリンG、MX91Sはマイルドハイブリッド系。スライドドアは共通でも装備・燃費・購入価格が同じとは限らず、HYBRID S／Xと駆動方式を固定して比較します。', meta: '型式とグレードを先に確認' },
+    { title: '駐車時の装備', text: '2024年改良では電動パーキングブレーキとブレーキホールドを設定。全車共通と決めず、対象グレードと現車のスイッチ・装備表を確認します。', meta: '装備条件は仕様表で照合' },
+  ],
   guides: [
     { href: '/cars/spacia.html', label: 'SPACIAの歴代を見る', title: 'SPACIA 歴代・型式', description: '同じスズキのスライドドア軽を比較。', image: '/images/cars/spacia/top-card-front-right-v2.png' },
     { href: '/cars/n-one.html', label: 'N-ONEの歴代を見る', title: 'N-ONE 歴代・型式', description: '丸目デザインの世代と型式を確認。', image: '/images/cars/n-one/jg3-2020-original-ff-v1.png' },

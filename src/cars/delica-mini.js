@@ -9,8 +9,14 @@ export default {
     { generations: '初代B3系', label: '三菱 初代デリカミニ発売資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2023/20230525_1.html' },
     { generations: '初代B3系', label: '三菱 2025年Premium Limited資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250403_1.html' },
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発表資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250918_3.html' },
+    { generations: '2代目BA系', label: '三菱 2代目デリカミニ発売資料（2025年10月29日）', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20251029_3.html' },
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発売資料', url: 'https://www.mitsubishi-motors.com/file.jsp?id=234592' },
   ] },
+  evolutionNotes: [
+    { title: '初代の特別仕様と2代目', text: '2025年6月のPremium Limitedは初代B3系。2025年10月発売のBA系とは型式が異なるため、同じ2025年登録車でも顔と型式を合わせます。', meta: 'B3系／BA系' },
+    { title: 'DELIMARU Package', text: '掲載の2代目T Premium DELIMARU Packageは、Google搭載12.3インチ画面、3Dマルチアラウンドモニター、デジタルルームミラー等を含む装備条件。通常のT Premiumでも同一装備とは限りません。', meta: 'パッケージ明細を確認' },
+    { title: '4WDの選択', text: '2代目4WDでは専用のサスペンション調整を採用。ターボTか自然吸気Gかに加え、2WD／4WDと必要な走行環境を分けて比較します。', meta: '動力と駆動を固定' },
+  ],
   tagline: '2025年の特別仕様とフルモデルチェンジを取り違えない。', heroImage: '/images/cars/delica-mini/ba6a-2025-t-premium.webp', homeCardImage: '/images/cars/delica-mini/top-card-front-right-v2.png',
   generationGuide: { title: 'デリカミニは2023年初代、2025年2代目', intro: 'デリカミニは2023年に独立車名として登場し、2025年10月に2代目へフルモデルチェンジしました。掲載画像は初代T Premiumと2代目T Premium DELIMARU Packageの4WD代表。パッケージ装備を世代差に含めません。', layout: 'chronology', items: [
     { title: '2023年5月：初代B3系', description: 'G／T、Premium、2WD／4WDを設定。Tはターボを示しますが、駆動方式やPremium装備までは決まりません。', meta: 'B34A／B35A／B37A／B38A' },

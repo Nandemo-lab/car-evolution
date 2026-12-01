@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import voxy from '../src/cars/voxy.js'
 import sienta from '../src/cars/sienta.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill } from '../src/verified-vehicle-filter.js'
+import noah from '../src/cars/noah.js'
+import superOne from '../src/cars/super-one.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
 
@@ -15,11 +17,44 @@ test('filters exact grade records without filling unknown specs from the model',
   assert.ok(filterVerifiedVehicles(rows, { drive: 'E-Four' }).every(row => row.spec.drive === 'E-Four'))
 })
 
+test('Japanese car names resolve the same verified grades as the home search', () => {
+  const noahRows = verifiedVehicleRows([{ ...noah, slug: 'noah' }])
+  const filters = { vehicleQuery: 'ノア', seats: '7', yearMin: '2022' }
+  const result = filterVerifiedVehicles(noahRows, filters)
+  for (const grade of ['2022-10141632', '2022-10141633', '2022-10141635']) {
+    assert.ok(result.some(row => row.key === `noah:3:${grade}`), grade)
+  }
+  assert.ok(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー' }).some(row => row.car.slug === 'voxy'))
+  assert.ok(filterVerifiedVehicles(noahRows, { vehicleQuery: '不明な車名' }).length === 0)
+})
+
+test('a vehicle-page generation route narrows verified grades to that model and generation', () => {
+  const noahRows = verifiedVehicleRows([{ ...noah, slug: 'noah' }])
+  const matched = filterVerifiedVehicles(noahRows, { vehicleQuery: 'NOAH 80系' })
+  assert.ok(matched.length > 0)
+  assert.ok(matched.every(row => row.car.slug === 'noah' && row.index === 2))
+})
+
 test('door filter requires explicit positive evidence tied to the selected grade', () => {
   const result = filterVerifiedVehicles(rows, { slidingDoors: true })
   assert.ok(result.length > 0)
   assert.ok(result.every(row => row.spec.slidingDoors === true && row.spec.doorSource))
   assert.ok(result.length < rows.length)
+})
+
+test('powertrain filter separates pure gasoline, series hybrid, plug-in and battery EV', () => {
+  assert.equal(powertrainCategory('1.2L ガソリン'), 'ガソリン')
+  assert.equal(powertrainCategory('発電用ガソリンエンジン＋e-POWER'), 'ハイブリッド')
+  assert.equal(powertrainCategory('1.2L シリーズ式ハイブリッド'), 'ハイブリッド')
+  assert.equal(powertrainCategory('2.0L プラグインハイブリッド'), 'プラグインハイブリッド')
+  assert.equal(powertrainCategory('MCF7 電気モーター（BEV）'), '電気自動車')
+  assert.equal(powertrainCategory('1.8L 直噴ターボ'), null)
+  const electric = verifiedVehicleRows([{ ...superOne, slug: 'super-one' }])
+  assert.equal(filterVerifiedVehicles(electric, { powertrain: '電気自動車' }).length, 1)
+  assert.equal(filterVerifiedVehicles(electric, { powertrain: 'ガソリン' }).length, 0)
+  const hybrid = rows.find(row => row.spec.powertrain?.includes('ハイブリッド'))
+  assert.ok(hybrid)
+  assert.deepEqual(filterVerifiedVehicles([hybrid], { powertrain: 'ガソリン' }), [])
 })
 
 test('model questions distinguish source-backed grade fields from unknown fields', () => {

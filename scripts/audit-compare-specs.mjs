@@ -21,9 +21,10 @@ export function validateExactSpec(spec, generation, label) {
   const errors = []
   const report = message => errors.push(`${label}: ${message}`)
   if (!/^\d{4}年\d{1,2}月\s+\S/.test(spec.grade ?? '')) report('catalog month and grade missing')
-  if (!/^[A-Z0-9]+-[A-Z0-9]+$/.test(spec.code ?? '')) report('exact type code missing')
-  const bareCode = (spec.code ?? '').split('-').at(-1)
+  if (!/^[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)?$/.test(spec.code ?? '')) report('exact type code missing')
+  const bareCode = (spec.code ?? '').split('-')[1]
   if (bareCode && !generation.code?.includes(bareCode) && !generation.comparisonCodes?.includes(bareCode)) report('type code differs from generation')
+  if ((spec.code ?? '').split('-').length === 3 && !generation.code?.includes(spec.code) && !generation.comparisonCodes?.includes(spec.code)) report('grade-specific type differs from generation')
   const gradeYear = Number((spec.grade ?? '').match(/^\d{4}/)?.[0])
   if (Number.isFinite(gradeYear) && Number(generation.startYear) > gradeYear) report('grade predates generation')
   for (const [key, min, max] of [
@@ -38,7 +39,7 @@ export function validateExactSpec(spec, generation, label) {
     if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
-    if (url.protocol !== 'https:' || !/^(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   // Catalog pages identify one model and release month. A valid Toyota URL
   // for another sibling car must never certify this grade's measurements.
@@ -52,11 +53,16 @@ export function validateExactSpec(spec, generation, label) {
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
     if (spec.sourceColumn !== undefined) {
-      if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
-      const [tablePath, month] = suzukiGradeTables[slug] ?? []
-      if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')
-      const match = /^(\S.*?) \/ (2WD|4WD) \/ ([A-Z0-9-]+)$/.exec(spec.sourceColumn)
-      if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2]) report('sourceColumn grade or drive differs from stated configuration')
+      if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
+        const match = /^(AIR ガソリン|e:HEV AIR) \/ FF \/ (5BA-GT1|6AA-GT5)$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2024年6月 ') || !spec.grade.includes(match[1]) || spec.drive !== 'FF' || spec.code !== match[2]) report('Honda grade table column differs from selected grade')
+      } else {
+        if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
+        const [tablePath, month] = suzukiGradeTables[slug] ?? []
+        if (!tablePath || !spec.source.endsWith('/' + tablePath) || !spec.grade.startsWith(month + ' ')) report('Suzuki grade table model or release month differs')
+        const match = /^(\S.*?) \/ (2WD|4WD) \/ ([A-Z0-9-]+)$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.includes(match[1]) || (spec.drive === 'FF' ? '2WD' : spec.drive) !== match[2]) report('sourceColumn grade or drive differs from stated configuration')
+      }
     }
   }
   if (spec.slidingDoors !== undefined && typeof spec.slidingDoors !== 'boolean') report('slidingDoors must be boolean')

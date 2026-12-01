@@ -76,6 +76,7 @@ export const crossSegmentGuides = [
       ['装備と総額', 'カローラクロスの2025年改良ZとGR SPORT、CR-V RS5/RS6を混同せず、装備・駆動・見積総額を候補別に記録。'],
     ],
     decision: '後席を伸ばして使う必要があればCR-Vを試す。駐車や普段の取り回しを重視するならカローラクロスの対象仕様を測る。どちらも希望装備と予算を満たすか同じ書式で判断する。',
+    followUp: { title: '中古の5代目CR-Vを家族候補に戻す場合', text: '現行SUV同士の比較に2018年発売のRW系CR-Vも加えるなら、ガソリンEX/EX・Masterpieceだけが7人乗り3列を選べます。同年HYBRID EX系は5人乗り2列のみ。外寸が同じという資料を荷室の実用容量まで同じと解釈せず、3列目を起こしたままベビーカーを載せられるか実車で確認してください。', href: '/crv-rw-2018-gas-seven-vs-hybrid-five.html', source: 'https://global.honda/jp/news/2018/4180830-cr-v.html' },
     next: [{ href: '/corolla-cross-2023-vs-2025.html', text: 'カローラクロスの改良差' }, { href: '/cars/cr-v.html', text: 'CR-Vの歴代型式' }],
   },
   {
@@ -198,7 +199,7 @@ export const crossSegmentGuides = [
     title: '新型エルグランドE53とアルファード40系｜3列と荷室を選ぶ',
     description: '2026年エルグランドE53とアルファード40系を3列目使用時の荷室、駆動、後席装備で比較。公式資料の測定条件と現車の確認方法を分けます。',
     lead: '大型ミニバンは最大荷室だけを見ると、3列目を使う日の積載を誤りやすくなります。新型エルグランドE53とアルファード40系を、席を使う状態で比較します。',
-    answer: '日産のE53は2026年7月の新型。公式FAQは3列目を最前端／最後端にしたときの荷室奥行きを別条件で案内します。アルファード40系は2023年発売車と後年のPHEV追加車を混ぜず、7人／6人仕様を先に分けます。',
+    answer: '日産のE53は2026年7月の新型。公式FAQは3列目を最前端／最後端にしたときの荷室奥行きを別条件で案内します。中古E52の2014年改良で追加された3列目の前方240mmスライドとも別条件です。アルファード40系は2023年発売車と後年のPHEV追加車を混ぜず、7人／6人仕様を先に分けます。',
     cars: [
       { slug: 'elgrand', generation: 3, label: 'エルグランド E53', source: 'https://faq2.nissan.co.jp/faq/show/82671', fact: '3列目を使う位置で変わる奥行きと、跳ね上げ時の条件を確認。' },
       { slug: 'alphard', generation: 3, label: 'アルファード 40系', source: 'https://global.toyota/jp/newsroom/toyota/39287263.html', fact: '2023年発売時のZ／Executive Loungeと後席装備を確認。' },
@@ -209,7 +210,7 @@ export const crossSegmentGuides = [
       ['駐車場とゲート', '大型車を現地の駐車枠へ入れ、ミラー・ドア・バックドアの余白と重量制限を確認。車体寸法の差だけでは駐車可能性を保証しない。'],
     ],
     decision: '3列目を使った積載が重要なら両車に同じ荷物を持ち込む。後席の装備を優先するなら型式・グレード・年次・駆動方式を固定し、納期と支払総額まで含む見積もりを並べる。',
-    next: [{ href: '/alphard-40-z-vs-executive-lounge.html', text: 'アルファード40系のグレード差' }, { href: '/alphard-40-hev-vs-phev-seats.html', text: '40系HEV／PHEVの定員差' }],
+    next: [{ href: '/elgrand-e52-2010-vs-2014-third-row-face.html', text: '中古E52の2014年改良と3列目' }, { href: '/alphard-40-z-vs-executive-lounge.html', text: 'アルファード40系のグレード差' }, { href: '/alphard-40-hev-vs-phev-seats.html', text: '40系HEV／PHEVの定員差' }],
   },
   {
     slug: 'rav4-60-crv-rs-2026-suv-choice',
@@ -361,6 +362,7 @@ export const crossSegmentGuides = [
       ['長距離の荷物を積む', '3〜4人分の鞄を積み、後方視界とゲートの余白を確認。荷室最大時と後席使用時を同じ値として比較しない。'],
     ],
     decision: '後席を細かく調整したいならCR-V RSの対象仕様を試乗する。AWDと動力の組み合わせを先に決めたいならフォレスターSLでS:HEV／ターボを分けて試す。保険・税・支払総額は車両ごとに見積もる。',
+    followUp: { title: '長距離で7人乗るなら5代目の設定を確認', text: '2018年のCR-V RW系で7人乗りを選べるのは1.5LターボガソリンのEX系です。ハイブリッドのHYBRID EX系は5人のみ。人数で条件を固定したうえで、3列目の座り心地、荷物とシートベルトの状態を現車で確認し、走行距離に合わせた燃料費と購入額を比べます。2026年のRS系の写真を2018年車の証明にはしません。', href: '/crv-rw-2018-gas-seven-vs-hybrid-five.html', source: 'https://global.honda/jp/news/2018/4180830-cr-v.html' },
     next: [{ href: '/cars/cr-v.html', text: 'CR-Vの国内6世代' }, { href: '/cars/forester.html', text: 'フォレスターの歴代' }],
   },
   {

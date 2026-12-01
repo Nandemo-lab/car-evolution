@@ -1,5 +1,18 @@
 import { phase4CatalogSpecs } from './phase4-catalog-specs.js'
 import { phase5CatalogSpecs } from './phase5-catalog-specs.js'
+import { phase6CatalogSpecs } from './phase6-catalog-specs.js'
+import { phase7CatalogSpecs } from './phase7-catalog-specs.js'
+import { phase8CatalogSpecs } from './phase8-catalog-specs.js'
+import { phase9CatalogSpecs } from './phase9-catalog-specs.js'
+import { phase9MoreCatalogSpecs } from './phase9-more-catalog-specs.js'
+import { phase9ThirdCatalogSpecs } from './phase9-third-catalog-specs.js'
+import { phase9FourthCatalogSpecs } from './phase9-fourth-catalog-specs.js'
+import { phase9FifthCatalogSpecs } from './phase9-fifth-catalog-specs.js'
+import { phase9SixthCatalogSpecs } from './phase9-sixth-catalog-specs.js'
+import { phase10CatalogSpecs } from './phase10-catalog-specs.js'
+import { phase10MoreCatalogSpecs } from './phase10-more-catalog-specs.js'
+import { phase10HeritageCatalogSpecs } from './phase10-heritage-catalog-specs.js'
+import { phase10ContinuationCatalogSpecs } from './phase10-continuation-catalog-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
@@ -107,7 +120,7 @@ export const additionalExactSpecs = {
     { id: '2011-hybrid-x-4wd', grade: '2011年11月 ハイブリッド X 4WD・7人乗り', code: 'DAA-ATH20W', length: 4870, width: 1830, height: 1905, wheelbase: 2950, seats: 7, weight: 2080, drive: '4WD', powertrain: '2.4L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/201111/10072135/' },
   ],
   'rav4:0': [
-    { id: '2019-gas-g-4wd', grade: '2019年4月 G ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, seats: 5, weight: 1590, drive: '4WD', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120926/' },
+    { id: '2019-gas-g-4wd', grade: '2019年4月 G ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4600, width: 1855, height: 1685, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1590, drive: '4WD', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'WLTC', kmPerL: 15.2 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120926/' },
     { id: '2019-adventure-4wd', grade: '2019年4月 Adventure ガソリン 4WD・5人乗り', code: '6BA-MXAA54', length: 4610, width: 1865, height: 1690, wheelbase: 2690, seats: 5, weight: 1630, drive: '4WD', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120921/' },
     { id: '2020-phv-gz-4wd', grade: '2020年6月 PHV G Z 4WD・5人乗り', code: '6LA-AXAP54', length: 4600, width: 1855, height: 1690, wheelbase: 2690, turningRadius: 5.5, seats: 5, weight: 1900, drive: '4WD', powertrain: '2.5L プラグインハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4_PHV/202006/10129964/' },
   ],
@@ -379,6 +392,19 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase3HistoricalSpecs[key] ?? []),
     ...(phase4CatalogSpecs[key] ?? []),
     ...(phase5CatalogSpecs[key] ?? []),
+    ...(phase6CatalogSpecs[key] ?? []),
+    ...(phase7CatalogSpecs[key] ?? []),
+    ...(phase8CatalogSpecs[key] ?? []),
+    ...(phase9CatalogSpecs[key] ?? []),
+    ...(phase9MoreCatalogSpecs[key] ?? []),
+    ...(phase9ThirdCatalogSpecs[key] ?? []),
+    ...(phase9FourthCatalogSpecs[key] ?? []),
+    ...(phase9FifthCatalogSpecs[key] ?? []),
+    ...(phase9SixthCatalogSpecs[key] ?? []),
+    ...(phase10CatalogSpecs[key] ?? []),
+    ...(phase10MoreCatalogSpecs[key] ?? []),
+    ...(phase10HeritageCatalogSpecs[key] ?? []),
+    ...(phase10ContinuationCatalogSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
   ]
 }
@@ -418,7 +444,7 @@ export function comparisonQuery(left, right) {
 /** Only exact catalog grade records may appear in the seating filter. */
 export function verifiedSeatCandidates(cars, seats) {
   const count = Number(seats)
-  if (![5, 7, 8].includes(count)) return []
+  if (![5, 6, 7, 8].includes(count)) return []
   return cars.flatMap(car => car.generations.flatMap((generation, index) => {
     return availableComparisonSpecs(car.slug, index)
       .filter(spec => spec.seats === count)
@@ -428,8 +454,11 @@ export function verifiedSeatCandidates(cars, seats) {
 
 export function compareSelection(left, right) {
   if (!left?.car || !right?.car || !left.generation || !right.generation) return null
-  if (left.car.slug === right.car.slug && left.generation === right.generation &&
-      (!left.specId || left.specId === right.specId)) return null
+  if (left.car.slug === right.car.slug && left.generation === right.generation) {
+    const index = left.index ?? left.car.generations.indexOf(left.generation)
+    const defaultId = availableComparisonSpecs(left.car.slug, index)[0]?.id
+    if ((left.specId || defaultId) === (right.specId || defaultId)) return null
+  }
   return [left, right].map(({ car, generation, index, specId }) => ({
     name: car.vehicleName, slug: car.slug, era: generation.era, title: generation.title,
     code: generation.code, period: generation.period, image: generation.image,

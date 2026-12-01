@@ -6,9 +6,9 @@ import { practicalGuides } from '../src/data/practical-guides.js'
 import { practicalVerification } from '../src/data/practical-verification.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
-test('seven distinct seat and drive decisions retain two exact official rows', async () => {
-  assert.equal(seatDriveDecisions.length, 7)
-  assert.equal(new Set(seatDriveDecisions.map(item => item.slug)).size, 7)
+test('distinct seat and drive decisions retain two exact official rows', async () => {
+  assert.ok(seatDriveDecisions.length >= 12)
+  assert.equal(new Set(seatDriveDecisions.map(item => item.slug)).size, seatDriveDecisions.length)
   for (const guide of seatDriveDecisions) {
     const specs = availableComparisonSpecs(guide.car, guide.generation)
     const [left, right] = [guide.left, guide.right].map(id => specs.find(spec => spec.id === id))
@@ -20,13 +20,14 @@ test('seven distinct seat and drive decisions retain two exact official rows', a
       assert.ok(html.includes(`${spec.weight} kg`) && html.includes(`${spec.seats}人`), guide.slug)
     }
     assert.ok(html.includes(`leftGrade=${left.id}`) && html.includes(`rightGrade=${right.id}`), guide.slug)
-    assert.ok(html.includes('証明しません') && html.includes('保証しません'), guide.slug)
-    await access(new URL(`../public${guide.image}`, import.meta.url))
+    assert.ok((html.includes('証明しません') || html.includes('外観照合で不一致')) && html.includes('保証しません'), guide.slug)
+    if (guide.image) await access(new URL(`../public${guide.image}`, import.meta.url))
+    else assert.ok(html.includes('掲載を停止しました') && html.includes(left.source), guide.slug)
   }
 })
 
 test('every existing practical guide has a scenario-specific additional check', async () => {
-  assert.equal(practicalGuides.length, 25)
+  assert.ok(practicalGuides.length >= 27)
   assert.deepEqual(new Set(Object.keys(practicalVerification)), new Set(practicalGuides.map(item => item.slug)))
   for (const guide of practicalGuides) {
     const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')

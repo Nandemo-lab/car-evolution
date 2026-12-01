@@ -26,7 +26,7 @@ test('22 separate Suzuki grade columns have an exact model, drive and WLTC value
   })
   assert.equal(rows.length, 22)
   assert.equal(new Set(rows.map(({ slug, spec }) => `${slug}:${spec.sourceColumn}`)).size, 22)
-  assert.equal(verifiedVehicleRows(cars).length, 522)
+  assert.equal(verifiedVehicleRows(cars).length, 609)
   assert.deepEqual(rows.reduce((counts, { slug }) => ({ ...counts, [slug]: (counts[slug] || 0) + 1 }), {}),
     { 'wagon-r-smile': 4, hustler: 8, spacia: 4, solio: 6 })
   for (const { spec } of rows) {

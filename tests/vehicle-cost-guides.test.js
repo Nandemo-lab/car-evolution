@@ -7,8 +7,8 @@ import { comparableFuelEconomy } from '../src/compare-selection.js'
 import { renderVehicleCostGuide } from '../src/cost-guide-html.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 
-test('six distinct cost questions retain year/grade/drive and their two manufacturer sources', async () => {
-  assert.equal(vehicleCostGuides.length, 6)
+test('distinct cost questions retain year/grade/drive and their two manufacturer sources', async () => {
+  assert.ok(vehicleCostGuides.length >= 7)
   assert.equal(new Set(vehicleCostGuides.map(guide => guide.slug)).size, vehicleCostGuides.length)
   assert.equal(new Set(vehicleCostGuides.map(guide => `${guide.car}:${guide.left}:${guide.right}`)).size, vehicleCostGuides.length)
   for (const guide of vehicleCostGuides) {
@@ -23,11 +23,26 @@ test('six distinct cost questions retain year/grade/drive and their two manufact
     const actual = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
     assert.equal(actual, expected, `${guide.slug} must be regenerated when source specs or prose change`)
     assert.ok(actual.includes(`leftGrade=${encodeURIComponent(a.id)}`) && actual.includes(`rightGrade=${encodeURIComponent(b.id)}`), guide.slug)
+    assert.ok(guide.purchaseTest.includes('仮定') && guide.purchaseTest.length > 100, guide.slug)
+    assert.ok(actual.includes('見積書で判断が変わる例') && actual.includes(guide.purchaseTest), guide.slug)
   }
 })
 
+test('fuel decision examples keep the calculated difference separate from purchase assumptions', () => {
+  const expected = {
+    'raize-2021-g-hybrid-gas-purchase-cost': '約25694円',
+    'noah-90-hybrid-ff-efour-fuel-cost': '約4031円',
+    'rav4-50-x-gas-hybrid-fuel-cost': '約42233円',
+    'roomy-2016-g-turbo-fuel-cost': '約7100円',
+    'prius-60-z-g-fuel-cost': '差はゼロ',
+    'corolla-cross-2021-s-hybrid-gas-fuel-cost': '約53171円',
+    'yaris-2020-g-10-15-fuel-cost': '約4248円',
+  }
+  for (const guide of vehicleCostGuides) assert.ok(guide.purchaseTest.includes(expected[guide.slug]), guide.slug)
+})
+
 test('guide generation refuses a missing or mixed-cycle grade rather than silently publishing a number', async () => {
-  const guide = vehicleCostGuides[0]
+  const guide = vehicleCostGuides.find(item => item.slug === 'noah-90-hybrid-ff-efour-fuel-cost')
   const car = (await import('../src/cars/noah.js')).default
   const current = availableComparisonSpecs('noah', 3).find(row => row.id === guide.left)
   const past = availableComparisonSpecs('noah', 2).find(row => row.id === '2014-10090269')

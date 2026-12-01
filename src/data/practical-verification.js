@@ -1,6 +1,8 @@
 // A second, scenario-specific check on each existing family guide. Keep these
 // as observable actions rather than implying that an exterior image proves fit.
 export const practicalVerification = {
+  'parking-ramp-ground-clearance-hybrid': '空車の最低地上高は坂の始まりと終わりでバンパーや車底が接触しない保証ではありません。管理者に現地確認を許された安全な条件で販売店と試し、車両に接触跡がある中古車は整備記録と修理見積もりも確認してください。',
+  'compact-minivan-turning-radius-narrow-road': '最小回転半径の数値が小さい側でも、現地の出入口で無理なく安全に曲がれるかを販売店と確認します。公表の半径にはドア開閉や人の立ち位置を加味せず、道路幅や車庫の入庫許可を計算だけで断定しないでください。',
   'two-child-seats-family-car': '二台を装着した後に、後席に座る大人がベルトを自分で締められるか確認します。子どもが成長してシートの型が変わる時期も想定し、候補車と使用する拘束装置の適合表を年式ごとに保存してください。',
   'eight-passenger-minivan-seat-plan': '乗る人を実際に8席へ割り当て、3列目の人が乗降するときに2列目のチャイルドシートを外す必要がないか確かめます。8人乗車時の荷物を通路や足元へ押し込む前提で購入判断をしないでください。',
   'third-row-everyday-or-occasional': '3列目を毎日使うなら、雨の日に一人でシートを展開し乗員を案内する所要時間を試します。年数回だけなら、3列目を格納した普段の荷室と駐車場への収まりを先に比べます。',
@@ -26,4 +28,6 @@ export const practicalVerification = {
   'four-adults-kei-roadtrip-cargo': '大人4人の席を固定したまま、人数分の旅行鞄をどこに置けるか現車で試します。後席を倒した最大荷室を定員4人で使える荷室と混同せず、総重量や積載物の固定も確認してください。',
   'twins-double-stroller-family-car': '折り畳み後のベビーカーが荷室入口を通るか、車内で向きを変えずに入るかを別々に確かめます。二人分のベルト装着と大人の後席への到達を妨げない配置だけを候補に残してください。',
   'folded-wheelchair-cargo-family': '持ち上げる人が安全に立てる後方空間と、車いすを固定してから本人の座席へ移る経路を現車で確かめます。福祉仕様車のスロープ操作が必要な場合は別の車両仕様と専門窓口で評価してください。',
+  'rear-facing-child-seat-front-seat-space': 'シートの許された角度を守ったまま前席を普段の位置へ戻し、運転者のペダル操作と同乗者の姿勢を確認します。座席を無理に動かさないと乗れない場合は別の装着位置または車両を検討し、製品メーカーへ適合を再確認してください。',
+  'two-car-child-seat-transfer-check': '週末にシートを家族車へ移した翌朝、平日の送迎担当者が別の車で子どもを乗せる予定がないか確認します。正しい再装着がいつも実行できる時間と製品適合の両方を満たす運用だけを残します。',
 }

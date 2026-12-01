@@ -11,6 +11,7 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
     !/^https:\/\/(?:toyota\.jp|global\.toyota)\//.test(right.source)) throw new Error(`${guide.slug}: exact manufacturer rows required`)
   const commonEconomy = comparableFuelEconomy(left, right)
   if (!commonEconomy) throw new Error(`${guide.slug}: same-cycle official economy required`)
+  if (!guide.worked || !guide.worked.includes('仮定')) throw new Error(`${guide.slug}: worked buyer example and assumption required`)
   const params = new URLSearchParams({ left: `${guide.left[0]}:${guide.left[1]}`, leftGrade: left.id,
     right: `${guide.right[0]}:${guide.right[1]}`, rightGrade: right.id,
     candidates: `${specKey(guide.left)},${specKey(guide.right)}` })
@@ -28,12 +29,13 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${esc(guide.slug)}"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a> <a href="/choose-two-vehicles.html">車種・世代を比較</a></nav>
 <header class="guide-hero"><h1>${esc(guide.title)}</h1><p>${esc(guide.lead)}</p></header>
 <section class="guide-answer"><h2>判断の要点</h2><p>${esc(guide.answer)}</p></section>
-<section><h2>この例で固定する車両仕様</h2><figure class="guide-visual"><img src="${esc(guide.image)}" width="1600" height="900" loading="lazy" decoding="async" alt="${esc(leftCar.vehicleName)}を題材にした既存の比較用制作画像。対象グレードの実車仕様の証明ではない"><figcaption>既存の比較用制作画像です。対象年次・グレード、装備、外寸比や個体状態の証明ではありません。下の諸元は各行のメーカー資料で確認します。</figcaption></figure><div class="table-scroll"><table><thead><tr><th scope="col">確認する項目</th><th scope="col">${esc(carName(leftCar, left))}</th><th scope="col">${esc(carName(rightCar, right))}</th></tr></thead><tbody>
+<section><h2>この例で固定する車両仕様</h2>${guide.image ? `<figure class="guide-visual"><img src="${esc(guide.image)}" width="1600" height="900" loading="lazy" decoding="async" alt="${esc(leftCar.vehicleName)}を題材にした既存の比較用制作画像。対象グレードの実車仕様の証明ではない"><figcaption>既存の比較用制作画像です。対象年次・グレード、装備、外寸比や個体状態の証明ではありません。下の諸元は各行のメーカー資料で確認します。</figcaption></figure>` : '<p>制作画像は公式カタログとの外観照合で不一致が確認されたため掲載を停止しました。対象車の外観はメーカー資料と現車で確認してください。</p>'}<div class="table-scroll"><table><thead><tr><th scope="col">確認する項目</th><th scope="col">${esc(carName(leftCar, left))}</th><th scope="col">${esc(carName(rightCar, right))}</th></tr></thead><tbody>
 ${rows.map(([label, a, b]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n')}
 </tbody></table></div><p>同じ車名でも年次、グレード、駆動方式、定員が異なる仕様へ数値を転用しません。<a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元</a> ／ <a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元</a>。燃費は${esc(commonEconomy.cycle)}の試験値であり、実費ではありません。</p></section>
 <section><h2>${esc(guide.methodTitle)}</h2><p>${esc(guide.method)}</p></section>
 <section><h2>${esc(guide.scenarioTitle)}</h2><p>${esc(guide.scenario)}</p></section>
 <section><h2>${esc(guide.checkTitle)}</h2><p>${esc(guide.check)}</p></section>
+<section><h2>見積りを自分の条件へ置き換える例</h2><p>${esc(guide.worked)}</p><p>ここで示す購入額、税・保険、金利、売却額はメーカー公表値ではありません。実際の見積書と契約条件に置き換え、候補の装備と現車状態を確認してください。</p></section>
 <section><h2>同じ仕様を選んで3・5・10年を試算</h2><p>${esc(guide.decision)}</p><div class="guide-actions"><a href="${esc(comparison)}">この2仕様の総費用を比較</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(specKey(guide.left))}">見積差額とローン返済</a><a href="/parking-clearance.html?spec=${encodeURIComponent(specKey(guide.left))}">駐車枠との差</a><a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(specKey(guide.left))}">現車チェック</a></div><p>価格、税金、保険、整備、頭金、固定年利、売却額はメーカー諸元ではありません。利用者の見積値を全候補・各期間に入力します。未入力額は0円と推定せず、計算結果を表示しません。購入総額は借入元金と重複計上しません。ローンは保有期間と同じ36・60・120か月、全期間固定金利・元利均等の仮定です。手数料、駐車場代、電気代、将来の実燃費は含みません。</p></section>
 <section><h2>関連する判断と公式資料</h2><p><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a> ／ <a href="/cars/${esc(guide.left[0])}.html">${esc(leftCar.vehicleName)}の世代</a> ／ <a href="/cars/${esc(guide.right[0])}.html">${esc(rightCar.vehicleName)}の世代</a></p><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のメーカー個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のメーカー個別諸元</a></li></ul><p>掲載した方法は購入判断のための編集上の提案です。実際の見積額、契約条件、売却額や運用費を保証しません。</p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>

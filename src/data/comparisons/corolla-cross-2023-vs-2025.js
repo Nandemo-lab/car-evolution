@@ -9,13 +9,13 @@ export default {
     title: '2025年型は、同色グリルと刷新したランプ・バンパーが目印。',
     text: '世代交代ではありません。2023年型と2025年型はともにZVG13の1.8Lハイブリッド・2WDですが、2025年はフロント意匠、Zの18インチホイール、快適・安全装備を更新しました。',
   },
-  imageNote: '画像は2023年10月改良後と2025年5月改良後のハイブリッドZ・2WD代表。色調は比較用にそろえています。掲載画像はCarVista制作で、実車写真・Toyota公式画像ではありません。GR SPORTや特別仕様車を示す画像ではありません。',
+  imageNote: '2023年型の制作画像はトヨタの同年公式カタログとの外観照合で前面意匠が異なったため掲載を停止しました。2025年型の画像も実車写真ではなく、細部を保証しません。外観はリンク先のメーカー資料と現車で照合してください。',
   cars: [
     {
       id: 'corolla-cross-2023', short: '2023年仕様', name: 'HYBRID Z', label: '2023 · 6AA-ZVG13 · 2WD',
-      image: '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg',
-      alt: '2023年改良カローラクロス ハイブリッドZ 2WDの比較用制作画像',
-      text: 'パワートレーン刷新後、外観大幅改良前のZ。大きな黒い下部グリルと従来型ランプがフロントの手がかりです。',
+      image: '',
+      alt: '2023年型の制作画像は外観不一致のため掲載停止',
+      text: 'パワートレーン刷新後、外観大幅改良前のZ。2023年10月発行のトヨタ公式カタログにある同グレード写真で黒いフロントグリルと灯火を確認してください。',
       presentation: { scale: 1, x: 0, y: 2 },
     },
     {
@@ -52,6 +52,7 @@ export default {
   ],
   sources: [
     { label: 'Toyota 2023年カローラ クロス一部改良', href: 'https://global.toyota/jp/newsroom/toyota/39926142.html' },
+    { label: 'Toyota 2023年10月版カローラ クロス公式カタログ（PDF）', href: 'https://toyota.jp/pages/contents/carlineup/archive/corollacross/2023-10/pdf/corollacross_main_s_202310_202502.pdf' },
     { label: 'Toyota 2025年カローラ クロス一部改良', href: 'https://global.toyota/jp/newsroom/toyota/42821873.html' },
     { label: 'Toyota カローラ クロス公式中古車カタログ', href: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/' },
     { label: 'Toyota認定中古車 2025年5月 ハイブリッドZ・2WD車両情報', href: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158206/' },

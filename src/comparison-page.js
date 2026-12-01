@@ -62,8 +62,8 @@ const pages = {
       NOAH: '端正で安定感のある、水平基調の表情。',
     },
     related: [
-      { href: '/compare-noah-serena-stepwgn.html', label: 'NOAH・SERENA・STEP WGNの違い', description: 'Mクラスミニバン3台の個性を並べて見る。', image: '/images/top-cards/noah.webp' },
-      { href: '/cars/voxy.html', label: 'VOXYの歴代・見分け方', description: '世代ごとの違いと型式を本体ページで確認する。', image: '/images/top-cards/voxy.webp' },
+      { href: '/compare-noah-serena-stepwgn.html', label: 'NOAH・SERENA・STEP WGNの違い', description: 'Mクラスミニバン3台の個性を並べて見る。', image: null },
+      { href: '/cars/voxy.html', label: 'VOXYの歴代・見分け方', description: '世代ごとの違いと型式を本体ページで確認する。', image: null },
     ],
   },
   'freed-sienta': {
@@ -357,7 +357,7 @@ document.querySelector('.comparison-more').insertAdjacentHTML('beforebegin', veh
 
 if (page.related) {
   document.querySelector('.comparison-more').insertAdjacentHTML('beforebegin', `
-    <section class="comparison-next" aria-label="次に見比べる"><p class="comparison-eyebrow">KEEP EXPLORING</p><h2>次に見比べる</h2><div class="comparison-next-grid">${page.related.map((item, index) => `<a class="comparison-next-card" href="${item.href}" data-related-link><img src="${item.image || page.images?.[page.cars[index % page.cars.length]?.vehicleName]?.standard || page.cars[index % page.cars.length]?.generations.at(-1)?.image}" alt="" loading="lazy" decoding="async" /><span><strong>${item.label}</strong><small>${item.description}</small><b>見る →</b></span></a>`).join('')}</div></section>`)
+    <section class="comparison-next" aria-label="次に見比べる"><p class="comparison-eyebrow">KEEP EXPLORING</p><h2>次に見比べる</h2><div class="comparison-next-grid">${page.related.map((item, index) => `<a class="comparison-next-card" href="${item.href}" data-related-link>${item.image === null ? '<span class="comparison-next-image-hold" aria-hidden="true">比較ガイド</span>' : `<img src="${item.image || page.images?.[page.cars[index % page.cars.length]?.vehicleName]?.standard || page.cars[index % page.cars.length]?.generations.at(-1)?.image}" alt="" loading="lazy" decoding="async" />`}<span><strong>${item.label}</strong><small>${item.description}</small><b>見る →</b></span></a>`).join('')}</div></section>`)
 }
 
 

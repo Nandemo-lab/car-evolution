@@ -209,7 +209,7 @@ const COMPARISON_PAGES = {
     name: 'PRIUS 50系 前期・後期の違い',
     title: 'PRIUS 50系 前期・後期の違い・見分け方 | CarVista',
     description: 'トヨタ PRIUS 50系の前期・後期を同一条件の画像で比較。2018年12月のマイナーチェンジで変わったヘッドランプ、グリル、バンパーと中古車の見分け方を解説します。',
-    image: '/images/cars/prius/gen4-2018-zvw51-post-facelift.png',
+    image: '/images/top-cards/prius.webp',
     models: [{ name: 'トヨタ PRIUS 50系', url: '/cars/prius.html' }],
   },
   'stepwgn-rp-zenki-kouki.html': {
@@ -613,6 +613,47 @@ const EDITORIAL_GUIDES = {
     image: guide.heroImage,
     models: guide.cars.map(item => ({ name: item.label, url: `/cars/${item.slug}.html` })),
   }])),
+  'crv-rw-2018-gas-seven-vs-hybrid-five.html': {
+    name: '2018年CR-V RW系の7人ガソリンと5人ハイブリッド',
+    title: `2018年CR-V RW系の7人ガソリンと5人ハイブリッド | ${SITE_NAME}`,
+    description: '国内2018年発売の5代目CR-Vで、7人乗りはガソリンEX系、ハイブリッドは5人乗り。3列目と荷室を現車で確認。',
+    image: '', models: [{ name: 'CR-Vの歴代', url: '/cars/cr-v.html' }],
+  },
+  'cx5-ke-2012-vs-2015-front-face.html': {
+    name: '初代CX-5 KEの2012年と2015年の外観', title: `初代CX-5 KEの前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2015年1月改良のグレーの水平フィングリルとLED前後灯火を公式発売資料で照合。2012年車との見分け方と装備の確認順。',
+    image: '', models: [{ name: 'CX-5歴代', url: '/cars/cx-5.html' }],
+  },
+  'forester-sj-2012-vs-2015-face.html': {
+    name: 'フォレスターSJ前期と2015年改良の外観', title: `フォレスターSJ前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2015年11月のSJ系大幅改良。前後灯火とグリル、NA用バンパーのグレード例外を公式資料で照合。',
+    image: '', models: [{ name: 'フォレスター歴代', url: '/cars/forester.html' }],
+  },
+  'legacy-bp-2003-vs-2006-face.html': {
+    name: 'レガシィBPの2003年と2006年改良の外観', title: `レガシィBP前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2006年5月改良の灯火、グリル、後部意匠を公式資料で確認。BPと次代BRの境界を混同せず中古車の年次を特定。',
+    image: '', models: [{ name: 'レガシィ歴代', url: '/cars/legacy.html' }],
+  },
+  'kicks-p15-2022-2wd-four-cargo-fuel.html': {
+    name: '2022年キックスP15 XとX FOURの荷室・燃料費', title: `2022年キックスP15の2WDと4WD｜荷室と維持費 | ${SITE_NAME}`,
+    description: '2022年7月改良のX・X FOUR。日産公式の荷室423L・276L、WLTC 23.0・19.2km/Lと発売時価格を同条件で比較。',
+    image: '', models: [{ name: 'キックス歴代', url: '/cars/kicks.html' }],
+  },
+  'delica-d5-2019-p-vs-g-power-equipment.html': {
+    name: '2019年デリカD:5 PとG-Power Package', title: `2019年デリカD:5 PとG-Power Packageの違い | ${SITE_NAME}`,
+    description: '2019年2月発売と11月改良を分けて、P標準・G-Power Packageオプションの後側方警戒と電動ステップを確認。',
+    image: '', models: [{ name: 'デリカD:5歴代', url: '/cars/delica-d5.html' }],
+  },
+  'levorg-vm-2014-16gt-vs-20gt-cost.html': {
+    name: '2014年レヴォーグVM 1.6GTと2.0GT', title: `レヴォーグVM 2014年1.6GTと2.0GT｜燃費・費用 | ${SITE_NAME}`,
+    description: '2014年発売時のEyeSightグレードを固定。1.6/2.0直噴ターボ、JC08燃費の例外、燃料種と新車価格差を比較。',
+    image: '', models: [{ name: 'レヴォーグ歴代', url: '/cars/levorg.html' }],
+  },
+  'n-one-jg1-2015-lowdown-vs-standard.html': {
+    name: '2015年初代N-ONE LOWDOWNと標準車', title: `初代N-ONEのLOWDOWNと標準車｜2015年の全高 | ${SITE_NAME}`,
+    description: 'Honda2015年7月のLOWDOWN全高1545mmと通常車を駐車場条件で比較。GとPremium Tourerの価格・FF条件を固定。',
+    image: '', models: [{ name: 'N-ONE歴代', url: '/cars/n-one.html' }],
+  },
   ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,
@@ -934,7 +975,7 @@ const EDITORIAL_GUIDES = {
     name: 'ノア70系の中古車確認',
     title: `ノア70系中古車｜80系との違いと座席・維持費 | ${SITE_NAME}`,
     description: 'トヨタ2007年・2014年発売資料を基に、ノア70系の型式、Siと標準車、座席、整備記録と支払総額を80系と比較。',
-    image: '/images/cars/noah/gen2-2007.webp',
+    image: null,
     models: [{ name: 'ノア70系の現車確認', url: '/noah-70-used-check.html' }],
   },
   'voxy-80-used-check.html': {
@@ -1067,7 +1108,7 @@ const EDITORIAL_GUIDES = {
     name: 'ノア60系・70系の違い',
     title: `ノア60系と70系の違い｜型式・年式・中古車の確認順 | ${SITE_NAME}`,
     description: 'ノア初代60系と2代目70系を公式資料と既存画像で比較。AZRとZRRの型式、2004年・2010年の改良、中古車購入時の確認順を解説。',
-    image: '/images/cars/noah/gen2-2007-unified.webp',
+    image: null,
     models: [
       { name: 'トヨタ ノア60系', url: '/noah-60-vs-70.html#noah60' },
       { name: 'トヨタ ノア70系', url: '/noah-60-vs-70.html#noah70' },
