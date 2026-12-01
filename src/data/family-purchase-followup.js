@@ -28,8 +28,8 @@ export const familyPurchaseFollowup = {
   },
   'legacy-bp5-levorg-vn-wagon-replacement': {
     heading: '長年のワゴン利用から移す荷物を実測する',
-    body: 'BP5の荷室でいつも積む長尺物を測り、レヴォーグVNの後席を使う状態でも載るか現車で試します。車庫の高さとバックゲートの後方余裕を確認し、BP5の修理予定、VNの購入諸費用と保証を同じ保有年数で比べてください。画像のワゴンらしさだけで荷室寸法は確定しません。',
-    href: '/used-car-estimate-repair-warranty-total.html', label: '修理費と買い替え総額へ',
+    body: 'BP5の荷室でいつも積む長尺物を測り、レヴォーグVNの後席を使う状態でも載るか現車で試します。2009年型BRワゴンを中間の中古候補に含めるなら、2.5iのCVTと2.5GTの5AT・6MTを同じ駆動仕様として扱わず、後席と荷室を実車で確認します。車庫の高さとバックゲートの後方余裕、BP5の修理予定、購入諸費用と保証を同じ保有年数で比べてください。',
+    href: '/legacy-bp-2003-vs-br-2009-wagon.html', label: 'BPとBRの発売時条件へ',
   },
   'sienta-10-model-codes': {
     heading: '型式の次に5人・7人と駆動を確認',
