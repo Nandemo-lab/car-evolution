@@ -11,6 +11,12 @@ import { visualChangeGuides } from './data/visual-change-guides.js'
 // entry point from the model catalogue. Keep this list explicit: a newly
 // drafted guide should not become public just because it was added to data.
 const featured = new Set([
+  'move-la150-2021-x-turbo-vs-custom-rs-turning-used',
+  'delica-d5-2025-vs-2026-width-side-step-parking',
+  'elgrand-e52-2018-vs-2020-250-highwaystar-garage',
+  'vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct',
+  'none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost',
+  'voxy-70-2011-kirameki2-vs-2013-kiramekiz-used',
   'noah-70-2012-x-g-edition-power-door-ff-4wd',
   'stepwgn-rp3-2020-modulox-seven-eight-seat-used',
   'jimny-nomade-2025-vs-2026-acc-mt-at-used',

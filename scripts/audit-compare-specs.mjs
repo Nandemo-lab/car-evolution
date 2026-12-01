@@ -52,6 +52,11 @@ export function validateExactSpec(spec, generation, label) {
       const month = (spec.grade ?? '').match(/^(\d{4})年(\d{1,2})月/)
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
+    if (slug === 'prius' && spec.id === 'representative' && spec.source === 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/199712/1003891/' &&
+        (spec.code !== 'HK-NHW10' || !spec.grade.startsWith('1997年12月 ') ||
+          spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== 28.0)) {
+      report('Toyota PRIUS 1997 launch 10・15 fuel economy differs from grade catalog')
+    }
     // Additional manufacturer PDFs retain their actual table-column identity
     // separately from the older sourceColumn matrices below. Check the
     // identity and preserve it for duplicate-source detection in the full audit.
@@ -136,6 +141,16 @@ export function validateExactSpec(spec, generation, label) {
             spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 24.4 ||
             spec.releaseSource !== 'https://global.honda/jp/news/2020/4200529-insight.html') {
           report('Honda INSIGHT 2020 EX BLACK STYLE tire and economy column differs')
+        }
+      } else if (slug === 'insight' && spec.id === 'honda-200410-insight-5mt-ff') {
+        if (spec.source !== 'https://www.honda.co.jp/auto-archive/insight/2006/grade-data/index.html' ||
+            spec.sourceColumn !== 'IMA 5MT / FF / AAA-ZE1 / 2 / standard' ||
+            !spec.grade.startsWith('2004年10月 1.0L IMA 5MT FF・2人乗り') ||
+            spec.code !== 'AAA-ZE1' || spec.drive !== 'FF' || spec.seats !== 2 ||
+            spec.weight !== 820 || spec.length !== 3940 || spec.width !== 1695 ||
+            spec.height !== 1355 || spec.wheelbase !== 2400 || spec.turningRadius !== 4.8 ||
+            spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== 36.0) {
+          report('Honda INSIGHT October 2004 5MT archived column differs')
         }
       } else if (slug === 'insight' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/INSIGHT\/(?:199909\/020\.html|200902\/19\.html|201812\/P28\.pdf)$/.test(spec.source)) {
         const match = /^(IMA (?:5MT|CVT)|G|LS|LX|EX) \/ FF \/ (HN-ZE1|DAA-ZE2|6AA-ZE4) \/ ([25])$/.exec(spec.sourceColumn)
@@ -499,6 +514,16 @@ export function validateExactSpec(spec, generation, label) {
               (hybrid ? (spec.drive === 'FF' ? 21.2 : 20.2) : (spec.drive === 'FF' ? 14.2 : 13.6)) ||
             spec.releaseSource !== 'https://global.honda/jp/news/2020/4200618-cr-v.html') {
           report('Honda CR-V 2022 BLACK EDITION column differs from registered grade')
+        }
+      } else if (slug === 'n-box' && spec.id === 'honda-202409-nbox-slope-ff') {
+        if (spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/202409/4240926-n-box.pdf#page=12' ||
+            spec.sourceColumn !== 'N-BOX スロープ / FF / 6BA-JF5 / 4 / standard' ||
+            !spec.grade.startsWith('2024年9月 N-BOX スロープ・FF・CVT・4人乗り') ||
+            spec.code !== '6BA-JF5' || spec.drive !== 'FF' || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== 1790 ||
+            spec.wheelbase !== 2520 || spec.weight !== 960 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 21.1) {
+          report('Honda N-BOX September 2024 slope FF factbook column differs')
         }
       } else if (slug === 'n-box' && spec.source === 'https://www.honda.co.jp/auto-archive/nbox/2017/common/pdf/nbox_spec_list.pdf#page=1') {
         const columns = [

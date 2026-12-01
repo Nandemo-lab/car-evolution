@@ -85,7 +85,10 @@ export function exactComparisonKeys(selection, rows) {
 export function alignSharedComparisonKeys(keys, comparedKeys, rows) {
   const accepted = selectCandidateKeys((keys || []).join(','), rows)
   const exact = selectCandidateKeys((comparedKeys || []).join(','), rows)
-  if (exact.length !== 2 || exact.every(key => accepted.includes(key))) return { keys: accepted, changed: false }
+  // The shortlist's detail button compares its first two entries. Having
+  // both grades somewhere in a three-car list is not enough: the third grade
+  // could otherwise replace one side of the comparison on the next click.
+  if (exact.length !== 2 || exact.every(key => accepted.slice(0, 2).includes(key))) return { keys: accepted, changed: false }
   return { keys: [...exact, ...accepted.filter(key => !exact.includes(key))].slice(0, MAX_CANDIDATES), changed: true }
 }
 

@@ -40,6 +40,8 @@ test('a valid comparison cannot be paired with an unrelated shared shortlist', (
     { keys: [rows[0].key, rows[1].key, rows[2].key], changed: true })
   assert.deepEqual(alignSharedComparisonKeys([rows[1].key, rows[0].key], [rows[0].key, rows[1].key], rows),
     { keys: [rows[1].key, rows[0].key], changed: false })
+  assert.deepEqual(alignSharedComparisonKeys([rows[2].key, rows[0].key, rows[1].key], [rows[0].key, rows[1].key], rows),
+    { keys: [rows[0].key, rows[1].key, rows[2].key], changed: true })
   assert.deepEqual(alignSharedComparisonKeys([], [rows[0].key, 'forged:0:grade'], rows),
     { keys: [], changed: false })
 })
