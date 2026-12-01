@@ -29,6 +29,9 @@ const officialPhotoFallbackGuides = new Set([
   '/levorg-vm-2014-2017-eyesight-touring.html',
   '/cx5-ke-2012-2013-2015-scbs-safety.html',
   '/crv-rw-2018-gas-seven-vs-hybrid-five.html',
+  '/cx5-ke-2012-vs-2015-front-face.html',
+  '/forester-sj-2012-vs-2015-face.html',
+  '/legacy-bp-2003-vs-2006-face.html',
 ])
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))

@@ -619,6 +619,21 @@ const EDITORIAL_GUIDES = {
     description: '国内2018年発売の5代目CR-Vで、7人乗りはガソリンEX系、ハイブリッドは5人乗り。3列目と荷室を現車で確認。',
     image: '', models: [{ name: 'CR-Vの歴代', url: '/cars/cr-v.html' }],
   },
+  'cx5-ke-2012-vs-2015-front-face.html': {
+    name: '初代CX-5 KEの2012年と2015年の外観', title: `初代CX-5 KEの前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2015年1月改良のグレーの水平フィングリルとLED前後灯火を公式発売資料で照合。2012年車との見分け方と装備の確認順。',
+    image: '', models: [{ name: 'CX-5歴代', url: '/cars/cx-5.html' }],
+  },
+  'forester-sj-2012-vs-2015-face.html': {
+    name: 'フォレスターSJ前期と2015年改良の外観', title: `フォレスターSJ前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2015年11月のSJ系大幅改良。前後灯火とグリル、NA用バンパーのグレード例外を公式資料で照合。',
+    image: '', models: [{ name: 'フォレスター歴代', url: '/cars/forester.html' }],
+  },
+  'legacy-bp-2003-vs-2006-face.html': {
+    name: 'レガシィBPの2003年と2006年改良の外観', title: `レガシィBP前期後期の見分け方 | ${SITE_NAME}`,
+    description: '2006年5月改良の灯火、グリル、後部意匠を公式資料で確認。BPと次代BRの境界を混同せず中古車の年次を特定。',
+    image: '', models: [{ name: 'レガシィ歴代', url: '/cars/legacy.html' }],
+  },
   ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,

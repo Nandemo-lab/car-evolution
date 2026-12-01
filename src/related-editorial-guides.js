@@ -101,6 +101,24 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       description: '5代目RW系の座席数と動力方式を2018年発表のタイプ別表で照合。3列目を使う日の荷室を現車で確認。',
       image: '',
     }] : []),
+    ...(slug === 'cx-5' ? [{
+      href: '/cx5-ke-2012-vs-2015-front-face.html',
+      label: '初代CX-5 KEの2012年と2015年の顔の違い',
+      description: 'グリルとLED灯火で2015年改良を確認し、安全装備の装着はグレード票で別に照合。',
+      image: '',
+    }] : []),
+    ...(slug === 'forester' ? [{
+      href: '/forester-sj-2012-vs-2015-face.html',
+      label: 'フォレスターSJ前期と2015年改良の見分け方',
+      description: '前後灯火、グリルとバンパーを確認。S-Limitedのバンパー例外も明記。',
+      image: '',
+    }] : []),
+    ...(slug === 'legacy' ? [{
+      href: '/legacy-bp-2003-vs-2006-face.html',
+      label: 'レガシィBPの2003年と2006年改良の見分け方',
+      description: '六角グリルは複数意匠。灯火と後部も見て改良時期とグレードを分ける。',
+      image: '',
+    }] : []),
     ...(slug === 'voxy' ? [{
       href: '/voxy-80-standard-vs-zs.html',
       label: 'ヴォクシー80系の標準車とZS',
