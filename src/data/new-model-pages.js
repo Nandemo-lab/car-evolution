@@ -149,7 +149,7 @@ const comparisonCatalogDetails = {
     ],
   },
   'delica-mini-b3-vs-ba': {
-    vehicleName: 'DELICA MINI デリカミニ', cardName: 'DELICA MINI', maker: 'Mitsubishi', historySlug: 'delica-mini', aliases: ['デリカミニ'], homeCardImage: '/images/cars/delica-mini/top-card-front-right-v2.png',
+    vehicleName: 'DELICA MINI デリカミニ', cardName: 'DELICA MINI', maker: 'Mitsubishi', historySlug: 'delica-mini', aliases: ['デリカミニ'], homeCardImage: null,
     generations: [
       { era: '初代', title: 'B3系（画像はT Premium）', code: 'B34A / B35A / B37A / B38A', period: '2023年5月発売' },
       { era: '2代目', title: 'BA系（画像はT Premium DELIMARU）', code: 'BA1A / BA2A / BA5A / BA6A', period: '2025年10月発売' },

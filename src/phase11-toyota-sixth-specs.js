@@ -1,0 +1,73 @@
+// Distinct Toyota type, seat, drive and engine choices verified against one
+// official grade at a time. Legacy combined 10/10・15 fuel fields stay absent.
+export const phase11ToyotaSixthSpecs = {
+  'yaris:0': [{
+    id: 'toyota-200010-vitz-rs-15-ff-5door-4at',
+    grade: '2000年10月 ヴィッツ RS 1.5L ガソリン・FF・4AT・5ドア・5人乗り',
+    code: 'TA-NCP13', length: 3630, width: 1660, height: 1485,
+    wheelbase: 2370, turningRadius: 5.3, seats: 5, weight: 970,
+    drive: 'FF', powertrain: '1NZ-FE 1.5L ガソリン・4AT',
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VITZ/200010/1008647/',
+  }],
+  'sienta:0': [{
+    id: 'toyota-201106-sienta-dice-4wd-seven',
+    grade: '2011年6月 DICE 1.5L ガソリン・4WD・7人乗り',
+    code: 'DBA-NCP85G', length: 4120, width: 1695, height: 1680,
+    wheelbase: 2700, turningRadius: 5.5, seats: 7, weight: 1320,
+    drive: '4WD', powertrain: '1NZ-FE 1.5L ガソリン・4AT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 13.2 },
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/201106/10069382/',
+  }],
+  'alphard:0': [{
+    id: 'toyota-200504-alphard-g-ax-l-24-4wd-eight',
+    grade: '2005年4月 アルファードG AX Lエディション 2.4L ガソリン・4WD・8人乗り',
+    code: 'DBA-ANH15W', length: 4840, width: 1805, height: 1935,
+    wheelbase: 2900, turningRadius: 5.6, seats: 8, weight: 1880,
+    drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・4AT',
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027313/',
+  }],
+  'alphard:1': [{
+    id: 'toyota-200808-alphard-240g-24-4wd-eight',
+    grade: '2008年8月 240G 2.4L ガソリン・4WD・8人乗り',
+    code: 'DBA-ANH25W', length: 4850, width: 1830, height: 1905,
+    wheelbase: 2950, turningRadius: 5.7, seats: 8, weight: 1950,
+    drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/200808/10047793/',
+  }],
+  'alphard:2': [{
+    id: 'toyota-201501-alphard-hybrid-x-efour-eight',
+    grade: '2015年1月 ハイブリッド X E-Four・8人乗り',
+    code: 'DAA-AYH30W', length: 4915, width: 1850, height: 1895,
+    wheelbase: 3000, turningRadius: 5.6, seats: 8, weight: 2090,
+    drive: '4WD', powertrain: '2AR-FXE 2.5L ハイブリッド・E-Four・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 19.4 },
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/201501/10095364/',
+  }],
+  'vellfire:0': [
+    {
+      id: 'toyota-200808-vellfire-24z-4wd-eight',
+      grade: '2008年8月 2.4Z 2.4L ガソリン・4WD・8人乗り',
+      code: 'DBA-ANH25W', length: 4865, width: 1840, height: 1915,
+      wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1950,
+      drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+      source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200808/10047801/',
+    },
+    {
+      id: 'toyota-200805-vellfire-35z-4wd-eight',
+      grade: '2008年5月 3.5Z 3.5L ガソリン・4WD・8人乗り',
+      code: 'DBA-GGH25W', length: 4865, width: 1840, height: 1915,
+      wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 2010,
+      drive: '4WD', powertrain: '2GR-FE 3.5L ガソリン・6AT',
+      source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047837/',
+    },
+  ],
+  'vellfire:1': [{
+    id: 'toyota-201501-vellfire-hybrid-v-efour-seven',
+    grade: '2015年1月 ハイブリッド V E-Four・7人乗り',
+    code: 'DAA-AYH30W', length: 4930, width: 1850, height: 1895,
+    wheelbase: 3000, turningRadius: 5.6, seats: 7, weight: 2140,
+    drive: '4WD', powertrain: '2AR-FXE 2.5L ハイブリッド・E-Four・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 18.4 },
+    source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201501/10095363/',
+  }],
+}

@@ -81,3 +81,27 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/top-cards/prius.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	TOP原画の多段灯体と銀縁開口を縮小後も保持。公式2023年Z写真と不一致につきTOP・OG配信停止。	https://global.toyota/jp/album/images/38482486/	6763112
 /images/cars/vezel/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	Honda公式Z系バンパー写真との下部4角形灯体・ヘッドランプ造形不一致。TOP原画保全、配信停止。	https://www.honda.co.jp/VEZEL/webcatalog/design/	6763112
 /images/top-cards/vezel.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	TOP原画の4角形下部灯体が派生WebPにも残り公式Z系と不一致。TOP・関連ガイド配信停止。	https://www.honda.co.jp/VEZEL/webcatalog/design/	6763112
+/images/top-cards/aqua.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2021年Z・2WD公式前3/4写真と配信WebPを個別目視。輪郭、涙形灯体、黒い開口が共通。車輪・装着オプションは未確認。	https://global.toyota/jp/album/images/35550666/	ae97d48
+/images/top-cards/n-box.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2023年標準N-BOXの公式FR写真と配信WebPを目視。丸型灯火、点状グリルと箱型車体のみ一致。装備・駆動は未確認。	https://global.honda/jp/news/2023/4231005-n-box/image_download.html	ae97d48
+/images/top-cards/sienta.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2022年Z・HEV・2WD公式前3/4写真と配信WebPを目視。緑の車体、側面黒モール、角丸灯体が共通。細部装備は未確認。	https://global.toyota/jp/album/images/37542166/	ae97d48
+/images/top-cards/corolla-cross.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	既に個別目視済みの2025年改良Z原画をTOP WebPでも確認。点状グリルと灯体輪郭に限る部分照合。	https://global.toyota/jp/newsroom/toyota/42821873.html	ae97d48
+/images/cars/harrier/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2020年Z・Z Leather Package公式外観と制作画像を目視。流線形の側面、細い灯体と縦開口が共通。グレード・装備は未確認。	https://global.toyota/jp/album/images/32732514/	ae97d48
+/images/top-cards/harrier.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2020年公式Z系と制作原画のTOP縮小画像を目視。流線形車体と前面の主要形状のみ部分照合。細部未確認。	https://global.toyota/jp/album/images/32732514/	ae97d48
+/images/top-cards/n-one.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	リング灯火・横長パネルと箱型側面を公式Originalで目視。色と詳細装備は未照合。	https://global.honda/jp/news/2020/4201119-n-one/image_download.html	801f274
+/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	黒い台形前面と灯体輪郭を公式2021年Zで目視。色・格子・装備は未照合。	https://global.toyota/jp/album/images/36254806/	801f274
+/images/top-cards/raize.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	黒い台形前面と灯体輪郭を公式2021年Zで目視。色・格子・装備は未照合。	https://global.toyota/jp/album/images/36254806/	801f274
+/images/cars/rav4/top-card-front-right-v1.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	六角形前面と細い灯体輪郭を公式2025年Zで目視。格子・車輪と条件は未照合。	https://global.toyota/jp/album/images/43738655/	801f274
+/images/top-cards/rav4.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	六角形前面と細い灯体輪郭を公式2025年Zで目視。格子・車輪と条件は未照合。	https://global.toyota/jp/album/images/43738655/	801f274
+/images/cars/roomy/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	箱型側面と多段横グリルを公式2026年Custom G-Tで目視。色・段数・装備は未照合。	https://global.toyota/jp/album/images/44782616/	801f274
+/images/cars/roomy/top-card-front-right-v3.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	箱型側面と多段横グリルを公式2026年Custom G-Tで目視。色・段数・装備は未照合。	https://global.toyota/jp/album/images/44782616/	801f274
+/images/top-cards/roomy.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	箱型側面と多段横グリルを公式2026年Custom G-Tで目視。色・段数・装備は未照合。	https://global.toyota/jp/album/images/44782616/	801f274
+/images/cars/jimny/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式ノマドの5ドア・丸灯体・5スロットを目視。細部仕様は未照合。	https://www.suzuki.co.jp/release/a/2025/0130/index.html	323119e
+/images/top-cards/jimny.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式ノマドの5ドア・丸灯体・5スロットを目視。細部仕様は未照合。	https://www.suzuki.co.jp/release/a/2025/0130/index.html	323119e
+/images/cars/spacia/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式2023年標準車の箱型・丸角灯体とグリルを目視。色と開口細部は未照合。	https://www.suzuki.co.jp/release/a/2023/1109/index.html	323119e
+/images/top-cards/spacia.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式2023年標準車の箱型・丸角灯体とグリルを目視。色と開口細部は未照合。	https://www.suzuki.co.jp/release/a/2023/1109/index.html	323119e
+/images/cars/cx-5/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式2021年改良車の赤いSUVと黒い盾形前面を目視。灯火・グリル細部は未照合。	https://newsroom.mazda.com/ja/publicity/release/2021/202111/211108a.html	323119e
+/images/top-cards/cx-5.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	公式2021年改良車の赤いSUVと黒い盾形前面を目視。灯火・グリル細部は未照合。	https://newsroom.mazda.com/ja/publicity/release/2021/202111/211108a.html	323119e
+/images/cars/solio/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	2020年・2025年の標準ソリオ公式写真と黒メッシュ大開口・灯体が不一致。TOP・関連参照停止。	https://www.suzuki.co.jp/release/a/2025/0116/index.html	323119e
+/images/top-cards/solio.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	2020年・2025年の標準ソリオ公式写真と黒メッシュ大開口・灯体が不一致。TOP・関連参照停止。	https://www.suzuki.co.jp/release/a/2025/0116/index.html	323119e
+/images/cars/delica-mini/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	正しい2025年公式写真にない5開口グリル・大型エンブレムを確認。TOP・関連参照停止。	https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250918_3.html	323119e
+/images/top-cards/delica-mini.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	正しい2025年公式写真にない5開口グリル・大型エンブレムを確認。TOP・関連参照停止。	https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250918_3.html	323119e

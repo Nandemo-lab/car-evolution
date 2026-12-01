@@ -14,6 +14,9 @@ import { phase10MoreCatalogSpecs } from './phase10-more-catalog-specs.js'
 import { phase10HeritageCatalogSpecs } from './phase10-heritage-catalog-specs.js'
 import { phase10ContinuationCatalogSpecs } from './phase10-continuation-catalog-specs.js'
 import { phase11CatalogSpecs } from './phase11-catalog-specs.js'
+import { phase11ToyotaSpecs } from './phase11-toyota-specs.js'
+import { phase11ToyotaFifthSpecs } from './phase11-toyota-fifth-specs.js'
+import { phase11ToyotaSixthSpecs } from './phase11-toyota-sixth-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
@@ -407,6 +410,9 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase10HeritageCatalogSpecs[key] ?? []),
     ...(phase10ContinuationCatalogSpecs[key] ?? []),
     ...(phase11CatalogSpecs[key] ?? []),
+    ...(phase11ToyotaSpecs[key] ?? []),
+    ...(phase11ToyotaFifthSpecs[key] ?? []),
+    ...(phase11ToyotaSixthSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
   ]
 }

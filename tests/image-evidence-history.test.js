@@ -16,12 +16,24 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 63)
+  assert.equal(result.statuses.PARTIAL, 83)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
   assert.equal(result.statuses.UNVERIFIED, 109)
-  assert.equal(result.statuses.MISMATCH, 19)
-  assert.equal(result.statuses.HOLD, 123)
+  assert.equal(result.statuses.MISMATCH, 23)
+  assert.equal(result.statuses.HOLD, 99)
+  for (const path of ['/images/top-cards/aqua.webp', '/images/top-cards/n-box.webp', '/images/top-cards/sienta.webp', '/images/top-cards/corolla-cross.webp', '/images/cars/harrier/top-card-front-right-v2.png', '/images/top-cards/harrier.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
+  }
+  for (const path of ['/images/top-cards/n-one.webp', '/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png', '/images/top-cards/raize.webp', '/images/cars/rav4/top-card-front-right-v1.png', '/images/top-cards/rav4.webp', '/images/cars/roomy/top-card-front-right-v2.png', '/images/cars/roomy/top-card-front-right-v3.png', '/images/top-cards/roomy.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
+  }
+  for (const path of ['/images/cars/jimny/top-card-front-right-v2.png', '/images/top-cards/jimny.webp', '/images/cars/spacia/top-card-front-right-v2.png', '/images/top-cards/spacia.webp', '/images/cars/cx-5/top-card-front-right-v2.png', '/images/top-cards/cx-5.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
+  }
+  for (const path of ['/images/cars/solio/top-card-front-right-v2.png', '/images/top-cards/solio.webp', '/images/cars/delica-mini/top-card-front-right-v2.png', '/images/top-cards/delica-mini.webp']) {
+    assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'MISMATCH'), path)
+  }
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/prius/home-card-v3.png' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/vezel/top-card-2026-v3.png' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg' && row[3] === 'MISMATCH'))

@@ -38,6 +38,12 @@ const officialPhotoFallbackGuides = new Set([
   '/delica-d5-2019-p-vs-g-power-equipment.html',
   '/levorg-vm-2014-16gt-vs-20gt-cost.html',
   '/n-one-jg1-2015-lowdown-vs-standard.html',
+  '/insight-ze1-ze2-seats-hybrid-used.html',
+  '/cx5-km-2026-g-2wd-4wd-cost-parking.html',
+  '/n-one-jg3-rs-cvt-6mt-safety-used.html',
+  '/cx5-km-2026-s-vs-g-liftgate-family.html',
+  '/n-one-2025-rs-vs-premium-tourer-gear.html',
+  '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
 ])
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
@@ -65,7 +71,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました')), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました')), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {

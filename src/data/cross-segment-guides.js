@@ -172,7 +172,7 @@ export const crossSegmentGuides = [
       ['発売時期と仕様', 'RAV4のHEVと追加予定PHEV、フォレスターのS:HEVとターボを別候補にし、注文書で型式とグレードを照合。'],
     ],
     decision: 'AWDを使う理由と必要な装備を先に書き、同じ荷物・タイヤ条件で試す。燃費は測定モードとグレードが揃う場合だけ比較し、実走行での値を保証しない。',
-    next: [{ href: '/rav4-50-forester-sl-awd.html', text: '旧RAV4 50系との比較' }, { href: '/rav4-50-vs-60.html', text: 'RAV4の世代交代' }],
+    next: [{ href: '/rav4-50-forester-sl-awd.html', text: '旧RAV4 50系との比較' }, { href: '/rav4-50-vs-60.html', text: 'RAV4の世代交代' }, { href: '/forester-sl-2025-premium-vs-xbreak-shev.html', text: 'フォレスターの同一動力でのグレード選択' }],
   },
   {
     slug: 'crv-rs-harrier80-2026-family-choice',
@@ -363,7 +363,7 @@ export const crossSegmentGuides = [
     ],
     decision: '後席を細かく調整したいならCR-V RSの対象仕様を試乗する。AWDと動力の組み合わせを先に決めたいならフォレスターSLでS:HEV／ターボを分けて試す。保険・税・支払総額は車両ごとに見積もる。',
     followUp: { title: '長距離で7人乗るなら5代目の設定を確認', text: '2018年のCR-V RW系で7人乗りを選べるのは1.5LターボガソリンのEX系です。ハイブリッドのHYBRID EX系は5人のみ。人数で条件を固定したうえで、3列目の座り心地、荷物とシートベルトの状態を現車で確認し、走行距離に合わせた燃料費と購入額を比べます。2026年のRS系の写真を2018年車の証明にはしません。', href: '/crv-rw-2018-gas-seven-vs-hybrid-five.html', source: 'https://global.honda/jp/news/2018/4180830-cr-v.html' },
-    next: [{ href: '/cars/cr-v.html', text: 'CR-Vの国内6世代' }, { href: '/cars/forester.html', text: 'フォレスターの歴代' }],
+    next: [{ href: '/cars/cr-v.html', text: 'CR-Vの国内6世代' }, { href: '/cars/forester.html', text: 'フォレスターの歴代' }, { href: '/forester-sl-2025-premium-vs-xbreak-shev.html', text: 'フォレスターS:HEVのタイヤとシート' }],
   },
   {
     slug: 'nbox-jf5-move-la850-2025-choice',

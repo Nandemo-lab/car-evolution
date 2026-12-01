@@ -2,9 +2,9 @@ import { readdir } from 'node:fs/promises'
 import { availableComparisonSpecs, compareSelection } from '../src/compare-selection.js'
 
 const catalogCars = {
-  alphard: ['ALPHARD', 'ALPHARD_G', 'ALPHARD_HYBRID'],
-  harrier: ['HARRIER', 'HARRIER_HYBRID'], prius: ['PRIUS', 'PRIUS_PHV'],
-  rav4: ['RAV4', 'RAV4_PHV'], vellfire: ['VELLFIRE', 'VELLFIRE_HYBRID'],
+  alphard: ['ALPHARD', 'ALPHARD_G', 'ALPHARD_HYBRID', 'ALPHARD_PHEV'],
+  harrier: ['HARRIER', 'HARRIER_HYBRID', 'HARRIER_PHEV'], prius: ['PRIUS', 'PRIUS_PHV'],
+  rav4: ['RAV4', 'RAV4_PHV'], vellfire: ['VELLFIRE', 'VELLFIRE_HYBRID', 'VELLFIRE_PHEV'],
   yaris: ['YARIS', 'VITZ'],
   'corolla-cross': ['COROLLA_CROSS'],
 }
@@ -53,7 +53,14 @@ export function validateExactSpec(spec, generation, label) {
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
     if (spec.sourceColumn !== undefined) {
-      if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
+      if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/201609/P32.pdf#page=1' && slug === 'freed') {
+        const match = /^HYBRID G Honda SENSING \/ (FF|4WD) \/ (DAA-GB[78]) \/ 6$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2016年9月 HYBRID G Honda SENSING ') ||
+            spec.drive !== match[1] || spec.code !== match[2] || spec.seats !== 6 ||
+            match[2] !== (match[1] === 'FF' ? 'DAA-GB7' : 'DAA-GB8')) {
+          report('Honda FREED 2016 hybrid PDF column differs from type and drive')
+        }
+      } else if (spec.source === 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf' && slug === 'freed') {
         const match = /^(AIR ガソリン|e:HEV AIR) \/ FF \/ (5BA-GT1|6AA-GT5)$/.exec(spec.sourceColumn)
         if (!match || !spec.grade.startsWith('2024年6月 ') || !spec.grade.includes(match[1]) || spec.drive !== 'FF' || spec.code !== match[2]) report('Honda grade table column differs from selected grade')
       } else if (slug === 'insight' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/INSIGHT\/(?:199909\/020\.html|200902\/19\.html|201812\/P28\.pdf)$/.test(spec.source)) {
@@ -85,6 +92,76 @@ export function validateExactSpec(spec, generation, label) {
             spec.drive !== 'FF' || spec.code !== '5BA-RP6' || spec.seats !== 7) {
           report('Honda STEP WGN PDF grade table column differs from selected grade')
         }
+      } else if (slug === 'vezel' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/VEZEL\/(?:201312\/P26|202104\/P29)\.pdf#page=1$/.test(spec.source)) {
+        const month = spec.source.includes('/201312/') ? '2013年12月 ' : '2021年4月 '
+        const allowed = month === '2013年12月 ' ? ['HYBRID / FF / DAA-RU3 / 5'] :
+          ['G / FF / 6BA-RV3 / 5', 'e:HEV X / 4WD / 6AA-RV6 / 5']
+        const match = /^(.+?) \/ (FF|4WD) \/ ([A-Z0-9-]+) \/ (\d+)$/.exec(spec.sourceColumn)
+        if (!allowed.includes(spec.sourceColumn) || !match || !spec.grade.startsWith(month + match[1] + ' ') ||
+            spec.code !== match[3] || spec.drive !== match[2] || spec.seats !== +match[4]) {
+          report('Honda VEZEL PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'forester' && spec.source === 'https://www.subaru.jp/forester/specification/docs/specifications.pdf#page=1') {
+        if (spec.sourceColumn !== '2026.05 / X-BREAK S:HEV / AWD / 5AA-SLG / 5' ||
+            !spec.grade.startsWith('2026年5月 X-BREAK S:HEV ') || spec.drive !== 'AWD' ||
+            spec.code !== '5AA-SLG' || spec.seats !== 5 ||
+            spec.codeSource !== 'https://ucar.subaru.jp/php/catalog/grade.php?baitai=iphone&cat_id=10163393') {
+          report('Subaru FORESTER PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'elgrand' && spec.source === 'https://history.nissan.co.jp/ELGRAND/E52/1008/PDF/elgrand_specification.pdf#page=2') {
+        const match = /^(250XG|350Highway STAR Premium) \/ (QR25DE|VQ35DE) \/ 4WD \/ (DBA-TNE52|DBA-PNE52) \/ ([78])$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2010年8月 ' + match[1] + ' ') || spec.drive !== '4WD' ||
+            !spec.powertrain.startsWith(match[2] + ' ') || spec.code !== match[3] || spec.seats !== +match[4] ||
+            (match[1] === '250XG' ? match[2] !== 'QR25DE' || match[3] !== 'DBA-TNE52' || match[4] !== '8' :
+              match[2] !== 'VQ35DE' || match[3] !== 'DBA-PNE52' || match[4] !== '7')) {
+          report('Nissan ELGRAND E52 4WD PDF column differs from grade, engine or seating')
+        }
+      } else if (slug === 'kicks' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/KICKS\/(?:P15\/20240516|P16\/20260617)\/kicks_specsheet\.pdf#page=2$/.test(spec.source)) {
+        const old = spec.source.includes('/P15/')
+        const grade = old ? 'X FOUR' : 'X e-4ORCE シンプルパッケージ'
+        const code = old ? '6AA-SNP15' : '6AA-SNP16'
+        if (spec.sourceColumn !== `${grade} / 4WD / ${code} / 5` ||
+            !spec.grade.startsWith(old ? '2024年5月 X FOUR ' : '2026年6月 X e-4ORCE シンプルパッケージ ') ||
+            spec.code !== code || spec.drive !== '4WD' || spec.seats !== 5) {
+          report('Nissan KICKS PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/SERENA/C26/1011/PDF/serena_specification.pdf#page=1') {
+        if (spec.sourceColumn !== '20X S-HYBRID / 2WD / DAA-HC26 / 8' ||
+            !spec.grade.startsWith('2012年8月 20X S-HYBRID ') || spec.drive !== 'FF' ||
+            spec.code !== 'DAA-HC26' || spec.seats !== 8 ||
+            spec.gradeSource !== 'https://history.nissan.co.jp/SERENA/C26/1011/c261011g23.html?gradeID=G23&model=SERENA' ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/120801-01-j') {
+          report('Nissan SERENA C26 S-HYBRID column, grade or release differs')
+        }
+      } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C27/20211124/serena_specsheet.pdf#page=3') {
+        if (spec.sourceColumn !== 'X / 2WD / 5AA-GC27 / 8' ||
+            !spec.grade.startsWith('2021年11月 X 2.0L S-HYBRID・FF・8人乗り') ||
+            spec.drive !== 'FF' || spec.code !== '5AA-GC27' || spec.seats !== 8) {
+          report('Nissan SERENA C27 X grade table column differs')
+        }
+      } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20241003/serena_specsheet.pdf#page=3') {
+        if (spec.sourceColumn !== 'e-4ORCE X / 4WD / 6AA-SNC28 / 7' ||
+            !spec.grade.startsWith('2024年11月 e-4ORCE X ') || spec.drive !== '4WD' ||
+            spec.code !== '6AA-SNC28' || spec.seats !== 7 ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/241101-01-j') {
+          report('Nissan SERENA C28 e-4ORCE grade, drive or release differs')
+        }
+      } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3') {
+        const match = /^(e-POWER X|e-POWER LUXION) \/ 2WD \/ 6AA-GC28 \/ ([78])$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2023年4月 ' + match[1] + ' ') ||
+            spec.drive !== 'FF' || spec.code !== '6AA-GC28' || spec.seats !== +match[2] ||
+            (match[1] === 'e-POWER X' ? match[2] !== '8' : match[2] !== '7') ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230413-01-j') {
+          report('Nissan SERENA PDF grade table or e-POWER release differs')
+        }
+      } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
+        const old = spec.source.includes('/BA1/')
+        const code = old ? '4AA-B48A' : '4BA-BB6A'
+        if (spec.sourceColumn !== `ハイウェイスターGターボ / 4WD / ${code} / 4` ||
+            !spec.grade.startsWith(old ? '2020年2月 ハイウェイスターGターボ・4WD' : '2025年9月 ハイウェイスターGターボ・4WD') ||
+            spec.code !== code || spec.drive !== '4WD' || spec.seats !== 4) {
+          report('Nissan ROOX PDF grade table column differs from selected grade')
+        }
       } else if (slug === 'delica-d5' && /^https:\/\/www\.mitsubishi-motors\.co\.jp\/lineup\/delica_d5\/spec\/pdf\/delica_d5_(?:roadest_)?spec\.pdf#page=[12]$/.test(spec.source)) {
         const match = /^(ROADEST G-Power package|P|URBAN GEAR G-Power Package) \/ (2WD|4WD) \/ (DBA-CV[25]W|3DA-CV1W) \/ ([78])$/.exec(spec.sourceColumn)
         const isRoadest = spec.source.includes('roadest_')
@@ -107,6 +184,12 @@ export function validateExactSpec(spec, generation, label) {
             spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== 4 ||
             (year === '2017年8月 ' ? !match[3].startsWith('DBA-') : !match[3].startsWith('6BA-'))) {
           report('Honda N-BOX PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'solio' && spec.source === 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/175.pdf') {
+        if (spec.sourceColumn !== 'HYBRID SZ / 2WD / DAA-MA46S' ||
+            !spec.grade.startsWith('2016年11月 HYBRID SZ ') || spec.drive !== '2WD' ||
+            spec.code !== 'DAA-MA46S' || spec.seats !== 5) {
+          report('Suzuki SOLIO 2016 parallel hybrid PDF column differs')
         }
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
