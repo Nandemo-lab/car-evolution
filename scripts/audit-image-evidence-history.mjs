@@ -18,7 +18,9 @@ export function auditMismatchSourceReferences(registry, sources) {
     // Shared generic filenames must carry their parent folder to avoid false matches.
     .filter(path => {
       const basename = path.split('/').at(-1)
-      return content.includes(path) || ((basenameCounts.get(basename) || 0) === 1 && content.includes(basename))
+      const escaped = basename.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const standalone = new RegExp(`(?<![A-Za-z0-9-])${escaped}(?![A-Za-z0-9-])`)
+      return content.includes(path) || ((basenameCounts.get(basename) || 0) === 1 && standalone.test(content))
     })
     .map(path => `mismatched image referenced in ${file}: ${path}`))
 }

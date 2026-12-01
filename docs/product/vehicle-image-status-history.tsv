@@ -65,3 +65,9 @@ path	from	to	epoch	date	reason	official_source	correction_commit
 /images/cars/sienta/home-card.webp	UNVERIFIED	PARTIAL	AFTER_BASELINE	2026-12-01	2022年Toyota公式写真と実見比較。薄緑の前面拡大、角丸灯火、黒い大開口と銀色の周囲枠。公式Zハイブリッド2WD写真と前面意匠のみ近い。トリミングで側面は照合できず、装備、灯火細部、色と型式は未確認。	https://global.toyota/jp/album/images/37542166/	22b9175e
 /images/cars/sienta/top-card-front-right-v2.png	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	2022年Toyota公式写真と実見比較。薄緑の前方3/4車体、角丸灯火、側面黒モールと黒い大開口。公式Zの前面・側面意匠のみ部分照合。制作画像の銀色開口縁・灯火内部・ホイール・オプション条件は未確認。	https://global.toyota/jp/album/images/37542166/	22b9175e
 /images/cars/sienta/top-card-v2.webp	UNVERIFIED	PARTIAL	AFTER_BASELINE	2026-12-01	2022年Toyota公式写真と実見比較。薄緑の前方3/4車体、角丸灯火、側面黒モールと黒い大開口。公式Zの世代意匠のみ部分照合。制作画像の灯火、車輪、オプション、個別グレード・型式は未確認。	https://global.toyota/jp/album/images/37542166/	22b9175e
+/images/cars/noah/gen1-2001-tall.webp	HOLD	PARTIAL	AFTER_BASELINE	2026-12-01	ボディ色とグレードが違い、灯火内部・バンパー・車輪・2004年改良との区別は未照合。部分照合は世代の共通輪郭だけ。	https://global.toyota/jp/album/images/21792373/	26988a0f
+/images/cars/noah/gen2-2007-unified.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	2007年発売型の前面構成が公式G／Siの発売写真と異なる。70系初期の識別用掲載を停止し、公式写真と型式へ案内。ファイルは保全。	https://global.toyota/jp/album/images/21781368/	26988a0f
+/images/cars/noah/gen2-2007.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	2007年発売型の前面構成が公式G／Si発売写真と異なる。同年式の識別用掲載を停止し、公式写真と型式へ案内。ファイルは保全。	https://global.toyota/jp/album/images/21781368/	26988a0f
+/images/cars/noah/hero-gen4-3q.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	公式2022年S-Zの灯火内部と前面横帯・開口構成が異なるためヒーロー掲載を停止し、部分照合済み90系画像へ切替。ファイルは保全。	https://global.toyota/jp/album/images/36614622/	26988a0f
+/images/cars/noah/top-card-front-right-v2.png	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	トップカードで車種の顔として誤認させるため掲載停止。派生画像も別途停止し、ファイルは保全。	https://global.toyota/jp/album/images/36614622/	26988a0f
+/images/top-cards/noah.webp	HOLD	MISMATCH	AFTER_BASELINE	2026-12-01	不一致原本から生成された画像。TOP／関連記事の参照を停止。ファイルは保全し、再生成対象から外した。	https://global.toyota/jp/album/images/36614622/	26988a0f

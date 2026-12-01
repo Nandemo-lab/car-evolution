@@ -934,7 +934,7 @@ const EDITORIAL_GUIDES = {
     name: 'ノア70系の中古車確認',
     title: `ノア70系中古車｜80系との違いと座席・維持費 | ${SITE_NAME}`,
     description: 'トヨタ2007年・2014年発売資料を基に、ノア70系の型式、Siと標準車、座席、整備記録と支払総額を80系と比較。',
-    image: '/images/cars/noah/gen2-2007.webp',
+    image: null,
     models: [{ name: 'ノア70系の現車確認', url: '/noah-70-used-check.html' }],
   },
   'voxy-80-used-check.html': {
@@ -1067,7 +1067,7 @@ const EDITORIAL_GUIDES = {
     name: 'ノア60系・70系の違い',
     title: `ノア60系と70系の違い｜型式・年式・中古車の確認順 | ${SITE_NAME}`,
     description: 'ノア初代60系と2代目70系を公式資料と既存画像で比較。AZRとZRRの型式、2004年・2010年の改良、中古車購入時の確認順を解説。',
-    image: '/images/cars/noah/gen2-2007-unified.webp',
+    image: null,
     models: [
       { name: 'トヨタ ノア60系', url: '/noah-60-vs-70.html#noah60' },
       { name: 'トヨタ ノア70系', url: '/noah-60-vs-70.html#noah70' },
