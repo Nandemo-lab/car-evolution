@@ -18,28 +18,35 @@ async function imagePaths(directory) {
 
 export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   const entries = new Map([...manifest.matchAll(/^([a-f0-9]{64})  public\/(.+)$/gm)].map(([, hash, name]) => [name, hash]))
+  const reviewedManifest = await readFile(join(root, 'docs/operations/top-reviewed-assets-sha256.txt'), 'utf8')
+  const reviewed = new Map([...reviewedManifest.matchAll(/^([a-f0-9]{64})  public\/(images\/top-cards\/reviewed-20261202\/[a-z-]+\.webp)$/gm)].map(([, hash, name]) => [name, hash]))
   const errors = []
   if (entries.size !== 357) errors.push(`approved image manifest has ${entries.size} images, expected 357`)
+  if (reviewed.size !== 7) errors.push(`reviewed TOP image manifest has ${reviewed.size} images, expected 7`)
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
   const builtPaths = (await imagePaths(buildDir)).map(path => relative(buildDir, path))
-  for (const path of sourcePaths) if (!entries.has(path)) errors.push(`unapproved source image: ${path}`)
-  // This TOP-only asset is independent of the 357 approved public images.
-  // Vite fingerprints its output name; bind its bytes to a separate SHA record.
-  const homeHeroSource = 'src/assets/home/voxy-90-forest-20261201.webp'
-  const homeHeroFiles = builtPaths.filter(path => /^assets\/voxy-90-forest-20261201-[A-Za-z0-9_-]+\.webp$/.test(path))
-  if (homeHeroFiles.length !== 1) errors.push(`expected one independent TOP hero, found ${homeHeroFiles.length}`)
+  for (const path of sourcePaths) if (!entries.has(path) && !reviewed.has(path)) errors.push(`unapproved source image: ${path}`)
+  // TOP-only assets are independent of the original 357 and have their own
+  // manifest. Vite fingerprints hero output names, so verify their bytes too.
   const heroManifest = await readFile(join(root, 'docs/operations/top-hero-asset-sha256.txt'), 'utf8')
-  const heroHash = heroManifest.match(/^([a-f0-9]{64})  src\/assets\/home\/voxy-90-forest-20261201\.webp\s*$/)?.[1]
-  if (!heroHash) errors.push('invalid independent TOP hero manifest')
-  for (const path of builtPaths) if (!entries.has(path) && !homeHeroFiles.includes(path)) errors.push(`unapproved build image: ${path}`)
-  for (const [kind, path] of [['source', join(root, homeHeroSource)], ['build', join(buildDir, homeHeroFiles[0] || '__missing__')]]) {
-    try {
-      const hash = createHash('sha256').update(await readFile(path)).digest('hex')
-      if (hash !== heroHash) errors.push(`independent TOP hero ${kind} changed`)
-    } catch { errors.push(`independent TOP hero ${kind} missing`) }
+  const heroes = new Map([...heroManifest.matchAll(/^([a-f0-9]{64})  (src\/assets\/home\/voxy-90-forest-20261202(?:-mobile)?\.webp)$/gm)].map(([, hash, path]) => [path, hash]))
+  if (heroes.size !== 2) errors.push('independent TOP hero manifest must contain desktop and mobile')
+  const heroBuilt = new Set()
+  for (const [source, expected] of heroes) {
+    const name = source.split('/').pop().replace('.webp', '')
+    const built = builtPaths.filter(path => path.startsWith(`assets/${name}-`) && path.endsWith('.webp') && (name.endsWith('-mobile') || !path.startsWith(`assets/${name}-mobile-`)))
+    if (built.length !== 1) errors.push(`expected one built ${name}, found ${built.length}`)
+    for (const path of built) heroBuilt.add(path)
+    for (const [kind, path] of [['source', join(root, source)], ['build', join(buildDir, built[0] || '__missing__')]]) {
+      try {
+        const hash = createHash('sha256').update(await readFile(path)).digest('hex')
+        if (hash !== expected) errors.push(`independent TOP hero ${kind} changed: ${name}`)
+      } catch { errors.push(`independent TOP hero ${kind} missing: ${name}`) }
+    }
   }
+  for (const path of builtPaths) if (!entries.has(path) && !reviewed.has(path) && !heroBuilt.has(path)) errors.push(`unapproved build image: ${path}`)
   for (const path of entries.keys()) if (!sourcePaths.includes(path)) errors.push(`approved source image missing: ${path}`)
-  for (const [name, expected] of entries) {
+  for (const [name, expected] of [...entries, ...reviewed]) {
     for (const [kind, dir] of [['source', sourceDir], ['build', buildDir]]) {
       let actual
       try { actual = createHash('sha256').update(await readFile(join(dir, name))).digest('hex') }
@@ -47,7 +54,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       if (actual !== expected) errors.push(`${kind} image changed: ${name}`)
     }
   }
-  return { approvedImages: entries.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: homeHeroFiles.length, errors }
+  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
 }
 
 if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {

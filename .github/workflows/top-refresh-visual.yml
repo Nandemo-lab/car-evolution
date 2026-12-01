@@ -8,6 +8,7 @@ on:
       - src/home-cars-html.js
       - src/home-refresh.css
       - src/assets/home/**
+      - public/images/top-cards/reviewed-20261202/**
       - scripts/capture-home-refresh.cjs
       - scripts/measure-home-vitals.cjs
       - .github/workflows/top-refresh-visual.yml
@@ -42,7 +43,7 @@ jobs:
       - name: Capture adopted design at the specified SHA for before comparison
         run: |
           cp scripts/measure-home-vitals.cjs /tmp/carvista-measure-home-vitals.cjs
-          git fetch --depth=1 origin 9e5907f75798ea449256e02d567e7d01edef3af1
+          git fetch --depth=1 origin 16f63eddf2876131117258c5eac6dc12a0bb394f
           git switch --detach FETCH_HEAD
           cp /tmp/carvista-measure-home-vitals.cjs scripts/measure-home-vitals.cjs
           npm run build:cloudflare

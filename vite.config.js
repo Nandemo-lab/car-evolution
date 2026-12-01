@@ -1668,6 +1668,13 @@ export default defineConfig({
   appType: 'mpa',
   plugins: [ninjaParserPlugin(root),seoInjectPlugin(), sitemapPlugin()],
   build: {
+    modulePreload: {
+      // TOP's large, below-the-fold discovery graph otherwise competes
+      // with the hero for the first connection. The module graph itself
+      // remains intact and loads when the entry script executes.
+      resolveDependencies: (_filename, deps, { hostId, hostType }) =>
+        hostType === 'html' && /(^|\/)index\.html$/.test(hostId) ? [] : deps,
+    },
     rollupOptions: {
       input: discoverEntries(),
     },

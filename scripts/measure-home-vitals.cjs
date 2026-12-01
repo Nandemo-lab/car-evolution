@@ -6,7 +6,7 @@ if (!url || !label) throw Error('Usage: node scripts/measure-home-vitals.cjs <ur
 mkdirSync('top-refresh-evidence', { recursive: true })
 
 ;(async () => {
-  const browser = await chromium.launch({ headless: true })
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined })
   const samples = []
   try {
     for (const width of [390, 1440]) {
@@ -14,9 +14,19 @@ mkdirSync('top-refresh-evidence', { recursive: true })
         const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })
         const page = await context.newPage()
         await page.addInitScript(() => {
-          window.__topVitals = { lcp: 0, cls: 0 }
+          window.__topVitals = { lcp: 0, cls: 0, lcpElement: null }
           new PerformanceObserver(list => {
-            for (const entry of list.getEntries()) window.__topVitals.lcp = entry.startTime
+            for (const entry of list.getEntries()) {
+              window.__topVitals.lcp = entry.startTime
+              window.__topVitals.lcpElement = {
+                tag: entry.element?.tagName || null,
+                className: String(entry.element?.className || ''),
+                url: entry.url || null,
+                size: entry.size,
+                loadTime: entry.loadTime,
+                renderTime: entry.renderTime,
+              }
+            }
           }).observe({ type: 'largest-contentful-paint', buffered: true })
           new PerformanceObserver(list => {
             for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__topVitals.cls += entry.value
@@ -28,7 +38,13 @@ mkdirSync('top-refresh-evidence', { recursive: true })
         await client.send('Emulation.setCPUThrottlingRate', { rate: 2 })
         await page.goto(url, { waitUntil: 'networkidle' })
         await page.waitForTimeout(1200)
-        const vitals = await page.evaluate(() => window.__topVitals)
+        const vitals = await page.evaluate(() => ({
+          ...window.__topVitals,
+          navigation: (() => { const n = performance.getEntriesByType('navigation')[0]; return {responseEnd:n?.responseEnd,domContentLoaded:n?.domContentLoadedEventEnd} })(),
+          criticalResources: performance.getEntriesByType('resource')
+            .filter(entry => /voxy-90-forest|\.css($|\?)|home-.*\.js($|\?)/.test(entry.name))
+            .map(entry => ({name: new URL(entry.name).pathname, startTime:entry.startTime,responseEnd:entry.responseEnd,transferSize:entry.transferSize,decodedBodySize:entry.decodedBodySize,initiatorType:entry.initiatorType})),
+        }))
         samples.push({ width, run: run + 1, ...vitals })
         await context.close()
       }

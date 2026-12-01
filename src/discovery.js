@@ -48,6 +48,12 @@ const topCardImages = Object.fromEntries([
   'alphard','vellfire','voxy','esquire','prius','harrier','sienta','corolla-cross','aqua','rav4','yaris','raize','roomy','serena','roox','stepwgn','freed','n-box','vezel','n-one','delica-d5','delica-mini','solio','spacia','jimny','hustler','wagon-r-smile','tanto','move','cx-5','pajero','forester','crosstrek','levorg','legacy','e-sky','land-cruiser-fj','elgrand','kicks','cr-v','insight','super-one',
 ].map(slug=>[slug,`/images/top-cards/${slug}.webp`]))
 
+// Independently produced and reviewed replacements. The approved 357-image
+// collection remains immutable; these TOP-only files have a separate manifest.
+for (const slug of ['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn']) {
+  topCardImages[slug] = `/images/top-cards/reviewed-20261202/${slug}.webp`
+}
+
 const topCardPresentation = {
   tanto: 1.15,
   'n-box': 1.07,
@@ -59,6 +65,11 @@ const topCardPresentation = {
   'cr-v': 1.27,
   insight: 1.20,
   'super-one': 1.28,
+  voxy: 1.07,
+  noah: 1.05,
+  prius: 1.08,
+  vezel: 1.08,
+  stepwgn: 1.18,
 }
 
 // Every published TOP card must be visually checked before its slug is added
@@ -80,8 +91,6 @@ export const topCardVisualAudit = Object.fromEntries([
 // camera, vehicle occupancy, wheel baseline and studio floor across all
 // published vehicles. Page Hero and comparison imagery remain independent.
 export function getDiscoveryImage(car) {
-  // 公式写真との灯体・前面照合で不一致となったTOP派生は掲載を保留。
-  if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) return null
   return topCardImages[car.slug] || car.homeCardImage || car.heroImage
 }
 
