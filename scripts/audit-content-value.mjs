@@ -2,6 +2,8 @@ import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
+import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
+import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -33,6 +35,33 @@ const withheldImageGuides = new Set([
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
   // New source-backed buyer guides intentionally omit unmatched vehicle art.
+  '/roomy-2016-vs-2020-welcome-slide-usb-family.html',
+  '/roox-b4-2020-vs-2023-comfort-pack-rear.html',
+  '/cx5-kf-2017-feb-vs-aug-safety-standard.html',
+  '/legacy-bn-bs-2014-b4-outback-cargo-use.html',
+  '/kicks-p15-2020-vs-2022-epower-motor-ff.html',
+  '/cx5-kf-2018-g25t-vs-d22-fuel-maintenance.html',
+  '/wagonr-smile-2021-vs-2024-brake-hold-grade.html',
+  '/forester-sk-2018-advance-vs-2020-sport-powertrain.html',
+  '/alphard-30-2015-vs-2018-v6-eight-speed-used.html',
+  '/harrier-60-2017-turbo-vs-hybrid-ff-awd.html',
+  '/vezel-ru-2019-touring-turbo-vs-hybrid-rs.html',
+  '/corollacross-2021-vs-2023-gas-engine-hybrid-update.html',
+  '/delica-d5-2019-adblue-used-running-check.html',
+  '/raize-2019-vs-2021-gas-ff-turbo-na.html',
+  '/legacy-outback-bs-2014-vs-bt-2021-turbo-eyesightx.html',
+  '/sienta-170-2015-vs-10-2022-rear-door-cycle.html',
+  '/insight-ze2-2009-ima-vs-ze4-2018-immd-used.html',
+  '/solio-ma36-2015-mild-vs-ma46-2016-hybrid-ags.html',
+  '/crv-rw-2018-turbo-vs-hybrid-awd-running.html',
+  '/stepwgn-rp-2015-turbo-vs-2017-spada-hybrid-used.html',
+  '/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html',
+  '/noah-80-2014-hev-ff-vs-90-2022-e-four-snow.html',
+  '/serena-c27-2018-vs-c28-2023-epower-engine.html',
+  '/delica-d5-2017-vs-2019-diesel-six-eight-at.html',
+  '/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html',
+  '/none-jg1-2012-cvt-vs-jg3-2020-rs-six-mt.html',
+  '/rav4-50-2019-three-awd-systems-used-choice.html',
   '/crosstrek-gu-2023-fwd-vs-awd-city-winter.html',
   '/crosstrek-gu-2023-mild-vs-2024-strong-hev-cargo.html',
   '/elgrand-e52-2010-rider-vs-2020-autech-used.html',
@@ -130,7 +159,8 @@ const officialPhotoFallbackGuides = new Set([
   '/cx5-kf-2023-retro-sports-vs-black-tone.html',
   '/serena-c28-2026-camera-parking-check.html',
 ])
-const exactGradeTableGuides = new Set(seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`))
+const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
+const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
 const strip = (html) => html
@@ -179,6 +209,6 @@ for (const page of pages) {
 }
 const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
 const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
-const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2)) || page.sources === 0 || page.nearest.score > .82)
+const failures = pages.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2) && !(sourceOnlyCostGuides.has(page.url) && page.text.includes('掲載可能な照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/メーカー個別諸元/g) || []).length >= 2)) || page.sources === 0 || page.nearest.score > .82).map(({ text, grams, answer, ...page }) => page)
 console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
 if (failures.length || duplicateAnswers.length) process.exitCode = 1

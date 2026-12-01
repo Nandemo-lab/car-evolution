@@ -1,3 +1,4 @@
+import { phase19Round2Supplement } from './phase19-round2-supplements.js'
 // Source-backed, page-specific followups for previously generated buying guides.
 // Renderers include these sections before the footer so a regeneration does not erase edits.
 const supplements = Object.freeze({
@@ -28,4 +29,4 @@ const supplements = Object.freeze({
   "wagon-r-smile-2021-vs-2024-face": "<section data-phase19-second><h2>信号待ちの快適装備はグレードで照合</h2><p><a href=\"https://www.suzuki.co.jp/release/a/2024/1210/\">スズキ2024年改良資料</a>は電動パーキング・ブレーキ／ブレーキホールド、停止保持付きACCを脚注条件付きで説明します。顔の丸みや2024年登録という情報から全車装着と推定せず、HYBRID X／S／Gの正式グレードで装備表を確認してください。送迎中の渋滞対応を目的にするなら、ACCの作動範囲と停止後の操作を取扱説明書・試乗で確かめます。</p></section>"
 })
 
-export const phase19ExistingSupplement = slug => supplements[slug] || ''
+export const phase19ExistingSupplement = slug => supplements[slug] || phase19Round2Supplement(slug)

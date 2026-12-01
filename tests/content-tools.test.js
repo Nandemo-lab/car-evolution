@@ -16,6 +16,8 @@ import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } fro
 import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
+import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
+import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -711,7 +713,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
   const trust=new Set(['/','/about.html','/contact.html','/privacy.html','/editorial-policy.html'])
-  const exactGradeTable=new Set(seatDriveDecisions.filter(guide=>!guide.image).map(guide=>`/${guide.slug}.html`))
+  const exactGradeTable=new Set([...seatDriveDecisions.filter(guide=>!guide.image).map(guide=>`/${guide.slug}.html`), ...phase19ParkingSeatPages])
+  const sourceOnlyCost=new Set(carCostRound3Guides.filter(guide=>!guide.image&&guide.imageEvidence==='not-produced').map(guide=>`/${guide.slug}.html`))
   for(const url of urls){
     const pathname=new URL(url).pathname
     if(trust.has(pathname)) continue
@@ -730,7 +733,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
     const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(body) || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
     const catalogFallback=exactGradeTable.has(pathname) && body.includes('照合済み制作画像はありません') && body.includes('年式とグレードを固定した公表値') && (body.match(/<th scope="row">/g)||[]).length>=10
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com)\//.test(body)) || catalogFallback,`${pathname}: no image or manufacturer fallback`)
+    const costSourceFallback=sourceOnlyCost.has(pathname)&&body.includes('掲載可能な照合済み制作画像はありません')&&(body.match(/<th scope="row">/g)||[]).length>=8&&(body.match(/メーカー個別諸元/g)||[]).length>=2
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com)\//.test(body)) || catalogFallback || costSourceFallback,`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)
