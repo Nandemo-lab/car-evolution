@@ -7,10 +7,10 @@ export const queuedImageHistory = [
     "period": "2001年発売時",
     "exampleCode": "GD1（代表。完成後に年次・グレードと再照合）",
     "appearance": "大きな一体形ヘッドライト、短いノーズ、背の高い5ドア",
-    "grade": "A・Fパッケージ FF",
+    "grade": "A 標準 FF",
     "source": "https://global.honda/jp/news/2001/4010621-fit.html",
     "filename": "fit-gd1-2001-a-ff-review.png",
-    "subject": "フィット 初代 A・Fパッケージ FF"
+    "subject": "フィット 初代 A 標準 FF（Fパッケージ非装着）"
   },
   {
     "slug": "fit",

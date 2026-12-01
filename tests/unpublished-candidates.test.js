@@ -54,7 +54,8 @@ test('all forty-two image jobs remain gated after specification checks', () => {
   assert.deepEqual(header, ['filename', 'model', 'generation', 'year', 'grade', 'spec_status', 'spec_reference', 'production_status', 'missing_evidence', 'after_production', 'public_status'])
   assert.deepEqual(new Set(jobs.map(row => row[0])), new Set(unpublishedVehicles.flatMap(vehicle => vehicle.images.plannedFiles.map(file => file.filename))))
   assert.equal(jobs.filter(row => row[5] === '諸元確定').length, unpublishedStageSpecs.length)
-  assert.ok(jobs.every(row => row[7] === '追加資料要' && row[9].includes('制作後照合要') && row[10] === '画像未完成・公開除外'))
+  assert.ok(jobs.every(row => ['追加資料要', '代替制作条件確定'].includes(row[7]) && row[9].includes('制作後照合要') && row[10] === '画像未完成・公開除外'))
+  assert.equal(jobs.filter(row => row[7] === '代替制作条件確定').length, 1)
 })
 
 test('staged comparison routes link only to published cars and stay outside public search', () => {
@@ -71,7 +72,7 @@ test('staged comparison routes link only to published cars and stay outside publ
 })
 
 test('staged grade specifications remain attached to a matching official year and drive', () => {
-  assert.equal(unpublishedStageSpecs.length, 41)
+  assert.equal(unpublishedStageSpecs.length, 42)
   assert.deepEqual(new Set(unpublishedStageSpecs.map(spec => spec.slug)), new Set(['fit', 'odyssey', 'brz', 'note', 'dayz', 'swift', 'impreza', 'mira-es', 'c-hr', 'corolla-touring', 'alto', 'wagon-r', 'civic', 'yaris-cross', 'x-trail', 'leaf', 'mazda3', 'outlander-phev']))
   const identities = new Set()
   for (const spec of unpublishedStageSpecs) {
