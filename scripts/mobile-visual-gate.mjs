@@ -84,6 +84,13 @@ try {
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
         } : null,
       }), production)
+      const overflowCandidates = !production && path === '/cars/harrier.html' ? await page.evaluate(targetWidth =>
+        [...document.querySelectorAll('body *')].map(element => {
+          const rect = element.getBoundingClientRect()
+          return { element: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${element.className && typeof element.className === 'string' ? `.${element.className.trim().replace(/\s+/g, '.')}` : ''}`,
+            left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) }
+        }).filter(item => item.right > targetWidth + 1 && item.width > 0)
+          .sort((a, b) => b.right - a.right).slice(0, 15), width) : null
       const withheldCompareProbe = !production && path === '/cars/harrier.html' ? await (async () => {
         const stage = page.locator('#compare-stage')
         const fallback = page.locator('.compare-image-unavailable')
@@ -509,7 +516,7 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, withheldCompareProbe, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, overflowCandidates, withheldCompareProbe, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
       await page.close()
     }
     await context.close()
