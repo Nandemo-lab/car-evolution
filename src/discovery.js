@@ -45,7 +45,7 @@ export function getSlugFromPath(pathname = window.location.pathname) {
 // TOP is a single catalogue, not a collection of page hero crops. Every
 // non-anchor asset is rendered to the same front-right studio specification.
 const topCardImages = Object.fromEntries([
-  'alphard','vellfire','noah','voxy','esquire','prius','harrier','sienta','corolla-cross','aqua','rav4','yaris','raize','roomy','serena','roox','stepwgn','freed','n-box','vezel','n-one','delica-d5','delica-mini','solio','spacia','jimny','hustler','wagon-r-smile','tanto','move','cx-5','pajero','forester','crosstrek','levorg','legacy','e-sky','land-cruiser-fj','elgrand','kicks','cr-v','insight','super-one',
+  'alphard','vellfire','voxy','esquire','prius','harrier','sienta','corolla-cross','aqua','rav4','yaris','raize','roomy','serena','roox','stepwgn','freed','n-box','vezel','n-one','delica-d5','delica-mini','solio','spacia','jimny','hustler','wagon-r-smile','tanto','move','cx-5','pajero','forester','crosstrek','levorg','legacy','e-sky','land-cruiser-fj','elgrand','kicks','cr-v','insight','super-one',
 ].map(slug=>[slug,`/images/top-cards/${slug}.webp`]))
 
 const topCardPresentation = {
@@ -75,7 +75,7 @@ export const topCardVisualAudit = Object.fromEntries([
 // published vehicles. Page Hero and comparison imagery remain independent.
 export function getDiscoveryImage(car) {
   // 2022 VOXYのTOP派生は公式S-Zと灯体・グリルが異なるため掲載を保留。
-  if (car.slug === 'voxy') return null
+  if (car.slug === 'voxy' || car.slug === 'noah') return null
   return topCardImages[car.slug] || car.homeCardImage || car.heroImage
 }
 
