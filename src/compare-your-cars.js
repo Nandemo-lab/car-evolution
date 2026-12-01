@@ -5,7 +5,7 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill } from './verified-vehicle-filter.js'
-import { addCandidate, candidateShareQuery, exactComparisonKeys, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates } from './vehicle-selection-journey.js'
+import { addCandidate, candidateShareQuery, exactComparisonKeys, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters } from './vehicle-selection-journey.js'
 import { annualFuelComparison } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
@@ -65,7 +65,7 @@ if (form) {
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
-    <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。</p>
+    <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。絞り込み条件はこのタブ内で引き継ぎます。</p>
     <div class="vehicle-filter-controls">
       <label>車名・型式・世代・グレード <input name="vehicleQuery" type="search" autocomplete="off" placeholder="例：ヴォクシー ZRR80W"></label>
       <label>メーカー <select name="maker"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.car.brand || row.car.maker))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
@@ -116,7 +116,7 @@ if (form) {
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
         <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol><button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と絞り込み条件をURLで共有</a>。3台目は左右の選択ボタンで入れ替えられます。</p>`
+    }).join('')}</ol><button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。3台目は左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
@@ -137,7 +137,7 @@ if (form) {
     candidateResults.innerHTML = candidates.length ? `<p>${candidates.length}件の確認済み仕様。${candidates.length > visible.length ? '先頭40件を表示。条件を追加してください。' : ''}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList()
   }
-  filterControls.addEventListener('input', renderCandidates)
+  filterControls.addEventListener('input', () => { writeJourneyFilters(selectedFilters(), session()); renderCandidates() })
   candidateResults.addEventListener('click', event => {
     const add = event.target.closest('button[data-verified-add]')
     if (add) {
@@ -185,15 +185,20 @@ if (form) {
     renderCandidates()
     finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
   })
+  const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors']
+  // A shared shortlist is a fresh set of choices. Never mix another tab's
+  // private search words or old filters into a link opened from an article.
+  const restoredFilters = hasSharedCandidates || sharedFilters.some(name => incoming.has(name)) ? {} : readJourneyFilters(session())
   for (const input of filterControls.querySelectorAll('select,input')) {
-    const value = incoming.get(input.name)
+    const value = incoming.has(input.name) ? incoming.get(input.name) : restoredFilters[input.name]
     if (value == null) continue
-    if (input.type === 'checkbox') input.checked = value === '1'
+    if (input.type === 'checkbox') input.checked = value === '1' || value === true
     else {
       input.value = value
       if (!input.checkValidity() || input.tagName === 'SELECT' && ![...input.options].some(option => option.value === value)) input.value = ''
     }
   }
+  writeJourneyFilters(selectedFilters(), session())
   if (rejectedSharedCandidates || candidateKeys.length || [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
     finder.open = true
     renderCandidates()

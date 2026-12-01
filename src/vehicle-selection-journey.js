@@ -1,7 +1,36 @@
 // Only keys from the published, source-backed grade registry may enter a list.
-// The URL is the entire state: no cookies, localStorage or remote requests.
+// Candidate keys are shareable in the URL; filter words stay in this tab.
 export const MAX_CANDIDATES = 3
 const SAVED_CANDIDATES_KEY = 'carvista.verified-candidates.v1'
+const SESSION_FILTERS_KEY = 'carvista.vehicle-filters.v1'
+const filterNames = ['vehicleQuery', 'maker', 'seats', 'drive', 'powertrain', 'yearMin', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors']
+
+function cleanJourneyFilters(filters) {
+  if (!filters || typeof filters !== 'object' || Array.isArray(filters)) return {}
+  const values = {}
+  for (const name of filterNames) {
+    const value = filters[name]
+    if (name === 'slidingDoors') { if (value === true) values[name] = true; continue }
+    if (typeof value !== 'string') continue
+    const trimmed = value.trim()
+    if (trimmed && trimmed.length <= 80) values[name] = trimmed
+  }
+  return values
+}
+
+// The search word and filter choices stay in this tab. Unlike candidate keys,
+// they are not silently added to a shareable URL or persistent local storage.
+export function readJourneyFilters(storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(SESSION_FILTERS_KEY) || 'null')
+    return saved?.version === 1 ? cleanJourneyFilters(saved.values) : {}
+  } catch { return {} }
+}
+
+export function writeJourneyFilters(filters, storage) {
+  try { storage.setItem(SESSION_FILTERS_KEY, JSON.stringify({ version: 1, values: cleanJourneyFilters(filters) })); return true }
+  catch { return false }
+}
 
 export function selectCandidateKeys(raw, rows) {
   const keys = String(raw || '').split(',').filter(Boolean)

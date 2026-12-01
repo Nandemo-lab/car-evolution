@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec } from '../src/vehicle-selection-journey.js'
+import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec, readJourneyFilters, writeJourneyFilters, candidateShareQuery } from '../src/vehicle-selection-journey.js'
 import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
 
 const storage = () => {
@@ -20,6 +20,20 @@ test('local candidate save is explicit, limited to three published grades and cl
   assert.equal(clearSavedCandidates(store), true)
   assert.deepEqual(restoreCandidateList(rows, store), [])
   assert.equal(saveCandidateList(['invented:0:grade'], rows, store), false)
+})
+
+test('same-tab filter choices survive tool navigation without entering the shared URL or local save', () => {
+  const store = storage()
+  const choices = { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', heightMax: '1900', slidingDoors: true,
+    purchaseYen: '3000000' }
+  assert.equal(writeJourneyFilters(choices, store), true)
+  assert.deepEqual(readJourneyFilters(store), { vehicleQuery: 'ノア ZWR90W', seats: '7', yearMin: '2022', heightMax: '1900', slidingDoors: true })
+  assert.equal(store.getItem('carvista.verified-candidates.v1'), null)
+  const shared = candidateShareQuery([rows[0].key], rows, choices)
+  assert.ok(!shared.includes('vehicleQuery') && !shared.includes('purchaseYen'))
+  assert.equal(new URLSearchParams(shared).get('seats'), '7')
+  store.setItem('carvista.vehicle-filters.v1', '{invalid')
+  assert.deepEqual(readJourneyFilters(store), {})
 })
 
 test('saved candidate data cannot load unknown, duplicate or excessive grade keys', () => {
