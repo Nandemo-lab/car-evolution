@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
-import { findModels, findModelDestinations } from '../src/model-finder.js'
+import { findModels, findModelDestinations, exactGradeFromModelQuery } from '../src/model-finder.js'
+import { availableComparisonSpecs, compareSelection } from '../src/compare-selection.js'
 
 const cars = await Promise.all(readdirSync(new URL('../src/cars/', import.meta.url))
   .filter(name => name.endsWith('.js'))
@@ -42,4 +43,25 @@ test('short B4 is a Legacy name, while image-pending models never enter live sea
     assert.deepEqual(matches(query), [], query)
     assert.deepEqual(carRoutes(query), [], query)
   }
+})
+
+test('a spaced hybrid grade query finds the vehicle, then an exact grade survives its comparison link', () => {
+  const query = 'ノア 2022 6AA-ZWR90W ハイブリッド S-G 7人乗り'
+  assert.deepEqual(matches('ノア 2022 ハイブリッド S-G'), ['noah:3'])
+  const link = findModelDestinations(cars, query, 12).find(result => result.kind === '任意比較')?.href
+  const params = new URL(link, 'https://carvista.jp').searchParams
+  assert.equal(params.get('leftCar'), 'noah')
+  assert.equal(params.get('leftGeneration'), '3')
+  const gradeId = params.get('leftGrade')
+  assert.equal(gradeId, '2022-10141632')
+  const grade = availableComparisonSpecs('noah', 3).find(item => item.id === gradeId)
+  assert.equal(grade.code, '6AA-ZWR90W')
+  assert.equal(grade.seats, 7)
+  const noah = cars.find(car => car.slug === 'noah')
+  const voxy = cars.find(car => car.slug === 'voxy')
+  assert.equal(compareSelection({ car: noah, generation: noah.generations[3], index: 3, specId: gradeId },
+    { car: voxy, generation: voxy.generations[3], index: 3 })[0].spec.id, gradeId)
+  assert.equal(exactGradeFromModelQuery(noah, 3, 'ノア 2022 6AA-ZWR90W ハイブリッド S-G'), null,
+    'without seat count, the two verified grades share the same chassis code')
+  assert.equal(exactGradeFromModelQuery(noah, 3, 'ノア 2020 6AA-ZWR90W ハイブリッド S-G 7人乗り'), null)
 })

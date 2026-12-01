@@ -399,7 +399,7 @@ try {
         await page.goto(base + '/choose-two-vehicles.html?left=e-sky%3A0&right=noah%3A3&rightGrade=2022-10141632', { waitUntil: 'networkidle' })
         const fallback = await page.locator('[data-cost-fallback]').count() === 1 &&
           await page.locator('[data-fuel-planning]').count() === 0 &&
-          await page.locator('[data-cost-fallback] a[href="/used-car-estimate-compare.html"]').count() === 1
+          await page.locator('[data-cost-fallback] a[href^="/used-car-estimate-compare.html?spec=noah%3A3%3A2022-10141632"]').count() === 1
         // The comparison now offers one parking link per vehicle. Follow the
         // explicitly selected NOAH grade rather than treating both as one link.
         const selectedParking = await page.locator('#custom-compare-result a[href^="/parking-clearance.html?spec=noah%3A3%3A2022-10141632"]').getAttribute('href')

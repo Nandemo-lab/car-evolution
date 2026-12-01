@@ -422,6 +422,10 @@ if (form) {
         if (validGenerationPrefill(generation, bySlug.get(slug))) {
           pair.generation.value = generation
           populateSpecs(pair)
+          const grade = params.get(index === 0 ? 'leftGrade' : 'rightGrade')
+          if (grade && availableComparisonSpecs(slug, Number(generation)).some(spec => spec.id === grade && spec.source && spec.grade && spec.code)) {
+            pair.spec.value = grade
+          }
         }
       }
     })
