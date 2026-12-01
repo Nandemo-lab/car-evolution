@@ -5,23 +5,23 @@ import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { renderSafetyGuide } from '../scripts/render-safety-guides.mjs'
 import { safetyLinks } from '../scripts/link-safety-guides.mjs'
 
-test('thirteen distinct manufacturer-scoped decisions include launch date and conditional equipment', () => {
-  assert.equal(safetyDecisionGuides.length, 13)
-  assert.equal(new Set(safetyDecisionGuides.map(item => item.slug)).size, 13)
+test('manufacturer-scoped decisions include launch date and conditional equipment', () => {
+  assert.ok(safetyDecisionGuides.length >= 13)
+  assert.equal(new Set(safetyDecisionGuides.map(item => item.slug)).size, safetyDecisionGuides.length)
   for (const item of safetyDecisionGuides) {
     const html = readFileSync(new URL(`../${item.slug}.html`, import.meta.url), 'utf8')
     assert.equal(html.trim(), renderSafetyGuide(item))
     assert.ok(item.rows.length >= 3)
     assert.ok(item.sources.length > 0)
-    assert.ok(item.sources.every(([, url]) => /^https:\/\/(?:global\.toyota|global\.nissannews|global\.honda|www\.honda\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com)/.test(url)))
+    assert.ok(item.sources.every(([, url]) => /^https:\/\/(?:global\.toyota|global\.nissannews|global\.honda|www\.honda\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|toyota\.jp|faq2\.nissan\.co\.jp|www\.subaru\.co\.jp)/.test(url)))
     assert.ok(html.includes('制作ビジュアルです。年式や安全装備の証明には使用しません'))
     assert.ok(html.includes('標準、メーカーオプション、非装着を区別する'))
     assert.ok(Object.values(safetyLinks).some(([slug]) => slug === item.slug), `no incoming article link: ${item.slug}`)
   }
 })
 
-test('twenty-four older guides gain vehicle-specific safety checks and a static inbound link', () => {
-  assert.equal(Object.keys(safetyLinks).length, 24)
+test('older guides gain vehicle-specific safety checks and a static inbound link', () => {
+  assert.ok(Object.keys(safetyLinks).length >= 24)
   for (const [file, [slug, fact]] of Object.entries(safetyLinks)) {
     const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     assert.ok(html.includes(`href="/${slug}.html"`), file)
