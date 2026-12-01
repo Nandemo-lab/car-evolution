@@ -119,6 +119,12 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       description: '六角グリルは複数意匠。灯火と後部も見て改良時期とグレードを分ける。',
       image: '',
     }] : []),
+    ...(slug === 'kicks' ? [{
+      href: '/kicks-p15-2022-2wd-four-cargo-fuel.html',
+      label: '2022年キックスP15の2WDと4WD｜荷室と燃料費',
+      description: '同年XとX FOURで荷室423L・276L、WLTC燃費23.0・19.2km/L。用途と費用を揃えて判断。',
+      image: '',
+    }] : []),
     ...(slug === 'voxy' ? [{
       href: '/voxy-80-standard-vs-zs.html',
       label: 'ヴォクシー80系の標準車とZS',
