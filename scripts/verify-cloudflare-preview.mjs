@@ -64,7 +64,7 @@ async function walk(dir) {
   }
 }
 await walk(resolve('public'))
-if (files.length !== 357) throw Error(`Expected 357 existing public image assets, found ${files.length}; check baseline before proceeding`)
+if (files.length !== 364) throw Error(`Expected 357 immutable images plus 7 independent reviewed TOP assets, found ${files.length}`)
 // Small batches bound memory while comparing bytes, not only dimensions or HTTP status.
 for (let index = 0; index < files.length; index += 8) {
   await Promise.all(files.slice(index, index + 8).map(async file => {

@@ -1,0 +1,48 @@
+name: Adopted TOP design regression
+on:
+  pull_request:
+    branches:
+      - main
+      - 'codex/phase*-*'
+      - 'codex/top-design-phase19-integration-*'
+      - 'release/*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.64.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:cloudflare
+      - name: Start isolated local preview
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-refresh.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - run: node scripts/capture-home-refresh.cjs
+      - run: node scripts/check-top-design-regression.cjs
+      - run: node scripts/measure-home-vitals.cjs http://127.0.0.1:4173/ after
+      - name: Keep approved first-view speed and stability
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const after = JSON.parse(fs.readFileSync('top-refresh-evidence/vitals-after.json'))
+          for (const width of [390, 1440]) {
+            const next = after.summary[width]
+            console.log(`${width}px: LCP ${next.lcp.toFixed(0)}ms; CLS ${next.cls.toFixed(4)}`)
+            if (next.lcp > 2500 || next.cls > (width === 390 ? 0.06 : 0.03)) throw Error(`Performance regression at ${width}px`)
+          }
+          NODE
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: top-refresh-evidence
+          path: top-refresh-evidence/
+          retention-days: 30

@@ -52,10 +52,14 @@ jobs:
           test -f dist/fonts/ZenKakuGothicNew-Medium.woff2
           test -f dist/fonts/ZenKakuGothicNew-Bold.woff2
           mapfile -d '' images < <(find public -type f \( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.ico' \) -print0)
-          test "${#images[@]}" -eq 357
+          test "${#images[@]}" -eq 364
           test "$(wc -l < docs/operations/approved-asset-sha256.txt)" -eq 357
+          test "$(wc -l < docs/operations/top-reviewed-assets-sha256.txt)" -eq 7
           sha256sum --check --status docs/operations/approved-asset-sha256.txt || { echo 'An approved source image differs'; exit 1; }
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt || { echo 'A reviewed TOP image differs'; exit 1; }
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt || { echo 'A reviewed TOP hero differs'; exit 1; }
           test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6 || { echo 'Unapproved full design in release'; exit 1; }
+          ! grep -qi 'noindex' dist/index.html || { echo 'Review noindex leaked into production'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Capture production URL difference before deployment
         run: |

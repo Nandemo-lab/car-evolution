@@ -1,0 +1,32 @@
+{
+  "approvedCommit": "1d6dbd13608d0a1df48ed3bbc4eb9c2d493d48dd",
+  "ciRun": 46769531251,
+  "cssSha256": "7a819451579a7e36b8e55bf2c6b22ebd821b7a729d80adfc20d5381fce8cd241",
+  "screenshots": {
+    "390": {
+      "sha256": "7b46b067616092ffe46730af4b61f4873d9dac6cda2a3ab30f281590791e378e",
+      "fixedRegionBottom": 612,
+      "geometry": {
+        "hero": [0, 0, 390, 260],
+        "title": [22, 82, 213.46875, 74.78125],
+        "search": [22, 264, 346, 54],
+        "shortcuts": [22, 328, 346, 54],
+        "compare": [22, 382, 346, 230.8125],
+        "list": [0, 612.8125, 390]
+      }
+    },
+    "1440": {
+      "sha256": "7ffbe3f31069a3964f07a86924e892527f186c3b337fb3712e859d474d3aea17",
+      "fixedRegionBottom": 1252,
+      "geometry": {
+        "hero": [0, 0, 1440, 620],
+        "title": [120, 184.796875, 600, 171.5],
+        "search": [120, 604, 1200, 72],
+        "shortcuts": [120, 694, 1200, 70],
+        "compare": [120, 764, 1200, 488.859375],
+        "list": [120, 1252.859375, 1200]
+      }
+    }
+  },
+  "comparison": "Only the approved hero, search and three-generation comparison above the model list are compared pixel by pixel. Vehicle counts and all catalogue content below this boundary may change."
+}
