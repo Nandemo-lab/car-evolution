@@ -16,10 +16,10 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 51)
+  assert.equal(result.statuses.PARTIAL, 61)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
-  assert.equal(result.statuses.UNVERIFIED, 116)
+  assert.equal(result.statuses.UNVERIFIED, 114)
   assert.equal(result.statuses.MISMATCH, 5)
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/voxy/gen1-2001.png' && row[3] === 'UNVERIFIED'))
@@ -27,6 +27,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
   assert.equal(history.filter(row => row[7] === '86cf3733' && row[2] === 'PARTIAL').length, 7)
   assert.equal(history.filter(row => row[7] === '2494b8d3' && row[2] === 'PARTIAL').length, 9)
+  assert.equal(history.filter(row => row[7] === '22b9175e' && row[2] === 'PARTIAL').length, 10)
 })
 
 test('newly registered artwork needs an explicit transition before promotion', () => {
