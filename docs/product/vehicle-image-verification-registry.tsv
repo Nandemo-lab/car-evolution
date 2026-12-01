@@ -1,14 +1,14 @@
 path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
-/apple-touch-icon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.ico			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/favicon.svg			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
+/apple-touch-icon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/favicon.ico			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ICOのディレクトリ構造を検査。PNGデータは含むがサイズとオフセット値が壊れており、アイコンとして正常に復号できない。画像ファイルは保全し、ページ参照をPNGへ切り替える。	2026-12-01
+/favicon.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/favicon.svg			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	SVGソースを実見。矩形と円だけのサイトアイコンで、実車外観の照合対象外。ファイルは保全。	2026-12-01
 /generations/voxy-2001.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/21792373/	2001年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
 /generations/voxy-2007.png	非掲載の旧制作素材	TOYOTA	UNVERIFIED	https://global.toyota/jp/album/images/21781368/	2007年発売時のToyota公式アルバム。模式図との外観仕様照合には利用不可	当該ファイルを目視確認。車体は窓・灯体・ホイールを矩形等に省略した模式図で、型式・グレード・年式の写真証明に使用できない。公開HTMLからの参照は見つからず、既存ファイルは保全する。	2026-11-30
 /generations/voxy-2014.png	非掲載の旧制作素材	TOYOTA	MISMATCH	https://global.toyota/pages/global_toyota/your-vehicle/VOXY80_2.pdf#page=1	トヨタ2014年型VOXY公式救援資料p1の前3/4実車写真と模式画像を個別目視比較	模式画像は白い矩形灯体・無地の車体側面・単純な角型前面。公式2014年型の細長い灯体・複層グリル・車体ラインと一致せず、世代外観の識別画像として不適切。公開ソース参照0を確認。ファイル保全。	2026-12-01
 /generations/voxy-2022.png	非掲載の旧制作素材	TOYOTA	MISMATCH	https://global.toyota/pages/global_toyota/your-vehicle/VOXY90_1.pdf#page=1	トヨタ2022年型VOXY公式救援資料p1の前3/4実車写真と模式画像を個別目視比較	模式画像は横一線の白い発光帯と角型灯体・無地の前面を描く。公式2022年型の上下に分かれた灯体と大型グリルに一致せず、年式の見分け方に使えない。公開ソース参照0を確認。ファイル保全。	2026-12-01
-/icon-192.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
-/icon-512.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	実車の型式・年式・外観根拠には使用しない。	未実施
+/icon-192.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
+/icon-512.png			UNVERIFIED		サイトアイコン。実車外観の照合対象外（ファイル保全対象）	ロゴを実見。車両写真ではなく外観・年式・グレードを示さない。画像ファイルは保全。	2026-12-01
 /images/cars/alphard/30-post-facelift-v1.png	/alphard-30-zenki-kouki.html	TOYOTA	PARTIAL	https://global.toyota/jp/newsroom/toyota/20433735.html	2018年改良アルファードの公式写真と制作画像を実見	改良後の縦桟大面積グリル、細長い灯体と大きな両端開口は共通。黒色車・車輪・灯体内部・グレード・発売月の完全一致は証明できない。	2026-12-01
 /images/cars/alphard/30-pre-facelift-v1.png	/alphard-30-zenki-kouki.html	TOYOTA	PARTIAL	https://global.toyota/jp/newsroom/toyota/21800077.html	2015年アルファードG Fパッケージ公式前方斜め写真と制作画像を実見	縦の大面積グリルと曲線灯体、側面輪郭に共通点。黒色画像と公式白色車は同条件でなく、灯体内部・バンパー・グレードと駆動方式を確定しない。	2026-12-01
 /images/cars/alphard/compare-front-detail-v2.png		TOYOTA	PARTIAL	https://global.toyota/jp/album/images/39287263/	2023年公式アルファードの前方外観写真と制作前面拡大を個別目視比較	金色車の格子状グリルと細い灯体、縦長の両端開口は世代の特徴として共通。制作画像の格子数、灯体内部、開口輪郭と装備は公式と完全一致しない。	2026-12-01

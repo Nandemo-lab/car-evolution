@@ -1,6 +1,7 @@
 import { compareOwnershipCosts } from './ownership-cost.js'
 import { fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
+import { buyerDecisionContext } from './buyer-decision-context.js'
 
 const yen = value => value.toLocaleString('ja-JP')
 const storage = () => { try { return sessionStorage } catch { return null } }
@@ -134,6 +135,20 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         body.append(tr)
       }
       table.append(body); scroll.append(table); result.append(scroll)
+      const decision = document.createElement('section')
+      const title = document.createElement('h4'); title.textContent = '同じ候補の予算・駐車寸法も確認'; decision.append(title)
+      for (const [index, item] of selected.entries()) {
+        const context = buyerDecisionContext(item.spec, {
+          purchaseYen: assumptions[index].purchaseYen,
+          purchaseBudgetMan: form.elements.purchaseBudgetMan.value,
+          spaceLength: form.elements.spaceLength.value, spaceWidth: form.elements.spaceWidth.value,
+          limitHeight: form.elements.limitHeight.value, sideMargin: form.elements.sideMargin.value,
+        })
+        const paragraph = document.createElement('p')
+        paragraph.textContent = `${item.car.vehicleName} ${item.spec.grade}：${context.budgetText}。${context.parkingText}。`
+        decision.append(paragraph)
+      }
+      result.append(decision)
       const note = document.createElement('p'); note.textContent = '頭金＋返済総額＋保有年数分の燃料・税金・保険・整備費－その年数の売却想定額。借入元金と購入総額は重複して加算していません。将来の価格や実費を保証しません。'; result.append(note)
     } catch (error) { result.textContent = error instanceof Error ? error.message : '入力値を確認してください' }
   })

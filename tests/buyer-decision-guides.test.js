@@ -5,10 +5,10 @@ import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
-test('eight distinct buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 8)
-  assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, 8)
-  assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, 8)
+test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
+  assert.equal(buyerDecisionGuides.length, 12)
+  assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
+  assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
     const [[lSlug, lGeneration, lId], [rSlug, rGeneration, rId]] = [item.left, item.right]
     const leftCar = (await import(`../src/cars/${lSlug}.js`)).default

@@ -1,0 +1,34 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { inspectPublicImageReferences } from '../scripts/image-reference-policy.mjs'
+
+const registry = new Map([
+  ['/images/cars/harrier/gen4-2020-mxua80.png', 'MISMATCH'],
+  ['/images/cars/harrier/allowed.png', 'PARTIAL'],
+  ['/favicon.png', 'UNVERIFIED'],
+  ['/favicon.ico', 'UNVERIFIED'],
+])
+
+test('build-page image gate rejects stopped artwork in HTML and social previews', () => {
+  const html = `<img src="/images/cars/harrier/gen4-2020-mxua80.png?size=small" alt="">
+    <meta property="og:image" content="https://carvista.jp/images/cars/harrier/gen4-2020-mxua80.png">
+    <source srcset="/images/cars/harrier/allowed.png 1x, /images/cars/harrier/gen4-2020-mxua80.png 2x">
+    <meta name="twitter:image" content="https://other.example/images/cars/harrier/gen4-2020-mxua80.png">
+    <img src="/images/cars/harrier/unknown.png" alt="">`
+  assert.deepEqual(inspectPublicImageReferences(html, '/cars/harrier.html', registry), [
+    { type: 'mismatched-image-published', page: '/cars/harrier.html', asset: '/images/cars/harrier/gen4-2020-mxua80.png' },
+    { type: 'unregistered-image-published', page: '/cars/harrier.html', asset: '/images/cars/harrier/unknown.png' },
+  ])
+})
+
+test('image gate accepts registered source and public icons', () => {
+  const html = `<img src="/images/cars/harrier/allowed.png" alt=""><link rel="icon" href="/favicon.png">`
+  assert.deepEqual(inspectPublicImageReferences(html, '/', registry), [])
+})
+
+test('broken ICO cannot be selected as the visible icon or social preview', () => {
+  const html = `<link href="/favicon.ico" rel="icon"><meta content="https://carvista.jp/favicon.ico" property="og:image">`
+  assert.deepEqual(inspectPublicImageReferences(html, '/', registry), [
+    { type: 'invalid-icon-published', page: '/', asset: '/favicon.ico' },
+  ])
+})
