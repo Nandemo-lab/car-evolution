@@ -226,7 +226,25 @@ try {
         const candidates = await page.locator('[data-verified-candidates] button[data-verified-key]').count()
         await page.locator('[data-verified-candidates] button[data-verified-side="0"]').first().click()
         const selected = await page.locator('[name="leftCar"]').inputValue()
-        return { passed: candidates > 0 && Boolean(selected), candidates, selected }
+        await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('')
+        const query = page.locator('.vehicle-filter-controls input[name="vehicleQuery"]')
+        const powertrain = page.locator('.vehicle-filter-controls select[name="powertrain"]')
+        await query.fill('Super-ONE')
+        await powertrain.selectOption('電気自動車')
+        const evFound = (await page.locator('[data-verified-candidates]').innerText()).includes('Super-ONE')
+        await powertrain.selectOption('ガソリン')
+        const evExcludedFromGas = await page.locator('[data-verified-candidates] button[data-verified-key]').count() === 0
+        await query.fill('ライズ')
+        const gasGrades = await page.locator('[data-verified-candidates]').innerText()
+        await powertrain.selectOption('ハイブリッド')
+        const hybridGrades = await page.locator('[data-verified-candidates]').innerText()
+        await query.fill('')
+        await powertrain.selectOption('')
+        await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
+        return { passed: candidates > 0 && Boolean(selected) && evFound && evExcludedFromGas &&
+          gasGrades.includes('5BA-A201A') && !gasGrades.includes('5AA-A202A') &&
+          hybridGrades.includes('5AA-A202A') && !hybridGrades.includes('5BA-A201A'),
+          candidates, selected, evFound, evExcludedFromGas }
       })() : null
       const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
         // The comparison probe above can leave two candidates in this tab.

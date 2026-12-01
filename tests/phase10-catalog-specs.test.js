@@ -22,7 +22,7 @@ test('dated Nissan catalogs cover both Roox generations with distinct type codes
   }
   assert.equal(phase10CatalogSpecs['roox:0'][0].fuelEconomy, undefined)
   assert.deepEqual(phase10CatalogSpecs['roox:1'][0].fuelEconomy, { cycle: 'WLTC', kmPerL: 21 })
-  assert.equal(verifiedVehicleRows(cars).length, 608)
+  assert.equal(verifiedVehicleRows(cars).length, 609)
 })
 
 test('a saved comparison link restores the exact Roox B4 and BB catalog grades', () => {
@@ -42,7 +42,7 @@ test('FJ and Super-ONE retain their exact maker specifications without treating 
   assert.deepEqual(phase10MoreCatalogSpecs['land-cruiser-fj:0'][0].fuelEconomy, { cycle: 'WLTC', kmPerL: 8.7 })
   assert.equal(phase10MoreCatalogSpecs['land-cruiser-fj:0'][0].code, '3BA-TRJ240W-GGTPK')
   assert.equal(phase10MoreCatalogSpecs['super-one:0'][0].fuelEconomy, undefined)
-  assert.equal(verifiedVehicleRows(cars).length, 608)
+  assert.equal(verifiedVehicleRows(cars).length, 609)
 })
 
 test('Nissan AUTECH archives expose separate E50 and E51 Rider dimensions and restore their exact selections', () => {
@@ -58,7 +58,7 @@ test('Nissan AUTECH archives expose separate E50 and E51 Rider dimensions and re
   assert.equal(phase10HeritageCatalogSpecs['elgrand:0'][0].weight, undefined)
   assert.equal(phase10HeritageCatalogSpecs['elgrand:0'][0].fuelEconomy, undefined)
   assert.equal(phase10HeritageCatalogSpecs['elgrand:1'][0].weight, 2010)
-  assert.equal(verifiedVehicleRows(cars).length, 608)
+  assert.equal(verifiedVehicleRows(cars).length, 609)
 })
 
 test('November 1994 AUTECH brochure identifies the six-seat C23 Urban Resort separately from later eight-seat Serenas', () => {
