@@ -45,14 +45,14 @@ export const safetyDecisionGuides = [
     models: [{ name: '初代CX-5 KE系', url: '/cars/cx-5.html' }],
     answer: '2012年2月発売時のスマート・シティ・ブレーキ・サポート（SCBS）はXD L Package標準、XDと20Sはメーカーセットオプション。2013年10月の一部改良でSCBSを全車標準化しました。2015年1月発売の大幅改良はi-ACTIVSENSEや内外装も進化しますが、2013年のSCBS標準化と同一の変更ではありません。',
     decision: '低速時の衝突被害軽減を重視して初期2012年車を選ぶなら、XD L PackageかXD/20Sのセットオプション装着を先に確認します。2013年10月以降はSCBSの全車標準化を境界とし、別の機能を求める場合は2015年改良時のi-ACTIVSENSEを個別の装備表で照合。ディーゼルかガソリンかだけで安全支援を決めません。',
-    fieldCheck: '2013年登録車は10月の前後で装備が異なります。KE系の型式、発売時グレード、オプション票を販売店で照会し、カメラ・フロントガラス・バンパーの交換履歴を確認します。2017年発売のKF系の安全装備を初代KEへ遡らせません。',
+    fieldCheck: '2013年登録車は10月の前後で装備が異なります。KE系の型式、発売時グレード、オプション票を販売店で照会し、カメラ・フロントガラス・バンパーの交換履歴を確認します。2015年改良の水平フィングリルとシグネチャーLED付き灯火は全車設定ですが、PROACTIVEで標準のALH・BSM・LASを改良車の全グレードへ一般化できません。外装交換もあり得るため顔だけで安全機能を推定せず、2017年発売KF系の装備も初代KEへ遡らせません。',
     rows: [
       ['2012年2月発売', 'SCBSはXD L Package標準、XD・20Sはメーカーセットオプション。', '初期車のグレードと装着票を確認。'],
       ['2013年10月改良', '低速時SCBSを全車標準装備。2.5Lガソリンも追加。', '2013年の登録月だけで前後を推定しない。'],
       ['2015年1月大幅改良', 'i-ACTIVSENSEや外観・室内装備を見直し。', 'SCBSと他の運転支援を別の機能として照合。'],
     ],
     sources: [['マツダ2012年初代CX-5発売・SCBS条件', 'https://newsroom.mazda.com/ja/publicity/release/2012/201202/120216a.html'], ['マツダ2013年SCBS全車標準化', 'https://newsroom.mazda.com/ja/publicity/release/2013/201310/131017b.html'], ['マツダ2015年1月のCX-5大幅改良', 'https://newsroom.mazda.com/ja/publicity/release/2014/201411/141120b.html']],
-    related: [['KF系2017年の安全技術境界', '/cx5-kf-2017-feb-aug-safety.html'], ['KEとKFの世代差', '/cars/cx-5.html']],
+    related: [['2012年と2015年のKE外観識別', '/cx5-ke-2012-vs-2015-front-face.html'], ['KF系2017年の安全技術境界', '/cx5-kf-2017-feb-aug-safety.html'], ['KEとKFの世代差', '/cars/cx-5.html']],
   },
   {
     slug: 'roomy-m900-2016-2018-2020-smart-assist',

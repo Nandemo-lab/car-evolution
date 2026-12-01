@@ -86,7 +86,7 @@ export const phase5CatalogSpecs = {
   ],
   "raize:0": [
     {"id": "catalog-202111-10140655", "grade": "2021年11月 G 4WD・5人乗り", "code": "3BA-A210A", "length": 3995, "width": 1695, "height": 1620, "wheelbase": 2525, "seats": 5, "source": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/202111/10140655/", "turningRadius": 4.9, "weight": 1040, "drive": "4WD", "fuelEconomy": {"cycle": "WLTC", "kmPerL": 17.4}},
-    {"id": "catalog-202111-10140652", "grade": "2021年11月 G FF・5人乗り", "code": "5BA-A201A", "length": 3995, "width": 1695, "height": 1620, "wheelbase": 2525, "seats": 5, "source": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/202111/10140652/", "turningRadius": 4.9, "weight": 970, "drive": "FF", "fuelEconomy": {"cycle": "WLTC", "kmPerL": 20.7}},
+    {"id": "catalog-202111-10140652", "grade": "2021年11月 G ガソリン FF・5人乗り", "code": "5BA-A201A", "length": 3995, "width": 1695, "height": 1620, "wheelbase": 2525, "seats": 5, "source": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/202111/10140652/", "turningRadius": 4.9, "weight": 970, "drive": "FF", "fuelEconomy": {"cycle": "WLTC", "kmPerL": 20.7}, "powertrain": "1.2L ガソリン", "powertrainSource": "https://toyota.jp/pages/contents/raize/001_p_001/4.0/pdf/spec/raize_spec_202111.pdf"},
     {"id": "catalog-202411-10155187", "grade": "2024年11月 Z FF・5人乗り", "code": "5BA-A201A", "length": 3995, "width": 1695, "height": 1620, "wheelbase": 2525, "seats": 5, "source": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/202411/10155187/", "turningRadius": 5.0, "weight": 980, "drive": "FF", "fuelEconomy": {"cycle": "WLTC", "kmPerL": 20.7}},
   ],
   "rav4:0": [

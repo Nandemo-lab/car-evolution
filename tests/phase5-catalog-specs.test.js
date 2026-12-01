@@ -52,8 +52,14 @@ test('new configurations add a measured difference rather than only a later cata
       assert.ok(!seen.has(measured), `${key}: ${spec.source} duplicates an unchanged grade`)
       seen.add(measured)
       if (spec.powertrain) {
-        assert.match(spec.grade, /ハイブリッド/)
-        assert.match(spec.code, /^(?:DAA|6AA)-/)
+        if (spec.powertrain.includes('ハイブリッド')) {
+          assert.match(spec.grade, /ハイブリッド/)
+          assert.match(spec.code, /^(?:DAA|6AA)-/)
+        } else {
+          assert.match(spec.grade, /ガソリン/)
+          assert.match(spec.code, /^5BA-/)
+          assert.ok(spec.powertrainSource?.includes('toyota.jp/'))
+        }
       }
     }
   }

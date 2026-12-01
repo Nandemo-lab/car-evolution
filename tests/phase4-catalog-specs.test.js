@@ -78,8 +78,8 @@ test('new conditions flow into the existing verified vehicle filters', () => {
 
 test('catalog gasoline and displacement data enrich only unambiguous grades', () => {
   const all = Object.values(phase4CatalogSpecs).flat()
-  assert.equal(all.filter(spec => spec.powertrain?.endsWith('ガソリン')).length, 100)
-  assert.equal(all.filter(spec => spec.powertrain?.endsWith('ハイブリッド')).length, 30)
+  assert.equal(all.filter(spec => spec.powertrain?.endsWith('ガソリン')).length, 98)
+  assert.equal(all.filter(spec => spec.powertrain?.endsWith('ハイブリッド')).length, 32)
   assert.equal(all.filter(spec => spec.powertrain === undefined).length, 20)
   for (const key of ['aqua:0', 'aqua:1', 'prius:3']) {
     assert.ok(phase4CatalogSpecs[key].every(spec => spec.powertrain === undefined), key)
@@ -96,5 +96,27 @@ test('catalog gasoline and displacement data enrich only unambiguous grades', ()
     assert.ok(spec?.source.includes('/ucar/catalog/'), `${key}:${id}`)
     assert.deepEqual([spec.powertrain, spec.drive, spec.fuelEconomy],
       [powertrain, drive, { cycle, kmPerL }])
+  }
+})
+
+test('2021 Raize G/Z 5AA-A202A rows remain e-SMART series hybrids', () => {
+  // Toyota's dated 2021-11 specification table separates hybrid G/Z
+  // (5AA-A202A) from gasoline G/Z (5BA-A201A).
+  const datedSpec = 'https://toyota.jp/pages/contents/raize/001_p_001/4.0/pdf/spec/raize_spec_202111.pdf'
+  for (const [id, grade, radius, weight] of [
+    ['catalog-202111-10140649', 'G', 4.9, 1060],
+    ['catalog-202111-10140643', 'Z', 5.0, 1070],
+  ]) {
+    const row = phase4CatalogSpecs['raize:0'].find(spec => spec.id === id)
+    assert.ok(row)
+    assert.equal(row.code, '5AA-A202A')
+    assert.equal(row.powertrainSource, datedSpec)
+    assert.match(row.grade, new RegExp(`2021年11月 ハイブリッド ${grade} FF`))
+    assert.equal(row.powertrain, '1.2L シリーズ式ハイブリッド')
+    assert.equal(row.turningRadius, radius)
+    assert.equal(row.weight, weight)
+    assert.deepEqual(row.fuelEconomy, { cycle: 'WLTC', kmPerL: 28 })
+    assert.match(row.source, new RegExp(`/car-RAIZE/202111/${id.slice(-8)}/$`))
+    assert.equal(availableComparisonSpecs('raize', 0).find(spec => spec.id === id), row)
   }
 })
