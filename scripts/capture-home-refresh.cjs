@@ -34,6 +34,7 @@ mkdirSync(out, { recursive: true })
           titleLineRects:[...document.querySelector('h1').childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>{const range=document.createRange();range.selectNodeContents(node);return range.getClientRects().length}),
           cardCount:document.querySelectorAll('.maker-cars .mini-card[href]').length,
           cardImages:document.querySelectorAll('.maker-cars .mini-card[href] img').length,
+          firstMakerColumns:getComputedStyle(document.querySelector('.maker-group .maker-cars')).gridTemplateColumns.split(' ').length,
           heldCards:[...document.querySelectorAll('.maker-cars .mini-card[href]')].filter(card=>card.querySelector('.mini-card-text-visual')).map(card=>card.getAttribute('href')),
           comparisonHref:document.querySelector('.home-evolution-link').getAttribute('href'),
           comparePhotoClear:[...document.querySelectorAll('.home-evolution-era')].every(era=>era.querySelector('.home-evolution-photo').getBoundingClientRect().bottom<=era.querySelector('span').getBoundingClientRect().top),
@@ -41,7 +42,10 @@ mkdirSync(out, { recursive: true })
       })
       if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.cardsLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
       if (width < 700 && data.titleLineRects.some(count=>count!==1)) throw Error(`Catchphrase wrapped beyond two lines at ${width}px: ${JSON.stringify(data.titleLineRects)}`)
-      if (data.cardCount!==43 || data.cardImages!==43 || data.heldCards.length!==0 || data.comparisonHref!=='/cars/voxy.html') throw Error(`Card count, reviewed images or comparison link changed: ${JSON.stringify(data)}`)
+      // Published models can grow; every listed car must still have a reviewed
+      // image. The accepted 43 are a floor, never a fixed rendering count.
+      if (data.cardCount<43 || data.cardImages!==data.cardCount || data.heldCards.length!==0 || data.comparisonHref!=='/cars/voxy.html') throw Error(`Card count, reviewed images or comparison link changed: ${JSON.stringify(data)}`)
+      if (width < 700 && data.firstMakerColumns !== 2) throw Error(`Mobile catalogue is not two columns at ${width}px`)
       if (!data.comparePhotoClear || !data.compareHeadingClear) throw Error(`VOXY photos overlap the heading or labels at ${width}px`)
       if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
       results.push({width,...data,errors})
