@@ -15,7 +15,7 @@ export function stagedModelReadiness(models, { hasFile = existsSync, readFile = 
     const draftPath = join(`drafts/models/${model.slug}.html`)
     const draft = hasFile(draftPath) ? readFile(draftPath, 'utf8') : ''
     const imageJobs = model.images.plannedFiles.map(file => {
-      const path = `public/images/cars/${model.slug}/${file.filename}`
+      const path = `drafts/image-candidates/images/cars/${model.slug}/${file.filename}`
       if (allJobs.has(path)) errors.push(`duplicate image production job: ${path}`)
       allJobs.add(path)
       return { path, source: file.referenceURL, grade: file.grade, readyForVisualReview: hasFile(join(path)) }
