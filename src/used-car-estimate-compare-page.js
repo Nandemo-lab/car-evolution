@@ -40,7 +40,8 @@ if (loanForm) {
   if (selectedRow) {
     const context = document.createElement('p')
     context.setAttribute('data-offer-spec-context', '')
-    context.append(`対象仕様：${selectedRow.car.vehicleName} ${selectedRow.generation.title}、${selectedRow.spec.grade}（${selectedRow.spec.code}、${selectedRow.spec.seats}人、${selectedRow.spec.drive || '駆動方式未確認'}）。`)
+    const seats = Number.isInteger(selectedRow.spec.seats) ? `${selectedRow.spec.seats}人` : '定員未確認'
+    context.append(`対象仕様：${selectedRow.car.vehicleName} ${selectedRow.generation.title}、${selectedRow.spec.grade}（${selectedRow.spec.code}、${seats}、${selectedRow.spec.drive || '駆動方式未確認'}）。`)
     const source = document.createElement('a')
     source.href = selectedRow.spec.source
     source.rel = 'noopener noreferrer'

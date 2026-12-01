@@ -133,6 +133,20 @@ try {
         return { passed: modelMatches > 0 && (production || siblingResult === '/noah-voxy-80-used-compare.html') && /N-BOX|JF1/.test(yearResult) && inputVisibility,
           modelMatches, siblingResult, yearResult: yearResult.slice(0, 160), inputVisibility }
       })() : null
+      const generationCandidatesProbe = !production && path === '/cars/noah.html' ? await (async () => {
+        await page.locator('.timeline-item[data-gen="2"]').click()
+        const link = page.locator('[data-generation-candidates]')
+        const route = await link.getAttribute('href')
+        const routeExact = route.includes('leftCar=noah') && route.includes('leftGeneration=2') && route.includes('vehicleQuery=NOAH+80')
+        await link.click()
+        await page.waitForLoadState('networkidle')
+        const query = await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').inputValue()
+        const generationPrefilled = await page.locator('[name="leftCar"]').inputValue() === 'noah' &&
+          await page.locator('[name="leftGeneration"]').inputValue() === '2'
+        const verified = await page.locator('[data-verified-candidates] button[data-verified-add]').count()
+        return { passed: routeExact && generationPrefilled && query === 'NOAH 80系' && verified > 0,
+          routeExact, generationPrefilled, query, verified }
+      })() : null
       const quoteProbe = !production && ['/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/trade-in-vs-separate-sale.html'].includes(path) ? await (async () => {
         await page.evaluate(() => { window.__originalGtagForQA = window.gtag; window.gtag = () => {} })
         try {
@@ -424,7 +438,7 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, threeCandidateFilterProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, threeCandidateFilterProbe, errors })
       await page.close()
     }
     await context.close()
@@ -468,7 +482,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.offerProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible))))) process.exitCode = 1
