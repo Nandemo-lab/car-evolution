@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { phase9CatalogSpecs } from '../src/phase9-catalog-specs.js'
 import { phase9MoreCatalogSpecs } from '../src/phase9-more-catalog-specs.js'
+import { phase9ThirdCatalogSpecs } from '../src/phase9-third-catalog-specs.js'
 import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
@@ -26,7 +27,7 @@ test('phase 9 covers distinct previously empty model generations using one offic
     assert.ok(spec.length > 3000 && spec.width > 1400 && spec.seats >= 4)
     assert.ok(spec.weight === undefined || spec.weight > 700)
   }
-  assert.equal(verifiedVehicleRows(cars).length, 590)
+  assert.equal(verifiedVehicleRows(cars).length, 593)
 })
 
 test('new grade selection survives a shared comparison link without substituting a representative', () => {
@@ -54,5 +55,18 @@ test('Subaru catalog rows cover eleven previously unverified generations without
     sources.add(row.source)
     assert.ok(row.length > 4000 && row.seats === 5 && row.weight > 1000)
   }
-  assert.equal(verifiedVehicleRows(cars).length, 590)
+  assert.equal(verifiedVehicleRows(cars).length, 593)
+})
+
+test('third catalog cycle adds three distinct Subaru, Mazda and Mitsubishi generation rows', () => {
+  assert.deepEqual(Object.keys(phase9ThirdCatalogSpecs).sort(), ['crosstrek:0', 'cx-5:1', 'delica-d5:1'])
+  for (const [key, [row]] of Object.entries(phase9ThirdCatalogSpecs)) {
+    const [slug, index] = key.split(':')
+    assert.equal(availableComparisonSpecs(slug, Number(index)).find(spec => spec.id === row.id), row)
+    assert.ok(row.length > 4000 && row.width > 1700 && row.wheelbase > 2500)
+    assert.match(row.source, /^https:\/\/(?:ucar\.subaru\.jp|www\.mazda\.co\.jp|www\.mitsubishi-motors\.co\.jp)\//)
+  }
+  assert.equal(phase9ThirdCatalogSpecs['cx-5:1'][0].codeSource, 'https://www.mlit.go.jp/common/001191068.pdf')
+  assert.equal(phase9ThirdCatalogSpecs['delica-d5:1'][0].weight, undefined)
+  assert.equal(verifiedVehicleRows(cars).length, 593)
 })
