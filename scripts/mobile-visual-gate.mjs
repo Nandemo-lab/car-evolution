@@ -400,7 +400,9 @@ try {
         const fallback = await page.locator('[data-cost-fallback]').count() === 1 &&
           await page.locator('[data-fuel-planning]').count() === 0 &&
           await page.locator('[data-cost-fallback] a[href="/used-car-estimate-compare.html"]').count() === 1
-        const selectedParking = await page.locator('#custom-compare-result a[href^="/parking-clearance.html?spec="]').getAttribute('href')
+        // The comparison now offers one parking link per vehicle. Follow the
+        // explicitly selected NOAH grade rather than treating both as one link.
+        const selectedParking = await page.locator('#custom-compare-result a[href^="/parking-clearance.html?spec=noah%3A3%3A2022-10141632"]').getAttribute('href')
         const noInventedSeats = !(await page.locator('#custom-compare-result').innerText()).includes('undefined人')
         await page.goto(base + selectedParking, { waitUntil: 'networkidle' })
         const parkingPrefilled = await page.locator('#parking-verified-spec').inputValue() === 'noah:3:2022-10141632'
