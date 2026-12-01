@@ -31,6 +31,18 @@ const featured = new Set([
   'jimny-jb64-vs-sierra-jb74-2018',
   'wagon-r-smile-mx81-g-vs-mx91-hybrid-x-2021',
   'harrier-80-2020-g-leather-vs-z-leather',
+  'prius-50-2015-s-vs-a-safety',
+  'aqua-mxpk-2021-b-vs-z-grade',
+  'corolla-cross-2021-hybrid-g-vs-z',
+  'hustler-mr92-2020-hybrid-g-vs-x',
+  'forester-sk-2018-xbreak-vs-advance',
+  'cx5-kf-2020-proactive-vs-black-tone',
+  'jimny-jb64-2018-xl-vs-xc-safety',
+  'rav4-50-2019-x-vs-gz-parking-safety',
+  'serena-c27-2016-dual-backdoor-parking',
+  'stepwgn-2022-air-seven-vs-eight-seats',
+  'jimny-jb64-rear-seat-cargo-choice',
+  'rav4-50-2019-deck-board-stroller',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
