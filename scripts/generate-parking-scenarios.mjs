@@ -17,7 +17,7 @@ const relatedName = path => {
   const html = readFileSync(new URL(path.slice(1), `file://${root}`), 'utf8')
   return html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, '').trim() ?? path
 }
-const img = item => `<figure class="guide-visual"><img src="${esc(item.car.image)}" alt="${esc(item.car.name)}を題材にした制作比較画像" loading="lazy" decoding="async" width="1600" height="900"><figcaption>外観を考える入口となる制作画像です。実車の年式、仕様、寸法比の証拠には使用できません。</figcaption></figure>`
+const img = item => item.car.image ? `<figure class="guide-visual"><img src="${esc(item.car.image)}" alt="${esc(item.car.name)}を題材にした制作比較画像" loading="lazy" decoding="async" width="1600" height="900"><figcaption>外観を考える入口となる制作画像です。実車の年式、仕様、寸法比の証拠には使用できません。</figcaption></figure>` : `<p>${esc(item.car.name)}の制作画像は公式カタログとの外観照合で不一致が確認されたため掲載を停止しました。メーカー資料と現車で外観を確認してください。</p>`
 for (const item of parkingScenarios) {
   if (item.vehicles.length !== 2) throw new Error(item.slug)
   const [a,b] = item.vehicles.map(data)

@@ -14,6 +14,15 @@ const walk = async (dir, prefix = '') => {
 }
 const names = await walk(dist)
 const trust = new Set(['about.html', 'contact.html', 'editorial-policy.html', 'privacy.html'])
+// The 2023 Corolla Cross artwork failed a direct manufacturer-catalogue
+// comparison. These four guides keep their sourced specifications and an
+// explicit explanation while the mismatched file remains unpublished.
+const withheldImageGuides = new Set([
+  '/corolla-cross-2021-2023-safety.html',
+  '/corolla-cross-2021-hybrid-s-ff-efour-family.html',
+  '/corolla-cross-2021-s-hybrid-gas-fuel-cost.html',
+  '/used-car-three-year-vs-ten-year-resale.html',
+])
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
 const strip = (html) => html
@@ -40,7 +49,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました'), answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
@@ -62,6 +71,6 @@ for (const page of pages) {
 }
 const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
 const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
-const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || page.images === 0 || page.sources === 0 || page.nearest.score > .82)
+const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2)) || page.sources === 0 || page.nearest.score > .82)
 console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
 if (failures.length || duplicateAnswers.length) process.exitCode = 1

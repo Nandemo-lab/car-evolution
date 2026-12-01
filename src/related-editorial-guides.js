@@ -1,5 +1,6 @@
 import { historyGuides } from './data/history-guide-data.js'
 import { gradeDecisionGuides } from './data/grade-decision-guides.js'
+import { safetyDecisionGuides } from './data/safety-decision-guides.js'
 import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
 import { seatDriveDecisions } from './data/seat-drive-decisions.js'
 import { visualChangeGuides } from './data/visual-change-guides.js'
@@ -27,6 +28,29 @@ const featured = new Set([
   'delica-d5-2019-urban-gear-vs-standard',
   'tanto-2022-funcross-vs-custom',
   'spacia-mk94-gear-vs-custom',
+  'spacia-mk94-hybrid-g-vs-x-2023',
+  'jimny-jb64-vs-sierra-jb74-2018',
+  'wagon-r-smile-mx81-g-vs-mx91-hybrid-x-2021',
+  'harrier-80-2020-g-leather-vs-z-leather',
+  'prius-50-2015-s-vs-a-safety',
+  'aqua-mxpk-2021-b-vs-z-grade',
+  'corolla-cross-2021-hybrid-g-vs-z',
+  'hustler-mr92-2020-hybrid-g-vs-x',
+  'forester-sk-2018-xbreak-vs-advance',
+  'cx5-kf-2020-proactive-vs-black-tone',
+  'jimny-jb64-2018-xl-vs-xc-safety',
+  'rav4-50-2019-x-vs-gz-parking-safety',
+  'serena-c27-2016-dual-backdoor-parking',
+  'stepwgn-2022-air-seven-vs-eight-seats',
+  'jimny-jb64-rear-seat-cargo-choice',
+  'rav4-50-2019-deck-board-stroller',
+  'delica-mini-2023-rear-seat-cargo-balance',
+  'esquire-2014-xi-seven-eight-seats',
+  'esquire-2014-vs-2017-face-premium',
+  'pajero-2019-final-edition-vs-exceed',
+  'legacy-bp-2003-vs-br-2009-wagon',
+  'elgrand-e52-2010-vs-2014-third-row-face',
+  'insight-ze2-ze4-hybrid-body-choice',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
@@ -45,6 +69,12 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       image: car.generations[item.pair[1]]?.image,
     })),
     ...gradeDecisionGuides.filter(item => item.car === slug && featured.has(item.slug)).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.answer,
+      image: item.image,
+    })),
+    ...safetyDecisionGuides.filter(item => item.models.some(model => model.url === `/cars/${slug}.html`)).map(item => ({
       href: `/${item.slug}.html`,
       label: item.title,
       description: item.answer,

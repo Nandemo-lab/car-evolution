@@ -16,14 +16,25 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 17)
+  assert.equal(result.statuses.PARTIAL, 32)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
-  assert.equal(result.statuses.UNVERIFIED, 120)
-  assert.equal(result.statuses.MISMATCH, 1)
+  assert.equal(result.statuses.UNVERIFIED, 116)
+  assert.equal(result.statuses.MISMATCH, 5)
+  assert.ok(inputs().registry.some(row => row[0] === '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg' && row[3] === 'MISMATCH'))
   assert.ok(inputs().registry.some(row => row[0] === '/images/cars/voxy/gen1-2001.png' && row[3] === 'UNVERIFIED'))
   const history = inputs().history.slice(1)
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
+  assert.equal(history.filter(row => row[7] === '86cf3733' && row[2] === 'PARTIAL').length, 7)
+})
+
+test('newly registered artwork needs an explicit transition before promotion', () => {
+  const input = inputs()
+  const path = '/images/cars/n-box/top-card-v2.webp'
+  const current = input.registry.find(row => row[0] === path)
+  assert.equal(current[3], 'PARTIAL')
+  const missingHistory = input.history.filter(row => row[0] !== path)
+  assert.ok(auditImageEvidence({ ...input, history: missingHistory }).errors.includes(`new image promoted without baseline review: ${path}`))
 })
 
 test('mismatched artwork cannot be used by a published data module or article', () => {
@@ -39,6 +50,10 @@ test('mismatched artwork cannot be used by a published data module or article', 
     `mismatched image referenced in cars/n-box.html: ${bad}`,
   ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/cars/n-box/gen3-2023.webp'"]]), [])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/test.js', "image: '/images/cars/voxy/top-card-front-right-v2.png'"]]), [
+    'mismatched image referenced in src/test.js: /images/cars/voxy/top-card-front-right-v2.png',
+  ])
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/test.js', "image: '/images/cars/noah/top-card-front-right-v2.png'"]]), [])
 })
 
 test('human review rows retain an individual source, visible cue and unresolved scope', () => {

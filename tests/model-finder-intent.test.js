@@ -20,12 +20,24 @@ test('車名・世代・前期後期の意図を併用して、該当ガイド�
   assert.ok(findModelDestinations(cars, 'N-BOX 2017年').every(item => !item.href.includes('leftGeneration=')), '世代切替年は1世代に確定しない')
 })
 
+test('e SKYの発売済み年式と型式検索は車種へ案内し、未確認仕様の比較入口を作らない', () => {
+  for (const query of ['イースカイ 2026', 'KBAAS 2026']) {
+    const choices = findModelDestinations(cars, query)
+    assert.ok(choices.some(item => item.href === '/cars/e-sky.html'), query)
+    assert.ok(choices.every(item => !item.href.includes('leftCar=e-sky&leftGeneration=')), query)
+  }
+  assert.deepEqual(findModels(cars, 'イースカイ 2025'), [])
+})
+
 test('同一車種の2世代を指定すると、番号を固定した共有比較へ進む', () => {
   const choices = findModelDestinations(cars, 'VOXY 80系 90系')
   assert.equal(choices.length, 1)
   const url = new URL(choices[0].href, 'https://carvista.jp')
   assert.equal(url.pathname, '/choose-two-vehicles.html')
   assert.deepEqual([url.searchParams.get('left'), url.searchParams.get('right')], ['voxy:2', 'voxy:3'])
+  for (const query of ['VOXY 80系 vs 90系', 'VOXY 80系と90系', 'VOXY 80系vs90系 比較']) {
+    assert.equal(findModelDestinations(cars, query)[0]?.href, choices[0].href, query)
+  }
   for (const query of ['VOXY 90系 90系', '架空車 80系 90系', 'VOXY 80系 100系']) {
     assert.ok(findModelDestinations(cars, query).every(item => item.kind !== '任意比較'), query)
   }
@@ -53,6 +65,7 @@ test('2車種の異なる世代をそれぞれ明示した検索だけ両側を�
   assert.equal(result.length, 1)
   const url = new URL(result[0].href, 'https://carvista.jp')
   assert.deepEqual([url.searchParams.get('left'), url.searchParams.get('right')], ['noah:2', 'voxy:3'])
+  assert.equal(findModelDestinations(cars, 'ノア 80系 vs ヴォクシー 90系')[0]?.href, result[0].href)
   assert.ok(findModelDestinations(cars, 'ノア 100系 ヴォクシー 90系').every(item => !item.href.includes('left=noah%3A')),
     '存在しない100系を比較条件として固定しない')
   assert.equal(findModelDestinations(cars, '架空車 80系 ヴォクシー 90系').some(item => item.kind === '任意比較'), false)

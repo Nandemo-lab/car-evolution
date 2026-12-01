@@ -74,7 +74,7 @@ if (loanForm) {
     const links = document.createElement('p')
     links.setAttribute('data-offer-next', '')
     for (const [index, [href, label]] of [
-      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(',') })}`, '同じ候補の総費用へ'],
+      [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(','), journey: 'return' })}`, '同じ候補の総費用へ'],
       [`/parking-clearance.html?${new URLSearchParams({ spec: selected })}`, '駐車枠を確認'],
       [`/used-car-condition-checklist.html?${new URLSearchParams({ spec: selected })}`, '同じ仕様の現車チェック'],
     ].entries()) {

@@ -38,6 +38,8 @@ const japaneseNames = {
   'super-one': 'SuperONE スーパーONE スーパーワン すーぱーわん',
 }
 
+export const japaneseModelAliases = slug => (japaneseNames[slug] || '').split(/\s+/).filter(Boolean)
+
 const hiragana = value => value.replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60))
 const expandCompactCodes = value => String(value).replace(/\b([A-Z]{2,}\d+)([A-Z])\/([A-Z])\b/gi,
   (_, prefix, first, second) => `${prefix}${first} ${prefix}${second}`)
@@ -99,6 +101,14 @@ const intentWords = new Map([
 
 function queryTerms(query) {
   return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+}
+
+// Explicit comparison separators should not become an unknown chassis code or
+// a search term. Keep this parser scoped to pair resolution; ordinary model
+// names and guide intents still use the existing token rules.
+function comparisonTerms(query) {
+  return String(query).normalize('NFKC').trim().split(/\s*vs\.?\s*|と|[\s/／,、]+/i)
+    .map(normalizeModelQuery).filter(term => term && term !== '比較')
 }
 
 function guideText(guide) {
@@ -207,7 +217,7 @@ export function findModels(cars, query) {
 }
 
 export function findModelDestinations(cars, query, limit = 8) {
-  const exactPair = namedGenerationPair(cars, queryTerms(query).filter(term => !['比較', 'vs', 'と'].includes(term)))
+  const exactPair = namedGenerationPair(cars, comparisonTerms(query))
   if (exactPair) return [exactPair].slice(0, limit)
   const normalized = normalizeModelQuery(query)
   const bothSiblings = normalized.includes(normalizeModelQuery('ノア')) &&
@@ -233,7 +243,7 @@ export function findModelDestinations(cars, query, limit = 8) {
     return [generic].slice(0, limit)
   }
   const terms = queryTerms(query)
-  const sameCarComparison = sameCarGenerationComparison(cars, terms)
+  const sameCarComparison = sameCarGenerationComparison(cars, comparisonTerms(query))
   if (sameCarComparison) return [sameCarComparison]
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
   const pairYear = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
@@ -305,7 +315,12 @@ export function findModelDestinations(cars, query, limit = 8) {
     if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
       const index = car.generations.indexOf(generation)
       const href = `/choose-two-vehicles.html?${new URLSearchParams({ leftCar: car.slug, leftGeneration: String(index) })}`
-      if (index >= 0 && !seen.has(href)) {
+      // A published model may have a known release year and chassis code but
+      // no grade-specific comparison row yet. Keep its history searchable
+      // without implying that an exact specification can be selected.
+      const hasVerifiedSpec = availableComparisonSpecs(car.slug, index)
+        .some(spec => spec.source && spec.grade && spec.code)
+      if (index >= 0 && hasVerifiedSpec && !seen.has(href)) {
         seen.add(href)
         const comparison = { href, label: `${car.vehicleName} ${generation.title}から比較を始める`,
           meta: '相手の車種と世代を選んで画像・仕様を比較', kind: '任意比較' }

@@ -4,6 +4,15 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'n-one-jg1-2012-vs-2017-style.html': ['n-one-jg1-jg3-honda-sensing-mt', 'N-ONE初代JG1の前期後期を外観で見分けた後、2代目JG3を選ぶ場合はHonda SENSINGを別の世代条件として確認します。2020年型RS 6MTにもACCはありますが、渋滞追従ACCと誤発進抑制等は6MT対象外です。'],
+  'move-la150-2014-vs-2017-face.html': ['move-la150-2014-2015-2017-smart-assist', 'ムーヴLA150の2014年発売、2015年のスマートアシストII採用、2017年のIII採用は別の境界です。後期の顔つきだけで歩行者対応とパノラマモニター装着を断定せず、グレードと装備表を照合します。'],
+  'roox-b4-2020-vs-2023-face.html': ['roox-b4-2020-2023-propilot-mirror', 'B4系ルークスは2020年発売時から対象のプロパイロットエディションがあります。2023年のインテリジェントルームミラーはメーカーオプションで、自動防眩式ミラー全車標準とは別の装備です。外観差と装備差を分けます。'],
+  'alphard30-serena-c28-family-value.html': ['vellfire-30-2015-2018-safety-sense', '2015年型30系アルファード・ヴェルファイアの兄弟車を中古候補に含めるなら、2018年1月改良の第2世代Toyota Safety Sense全車標準、夜間歩行者・自転車検知、LTAを改良前の車へ遡らせません。'],
+  'forester-sl-crosstrek-gu-garage-choice.html': ['crosstrek-gu-2023-2024-eyesight-x', 'クロストレックGU系をフォレスターSLと比較する際は、2022年発表の新世代アイサイトと広角単眼カメラ、2024年追加のPremium S:HEV EXだけに設定されたアイサイトXを分けて確認します。車体サイズで運転支援の装着を判定しません。'],
+  'raize-2019-g-ff-4wd-city-suv.html': ['raize-2019-2021-smart-assist-acc', 'ライズ2019年型と2021年改良車では、スマートアシストの標準化、夜間歩行者検知、ACC停止保持の条件が異なります。駆動方式の比較に加え、個体の電動パーキングと装備表を照合してください。'],
+  'kicks-p15-crosstrek-gu-suv-drive.html': ['kicks-p15-2020-2022-propilot-fcw', 'キックスP15のプロパイロットは2020年発売時から全車標準。2022年改良では前方衝突予測警報FCWを全グレード標準化し、周囲確認装備には上位グレード条件があります。駆動比較と安全装備の年式差を分けます。'],
+  'legacy-bp5-levorg-vn-wagon-replacement.html': ['levorg-vm-vn-eyesight-x-used', 'レヴォーグへ乗り換える際は、VM系のEyeSight ver.3、VN系の新世代アイサイト、搭載グレードに限るアイサイトXを区別します。安全装備名だけで同じ運転支援を保証できません。'],
+  'tanto-la650-spacia-mk94-opening.html': ['tanto-la650-2021-acc-electric-parking', 'タントLA650系を家族の送迎で選ぶ際、助手席側の開口だけで運転支援の有無を決めません。2021年改良ではXターボ・カスタムRS系の電動パーキング標準化と、X・カスタムX系のスマートクルーズパックのオプション設定を分けて確認します。'],
   'sienta-170-funbase-used-check.html': ['sienta-170-2015-vs-2018-safety', 'FUNBASEの2018年登場と安全装備の改良は別の確認点です。2015年型ではSafety Sense Cはオプション、2018年改良では昼間歩行者検知を追加。中古の個体ごとに装備表を照合します。'],
   'sienta-10-seats-used-check.html': ['sienta-170-2015-vs-2018-safety', '10系から170系も購入候補に戻すなら、古い世代の安全支援を現行型と同じ機能名だけで比較しません。2015年のオプション条件と2018年の改良内容を先に切り分けます。'],
   'noah-80-used-check.html': ['noah-voxy-80-2016-vs-2017-safety', '80系ノアの中古車では2016年のSafety Sense C設定と2017年改良後のグレード・福祉仕様の脚注を確認。発売年と車名だけで搭載を断定しないよう、装備表と個体の状態を並べます。'],
@@ -21,7 +30,7 @@ export const safetyLinks = {
   'prius-30-50-used-check.html': ['prius-50-2015-2018-2020-safety', '50系プリウスを候補にするなら2015年のSafety Sense PのS/Eオプション条件、2018年のTSS全車標準化、2020年のICS全車標準化を区切って装備表と個体を確認します。'],
   'rav4-50-corollacross-family-garage.html': ['rav4-2019-2020-parking-safety', 'RAV4 2019年型はICSのメーカーオプション条件、2020年8月の改良は全車標準化という差があります。車庫の寸法とは別に、候補車の駐車支援装着を資料で確かめてください。'],
   'rav4-50-hybrid-vs-phv-choice.html': ['rav4-2019-2020-parking-safety', 'RAV4の動力方式を比較した後は、2019年発売車と2020年8月改良車でインテリジェントクリアランスソナーの装着条件が異なることを確認。PHVの装備をガソリン・ハイブリッドへ転用しません。'],
-  'yaris-2020-gas-vs-hybrid-choice.html': ['yaris-2020-2021-2024-safety', 'ヤリスのガソリンとハイブリッドを比べる際、2021年の全車速追従レーダークルーズ標準化と2024年の交差点検知範囲拡大も別の年式条件です。動力方式だけで安全装備を判断しません。'],
+  'yaris-2020-gas-vs-hybrid-choice.html': ['yaris-2020-2021-2024-safety', '2021年ヤリスの全車速追従レーダークルーズ標準化はハイブリッド車とガソリン1.5L・CVT車に限られ、停止保持機能はありません。2024年の交差点検知範囲拡大も別年次です。1.0LやMTへ装備を一般化せず、型式と注文書を確認します。'],
   'vitz-130-vs-yaris-210-exterior.html': ['yaris-2020-2021-2024-safety', 'ヴィッツからヤリス210系へ乗り換える場合、ヤリス2020年発売、2021年改良、2024年改良で運転支援の発表内容が異なります。車名変更だけで最新機能が付くとは限りません。'],
   'solio-family-used-check.html': ['solio-ma37-2020-2025-safety', 'ソリオMA37Sの2020年発売車と2025年改良車はACCの停止保持や交差点対応などの条件が異なります。G・HYBRID MXのセーフティ サポート非装着も含め、グレードと個体の装備表を確認します。'],
   'solio-ma37-2020-vs-2025-face.html': ['solio-ma37-2020-2025-safety', '2025年改良車を顔つきで区別した後も、停止保持機能付ACCやブラインドスポットの搭載条件を外観から決められません。2020年型の非装着仕様も含め公式装備表で確認してください。'],

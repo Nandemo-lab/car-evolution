@@ -63,7 +63,7 @@ export const vehicleCostGuides = [
   },
   {
     slug: 'corolla-cross-2021-s-hybrid-gas-fuel-cost', car: 'corolla-cross', generation: 0,
-    image: '/images/cars/corolla-cross/zvg13-2023-hybrid-z-ff-v1.jpg',
+    image: '',
     title: 'カローラクロス2021年S｜ガソリンとハイブリッドの燃料費',
     description: '2021年9月カローラクロスS・FF・5人乗りのガソリンとハイブリッドを公式WLTC値で比較。年間距離別の燃料費と中古車の支払総額を分けて検討します。',
     left: '2021-10139983', right: '2021-10139989', distanceKm: 10000,

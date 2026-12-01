@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: Inspect three public documents without loading advertisements
+      - name: Inspect public HTML and sitemap without loading advertisements
+        env:
+          HEALTH_REPORT_PATH: ${{ runner.temp }}/carvista-health.json
         run: node scripts/check-live-health.mjs
       - name: Open one incident issue while the outage persists
         if: failure()
@@ -30,9 +32,16 @@ jobs:
               ...context.repo, state: 'open', per_page: 100,
             });
             if (issues.some(issue => issue.title === title)) return;
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const reportPath = path.join(process.env.RUNNER_TEMP, 'carvista-health.json');
+            let report;
+            try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch { report = null; }
+            const { healthIncidentBody } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
             await github.rest.issues.create({
               ...context.repo, title,
-              body: `公開HTMLとサイトマップの読み取り専用検査に失敗しました。\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nこのIssueが開いている間は重複通知しません。広告や計測リンクは開いていません。`,
+              body: healthIncidentBody(report, `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`),
             });
       - name: Close recovered incident
         if: success()
