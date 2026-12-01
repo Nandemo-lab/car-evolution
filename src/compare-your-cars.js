@@ -188,7 +188,8 @@ if (form) {
   const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors']
   // A shared shortlist is a fresh set of choices. Never mix another tab's
   // private search words or old filters into a link opened from an article.
-  const restoredFilters = hasSharedCandidates || sharedFilters.some(name => incoming.has(name)) ? {} : readJourneyFilters(session())
+  const returningFromTool = hasSharedCandidates && incoming.get('journey') === 'return'
+  const restoredFilters = (hasSharedCandidates && !returningFromTool) || sharedFilters.some(name => incoming.has(name)) ? {} : readJourneyFilters(session())
   for (const input of filterControls.querySelectorAll('select,input')) {
     const value = incoming.has(input.name) ? incoming.get(input.name) : restoredFilters[input.name]
     if (value == null) continue
