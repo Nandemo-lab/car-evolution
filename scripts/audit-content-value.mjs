@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
+import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -28,6 +29,50 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/hustler-toughwild-2024-spacia-gear-2024-school-run.html',
+  '/serena-c28-2026-black-epower-2wd-e4orce-snow.html',
+  '/corollacross-2026-z-adventure-ff-efour-winter.html',
+  '/corollacross-2026-z-adventure-accessory-cost.html',
+  '/corollacross-2026-rav4-adventure-parking.html',
+  '/serena-c28-2026-black-vs-autech-line-seven-eight.html',
+  '/cx5-km-2026-g-vs-l-family-cabin.html',
+  '/cx5-km-2026-see-through-parking.html',
+  '/cx5-km-2026-dea-sd-card-service.html',
+  '/cx5-km-2026-google-gemini-update.html',
+  '/rav4-60-2026-z-hev-vs-phev-charging.html',
+  '/rav4-60-2026-phev-z-vs-gr-sport.html',
+  '/hustler-mr92-2026-x-2wd-4wd-winter.html',
+  '/serena-c28-2026-luxion-step-type-boarding.html',
+  '/hustler-mr92-2024-vs-2026-parking-safety.html',
+  '/corollacross-2026-z-adventure-exterior-used.html',
+  '/serena-c28-2026-luxion-november-winter-price.html',
+  '/solio-2025-mg-power-slide-delete-choice.html',
+  '/serena-c28-2026-autech-line-eight-seat.html',
+  '/serena-c28-2026-multibox-vs-multibed.html',
+  '/cx5-kf-2023-mt-discontinued-used-check.html',
+  '/aqua-mxpk-2025-parking-brake-hold-used.html',
+  '/hustler-mr92-2024-g-vs-x-cabin-safety.html',
+  '/cx5-kf-2023-sports-vs-exclusive-grille.html',
+  '/solio-2025-mx-vs-mz-option-budget.html',
+  '/spacia-gear-2024-2wd-4wd-snow-cost.html',
+  '/serena-c28-2026-multibox-five-vs-eight-seats.html',
+  '/legacy-br-2009-2010-eyesight-ver2.html',
+  '/forester-sj-2012-2015-eyesight-ver3.html',
+  '/forester-sj-2017-20il-eyesight-exception.html',
+  '/delica-mini-2023-g-premium-mipilot.html',
+  '/legacy-bp-2008-eyesight-vs-br-2010.html',
+  '/forester-sh-2007-side-airbag-option.html',
+  '/delica-mini-b3-ba-2025-parking-view.html',
+  '/crv-rw-rs-2018-2026-honda-sensing-360.html',
+  '/forester-sj-2012-2013-side-airbag-power-gate.html',
+  '/forester-sl-2025-eyesight-x-ex-grades.html',
+  '/insight-ze2-ze4-honda-sensing-used.html',
+  '/crv-rs-forester-sl-2025-2026-driver-assist.html',
+  '/insight-ze2-2011-exclusive-vs-g-ima.html',
+  '/crv-rw-2018-ex-vs-masterpiece-tailgate.html',
+  '/crv-rw-2020-black-vs-masterpiece-rear-heater.html',
+  '/legacy-br-2009-25i-vs-25gt-transmission.html',
+  '/forester-sj-2013-xbreak-vs-20il-waterproof.html',
   '/levorg-vm-2014-2017-eyesight-touring.html',
   '/cx5-ke-2012-2013-2015-scbs-safety.html',
   '/crv-rw-2018-gas-seven-vs-hybrid-five.html',
@@ -44,7 +89,10 @@ const officialPhotoFallbackGuides = new Set([
   '/cx5-km-2026-s-vs-g-liftgate-family.html',
   '/n-one-2025-rs-vs-premium-tourer-gear.html',
   '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
+  '/cx5-kf-2023-retro-sports-vs-black-tone.html',
+  '/serena-c28-2026-camera-parking-check.html',
 ])
+const exactGradeTableGuides = new Set(seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
 const strip = (html) => html
@@ -71,7 +119,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました')), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました')), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
@@ -93,6 +141,6 @@ for (const page of pages) {
 }
 const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
 const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
-const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2)) || page.sources === 0 || page.nearest.score > .82)
+const failures = report.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2)) || page.sources === 0 || page.nearest.score > .82)
 console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
 if (failures.length || duplicateAnswers.length) process.exitCode = 1

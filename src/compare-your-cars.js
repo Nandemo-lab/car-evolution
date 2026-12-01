@@ -4,7 +4,7 @@ import './verified-vehicle-filter.css'
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill, powertrainCategory } from './verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
 import { addCandidate, candidateShareQuery, exactComparisonKeys, selectCandidateKeys, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -79,6 +79,8 @@ if (form) {
       <label>全長の上限（mm） <input name="lengthMax" type="number" min="2000" max="7000" inputmode="numeric" placeholder="例：4700"></label>
       <label>全幅の上限（mm） <input name="widthMax" type="number" min="1200" max="2600" inputmode="numeric" placeholder="例：1800"></label>
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>
+      <label>最小回転半径の上限（m） <input name="turningRadiusMax" type="number" min="3" max="9" step="0.1" inputmode="decimal" placeholder="例：5.5"></label>
+      <label>燃費の測定方式 <select name="fuelCycle"><option value="">指定なし</option><option value="WLTC">WLTC公表値</option><option value="JC08">JC08公表値</option></select></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label>
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
     <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
@@ -110,6 +112,20 @@ if (form) {
   const selectedFilters = () => Object.fromEntries([...filterControls.querySelectorAll('select,input')]
     .map(input => [input.name, input.type === 'checkbox' ? input.checked : input.value]))
   const sharedQuery = selection => candidateShareQuery(candidateKeys, verifiedRows, selectedFilters(), selection ? comparisonQuery(...selection) : '')
+  function threeGradeSummary(selected) {
+    if (selected.length < 2) return ''
+    const { commonFuelCycle } = candidateComparisonFacts(selected.map(item => item.key), verifiedRows)
+    const columns = selected.map(item => `<th scope="col">${safe(item.car.vehicleName)}<br>${safe(item.spec.grade)}</th>`).join('')
+    const row = (label, read) => `<tr><th scope="row">${label}</th>${selected.map(item => `<td>${safe(read(item.spec) ?? '未確認')}</td>`).join('')}</tr>`
+    const mm = value => Number.isFinite(value) ? `${value} mm` : null
+    const fuel = spec => Number.isFinite(spec.fuelEconomy?.kmPerL) && ['WLTC', 'JC08'].includes(spec.fuelEconomy?.cycle)
+      ? `${spec.fuelEconomy.kmPerL} km/L（${spec.fuelEconomy.cycle}）` : null
+    return `<div class="guide-table-wrap"><table class="guide-table"><caption>比較リストの確認済みグレード ${selected.length}台</caption><thead><tr><th scope="col">確認項目</th>${columns}</tr></thead><tbody>
+      ${row('型式', spec => spec.code)}${row('全長', spec => mm(spec.length))}${row('全幅', spec => mm(spec.width))}${row('全高', spec => mm(spec.height))}
+      ${row('最小回転半径', spec => Number.isFinite(spec.turningRadius) ? `${spec.turningRadius} m` : null)}${row('定員', spec => Number.isInteger(spec.seats) ? `${spec.seats}人` : null)}
+      ${row('駆動', spec => spec.drive)}${row('動力', spec => spec.powertrain)}${row('公表燃費', fuel)}</tbody></table></div>
+      <p>${commonFuelCycle ? `公表燃費は全車${safe(commonFuelCycle)}方式です。` : '燃費の測定方式や公表値が揃わないため、燃費の数値だけで順位を付けられません。'} 燃料種・実燃費・年間走行距離・単価は、次の費用計算で個別に確認してください。未確認項目は推定していません。</p>`
+  }
   function updateCandidateList() {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
     const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
@@ -119,7 +135,7 @@ if (form) {
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
         <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol><button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。3台目は左右の選択ボタンで入れ替えられます。</p>`
+    }).join('')}</ol>${threeGradeSummary(selected)}<button type="button" data-compare-shortlist ${selected.length < 2 ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
@@ -197,7 +213,7 @@ if (form) {
     renderCandidates()
     finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
   })
-  const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors']
+  const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors']
   // A shared shortlist is a fresh set of choices. Never mix another tab's
   // private search words or old filters into a link opened from an article.
   const returningFromTool = hasSharedCandidates && incoming.get('journey') === 'return'

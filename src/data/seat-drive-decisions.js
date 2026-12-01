@@ -1,5 +1,6 @@
 // Each decision fixes a manufacturer catalog row on each side. Do not infer
 // interior measurements or equipment from the exterior illustrations.
+import { phase12SeatDriveGuides } from './phase12-seat-drive-guides.js'
 export const seatDriveDecisions = [
   {
     slug: 'sienta-10-hybrid-x-five-seven-cargo', car: 'sienta', generation: 2,
@@ -145,4 +146,5 @@ export const seatDriveDecisions = [
     check: 'A200AとA210Aの型式を車検証で照合。2019年の1.0Lターボ車と2021年以降のハイブリッド・1.2L車を混同せず、対象個体の保証とタイヤ、整備履歴を調べます。',
     related: '/raize-a202-vezel-rv-city-suv-choice.html', relatedLabel: '街で使うSUV候補',
   },
+  ...phase12SeatDriveGuides,
 ]

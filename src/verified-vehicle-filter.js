@@ -51,6 +51,10 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     for (const key of ['length', 'width', 'height']) {
       if (filters[`${key}Max`] && !(Number.isFinite(spec[key]) && spec[key] <= Number(filters[`${key}Max`]))) return false
     }
+    if (filters.turningRadiusMax && !(Number.isFinite(spec.turningRadius) &&
+      spec.turningRadius <= Number(filters.turningRadiusMax))) return false
+    if (filters.fuelCycle && !(Number.isFinite(spec.fuelEconomy?.kmPerL) &&
+      spec.fuelEconomy.cycle === filters.fuelCycle)) return false
     if (filters.drive && spec.drive !== filters.drive) return false
     if (filters.powertrain && powertrainCategory(spec.powertrain) !== filters.powertrain) return false
     if (filters.yearMin && !(year && year >= Number(filters.yearMin))) return false
@@ -58,6 +62,19 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (filters.slidingDoors && !(spec.slidingDoors === true && spec.doorSource)) return false
     return true
   })
+}
+
+// A shortlist is a comparison of exact catalog rows, never model-wide
+// estimates. Keep unknown values visible and do not rank mixed test cycles.
+export function candidateComparisonFacts(keys, rows) {
+  const selected = keys.map(key => rows.find(row => row.key === key)).filter(Boolean).slice(0, 3)
+  const fuel = selected.map(({ spec }) => spec.fuelEconomy)
+  const cycles = new Set(fuel.map(item => item?.cycle).filter(Boolean))
+  return {
+    selected,
+    commonFuelCycle: selected.length >= 2 && fuel.every(item => Number.isFinite(item?.kmPerL)) && cycles.size === 1
+      ? fuel[0].cycle : null,
+  }
 }
 
 export function validGenerationPrefill(value, car) {

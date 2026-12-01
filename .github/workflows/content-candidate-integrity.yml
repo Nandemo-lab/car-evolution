@@ -2,18 +2,9 @@ name: Content candidate integrity
 on:
   pull_request:
     branches:
-      - feature/model-search-after-content
-      - codex/family-content-20261130
-      - codex/integrated-growth-20261130
-      - codex/phase2-growth-20261130
-      - codex/phase3-growth-20261130
-      - codex/phase4-growth-20261130
-      - codex/phase5-growth-20261130
-      - codex/phase6-operations-20261130
-      - codex/phase6-integrated-20261130
-      - codex/phase7-integrated-20261201
-      - codex/phase8b-integrated-20261201
-      - codex/phase10-integrated-20261201
+      - main
+      - 'codex/phase*-integrated-*'
+      - 'codex/phase*-release-*'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,8 +25,10 @@ jobs:
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
           node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence
       - name: Preserve publication and indexing review files
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: candidate-release-diff
           path: release-evidence/
+          if-no-files-found: ignore
           retention-days: 7

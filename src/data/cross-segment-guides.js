@@ -252,6 +252,7 @@ export const crossSegmentGuides = [
   },
   {
     slug: 'move-la850-tanto-la650-sliding-choice',
+    gradeCheck: { title: '両車を代表グレードで車庫に当てはめる', text: 'ムーヴ2025年6月L・2WD（5BA-LA850S）とタント2022年10月カスタムRS・2WD（5BA-LA650S）の公式諸元を固定すると、両車の全長3,395mm・全幅1,475mmは同じですが、全高は1,655／1,755mmでタントが100mm高い設定です。最小回転半径はムーヴLが4.4m、タントカスタムRSが4.7m。ただしLとRSではタイヤ・動力・装備が異なり、車名固有の差を示す数値ではありません。車高制限と曲がり角は実際の購入グレードで再確認し、乗降開口は同じ駐車枠で実車を操作します。', sources: [['ムーヴL公式諸元', 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10158399/'], ['タントカスタムRS公式諸元', 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10145560/']] },
     heroImage: '/images/cars/move/la850s-2025-x-ff-v1.webp',
     title: '新型ムーヴLA850SとタントLA650S｜軽スライドドア比較',
     description: '2025年型ムーヴLA850Sと2019年型タントLA650Sを、ドア開口、後席、年式・グレードの現車確認で比較。',
@@ -363,6 +364,7 @@ export const crossSegmentGuides = [
     ],
     decision: '後席を細かく調整したいならCR-V RSの対象仕様を試乗する。AWDと動力の組み合わせを先に決めたいならフォレスターSLでS:HEV／ターボを分けて試す。保険・税・支払総額は車両ごとに見積もる。',
     followUp: { title: '長距離で7人乗るなら5代目の設定を確認', text: '2018年のCR-V RW系で7人乗りを選べるのは1.5LターボガソリンのEX系です。ハイブリッドのHYBRID EX系は5人のみ。人数で条件を固定したうえで、3列目の座り心地、荷物とシートベルトの状態を現車で確認し、走行距離に合わせた燃料費と購入額を比べます。2026年のRS系の写真を2018年車の証明にはしません。', href: '/crv-rw-2018-gas-seven-vs-hybrid-five.html', source: 'https://global.honda/jp/news/2018/4180830-cr-v.html' },
+    safetyFollowUp: { title: '両車の運転支援をグレード別に確認', text: '2026年CR-Vと2025年フォレスターを長距離用に比較するなら、CR-VはRS BLACK EDITIONのHonda SENSING 360、フォレスターはEX系3グレードのEyeSight Xという装着条件を先に分けます。二社の「高度運転支援」を同じ作動範囲と読み替えず、必要な渋滞・車線変更支援を各年式の取扱説明書で照合してください。', href: '/crv-rs-forester-sl-2025-2026-driver-assist.html' },
     next: [{ href: '/cars/cr-v.html', text: 'CR-Vの国内6世代' }, { href: '/cars/forester.html', text: 'フォレスターの歴代' }, { href: '/forester-sl-2025-premium-vs-xbreak-shev.html', text: 'フォレスターS:HEVのタイヤとシート' }],
   },
   {

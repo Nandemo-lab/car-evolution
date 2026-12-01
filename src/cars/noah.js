@@ -54,6 +54,7 @@ const generations = [
     era: '2代目',
     title: '70系',
     code: 'ZRR70G / ZRR70W / ZRR75G',
+    comparisonCodes: ['ZRR75W'],
     startYear: '2007',
     yearRange: '2007–2014',
     period: '2007年〜2014年',

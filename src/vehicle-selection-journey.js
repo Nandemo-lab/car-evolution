@@ -3,7 +3,7 @@
 export const MAX_CANDIDATES = 3
 const SAVED_CANDIDATES_KEY = 'carvista.verified-candidates.v1'
 const SESSION_FILTERS_KEY = 'carvista.vehicle-filters.v1'
-const filterNames = ['vehicleQuery', 'maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors']
+const filterNames = ['vehicleQuery', 'maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors']
 
 function cleanJourneyFilters(filters) {
   if (!filters || typeof filters !== 'object' || Array.isArray(filters)) return {}
@@ -61,7 +61,7 @@ export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {
   const accepted = selectCandidateKeys(keys.join(','), rows)
   if (accepted.length) values.set('candidates', accepted.join(','))
   for (const [name, value] of Object.entries(filters)) {
-    if (!['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'slidingDoors'].includes(name)) continue
+    if (!['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors'].includes(name)) continue
     if (value === true) values.set(name, '1')
     else if (value !== false && value != null && String(value).trim()) values.set(name, String(value).trim())
   }
