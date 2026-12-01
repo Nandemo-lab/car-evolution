@@ -46,6 +46,11 @@ const featured = new Set([
   'rav4-50-2019-deck-board-stroller',
   'delica-mini-2023-rear-seat-cargo-balance',
   'esquire-2014-xi-seven-eight-seats',
+  'esquire-2014-vs-2017-face-premium',
+  'pajero-2019-final-edition-vs-exceed',
+  'legacy-bp-2003-vs-br-2009-wagon',
+  'elgrand-e52-2010-vs-2014-third-row-face',
+  'insight-ze2-ze4-hybrid-body-choice',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {
