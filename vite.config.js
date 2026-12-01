@@ -1547,7 +1547,7 @@ function seoInjectPlugin() {
       if (filename === 'index.html') {
         const cars = await loadAllCars()
         return { html: html
-          .replace('<p class="all-cars-count" id="all-cars-count"></p>', `<p class="all-cars-count" id="all-cars-count">${homeCatalog(cars).length} Models</p>`)
+          .replace('<p class="all-cars-count" id="all-cars-count"></p>', `<p class="all-cars-count" id="all-cars-count">全${homeCatalog(cars).length}車種 ›</p>`)
           .replace('<div class="maker-groups" id="maker-groups"></div>', `<div class="maker-groups" id="maker-groups">${homeCarsHtml(cars, roadmap)}</div>`)
           .replace('<div class="model-directory" id="model-directory"></div>', `<div class="model-directory" id="model-directory">${modelDirectoryHtml(cars)}</div>`)
           .replace('<div id="auto-comparison-links"></div>', `<div id="auto-comparison-links">${homeComparisonLinksHtml()}</div>`), tags: withAdSenseVerification(buildHomeTags(cars)) }

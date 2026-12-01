@@ -23,7 +23,21 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
   const builtPaths = (await imagePaths(buildDir)).map(path => relative(buildDir, path))
   for (const path of sourcePaths) if (!entries.has(path)) errors.push(`unapproved source image: ${path}`)
-  for (const path of builtPaths) if (!entries.has(path)) errors.push(`unapproved build image: ${path}`)
+  // This TOP-only asset is independent of the 357 approved public images.
+  // Vite fingerprints its output name; bind its bytes to a separate SHA record.
+  const homeHeroSource = 'src/assets/home/voxy-90-forest-20261201.webp'
+  const homeHeroFiles = builtPaths.filter(path => /^assets\/voxy-90-forest-20261201-[A-Za-z0-9_-]+\.webp$/.test(path))
+  if (homeHeroFiles.length !== 1) errors.push(`expected one independent TOP hero, found ${homeHeroFiles.length}`)
+  const heroManifest = await readFile(join(root, 'docs/operations/top-hero-asset-sha256.txt'), 'utf8')
+  const heroHash = heroManifest.match(/^([a-f0-9]{64})  src\/assets\/home\/voxy-90-forest-20261201\.webp\s*$/)?.[1]
+  if (!heroHash) errors.push('invalid independent TOP hero manifest')
+  for (const path of builtPaths) if (!entries.has(path) && !homeHeroFiles.includes(path)) errors.push(`unapproved build image: ${path}`)
+  for (const [kind, path] of [['source', join(root, homeHeroSource)], ['build', join(buildDir, homeHeroFiles[0] || '__missing__')]]) {
+    try {
+      const hash = createHash('sha256').update(await readFile(path)).digest('hex')
+      if (hash !== heroHash) errors.push(`independent TOP hero ${kind} changed`)
+    } catch { errors.push(`independent TOP hero ${kind} missing`) }
+  }
   for (const path of entries.keys()) if (!sourcePaths.includes(path)) errors.push(`approved source image missing: ${path}`)
   for (const [name, expected] of entries) {
     for (const [kind, dir] of [['source', sourceDir], ['build', buildDir]]) {
@@ -33,7 +47,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       if (actual !== expected) errors.push(`${kind} image changed: ${name}`)
     }
   }
-  return { approvedImages: entries.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, errors }
+  return { approvedImages: entries.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: homeHeroFiles.length, errors }
 }
 
 if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {

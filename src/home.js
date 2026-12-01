@@ -1,6 +1,7 @@
 import { bindModelFinder } from './model-finder.js'
 import { bindYearFinder } from './vehicle-year-finder.js'
 import './home.css'
+import './home-refresh.css'
 import './click-glow.js'
 import roadmap from './roadmap.js'
 import { homeCarsHtml, homeCatalog, homeComparisonLinksHtml } from './home-cars-html.js'
@@ -63,16 +64,35 @@ function initScrollFade() {
   els.forEach((el) => observer.observe(el))
 }
 
-function initHeroCta() {
-  const cta = document.getElementById('home-cta')
-  cta.addEventListener('click', (event) => {
-    event.preventDefault()
-    document.getElementById('all-cars').scrollIntoView({ behavior: 'smooth', block: 'start' })
+function initTopNavigation() {
+  const button = document.getElementById('home-menu-toggle')
+  const menu = document.getElementById('home-menu')
+  const close = () => {
+    menu.hidden = true
+    button.setAttribute('aria-expanded', 'false')
+    button.setAttribute('aria-label', 'メニューを開く')
+  }
+  button.addEventListener('click', () => {
+    const open = menu.hidden
+    menu.hidden = !open
+    button.setAttribute('aria-expanded', String(open))
+    button.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く')
   })
+  menu.addEventListener('click', event => { if (event.target.closest('a')) close() })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) { close(); button.focus() }
+  })
+  document.addEventListener('click', event => {
+    if (!menu.hidden && !event.target.closest('.home-topbar')) close()
+  })
+  document.querySelectorAll('[data-open-year]').forEach(link => link.addEventListener('click', () => {
+    document.getElementById('year-finder').open = true
+  }))
 }
 
 function initGrowthEvents() {
-  document.querySelector('.home-hero-evolution')?.addEventListener('click', () => {
+  document.querySelector('.home-evolution')?.addEventListener('click', event => {
+    if (!event.target.closest('a')) return
     trackEvent('open_hero_example', { vehicle: 'VOXY' })
   })
 
@@ -98,8 +118,7 @@ function initGrowthEvents() {
 function renderAllCarsSummary(cars, roadmap) {
   const el = document.getElementById('all-cars-count')
   const count = homeCatalog(cars).length
-  const modelWord = count === 1 ? 'Model' : 'Models'
-  let text = `${count} ${modelWord}`
+  let text = `全${count}車種 ›`
   if (roadmap.length > 0) {
     text += ` · ${roadmap.length} Coming Soon`
   }
@@ -140,7 +159,7 @@ document.getElementById('auto-comparison-links').innerHTML = homeComparisonLinks
 renderAllCarsSummary(cars, roadmap)
 initMakerFilter()
 initScrollFade()
-initHeroCta()
+initTopNavigation()
 initGrowthEvents()
 
 bindModelFinder(homeCatalog(cars))

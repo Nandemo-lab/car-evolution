@@ -1,0 +1,56 @@
+const { chromium } = require('playwright')
+const { mkdirSync, writeFileSync } = require('node:fs')
+const out = 'top-refresh-evidence'
+mkdirSync(out, { recursive: true })
+;(async () => {
+  const browser = await chromium.launch({ headless: true })
+  const results = []
+  try {
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: width < 700 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+      const errors = []
+      page.on('pageerror', error => errors.push(error.message))
+      await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' })
+      await page.locator('.home-evolution').scrollIntoViewIfNeeded()
+      await page.locator('.home-evolution-era img').evaluateAll(async imgs => Promise.all(imgs.map(img => img.decode().catch(() => {}))))
+      await page.evaluate(() => window.scrollTo(0,0))
+      await page.screenshot({path: `${out}/home-${width}.png`, clip: {x:0,y:0,width,height: width < 700 ? 1150 : 1200}, animations:'disabled'})
+      const data = await page.evaluate(() => {
+        const box = sel => {const r=document.querySelector(sel).getBoundingClientRect();return {x:r.x,y:r.y+scrollY,width:r.width,height:r.height}}
+        return {overflow: document.documentElement.scrollWidth-document.documentElement.clientWidth,
+          hero:box('.home-hero'), car:box('.home-hero-image'), title:box('.home-hero-title'), search:box('.home-search-row'),
+          shortcuts:box('.home-shortcuts'), compare:box('.home-evolution'), list:box('.all-cars'),
+          heroLoaded:document.querySelector('.home-hero-image').naturalWidth>0,
+          compareLoaded:[...document.querySelectorAll('.home-evolution-era img')].every(img=>img.naturalWidth>0),
+          canonical:!!document.querySelector('link[rel=canonical]'), jsonLd:!!document.querySelector('script[type="application/ld+json"]'),
+          titleText:document.querySelector('h1').innerText, description:document.querySelector('.home-hero-desc').innerText}
+      })
+      if (data.overflow>0 || !data.heroLoaded || !data.compareLoaded || !data.canonical || !data.jsonLd || errors.length) throw Error(`${width}px layout/SEO/image/JS: ${JSON.stringify({data,errors})}`)
+      if (width===390 && (data.search.y+data.search.height>844 || data.compare.y>844)) throw Error(`Search/comparison below first screen: ${JSON.stringify(data)}`)
+      results.push({width,...data,errors})
+      if (width === 390) {
+        for (const [query, slug] of [['VOXY','voxy'],['ヴォクシー','voxy'],['N-BOX','n-box'],['JF1','n-box'],['ZRR80','voxy'],['ぼくしー','voxy']]) {
+          await page.locator('#model-query').fill(query)
+          await page.locator('#model-finder button[type=submit]').click()
+          const links = await page.locator('#model-results a').evaluateAll(items=>items.map(a=>a.getAttribute('href')))
+          if (!links.some(href=>href?.startsWith(`/cars/${slug}.html`))) throw Error(`Search failed: ${query} -> ${JSON.stringify(links)}`)
+        }
+        await page.locator('[data-open-year]').last().click()
+        if (!await page.locator('#year-finder').evaluate(el=>el.open)) throw Error('Year finder did not expand')
+        await page.locator('[data-year-car]').selectOption('voxy')
+        await page.locator('[data-year-value]').selectOption('2022')
+        await page.locator('[data-year-finder-form] button').click()
+        if (!await page.locator('[data-year-result]').innerText().then(text=>text.includes('90系'))) throw Error('Year result missing 90 series')
+        await page.locator('#home-menu-toggle').click()
+        if (await page.locator('#home-menu').isVisible() === false) throw Error('Menu did not open')
+        await page.locator('#home-menu-toggle').click()
+        await page.locator('#maker-filter button[data-maker="NISSAN"]').click()
+        if (await page.locator('.maker-group:visible').count() !== 1) throw Error('Maker filter did not isolate Nissan')
+        results.at(-1).interactions = 'search 6/6, year, menu, manufacturer passed'
+      }
+      await page.close()
+    }
+  } finally { await browser.close() }
+  writeFileSync(`${out}/report.json`, JSON.stringify(results,null,2)+'\n')
+  console.log(JSON.stringify(results.map(({width,overflow,search,compare,interactions})=>({width,overflow,searchBottom:search.y+search.height,compareTop:compare.y,interactions}))))
+})().catch(error=>{console.error(error);process.exitCode=1})

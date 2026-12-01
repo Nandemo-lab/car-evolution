@@ -476,7 +476,7 @@ test('ホームはJavaScript実行前から43車種すべての歴代ページ�
     assert.ok(catalog.some(car=>car.slug===slug && car.href===`/cars/${slug}.html`),slug)
     assert.ok(html.includes(`href="/cars/${slug}.html"`),slug)
   }
-  assert.ok(html.includes('43 Models'))
+  assert.ok(html.includes('全43車種'))
   assert.ok(!html.includes('mini-card-kind'))
   assert.ok(!html.includes('>新旧比較<'))
 })
@@ -859,7 +859,8 @@ test('ホームは入力欄を先に示しno-JS型式一覧も持つ',()=>{
 test('TOPの信頼情報は読めるコントラストと一致するアクセシブル名を持つ',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/home.css',import.meta.url),'utf8')
-  assert.ok(html.includes('<a class="home-hero-evolution" href="/cars/voxy.html">'))
+  assert.ok(html.includes('class="home-evolution" id="home-evolution"'))
+  assert.ok(html.includes('id="home-menu-toggle"'))
   assert.ok(!html.includes('aria-label="VOXYの歴代モデルを見る"'))
   assert.match(css,/\.policy-text\s*\{[^}]*color:\s*rgba\(244,243,240,\.62\)/s)
   assert.match(css,/\.site-updates time\s*\{[^}]*rgba\(244,243,240,\.62\)/s)
