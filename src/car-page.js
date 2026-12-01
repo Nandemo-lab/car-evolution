@@ -608,6 +608,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
   const GROUPS = [refs.image, refs.dots, refs.callouts, refs.text, refs.quickFacts]
   let currentIndex = defaultIndex
   let detailSweepTimer
+  let swapTimer
 
   // History assets are not all the legacy 1408x668 ratio. Newer masters
   // also use 4:3 and several intermediate ratios. Keep the 13/74/13
@@ -712,9 +713,13 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     detailSweepTimer = window.setTimeout(() => refs.detail.classList.remove('is-switching'), 620)
 
     // exit: content slides toward the direction of travel while fading out
+    // Keep the previous generation's links unavailable until their labels
+    // and destinations match the newly selected timeline item.
+    window.clearTimeout(swapTimer)
+    GROUPS.forEach((el) => { el.inert = true })
     setSlideState(goingForward ? -SLIDE_PX : SLIDE_PX, 0)
 
-    window.setTimeout(() => {
+    swapTimer = window.setTimeout(() => {
       render(gen, index)
       // jump to the entry position with no transition, then animate back to rest
       GROUPS.forEach((el) => { el.style.transition = 'none' })
@@ -722,6 +727,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
       void refs.image.offsetWidth
       GROUPS.forEach((el) => { el.style.transition = '' })
       setSlideState(0, 1)
+      GROUPS.forEach((el) => { el.inert = false })
     }, SWAP_DELAY_MS)
   }
 
