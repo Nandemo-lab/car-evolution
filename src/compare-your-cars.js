@@ -198,8 +198,16 @@ if (form) {
   // A shared shortlist is a fresh set of choices. Never mix another tab's
   // private search words or old filters into a link opened from an article.
   const returningFromTool = hasSharedCandidates && incoming.get('journey') === 'return'
-  const restoredFilters = (hasSharedCandidates && !returningFromTool) || incoming.has('vehicleQuery') || sharedFilters.some(name => incoming.has(name))
-    ? {} : readJourneyFilters(session())
+  // The URL intentionally omits search words. A reload of this tab's own
+  // shortlist should still recover its private word, but a newly opened
+  // shared URL must not inherit a previous visitor choice from this tab.
+  const savedCandidates = readJourneyCandidates(verifiedRows, session())
+  const ownReload = hasSharedCandidates && candidateKeys.length > 0 && savedCandidates?.join(',') === candidateKeys.join(',') &&
+    performance.getEntriesByType('navigation')[0]?.type === 'reload'
+  const urlControlsSession = (hasSharedCandidates && !returningFromTool) || incoming.has('vehicleQuery') || sharedFilters.some(name => incoming.has(name))
+  const restoredFilters = urlControlsSession
+    ? ownReload ? { vehicleQuery: readJourneyFilters(session()).vehicleQuery } : {}
+    : readJourneyFilters(session())
   for (const input of filterControls.querySelectorAll('select,input')) {
     const value = incoming.has(input.name) ? incoming.get(input.name) : restoredFilters[input.name]
     if (value == null) continue

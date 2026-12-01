@@ -32,6 +32,7 @@ const generations = [
     era: '初代',
     title: 'C23型',
     code: 'C23',
+    comparisonCodes: ['KBC23'],
     startYear: '1991',
     yearRange: '1991–1999',
     period: '1991年〜1999年',

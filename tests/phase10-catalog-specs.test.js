@@ -4,7 +4,7 @@ import { readdirSync } from 'node:fs'
 import { phase10CatalogSpecs } from '../src/phase10-catalog-specs.js'
 import { phase10MoreCatalogSpecs } from '../src/phase10-more-catalog-specs.js'
 import { phase10HeritageCatalogSpecs } from '../src/phase10-heritage-catalog-specs.js'
-import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery, verifiedSeatCandidates } from '../src/compare-selection.js'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
 const cars = await Promise.all(readdirSync(new URL('../src/cars/', import.meta.url))
@@ -22,7 +22,7 @@ test('dated Nissan catalogs cover both Roox generations with distinct type codes
   }
   assert.equal(phase10CatalogSpecs['roox:0'][0].fuelEconomy, undefined)
   assert.deepEqual(phase10CatalogSpecs['roox:1'][0].fuelEconomy, { cycle: 'WLTC', kmPerL: 21 })
-  assert.equal(verifiedVehicleRows(cars).length, 607)
+  assert.equal(verifiedVehicleRows(cars).length, 608)
 })
 
 test('a saved comparison link restores the exact Roox B4 and BB catalog grades', () => {
@@ -42,11 +42,11 @@ test('FJ and Super-ONE retain their exact maker specifications without treating 
   assert.deepEqual(phase10MoreCatalogSpecs['land-cruiser-fj:0'][0].fuelEconomy, { cycle: 'WLTC', kmPerL: 8.7 })
   assert.equal(phase10MoreCatalogSpecs['land-cruiser-fj:0'][0].code, '3BA-TRJ240W-GGTPK')
   assert.equal(phase10MoreCatalogSpecs['super-one:0'][0].fuelEconomy, undefined)
-  assert.equal(verifiedVehicleRows(cars).length, 607)
+  assert.equal(verifiedVehicleRows(cars).length, 608)
 })
 
 test('Nissan AUTECH archives expose separate E50 and E51 Rider dimensions and restore their exact selections', () => {
-  assert.deepEqual(Object.keys(phase10HeritageCatalogSpecs).sort(), ['elgrand:0', 'elgrand:1', 'serena:1', 'serena:2'])
+  assert.deepEqual(Object.keys(phase10HeritageCatalogSpecs).sort(), ['elgrand:0', 'elgrand:1', 'serena:0', 'serena:1', 'serena:2'])
   const car = cars.find(item => item.slug === 'elgrand')
   const selected = [0, 1].map(index => {
     const row = phase10HeritageCatalogSpecs[`elgrand:${index}`][0]
@@ -58,7 +58,17 @@ test('Nissan AUTECH archives expose separate E50 and E51 Rider dimensions and re
   assert.equal(phase10HeritageCatalogSpecs['elgrand:0'][0].weight, undefined)
   assert.equal(phase10HeritageCatalogSpecs['elgrand:0'][0].fuelEconomy, undefined)
   assert.equal(phase10HeritageCatalogSpecs['elgrand:1'][0].weight, 2010)
-  assert.equal(verifiedVehicleRows(cars).length, 607)
+  assert.equal(verifiedVehicleRows(cars).length, 608)
+})
+
+test('November 1994 AUTECH brochure identifies the six-seat C23 Urban Resort separately from later eight-seat Serenas', () => {
+  const row = phase10HeritageCatalogSpecs['serena:0'][0]
+  assert.equal(availableComparisonSpecs('serena', 0).find(spec => spec.id === row.id), row)
+  assert.equal(row.seats, 6)
+  assert.equal(row.weight, undefined)
+  assert.equal(row.fuelEconomy, undefined)
+  assert.match(row.source, /serena_urbanresort_1994\.pdf#page=2$/)
+  assert.equal(verifiedSeatCandidates(cars, 6).some(candidate => candidate.spec.id === row.id), true)
 })
 
 test('official AUTECH heritage records fill distinct C24 and C25 Serena generations without invented economy', () => {

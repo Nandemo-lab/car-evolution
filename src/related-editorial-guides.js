@@ -30,6 +30,8 @@ const featured = new Set([
   'spacia-mk94-gear-vs-custom',
   'spacia-mk94-hybrid-g-vs-x-2023',
   'spacia-mk94-2023-multi-use-flap',
+  'rav4-50-2020-adventure-offroad-package',
+  'serena-c27-2018-autech-vs-sports-spec',
   'jimny-jb64-vs-sierra-jb74-2018',
   'wagon-r-smile-mx81-g-vs-mx91-hybrid-x-2021',
   'harrier-80-2020-g-leather-vs-z-leather',
@@ -93,6 +95,12 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       description: item.description,
       image: car.generations[item.generation]?.image,
     })),
+    ...(slug === 'cr-v' ? [{
+      href: '/crv-rw-2018-gas-seven-vs-hybrid-five.html',
+      label: '2018年CR-Vの7人ガソリンと5人ハイブリッド',
+      description: '5代目RW系の座席数と動力方式を2018年発表のタイプ別表で照合。3列目を使う日の荷室を現車で確認。',
+      image: '',
+    }] : []),
     ...(slug === 'voxy' ? [{
       href: '/voxy-80-standard-vs-zs.html',
       label: 'ヴォクシー80系の標準車とZS',
