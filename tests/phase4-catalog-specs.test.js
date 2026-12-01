@@ -32,7 +32,7 @@ test('new official catalog grades describe 150 distinct measured configurations'
     }
   }
   assert.equal(added, 150)
-  assert.equal(cars.flatMap(car => car.generations.flatMap((_, i) => availableComparisonSpecs(car.slug, i))).length, 559)
+  assert.equal(cars.flatMap(car => car.generations.flatMap((_, i) => availableComparisonSpecs(car.slug, i))).length, 579)
 })
 
 test('verified grade conditions retain published dimensions, weight, drive and fuel cycle', () => {
@@ -67,7 +67,7 @@ test('a newly added grade survives the comparison sharing URL', () => {
 
 test('new conditions flow into the existing verified vehicle filters', () => {
   const rows = verifiedVehicleRows(cars)
-  assert.equal(rows.length, 559)
+  assert.equal(rows.length, 579)
   const newGrade = phase4CatalogSpecs['sienta:2'].find(spec => spec.id === 'catalog-202405-10153433')
   assert.ok(newGrade)
   const results = filterVerifiedVehicles(rows, { maker: 'トヨタ', seats: 7, drive: '4WD',

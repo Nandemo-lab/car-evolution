@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
+import { phase9CatalogSpecs } from '../src/phase9-catalog-specs.js'
+import { availableComparisonSpecs, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
+import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
+
+const cars = await Promise.all(readdirSync(new URL('../src/cars/', import.meta.url))
+  .filter(name => name.endsWith('.js'))
+  .map(async name => ({ ...(await import(`../src/cars/${name}`)).default, slug: name.slice(0, -3) })))
+
+test('phase 9 covers distinct previously empty model generations using one official dated grade each', () => {
+  const ids = new Set()
+  assert.equal(Object.keys(phase9CatalogSpecs).length, 20)
+  for (const [key, [spec]] of Object.entries(phase9CatalogSpecs)) {
+    const [slug, indexText] = key.split(':')
+    const index = Number(indexText)
+    const car = cars.find(car => car.slug === slug)
+    assert.ok(car?.generations[index], key)
+    assert.equal(availableComparisonSpecs(slug, index).filter(row => row.id === spec.id).length, 1)
+    assert.ok(!ids.has(spec.id), spec.id)
+    ids.add(spec.id)
+    assert.match(spec.grade, /(?:19|20)\d{2}年\d{1,2}月/)
+    assert.match(spec.source, /^https:\/\/(?:www\.honda\.co\.jp|www\.suzuki\.co\.jp|history\.nissan\.co\.jp)\//)
+    assert.ok(spec.length > 3000 && spec.width > 1400 && spec.seats >= 4)
+    assert.ok(spec.weight === undefined || spec.weight > 700)
+  }
+  assert.equal(verifiedVehicleRows(cars).length, 579)
+})
+
+test('new grade selection survives a shared comparison link without substituting a representative', () => {
+  const selected = ['cr-v:0', 'spacia:0'].map(key => {
+    const [slug, textIndex] = key.split(':')
+    const index = Number(textIndex)
+    const car = cars.find(item => item.slug === slug)
+    return { car, index, generation: car.generations[index], specId: phase9CatalogSpecs[key][0].id }
+  })
+  const query = comparisonQuery(...selected)
+  const restored = parseComparisonQuery(query, cars)
+  assert.deepEqual(restored.map(item => item.specId), selected.map(item => item.specId))
+})

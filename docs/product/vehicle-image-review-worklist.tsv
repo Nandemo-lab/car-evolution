@@ -102,15 +102,15 @@ path	manufacturer	model_group	model_code_hint_unverified	year_hint_unverified	of
 /images/cars/sienta/gen3-2022.webp	TOYOTA	sienta		2022	https://global.toyota/jp/album/images/37542166/	2022年Zハイブリッド2WD・7人乗り公式写真	薄緑車体・角丸灯体・大きい黒い前面開口・側面黒いモール	部分照合	公式の3代目デザインと世代特徴は対応。色、Z、駆動方式、MXPL10の個別証拠なし。	2026-11-30
 /images/cars/sienta/hero-mxpl10-3q.webp	TOYOTA	sienta	MXPL10	2022	https://global.toyota/jp/album/images/37542166/	2022年Zハイブリッド2WD・7人乗り公式写真	薄緑車体・角丸灯体・大きい白黒の前面開口	部分照合	3代目に対応。ファイル名のMXPL10やZグレードを画像から確定できず、実車仕様に使わない。	2026-11-30
 /images/cars/sienta/top-card-front-right-v2.png	TOYOTA	sienta		2022	https://global.toyota/jp/album/images/37542166/	2022年Zハイブリッド2WD・7人乗り公式写真	淡青緑の車体・角丸灯体・黒い側面モール・白い開口縁	部分照合	3代目の特徴のみ。公式写真の装着オプション/色と制作画像は1対1不明。	2026-11-30
-/images/cars/solio/gen1-2005.webp	SUZUKI	solio		2005	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
-/images/cars/solio/gen2-2010.webp	SUZUKI	solio		2010	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
+/images/cars/solio/gen1-2005.webp	SUZUKI	solio		2005	https://www.suzuki.co.jp/release/a/a050817.htm	2005年改良の公式掲載写真は1.3WELL等。画像読込不全のため同条件の面比較不可。	銀色車体、角型二段灯火、横桟グリル、背高の小型ボディーを実見。	資料不足	公式2005発表は1.3E/1.3WELLの新グリルを明記するが、今回公式写真のピクセル照合が成立せずHOLD維持。	2026-12-01
+/images/cars/solio/gen2-2010.webp	SUZUKI	solio		2010	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/wagonrsolio.html	メーカー歴史資料は2011年MA15Sとして記述。2010という画像名の発売条件は未確定。	白い車体、横桟グリル、涙型灯火、後席スライドドアを実見。	資料不足	2010年の写真という根拠不足。2011年型と同じ外観か同条件写真で確認するまでHOLD維持。	2026-12-01
 /images/cars/solio/gen4-2020.webp	SUZUKI	solio		2020	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/solio/hero-ma37s-3q.webp	SUZUKI	solio	MA37S		https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/solio/ma15s-2013-post-update-v1.png	SUZUKI	solio	MA15S	2013	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/solio/top-card-front-right-v2.png	SUZUKI	solio			https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/spacia/compare-standard-v1.png	SUZUKI	spacia			https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
-/images/cars/spacia/gen1-2013.webp	SUZUKI	spacia		2013	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
-/images/cars/spacia/gen2-2017.webp	SUZUKI	spacia		2017	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
+/images/cars/spacia/gen1-2013.webp	SUZUKI	spacia		2013	https://www.suzuki.co.jp/release/a/2012/0226/	2013年発売時の公式X/T写真を実見。制作画像は白色でグレード・色条件が異なる。	角型灯火、単純な横方向グリル、背高の箱型輪郭とスライドドアを実見。	部分照合	世代外観の大枠は対応。公式X/Tの塗色・細部と制作白色画像は同条件でなく、G/Xグレードや年次固有装備を証明しない。	2026-12-01
+/images/cars/spacia/gen2-2017.webp	SUZUKI	spacia		2017	https://www.suzuki.co.jp/release/a/2017/1214/	2017年発売時の公式HYBRID X水色写真を実見。制作画像は白色でオプション条件不明。	四角い灯火、中央の細いメッキ横桟、下部大型黒開口、箱型シルエットを実見。	部分照合	世代外観の大枠は対応。色、ホイール、アップグレードパッケージとグレードの一対一照合は未完了。	2026-12-01
 /images/cars/spacia/gen3-2023.webp	SUZUKI	spacia		2023	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/spacia/hero-mk94s-3q.webp	SUZUKI	spacia	MK94S		https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施
 /images/cars/spacia/top-card-front-right-v2.png	SUZUKI	spacia			https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	未記録	判断不能	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	未実施

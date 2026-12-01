@@ -197,9 +197,9 @@ path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
 /images/cars/sienta/top-card-front-right-v2.png	/index.html	TOYOTA	HOLD	https://global.toyota/jp/newsroom/toyota/37542166.html	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/sienta/top-card-v2.webp			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
 /images/cars/solio/gen1-2005.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
-/images/cars/solio/gen1-2005.webp	/cars/solio.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/solio/gen1-2005.webp	/cars/solio.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/a050817.htm	銀色車体、角型二段灯火、横桟グリル、背高の小型ボディーを実見。	公式2005発表は1.3E/1.3WELLの新グリルを明記するが、今回公式写真のピクセル照合が成立せずHOLD維持。	2026-12-01
 /images/cars/solio/gen2-2010.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
-/images/cars/solio/gen2-2010.webp	/cars/solio.html|/solio-ma15s-vs-ma36s.html|/solio-ma15s-zenki-kouki.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2020/1125/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/solio/gen2-2010.webp	/cars/solio.html|/solio-ma15s-vs-ma36s.html|/solio-ma15s-zenki-kouki.html	SUZUKI	HOLD	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/wagonrsolio.html	白い車体、横桟グリル、涙型灯火、後席スライドドアを実見。	2010年の写真という根拠不足。2011年型と同じ外観か同条件写真で確認するまでHOLD維持。	2026-12-01
 /images/cars/solio/gen3-2015.png	/solio-ma36s-zenki-kouki.html	SUZUKI	VERIFIED	https://www.suzuki.co.jp/release/a/2015/0826/	掲載車「ソリオ HYBRID MZ」：2015年発売時グリル、灯火、バンパー、15インチ系ホイール	公式プレス画像とHYBRID MZ前面外装を個別照合。BANDIT専用顔の混入なし。	2026-10-30
 /images/cars/solio/gen3-2015.webp	/cars/solio.html|/solio-ma15s-vs-ma36s.html|/solio-ma15s-zenki-kouki.html|/solio-ma36s-vs-ma37s.html	SUZUKI	VERIFIED	https://www.suzuki.co.jp/release/a/2015/0826/	/images/cars/solio/gen3-2015.png の公式照合済み外観と同じ構図・同じピクセル寸法のWebP派生	2026-11-29にPNG原版とWebPを画像デコード後に比較。元寸法1408×668のRGB平均差約1.15/255（圧縮差）。原版の型式・年式・外装照合結果を継承。追加の装備・色の断定には使わない。	2026-11-29
 /images/cars/solio/gen4-2020.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
@@ -212,9 +212,9 @@ path	pages	manufacturer	status	evidence_url	evidence_scope	notes	last_reviewed
 /images/cars/solio/top-card-v2.webp			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
 /images/cars/spacia/compare-standard-v1.png	/compare-n-box-spacia.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/spacia/gen1-2013.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
-/images/cars/spacia/gen1-2013.webp	/cars/spacia.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/spacia/gen1-2013.webp	/cars/spacia.html	SUZUKI	PARTIAL	https://www.suzuki.co.jp/release/a/2012/0226/	角型灯火、単純な横方向グリル、背高の箱型輪郭とスライドドアを実見。	世代外観の大枠は対応。公式X/Tの塗色・細部と制作白色画像は同条件でなく、G/Xグレードや年次固有装備を証明しない。	2026-12-01
 /images/cars/spacia/gen2-2017.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
-/images/cars/spacia/gen2-2017.webp	/cars/spacia.html|/spacia-mk53s-vs-mk94s.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
+/images/cars/spacia/gen2-2017.webp	/cars/spacia.html|/spacia-mk53s-vs-mk94s.html	SUZUKI	PARTIAL	https://www.suzuki.co.jp/release/a/2017/1214/	四角い灯火、中央の細いメッキ横桟、下部大型黒開口、箱型シルエットを実見。	世代外観の大枠は対応。色、ホイール、アップグレードパッケージとグレードの一対一照合は未完了。	2026-12-01
 /images/cars/spacia/gen3-2023.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
 /images/cars/spacia/gen3-2023.webp	/cars/spacia.html|/spacia-mk53s-vs-mk94s.html	SUZUKI	HOLD	https://www.suzuki.co.jp/release/a/2023/1109/	メーカー／車種群の参照起点	1対1の年式・グレード・外装証拠が未完了。ファイル存在・文脈・異車種重複は機械検査済み。	2026-10-30
 /images/cars/spacia/hero-mk94s-3q.png			UNVERIFIED		台帳登録のみ。公式写真との個別照合は未実施	画像名は年次・グレードの証明ではない。画像ハッシュ確認と外観仕様照合を区別する。	未実施
