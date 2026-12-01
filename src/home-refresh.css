@@ -51,10 +51,10 @@
 .home-refresh .home-evolution-heading > a span { margin-left: 6px; font-size: 27px; font-weight: 300; }
 .home-refresh .home-evolution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
 .home-refresh .home-evolution-era { min-width: 0; text-align: center; }
-.home-refresh .home-evolution-era img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: contain; border: 0; mix-blend-mode: lighten; mask-image: radial-gradient(ellipse 72% 67% at 50% 58%,#000 66%,transparent 100%); }
-.home-refresh .home-evolution-era--70 img { transform: scale(1.04); }
-.home-refresh .home-evolution-era--80 img { transform: scale(1.09); }
-.home-refresh .home-evolution-era--90 img { transform: scale(1.18); }
+.home-refresh .home-evolution-era img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: contain; border: 0; mix-blend-mode: lighten; mask-image: radial-gradient(ellipse 60% 64% at 50% 55%,#000 72%,transparent 100%); }
+.home-refresh .home-evolution-era--70 img { transform: scale(1); }
+.home-refresh .home-evolution-era--80 img { transform: scale(1.23); }
+.home-refresh .home-evolution-era--90 img { transform: scale(1.44); }
 .home-refresh .home-evolution-era span { display: block; color: #d8d8d8; font: 400 17px/1.15 'Inter', sans-serif; }
 .home-refresh .home-evolution-era strong { display: block; margin-top: 2px; color: #f5f5f3; font: 700 26px/1.1 'Noto Sans JP', sans-serif; }
 .home-refresh .home-evolution-link { display: table; margin: 25px auto 0; padding-bottom: 5px; border-bottom: 1px solid #c9ac73; font-size: 17px; text-decoration: none; }
@@ -72,13 +72,13 @@
 .home-refresh :is(a,button,input,summary):focus-visible { outline: 2px solid #c9ac73; outline-offset: 3px; }
 @media (max-width: 699px) {
   .home-refresh .home-hero { height: 366px; }
-  .home-refresh .home-hero-image { height: 298px; object-position: 70% 46%; mask-image: linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%); }
-  .home-refresh .home-hero::after { display: none; }
+  .home-refresh .home-hero-image { height: 324px; object-position: left 46%; mask-image: linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%); }
+  .home-refresh .home-hero::after { background: linear-gradient(90deg,rgba(3,6,7,.62) 0%,rgba(3,6,7,.32) 42%,transparent 70%); }
   .home-refresh .home-hero-inner { width: calc(100% - 44px); }
   .home-refresh .home-topbar { height: 62px; }
   .home-refresh .home-logo { font-size: 27px; }
   .home-refresh .home-menu { top: 57px; }
-  .home-refresh .home-hero-copy { position: absolute; left: 0; bottom: 9px; max-width: none; margin: 0; text-align: left; text-shadow: 0 2px 8px #000; }
+  .home-refresh .home-hero-copy { position: absolute; left: 0; top: 157px; max-width: none; margin: 0; text-align: left; text-shadow: 0 2px 8px #000; }
   .home-refresh .home-hero-title { font-size: 28px; line-height: 1.37; font-weight: 600; letter-spacing: -.035em; }
   .home-refresh .home-hero-desc { margin: 9px 0 0; font-size: 13px; line-height: 1.5; font-weight: 400; white-space: nowrap; }
   .home-refresh .home-discovery, .home-refresh .home-evolution { width: calc(100% - 44px); }

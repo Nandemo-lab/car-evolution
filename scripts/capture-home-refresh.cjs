@@ -14,7 +14,7 @@ mkdirSync(out, { recursive: true })
       await page.locator('.home-evolution').scrollIntoViewIfNeeded()
       await page.locator('.home-evolution-era img').evaluateAll(async imgs => Promise.all(imgs.map(img => img.decode().catch(() => {}))))
       await page.evaluate(() => window.scrollTo(0,0))
-      await page.screenshot({path: `${out}/home-${width}.png`, clip: {x:0,y:0,width,height: width < 700 ? 1150 : 1200}, animations:'disabled'})
+      await page.screenshot({path: `${out}/home-${width}.png`, clip: {x:0,y:0,width,height: width < 700 ? 1150 : 1700}, animations:'disabled'})
       const data = await page.evaluate(() => {
         const box = sel => {const r=document.querySelector(sel).getBoundingClientRect();return {x:r.x,y:r.y+scrollY,width:r.width,height:r.height}}
         return {overflow: document.documentElement.scrollWidth-document.documentElement.clientWidth,

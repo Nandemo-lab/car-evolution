@@ -29,6 +29,26 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-refresh.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
       - run: node scripts/capture-home-refresh.cjs
+      - name: Capture unchanged TOP for before comparison
+        run: |
+          git fetch --depth=1 origin codex/top-card-scale-four-20261201
+          git switch --detach FETCH_HEAD
+          npm run build:cloudflare
+          npx vite preview --host 127.0.0.1 --port 4174 > /tmp/carvista-top-before.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          node <<'NODE'
+          const { chromium } = require('playwright')
+          ;(async () => {
+            const browser = await chromium.launch({headless:true})
+            for (const width of [390,1440]) {
+              const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'})
+              await page.goto('http://127.0.0.1:4174/',{waitUntil:'networkidle'})
+              await page.screenshot({path:`top-refresh-evidence/before-${width}.png`,clip:{x:0,y:0,width,height:width===390?1150:1700},animations:'disabled'})
+              await page.close()
+            }
+            await browser.close()
+          })().catch(error=>{console.error(error);process.exitCode=1})
+          NODE
       - uses: actions/upload-artifact@v5
         if: always()
         with:
