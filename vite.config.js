@@ -613,6 +613,12 @@ const EDITORIAL_GUIDES = {
     image: guide.heroImage,
     models: guide.cars.map(item => ({ name: item.label, url: `/cars/${item.slug}.html` })),
   }])),
+  'crv-rw-2018-gas-seven-vs-hybrid-five.html': {
+    name: '2018年CR-V RW系の7人ガソリンと5人ハイブリッド',
+    title: `2018年CR-V RW系の7人ガソリンと5人ハイブリッド | ${SITE_NAME}`,
+    description: '国内2018年発売の5代目CR-Vで、7人乗りはガソリンEX系、ハイブリッドは5人乗り。3列目と荷室を現車で確認。',
+    image: '', models: [{ name: 'CR-Vの歴代', url: '/cars/cr-v.html' }],
+  },
   ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,
