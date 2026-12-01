@@ -1,12 +1,12 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { affiliateDestinations, isAuthenticA8Creative, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
 
 // Read-only audit of existing approved placements. Never follow or click an A8 link.
 const carPages = ['/cars/noah.html', '/cars/voxy.html', '/cars/tanto.html']
 const comparisonPages = ['/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html']
 const expected = new Set([...carPages, ...comparisonPages])
-const expectedStatic = new Set(comparisonPages)
+const expectedStatic = new Set(affiliatePublication.enabled ? comparisonPages : [])
 const errors = []
 const rows = []
 const partner = 'a8_s00000014380003'
@@ -14,21 +14,29 @@ const partner = 'a8_s00000014380003'
 for (const path of carPages) {
   const html = vehicleDecisionHtml(undefined, { pagePath: path })
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
-  if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from renderer`)
-  if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
-  if (!html.includes('data-slot="car-before-back-home"')) errors.push(`${path}: position event dimension missing`)
-  if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
-    errors.push(`${path}: pre-ad cost comparison route missing`)
+  if (affiliatePublication.enabled) {
+    if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from renderer`)
+    if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
+    if (!html.includes('data-slot="car-before-back-home"')) errors.push(`${path}: position event dimension missing`)
+    if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
+      errors.push(`${path}: pre-ad cost comparison route missing`)
+    }
+  } else if (html) {
+    errors.push(`${path}: global advertisement switch did not suppress renderer`)
   }
 }
 for (const path of comparisonPages) {
   const html = await readFile(`dist${path}`, 'utf8')
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
-  if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from built HTML`)
-  if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
-  if (!html.includes('data-slot="comparison-before-more"')) errors.push(`${path}: position event dimension missing`)
-  if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
-    errors.push(`${path}: pre-ad cost comparison route missing`)
+  if (affiliatePublication.enabled) {
+    if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from built HTML`)
+    if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
+    if (!html.includes('data-slot="comparison-before-more"')) errors.push(`${path}: position event dimension missing`)
+    if (!html.includes('href="/trade-in-vs-separate-sale.html"') && !html.includes('#replacement-cost-heading')) {
+      errors.push(`${path}: pre-ad cost comparison route missing`)
+    }
+  } else if (rows.at(-1).hasCreative || html.includes('https://px.a8.net/')) {
+    errors.push(`${path}: global advertisement switch did not suppress built HTML`)
   }
 }
 

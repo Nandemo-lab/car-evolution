@@ -32,6 +32,20 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  // New source-backed buyer guides intentionally omit unmatched vehicle art.
+  '/crosstrek-gu-2023-fwd-vs-awd-city-winter.html',
+  '/crosstrek-gu-2023-mild-vs-2024-strong-hev-cargo.html',
+  '/elgrand-e52-2010-rider-vs-2020-autech-used.html',
+  '/elgrand-e52-2015-step-vs-slide-up-seat-care.html',
+  '/elgrand-e52-vip-four-vs-seven-seat-used.html',
+  '/esquire-2016-vs-2019-black-tailored-name.html',
+  '/noah-80-2017-side-lift-tilt-vs-regular-x.html',
+  '/pajero-2008-vs-2010-diesel-clean-change.html',
+  '/pajero-2018-gr-vs-exceed-rail-lamp-options.html',
+  '/pajero-fourth-short-vs-long-parking-family.html',
+  '/prius-phv-2017-four-vs-2019-five-seat-used.html',
+  '/yaris-2020-g-15-six-mt-vs-cvt-used.html',
+  '/yaris-2020-turn-tilt-seat-type-one-two-used.html',
   '/harrier-2026-night-shade-leather-vs-z.html',
   '/harrier-80-2020-g-leather-vs-z-leather.html',
   '/freed-gt-2024-crosstar-slope-vs-lift-up-seat.html',

@@ -253,7 +253,7 @@ function renderGenerationGuide(config) {
     <div class="generation-guide-heading"><p>IDENTIFICATION</p><h2 id="generation-guide-title">${guide.title}</h2><span>${guide.intro}</span></div>
     <div class="generation-guide-grid">${guide.items.map((item, index) => {
       const generation = config.generations[index]
-      return `<article>${guide.layout === 'chronology' ? '' : generation?.image ? `<img src="${generation.image}" alt="${config.vehicleName} ${item.title}" loading="lazy" decoding="async" />` : '<div class="generation-guide-image-hold"><strong>公式画像未掲載</strong><span>型式・販売期間で確認</span></div>'}<div><strong>${item.title}</strong><span>${item.description}</span><b>主な型式・販売期間：${item.meta}</b></div></article>`
+      return `<article>${guide.layout === 'chronology' ? '' : generation?.image ? `<img src="${generation.image}" alt="${config.vehicleName} ${item.title}の制作比較画像。実車の装備・色は確認してください" loading="lazy" decoding="async" />` : '<div class="generation-guide-image-hold"><strong>公式画像未掲載</strong><span>型式・販売期間で確認</span></div>'}<div><strong>${item.title}</strong><span>${item.description}</span><b>主な型式・販売期間：${item.meta}</b></div></article>`
     }).join('')}</div>`
   section.innerHTML = config.generations.length > 1
     ? `<details class="history-disclosure"${guide.open ? ' open' : ''}><summary id="generation-guide-summary"><span>全世代の見分け方</span><small>画像・型式・販売期間を一覧で確認</small></summary><div class="history-disclosure-body">${content}</div></details>`
@@ -503,7 +503,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
     const label = generationLabel(index, gen)
     btn.setAttribute('aria-label', `${label} ${gen.title} ${gen.yearRange}を表示`)
     btn.innerHTML = `
-      <span class="timeline-thumb">${gen.image ? `<img src="${gen.image}" alt="${gen.era} ${vehicleName}" loading="lazy" decoding="async" />` : '<span class="timeline-thumb-placeholder"><b>画像未掲載</b><small>型式で確認</small></span>'}</span>
+      <span class="timeline-thumb">${gen.image ? `<img src="${gen.image}" alt="${gen.era} ${vehicleName}の制作比較画像" loading="lazy" decoding="async" />` : '<span class="timeline-thumb-placeholder"><b>画像未掲載</b><small>型式で確認</small></span>'}</span>
       <span class="timeline-tag">
         <span class="timeline-generation">${label}</span>
         <span class="timeline-model">${gen.title}</span>
@@ -666,7 +666,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     refs.visual.classList.toggle('is-image-unavailable', !gen.image)
     if (gen.image) {
       refs.image.src = gen.image
-      refs.image.alt = `${gen.era} ${vehicleName} ${gen.title}`
+      refs.image.alt = `${gen.era} ${vehicleName} ${gen.title}の制作比較画像。実車の装備・色は確認してください`
       refs.image.style.visibility = ''
       refs.image._fallbackLabel?.classList.remove('is-visible')
       if (refs.image.complete) syncDetailAspect()

@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { affiliateDestinations, isAuthenticA8Creative, pendingValuationPages, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pendingValuationPages, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
+
+test('one publication switch suppresses all six approved placements without changing creative', () => {
+  assert.equal(affiliatePublication.enabled, true)
+  const creative = affiliateDestinations.valuation.creativeHtml
+  for (const pagePath of ['/cars/noah.html', '/cars/voxy.html', '/cars/tanto.html',
+    '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html']) {
+    assert.equal(vehicleDecisionHtml(undefined, { pagePath, publicationEnabled: false }), '', pagePath)
+    assert.match(vehicleDecisionHtml(undefined, { pagePath }), /data-referral="valuation"/, pagePath)
+  }
+  assert.equal(affiliateDestinations.valuation.creativeHtml, creative)
+})
 import { referralClickDetails } from '../src/referral-events.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {

@@ -1,8 +1,10 @@
 // A single representative illustration never stands in for an unverified
 // alternate grade. Each guide points to the manufacturer's real grade photos.
 import { phase13AltGradeGuides } from './phase13-alt-grade-guides.js'
+import { phase19DistinctGuides } from './phase19-distinct-guides.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
+  ...phase19DistinctGuides,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

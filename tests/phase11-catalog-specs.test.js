@@ -67,7 +67,10 @@ test('VEZEL launch gasoline, i-DCD and e:HEV remain distinct types', () => {
   assert.deepEqual([firstHybrid.code, secondGas.code, secondFourWheel.code], ['DAA-RU3', '6BA-RV3', '6AA-RV6'])
   assert.equal(firstHybrid.fuelEconomy.cycle, 'JC08')
   assert.equal(comparableFuelEconomy(firstHybrid, secondGas), null)
-  assert.equal(secondFourWheel.height - secondGas.height, 10)
+  // The original PDF column extraction shifted this X 4WD height by one
+  // column. The visually checked 2021 Honda spec table gives both 1580 mm.
+  assert.equal(secondGas.height, 1580)
+  assert.equal(secondFourWheel.height, 1580)
   assert.equal(secondFourWheel.weight - secondGas.weight, 180)
 })
 

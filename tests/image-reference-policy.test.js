@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { inspectPublicImageReferences } from '../scripts/image-reference-policy.mjs'
+import { inspectPublicImageReferences, publicImageReferencePaths } from '../scripts/image-reference-policy.mjs'
 
 const registry = new Map([
   ['/images/cars/harrier/gen4-2020-mxua80.png', 'MISMATCH'],
@@ -30,5 +30,17 @@ test('broken ICO cannot be selected as the visible icon or social preview', () =
   const html = `<link href="/favicon.ico" rel="icon"><meta content="https://carvista.jp/favicon.ico" property="og:image">`
   assert.deepEqual(inspectPublicImageReferences(html, '/', registry), [
     { type: 'invalid-icon-published', page: '/', asset: '/favicon.ico' },
+  ])
+})
+
+test('all local responsive, social and icon images are included in the built-file check', () => {
+  const html = `<img src="/assets/hero.webp?size=1" srcset="/assets/hero-2x.webp 2x, /assets/hero-3x.webp 3x">
+    <source srcset="../images/cars/harrier/allowed.png 1x">
+    <meta property="og:image" content="https://carvista.jp/assets/social.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"><img src="https://other.example/assets/remote.png">
+    <img src="data:image/png;base64,aGVsbG8=">`
+  assert.deepEqual(publicImageReferencePaths(html, '/cars/harrier.html'), [
+    '/assets/hero.webp', '/assets/hero-2x.webp', '/assets/hero-3x.webp',
+    '/images/cars/harrier/allowed.png', '/assets/social.png', '/apple-touch-icon.png',
   ])
 })

@@ -1,4 +1,8 @@
 // Configure only destinations approved by the publisher and partner.
+// A single build-time switch hides every placement during a partner outage or
+// suspension. Keep each partner's approved creative and six-page allowlist
+// intact so restoration requires a reviewed build, not new ad markup.
+export const affiliatePublication = Object.freeze({ enabled: true })
 export const affiliateDestinations = {
   usedCarSearch: {
     partner: 'a8_idom_stock_inquiry_04_0916',
@@ -144,7 +148,8 @@ function approvedLink(destination, linkText, key, pagePath) {
   return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><a href="${href}" target="_blank" rel="sponsored noopener noreferrer" data-referral="${key}" data-partner="${destination.partner}">${linkText} ↗</a>`
 }
 
-export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath } = {}) {
+export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath, publicationEnabled = affiliatePublication.enabled } = {}) {
+  if (publicationEnabled !== true) return ''
   const content = journeys.map(({ key, title, advice, linkText }) => {
     if (key === 'valuation' && !valuationPages.has(pagePath)) return ''
     if (key === 'usedCarSearch' && !purchasePages.has(pagePath)) return ''

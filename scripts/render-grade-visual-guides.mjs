@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises'
+import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { gradeVisualGuides } from '../src/data/grade-visual-guides.js'
 import { gradeVisualVerification } from '../src/data/grade-visual-verification.js'
 
@@ -16,7 +17,7 @@ for (const guide of gradeVisualGuides) {
 <section><h2>装備表を読む順番</h2><p>${esc(guide.equipment)}</p><ol class="steps"><li>車検証の型式と初度登録年月を控え、メーカーの同じ年次のカタログを開く。</li><li>標準車・専用外装車のグレード名を確認し、動力方式と駆動方式を分ける。</li><li>純正用品、特別仕様車、後付け部品をグレード固有の違いから切り分ける。</li></ol></section>
 <section><h2>候補車で試すこと</h2><p>${esc(guide.decision)}</p><p>中古車写真の前面が似ていても、外装の交換歴やオプションで実際の姿は変わります。店頭では車両本体価格だけでなく諸費用、保証、修復歴、消耗品と車検時期を同じ条件で見積もりに残します。</p></section>
 <section><h2>前期後期・歴代との関係</h2><p>同じ世代の異なるグレードを比較した後で、マイナーチェンジによる変更を確認します。前後期の違いを標準車と専用外装の違いと取り違えると、中古車の装備確認を誤ります。</p><div class="guide-actions"><a href="/cars/${esc(guide.car)}.html">この車種の歴代を見る</a><a href="${esc(guide.related)}">同世代の改良時期を確認</a><a href="/choose-two-vehicles.html?leftCar=${esc(guide.car)}">この車種を別の車と比較する</a></div></section>
-<section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>発売資料はその時点の仕様です。掲載画像の完全照合は未確認のため、該当年次・グレードの公式写真と購入する現車を優先してください。</p></section><footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>`
+<section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>発売資料はその時点の仕様です。掲載画像の完全照合は未確認のため、該当年次・グレードの公式写真と購入する現車を優先してください。</p></section>${phase19ExistingSupplement(guide.slug) ? phase19ExistingSupplement(guide.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>`
   await writeFile(`${guide.slug}.html`, html)
 }
 console.log(`Rendered ${gradeVisualGuides.length} grade guides`)
