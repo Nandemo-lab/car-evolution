@@ -78,16 +78,16 @@
 .home-refresh .mini-card-photo img { transform: scale(var(--top-card-scale,1)); }
 .home-refresh :is(a,button,input,summary):focus-visible { outline: 2px solid #c9ac73; outline-offset: 3px; }
 @media (max-width: 699px) {
-  .home-refresh .home-hero { height: 290px; }
+  .home-refresh .home-hero { height: 260px; }
   .home-refresh .home-hero-image { height: 260px; object-position: 20% 46%; transform: translateX(10%); mask-image: linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%); }
   .home-refresh .home-hero::after { background: linear-gradient(90deg,rgba(3,6,7,.8) 0%,rgba(3,6,7,.58) 46%,transparent 78%); }
   .home-refresh .home-hero-inner { width: calc(100% - 44px); }
   .home-refresh .home-topbar { height: 62px; }
   .home-refresh .home-logo { font-size: 27px; }
   .home-refresh .home-menu { top: 57px; }
-  .home-refresh .home-hero-copy { position: absolute; left: 0; top: 93px; max-width: none; margin: 0; text-align: left; text-shadow: 0 2px 8px #000; }
+  .home-refresh .home-hero-copy { position: absolute; left: 0; top: 82px; max-width: none; margin: 0; text-align: left; text-shadow: 0 2px 8px #000; }
   .home-refresh .home-hero-title { font-size: clamp(25px, 6.9vw, 27px); line-height: 1.39; font-weight: 500; letter-spacing: -.035em; }
-  .home-refresh .home-hero-desc { position: absolute; top: 139px; left: 0; width: max-content; margin: 0; font-size: 13px; line-height: 1.5; font-weight: 400; white-space: nowrap; }
+  .home-refresh .home-hero-desc { position: absolute; top: 150px; left: 0; width: max-content; margin: 0; font-size: 13px; line-height: 1.5; font-weight: 400; white-space: nowrap; }
   .home-refresh .home-discovery, .home-refresh .home-evolution { width: calc(100% - 44px); }
   .home-refresh .home-year-disclosure { width: calc(100% - 44px); }
   .home-refresh .home-discovery { margin-top: 4px; }
