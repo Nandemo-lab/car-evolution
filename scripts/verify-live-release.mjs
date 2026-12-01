@@ -59,8 +59,10 @@ for (const path of [
 
 let checkedImages = 0
 if (process.env.VERIFY_LIVE_IMAGES === '1') {
-  const lines = (await readFile('docs/operations/approved-asset-sha256.txt', 'utf8')).trim().split('\n')
-  if (lines.length !== 357) throw new Error(`Unexpected approved image count: ${lines.length}`)
+  const original = (await readFile('docs/operations/approved-asset-sha256.txt', 'utf8')).trim().split('\n')
+  const reviewed = (await readFile('docs/operations/top-reviewed-assets-sha256.txt', 'utf8')).trim().split('\n')
+  if (original.length !== 357 || reviewed.length !== 7) throw new Error(`Unexpected image counts: ${original.length} original, ${reviewed.length} reviewed`)
+  const lines = [...original, ...reviewed]
   for (let i = 0; i < lines.length; i += 8) {
     await Promise.all(lines.slice(i, i + 8).map(async line => {
       const match = /^([0-9a-f]{64})  (public\/.+)$/.exec(line)

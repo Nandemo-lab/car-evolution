@@ -1,0 +1,85 @@
+name: TOP reference visual review
+on:
+  pull_request:
+    branches: ['codex/phase19-continuation-*']
+    paths:
+      - index.html
+      - src/home.js
+      - src/home-cars-html.js
+      - src/home-refresh.css
+      - src/assets/home/**
+      - public/images/top-cards/reviewed-20261202/**
+      - scripts/capture-home-refresh.cjs
+      - scripts/measure-home-vitals.cjs
+      - .github/workflows/top-refresh-visual.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.64.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:cloudflare
+      - name: Start isolated local preview
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-refresh.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - run: node scripts/capture-home-refresh.cjs
+      - run: node scripts/measure-home-vitals.cjs http://127.0.0.1:4173/ after
+      - uses: actions/upload-artifact@v5
+        with:
+          name: top-refresh-built-top
+          path: |
+            dist/index.html
+            dist/assets/
+          retention-days: 7
+      - name: Capture the approved standalone design at its fixed SHA
+        run: |
+          cp scripts/measure-home-vitals.cjs /tmp/carvista-measure-home-vitals.cjs
+          git fetch --depth=1 origin 11f69f3518b0d33da7ff72ebbd241207c9ec4200
+          git switch --detach FETCH_HEAD
+          cp /tmp/carvista-measure-home-vitals.cjs scripts/measure-home-vitals.cjs
+          npm run build:cloudflare
+          npx vite preview --host 127.0.0.1 --port 4174 > /tmp/carvista-top-before.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          node scripts/measure-home-vitals.cjs http://127.0.0.1:4174/ before
+          node <<'NODE'
+          const { chromium } = require('playwright')
+          ;(async () => {
+            const browser = await chromium.launch({headless:true})
+            for (const width of [390,1440]) {
+              const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'})
+              await page.goto('http://127.0.0.1:4174/',{waitUntil:'networkidle'})
+              await page.screenshot({path:`top-refresh-evidence/before-${width}.png`,fullPage:true,animations:'disabled'})
+              await page.close()
+            }
+            await browser.close()
+          })().catch(error=>{console.error(error);process.exitCode=1})
+          NODE
+      - name: Check performance against the adopted design
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const before = JSON.parse(fs.readFileSync('top-refresh-evidence/vitals-before.json'))
+          const after = JSON.parse(fs.readFileSync('top-refresh-evidence/vitals-after.json'))
+          for (const width of [390, 1440]) {
+            const old = before.summary[width]
+            const next = after.summary[width]
+            console.log(`${width}px: LCP ${old.lcp.toFixed(0)} -> ${next.lcp.toFixed(0)}ms; CLS ${old.cls.toFixed(3)} -> ${next.cls.toFixed(3)}`)
+            if (next.lcp > old.lcp * 1.25 + 150 || next.cls > Math.max(0.1, old.cls + 0.03)) throw Error(`Performance regression at ${width}px`)
+          }
+          NODE
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: top-refresh-evidence
+          path: top-refresh-evidence/
+          retention-days: 30
