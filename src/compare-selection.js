@@ -39,7 +39,7 @@ import { phase13NissanSerenaSpecs } from './phase13-nissan-serena-specs.js'
 import { phase13DaihatsuSpecs } from './phase13-daihatsu-specs.js'
 import { phase13MazdaSpecs } from './phase13-mazda-specs.js'
 import { phase13Rav4Specs } from './phase13-rav4-specs.js'
-import { phase14LuxuryHevSpecs } from './phase14-luxury-hev-specs.js'
+import { phase14LuxurySpecs } from './phase14-luxury-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -459,7 +459,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase13DaihatsuSpecs[key] ?? []),
     ...(phase13MazdaSpecs[key] ?? []),
     ...(phase13Rav4Specs[key] ?? []),
-    ...(phase14LuxuryHevSpecs[key] ?? []),
+    ...(phase14LuxurySpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]
