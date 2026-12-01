@@ -56,6 +56,19 @@ mkdirSync(out, { recursive: true })
         }
       }
       if (width === 390) {
+        await page.evaluate(() => document.querySelector('#home-evolution').scrollIntoView())
+        await page.waitForTimeout(200)
+        const header = await page.evaluate(() => {
+          const fixed = document.querySelector('[data-mobile-site-header]')
+          const hero = document.querySelector('.home-logo')
+          const fixedLogo = fixed.querySelector('.mobile-site-logo')
+          return { visible: fixed.classList.contains('is-visible'), top: document.querySelector('#home-evolution').getBoundingClientRect().top,
+            text: fixedLogo.textContent, heroText: hero.textContent,
+            size: getComputedStyle(fixedLogo).fontSize, heroSize: getComputedStyle(hero).fontSize,
+            family: getComputedStyle(fixedLogo).fontFamily, heroFamily: getComputedStyle(hero).fontFamily }
+        })
+        if (!header.visible || header.top < 48 || header.text !== header.heroText || header.size !== header.heroSize || header.family !== header.heroFamily) throw Error(`TOP fixed header and anchor: ${JSON.stringify(header)}`)
+        results.at(-1).header = header
         for (const [query, slug] of [['VOXY','voxy'],['ヴォクシー','voxy'],['N-BOX','n-box'],['JF1','n-box'],['ZRR80','voxy'],['ぼくしー','voxy']]) {
           await page.locator('#model-query').fill(query)
           await page.locator('#model-finder button[type=submit]').click()

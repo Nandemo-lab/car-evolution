@@ -65,6 +65,7 @@ function initScrollFade() {
 }
 
 function initTopNavigation() {
+  document.querySelector('[data-mobile-site-header] .mobile-site-logo')?.replaceChildren('CarVista')
   const button = document.getElementById('home-menu-toggle')
   const menu = document.getElementById('home-menu')
   const close = () => {

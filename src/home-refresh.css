@@ -52,7 +52,7 @@
 .home-refresh .home-evolution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .home-refresh .home-evolution-era { min-width: 0; text-align: center; }
 .home-refresh .home-evolution-photo { aspect-ratio: 1.43; overflow: hidden; }
-.home-refresh .home-evolution-era img { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; mix-blend-mode: lighten; mask-image: radial-gradient(ellipse 62% 55% at 50% 55%,#000 65%,transparent 100%); }
+.home-refresh .home-evolution-era img { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; mix-blend-mode: lighten; mask-image: radial-gradient(ellipse 85% 78% at 50% 55%,#000 55%,transparent 100%); }
 .home-refresh .home-evolution-era--70 img { transform: scale(1.13); filter: brightness(1.42) contrast(1.06); }
 .home-refresh .home-evolution-era--80 img { transform: scale(1.20); filter: brightness(1.45) contrast(1.06); }
 .home-refresh .home-evolution-era--90 img { transform: scale(1.28); filter: brightness(1.44) contrast(1.06); }
@@ -77,9 +77,14 @@
 .home-refresh .mini-card-text-visual { color: #c3c5c5; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: .04em; }
 .home-refresh .mini-card-photo img { transform: scale(var(--top-card-scale,1)); }
 .home-refresh :is(a,button,input,summary):focus-visible { outline: 2px solid #c9ac73; outline-offset: 3px; }
+/* The fixed navigation is injected after #home; keep this override exclusive to TOP. */
+@media (max-width: 699px) {
+  body:has(#home.home-refresh) .mobile-site-logo { font: 600 27px/1 'Inter', 'Noto Sans JP', sans-serif; letter-spacing: -.045em; text-transform: none; }
+}
+.home-refresh :is(#model-finder,#year-finder,#maker-filter,#home-evolution,#all-cars) { scroll-margin-top: 64px; }
 @media (max-width: 699px) {
   .home-refresh .home-hero { height: 260px; }
-  .home-refresh .home-hero-image { height: 260px; object-position: 20% 46%; transform: translateX(10%); mask-image: linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%); }
+  .home-refresh .home-hero-image { height: 260px; object-position: 20% 46%; transform: translateX(10%); mask-image: linear-gradient(90deg,transparent 0%,#000 24%),linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%); mask-composite: intersect; }
   .home-refresh .home-hero::after { background: linear-gradient(90deg,rgba(3,6,7,.8) 0%,rgba(3,6,7,.58) 46%,transparent 78%); }
   .home-refresh .home-hero-inner { width: calc(100% - 44px); }
   .home-refresh .home-topbar { height: 62px; }
