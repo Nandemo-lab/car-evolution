@@ -5,7 +5,7 @@ import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 test('reviewed PDF columns remain tied to the actual type, grade, drive and seating', async () => {
-  assert.equal(Object.values(phase11CatalogSpecs).flat().length, 43)
+  assert.equal(Object.values(phase11CatalogSpecs).flat().length, 47)
   for (const [key, rows] of Object.entries(phase11CatalogSpecs)) {
     const [slug, index] = key.split(':')
     const car = (await import(`../src/cars/${slug}.js`)).default
@@ -61,7 +61,7 @@ test('CX-5 AWD and STEP WGN gasoline compare against their matching generation',
 })
 
 test('VEZEL launch gasoline, i-DCD and e:HEV remain distinct types', () => {
-  const firstHybrid = phase11CatalogSpecs['vezel:0'][0]
+  const firstHybrid = phase11CatalogSpecs['vezel:0'][2]
   const secondGas = phase11CatalogSpecs['vezel:1'][0]
   const secondFourWheel = phase11CatalogSpecs['vezel:1'][1]
   assert.deepEqual([firstHybrid.code, secondGas.code, secondFourWheel.code], ['DAA-RU3', '6BA-RV3', '6AA-RV6'])
@@ -172,8 +172,12 @@ test('SERENA C26 S-HYBRID remains a mild hybrid, distinct from C28 series e-POWE
 })
 
 test('SOLIO 2016 drive-motor hybrid with AGS remains separate from mild hybrid CVT', () => {
-  const strong = phase11CatalogSpecs['solio:2'][0]
+  const [mildAwd, gasolineAwd] = phase11CatalogSpecs['solio:2']
+  const strong = phase11CatalogSpecs['solio:2'][2]
   const mild = availableComparisonSpecs('solio', 2).find(row => row.id === 'suzuki-201508-solio-hybrid-mx-ff')
+  assert.deepEqual([mildAwd.code, gasolineAwd.code], ['DAA-MA36S', 'DBA-MA26S'])
+  assert.deepEqual([mildAwd.drive, gasolineAwd.drive], ['4WD', '4WD'])
+  assert.deepEqual([mildAwd.fuelEconomy.kmPerL, gasolineAwd.fuelEconomy.kmPerL], [23.8, 22])
   assert.deepEqual([strong.code, mild.code], ['DAA-MA46S', 'DAA-MA36S'])
   assert.match(strong.powertrain, /PB05A.+パラレル式.+5AGS/)
   assert.match(mild.powertrain, /WA05A.+CVT/)

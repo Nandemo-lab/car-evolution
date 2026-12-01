@@ -134,7 +134,7 @@ const generations = [
     era: '前期',
     title: 'CV5W型 前期',
     code: 'DBA-CV5W',
-    comparisonCodes: ['CV2W', 'DBA-CV2W'], // 2016年 ROADEST 2WD：公式諸元の別型式
+    comparisonCodes: ['CV2W', 'DBA-CV2W', 'CV1W', 'LDA-CV1W'], // 2016年 ROADEST 2WDと改良前ディーゼル：公式諸元の別型式
     startYear: '2007',
     yearRange: '2007–2019',
     period: '2007年〜2019年',

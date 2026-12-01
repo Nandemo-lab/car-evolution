@@ -66,7 +66,7 @@ const generations = [
     era: '3代目',
     title: 'MA36S型',
     code: 'MA36S',
-    comparisonCodes: ['MA46S'],
+    comparisonCodes: ['MA26S', 'MA46S'],
     startYear: '2015',
     yearRange: '2015–2020',
     period: '2015年〜2020年',

@@ -4,8 +4,8 @@ import { phase11AltSpecs } from '../src/phase11-alt-specs.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 import { auditPhase11AltSpecs } from '../scripts/audit-phase11-alt-specs.mjs'
 
-test('eleven official grade columns are distinct and available to comparison', async () => {
-  assert.deepEqual(await auditPhase11AltSpecs(), { checked: 11, failures: [] })
+test('sixteen official grade columns are distinct and available to comparison', async () => {
+  assert.deepEqual(await auditPhase11AltSpecs(), { checked: 16, failures: [] })
   const gear = phase11AltSpecs['spacia:2']
   assert.deepEqual(gear.map(row => row.code), ['5AA-MK94S', '5AA-MK94S', '4AA-MK54S', '4AA-MK54S'])
   assert.deepEqual(gear.map(row => row.weight), [900, 950, 910, 960])
@@ -13,6 +13,20 @@ test('eleven official grade columns are distinct and available to comparison', a
   assert.ok(gear.every(row => !/シリーズ式|EV/.test(row.powertrain)))
   assert.deepEqual(comparableFuelEconomy(gear[0], gear[2]), { cycle: 'WLTC', difference: 2 })
   assert.ok(availableComparisonSpecs('spacia', 2).some(row => row.id === gear[3].id))
+})
+
+test('CX-5 four-wheel drive, G e-4ORCE, and gasoline Serena preserve distinct drivetrain and fuel cycles', () => {
+  const [s, l, s4, l4] = phase11AltSpecs['cx-5:1']
+  assert.deepEqual([s4.weight - s.weight, l4.weight - l.weight], [70, 70])
+  assert.deepEqual(comparableFuelEconomy(s, s4), { cycle: 'WLTC', difference: 1 })
+  const [g, g4] = phase11AltSpecs['kicks:1']
+  assert.equal(g4.weight - g.weight, 110)
+  assert.equal(comparableFuelEconomy(g, g4).difference, 3.3)
+  const [ePower, gasoline] = phase11AltSpecs['serena:5']
+  assert.deepEqual([gasoline.code, gasoline.seats, gasoline.fuelEconomy.cycle], ['5BA-FC28', 8, 'WLTC'])
+  assert.equal(comparableFuelEconomy(ePower, gasoline).difference, 6.3)
+  const [turbo] = phase11AltSpecs['roox:1']
+  assert.deepEqual([turbo.code, turbo.drive, turbo.weight, turbo.fuelEconomy.kmPerL], ['4BA-BB2A', 'FF', 980, 19.3])
 })
 
 test('N-ONE 2025 RS manual and Premium Tourer CVT keep the changed support conditions', () => {

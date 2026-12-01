@@ -19,6 +19,7 @@ import { phase11ToyotaFifthSpecs } from './phase11-toyota-fifth-specs.js'
 import { phase11ToyotaSixthSpecs } from './phase11-toyota-sixth-specs.js'
 import { phase11ToyotaSeventhSpecs } from './phase11-toyota-seventh-specs.js'
 import { phase11SubaruMitsubishiSpecs } from './phase11-subaru-mitsubishi-specs.js'
+import { phase11SubaruMitsubishiMoreSpecs } from './phase11-subaru-mitsubishi-more-specs.js'
 import { phase11AltSpecs } from './phase11-alt-specs.js'
 import { phase11ToyotaEighthSpecs } from './phase11-toyota-eighth-specs.js'
 import { phase11ToyotaNinthSpecs } from './phase11-toyota-ninth-specs.js'
@@ -422,6 +423,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase11ToyotaSixthSpecs[key] ?? []),
     ...(phase11ToyotaSeventhSpecs[key] ?? []),
     ...(phase11SubaruMitsubishiSpecs[key] ?? []),
+    ...(phase11SubaruMitsubishiMoreSpecs[key] ?? []),
     ...(phase11AltSpecs[key] ?? []),
     ...(phase11ToyotaEighthSpecs[key] ?? []),
     ...(phase11ToyotaNinthSpecs[key] ?? []),

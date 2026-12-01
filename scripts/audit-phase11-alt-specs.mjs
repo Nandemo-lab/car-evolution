@@ -18,6 +18,11 @@ const officialColumns = [
   ['mazda-202605-cx5-l-ff-at-no-roof', '5AA-KMYSDP', 'FF', 5, 1670, 15.2],
   ['nissan-202304-serena-epower-highwaystar-v-ff-eight', '6AA-GFC28', 'FF', 8, 1810, 19.3],
   ['nissan-202606-kicks-g-ff', '6AA-P16', 'FF', 5, 1480, 23.4],
+  ['mazda-202605-cx5-s-4wd-at', '5AA-KMYSDP', '4WD', 5, 1710, 14.2],
+  ['mazda-202605-cx5-l-4wd-at-no-roof', '5AA-KMYSDP', '4WD', 5, 1740, 14.2],
+  ['nissan-202212-serena-highwaystar-v-gas-ff-eight', '5BA-FC28', 'FF', 8, 1690, 13.0],
+  ['nissan-202606-kicks-g-e4orce-awd', '6AA-SNP16', '4WD', 5, 1590, 20.1],
+  ['nissan-202509-roox-highway-turbo-ff', '4BA-BB2A', 'FF', 4, 980, 19.3],
 ]
 
 export async function auditPhase11AltSpecs() {

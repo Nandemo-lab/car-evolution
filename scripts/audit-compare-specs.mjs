@@ -97,7 +97,7 @@ export function validateExactSpec(spec, generation, label) {
           report('Honda N-ONE 2025 transmission or grade column differs')
         }
       } else if (slug === 'cx-5' && spec.source === 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/catalog_spec/cx-5_catalog.pdf#page=63') {
-        const columns = new Map([['G / 4WD / 5AA-KMYSDP / 5', ['G', '4WD']], ['S / 2WD / 5AA-KMYSDP / 5', ['S', 'FF']], ['L / 2WD / no panoramic roof / 5AA-KMYSDP / 5', ['L', 'FF']]])
+        const columns = new Map([['G / 4WD / 5AA-KMYSDP / 5', ['G', '4WD']], ['S / 2WD / 5AA-KMYSDP / 5', ['S', 'FF']], ['S / 4WD / 5AA-KMYSDP / 5', ['S', '4WD']], ['L / 2WD / no panoramic roof / 5AA-KMYSDP / 5', ['L', 'FF']], ['L / 4WD / no panoramic roof / 5AA-KMYSDP / 5', ['L', '4WD']]])
         const column = columns.get(spec.sourceColumn)
         if (!column || !spec.grade.startsWith(`2026年5月 ${column[0]} `) ||
             spec.drive !== column[1] || spec.code !== '5AA-KMYSDP' || spec.seats !== 5 ||
@@ -118,7 +118,9 @@ export function validateExactSpec(spec, generation, label) {
         }
       } else if (slug === 'vezel' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/VEZEL\/(?:201312\/P26|202104\/P29)\.pdf#page=1$/.test(spec.source)) {
         const month = spec.source.includes('/201312/') ? '2013年12月 ' : '2021年4月 '
-        const allowed = month === '2013年12月 ' ? ['HYBRID / FF / DAA-RU3 / 5'] :
+        const allowed = month === '2013年12月 ' ? [
+          'G / 4WD / DBA-RU2 / 5', 'HYBRID / FF / DAA-RU3 / 5', 'HYBRID / 4WD / DAA-RU4 / 5',
+        ] :
           ['G / FF / 6BA-RV3 / 5', 'e:HEV X / 4WD / 6AA-RV6 / 5']
         const match = /^(.+?) \/ (FF|4WD) \/ ([A-Z0-9-]+) \/ (\d+)$/.exec(spec.sourceColumn)
         if (!allowed.includes(spec.sourceColumn) || !match || !spec.grade.startsWith(month + match[1] + ' ') ||
@@ -143,11 +145,12 @@ export function validateExactSpec(spec, generation, label) {
       } else if (slug === 'kicks' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/KICKS\/(?:P15\/20240516|P16\/20260617)\/kicks_specsheet\.pdf#page=2$/.test(spec.source)) {
         const old = spec.source.includes('/P15/')
         const isG = spec.sourceColumn === 'G / 2WD / 6AA-P16 / 5 / without options'
-        const grade = old ? 'X FOUR' : isG ? 'G' : 'X e-4ORCE シンプルパッケージ'
+        const isGAwd = spec.sourceColumn === 'G e-4ORCE / 4WD / 6AA-SNP16 / 5 / without options'
+        const grade = old ? 'X FOUR' : isG ? 'G' : isGAwd ? 'G e-4ORCE' : 'X e-4ORCE シンプルパッケージ'
         const code = old ? '6AA-SNP15' : isG ? '6AA-P16' : '6AA-SNP16'
-        if (spec.sourceColumn !== (isG ? 'G / 2WD / 6AA-P16 / 5 / without options' : `${grade} / 4WD / ${code} / 5`) ||
+        if (spec.sourceColumn !== (isG ? 'G / 2WD / 6AA-P16 / 5 / without options' : isGAwd ? 'G e-4ORCE / 4WD / 6AA-SNP16 / 5 / without options' : `${grade} / 4WD / ${code} / 5`) ||
             !spec.grade.startsWith(old ? '2024年5月 X FOUR ' : `2026年6月 ${grade} `) ||
-            (old && isG) || spec.code !== code || spec.drive !== (isG ? 'FF' : '4WD') || spec.seats !== 5) {
+            (old && (isG || isGAwd)) || spec.code !== code || spec.drive !== (isG ? 'FF' : '4WD') || spec.seats !== 5) {
           report('Nissan KICKS PDF grade table column differs from selected grade')
         }
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/SERENA/C26/1011/PDF/serena_specification.pdf#page=1') {
@@ -174,8 +177,15 @@ export function validateExactSpec(spec, generation, label) {
           report('Nissan SERENA C28 4WD grade or release differs')
         }
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3') {
+        const gas = spec.sourceColumn === 'ハイウェイスターV / 2WD / 5BA-FC28 / 8'
         const match = /^(e-POWER X|e-POWER LUXION|e-POWER ハイウェイスターV) \/ 2WD \/ (6AA-GC28|6AA-GFC28) \/ ([78])$/.exec(spec.sourceColumn)
-        if (!match || !spec.grade.startsWith('2023年4月 ' + match[1] + ' ') ||
+        if (gas) {
+          if (!spec.grade.startsWith('2022年12月 ハイウェイスターV ') || spec.drive !== 'FF' ||
+              spec.code !== '5BA-FC28' || spec.seats !== 8 ||
+              spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/221221-00-j') {
+            report('Nissan SERENA gasoline grade table or release differs')
+          }
+        } else if (!match || !spec.grade.startsWith('2023年4月 ' + match[1] + ' ') ||
             spec.drive !== 'FF' || spec.code !== match[2] || spec.seats !== +match[3] ||
             (match[1] === 'e-POWER LUXION' ? match[2] !== '6AA-GC28' || match[3] !== '7' :
               match[1] === 'e-POWER X' ? match[2] !== '6AA-GC28' || match[3] !== '8' :
@@ -185,18 +195,21 @@ export function validateExactSpec(spec, generation, label) {
         }
       } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
         const old = spec.source.includes('/BA1/')
-        const code = old ? '4AA-B48A' : '4BA-BB6A'
-        if (spec.sourceColumn !== `ハイウェイスターGターボ / 4WD / ${code} / 4` ||
-            !spec.grade.startsWith(old ? '2020年2月 ハイウェイスターGターボ・4WD' : '2025年9月 ハイウェイスターGターボ・4WD') ||
-            spec.code !== code || spec.drive !== '4WD' || spec.seats !== 4) {
+        const ff = spec.sourceColumn === 'ハイウェイスターGターボ / 2WD / 4BA-BB2A / 4'
+        const code = old ? '4AA-B48A' : ff ? '4BA-BB2A' : '4BA-BB6A'
+        const drive = ff ? 'FF' : '4WD'
+        if (spec.sourceColumn !== `ハイウェイスターGターボ / ${ff ? '2WD' : '4WD'} / ${code} / 4` ||
+            !spec.grade.startsWith(old ? '2020年2月 ハイウェイスターGターボ・4WD' : `2025年9月 ハイウェイスターGターボ・${ff ? '2WD' : '4WD'}`) ||
+            (old && ff) || spec.code !== code || spec.drive !== drive || spec.seats !== 4) {
           report('Nissan ROOX PDF grade table column differs from selected grade')
         }
       } else if (slug === 'delica-d5' && /^https:\/\/www\.mitsubishi-motors\.co\.jp\/lineup\/delica_d5\/spec\/pdf\/delica_d5_(?:roadest_)?spec\.pdf#page=[12]$/.test(spec.source)) {
-        const match = /^(ROADEST G-Power package|P|URBAN GEAR G-Power Package) \/ (2WD|4WD) \/ (DBA-CV[25]W|3DA-CV1W) \/ ([78])$/.exec(spec.sourceColumn)
+        const match = /^(ROADEST (?:G|D)-Power package|P|URBAN GEAR G-Power Package) \/ (2WD|4WD) \/ (DBA-CV[25]W|LDA-CV1W|3DA-CV1W) \/ ([78])$/.exec(spec.sourceColumn)
         const isRoadest = spec.source.includes('roadest_')
         if (!match || !spec.grade.startsWith(isRoadest ? '2016年9月 ' : '2024年11月 ') ||
             !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4] ||
-            (isRoadest ? match[1] !== 'ROADEST G-Power package' || spec.source.split('#')[1] !== 'page=1' :
+            (isRoadest ? !['ROADEST G-Power package', 'ROADEST D-Power package'].includes(match[1]) || spec.source.split('#')[1] !== 'page=1' ||
+              (match[1] === 'ROADEST D-Power package' && (spec.code !== 'LDA-CV1W' || spec.weight !== 1890 || !spec.grade.includes('電動テールゲート非装着') || spec.fuelEconomy?.cycle !== 'JC08')) :
               match[1] === 'P' ? spec.source.split('#')[1] !== 'page=1' : spec.source.split('#')[1] !== 'page=2')) {
           report('Mitsubishi PDF grade table column differs from selected grade')
         }
@@ -220,6 +233,13 @@ export function validateExactSpec(spec, generation, label) {
             spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== 4 ||
             (year === '2017年8月 ' ? !match[3].startsWith('DBA-') : !match[3].startsWith('6BA-'))) {
           report('Honda N-BOX PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'solio' && spec.source === 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/173.pdf') {
+        const match = /^(HYBRID MZ|G) \/ 4WD \/ (DAA-MA36S|DBA-MA26S)$/.exec(spec.sourceColumn)
+        if (!match || !spec.grade.startsWith('2015年8月 ' + match[1] + ' ') ||
+            spec.drive !== '4WD' || spec.code !== match[2] || spec.seats !== 5 ||
+            match[2] !== (match[1] === 'G' ? 'DBA-MA26S' : 'DAA-MA36S')) {
+          report('Suzuki SOLIO 2015 mild hybrid and gasoline 4WD PDF columns differ')
         }
       } else if (slug === 'solio' && spec.source === 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/175.pdf') {
         if (spec.sourceColumn !== 'HYBRID SZ / 2WD / DAA-MA46S' ||

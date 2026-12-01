@@ -30,6 +30,26 @@ export const phase11CatalogSpecs = {
   ],
   'solio:2': [
     {
+      id: 'suzuki-201508-solio-hybrid-mz-awd-cvt',
+      grade: '2015年8月 HYBRID MZ マイルド方式・フルタイム4WD・CVT・5人乗り',
+      code: 'DAA-MA36S', length: 3710, width: 1625, height: 1745,
+      wheelbase: 2480, turningRadius: 4.8, seats: 5, weight: 990,
+      drive: '4WD', powertrain: 'K12C 1.242L ガソリン＋WA05A発電・補助モーター・マイルドハイブリッド・CVT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 23.8 },
+      source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/173.pdf',
+      sourceColumn: 'HYBRID MZ / 4WD / DAA-MA36S',
+    },
+    {
+      id: 'suzuki-201508-solio-g-awd-cvt',
+      grade: '2015年8月 G 1.2L ガソリン・フルタイム4WD・CVT・5人乗り',
+      code: 'DBA-MA26S', length: 3710, width: 1625, height: 1745,
+      wheelbase: 2480, turningRadius: 4.8, seats: 5, weight: 970,
+      drive: '4WD', powertrain: 'K12C 1.242L ガソリン・CVT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 22.0 },
+      source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/173.pdf',
+      sourceColumn: 'G / 4WD / DBA-MA26S',
+    },
+    {
       id: 'suzuki-201611-solio-hybrid-sz-ff-5ags',
       grade: '2016年11月 HYBRID SZ パラレル方式・2WD・5AGS・5人乗り',
       code: 'DAA-MA46S', length: 3710, width: 1625, height: 1745,
@@ -249,6 +269,26 @@ export const phase11CatalogSpecs = {
     },
   ],
   'vezel:0': [
+    {
+      id: 'honda-201312-vezel-g-gas-4wd',
+      grade: '2013年12月 G 1.5L ガソリン・4WD・5人乗り',
+      code: 'DBA-RU2', length: 4295, width: 1770, height: 1605,
+      wheelbase: 2610, turningRadius: 5.3, seats: 5, drive: '4WD',
+      powertrain: 'L15B 1.496L ガソリン・CVT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 19.0 },
+      source: 'https://www.honda.co.jp/factbook/auto/VEZEL/201312/P26.pdf#page=1',
+      sourceColumn: 'G / 4WD / DBA-RU2 / 5',
+    },
+    {
+      id: 'honda-201312-vezel-hybrid-4wd',
+      grade: '2013年12月 HYBRID 1.5L i-DCD・4WD・5人乗り',
+      code: 'DAA-RU4', length: 4295, width: 1770, height: 1605,
+      wheelbase: 2610, turningRadius: 5.3, seats: 5, drive: '4WD',
+      powertrain: 'LEB 1.496L ガソリン＋H1モーター・7速DCT',
+      fuelEconomy: { cycle: 'JC08', kmPerL: 24.2 },
+      source: 'https://www.honda.co.jp/factbook/auto/VEZEL/201312/P26.pdf#page=1',
+      sourceColumn: 'HYBRID / 4WD / DAA-RU4 / 5',
+    },
     {
       id: 'honda-201312-vezel-hybrid-ff',
       grade: '2013年12月 HYBRID 1.5L i-DCD・FF・5人乗り',

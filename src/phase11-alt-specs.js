@@ -12,6 +12,7 @@ const mazdaSource = 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co
 const mazdaCodeSource = 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/catalog_spec/cx-5_catalog.pdf#page=74'
 const serenaSource = 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3'
 const kicksSource = 'https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P16/20260617/kicks_specsheet.pdf#page=2'
+const rooxSource = 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA2/20250919/roox_specsheet.pdf#page=3'
 
 export const phase11AltSpecs = {
   'spacia:2': [
@@ -73,6 +74,18 @@ export const phase11AltSpecs = {
       powertrain: 'e-SKYACTIV G 2.5 マイルドハイブリッド・6EC-AT',
       fuelEconomy: { cycle: 'WLTC', kmPerL: 15.2 }, source: mazdaSource,
       sourceColumn: 'L / 2WD / no panoramic roof / 5AA-KMYSDP / 5', codeSource: mazdaCodeSource },
+    { id: 'mazda-202605-cx5-s-4wd-at', grade: '2026年5月 S e-SKYACTIV G 2.5・4WD・6AT・5人乗り',
+      code: '5AA-KMYSDP', length: 4690, width: 1860, height: 1695, wheelbase: 2815,
+      turningRadius: 5.6, seats: 5, weight: 1710, drive: '4WD',
+      powertrain: 'e-SKYACTIV G 2.5 マイルドハイブリッド・6EC-AT',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 14.2 }, source: mazdaSource,
+      sourceColumn: 'S / 4WD / 5AA-KMYSDP / 5', codeSource: mazdaCodeSource },
+    { id: 'mazda-202605-cx5-l-4wd-at-no-roof', grade: '2026年5月 L e-SKYACTIV G 2.5・4WD・6AT・5人乗り（サンルーフなし）',
+      code: '5AA-KMYSDP', length: 4690, width: 1860, height: 1695, wheelbase: 2815,
+      turningRadius: 5.6, seats: 5, weight: 1740, drive: '4WD',
+      powertrain: 'e-SKYACTIV G 2.5 マイルドハイブリッド・6EC-AT',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 14.2 }, source: mazdaSource,
+      sourceColumn: 'L / 4WD / no panoramic roof / 5AA-KMYSDP / 5', codeSource: mazdaCodeSource },
   ],
   'serena:5': [
     { id: 'nissan-202304-serena-epower-highwaystar-v-ff-eight',
@@ -83,6 +96,14 @@ export const phase11AltSpecs = {
       fuelEconomy: { cycle: 'WLTC', kmPerL: 19.3 }, source: serenaSource,
       sourceColumn: 'e-POWER ハイウェイスターV / 2WD / 6AA-GFC28 / 8',
       releaseSource: 'https://global.nissannews.com/ja-JP/releases/230413-01-j' },
+    { id: 'nissan-202212-serena-highwaystar-v-gas-ff-eight',
+      grade: '2022年12月 ハイウェイスターV MR20DDガソリン・FF・8人乗り',
+      code: '5BA-FC28', length: 4765, width: 1715, height: 1870, wheelbase: 2870,
+      turningRadius: 5.7, seats: 8, weight: 1690, drive: 'FF',
+      powertrain: 'MR20DD 1.997L ガソリン・エクストロニックCVT',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 13.0 }, source: serenaSource,
+      sourceColumn: 'ハイウェイスターV / 2WD / 5BA-FC28 / 8',
+      releaseSource: 'https://global.nissannews.com/ja-JP/releases/221221-00-j' },
   ],
   'kicks:1': [
     { id: 'nissan-202606-kicks-g-ff', grade: '2026年6月 G e-POWER・FF・5人乗り（メーカーオプションなし）',
@@ -91,5 +112,19 @@ export const phase11AltSpecs = {
       powertrain: 'HR14DDe 1.433L 発電用ガソリン＋YM52駆動モーター・シリーズ式e-POWER',
       fuelEconomy: { cycle: 'WLTC', kmPerL: 23.4 }, source: kicksSource,
       sourceColumn: 'G / 2WD / 6AA-P16 / 5 / without options' },
+    { id: 'nissan-202606-kicks-g-e4orce-awd', grade: '2026年6月 G e-4ORCE 4WD・5人乗り（メーカーオプションなし）',
+      code: '6AA-SNP16', length: 4365, width: 1800, height: 1610, wheelbase: 2655,
+      turningRadius: 5.3, seats: 5, weight: 1590, drive: '4WD',
+      powertrain: 'HR14DDe 1.433L 発電用ガソリン＋YM52前輪／MM48後輪モーター・シリーズ式e-POWER／e-4ORCE',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 20.1 }, source: kicksSource,
+      sourceColumn: 'G e-4ORCE / 4WD / 6AA-SNP16 / 5 / without options' },
+  ],
+  'roox:1': [
+    { id: 'nissan-202509-roox-highway-turbo-ff', grade: '2025年9月 ハイウェイスターGターボ・2WD・4人乗り（メーカーオプションなし）',
+      code: '4BA-BB2A', length: 3395, width: 1475, height: 1785, wheelbase: 2495,
+      turningRadius: 4.8, seats: 4, weight: 980, drive: 'FF',
+      powertrain: 'BR06 0.659L ガソリンターボ・CVT',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 19.3 }, source: rooxSource,
+      sourceColumn: 'ハイウェイスターGターボ / 2WD / 4BA-BB2A / 4' },
   ],
 }

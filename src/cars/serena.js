@@ -127,7 +127,7 @@ const generations = [
     era: '現行モデル',
     title: 'C28型',
     code: 'C28',
-    comparisonCodes: ['GC28', 'GFC28', 'NC28', 'SNC28'],
+    comparisonCodes: ['GC28', 'GFC28', 'NC28', 'SNC28', 'FC28'],
     startYear: '2022',
     yearRange: '2022–現在',
     period: '2022年〜現在',
