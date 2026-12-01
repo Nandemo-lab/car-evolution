@@ -4,7 +4,7 @@ import voxy from '../src/cars/voxy.js'
 import sienta from '../src/cars/sienta.js'
 import noah from '../src/cars/noah.js'
 import superOne from '../src/cars/super-one.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory } from '../src/verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
 
@@ -15,6 +15,24 @@ test('filters exact grade records without filling unknown specs from the model',
   assert.ok(short.some(row => row.car.slug === 'sienta' && row.spec.code === '5BA-MXPC10G'))
   assert.ok(short.every(row => row.spec.seats === 7 && row.spec.length <= 4300 && row.year >= 2020))
   assert.ok(filterVerifiedVehicles(rows, { drive: 'E-Four' }).every(row => row.spec.drive === 'E-Four'))
+})
+
+test('tight turning and measurement-cycle filters keep missing catalog facts unknown', () => {
+  const narrow = filterVerifiedVehicles(rows, { turningRadiusMax: '5.0', fuelCycle: 'WLTC' })
+  assert.ok(narrow.length > 0)
+  assert.ok(narrow.every(({ spec }) => spec.turningRadius <= 5 && spec.fuelEconomy?.cycle === 'WLTC'))
+  const missing = { ...rows[0], spec: { ...rows[0].spec, turningRadius: undefined, fuelEconomy: undefined } }
+  assert.deepEqual(filterVerifiedVehicles([missing], { turningRadiusMax: '5.5' }), [])
+  assert.deepEqual(filterVerifiedVehicles([missing], { fuelCycle: 'WLTC' }), [])
+})
+
+test('three verified candidates expose only same-cycle fuel values as directly aligned', () => {
+  const base = rows.find(row => row.spec.fuelEconomy?.cycle === 'WLTC')
+  const same = { ...base, key: `${base.key}-second`, spec: { ...base.spec, id: 'second' } }
+  const third = { ...base, key: `${base.key}-third`, spec: { ...base.spec, id: 'third', fuelEconomy: { cycle: 'JC08', kmPerL: 25 } } }
+  assert.equal(candidateComparisonFacts([base.key, same.key], [base, same]).commonFuelCycle, 'WLTC')
+  assert.equal(candidateComparisonFacts([base.key, same.key, third.key], [base, same, third]).commonFuelCycle, null)
+  assert.equal(candidateComparisonFacts([base.key, 'missing'], [base]).commonFuelCycle, null)
 })
 
 test('Japanese car names resolve the same verified grades as the home search', () => {

@@ -14,6 +14,9 @@ export function renderSafetyGuide(item) {
     `<li><a href="${escape(url)}" rel="noopener noreferrer">${escape(name)}</a></li>`).join('')
   const related = item.related.map(([name, url]) =>
     `<li><a href="${escape(url)}">${escape(name)}</a></li>`).join('')
+  const specContext = item.specContext
+    ? `<section><h2>${escape(item.specContext.title)}</h2><p>${escape(item.specContext.text)}</p><p>${item.specContext.sources.map(([name, url]) => `<a href="${escape(url)}" rel="noopener noreferrer">${escape(name)}</a>`).join(' ／ ')}</p></section>`
+    : ''
   const compare = item.models.length === 2
     ? `<a href="/choose-two-vehicles.html?leftCar=${encodeURIComponent(item.models[0].url.split('/').at(-1).replace('.html', ''))}&amp;rightCar=${encodeURIComponent(item.models[1].url.split('/').at(-1).replace('.html', ''))}">車種・世代の確認済み仕様を比較</a>`
     : '<a href="/choose-two-vehicles.html">車種・世代を比較</a>'
@@ -26,7 +29,7 @@ ${item.image ? `<figure class="guide-visual"><img src="${escape(item.image)}" al
 <section class="guide-answer"><h2>先に結論</h2><p>${escape(item.answer)}</p></section>
 <section><h2>発売時期と装備を照合する</h2><div class="table-scroll"><table><thead><tr><th scope="col">対象</th><th scope="col">メーカー発表で確認した範囲</th><th scope="col">購入候補での確認</th></tr></thead><tbody>${rows}</tbody></table></div><p class="source-note">発売資料・モデル年別一覧は発表時点の設定を示します。初度登録年だけで装着を断定できず、グレード・オプション・車台番号・整備状態で個体差があります。運転支援の作動を保証する記事ではありません。</p></section>
 <section><h2>この条件で選ぶなら</h2><p>${escape(item.decision)}</p>${item.fieldCheck ? `<p>${escape(item.fieldCheck)}</p>` : ''}</section>
-<section><h2>現車確認の順番</h2><ol class="steps"><li>販売票の初度登録と型式を読み、販売店に車台番号から該当モデル年・グレードを照会する。</li><li>必要な機能名を発売当時の公式装備表と突き合わせ、標準、メーカーオプション、非装着を区別する。</li><li>警告灯、センサー・カメラ周辺の修理記録、取扱説明書、保証内容を確認する。運転支援を作動させる危険な試験はしない。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリストを開く</a></p></section>
+${specContext}<section><h2>現車確認の順番</h2><ol class="steps"><li>販売票の初度登録と型式を読み、販売店に車台番号から該当モデル年・グレードを照会する。</li><li>必要な機能名を発売当時の公式装備表と突き合わせ、標準、メーカーオプション、非装着を区別する。</li><li>警告灯、センサー・カメラ周辺の修理記録、取扱説明書、保証内容を確認する。運転支援を作動させる危険な試験はしない。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリストを開く</a></p></section>
 <section><h2>比較・関連記事</h2><p>${compare}｜<a href="/parking-clearance.html">駐車スペースも確かめる</a></p><ul>${related}</ul></section>
 <section><h2>公式資料</h2><ul class="sources">${sources}</ul></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer>

@@ -15,6 +15,7 @@ import { topCardVisualAudit, discoveryCardVisualHtml, getDiscoveryImage } from '
 import { buildDealerQuestions, findGenerationsByYear, generationYearBounds } from '../src/vehicle-year-finder.js'
 import { compareSelection, comparisonQuery, parseComparisonQuery } from '../src/compare-selection.js'
 import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
+import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -551,11 +552,14 @@ test('TOP車種カードは全車フロント右向き・フロント優勢3/4�
 })
 test('個別の配列形式出典を優先し、確認日を捏造しない',()=>{
   const refs=resolveReferences(cars.find(car=>car.slug==='tanto'))
-  assert.equal(refs.items.length,7)
+  assert.ok(refs.items.length >= 11, 'launch releases and four reviewed individual grades stay attributed')
   assert.equal(refs.checkedAt,undefined)
-  assert.ok(refs.items.every(item=>item.url.startsWith('https://www.daihatsu.com/')))
+  assert.ok(refs.items.every(item => /^https:\/\/(?:www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(item.url)))
   assert.ok(refs.items.some(item=>item.url.endsWith('/20150427-01.html')))
   assert.ok(refs.items.some(item=>item.url.endsWith('/20151214-02.html')))
+  for (const grade of ['10014483', '10044860', '10085041', '10122383']) {
+    assert.ok(refs.items.some(item => item.url.endsWith(`/GRADE__${grade}/`)), `missing official Tanto grade ${grade}`)
+  }
   for(const car of cars) assert.ok(resolveReferences(car)?.items.length>0,car.slug)
 })
 test('公開候補の初期HTMLとサイトマップに欠落・重複見出しがない',()=>{
@@ -704,6 +708,7 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
   const trust=new Set(['/','/about.html','/contact.html','/privacy.html','/editorial-policy.html'])
+  const exactGradeTable=new Set(seatDriveDecisions.filter(guide=>!guide.image).map(guide=>`/${guide.slug}.html`))
   for(const url of urls){
     const pathname=new URL(url).pathname
     if(trust.has(pathname)) continue
@@ -721,7 +726,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     // it prevents the old 120–200 character crawler shell from returning.
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
     const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp)\//.test(body)),`${pathname}: no image or manufacturer fallback`)
+    const catalogFallback=exactGradeTable.has(pathname) && body.includes('照合済み制作画像はありません') && body.includes('年式とグレードを固定した公表値') && (body.match(/<th scope="row">/g)||[]).length>=10
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp)\//.test(body)) || catalogFallback,`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)

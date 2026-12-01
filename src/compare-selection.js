@@ -24,6 +24,13 @@ import { phase11AltSpecs } from './phase11-alt-specs.js'
 import { phase11ToyotaEighthSpecs } from './phase11-toyota-eighth-specs.js'
 import { phase11ToyotaNinthSpecs } from './phase11-toyota-ninth-specs.js'
 import { phase11ToyotaTenthSpecs } from './phase11-toyota-tenth-specs.js'
+import { phase12ToyotaSpecs } from './phase12-toyota-specs.js'
+import { phase12ToyotaMoreSpecs } from './phase12-toyota-more-specs.js'
+import { phase12AltSpecs } from './phase12-alt-specs.js'
+import { phase12VitzSpecs } from './phase12-vitz-specs.js'
+import { phase12ToyotaFaceliftSpecs } from './phase12-toyota-facelift-specs.js'
+import { phase12ToyotaLegacySpecs } from './phase12-toyota-legacy-specs.js'
+import { phase12AlphardLaunchSpecs } from './phase12-alphard-launch-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -428,6 +435,13 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase11ToyotaEighthSpecs[key] ?? []),
     ...(phase11ToyotaNinthSpecs[key] ?? []),
     ...(phase11ToyotaTenthSpecs[key] ?? []),
+    ...(phase12ToyotaSpecs[key] ?? []),
+    ...(phase12ToyotaMoreSpecs[key] ?? []),
+    ...(phase12AltSpecs[key] ?? []),
+    ...(phase12VitzSpecs[key] ?? []),
+    ...(phase12ToyotaFaceliftSpecs[key] ?? []),
+    ...(phase12ToyotaLegacySpecs[key] ?? []),
+    ...(phase12AlphardLaunchSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

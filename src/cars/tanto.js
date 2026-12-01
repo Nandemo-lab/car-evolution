@@ -58,7 +58,7 @@ export default {
     items: [
       { title: 'LA600系の前期・後期', text: '2015年5月にSAⅡ、同年12月に標準車の内装色改良。SAⅡの表示だけで12月改良後とは断定できません。' },
       { title: 'LA600系とLA650系', text: '3代目と4代目の世代交代を比べる場合は、LA600S・LA650S比較へ。' },
-      { title: '写真だけで断定しない', text: '車検証の型式と年式を確認し、装備は販売店の車両情報と照合します。' },
+      { title: '車庫と燃料費は世代別に', text: '2003年X・2WDは全高1,725mm、2007年X・2WDは1,750mm、2013年X SA・2WDも1,750mm、2019年X・2WDは1,755mm。初代・2代目の10・15、3代目のJC08、4代目のWLTCは別の測定方式なので、年式差をそのまま年間ガソリン代へ換算しません。' },
     ],
     links: [
       { href: '/tanto-la600s-zenki-kouki.html', label: 'LA600Sの前期・後期を確認' },
@@ -111,5 +111,9 @@ export default {
     { label: '標準タントの内装色改良（2015年12月発売）', href: 'https://www.daihatsu.com/jp/news/2015/20151214-02.html' },
     { label: '新型タントを発売（2019年）', href: 'https://www.daihatsu.com/jp/news/2019/20190709-1.html' },
     { label: 'ダイハツ タント デザイン', href: 'https://www.daihatsu.com/jp/design/vehicle/tanto.html' },
+    { label: '初代X・2003年11月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10014483/' },
+    { label: '2代目X・2007年12月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10044860/' },
+    { label: '3代目X SA・2013年10月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10085041/' },
+    { label: '4代目X・2019年7月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10122383/' },
   ],
 }

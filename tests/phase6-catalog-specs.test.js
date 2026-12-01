@@ -21,7 +21,7 @@ test('RAV4 60 grade-specific measurements are selectable and stay distinct', () 
     assert.deepEqual(validateExactSpec(row, rav4.generations[1], `rav4:1:${row.id}`), [])
     assert.equal(availableComparisonSpecs('rav4', 1).find(spec => spec.id === row.id), row)
   }
-  assert.equal(verifiedVehicleRows([{ ...rav4, slug: 'rav4' }]).filter(row => row.index === 1).length, 3)
+  assert.equal(verifiedVehicleRows([{ ...rav4, slug: 'rav4' }]).filter(row => row.index === 1).length, availableComparisonSpecs('rav4', 1).length)
   assert.equal(rows[1].width - rows[0].width, 25)
   assert.equal(rows[1].length - rows[0].length, 20)
   assert.equal(comparableFuelEconomy(rows[0], rows[1]).difference, -0.4)

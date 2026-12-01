@@ -1,7 +1,7 @@
 name: Candidate mobile check
 on:
   pull_request:
-    branches: [codex/family-content-20261130, codex/integrated-growth-20261130, codex/phase2-growth-20261130, codex/phase3-growth-20261130, codex/phase4-growth-20261130, codex/phase5-growth-20261130, codex/phase6-operations-20261130, codex/phase6-integrated-20261130, codex/phase7-integrated-20261201, codex/phase8b-integrated-20261201, codex/phase9-integrated-20261201, codex/phase10-integrated-20261201]
+    branches: [main, 'codex/phase*-integrated-*', 'codex/phase*-release-*']
 permissions:
   contents: read
 jobs:

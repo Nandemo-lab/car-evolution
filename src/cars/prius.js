@@ -30,7 +30,7 @@ const generations = [
     facelift: { fromYear: '2009', toYear: '2011', points: ['ヘッドランプとフロントバンパーを刷新', 'テールランプの意匠を変更', 'ボディ剛性と乗り心地を改良'] },
   },
   {
-    numeral: 'IV', era: '4代目', title: '50系', code: 'ZVW50 / ZVW51 / ZVW55',
+    numeral: 'IV', era: '4代目', title: '50系', code: 'ZVW50 / ZVW51 / ZVW55', comparisonCodes: ['ZVW52'],
     startYear: '2015', yearRange: '2015–2023', period: '2015年12月〜2023年1月',
     image: '/images/cars/prius/gen4-2015-zvw51-pre-facelift.png',
     annotations: [

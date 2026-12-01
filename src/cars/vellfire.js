@@ -39,7 +39,7 @@ const generations = [
     era: '2代目',
     title: '30系',
     code: 'AGH30W / GGH30W / AYH30W',
-    comparisonCodes: ['GGH35W'],
+    comparisonCodes: ['AGH35W', 'GGH35W'],
     startYear: '2015',
     yearRange: '2015–2023',
     period: '2015年1月〜2023年6月',
