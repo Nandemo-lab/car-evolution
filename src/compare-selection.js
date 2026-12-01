@@ -7,6 +7,7 @@ import { phase9CatalogSpecs } from './phase9-catalog-specs.js'
 import { phase9MoreCatalogSpecs } from './phase9-more-catalog-specs.js'
 import { phase9ThirdCatalogSpecs } from './phase9-third-catalog-specs.js'
 import { phase9FourthCatalogSpecs } from './phase9-fourth-catalog-specs.js'
+import { phase9FifthCatalogSpecs } from './phase9-fifth-catalog-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
@@ -393,6 +394,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase9MoreCatalogSpecs[key] ?? []),
     ...(phase9ThirdCatalogSpecs[key] ?? []),
     ...(phase9FourthCatalogSpecs[key] ?? []),
+    ...(phase9FifthCatalogSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
   ]
 }
