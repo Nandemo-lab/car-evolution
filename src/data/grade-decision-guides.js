@@ -852,9 +852,10 @@ export const gradeDecisionGuides = [
     answer: 'URBAN GEARはソリッドなフロントメッキグリル、ワイドなバンパー、マフラー切り欠きのないリアバンパーとクリアなリアゲートガーニッシュが専用。通常D:5も2019年に縦型マルチLED灯火を採用しています。',
     image: '/images/cars/delica-d5/gen2-2019.webp', imageLabel: '2019年大幅改良の標準デリカD:5を題材にした制作画像。URBAN GEARの専用外装を示しません。',
     facts: [['時期', '2019年2月の大幅改良後、同時発売の二系列'],['URBAN GEAR', '専用のフロントメッキグリル、ワイドなバンパー、専用リア処理'],['通常D:5', 'ダイナミックシールドと縦型マルチLEDヘッドライト'],['動力・駆動', '発売時は改良2.2Lクリーンディーゼル、8速AT、4WD'],['グレード', '通常M/G/G-Power Package/P、URBAN GEAR G/G-Power Packageを区別']],
-    inspection: '2019年の標準D:5とURBAN GEARは外観系統が異なり、前期2007年型の顔を比較相手に混ぜると年次差とグレード差が重なります。注文書の正式車名・GまたはG-Power Package、純正用品と交換バンパーを照合してください。',
+    inspection: '2019年の標準D:5とURBAN GEARは外観系統が異なり、前期2007年型の顔を比較相手に混ぜると年次差とグレード差が重なります。注文書の正式車名・GまたはG-Power Package、純正用品と交換バンパーを照合してください。標準D:5のPとG-Power Packageを比べる場合も、2019年2月の後側方警戒はP標準・G-Power Packageメーカーオプション、11月改良の電動サイドステップは両車標準と時期を分けます。',
+    fieldCheck: '2019年登録車なら改良月と車台番号を確認。子どもや高齢の同乗者がいる場合、11月改良以降の電動サイドステップを助手席側のドアと一緒に開閉し、駐車枠や縁石で干渉しないか試します。後側方警戒の警告表示と修理履歴はグレードの注文書で照合。',
     decision: '前面の好みに加え、同じ2019年・4WD・装備グレードで見積もりを取ります。家族が使う3列目、後方開口と自宅の駐車条件を現車で確かめます。',
-    sources: [['三菱 2019年新型デリカD:5発売資料','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190215_1.html'],['三菱 2018年URBAN GEAR事前発表','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2018/20181121_1.html']], related: '/delica-d5-before-after-2019.html',
+    sources: [['三菱 2019年新型デリカD:5発売資料','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190215_1.html'],['三菱 2018年URBAN GEAR事前発表','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2018/20181121_1.html'],['三菱 2019年11月改良・電動ステップ','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20191121_1.html']], related: '/delica-d5-2019-p-vs-g-power-equipment.html',
   },
   {
     slug: 'tanto-2022-funcross-vs-custom', car: 'tanto',
