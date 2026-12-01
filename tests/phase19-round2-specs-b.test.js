@@ -14,7 +14,7 @@ test('round-two manufacturer rows have exact source columns and no repeated ID o
   for (const [key, rows] of Object.entries(phase19Round2SpecsB)) {
     assert.ok(rows.length > 0)
     for (const row of rows) {
-      assert.match(row.source, /^https:\/\/(?:www\.mitsubishi-motors\.co\.jp|history\.nissan\.co\.jp|www3\.nissan\.co\.jp|www\.mazda\.co\.jp|www\.autech\.co\.jp)\//)
+      assert.match(row.source, /^https:\/\/(?:www\.mitsubishi-motors\.co\.jp|history\.nissan\.co\.jp|www3\.nissan\.co\.jp|www\.mazda\.co\.jp|newsroom\.mazda\.com|www\.autech\.co\.jp)\//)
       assert.ok((row.sourceTableColumn ?? row.sourceHistoryRow).includes(row.code))
       assert.ok((row.sourceTableColumn ?? row.sourceHistoryRow).includes(row.drive === 'FF' ? '2WD' : row.drive))
       assert.ok(row.grade.includes(row.drive === 'FF' ? '2WD' : row.drive))
@@ -43,7 +43,7 @@ test('Mitsubishi BA model has distinct G/T and 2WD/4WD published combinations', 
 })
 
 test('KF gasoline and diesel are split by drive and fuel without invented option-dependent weight', () => {
-  const rows = phase19Round2SpecsB['cx-5:0']
+  const rows = phase19Round2SpecsB['cx-5:0'].filter(row => !row.grade.startsWith('2017年2月'))
   assert.equal(rows.length, 6)
   assert.deepEqual(rows.map(row => row.fuelEconomy.kmPerL), [14.0, 16.6, 13.8, 13.0, 17.4, 16.6])
   assert.deepEqual(rows.slice(0, 2).map(row => [row.code, row.weight]), [['6BA-KFEP', 1600], ['3DA-KF2P', 1690]])
@@ -51,19 +51,47 @@ test('KF gasoline and diesel are split by drive and fuel without invented option
   assert.ok(rows.slice(4).every(row => row.powertrain.includes('軽油')))
 })
 
+test('KF launch dimensions and JC08 remain separate from later revised body and WLTC', () => {
+  const rows = phase19Round2SpecsB['cx-5:0'].filter(row => row.grade.startsWith('2017年2月'))
+  assert.deepEqual(rows.map(row => [row.code, row.drive, row.fuelEconomy.cycle, row.fuelEconomy.kmPerL]), [
+    ['DBA-KFEP', '2WD', 'JC08', 16.0], ['DBA-KF5P', '4WD', 'JC08', 14.6],
+    ['LDA-KF2P', '2WD', 'JC08', 18.0], ['LDA-KF2P', '4WD', 'JC08', 17.6],
+  ])
+  assert.ok(rows.every(row => row.length === 4545 && row.width === 1840 && row.weight === undefined))
+})
+
 test('AUTECH C25 rows preserve option-fitted heights and omit unverified cycle economy', () => {
-  const rows = phase19Round2SpecsB['serena:2']
+  const rows = phase19Round2SpecsB['serena:2'].filter(row => row.grade.startsWith('2006年6月'))
   assert.deepEqual(rows.map(row => [row.height, row.weight, row.drive]), [
     [1820, 1630, '2WD'], [1850, 1720, '4WD'],
   ])
   assert.ok(rows.every(row => row.fuelEconomy === undefined && row.grade.includes('オプション装着')))
 })
 
+test('C25 Rider body tune and engine tune preserve distinct fuel and mass conditions', () => {
+  const rows = phase19Round2SpecsB['serena:2'].filter(row => row.grade.startsWith('2007年12月'))
+  assert.deepEqual(rows.map(row => [row.code, row.height, row.weight]), [
+    ['DBA-C25', 1820, 1650], ['DBA-C25', 1820, 1640],
+    ['DBA-NC25', 1850, 1730], ['DBA-NC25', 1850, 1720],
+  ])
+  assert.ok(rows.filter(row => row.grade.includes('ハイパフォーマンス')).every(row => row.powertrain.includes('プレミアム')))
+  assert.ok(rows.filter(row => !row.grade.includes('ハイパフォーマンス')).every(row => row.powertrain.includes('レギュラー')))
+})
+
 test('C24 Kid\'s Version 4WD fixes rear-TV weight condition and type', () => {
-  const row = phase19Round2SpecsB['serena:1'][0]
+  const row = phase19Round2SpecsB['serena:1'].find(row => row.grade.includes("Kid'sバージョン"))
   assert.deepEqual([row.code, row.drive, row.length, row.height, row.weight, row.seats],
     ['GF-PNC24', '4WD', 4520, 1940, 1660, 8])
   assert.match(row.grade, /後席テレビ非装着/)
+})
+
+test('C24 Kitakitsune catalog separates low and high roof clearance for 2WD and 4WD', () => {
+  const rows = phase19Round2SpecsB['serena:1'].filter(row => row.grade.includes('キタキツネ'))
+  assert.deepEqual(rows.map(row => [row.code, row.length, row.height, row.weight]), [
+    ['UA-TC24', 4650, 1825, 1560], ['UA-TC24', 4610, 1940, 1570],
+    ['UA-TNC24', 4650, 1825, 1610], ['UA-TNC24', 4610, 1940, 1620],
+  ])
+  assert.ok(rows.every(row => row.grade.includes('パノラマルーフ非装着') && row.turningRadius === 5.5))
 })
 
 test('Roox B4 facelift and BB launch preserve NA/turbo, mild hybrid and AWD economy distinctions', () => {
@@ -88,13 +116,24 @@ test('P15 launch e-POWER and AUTECH dimensions keep design mass distinct from re
 })
 
 test('C23 Urban Resort distinguishes diesel and 4WD without unlisted radius or consumption', () => {
-  const rows = phase19Round2SpecsB['serena:0']
+  const rows = phase19Round2SpecsB['serena:0'].filter(row => row.grade.includes('アーバンリゾート'))
   assert.deepEqual(rows.map(row => [row.code, row.drive, row.height, row.weight]), [
     ['Y-KVC23', '2WD', 1830, 1590],
     ['E-KBNC23', '4WD', 1875, 1650],
     ['Y-KVNC23', '4WD', 1875, 1710],
   ])
   assert.ok(rows.every(row => row.turningRadius === undefined && row.fuelEconomy === undefined))
+})
+
+test('C23 Kitakitsune retains guard-fitted length and 1994 AT mass by engine and drive', () => {
+  const rows = phase19Round2SpecsB['serena:0'].filter(row => row.grade.includes('キタキツネ'))
+  assert.deepEqual(rows.map(row => [row.code, row.drive, row.length, row.height, row.weight]), [
+    ['E-KBC23', '2WD', 4475, 1870, 1470],
+    ['Y-KVC23', '2WD', 4475, 1870, 1540],
+    ['E-KBNC23', '4WD', 4475, 1915, 1600],
+    ['Y-KVNC23', '4WD', 4475, 1915, 1660],
+  ])
+  assert.ok(rows.every(row => row.grade.includes('専用グリルガード装着') && row.fuelEconomy === undefined))
 })
 
 test('E50 Rider history separates diesel and AWD dimensions from seven-seat Kid\'s Version', () => {
@@ -204,5 +243,5 @@ test('shared validator accepts every new source column and rejects changed type 
       checked++
     }
   }
-  assert.equal(checked, 57)
+  assert.equal(checked, 73)
 })

@@ -17,7 +17,7 @@ test('dated manufacturer grade sheets are unique and selectable in their own gen
       urls.add(sourceColumn)
     }
   }
-  assert.equal(urls.size, 58)
+  assert.equal(urls.size, 74)
 })
 
 test('older Subaru fuel measurements keep their original cycle', () => {
@@ -34,4 +34,45 @@ test('Insight 1.3L and EXCLUSIVE 1.5L use distinct Honda specification columns',
     ['DAA-ZE2', 4390, 1425, 1190, { cycle: 'JC08', kmPerL: 27.2 }])
   assert.deepEqual([exclusive.code, exclusive.length, exclusive.height, exclusive.weight, exclusive.fuelEconomy],
     ['DAA-ZE3', 4395, 1435, 1200, { cycle: 'JC08', kmPerL: 23.2 }])
+})
+
+test('Hustler S-Ene Charge comparison keeps 2015 type and verified partial fields', () => {
+  const rows = availableComparisonSpecs('hustler', 0).filter(row => row.id.startsWith('suzuki-2015-hustler-s-enecharge-'))
+  assert.deepEqual(rows.map(({ code, drive, weight, fuelEconomy }) => [code, drive, weight, fuelEconomy]), [
+    ['DAA-MR41S', 'FF', 790, { cycle: 'JC08', kmPerL: 32.0 }],
+    ['DAA-MR41S', '4WD', 840, { cycle: 'JC08', kmPerL: 30.4 }],
+    ['DAA-MR41S', 'FF', 820, { cycle: 'JC08', kmPerL: 27.8 }],
+    ['DAA-MR41S', '4WD', 870, { cycle: 'JC08', kmPerL: 26.2 }],
+  ])
+  assert.ok(rows.every(row => row.length === undefined && row.width === undefined && row.height === undefined))
+})
+
+test('Spacia Custom Z standard equipment excludes optional added mass', () => {
+  const rows = availableComparisonSpecs('spacia', 0).filter(row => row.id.startsWith('suzuki-201612-spacia-custom-z-'))
+  assert.deepEqual(rows.map(({ code, drive, height, weight, turningRadius, fuelEconomy }) =>
+    [code, drive, height, weight, turningRadius, fuelEconomy.kmPerL]), [
+    ['DAA-MK42S', 'FF', 1735, 890, 4.6, 26.8],
+    ['DAA-MK42S', '4WD', 1740, 940, 4.6, 25.6],
+    ['DAA-MK42S', 'FF', 1735, 870, 4.4, 30.6],
+    ['DAA-MK42S', '4WD', 1740, 920, 4.4, 29.0],
+  ])
+})
+
+test('Legacy 2012 FB25 sedan, wagon and Outback remain separate body conditions', () => {
+  const rows = availableComparisonSpecs('legacy', 4).filter(row => row.id.includes('25i-fb25'))
+  assert.deepEqual(rows.map(({ code, length, width, height, wheelbase, weight }) =>
+    [code, length, width, height, wheelbase, weight]), [
+    ['DBA-BMM', 4745, 1780, 1505, 2750, 1440],
+    ['DBA-BRM', 4790, 1780, 1535, 2750, 1480],
+    ['DBA-BRM', 4790, 1820, 1605, 2745, 1520],
+  ])
+})
+
+test('Legacy fourth-generation Outback facelift keeps engine output and type distinct', () => {
+  const rows = availableComparisonSpecs('legacy', 3).filter(row => row.id.includes('legacy-outback-25i'))
+  assert.deepEqual(rows.map(({ grade, code, weight, fuelEconomy }) =>
+    [grade.match(/\d+PS/)?.[0], code, weight, fuelEconomy]), [
+    ['165PS', 'UA-BP9', 1410, { cycle: '10・15', kmPerL: 13.0 }],
+    ['177PS', 'DBA-BP9', 1430, { cycle: '10・15', kmPerL: 13.0 }],
+  ])
 })

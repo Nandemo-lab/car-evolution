@@ -66,22 +66,6 @@ export const phase19ParkingSeatGuides = [
     related: '/stepwgn-rg-vs-rk-exterior.html', relatedLabel: '次世代RKの座席格納と分ける',
   },
   {
-    slug: 'sienta-2011-dice-ff-4wd-turning-garage', car: 'sienta', generation: 0,
-    left: 'toyota-201106-sienta-dice-ff-seven', right: 'toyota-201106-sienta-dice-4wd-seven',
-    title: '初代シエンタDICEのFFと4WD｜2011年の高さと小回り',
-    lead: '2011年6月DICEの7人乗りをFFと4WDで固定します。車庫の高さだけでなく、入口の曲がり方も異なります。',
-    answer: 'トヨタ個別諸元では双方4120×1695mm・7人。FFは全高1670mm・最小回転半径5.2m・JC08 17.2km/L、4WDは1680mm・5.5m・13.2km/L。高さ10mmと回転半径0.3mの差を、タイヤや用品を含む実車の適合保証にしません。',
-    matrix: [
-      ['高さ1675mmの機械式', '公表値1670mmで余白5mm。用品込みで要確認', '1680mmで公表値から上限を超える'],
-      ['曲がる入口', '回転半径5.2m。入口の実経路を試す', '5.5m。切り返し場所を実車で試す'],
-      ['雪道と費用', 'FFのタイヤ条件を固定', '4WDでも冬タイヤと下回り整備が必要'],
-    ],
-    situation: '屋内駐車の高さが1675mmならFFもわずか5mmしか余裕がありません。アンテナやキャリア、床の勾配を管理者と確認します。雪道のため4WDを選ぶなら、車庫の契約条件を満たす別の場所の確保と、入口での切り返しを先に試してください。',
-    budget: '年8000km・170円/Lの仮定でJC08値だけを計算するとFF約79070円、4WD約103030円、差約23960円です。実走行の予測値ではなく、同じ測定方式に限った試算です。',
-    checks: ['NCP81G/NCP85G、DICE・7人の対象行を照合する。', '車庫入口と高さを用品装着状態で測る。', '冬タイヤ、4WDの下回りと中古保証を確認する。'],
-    related: '/sienta-2003-vs-2006-face.html', relatedLabel: '初代の改良時期も確認',
-  },
-  {
     slug: 'sienta-2015-g-ff-seven-4wd-six-seat-snow', car: 'sienta', generation: 1,
     left: 'representative', right: 'toyota-201507-sienta-g-4wd-six',
     title: 'シエンタGのFF7人と4WD6人｜2015年型の冬道と座席',

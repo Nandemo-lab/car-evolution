@@ -15,6 +15,39 @@ test('2005 Solio WELL roof and drivetrain differ from existing 1.3E FF', () => {
   assert.equal(rows[1].sourceTableColumn, '1.3WELL / 4WD / ABA-MA34S / 5 / FXXY-Y5')
 })
 
+test('2025 Solio Z12E MG and MX add four physical variants without repeating MZ', () => {
+  const rows = phase19Round3SpecsC['solio:3']
+  assert.equal(rows.length, 4)
+  assert.deepEqual(rows.map(row => row.weight), [1000, 1040, 1020, 1060])
+  assert.deepEqual(rows.map(row => row.fuelEconomy.kmPerL), [22.0, 20.7, 22.0, 20.7])
+  assert(rows.every(row => row.code === '5AA-MAD7S' && row.sourceTableColumn.includes('5AA-MAD7S')))
+  assert(rows.every(row => /HYBRID (?:MG|MX)/.test(row.grade)))
+  assert.equal(new Set(rows.map(row => row.weight)).size, rows.length)
+})
+
+test('2016 Solio SX parallel hybrid differs from existing SZ and mild hybrid', () => {
+  const [sx] = phase19Round3SpecsC['solio:2']
+  const old = availableComparisonSpecs('solio', 2)
+  assert.equal(sx.code, 'DAA-MA46S')
+  assert.equal(sx.weight, 950)
+  assert.equal(sx.fuelEconomy.cycle, 'JC08')
+  assert.equal(sx.fuelEconomy.kmPerL, 32.0)
+  assert(sx.powertrain.includes('PB05A') && sx.powertrain.includes('5AGS'))
+  assert(old.some(row => row.code === sx.code && row.weight === 990 && row.powertrain.includes('5AGS')))
+  assert(sx.sourceTableColumn.includes('FBXH'))
+})
+
+test('2026 Hustler safety revision separates turbo and natural aspiration by drive', () => {
+  const rows = phase19Round3SpecsC['hustler:1']
+  assert.equal(rows.length, 8)
+  assert.deepEqual(rows.map(row => row.weight), [840, 890, 830, 880, 850, 900, 840, 890])
+  assert.deepEqual(rows.map(row => row.fuelEconomy.kmPerL), [22.0, 20.4, 24.3, 22.4, 22.0, 20.4, 24.3, 22.4])
+  assert(rows.filter(row => row.code === '4AA-MR52S').every(row => row.powertrain.includes('R06A')))
+  assert(rows.filter(row => row.code === '5AA-MR92S').every(row => row.powertrain.includes('R06D')))
+  assert(rows.every(row => row.turningRadius === 4.6 && row.height === 1680))
+  assert(!rows.some(row => row.grade.includes('HYBRID G')))
+})
+
 test('2025 Nomad 4AT belongs to its launch catalog, not a subsequent weight update', () => {
   const [manual] = availableComparisonSpecs('jimny', 1)
   const [auto] = phase19Round3SpecsC['jimny:1']
@@ -42,7 +75,7 @@ test('2025 Sierra JC distinguishes safety-revision mass and MT/AT fuel rates', (
 })
 
 test('2022 Tanto drive and engine splits and 2021 Move FF remain separate', () => {
-  const [na, turbo4wd] = phase19Round3SpecsC['tanto:3']
+  const [na, turbo4wd] = phase19Round3SpecsC['tanto:3'].slice(-2)
   assert.equal(na.height, 1785)
   assert.equal(turbo4wd.height, 1805)
   assert.equal(na.turningRadius, 4.4)
@@ -57,6 +90,15 @@ test('2022 Tanto drive and engine splits and 2021 Move FF remain separate', () =
   assert.equal(baseTurbo.weight, 830)
   assert.equal(baseTurbo.turningRadius, 4.4)
   assert.equal(move.turningRadius, 4.7)
+})
+
+test('2021 Tanto X turbo distinguishes FF and 4WD before the facelift', () => {
+  const [ff, awd] = phase19Round3SpecsC['tanto:3']
+  assert.equal(ff.height, 1755)
+  assert.equal(awd.height, 1775)
+  assert.equal(awd.weight - ff.weight, 50)
+  assert.deepEqual([ff.fuelEconomy.kmPerL, awd.fuelEconomy.kmPerL], [20.0, 18.8])
+  assert(ff.grade.includes('電動パーキング') && awd.grade.includes('電動パーキング'))
 })
 
 test('2025 sliding-door Move L 4WD stays distinct from X and RS', () => {

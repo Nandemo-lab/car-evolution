@@ -8,6 +8,7 @@ const miniSource = 'https://www.mitsubishi-motors.co.jp/lineup/delica_mini/pdf/d
 const elgrandSource = 'https://history.nissan.co.jp/ELGRAND/E52/1008/PDF/elgrand_specification.pdf#page=1'
 const cx5GasSource = 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_202012.pdf#page=1'
 const cx5DieselSource = 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_202012.pdf#page=2'
+const cx5LaunchSource = 'https://newsroom.mazda.com/ja/publicity/release/2016/201612/161215a.pdf#page=1'
 const d5Source = 'https://www.mitsubishi-motors.co.jp/lineup/delica_d5/pdf/delica_d5.pdf#page=23'
 const c28Source = 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20241003/serena_specsheet.pdf#page=3'
 const c28FaceliftSource = 'https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/2603/pdf/serena_2603_specsheet.pdf#page=3'
@@ -27,6 +28,9 @@ const cx5FieldDieselSource = 'https://www.mazda.co.jp/globalassets/assets/cars/c
 const kicksLaunchSource = 'https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P15/20190624/kicks_2008_specsheet.pdf#page=2'
 const kicksAutechSource = 'https://history.nissan.co.jp/ARCHIVES/PDF/KICKS/P15/20220719/kicks_autech_specsheet_01.pdf#page=3'
 const c23UrbanSource = 'https://www.autech.co.jp/history/sv/PDF/serena_urbanresort_1994.pdf#page=2'
+const c23KitakitsuneSource = 'https://www.autech.co.jp/history/sv/PDF/serena_kitakitsune_1994.pdf#page=3'
+const c24KitakitsuneSource = 'https://www.autech.co.jp/history/sv/PDF/serena_kitakitsune_2002.pdf#page=3'
+const c25RiderPerformanceSource = 'https://www.autech.co.jp/history/sv/PDF/serena_rider_2007.pdf#page=3'
 const e50RiderHistory = 'https://www.autech.co.jp/history/sv/elgrand_rider_1998.html'
 const e50FieldbaseSource = 'https://www.autech.co.jp/history/sv/PDF/elgrand_fieldbase_1999.pdf#page=3'
 
@@ -36,6 +40,22 @@ export const phase19Round2SpecsB = {
   // genuinely different 4WD configurations. The scan contains no certified
   // turning radius or fuel economy, so neither is inferred from another C23.
   'serena:0': [
+    // November 1994 Kitakitsune catalogue: guard-fitted body is 120mm
+    // longer than guard-free cars. The masses in AT parentheses include
+    // that standard guard, while panoramic roof and ABS add option mass.
+    ...[
+      ['2WD', 'ガソリン', 'E-KBC23', 1870, 1470, 'SR20DE 1.998L ガソリン・4速AT'],
+      ['2WD', 'ディーゼルターボ', 'Y-KVC23', 1870, 1540, 'CD20T 1.973L ディーゼルターボ・4速AT'],
+      ['4WD', 'ガソリン', 'E-KBNC23', 1915, 1600, 'SR20DE 1.998L ガソリン・4速AT'],
+      ['4WD', 'ディーゼルターボ', 'Y-KVNC23', 1915, 1660, 'CD20T 1.973L ディーゼルターボ・4速AT'],
+    ].map(([drive, fuel, code, height, weight, powertrain]) => ({
+      id: `autech-199411-serena-c23-kitakitsune-${code.toLowerCase()}-at-guard`,
+      grade: `1994年11月 キタキツネ ${fuel}・${drive}・8人乗り（同月カタログ、4速AT、専用グリルガード装着、ABS・パノラマルーフ非装着）`,
+      code, length: 4475, width: 1695, height, wheelbase: 2735,
+      seats: 8, weight, drive, powertrain, source: c23KitakitsuneSource,
+      sourceTableColumn: `キタキツネ / ${drive} / ${code} / 8 / November 1994 4AT guard fitted without ABS or panoramic roof`,
+    })),
+    ...[
     ['2WD', 'ディーゼルターボ', 'Y-KVC23', 1830, 1590, 'CD20T 2.0L ディーゼルターボ・AT'],
     ['4WD', 'ガソリン', 'E-KBNC23', 1875, 1650, 'SR20DE 2.0L ガソリン・AT'],
     ['4WD', 'ディーゼルターボ', 'Y-KVNC23', 1875, 1710, 'CD20T 2.0L ディーゼルターボ・AT'],
@@ -46,6 +66,7 @@ export const phase19Round2SpecsB = {
     seats: 6, weight, drive, powertrain, source: c23UrbanSource,
     sourceTableColumn: `アーバンリゾート / ${drive} / ${code} / 6 / ${fuel} / 1994-11 no options`,
   })),
+  ],
   // The launch P15's first-generation e-POWER uses EM57, with 1,610mm
   // height and 21.6km/L; 2024 second-generation e-POWER switches to EM47,
   // 1,605mm and different certification. AUTECH's own 2022 dimension
@@ -183,6 +204,23 @@ export const phase19Round2SpecsB = {
   // Its model code is explicitly the base Nissan chassis; the special
   // exterior/height and registration treatment are not projected onto 20S.
   'serena:2': [
+    // December 2007 AUTECH: the higher tune changes compression/cams and
+    // specifies premium fuel, while both body-tuned trims retain their own
+    // measured mass. They must not be classified as the regular Rider.
+    ...[
+      ['ハイパフォーマンススペック', '2WD', 'DBA-C25', 1820, 1650, 'MR20DE 1.997L ガソリン・AUTECHエンジン/ボディチューン・CVT（プレミアムガソリン）'],
+      ['パフォーマンススペック', '2WD', 'DBA-C25', 1820, 1640, 'MR20DE 1.997L ガソリン・AUTECHボディチューン・CVT（レギュラーガソリン）'],
+      ['ハイパフォーマンススペック', '4WD', 'DBA-NC25', 1850, 1730, 'MR20DE 1.997L ガソリン・AUTECHエンジン/ボディチューン・CVT（プレミアムガソリン）'],
+      ['パフォーマンススペック', '4WD', 'DBA-NC25', 1850, 1720, 'MR20DE 1.997L ガソリン・AUTECHボディチューン・CVT（レギュラーガソリン）'],
+    ].map(([tune, drive, code, height, weight, powertrain]) => ({
+      id: `autech-200712-serena-c25-rider-${tune === 'ハイパフォーマンススペック' ? 'high' : 'performance'}-${drive.toLowerCase()}`,
+      grade: `2007年12月 ライダー ${tune} ${drive}・8人乗り（メーカーオプション非装着、型式はベース車）`,
+      code, length: 4715, width: 1740, height, wheelbase: 2860, turningRadius: 5.7,
+      seats: 8, weight, drive, powertrain, source: c25RiderPerformanceSource,
+      releaseSource: 'https://www.autech.co.jp/release/20071219_01.html',
+      sourceTableColumn: `ライダー ${tune} / ${drive} / ${code} / 8 / December 2007 no factory options`,
+    })),
+    ...[
     ['ライダーS', '2WD', 'DBA-C25', 1820, 1630],
     ['アクシス', '4WD', 'DBA-NC25', 1850, 1720],
   ].map(([trim, drive, code, height, weight]) => ({
@@ -193,10 +231,26 @@ export const phase19Round2SpecsB = {
     drive, powertrain: 'MR20DE 1.997L ガソリン・CVT', source: c25AutechSource,
     sourceTableColumn: `${trim} / ${drive} / ${code} / 8 / AUTECH option-equipped 2006 catalog`,
   })),
+  ],
   // June 2000 C24 Kid's Version: the existing 2WD record has a different
   // chassis designation. The original AUTECH table verifies this 4WD-only
   // column, with no rear television (which changes its certified weight).
   'serena:1': [
+    // September 2002 catalog: each roof/drive column has a different
+    // length, height or mass. Panoramic roof raises the standard body by
+    // 60mm and must not be silently merged into these no-option figures.
+    ...[
+      ['標準ルーフ', '2WD', 'UA-TC24', 4650, 1825, 1560, 'QR20DE 1.998L ガソリン・ハイパーCVT'],
+      ['ハイルーフ', '2WD', 'UA-TC24', 4610, 1940, 1570, 'QR20DE 1.998L ガソリン・ハイパーCVT'],
+      ['標準ルーフ', '4WD', 'UA-TNC24', 4650, 1825, 1610, 'QR20DE 1.998L ガソリン・4速AT'],
+      ['ハイルーフ', '4WD', 'UA-TNC24', 4610, 1940, 1620, 'QR20DE 1.998L ガソリン・4速AT'],
+    ].map(([roof, drive, code, length, height, weight, powertrain]) => ({
+      id: `autech-200209-serena-c24-kitakitsune-${roof === '標準ルーフ' ? 'standard' : 'high'}-${drive.toLowerCase()}`,
+      grade: `2002年9月 キタキツネ ${roof} ${drive}・8人乗り（同月カタログ、パノラマルーフ非装着）`,
+      code, length, width: 1695, height, wheelbase: 2695, turningRadius: 5.5,
+      seats: 8, weight, drive, powertrain, source: c24KitakitsuneSource,
+      sourceTableColumn: `キタキツネ ${roof} / ${drive} / ${code} / 8 / September 2002 without optional panorama roof`,
+    })),
     {
       id: 'autech-200006-serena-c24-kids-4wd-no-rear-tv',
       grade: '2000年6月 Kid\'sバージョン 2.0L ガソリン・4WD・8人乗り（後席テレビ非装着、AUTECH仕様）',
@@ -254,6 +308,23 @@ export const phase19Round2SpecsB = {
   // diesel/6AT columns were not represented at this model year. The diesel
   // 6MT and the 2018 25T turbo already have separate historical records.
   'cx-5:0': [
+    // Mazda's November 2016 launch sheet predates the February 2017 sale.
+    // Its 4,545 x 1,840 body, JC08 certification and DBA/LDA types differ
+    // materially from the later 2020 WLTC Smart Edition records.
+    ...[
+      ['20S', '2WD', 'DBA-KFEP', 16.0, 'PE-VPS 1.997L ガソリン・6速AT'],
+      ['25S', '4WD', 'DBA-KF5P', 14.6, 'PY-VPS 2.488L ガソリン・6速AT'],
+      ['XD', '2WD', 'LDA-KF2P', 18.0, 'SH-VPTS 2.188L ディーゼルターボ・6速AT'],
+      ['XD', '4WD', 'LDA-KF2P', 17.6, 'SH-VPTS 2.188L ディーゼルターボ・6速AT'],
+    ].map(([trim, drive, code, economy, powertrain]) => ({
+      id: `mazda-201702-cx5-kf-launch-${trim.toLowerCase()}-${drive.toLowerCase()}`,
+      grade: `2017年2月 ${trim} ${drive}・5人乗り（初期KF系、17インチ標準、メーカーオプション非装着）`,
+      code, length: 4545, width: 1840, height: 1690, wheelbase: 2700,
+      turningRadius: 5.5, seats: 5, drive, powertrain,
+      fuelEconomy: { cycle: 'JC08', kmPerL: economy }, source: cx5LaunchSource,
+      releaseSource: 'https://newsroom.mazda.com/ja/publicity/release/2016/201612/161215a.html',
+      sourceTableColumn: `${trim} / ${drive} / ${code} / 5 / November 2016 sheet for February 2017 launch, 17-inch no options`,
+    })),
     // The December 2021 major facelift introduced Field Journey on 4WD,
     // with 17-inch all-season tyres and Mi-DRIVE off-road mode. Gasoline
     // 20S and diesel XD have different type/weight/WLTC on the two pages.

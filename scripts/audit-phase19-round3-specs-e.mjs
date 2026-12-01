@@ -18,7 +18,7 @@ for (const { key, row } of rows) {
   signatures.add(signature)
   assert(!existing.some(spec => spec.id === row.id || identity(spec) === identity(row)), `duplicate existing configuration ${row.id}`)
   assert(row.grade.startsWith('20') && row.grade.includes('年') && row.grade.includes('月'), row.id)
-  assert(/^(DBA|DAA)-[A-Z0-9]+$/.test(row.code), row.id)
+  assert(/^(DBA|DAA|6BA)-[A-Z0-9]+$/.test(row.code), row.id)
   for (const source of [row.source]) {
     const url = new URL(source)
     assert.equal(url.hostname, 'www.honda.co.jp', row.id)
@@ -30,8 +30,8 @@ for (const { key, row } of rows) {
     assert(Number.isFinite(row[field]) && row[field] > 0, `${field}: ${row.id}`)
   }
   if (!row.id.includes('modulox')) {
-    assert(['JC08', '10・15'].includes(row.fuelEconomy?.cycle) && row.fuelEconomy.kmPerL > 0, row.id)
+    assert(['JC08', '10・15', 'WLTC'].includes(row.fuelEconomy?.cycle) && row.fuelEconomy.kmPerL > 0, row.id)
   } else assert(!row.fuelEconomy, `unpublished Modulo X consumption: ${row.id}`)
 }
-assert.equal(rows.length, 18)
+assert.equal(rows.length, 29)
 console.log(`Honda archive exact configurations: ${rows.length}; distinct from published rows`)

@@ -35,7 +35,7 @@ for (const { key, row } of entries) {
     ['wheelbase', 1800, 4000], ['turningRadius', 3, 9], ['seats', 2, 11], ['weight', 500, 3500],
   ]) assert(Number.isFinite(row[field]) && row[field] >= minimum && row[field] <= maximum, `${field} invalid: ${id}`)
   assert(['FF', '4WD'].includes(row.drive), `drive unsupported: ${id}`)
-  assert(row.fuelEconomy && ['WLTC', '10・15'].includes(row.fuelEconomy.cycle) &&
+  assert(row.fuelEconomy && ['WLTC', 'JC08', '10・15'].includes(row.fuelEconomy.cycle) &&
     row.fuelEconomy.kmPerL > 0, `test cycle absent: ${id}`)
   if (row.slidingDoors) assert(row.doorSource, `door evidence absent: ${id}`)
 
@@ -50,5 +50,5 @@ for (const { key, row } of entries) {
   identities.add(signature)
 }
 
-assert.equal(entries.length, 13)
+assert.equal(entries.length, 28)
 console.log(`Phase19 round3 Suzuki/Daihatsu specifications: ${entries.length} exact distinct manufacturer rows, no duplicates`)

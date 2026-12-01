@@ -1,6 +1,44 @@
-// Manufacturer WEB catalog grade sheets: each URL certifies one dated variant.
+// Manufacturer grade sheets: an individual URL or sourceColumn identifies a dated variant.
 // Fuel economy retains the source test cycle; no cycle-to-cycle conversion.
 export const phase19Round2SpecsA = {
+  'spacia:0': [
+    ...[
+      ['カスタムZターボ', 'FF', 'ZTZB-A', 1735, 890, 4.6, 26.8, true],
+      ['カスタムZターボ', '4WD', 'ZTZP-A', 1740, 940, 4.6, 25.6, true],
+      ['カスタムZ', 'FF', 'ZSZB-A', 1735, 870, 4.4, 30.6, false],
+      ['カスタムZ', '4WD', 'ZSZP-A', 1740, 920, 4.4, 29.0, false],
+    ].map(([trim, drive, machine, height, weight, turningRadius, economy, turbo]) => ({
+      id: `suzuki-201612-spacia-custom-z-${turbo ? 'turbo' : 'na'}-${drive.toLowerCase()}`,
+      grade: `2016年12月 スペーシア ${trim}・${drive}・CVT・4人乗り（機種記号${machine}・標準装備）`,
+      code: 'DAA-MK42S', length: 3395, width: 1475, height,
+      wheelbase: 2425, turningRadius, seats: 4, weight, drive,
+      powertrain: `R06A 0.658L ガソリン${turbo ? 'ターボ' : ''}＋WA04Aモーター・S-エネチャージ・CVT`,
+      fuelEconomy: { cycle: 'JC08', kmPerL: economy },
+      source: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/palette/85.pdf',
+      sourceColumn: `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${machine} / DAA-MK42S / standard`,
+      releaseSource: 'https://www.suzuki.co.jp/release/a/2016/1226/index.html',
+    })),
+  ],
+  'hustler:0': [
+    ...[
+      ['G', 'FF', 790, 32.0, 'https://www.suzuki.co.jp/release/a/2015/0513/', '971026083000510407001'],
+      ['G', '4WD', 840, 30.4, 'https://www.suzuki.co.jp/release/a/2015/0513/', '971026110700202631003'],
+      ['Xターボ', 'FF', 820, 27.8, 'https://www.suzuki.co.jp/release/a/2015/1207/', '971026081800504773001'],
+      ['Xターボ', '4WD', 870, 26.2, 'https://www.suzuki.co.jp/release/a/2015/1207/', '971026071100100359001'],
+    ].map(([trim, drive, weight, economy, releaseSource, seatListing]) => ({
+      id: `suzuki-2015-hustler-s-enecharge-${trim === 'G' ? 'g' : 'x-turbo'}-${drive.toLowerCase()}`,
+      grade: `2015年${trim === 'G' ? '5' : '12'}月 ${trim} S-エネチャージ・${drive}・CVT・4人乗り`,
+      code: 'DAA-MR41S', seats: 4, weight, drive,
+      powertrain: `R06A 0.658L ガソリン${trim === 'G' ? '' : 'ターボ'}＋WA04Aモーター・S-エネチャージ・CVT`,
+      fuelEconomy: { cycle: 'JC08', kmPerL: economy },
+      // The 2016 manufacturer environmental table specifies type, drive,
+      // weight and fuel. 2015 body measurements are intentionally omitted.
+      source: 'https://www.suzuki.co.jp/about/csr/report/2016/pdf/2016_envj_07_01.pdf#page=1',
+      sourceColumn: `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / DAA-MR41S / CVT`,
+      releaseSource,
+      seatSource: `https://www.suzuki.co.jp/ucar/detail/${seatListing}/index.html`,
+    })),
+  ],
   'insight:1': [{
     id: 'honda-201110-insight-g-ima-ff-cvt',
     grade: '2011年10月 INSIGHT G 1.3L IMA・FF・CVT・5人乗り',
@@ -209,6 +247,14 @@ export const phase19Round2SpecsA = {
     drive: '4WD', powertrain: 'EJ20 1.994L ガソリンターボ・5MT',
     fuelEconomy: { cycle: '10・15', kmPerL: 11.6 },
     source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=4501961',
+  }, {
+    id: 'subaru-200012-forester-t25-awd-4at',
+    grade: '2000年12月 T/25 2.5L自然吸気・AWD・4AT・5人乗り',
+    code: 'GF-SF9', length: 4460, width: 1735, height: 1580,
+    wheelbase: 2525, turningRadius: 5.4, seats: 5, weight: 1430,
+    drive: '4WD', powertrain: 'EJ25 2.457L 水平対向4気筒ガソリン・4AT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.0 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=4502399',
   }],
   'forester:1': [{
     id: 'subaru-200202-forester-xt-awd-4at',
@@ -419,6 +465,38 @@ export const phase19Round2SpecsA = {
     drive: '4WD', powertrain: 'EJ20 1.994L ガソリンターボ・5MT',
     fuelEconomy: { cycle: '10・15', kmPerL: 12.0 },
     source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10004576',
+  }, {
+    id: 'subaru-200309-legacy-b4-30r-awd-5at',
+    grade: '2003年9月 B4 3.0R EZ30水平対向6気筒・AWD・5AT・5人乗り',
+    code: 'UA-BLE', length: 4635, width: 1730, height: 1425,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1460,
+    drive: '4WD', powertrain: 'EZ30 2.999L 水平対向6気筒ガソリン・5AT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.6 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10012461',
+  }, {
+    id: 'subaru-200310-legacy-outback-25i-awd-4at',
+    grade: '2003年10月 Outback 2.5i EJ25 165PS・AWD・4AT・5人乗り',
+    code: 'UA-BP9', length: 4730, width: 1770, height: 1545,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1410,
+    drive: '4WD', powertrain: 'EJ25 2.457L 水平対向4気筒ガソリン・4AT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 13.0 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10014365',
+  }, {
+    id: 'subaru-200605-legacy-outback-25i-awd-4at',
+    grade: '2006年5月 Outback 2.5i 改良後EJ25 177PS・AWD・4AT・5人乗り',
+    code: 'DBA-BP9', length: 4730, width: 1770, height: 1545,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1430,
+    drive: '4WD', powertrain: 'EJ25 2.457L 水平対向4気筒ガソリン・4AT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 13.0 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10033902',
+  }, {
+    id: 'subaru-200605-legacy-touring-20gt-specb-awd-6mt',
+    grade: '2006年5月 Touring Wagon 2.0GT spec.B EJ20ターボ・AWD・6MT・5人乗り',
+    code: 'CBA-BP5', length: 4680, width: 1730, height: 1475,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1500,
+    drive: '4WD', powertrain: 'EJ20 1.994L 水平対向4気筒ガソリンターボ・6MT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.4 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10033928',
   }],
   'legacy:4': [{
     id: 'subaru-200905-legacy-25gt-s-awd-6mt',
@@ -444,5 +522,29 @@ export const phase19Round2SpecsA = {
     drive: '4WD', powertrain: 'EZ36 3.629L 水平対向6気筒ガソリン・5AT',
     fuelEconomy: { cycle: 'JC08', kmPerL: 9.2 },
     source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10082865',
+  }, {
+    id: 'subaru-201205-legacy-b4-25i-fb25-awd-cvt',
+    grade: '2012年5月 B4 2.5i FB25ガソリン・AWD・CVT・5人乗り',
+    code: 'DBA-BMM', length: 4745, width: 1780, height: 1505,
+    wheelbase: 2750, turningRadius: 5.5, seats: 5, weight: 1440,
+    drive: '4WD', powertrain: 'FB25 2.498L 水平対向4気筒ガソリン・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 13.0 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10075931',
+  }, {
+    id: 'subaru-201205-legacy-touring-25i-fb25-awd-cvt',
+    grade: '2012年5月 Touring Wagon 2.5i FB25ガソリン・AWD・CVT・5人乗り',
+    code: 'DBA-BRM', length: 4790, width: 1780, height: 1535,
+    wheelbase: 2750, turningRadius: 5.5, seats: 5, weight: 1480,
+    drive: '4WD', powertrain: 'FB25 2.498L 水平対向4気筒ガソリン・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 13.0 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10075922',
+  }, {
+    id: 'subaru-201305-legacy-outback-25i-fb25-awd-cvt',
+    grade: '2013年5月 Outback 2.5i FB25ガソリン・AWD・CVT・5人乗り',
+    code: 'DBA-BRM', length: 4790, width: 1820, height: 1605,
+    wheelbase: 2745, turningRadius: 5.5, seats: 5, weight: 1520,
+    drive: '4WD', powertrain: 'FB25 2.498L 水平対向4気筒ガソリン・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 13.6 },
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10082862',
   }],
 }

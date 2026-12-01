@@ -15,7 +15,7 @@ for (const [key, rows] of Object.entries(phase19Round3SpecsF)) {
     assert.match(row.source, new RegExp(`^https://toyota\\.jp/ucar/catalog/brand-TOYOTA/car-${catalogName}/\\d{6}/\\d+/$`))
     assert.ok(row.sourceColumn.includes(row.code) && row.sourceColumn.includes(`${row.seats}人`), `${row.id}: source column fixed`)
     assert.ok(row.grade.includes(row.drive) && row.grade.includes(`${row.seats}人乗り`), `${row.id}: grade conditions fixed`)
-    assert.equal(row.fuelEconomy.cycle, /202106|202306/.test(row.id) ? 'WLTC' : 'JC08', `${row.id}: source mode`)
+    assert.equal(row.fuelEconomy.cycle, /202106|202306|202605/.test(row.id) ? 'WLTC' : 'JC08', `${row.id}: source mode`)
     for (const field of ['length', 'width', 'height', 'wheelbase', 'turningRadius', 'weight']) {
       assert.ok(Number.isFinite(row[field]) && row[field] > 0, `${row.id}: ${field}`)
     }

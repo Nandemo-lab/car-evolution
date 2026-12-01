@@ -39,7 +39,7 @@ export function validateExactSpec(spec, generation, label) {
     if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
-    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|newsroom\.mazda\.com|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   // Catalog pages identify one model and release month. A valid Toyota URL
   // for another sibling car must never certify this grade's measurements.
@@ -1089,6 +1089,8 @@ export function validateExactSpec(spec, generation, label) {
           'GRADE__10158403/': ['move', '2025年6月', 'L', '5BA-LA860S', '4WD'],
           'GRADE__10145566/': ['tanto', '2022年10月', 'ファンクロス', '5BA-LA650S', 'FF'],
           'GRADE__10145587/': ['tanto', '2022年10月', 'ファンクロスターボ', '5BA-LA660S', '4WD'],
+          'GRADE__10140066/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA650S', 'FF'],
+          'GRADE__10140078/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA660S', '4WD'],
         }
         const row = Object.entries(dai).find(([suffix]) => spec.source.endsWith(suffix))?.[1]
         if (!row || slug !== row[0] || !spec.grade.startsWith(`${row[1]} ${row[2]}・`) ||
@@ -1110,6 +1112,39 @@ export function validateExactSpec(spec, generation, label) {
         if (!spec.sourceColumn.includes(spec.code) || !spec.sourceColumn.includes(spec.drive) ||
             !spec.sourceCondition || spec.sourceCondition.length < 30) {
           report('Honda archive grade source lacks type, drivetrain or measurement condition')
+        }
+      } else if (slug === 'spacia' && spec.source === 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/palette/85.pdf') {
+        const columns = new Map([
+          ['カスタムZターボ / 2WD / ZTZB-A / DAA-MK42S / standard', ['カスタムZターボ', 'FF', 'ZTZB-A', 1735, 890, 4.6, 26.8, true]],
+          ['カスタムZターボ / 4WD / ZTZP-A / DAA-MK42S / standard', ['カスタムZターボ', '4WD', 'ZTZP-A', 1740, 940, 4.6, 25.6, true]],
+          ['カスタムZ / 2WD / ZSZB-A / DAA-MK42S / standard', ['カスタムZ', 'FF', 'ZSZB-A', 1735, 870, 4.4, 30.6, false]],
+          ['カスタムZ / 4WD / ZSZP-A / DAA-MK42S / standard', ['カスタムZ', '4WD', 'ZSZP-A', 1740, 920, 4.4, 29.0, false]],
+        ])
+        const [trim, drive, machine, height, weight, radius, economy, turbo] = columns.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`2016年12月 スペーシア ${trim}・${drive}・CVT・4人乗り（機種記号${machine}・標準装備）`) ||
+            spec.code !== 'DAA-MK42S' || spec.drive !== drive || spec.length !== 3395 || spec.width !== 1475 ||
+            spec.height !== height || spec.wheelbase !== 2425 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || !spec.powertrain.startsWith(`R06A 0.658L ガソリン${turbo ? 'ターボ' : ''}＋WA04A`) ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.releaseSource !== 'https://www.suzuki.co.jp/release/a/2016/1226/index.html') {
+          report('Suzuki Spacia Custom Z 2016 PDF standard grade or drive column differs')
+        }
+      } else if (slug === 'hustler' && spec.source === 'https://www.suzuki.co.jp/about/csr/report/2016/pdf/2016_envj_07_01.pdf#page=1') {
+        const rows = new Map([
+          ['G / 2WD / DAA-MR41S / CVT', ['G', 'FF', 790, 32.0, '2015年5月', '0513', false]],
+          ['G / 4WD / DAA-MR41S / CVT', ['G', '4WD', 840, 30.4, '2015年5月', '0513', false]],
+          ['Xターボ / 2WD / DAA-MR41S / CVT', ['Xターボ', 'FF', 820, 27.8, '2015年12月', '1207', true]],
+          ['Xターボ / 4WD / DAA-MR41S / CVT', ['Xターボ', '4WD', 870, 26.2, '2015年12月', '1207', true]],
+        ])
+        const [trim, drive, weight, economy, month, releaseDay, turbo] = rows.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`${month} ${trim} S-エネチャージ・`) ||
+            spec.code !== 'DAA-MR41S' || spec.drive !== drive || spec.weight !== weight || spec.seats !== 4 ||
+            spec.length !== undefined || spec.width !== undefined || spec.height !== undefined ||
+            !spec.powertrain.startsWith('R06A 0.658L ガソリン' + (turbo ? 'ターボ' : '')) ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.releaseSource !== `https://www.suzuki.co.jp/release/a/2015/${releaseDay}/` ||
+            !/^https:\/\/www\.suzuki\.co\.jp\/ucar\/detail\/\d+\/index\.html$/.test(spec.seatSource)) {
+          report('Suzuki HUSTLER 2015 S-Ene Charge environmental report column differs')
         }
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')

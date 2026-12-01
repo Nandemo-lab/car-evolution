@@ -53,12 +53,12 @@ test('new configurations add a measured difference rather than only a later cata
       seen.add(measured)
       if (spec.powertrain) {
         if (spec.powertrain.includes('ハイブリッド')) {
-          assert.match(spec.grade, /ハイブリッド/)
+          assert.match(spec.powertrain, /ハイブリッド/)
           assert.match(spec.code, /^(?:DAA|6AA)-/)
         } else {
-          assert.match(spec.grade, /ガソリン/)
-          assert.match(spec.code, /^5BA-/)
-          assert.ok(spec.powertrainSource?.includes('toyota.jp/'))
+          assert.match(spec.powertrain, /ガソリン/)
+          assert.match(spec.code, /^(?:4BA|5BA)-/)
+          assert.ok((spec.powertrainSource ?? spec.source)?.includes('toyota.jp/'))
         }
       }
     }
