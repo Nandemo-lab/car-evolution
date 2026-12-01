@@ -53,6 +53,12 @@ const topCardPresentation = {
   'n-box': 1.07,
   spacia: 1.07,
   legacy: 1.1,
+  // Match visible vehicle width in the existing 4:3 TOP art. Keep each
+  // source image and card frame unchanged; all four have wider studio margins.
+  kicks: 1.23,
+  'cr-v': 1.27,
+  insight: 1.20,
+  'super-one': 1.28,
 }
 
 // Every published TOP card must be visually checked before its slug is added

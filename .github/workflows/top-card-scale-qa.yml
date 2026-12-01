@@ -1,0 +1,34 @@
+name: Four TOP card crop review
+on:
+  pull_request:
+    branches: ['codex/phase13-integrated-*']
+    paths:
+      - src/discovery.js
+      - scripts/capture-top-card-scale.cjs
+      - .github/workflows/top-card-scale-qa.yml
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.64.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:cloudflare
+      - name: Start local candidate preview
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-card-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - run: node scripts/capture-top-card-scale.cjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: top-card-before-after
+          path: top-card-evidence/
+          retention-days: 30
