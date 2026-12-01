@@ -2,6 +2,30 @@
 // interior measurements or equipment from the exterior illustrations.
 export const seatDriveDecisions = [
   {
+    slug: 'sienta-10-hybrid-x-five-seven-cargo', car: 'sienta', generation: 2,
+    image: '/images/cars/sienta/gen3-2022.webp',
+    title: 'シエンタ10系ハイブリッドXの5人乗り・7人乗り｜荷室と追加席',
+    description: '2022年8月のシエンタ10系ハイブリッドX・FFを5人乗りと7人乗りで固定。車体寸法が同じでも荷室の床、3列目、定員と燃費が変わる購入判断を整理。',
+    left: '2022-10144749', right: '2022-10144747',
+    lead: '同じハイブリッドXを探していても、ベビーカーを毎日運びたい家庭と年に数回7人で移動したい家庭では必要な車が違います。2022年8月発売時のFF・同じグレードを揃え、5人乗りを7人乗りの3列目格納状態と同一視しません。',
+    answer: 'トヨタ個別諸元は両車4260×1695×1695mm、最小回転半径5.0m。5人乗りは1330kg・WLTC 28.8km/L、7人乗りは1350kg・28.5km/Lです。20kg差を積載可能重量と読まず、シート構造と床面を実車で確認します。トヨタ発売資料は5人乗りの2列目格納時の荷室高が従来型より50mm増えたと説明しますが、7人乗りとの荷室高差50mmという意味ではありません。',
+    situation: '毎日の乗員とベビーカーの寸法を書き、後席を普段の位置に固定して実車へ積みます。7人乗りは3列目を起こした日に乗る二人の足元と荷物置き場を同時に確認。5人乗りでは2列目を格納する日は乗員が前席だけになることを前提に、平日と旅行日を別々に試します。',
+    check: '同じ6AA-MXPL10Gなので型式だけでは定員を区別できません。車検証の定員、座席・ベルトの実物、正式グレード、床面と格納機構を照合してください。数値上は車幅が同じでも、駐車枠でのスライドドア開閉、後部ゲート、荷物を持つ人の余裕を測ります。',
+    related: '/stroller-and-shopping-cargo-plan.html', relatedLabel: 'ベビーカーと日用品の積み方',
+  },
+  {
+    slug: 'voxy-90-hybrid-sg-ff-efour-parking-height', car: 'voxy', generation: 3,
+    image: '/images/cars/voxy/gen4-2022.webp',
+    title: 'ヴォクシー90系ハイブリッドS-G｜E-Fourで全高30mm増える駐車条件',
+    description: '2022年ヴォクシー90系ハイブリッドS-G・7人乗りのFFとE-Four。全高1895/1925mmと重量差を公式諸元で固定し、機械式駐車場の判断を整理。',
+    left: 'catalog-202201-10141621', right: '2022-10141622',
+    lead: '2022年のヴォクシー90系ハイブリッドS-Gを買うとき、駆動方式を変えても家の機械式駐車場に入るとは限りません。7人乗り、1.8Lハイブリッドの同年同グレードに固定すると、車高・重量・燃費の違いを確認できます。',
+    answer: 'FFは全高1895mm、1640kg、WLTC 23.0km/L。E-Fourは全高1925mm、1690kg、22.0km/L。全長4695mm・全幅1730mm・最小回転半径5.5mは同じです。高さ制限1900mmなら公表値だけではFFが数値上5mm下回り、E-Fourは25mm超えます。ただしFFでもわずか5mmの公表差で適合を保証せず、設備管理者へ登録条件を確認します。',
+    situation: '自宅の駐車設備で高さ、幅、長さ、車両重量、タイヤ外径の許容条件を管理者に確認します。ルーフ用品やアンテナ、車両の個体差を考え、FFの1895mmでも余裕が5mmしかない設備へ自己判断で入れません。自宅以外の外出先も同様に調べ、降雪時の道路事情はタイヤと除雪状況を別に検討します。',
+    check: 'FFのZWR90WとE-FourのZWR95W、2022年S-G・7人乗りを車検証と販売書面で照合します。外観の制作画像から駆動方式や30mm差を判定しません。機械式適合の管理者回答が得られないときは購入条件を満たしたと見なさず、別の駐車場または車種を検討します。',
+    related: '/parking-height-1900-minivan.html', relatedLabel: '高さ1900mmの車庫の確認順',
+  },
+  {
     slug: 'alphard-30-type-gold3-ff-vs-4wd-parking', car: 'alphard', generation: 2,
     image: '/images/cars/alphard/gen3-2015.webp',
     title: 'アルファード30系タイプゴールドIII FFと4WD｜全高15mm差と駐車場',

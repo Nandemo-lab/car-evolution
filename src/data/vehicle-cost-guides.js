@@ -2,6 +2,21 @@
 // manufacturer catalog rows; the generated example uses editable assumptions.
 export const vehicleCostGuides = [
   {
+    slug: 'raize-2021-g-hybrid-gas-purchase-cost', car: 'raize', generation: 0,
+    image: '/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png',
+    title: 'ライズ2021年Gのハイブリッドとガソリン｜燃料費差と中古車総額',
+    description: '2021年11月のライズG・2WD・5人乗りをハイブリッドA202AとガソリンA201Aで比較。WLTC 28.0/20.7km/Lで距離別燃料費を試算し、差額回収の条件を示します。',
+    left: 'catalog-202111-10140649', right: 'catalog-202111-10140652', distanceKm: 12000,
+    lead: '同じライズG・FFでも、2021年11月改良後には発電用エンジンで走行用モーターを動かすe-SMARTハイブリッドと、1.2Lガソリンが並びます。中古車の値札の差を燃料費だけで埋められるかを、年式・グレード・駆動方式を揃えて考えます。',
+    answer: 'トヨタの同年G個別諸元ではハイブリッド5AA-A202AがWLTC 28.0km/L、ガソリン5BA-A201Aが20.7km/L。ともに3995×1695×1620mm、5人乗りです。購入価格差、整備費、駐車条件は燃費値からは分かりません。',
+    sensitivity: '年間5000kmでは公表燃費差を金額にしても、年間15000kmの3分の1の距離です。仮に購入見積もり差が30万円でも、年間燃料費の差だけを「回収」する前に保有予定年数を掛け、保証・ハイブリッド系統の点検履歴と整備条件を別に確認します。',
+    situationTitle: '片道の距離と停車の多さを実車で確認',
+    situation: '通勤、送迎、週末の距離を分けて実際の年間走行距離を入力します。シリーズ式は車輪をモーターで駆動する仕組みですが、この試験値から市街地の実燃費を保証できません。同じ道路と空調条件で候補個体を試乗し、アクセルの応答とエンジン音を比較します。',
+    decision: '二台の見積書に車両価格、諸費用、保証、タイヤ、整備、下取りを同じ期間で揃えます。ハイブリッドの見積総額が高い場合のみ、差額 ÷ 年間燃料費差を目安にできます。差額がゼロ以下なら回収年数という問い自体が適切ではなく、支払総額と車両状態を比べます。',
+    used: '型式5AA-A202Aと5BA-A201Aを車検証で照合します。2021年以前の1.0Lターボ・4WD、後年の一部改良仕様へ28.0/20.7の公表値を移さないでください。掲載画像はハイブリッドZの制作物でGの外観や装備を証明しません。',
+    related: '/raize-2019-g-ff-4wd-city-suv.html', relatedLabel: '2019年Gの駆動方式を区別',
+  },
+  {
     slug: 'noah-90-hybrid-ff-efour-fuel-cost', car: 'noah', generation: 3,
     image: '/images/cars/noah/gen4-2022-front.webp',
     title: 'ノア90系ハイブリッド S-Gの2WDとE-Four｜燃料費差と選ぶ条件',

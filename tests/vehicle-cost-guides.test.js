@@ -7,8 +7,8 @@ import { comparableFuelEconomy } from '../src/compare-selection.js'
 import { renderVehicleCostGuide } from '../src/cost-guide-html.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 
-test('six distinct cost questions retain year/grade/drive and their two manufacturer sources', async () => {
-  assert.equal(vehicleCostGuides.length, 6)
+test('distinct cost questions retain year/grade/drive and their two manufacturer sources', async () => {
+  assert.ok(vehicleCostGuides.length >= 7)
   assert.equal(new Set(vehicleCostGuides.map(guide => guide.slug)).size, vehicleCostGuides.length)
   assert.equal(new Set(vehicleCostGuides.map(guide => `${guide.car}:${guide.left}:${guide.right}`)).size, vehicleCostGuides.length)
   for (const guide of vehicleCostGuides) {
@@ -27,7 +27,7 @@ test('six distinct cost questions retain year/grade/drive and their two manufact
 })
 
 test('guide generation refuses a missing or mixed-cycle grade rather than silently publishing a number', async () => {
-  const guide = vehicleCostGuides[0]
+  const guide = vehicleCostGuides.find(item => item.slug === 'noah-90-hybrid-ff-efour-fuel-cost')
   const car = (await import('../src/cars/noah.js')).default
   const current = availableComparisonSpecs('noah', 3).find(row => row.id === guide.left)
   const past = availableComparisonSpecs('noah', 2).find(row => row.id === '2014-10090269')
