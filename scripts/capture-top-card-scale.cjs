@@ -28,9 +28,6 @@ mkdirSync(out, { recursive: true })
       }
       const stages = {}
       for (const stage of ['before', 'after']) {
-        await page.locator('.mini-card[href] img').evaluateAll(async imgs => {
-          await Promise.all(imgs.map(img => img.decode().catch(() => {})))
-        })
         if (stage === 'before') {
           await page.evaluate(() => {
             for (const slug of ['kicks', 'cr-v', 'insight', 'super-one']) {
@@ -57,6 +54,14 @@ mkdirSync(out, { recursive: true })
         for (const name of ['NISSAN', 'HONDA']) {
           const group = page.locator('.maker-group').filter({ has: page.locator('.maker-name', { hasText: name }) }).first()
           await group.scrollIntoViewIfNeeded()
+          // The other maker groups use lazy images; decoding every card on
+          // the page here can wait indefinitely for offscreen requests.
+          await group.locator('img').evaluateAll(async imgs => {
+            await Promise.all(imgs.map(img => Promise.race([
+              img.decode().catch(() => {}),
+              new Promise(resolve => setTimeout(resolve, 3500)),
+            ])))
+          })
           await group.screenshot({ path: `${out}/${stage}-${width}-${name.toLowerCase()}.png`, animations: 'disabled' })
         }
       }
@@ -65,13 +70,14 @@ mkdirSync(out, { recursive: true })
       }
       for (let i = 0; i < stages.before.length; i++) {
         const a = stages.before[i], b = stages.after[i]
-        if (JSON.stringify([a.href,a.x,a.y,a.width,a.height,a.frame,a.src,a.loaded]) !==
-            JSON.stringify([b.href,b.x,b.y,b.width,b.height,b.frame,b.src,b.loaded])) {
+        if (JSON.stringify([a.href,a.x,a.y,a.width,a.height,a.frame,a.src]) !==
+            JSON.stringify([b.href,b.x,b.y,b.width,b.height,b.frame,b.src])) {
           throw Error(`Image or card layout changed for ${a.href} at ${width}px`)
         }
         if (targets.has(a.href?.split('/').pop()?.replace('.html',''))) {
           const slug = a.href.split('/').pop().replace('.html','')
           if (a.scale !== 1 || b.scale !== targets.get(slug)) throw Error(`Unexpected ${slug} scale`)
+          if (!b.loaded) throw Error(`Image did not load: ${slug}`)
         } else if (a.scale !== b.scale) throw Error(`Other vehicle changed: ${a.href}`)
       }
       report.push({ viewport: width, cards: stages.after.length, targets: [...targets], overflow: false,
