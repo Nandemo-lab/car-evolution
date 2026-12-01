@@ -314,7 +314,7 @@ export const phase11CatalogSpecs = {
     {
       id: 'honda-202104-vezel-ehev-x-4wd',
       grade: '2021年4月 e:HEV X 1.5L ハイブリッド・4WD・5人乗り',
-      code: '6AA-RV6', length: 4330, width: 1790, height: 1590,
+      code: '6AA-RV6', length: 4330, width: 1790, height: 1580,
       wheelbase: 2610, seats: 5, weight: 1430,
       drive: '4WD', powertrain: 'LEC 1.496L ガソリン＋H5モーター・電気式無段変速機',
       fuelEconomy: { cycle: 'WLTC', kmPerL: 22.0 },

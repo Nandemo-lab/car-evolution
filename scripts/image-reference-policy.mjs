@@ -11,7 +11,9 @@ function localImagePath(value, pathname) {
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
   .map(([, key, double, single]) => [key.toLowerCase(), double ?? single ?? '']))
 
-export function inspectPublicImageReferences(html, pathname, registry) {
+// Include social previews, responsive sources and icons in the file-presence
+// check. A missing source in srcset may remain invisible at one viewport.
+export function publicImageReferencePaths(html, pathname) {
   const refs = []
   for (const match of html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)) {
     const tag = match[0]
@@ -30,9 +32,16 @@ export function inspectPublicImageReferences(html, pathname, registry) {
   const seenPaths = new Set()
   return refs.flatMap(ref => {
     const path = localImagePath(ref, pathname)
-    if (!path || !/^(?:\/images\/|\/generations\/|\/(?:favicon|icon-|apple-touch-icon))/.test(path)) return []
+    if (!path || !/\.(?:png|webp|jpe?g|svg|gif|avif|ico)$/i.test(path)) return []
     if (seenPaths.has(path)) return []
     seenPaths.add(path)
+    return [path]
+  })
+}
+
+export function inspectPublicImageReferences(html, pathname, registry) {
+  return publicImageReferencePaths(html, pathname).flatMap(path => {
+    if (!/^(?:\/images\/|\/generations\/|\/(?:favicon|icon-|apple-touch-icon))/.test(path)) return []
     if (path === '/favicon.ico') return [{ type: 'invalid-icon-published', page: pathname, asset: path }]
     const state = registry.get(path)
     if (state === 'MISMATCH') return [{ type: 'mismatched-image-published', page: pathname, asset: path }]

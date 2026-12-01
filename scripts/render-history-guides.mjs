@@ -1,4 +1,5 @@
 import { writeFile, readFile } from 'node:fs/promises'
+import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { historyGuides } from '../src/data/history-guide-data.js'
@@ -38,7 +39,7 @@ ${historyVehicleChecks[item.slug] ? `<section><h2>写真の条件と現車の識
 <section><h2>歴代と次の比較へ</h2><p>この二世代だけで候補を決めず、${escape(car.vehicleName)}のほかの世代と年次改良も確認できます。確認済み仕様がある場合は、別の比較画面で寸法や定員の差を同じ条件で確かめてください。未確認の項目を画像から推測しません。</p><div class="guide-actions"><a href="/cars/${escape(item.car)}.html">${escape(car.vehicleName)}の歴代モデルを見る</a><a href="${escape(item.related)}">関連する世代・購入比較</a><a href="/choose-two-vehicles.html?left=${escape(item.car)}%3A${item.pair[0]}&amp;right=${escape(item.car)}%3A${item.pair[1]}">この二世代を仕様で比較する</a></div></section>
 ${neighborLinks}
 <section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>
-<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
   // Some existing guides have a hand-edited continuation into a later
   // cross-segment story. Preserve it when regenerating source-backed copy.

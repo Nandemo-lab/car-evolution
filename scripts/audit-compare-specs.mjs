@@ -53,7 +53,17 @@ export function validateExactSpec(spec, generation, label) {
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
     }
     if (spec.sourceColumn !== undefined) {
-      if (spec.source === 'https://www.honda.co.jp/auto-archive/freed/2016/webcatalog/performance/pdf/freed-spec-list.pdf#page=1' && slug === 'freed') {
+      if (slug === 'levorg' && spec.id === 'subaru-201708-levorg-sti-20-awd') {
+        if (spec.source !== 'https://ucar.subaru.jp/img/catalog/201707_lev_sti.pdf#page=4' ||
+            spec.releaseSource !== 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10110618' ||
+            spec.sourceColumn !== '2.0STI Sport EyeSight / AWD / DBA-VMG / 5 / no sunroof' ||
+            !spec.grade.startsWith('2017年8月 2.0STI Sport EyeSight ') ||
+            spec.code !== 'DBA-VMG' || spec.drive !== 'AWD' || spec.seats !== 5 ||
+            spec.weight !== 1570 || spec.fuelEconomy?.cycle !== 'JC08' ||
+            spec.fuelEconomy.kmPerL !== 13.2) {
+          report('Subaru LEVORG STI catalog column differs from stated engine or condition')
+        }
+      } else if (spec.source === 'https://www.honda.co.jp/auto-archive/freed/2016/webcatalog/performance/pdf/freed-spec-list.pdf#page=1' && slug === 'freed') {
         if (spec.sourceColumn !== 'Hybrid / FF / DAA-GP3 / 6' ||
             !spec.grade.startsWith('2016年8月 Hybrid ') || spec.drive !== 'FF' ||
             spec.code !== 'DAA-GP3' || spec.seats !== 6 || spec.fuelEconomy?.cycle !== 'JC08') {
@@ -110,6 +120,23 @@ export function validateExactSpec(spec, generation, label) {
             spec.releaseSource !== 'https://global.honda/jp/news/2025/4251120-n-one.html') {
           report('Honda N-ONE 2025 transmission or grade column differs')
         }
+      } else if (slug === 'cx-5' && spec.source === 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_201810.pdf#page=1') {
+        const columns = new Map([
+          ['20S / 2WD / 6EC-AT / 6BA-KFEP / 5', ['20S', 'FF', '6BA-KFEP', 14.6]],
+          ['25T L Package / 2WD / 6EC-AT / 5BA-KF5P / 5', ['25T L Package', 'FF', '5BA-KF5P', 12.6]],
+          ['25T L Package / 4WD / 6EC-AT / 5BA-KF5P / 5', ['25T L Package', '4WD', '5BA-KF5P', 12.2]],
+          ['XD / 2WD / 6MT / 3DA-KF2P / 5 / no i-ELOOP', ['XD', 'FF', '3DA-KF2P', 19.4]],
+          ['XD / 4WD / 6MT / 3DA-KF2P / 5 / no i-ELOOP', ['XD', '4WD', '3DA-KF2P', 18.6]],
+        ])
+        const [trim, drive, code, economy] = columns.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`2018年11月 ${trim} `) || spec.code !== code ||
+            spec.drive !== drive || spec.seats !== 5 || spec.length !== 4545 ||
+            spec.width !== 1840 || spec.height !== 1690 || spec.wheelbase !== 2700 ||
+            spec.turningRadius !== 5.5 || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            spec.releaseSource !== 'https://newsroom.mazda.com/ja/publicity/release/2018/201810/181011a.html') {
+          report('Mazda CX-5 2018 engine or transmission PDF column differs')
+        }
       } else if (slug === 'cx-5' && spec.source === 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/catalog_spec/cx-5_catalog.pdf#page=63') {
         const columns = new Map([['G / 4WD / 5AA-KMYSDP / 5', ['G', '4WD']], ['S / 2WD / 5AA-KMYSDP / 5', ['S', 'FF']], ['S / 4WD / 5AA-KMYSDP / 5', ['S', '4WD']], ['L / 2WD / no panoramic roof / 5AA-KMYSDP / 5', ['L', 'FF']], ['L / 4WD / no panoramic roof / 5AA-KMYSDP / 5', ['L', '4WD']]])
         const column = columns.get(spec.sourceColumn)
@@ -160,10 +187,23 @@ export function validateExactSpec(spec, generation, label) {
         const allowed = month === '2013年12月 ' ? [
           'G / 4WD / DBA-RU2 / 5', 'HYBRID / FF / DAA-RU3 / 5', 'HYBRID / 4WD / DAA-RU4 / 5',
         ] :
-          ['G / FF / 6BA-RV3 / 5', 'e:HEV X / 4WD / 6AA-RV6 / 5']
+          ['G / FF / 6BA-RV3 / 5', 'G / 4WD / 6BA-RV4 / 5',
+            'e:HEV X / 4WD / 6AA-RV6 / 5', 'e:HEV Z / FF / 6AA-RV5 / 5',
+            'e:HEV Z / 4WD / 6AA-RV6 / 5']
         const match = /^(.+?) \/ (FF|4WD) \/ ([A-Z0-9-]+) \/ (\d+)$/.exec(spec.sourceColumn)
+        const launch2021 = new Map([
+          ['G / FF / 6BA-RV3 / 5', [1580, 1250, 17.0, 5.3]],
+          ['G / 4WD / 6BA-RV4 / 5', [1580, 1330, 15.6, 5.3]],
+          ['e:HEV X / 4WD / 6AA-RV6 / 5', [1580, 1430, 22.0, 5.3]],
+          ['e:HEV Z / FF / 6AA-RV5 / 5', [1590, 1380, 24.8, 5.5]],
+          ['e:HEV Z / 4WD / 6AA-RV6 / 5', [1590, 1450, 22.0, 5.5]],
+        ])
+        const [height, weight, economy, turning] = month === '2021年4月 ' ? launch2021.get(spec.sourceColumn) ?? [] : []
         if (!allowed.includes(spec.sourceColumn) || !match || !spec.grade.startsWith(month + match[1] + ' ') ||
-            spec.code !== match[3] || spec.drive !== match[2] || spec.seats !== +match[4]) {
+            spec.code !== match[3] || spec.drive !== match[2] || spec.seats !== +match[4] ||
+            (month === '2021年4月 ' && (spec.height !== height || spec.weight !== weight ||
+              spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+              (spec.turningRadius !== undefined && spec.turningRadius !== turning)))) {
           report('Honda VEZEL PDF grade table column differs from selected grade')
         }
       } else if (slug === 'forester' && spec.source === 'https://www.subaru.jp/forester/specification/docs/specifications.pdf#page=1') {
@@ -307,6 +347,20 @@ export function validateExactSpec(spec, generation, label) {
                 match[2] !== '6AA-GFC28' || match[3] !== '8') ||
             spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230413-01-j') {
           report('Nissan SERENA PDF grade table or e-POWER release differs')
+        }
+      } else if (slug === 'roox' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA1/20230417/roox_specsheet.pdf#page=3') {
+        const columns = new Map([
+          ['S / 2WD / 5AA-B44A / 4', ['S', 'FF', '5AA-B44A', 1780, 950]],
+          ['Xターボ / 2WD / 4AA-B45A / 4', ['Xターボ', 'FF', '4AA-B45A', 1780, 970]],
+          ['S / 4WD / 5AA-B47A / 4', ['S', '4WD', '5AA-B47A', 1800, 1010]],
+        ])
+        const [trim, drive, code, height, weight] = columns.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`2023年6月 ${trim} `) ||
+            spec.drive !== drive || spec.code !== code || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2495 || spec.weight !== weight ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230417-01-j') {
+          report('Nissan ROOX 2023 catalog grade, drive or standard weight differs')
         }
       } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
         const old = spec.source.includes('/BA1/')
@@ -837,6 +891,16 @@ export function validateExactSpec(spec, generation, label) {
             spec.weight !== weight || spec.fuelEconomy?.cycle !== '10・15' ||
             spec.fuelEconomy.kmPerL !== economy)
           report('Honda FREED 2008 launch seat configuration differs from official table')
+      } else if (slug === 'cr-v' && spec.id === 'honda-201210-crv-20g-ff-standard') {
+        if (spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2016/webcatalog/driving/pdf/cr_v_spec.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2012/4121011-cr-v.html' ||
+            spec.sourceColumn !== '20G / FF / DBA-RM1 / 5 / standard no leather' ||
+            !spec.grade.startsWith('2012年10月 20G ') || spec.code !== 'DBA-RM1' ||
+            spec.drive !== 'FF' || spec.length !== 4535 || spec.width !== 1820 ||
+            spec.height !== 1685 || spec.wheelbase !== 2620 || spec.turningRadius !== 5.5 ||
+            spec.seats !== 5 || spec.weight !== 1460 || spec.fuelEconomy?.cycle !== 'JC08' ||
+            spec.fuelEconomy.kmPerL !== 14.4)
+          report('Honda CR-V 2012 20G column differs from archived official table')
       } else if (slug === 'cr-v' && spec.id === 'honda-201210-crv-24g-4wd') {
         if (spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2016/webcatalog/driving/pdf/cr_v_spec.pdf#page=1' ||
             spec.releaseSource !== 'https://global.honda/jp/news/2012/4121011-cr-v.html' ||

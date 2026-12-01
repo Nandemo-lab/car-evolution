@@ -5,7 +5,7 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
-import { addCandidate, candidateShareQuery, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters } from './vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
@@ -64,6 +64,10 @@ if (form) {
   const exactInitial = exactComparisonKeys(initial, verifiedRows)
   let candidateKeys = hasSharedCandidates ? selectCandidateKeys(incoming.get('candidates'), verifiedRows)
     : exactInitial.length ? exactInitial : readJourneyCandidates(verifiedRows, session()) ?? restoreCandidateList(verifiedRows, local())
+  const rejectedSharedCandidates = hasSharedCandidates && !candidateKeys.length && Boolean(incoming.get('candidates'))
+  const sharedAlignment = hasSharedCandidates && exactInitial.length
+    ? alignSharedComparisonKeys(candidateKeys, exactInitial, verifiedRows) : { keys: candidateKeys, changed: false }
+  candidateKeys = sharedAlignment.keys
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
@@ -87,10 +91,12 @@ if (form) {
   form.after(finder)
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
+  let visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
   const candidateList = finder.querySelector('[data-candidate-list]')
-  const rejectedSharedCandidates = hasSharedCandidates && !candidateKeys.length && Boolean(incoming.get('candidates'))
-  if (rejectedSharedCandidates) {
-    finder.querySelector('[data-shared-candidates-status]').textContent = '共有URLの候補に公開済みの仕様が見つかりません。候補を改めて選んでください。'
+  if (rejectedSharedCandidates || sharedAlignment.changed) {
+    finder.querySelector('[data-shared-candidates-status]').textContent = rejectedSharedCandidates && !sharedAlignment.changed
+      ? '共有URLの候補に公開済みの仕様が見つかりません。候補を改めて選んでください。'
+      : '共有URLの候補と比較中の仕様が一致しなかったため、比較中の確認済み2仕様を候補の先頭に揃えました。'
   }
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
   planning.section.addEventListener('input', event => {
@@ -156,11 +162,12 @@ if (form) {
     const filters = selectedFilters()
     const conflict = filterInputConflict(filters)
     const candidates = conflict ? [] : filterVerifiedVehicles(verifiedRows, filters)
-    const visible = candidates.slice(0, 40)
-    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${candidates.length > visible.length ? '先頭40件を表示。条件を追加してください。' : ''}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+    const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
+    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, VERIFIED_RESULT_PAGE_SIZE)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList(candidates)
   }
   filterControls.addEventListener('input', () => {
+    visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
     writeJourneyFilters(selectedFilters(), session())
     // Results computed under old conditions cannot remain beside the new
     // matching count. Keep the shortlist itself so the user can revise it.
@@ -168,6 +175,11 @@ if (form) {
     renderCandidates()
   })
   candidateResults.addEventListener('click', event => {
+    if (event.target.closest('button[data-show-more-verified]')) {
+      visibleCandidateCount += VERIFIED_RESULT_PAGE_SIZE
+      renderCandidates()
+      return
+    }
     const add = event.target.closest('button[data-verified-add]')
     if (add) {
       const before = candidateKeys.length

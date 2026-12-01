@@ -1,6 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addCandidate, candidateShareQuery, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks } from '../src/vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, verifiedResultPage } from '../src/vehicle-selection-journey.js'
+
+test('large verified searches expose every exact grade through bounded pages', () => {
+  const matches = Array.from({ length: 97 }, (_, index) => ({ key: `noah:3:grade-${index}` }))
+  assert.deepEqual([verifiedResultPage(matches).visible.length, verifiedResultPage(matches).remaining], [40, 57])
+  assert.deepEqual([verifiedResultPage(matches, 40).nextCount, verifiedResultPage(matches, 80).remaining], [80, 17])
+  assert.deepEqual([verifiedResultPage(matches, 80).nextCount, verifiedResultPage(matches, 120).remaining], [97, 0])
+  assert.equal(verifiedResultPage(matches, -1).visible.length, 40)
+})
 import { annualFuelComparison, fuelCostEligibility } from '../src/vehicle-running-cost.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 
@@ -14,6 +22,15 @@ test('candidate URL accepts only unique exact published grade keys, at most thre
   }
   assert.deepEqual(addCandidate([rows[0].key], rows[1].key, rows), [rows[0].key, rows[1].key])
   assert.deepEqual(addCandidate(rows.map(row => row.key), 'unknown', rows), rows.map(row => row.key))
+})
+
+test('a valid comparison cannot be paired with an unrelated shared shortlist', () => {
+  assert.deepEqual(alignSharedComparisonKeys([rows[2].key], [rows[0].key, rows[1].key], rows),
+    { keys: [rows[0].key, rows[1].key, rows[2].key], changed: true })
+  assert.deepEqual(alignSharedComparisonKeys([rows[1].key, rows[0].key], [rows[0].key, rows[1].key], rows),
+    { keys: [rows[1].key, rows[0].key], changed: false })
+  assert.deepEqual(alignSharedComparisonKeys([], [rows[0].key, 'forged:0:grade'], rows),
+    { keys: [], changed: false })
 })
 
 test('share URL contains only selected grades and known nonpersonal filters', () => {

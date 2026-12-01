@@ -2,7 +2,7 @@ import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure } from './site-integrity.mjs'
-import { inspectPublicImageReferences } from './image-reference-policy.mjs'
+import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(root, 'dist')
@@ -56,6 +56,13 @@ for (const url of sitemapUrls) {
 
 for (const [pathname, html] of htmlByPath) {
   failures.push(...inspectPublicImageReferences(html, pathname, imageRegistry))
+  if (!live) {
+    for (const asset of publicImageReferencePaths(html, pathname)) {
+      if (!await exists(join(dist, asset.replace(/^\//, '')))) {
+        failures.push({ type: 'image-reference-missing', page: pathname, asset })
+      }
+    }
+  }
   const expectedCanonical = `${origin}${pathname}`
   const canonicals = canonicalLinks(html)
   if (canonicals.length !== 1 || canonicals[0] !== expectedCanonical) failures.push({ type: 'canonical', page: pathname, expected: expectedCanonical, actual: canonicals })

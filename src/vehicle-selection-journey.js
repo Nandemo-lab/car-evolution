@@ -1,6 +1,7 @@
 // Only keys from the published, source-backed grade registry may enter a list.
 // Candidate keys are shareable in the URL; filter words stay in this tab.
 export const MAX_CANDIDATES = 3
+export const VERIFIED_RESULT_PAGE_SIZE = 40
 const SAVED_CANDIDATES_KEY = 'carvista.verified-candidates.v1'
 const SESSION_FILTERS_KEY = 'carvista.vehicle-filters.v1'
 const filterNames = ['vehicleQuery', 'maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors']
@@ -54,6 +55,15 @@ export function addCandidate(keys, key, rows) {
   return [...keys, key]
 }
 
+// A catalog search can match hundreds of verified grades. Keep rendering
+// bounded on phones without hiding results after the first forty.
+export function verifiedResultPage(rows, count = VERIFIED_RESULT_PAGE_SIZE) {
+  const limit = Number.isSafeInteger(count) && count > 0 ? count : VERIFIED_RESULT_PAGE_SIZE
+  const visible = rows.slice(0, limit)
+  return { visible, remaining: rows.length - visible.length,
+    nextCount: Math.min(rows.length, visible.length + VERIFIED_RESULT_PAGE_SIZE) }
+}
+
 // A saved shortlist survives a filter change, but the UI must show which
 // exact grades no longer satisfy the active conditions before comparison.
 export function shortlistFilterStatus(keys, rows, filteredRows) {
@@ -67,6 +77,16 @@ export function exactComparisonKeys(selection, rows) {
   if (!Array.isArray(selection) || selection.length !== 2) return []
   const keys = selection.map(item => `${item?.car?.slug}:${item?.index}:${item?.specId}`)
   return selectCandidateKeys(keys.join(','), rows).length === 2 ? keys : []
+}
+
+// A hand-edited shared URL can pair a valid left/right comparison with an
+// unrelated shortlist. Show the exact compared grades first so downstream
+// purchase steps and the three-car table cannot describe different cars.
+export function alignSharedComparisonKeys(keys, comparedKeys, rows) {
+  const accepted = selectCandidateKeys((keys || []).join(','), rows)
+  const exact = selectCandidateKeys((comparedKeys || []).join(','), rows)
+  if (exact.length !== 2 || exact.every(key => accepted.includes(key))) return { keys: accepted, changed: false }
+  return { keys: [...exact, ...accepted.filter(key => !exact.includes(key))].slice(0, MAX_CANDIDATES), changed: true }
 }
 
 // The comparison renderer can resolve a representative grade when a shared

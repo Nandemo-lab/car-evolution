@@ -9,6 +9,19 @@ import { visualChangeGuides } from './data/visual-change-guides.js'
 // entry point from the model catalogue. Keep this list explicit: a newly
 // drafted guide should not become public just because it was added to data.
 const featured = new Set([
+  'prius-phv-2017-four-vs-2019-five-seat-used',
+  'elgrand-e52-vip-four-vs-seven-seat-used',
+  'yaris-2020-g-15-six-mt-vs-cvt-used',
+  'esquire-2016-vs-2019-black-tailored-name',
+  'noah-80-2017-side-lift-tilt-vs-regular-x',
+  'pajero-2008-vs-2010-diesel-clean-change',
+  'elgrand-e52-2010-rider-vs-2020-autech-used',
+  'crosstrek-gu-2023-mild-vs-2024-strong-hev-cargo',
+  'crosstrek-gu-2023-fwd-vs-awd-city-winter',
+  'yaris-2020-turn-tilt-seat-type-one-two-used',
+  'pajero-2018-gr-vs-exceed-rail-lamp-options',
+  'elgrand-e52-2015-step-vs-slide-up-seat-care',
+  'pajero-fourth-short-vs-long-parking-family',
   'alphard-10-vs-20-exterior', 'harrier-10-vs-30-exterior',
   'none-jg1-vs-jg3-exterior', 'prius-10-vs-20-exterior',
   'prius-20-vs-30-exterior', 'serena-c23-vs-c24-exterior',
