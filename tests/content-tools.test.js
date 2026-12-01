@@ -725,9 +725,9 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     // This is a regression floor, not a claim that length equals quality:
     // it prevents the old 120–200 character crawler shell from returning.
     assert.ok(text.length>=800,`${pathname}: only ${text.length} static characters`)
-    const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
+    const imageWithheld = body.includes('公式カタログとの外観照合で不一致') || body.includes('公式カタログと前面意匠が異なる') || body.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止') || /制作画像[^<]{0,120}ため掲載を停止しました/.test(body) || (body.includes('照合済み制作画像はありません') && body.includes('メーカー公式発表の写真を確認'))
     const catalogFallback=exactGradeTable.has(pathname) && body.includes('照合済み制作画像はありません') && body.includes('年式とグレードを固定した公表値') && (body.match(/<th scope="row">/g)||[]).length>=10
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp)\//.test(body)) || catalogFallback,`${pathname}: no image or manufacturer fallback`)
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com)\//.test(body)) || catalogFallback,`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)

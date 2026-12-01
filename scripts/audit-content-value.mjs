@@ -25,10 +25,31 @@ const withheldImageGuides = new Set([
   '/used-car-three-year-vs-ten-year-resale.html',
   '/noah-70-2007-vs-2010-face.html',
   '/noah-70-used-check.html',
+  '/esquire-2014-vs-2017-face-premium.html',
+  '/esquire-2014-xi-seven-eight-seats.html',
 ])
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/freed-gt-2024-crosstar-slope-vs-lift-up-seat.html',
+  '/freed-gte-2024-vs-2025-camera-option-expansion.html',
+  '/freed-gt-2026-five-seat-rear-cooler-belt.html',
+  '/forester-sl-2025-vs-2026-shev-ac-outlet.html',
+  '/nbox-jf5-2023-vs-2026-custom-face-lamps.html',
+  '/move-la850-2025-l-vs-x-slide-door.html',
+  '/delica-mini-ba-2025-delimaru-google-3d-need.html',
+  '/forester-sl-2026-touring-vs-sport-turbo.html',
+  '/nbox-joy-2026-black-style-vs-2024-joy.html',
+  '/move-la850-2025-vs-2026-smart-assist-bicycle.html',
+  '/delica-d5-2019-vs-2026-sawc-snow-safety.html',
+  '/nbox-jf5-2023-vs-2026-slope-seat-height.html',
+  '/delica-mini-ba-2025-2wd-4wd-five-modes.html',
+  '/forester-sl-2026-touring-vs-touring-ex-eyesight-x.html',
+  '/delica-mini-ba-ek-space-2025-five-vs-three-modes.html',
+  '/tanto-la650-2026-daily-tool-vs-funcross-accessories.html',
+  '/tanto-la650-2022-vs-2026-smart-assist-crossroad.html',
+  '/delica-d5-2026-chamonix-vs-p-options.html',
+  '/levorg-vn-2024-vs-2026-si-drive-connect.html',
   '/hustler-toughwild-2024-spacia-gear-2024-school-run.html',
   '/serena-c28-2026-black-epower-2wd-e4orce-snow.html',
   '/corollacross-2026-z-adventure-ff-efour-winter.html',
@@ -119,7 +140,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました')), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}ため掲載を停止しました/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {

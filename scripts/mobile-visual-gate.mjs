@@ -272,6 +272,16 @@ try {
           await page.locator('.vehicle-filter-controls select[name="seats"]').inputValue() === '7'
         await page.locator('[data-compare-shortlist]').click()
         const compared = await page.locator('#custom-compare-result table').count() === 1
+        // A changed filter cannot leave an old comparison beside a new match
+        // count. Keep exact saved keys, and allow comparison again on reset.
+        const seatFilter = page.locator('.vehicle-filter-controls select[name="seats"]')
+        await seatFilter.selectOption('4')
+        const staleComparisonCleared = await page.locator('#custom-compare-result table').count() === 0 &&
+          await page.locator('[data-compare-shortlist]').isDisabled() &&
+          (await page.locator('[data-candidate-list] [role="status"]').innerText()).includes('0/2台') &&
+          await page.locator('[data-candidate-list] li').count() === 2
+        await seatFilter.selectOption('7')
+        const restoredFilterComparison = await page.locator('[data-compare-shortlist]').isEnabled()
         // Same model and generation with two distinct official WLTC grades.
         await page.locator('[name="leftCar"]').selectOption('noah')
         await page.locator('[name="leftGeneration"]').selectOption('3')
@@ -333,11 +343,12 @@ try {
         await page.goto(base + finalRoute, { waitUntil: 'networkidle' })
         const finalCandidates = await page.locator('[data-candidate-list] li').count() === 2
         return { passed: candidateCount === 2 && restored && parkingSelected && checklistSelected && compared &&
+          staleComparisonCleared && restoredFilterComparison &&
           fuel.includes('約93,913円/年') && fuel.includes('約98,182円/年') &&
           ownership.includes('3年') && ownership.includes('10年') && ownership.includes('借入利息') && savedKeys === 2 && sharedNoInputs &&
           fuelToOwnership && ownershipToFuel && exactArticlePair && parkingInherited && candidatesRetained && exactChecklist && budgetInherited && finalCandidates &&
           termComparison.includes('3年') && termComparison.includes('10年'),
-          candidateCount, restored, parkingSelected, checklistSelected, compared, fuel,
+          candidateCount, restored, parkingSelected, checklistSelected, compared, staleComparisonCleared, restoredFilterComparison, fuel,
           ownership: ownership.slice(0, 180), savedKeys, sharedNoInputs, fuelToOwnership, ownershipToFuel, exactArticlePair, parkingInherited,
           candidatesRetained, exactChecklist, budgetInherited, finalCandidates,
           termComparison: termComparison.slice(0, 180) }

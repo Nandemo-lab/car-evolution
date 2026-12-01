@@ -3,6 +3,7 @@ import { comparisonEditorial } from './comparison-editorial.js'
 import { comparisonToolsHtml } from './comparison-tools.js'
 import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './facelift-detail-tools.js'
 import { withFaceliftEnhancement } from './facelift-enhancements.js'
+import { withPhase13GenerationDecision } from './phase13-generation-enrichment.js'
 const card = (car, index, cue, compact = false) => `<article class="lc-car" id="${car.id}"><div class="lc-car-visual">${car.presentation ? `<div class="lc-image-stage" style="--car-scale:${car.presentation.scale};--car-x:${car.presentation.x}%;--car-y:${car.presentation.y}%">` : ''}${car.image ? `<img src="${car.image}" alt="${car.alt}" ${index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />` : '<div class="generation-guide-image-hold"><strong>画像照合中</strong><span>公式資料で外観を確認</span></div>'}${car.presentation ? '</div>' : ''}</div><div class="lc-car-copy"><small>${car.label}</small><h3>${car.name}</h3>${car.imageLabels?.length ? `<div class="lc-image-labels" aria-label="画像で確認する部位">${car.imageLabels.map(label => `<span>${label}</span>`).join('')}</div>` : ''}${compact ? '<details class="lc-car-details"><summary>仕様と見分け方</summary>' : ''}<p>${car.text}</p>${cue ? `<aside class="lc-image-cue" aria-label="${car.short}の画像で見る場所"><b>画像で見る場所</b><strong>${cue.title}</strong><span>${cue.text}</span></aside>` : ''}${compact ? '</details>' : ''}</div></article>`
 const imageViewToggle = (target) => `<div class="comparison-view-toggle" role="group" aria-label="比較画像の表示方法"><button type="button" data-comparison-view="pair" aria-pressed="true">横並び</button><button type="button" data-comparison-view="single" aria-pressed="false">1台ずつ</button></div><p class="comparison-view-hint" aria-live="polite">2台を同時に見比べます</p>`
 const blocks = (items) => items.map((item) => `<article><h3>${item.title}</h3><p>${item.text}</p></article>`).join('')
@@ -32,7 +33,7 @@ const visualFirstHtml = (data, editorial) => `
   <a class="comparison-more" href="${data.historyHref}">${data.historyLabel || `${data.vehicle}の歴代ページへ戻る`}</a><footer class="comparison-trust"><nav><a href="/#all-cars">車種一覧</a><a href="/#comparison-links-title">比較ガイド</a><a href="/about.html">運営情報</a><a href="/editorial-policy.html">制作方針</a><a href="/privacy.html">プライバシー</a><a href="/contact.html">お問い合わせ</a></nav></footer>`
 
 export function generationComparisonHtml(data) {
-  data = withFaceliftEnhancement(data)
+  data = withPhase13GenerationDecision(withFaceliftEnhancement(data))
   const editorial = comparisonEditorial[`${data.vehicle}:${data.intent}`]
   if (data.visualFirst) return visualFirstHtml(data, editorial)
   return `

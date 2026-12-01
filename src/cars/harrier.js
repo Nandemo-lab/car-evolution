@@ -12,7 +12,7 @@ const generations = [
   },
   {
     numeral: 'II', era: '2代目', title: '30系', code: 'MCU35W',
-    comparisonCodes: ['ACU30W', 'ACU35W', 'GSU30W', 'GSU35W', 'MHU38W', 'MCU30W', 'MCU31W', 'MCU36W'],
+    comparisonCodes: ['ACU30W', 'ACU35W', 'GSU30W', 'GSU31W', 'GSU35W', 'GSU36W', 'MHU38W', 'MCU30W', 'MCU31W', 'MCU36W'],
     startYear: '2003', yearRange: '2003–2013', period: '2003年2月〜2013年7月',
     image: '/images/cars/harrier/gen2-2003-mcu35w.png',
     annotations: [

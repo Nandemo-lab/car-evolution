@@ -2,6 +2,15 @@
 
 CarVistaの画像は装飾ではなく、世代差を判断するための閲覧体験である。新規制作・差し替え・TOP掲載のたび、以下を順番どおりに完了する。どれか一つでも未達なら公開しない。
 
+## 不一致画像の再制作優先順位（2026年12月1日）
+
+既存357画像のうち不一致66件は公開参照を止めたまま保全する。下記は検索意図と停止後のページ主要価値による制作順で、公式資料に基づく仕様確定と実見再照合が終わるまで再掲載しない。既存42枚の画像制作カードは変更しない。
+
+1. **世代・前後期の識別が主目的のページ**：`/images/cars/esquire/gen1-2014.webp`（2014年と2017年の顔が逆転）、`/images/cars/n-box/gen3-2026.webp`（2026年改良車の前面）、`/images/cars/prius/home-card-v3.png`（5代目の灯体）。それぞれ2014/2017、2023/2026、50/60系の比較導線があり、公式写真へのリンクと条件表で先に代替する。
+2. **車種選択の入口で露出が大きかった画像**：`/images/top-cards/stepwgn.webp`、`/images/top-cards/vezel.webp`、`/images/top-cards/delica-mini.webp`、`/images/top-cards/solio.webp`。現行車の誤認を避けるため画像なしのカードを維持し、車種名・年式・公式仕様の案内を使う。
+3. **歴代セットを成立させる画像**：`/images/cars/voxy/gen1-2001.png`、`/images/cars/noah/gen2-2007.webp`、`/images/cars/serena/gen1-1991.png`、`/images/cars/stepwgn/gen5-2015.png`。単品の外観だけでなく同条件の世代並列とグレード固定を優先する。
+4. **SNS合成素材**：`/images/og/alphard-generations.png`、`/images/og/voxy-generations.png`、`/images/og/n-box-spacia.webp`、`/images/og/voxy-noah-esquire.png`。誤った世代・同時期の説明を含むため再使用しない。新規画像がなくても記事本文の条件比較は継続する。
+
 ## 監査済みMaster Asset基準（2026年8月）
 
 既存Master Asset 112点について全件の車両考証・画像品質監査を実施し、その後に個別監査を通過した4点を追加した。現在の監査済みMaster Assetは116点とする。

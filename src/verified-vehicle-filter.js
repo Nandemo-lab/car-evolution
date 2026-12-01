@@ -64,6 +64,15 @@ export function filterVerifiedVehicles(rows, filters = {}) {
   })
 }
 
+export function filterInputConflict(filters = {}) {
+  const min = Number(filters.yearMin)
+  const max = Number(filters.yearMax)
+  if (filters.yearMin && filters.yearMax && Number.isFinite(min) && Number.isFinite(max) && min > max) {
+    return '発売年の下限が上限より後になっています。年式の範囲を見直してください。'
+  }
+  return null
+}
+
 // A shortlist is a comparison of exact catalog rows, never model-wide
 // estimates. Keep unknown values visible and do not rank mixed test cycles.
 export function candidateComparisonFacts(keys, rows) {

@@ -79,6 +79,7 @@ export const vehicleCostGuides = [
     decision: '支払総額の差を燃費で回収する式は、この公表値同士では分母がゼロになります。「何年で元が取れる」と表示しないことが正確です。同じ年式・駆動方式でもタイヤや仕様変更で公表値が変わる可能性があるため、見積もり対象車の諸元を再確認します。',
     purchaseTest: '仮定のプリウスZの支払総額がGより30万円高く、どちらも2023年FF・WLTC 28.6km/Lなら、年間10000km・170円/Lの燃料費試算は両方約59441円です。距離を増やしても公表燃料費の差はゼロで回収年数は定義できません。30万円を払う理由となる装備を年次別装備表と実車で確認します。',
     used: '中古車はMXWH60の型式だけではZとGを区別できません。グレードの装備表、車検証、保証、整備記録と個体写真を合わせ、納車前の用品やタイヤを見積書に反映します。',
+    additionalContext: { title: '同じZでもE-Fourを選ぶなら別計算', text: '2023年1月Z・通常ハイブリッドのFFは1420kg・WLTC 28.6km/L、E-Fourは1480kg・26.7km/L。ともに4600×1780×1430mm、旋回半径5.4mです。このページのZとGの燃料費差ゼロはFF同士の条件です。雪道でE-Fourを選ぶなら別の燃費と車両総額を使い、冬タイヤ、除雪、保証を区別します。4WDの名称を制動距離の保証とせず、外部充電するPHEVとも混同しません。', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202301/10147105/', link: '/prius-60-2023-z-ff-efour-fuel-winter.html' },
     related: '/prius-60-hev-vs-phev-choice.html', relatedLabel: 'HEVとPHEVは別の費用条件',
   },
   {

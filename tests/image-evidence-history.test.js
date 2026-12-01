@@ -16,12 +16,13 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 131)
+  assert.equal(result.statuses.PARTIAL, 162)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
-  assert.equal(result.statuses.UNVERIFIED, 43)
-  assert.equal(result.statuses.MISMATCH, 55)
-  assert.equal(result.statuses.HOLD, 85)
+  assert.equal(result.statuses.UNVERIFIED, 10)
+  assert.equal(result.statuses.MISMATCH, 66)
+  assert.equal(result.statuses.HOLD, 76)
+  assert.equal(Object.values(result.statuses).reduce((total, count) => total + count, 0), 357)
   for (const path of ['/images/cars/spacia/gen3-2023.webp', '/images/cars/spacia/compare-standard-v1.png', '/images/cars/spacia/hero-mk94s-3q.webp', '/images/cars/n-box/gen2-2017.webp', '/images/cars/n-box/gen3-2023.webp', '/images/cars/alphard/30-pre-facelift-v1.png', '/images/cars/alphard/30-post-facelift-v1.png', '/images/cars/noah/gen3-2014.webp']) {
     assert.ok(inputs().registry.some(row => row[0] === path && row[3] === 'PARTIAL'), path)
   }
@@ -58,6 +59,9 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.equal(history.filter(row => row[7] === '22b9175e' && row[2] === 'PARTIAL').length, 10)
   assert.equal(history.filter(row => row[7] === '26988a0f' && row[2] === 'PARTIAL').length, 1)
   assert.equal(history.filter(row => row[7] === '26988a0f' && row[2] === 'MISMATCH').length, 5)
+  const phase13Commits = new Set(['61bc7de', 'e844997', 'ad343b9', '333f1d6'])
+  assert.equal(history.filter(row => phase13Commits.has(row[7]) && row[2] !== row[1]).length, 42)
+  assert.equal(history.filter(row => phase13Commits.has(row[7]) && row[2] === 'VERIFIED').length, 0)
 })
 
 test('newly registered artwork needs an explicit transition before promotion', () => {
@@ -89,6 +93,9 @@ test('mismatched artwork cannot be used by a published data module or article', 
     'mismatched image referenced in src/test.js: /images/cars/noah/top-card-front-right-v2.png',
   ])
   assert.deepEqual(auditMismatchSourceReferences(registry, [['vite.config.js', "image: '/images/og/voxy-noah.webp'"]]), [], 'another image basename suffix must not be mistaken for the mismatched TOP asset')
+  assert.deepEqual(auditMismatchSourceReferences(registry, [['src/gallery.css', 'background-image: url(/images/og/n-box-spacia.webp)']]), [
+    'mismatched image referenced in src/gallery.css: /images/og/n-box-spacia.webp',
+  ])
 })
 
 test('human review rows retain an individual source, visible cue and unresolved scope', () => {

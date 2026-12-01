@@ -29,7 +29,7 @@ function sourceFiles(path, prefix = '') {
   return readdirSync(path, { withFileTypes: true }).flatMap(entry => {
     const relative = `${prefix}${entry.name}`
     if (entry.isDirectory()) return sourceFiles(resolve(path, entry.name), `${relative}/`)
-    return /\.(?:js|jsx|ts|tsx)$/.test(entry.name)
+    return /\.(?:js|jsx|ts|tsx|css|html)$/.test(entry.name)
       ? [[relative, readFileSync(resolve(path, entry.name), 'utf8')]] : []
   })
 }
@@ -110,6 +110,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   result.errors.push(...auditMismatchSourceReferences(registry, [
     ['vite.config.js', readFileSync(resolve(root, 'vite.config.js'), 'utf8')],
     ...sourceFiles(resolve(root, 'src'), 'src/'),
+    ...sourceFiles(resolve(root, 'production'), 'production/'),
     ...readdirSync(root).filter(name => name.endsWith('.html')).map(name => [name, readFileSync(resolve(root, name), 'utf8')]),
     ...readdirSync(resolve(root, 'cars')).filter(name => name.endsWith('.html')).map(name => [`cars/${name}`, readFileSync(resolve(root, 'cars', name), 'utf8')]),
   ]))

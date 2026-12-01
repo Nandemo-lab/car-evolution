@@ -44,6 +44,15 @@ export function addCandidate(keys, key, rows) {
   return [...keys, key]
 }
 
+// A saved shortlist survives a filter change, but the UI must show which
+// exact grades no longer satisfy the active conditions before comparison.
+export function shortlistFilterStatus(keys, rows, filteredRows) {
+  const accepted = selectCandidateKeys((keys || []).join(','), rows)
+  const matching = new Set(filteredRows.map(row => row.key))
+  return { total: accepted.length, matching: accepted.filter(key => matching.has(key)).length,
+    outside: accepted.filter(key => !matching.has(key)) }
+}
+
 export function exactComparisonKeys(selection, rows) {
   if (!Array.isArray(selection) || selection.length !== 2) return []
   const keys = selection.map(item => `${item?.car?.slug}:${item?.index}:${item?.specId}`)
@@ -57,10 +66,17 @@ export function routeCandidatesForSpec(key, keys, rows) {
 }
 
 export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {
-  const values = new URLSearchParams(comparison)
+  // A caller may hand us a URL with unrelated purchase inputs. Start with an
+  // empty query and copy only the exact grade comparison coordinates.
+  const source = new URLSearchParams(comparison)
+  const values = new URLSearchParams()
+  for (const name of ['left', 'right', 'leftGrade', 'rightGrade']) {
+    const value = source.get(name)
+    if (value && value.length <= 90) values.set(name, value)
+  }
   const accepted = selectCandidateKeys(keys.join(','), rows)
   if (accepted.length) values.set('candidates', accepted.join(','))
-  for (const [name, value] of Object.entries(filters)) {
+  for (const [name, value] of Object.entries(cleanJourneyFilters(filters))) {
     if (!['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors'].includes(name)) continue
     if (value === true) values.set(name, '1')
     else if (value !== false && value != null && String(value).trim()) values.set(name, String(value).trim())

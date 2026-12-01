@@ -16,22 +16,8 @@
 // other vehicle here, ESQUIRE is discontinued, so it is NOT an
 // ongoing/current model; do not relabel this "current" later.
 //
-// Annotation x/y coordinates were measured directly against this
-// vehicle's actual (user-supplied) photo.
-//
-// gen1-2014 image (2026-08-01): the supplied source photo had zero
-// margin top and bottom -- the roofline touched row 0 and the front
-// tire/bumper touched the last row, both genuinely cropped (confirmed
-// by cropping and viewing the top/bottom strips directly, not just
-// eyeballing the full frame), unlike every other vehicle's photo on
-// the site. There's no more of the original photo to recover past that
-// crop, so fixed it non-destructively: scaled the whole image down 14%
-// (uniform, no distortion) and centered it on the same 1408x668 canvas,
-// padded with the photo's own background color (sampled from its own
-// clean top corners) with a ~36px feathered alpha edge so the resized
-// photo blends into the pad instead of showing a hard rectangle seam.
-// Car pixels themselves are unchanged, just smaller within the frame
-// with real breathing room on every side now.
+// The old 2014 artwork depicts the 2017 front fascia. Keep its binary
+// in the approved inventory, but do not show it as the launch model.
 const generations = [
   {
     numeral: 'I',
@@ -41,11 +27,8 @@ const generations = [
     startYear: '2014',
     yearRange: '2014–2021',
     period: '2014年〜2021年',
-    image: '/images/cars/esquire/gen1-2014.webp',
-    annotations: [
-      { x: 22, y: 48, label: '中世の盾を模した<wbr>大型メッキグリル', dir: 'bottom', labelX: 22 },
-      { x: 58, y: 15, label: 'メッキを纏った上質な<wbr>フロントフェイス', dir: 'top', labelX: 60 },
-    ],
+    image: null,
+    annotations: [],
     // 2017年7月3日改良: グリル幅を拡大しコンセプトモチーフ（中世
     // ヨーロッパの従騎士の盾）をより具現化。ヘッドライトユニットを
     // 縮小し、メッキ装飾をヘッドライト下からグリル横まで拡大。
@@ -115,7 +98,7 @@ export default {
     items: [
       {
         title: '80系・2014年発売時',
-        description: 'バンパー下部まで伸びる縦基調グリルとメッキ加飾が発売時からの特徴です。2017年改良後も同じ80系なので、型式だけでは改良前後を確定できません。',
+        description: '2014年発売時はアンダーグリルまで続くT字構えの縦桟と、大きな灯体が特徴。2017年はグリル幅を拡大し、中央を太くしためっきバーと薄型LEDランプに変更しました。型式だけで前後期を確定できません。',
         meta: 'ZRR80G / ZRR85G / ZWR80G・2014年10月発売',
       },
     ],
@@ -123,17 +106,19 @@ export default {
   evolutionNotes: [
     {
       title: '2017年7月：薄型LEDランプとグリル意匠を変更',
-      text: 'トヨタ公式発表ではBi-Beam LEDヘッドランプ、面発光LEDクリアランスランプ、フロントグリルとリヤコンビネーションランプの意匠変更が示されています。外観写真はランプとグリルを一組で確認します。',
-      meta: '同時にGi “Premium Package”を新設定。専用内装を全車共通の改良差として扱いません。',
+      text: 'トヨタ公式発表ではBi-Beam LEDヘッドランプ、面発光LEDクリアランスランプ、横幅を広げ中央を太くしためっきグリル、縦基調を加えたバックドアガーニッシュを明示。中古写真では前面だけでなく後面と内装を揃え、交換部品も確認します。',
+      meta: '新設定のGi “Premium Package”は専用表皮・LEDコーナーリングランプ・自動防眩ミラー。全車共通の改良装備にはしません。',
     },
     {
       title: '中古車確認：兄弟車・グレード・パワートレーンを分ける',
-      text: 'VOXY／NOAHと基本構成を共有しますが、ESQUIREは専用の縦基調グリルとメッキ表現を持ちます。写真で絞った後、正式グレード、初度登録、型式、ガソリン／ハイブリッドを車両情報で照合します。',
-      meta: '初度登録時期だけで2017年改良前後を断定せず、現車仕様を販売店へ確認します。',
+      text: '2014年発売時の2.0LガソリンXi・2WDは7人と8人を設定し、7人車の2列目キャプテンシートは最大810mmスライド。ハイブリッドXiは7人設定です。写真で絞った後、車検証の定員・型式と2列目中央席、3列目格納操作を現車で確かめます。',
+      meta: '2014年のハイブリッド23.8km/Lとガソリン16.0km/LはJC08モードの発売資料値。後年のWLTC値や実燃費と混ぜません。',
     },
   ],
   guides: [
     { href: '/compare-voxy-noah-esquire.html', label: 'VOXY・NOAH・ESQUIREの違い', description: '兄弟車の位置づけとフロントマスクを、世代条件を明示して比較する。', image: '/images/cars/esquire/compare-standard-v1.png' },
+    { href: '/esquire-2014-vs-2017-face-premium.html', label: '2014年と2017年改良の顔', description: '発売時の前面と改良後のランプ・グリル、Gi Premium Packageの装備を分ける。' },
+    { href: '/esquire-2014-xi-seven-eight-seats.html', label: 'Xiの7人と8人を選ぶ', description: '2014年ガソリンXi・2WDの2列目と荷室、当時の価格差を同条件で確認。' },
     { href: '/noah-80-zenki-kouki.html', label: '同時期のノア80系前期・後期', description: '2017年7月の改良で兄弟車のランプとグリルがどう変わったかを見る。' },
   ],
   // Drives <title>/description/canonical/OGP/Twitter -- see the
