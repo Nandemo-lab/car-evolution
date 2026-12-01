@@ -1,0 +1,130 @@
+/* The reference-led TOP is isolated from shared vehicle and guide styles. */
+#home.home-refresh { max-width: none; overflow: clip; color: #f5f5f3; background: #101112; }
+.home-refresh a { color: inherit; }
+.home-refresh .home-hero { display: block; min-height: 0; height: clamp(500px, 55.7vw, 620px); padding: 0; background: #101112; overflow: hidden; }
+.home-refresh .home-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 51%; transform: translateX(7%); mask-image: linear-gradient(90deg,transparent 0%,#000 11%); }
+.home-refresh .home-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,6,7,.43) 0%, transparent 53%); pointer-events: none; }
+.home-refresh .home-hero-inner { position: relative; z-index: 1; width: min(100% - 120px, 1200px); height: 100%; margin: auto; }
+.home-refresh .home-topbar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.home-refresh .home-logo { font: 600 clamp(27px, 3vw, 38px)/1 'Inter', 'Noto Sans JP', sans-serif; letter-spacing: -.045em; text-decoration: none; }
+.home-refresh .home-menu-toggle { display: grid; align-content: center; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; color: #f5f5f3; cursor: pointer; }
+.home-refresh .home-menu-toggle span { display: block; width: 27px; height: 2px; background: currentColor; }
+.home-refresh .home-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.home-refresh .home-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.home-refresh .home-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.home-refresh .home-menu[hidden] { display: none; }
+.home-refresh .home-menu { position: absolute; z-index: 8; top: 72px; right: 0; display: grid; min-width: 230px; padding: 8px; border: 1px solid #53565a; border-radius: 8px; background: #17191a; box-shadow: 0 12px 32px #0009; }
+.home-refresh .home-menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; text-decoration: none; font-size: 14px; }
+.home-refresh .home-menu a:hover, .home-refresh .home-menu a:focus-visible { background: #303235; }
+.home-refresh .home-hero-copy { max-width: 600px; margin-top: clamp(80px, 7vw, 122px); text-align: left; text-shadow: 0 1px 8px #0005; }
+.home-refresh .home-hero-title { font-family: 'Noto Sans JP', sans-serif; font-size: clamp(42px, 6vw, 64px); font-weight: 500; line-height: 1.34; letter-spacing: -.035em; white-space: nowrap; }
+.home-refresh .home-hero-desc { margin-top: 23px; max-width: none; color: #f1f1ef; font-size: clamp(16px, 1.6vw, 21px); font-weight: 400; line-height: 1.6; letter-spacing: 0; opacity: 1; }
+.home-refresh .home-dark-content { background: #101112; }
+.home-refresh .home-discovery, .home-refresh .home-evolution { width: min(100% - 120px, 1200px); margin-inline: auto; }
+.home-refresh .home-discovery { position: relative; z-index: 2; margin-top: -16px; }
+.home-refresh .home-search-form { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.home-refresh .home-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home-refresh .home-search-row { display: flex; align-items: center; gap: 16px; width: 100%; height: 72px; padding: 5px 6px 5px 24px; border-radius: 14px; background: #f5f5f3; }
+.home-refresh .home-search-icon { flex: none; width: 27px; height: 27px; fill: none; stroke: #202224; stroke-width: 2; stroke-linecap: round; }
+.home-refresh .home-search-form input { flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; border-radius: 0; background: transparent; color: #17191a; font: 400 18px/1.4 'Noto Sans JP', sans-serif; }
+.home-refresh .home-search-form input::placeholder { color: #686b6e; opacity: 1; }
+.home-refresh .home-search-form input::-webkit-search-cancel-button { cursor: pointer; }
+.home-refresh .home-search-form button { flex: none; min-width: 120px; height: 60px; min-height: 0; padding: 0 22px; border: 0; border-radius: 10px; background: #202224; color: white; font: 600 20px/1 'Noto Sans JP', sans-serif; cursor: pointer; box-shadow: none; }
+.home-refresh .home-search-form button:active { background: #35383a; transform: none; }
+.home-refresh .home-search-form:focus-within .home-search-row { outline: 2px solid #c9ac73; outline-offset: 2px; }
+.home-refresh .home-search-form :focus-visible { outline: 2px solid #c9ac73; outline-offset: 2px; }
+.home-refresh #model-results:not(:empty) { margin-top: 8px; padding: 8px 12px; border: 1px solid #555; border-radius: 8px; background: #17191a; }
+.home-refresh #model-results p { margin: 4px 0 8px; color: #c5c5c5; }
+.home-refresh #model-results li a { border-radius: 4px; }
+.home-refresh .home-shortcuts { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+.home-refresh .home-shortcuts a { display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 70px; font-size: 18px; font-weight: 600; text-decoration: none; }
+.home-refresh .home-shortcuts a + a { border-left: 1px solid #414345; }
+.home-refresh .home-shortcuts svg { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.home-refresh .home-shortcuts b { font: 300 30px/1 'Inter', sans-serif; margin-left: 3px; }
+.home-refresh .home-shortcuts a:hover, .home-refresh .home-shortcuts a:focus-visible { color: #e5cfaa; }
+.home-refresh .home-evolution { padding: 25px 0 25px; border-top: 1px solid #333638; background: radial-gradient(ellipse 72% 58% at 50% 55%, #1c1e20 0%, #101112 100%); }
+.home-refresh .home-evolution-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.home-refresh .home-evolution-heading h2, .home-refresh .all-cars-heading { margin: 0; font: 600 clamp(25px, 3vw, 36px)/1.35 'Noto Sans JP', sans-serif; letter-spacing: -.035em; }
+.home-refresh .home-evolution-heading h2::before, .home-refresh .all-cars-heading::before { content: ''; display: inline-block; width: 4px; height: .72em; margin-right: 13px; background: #c9ac73; transform: skew(-18deg); vertical-align: -.03em; }
+.home-refresh .home-evolution-heading > a { flex: none; display: inline-flex; align-items: baseline; gap: 6px; color: #c5c5c5; font: 400 16px/1 'Inter', sans-serif; text-decoration: none; }
+.home-refresh .home-evolution-heading > a strong { color: #f5f5f3; font-weight: 600; }
+.home-refresh .home-evolution-heading > a span { margin-left: 6px; font-size: 27px; font-weight: 300; }
+.home-refresh .home-evolution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.home-refresh .home-evolution-era { min-width: 0; text-align: center; }
+.home-refresh .home-evolution-photo { aspect-ratio: 1.43; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 84%, transparent); mask-composite: intersect; }
+.home-refresh .home-evolution-era img { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; mix-blend-mode: lighten; mask-image: radial-gradient(ellipse 78% 72% at 50% 56%,#000 55%,transparent 100%); }
+.home-refresh .home-evolution-era--70 img { transform: scale(1.13); filter: brightness(1.48) contrast(1.1); }
+.home-refresh .home-evolution-era--80 img { transform: scale(1.29); filter: brightness(1.55) contrast(1.1); }
+.home-refresh .home-evolution-era--90 img { transform: scale(1.45); filter: brightness(1.5) contrast(1.1); }
+.home-refresh .home-evolution-era span { display: block; color: #d8d8d8; font: 400 17px/1.15 'Inter', sans-serif; }
+.home-refresh .home-evolution-era strong { display: block; margin-top: 2px; color: #f5f5f3; font: 700 26px/1.1 'Noto Sans JP', sans-serif; }
+.home-refresh .home-evolution-link { display: table; margin: 16px auto 0; padding-bottom: 5px; border-bottom: 1px solid #a99265; font-size: 17px; text-decoration: none; }
+.home-refresh .home-evolution-link span { margin-left: 8px; font-size: 24px; font-weight: 300; line-height: .5; }
+.home-refresh .all-cars { max-width: 1200px; margin: 0 auto; padding: 24px 40px 52px; }
+.home-refresh .all-cars-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.home-refresh .all-cars-count { flex: none; margin: 0; color: #b8b8b8; font: 500 16px/1.3 'Noto Sans JP', sans-serif; letter-spacing: 0; opacity: 1; }
+.home-refresh .home-year-disclosure { display: none; width: min(100% - 120px, 1200px); margin: 12px auto 0; scroll-margin-top: 20px; }
+.home-refresh .home-year-disclosure[open] { display: block; }
+.home-refresh .home-year-disclosure > summary { min-height: 44px; cursor: pointer; font-weight: 600; }
+.home-refresh .home-year-disclosure .year-finder { margin: 0 0 36px; }
+.home-refresh .model-directory-wrap { margin-top: 18px; }
+.home-refresh .maker-filter { scroll-margin-top: 70px; margin-bottom: 21px; padding: 0 0 11px; border-bottom: 0; }
+.home-refresh .maker-filter > span { color: #bfc0bf; }
+.home-refresh .maker-filter > div { display: flex; flex-wrap: nowrap; gap: 19px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #777 transparent; -webkit-overflow-scrolling: touch; }
+.home-refresh .maker-filter button { flex: none; min-height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: #c2c3c2; font-size: 12px; }
+.home-refresh .maker-filter button[aria-pressed="true"] { border-color: #c9ac73; background: transparent; color: #f5f5f3; }
+.home-refresh .maker-filter > p { color: #aeb0b0; }
+.home-refresh .mini-card-text-visual { color: #c3c5c5; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: .04em; }
+.home-refresh .mini-card-photo img { transform: scale(var(--top-card-scale,1)); }
+.home-refresh :is(a,button,input,summary):focus-visible { outline: 2px solid #c9ac73; outline-offset: 3px; }
+/* The fixed navigation is injected after #home; keep this override exclusive to TOP. */
+@media (max-width: 699px) {
+  body:has(#home.home-refresh) .mobile-site-logo { font: 600 27px/1 'Inter', 'Noto Sans JP', sans-serif; letter-spacing: -.045em; text-transform: none; }
+}
+.home-refresh :is(#model-finder,#year-finder,#maker-filter,#home-evolution,#all-cars) { scroll-margin-top: 64px; }
+@media (max-width: 699px) {
+  .home-refresh .home-hero { height: 260px; }
+  .home-refresh .home-hero-image { height: 260px; object-position: 20% 46%; transform: translateX(10%); mask-image: linear-gradient(90deg,transparent 0%,#000 24%),linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%); mask-composite: intersect; }
+  .home-refresh .home-hero::after { background: linear-gradient(90deg,rgba(3,6,7,.8) 0%,rgba(3,6,7,.58) 46%,transparent 78%); }
+  .home-refresh .home-hero-inner { width: calc(100% - 44px); }
+  .home-refresh .home-topbar { height: 62px; }
+  .home-refresh .home-logo { font-size: 27px; }
+  .home-refresh .home-menu { top: 57px; }
+  .home-refresh .home-hero-copy { position: absolute; left: 0; top: 82px; max-width: none; margin: 0; text-align: left; text-shadow: 0 2px 8px #000; }
+  .home-refresh .home-hero-title { font-size: clamp(25px, 6.9vw, 27px); line-height: 1.39; font-weight: 500; letter-spacing: -.035em; }
+  .home-refresh .home-hero-desc { position: absolute; top: 150px; left: 0; width: max-content; margin: 0; font-size: 13px; line-height: 1.5; font-weight: 400; white-space: nowrap; }
+  .home-refresh .home-discovery, .home-refresh .home-evolution { width: calc(100% - 44px); }
+  .home-refresh .home-year-disclosure { width: calc(100% - 44px); }
+  .home-refresh .home-discovery { margin-top: 4px; }
+  .home-refresh .home-search-row { height: 54px; padding: 4px 4px 4px 13px; gap: 9px; border-radius: 9px; }
+  .home-refresh .home-search-icon { width: 21px; height: 21px; }
+  .home-refresh .home-search-form input { height: 44px; min-height: 0; font-size: 16px; }
+  .home-refresh .home-search-form button { min-width: 68px; height: 46px; padding: 0 12px; border-radius: 6px; font-size: 16px; }
+  .home-refresh .home-shortcuts { margin-top: 10px; }
+  .home-refresh .home-shortcuts a { min-height: 54px; gap: 7px; font-size: 13px; white-space: nowrap; }
+  .home-refresh .home-shortcuts svg { width: 22px; height: 22px; }
+  .home-refresh .home-shortcuts b { margin-left: 0; font-size: 24px; }
+  .home-refresh .home-evolution { padding: 17px 0 17px; }
+  .home-refresh .home-evolution-heading h2 { font-size: 19px; }
+  .home-refresh .home-evolution-heading h2::before, .home-refresh .all-cars-heading::before { width: 3px; margin-right: 9px; }
+  .home-refresh .home-evolution-heading > a { font-size: 11px; gap: 3px; }
+  .home-refresh .home-evolution-heading > a span { margin-left: 2px; font-size: 20px; }
+  .home-refresh .home-evolution-grid { gap: 5px; margin-top: 14px; }
+  .home-refresh .home-evolution-photo { aspect-ratio: 1.34; }
+  .home-refresh .home-evolution-era span { font-size: 12px; }
+  .home-refresh .home-evolution-era strong { font-size: 18px; }
+  .home-refresh .home-evolution-link { margin-top: 12px; padding-bottom: 4px; font-size: 14px; }
+  .home-refresh .all-cars { padding: 17px 22px 40px; }
+  .home-refresh .all-cars-header { margin-bottom: 18px; }
+  .home-refresh .all-cars-heading { font-size: 22px; }
+  .home-refresh .all-cars-count { font-size: 12px; }
+  .home-refresh .maker-filter > div { gap: 17px; margin-right: -22px; padding-right: 22px; }
+}
+@media (max-width: 359px) {
+  .home-refresh .home-hero-inner, .home-refresh .home-discovery, .home-refresh .home-evolution { width: calc(100% - 40px); }
+  .home-refresh .home-shortcuts a { font-size: 12px; gap: 4px; }
+  .home-refresh .home-shortcuts svg { width: 19px; height: 19px; }
+  .home-refresh .home-evolution-heading h2 { font-size: 17px; }
+  .home-refresh .home-evolution-heading > a { font-size: 10px; }
+  .home-refresh .home-evolution-era strong { font-size: 16px; }
+}

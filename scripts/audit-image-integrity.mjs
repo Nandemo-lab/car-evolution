@@ -4,7 +4,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const assetPattern = /\.(?:png|webp|jpe?g|svg|ico)$/i
+const assetPattern = /\.(?:png|webp|avif|jpe?g|svg|ico)$/i
 
 async function imagePaths(directory) {
   const paths = []
@@ -18,14 +18,36 @@ async function imagePaths(directory) {
 
 export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   const entries = new Map([...manifest.matchAll(/^([a-f0-9]{64})  public\/(.+)$/gm)].map(([, hash, name]) => [name, hash]))
+  const reviewedManifest = await readFile(join(root, 'docs/operations/top-reviewed-assets-sha256.txt'), 'utf8')
+  const reviewed = new Map([...reviewedManifest.matchAll(/^([a-f0-9]{64})  public\/(images\/top-cards\/reviewed-20261202\/[a-z-]+\.webp)$/gm)].map(([, hash, name]) => [name, hash]))
   const errors = []
   if (entries.size !== 357) errors.push(`approved image manifest has ${entries.size} images, expected 357`)
+  if (reviewed.size !== 7) errors.push(`reviewed TOP image manifest has ${reviewed.size} images, expected 7`)
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
   const builtPaths = (await imagePaths(buildDir)).map(path => relative(buildDir, path))
-  for (const path of sourcePaths) if (!entries.has(path)) errors.push(`unapproved source image: ${path}`)
-  for (const path of builtPaths) if (!entries.has(path)) errors.push(`unapproved build image: ${path}`)
+  for (const path of sourcePaths) if (!entries.has(path) && !reviewed.has(path)) errors.push(`unapproved source image: ${path}`)
+  // TOP-only assets are independent of the original 357 and have their own
+  // manifest. Vite fingerprints hero output names, so verify their bytes too.
+  const heroManifest = await readFile(join(root, 'docs/operations/top-hero-asset-sha256.txt'), 'utf8')
+  const heroes = new Map([...heroManifest.matchAll(/^([a-f0-9]{64})  (src\/assets\/home\/voxy-90-forest-20261202(?:-mobile)?\.(?:webp|avif))$/gm)].map(([, hash, path]) => [path, hash]))
+  if (heroes.size !== 3) errors.push('independent TOP hero manifest must contain desktop WebP, mobile WebP and desktop AVIF')
+  const heroBuilt = new Set()
+  for (const [source, expected] of heroes) {
+    const extension = source.slice(source.lastIndexOf('.'))
+    const name = source.split('/').pop().slice(0, -extension.length)
+    const built = builtPaths.filter(path => path.startsWith(`assets/${name}-`) && path.endsWith(extension) && (name.endsWith('-mobile') || !path.startsWith(`assets/${name}-mobile-`)))
+    if (built.length !== 1) errors.push(`expected one built ${name}, found ${built.length}`)
+    for (const path of built) heroBuilt.add(path)
+    for (const [kind, path] of [['source', join(root, source)], ['build', join(buildDir, built[0] || '__missing__')]]) {
+      try {
+        const hash = createHash('sha256').update(await readFile(path)).digest('hex')
+        if (hash !== expected) errors.push(`independent TOP hero ${kind} changed: ${name}`)
+      } catch { errors.push(`independent TOP hero ${kind} missing: ${name}`) }
+    }
+  }
+  for (const path of builtPaths) if (!entries.has(path) && !reviewed.has(path) && !heroBuilt.has(path)) errors.push(`unapproved build image: ${path}`)
   for (const path of entries.keys()) if (!sourcePaths.includes(path)) errors.push(`approved source image missing: ${path}`)
-  for (const [name, expected] of entries) {
+  for (const [name, expected] of [...entries, ...reviewed]) {
     for (const [kind, dir] of [['source', sourceDir], ['build', buildDir]]) {
       let actual
       try { actual = createHash('sha256').update(await readFile(join(dir, name))).digest('hex') }
@@ -33,7 +55,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       if (actual !== expected) errors.push(`${kind} image changed: ${name}`)
     }
   }
-  return { approvedImages: entries.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, errors }
+  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
 }
 
 if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {
