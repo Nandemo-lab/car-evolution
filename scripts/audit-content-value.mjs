@@ -32,6 +32,7 @@ const officialPhotoFallbackGuides = new Set([
   '/cx5-ke-2012-vs-2015-front-face.html',
   '/forester-sj-2012-vs-2015-face.html',
   '/legacy-bp-2003-vs-2006-face.html',
+  '/kicks-p15-2022-2wd-four-cargo-fuel.html',
 ])
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
@@ -59,7 +60,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました'), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました'), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {

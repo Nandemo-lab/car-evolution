@@ -634,6 +634,11 @@ const EDITORIAL_GUIDES = {
     description: '2006年5月改良の灯火、グリル、後部意匠を公式資料で確認。BPと次代BRの境界を混同せず中古車の年次を特定。',
     image: '', models: [{ name: 'レガシィ歴代', url: '/cars/legacy.html' }],
   },
+  'kicks-p15-2022-2wd-four-cargo-fuel.html': {
+    name: '2022年キックスP15 XとX FOURの荷室・燃料費', title: `2022年キックスP15の2WDと4WD｜荷室と維持費 | ${SITE_NAME}`,
+    description: '2022年7月改良のX・X FOUR。日産公式の荷室423L・276L、WLTC 23.0・19.2km/Lと発売時価格を同条件で比較。',
+    image: '', models: [{ name: 'キックス歴代', url: '/cars/kicks.html' }],
+  },
   ...Object.fromEntries(practicalGuides.map(item => [`${item.slug}.html`, {
     name: item.title,
     title: `${item.title} | ${SITE_NAME}`,
