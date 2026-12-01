@@ -43,7 +43,9 @@ test('seating filter includes only verified exact catalog grades', () => {
       assert.equal(candidate.generation, candidate.car.generations[candidate.index])
     }
   }
-  assert.deepEqual(verifiedSeatCandidates(cars, 6), [])
+  const six = verifiedSeatCandidates(cars, 6)
+  assert.ok(six.some(item => item.spec.id === 'autech-199411-serena-c23-urban-resort-2wd'))
+  assert.ok(six.every(item => item.spec.seats === 6))
   assert.deepEqual(verifiedSeatCandidates(cars, ''), [])
 })
 
