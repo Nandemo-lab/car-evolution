@@ -758,6 +758,11 @@ function initCompare(generations, vehicleName) {
   const divider = document.getElementById('compare-divider')
   const labelLeft = document.getElementById('compare-label-left')
   const labelRight = document.getElementById('compare-label-right')
+  const unavailable = document.createElement('p')
+  unavailable.className = 'compare-image-unavailable'
+  unavailable.hidden = true
+  unavailable.textContent = 'この組み合わせは外観画像の不一致または照合不足により、画像比較を停止しています。年式・型式とメーカー公式資料を確認してください。'
+  stage.insertAdjacentElement('afterend', unavailable)
 
   stage.tabIndex = 0
   stage.setAttribute('role', 'slider')
@@ -856,10 +861,20 @@ function initCompare(generations, vehicleName) {
       chip.disabled = i <= leftIndex
     })
 
-    baseImage.src = newer.image
-    baseImage.alt = newer.title
-    overlayImage.src = older.image
-    overlayImage.alt = older.title
+    const imagesAvailable = Boolean(older.image && newer.image)
+    stage.hidden = !imagesAvailable
+    unavailable.hidden = imagesAvailable
+    if (imagesAvailable) {
+      baseImage.src = newer.image
+      baseImage.alt = newer.title
+      overlayImage.src = older.image
+      overlayImage.alt = older.title
+    } else {
+      baseImage.removeAttribute('src')
+      overlayImage.removeAttribute('src')
+      baseImage.alt = ''
+      overlayImage.alt = ''
+    }
     labelLeft.textContent = older.title
     labelRight.textContent = newer.title
     pairText.textContent = `${older.title} ⇄ ${newer.title}`
