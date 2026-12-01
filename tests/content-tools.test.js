@@ -345,13 +345,17 @@ test('LEGACYはB4・Touring Wagon・Outbackと主要型式から検索できる'
   assert.ok(findGenerationsByYear(legacy, 2006).some(item => item.code.includes('BP5')))
   assert.ok(findGenerationsByYear(legacy, 2023).some(item => item.code.includes('BT5')))
 })
-test('最新3車種は車名・別名・型式から到達し発売前e SKYをYEAR FINDERへ混ぜない', () => {
+test('新型車は車名・型式から到達し、発売日を過ぎたe SKYを登録年候補に含める', () => {
   for (const [query, slug] of [['イースカイ','e-sky'], ['ランクルFJ','land-cruiser-fj'], ['E53','elgrand']]) {
     assert.equal(findModels(cars, query)[0].car.slug, slug)
   }
   assert.equal(findModels(cars, 'KBAAS')[0].car.slug, 'e-sky')
   assert.equal(findModels(cars, 'TRJ240W')[0].car.slug, 'land-cruiser-fj')
-  assert.deepEqual(findGenerationsByYear(cars.find(car => car.slug === 'e-sky'), 2026), [])
+  const eSky = cars.find(car => car.slug === 'e-sky')
+  assert.deepEqual(findGenerationsByYear(eSky, 2025), [])
+  assert.deepEqual(findGenerationsByYear(eSky, 2026), [eSky.generations[0]])
+  assert.ok(findModels(cars, 'イースカイ 2026').some(item => item.car.slug === 'e-sky'))
+  assert.ok(findModels(cars, 'KBAAS 2026').some(item => item.car.slug === 'e-sky'))
   assert.ok(findGenerationsByYear(cars.find(car => car.slug === 'land-cruiser-fj'), 2026).length === 1)
   assert.ok(findGenerationsByYear(cars.find(car => car.slug === 'elgrand'), 2026).some(item => item.code === 'E53'))
   assert.equal(cars.find(car => car.slug === 'e-sky').generations[0].code, 'ZAA-KBAAS')

@@ -1,7 +1,7 @@
 const generations = [{
   numeral:'I', era:'初代・現行', title:'e SKY', code:'ZAA-KBAAS',
   startYear:'2026', yearRange:'2026年11月16日～現在', period:'2026年11月16日〜現在',
-  image:'/images/cars/e-sky/e-sky-2026-studio-v1.webp', excludeFromYearFinder:true,
+  image:'/images/cars/e-sky/e-sky-2026-studio-v1.webp',
   annotations:[{x:70,y:43,label:'数字を思わせるLEDランプ',dir:'top',labelX:69},{x:67,y:62,label:'黒いロアバンパー',dir:'bottom',labelX:68}],
   facelift:{fromYear:'2026',toYear:'現在',note:'掲載画像はX・イマージョンブルーパールメタリック／ブラック2トーンルーフ代表。A・Gは装備やホイール条件が異なります。',points:['2026年11月16日発売','A／G／Xの3機種','前輪駆動・26kWhバッテリー']},
 }]
