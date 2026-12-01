@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'serena-c26-2010-vs-2013-face.html': ['serena-c26-2013-2015-20s-emergency-brake', 'C26セレナの2013年末改良では、顔つきとともにエマージェンシーブレーキとLDWが20Sを除くグレードで標準化されました。20Sは2015年11月に自動ブレーキ標準へ変更。2014年型20Sと2015年末以降の20Sを同じ安全仕様で買わないよう、車台番号とオプション票を照合します。'],
+  'serena-c27-2016-dual-backdoor-parking.html': ['serena-c26-2013-2015-20s-emergency-brake', 'C27のデュアルバックドアと中古C26を価格で比較する際、C26の2013年改良車は20Sだけエマージェンシーブレーキ標準化の対象外でした。2015年11月には20Sも標準化。荷室開閉の使い勝手と、候補個体に実際に備わる安全装備を分けてください。'],
+  'levorg-vn-forester-sl-family-cargo.html': ['levorg-vm-vn-eyesight-x-used', 'VN型レヴォーグと新型フォレスターを家族用途で比べる際は、比較的安いVM型も含めてEyeSightの世代を分けます。VMのver.3、VNの新世代アイサイト、グレード条件付きのEyeSight Xを同じ装備として扱わず荷室の使い方と共に確認してください。'],
+  'cx5-kf-corolla-cross-2023-family.html': ['cx5-ke-2012-2013-2015-scbs-safety', '家族用SUVの候補に価格の低い初代CX-5 KEを追加する場合、2012年型のSCBSはXD L Package標準、XD/20Sはメーカーセットオプション、2013年10月から全車標準と分けます。KF型の2017年安全装備をKEの中古車へ適用せず、候補個体の発売月と注文書を確認してください。'],
   'roomy-2016-vs-2020-face.html': ['roomy-m900-2016-2018-2020-smart-assist', 'ルーミーの顔つきが2016年型から2020年改良型へ変わる間にも、2018年11月にスマートアシストⅢが導入されました。ただしXは標準化の対象外。2016年のⅡ、2018年のⅢ、2020年の全車標準化を初度登録と正式グレードで分けてください。'],
   'roomy-2016-gs-ff-4wd-used-choice.html': ['roomy-m900-2016-2018-2020-smart-assist', '2016年発売時のG“S”はスマートアシストⅡを標準装備しますが、同じ2016年のGやXと混同できません。FFと4WDを先に決めたらG“S”の正式名称と装備票を照合し、2018年以降のⅢを初期型へ遡らせないでください。'],
   'roomy-m900-sienta-10-family-size.html': ['roomy-m900-2016-2018-2020-smart-assist', 'ルーミーM900系をシエンタ10系より取り回しで選ぶ時も、2016年発売のGとG“S”の安全支援は同一ではありません。2018年スマートアシストⅢのX除外、2020年の全車標準化を分け、家族が必要な支援機能を候補車の注文書で確認します。'],
@@ -13,7 +17,7 @@ export const safetyLinks = {
   'freed-2024-gas-vs-ehev-choice.html': ['freed-gb5-2016-2019-sensing-reverse', '新型GT系との費用比較で旧GB5系も候補に残すなら、2016年発売時のHonda SENSINGはタイプ別、2019年改良時には全タイプ標準と後方誤発進抑制追加という年次差があります。燃費と安全装備を同じ個体の発売時仕様でそろえて比較してください。'],
   'harrier-30-2003-vs-2007-grille.html': ['harrier-60-2013-2017-safety-sense-parking', '30系から60系へ乗り換えるなら、2013年発売の60系と2017年6月改良車を同じ安全装備として扱いません。2017年のToyota Safety Sense P全車標準と、別条件のICS・電動パーキングを分け、型式と装備票を照合してください。'],
   'vezel-ru-2013-vs-2018-face.html': ['vezel-ru-2013-2018-honda-sensing', 'RU系ヴェゼルは2013年発売時のタイプ別あんしんパッケージと、2018年2月改良時のHonda SENSING全タイプ標準を区別します。顔つきでは装着を確定できないため、2018年登録車は改良月と注文書のタイプを確認してください。'],
-  'cx5-kf-2017-vs-2021-face.html': ['cx5-kf-2017-feb-aug-safety', 'KF系CX-5の2017年2月発売車と同年8月の先進安全技術全機種標準化は別の仕様です。顔の2017年・2021年差だけではALHやMRCC装着を判断できず、2017年式は発売月とグレード別装備表を照合します。'],
+  'cx5-kf-2017-vs-2021-face.html': ['cx5-ke-2012-2013-2015-scbs-safety', 'KF系の2017年型と2021年型の外観を確認する前に、価格候補の初代KEは安全技術の年次差も大きい点に注意してください。2012年のSCBSはXD L Package標準、XD/20Sはセットオプション、2013年10月以降は全車標準。KEとKFを混ぜず現車の発売月・装着票を照合します。', '中古の初代KEも候補に含める場合'],
   'cx5-kf-gas-vs-diesel-2020.html': ['cx5-kf-2017-feb-aug-safety', 'CX-5 KFの燃料方式を選ぶ前に、安全支援を2017年2月発売車と8月標準化車で分けます。先進ライト等の全車標準化と、ALH・MRCCの個別装備条件を同一視せず、候補車の年次カタログを確認してください。'],
   'n-one-jg1-2012-vs-2017-style.html': ['n-one-jg1-jg3-honda-sensing-mt', 'N-ONE初代JG1の前期後期を外観で見分けた後、2代目JG3を選ぶ場合はHonda SENSINGを別の世代条件として確認します。2020年型RS 6MTにもACCはありますが、渋滞追従ACCと誤発進抑制等は6MT対象外です。'],
   'move-la150-2014-vs-2017-face.html': ['move-la150-2014-2015-2017-smart-assist', 'ムーヴLA150の2014年発売、2015年のスマートアシストII採用、2017年のIII採用は別の境界です。後期の顔つきだけで歩行者対応とパノラマモニター装着を断定せず、グレードと装備表を照合します。'],
@@ -22,7 +26,7 @@ export const safetyLinks = {
   'forester-sl-crosstrek-gu-garage-choice.html': ['crosstrek-gu-2023-2024-eyesight-x', 'クロストレックGU系をフォレスターSLと比較する際は、2022年発表の新世代アイサイトと広角単眼カメラ、2024年追加のPremium S:HEV EXだけに設定されたアイサイトXを分けて確認します。車体サイズで運転支援の装着を判定しません。'],
   'raize-2019-g-ff-4wd-city-suv.html': ['raize-2019-2021-smart-assist-acc', 'ライズ2019年型と2021年改良車では、スマートアシストの標準化、夜間歩行者検知、ACC停止保持の条件が異なります。駆動方式の比較に加え、個体の電動パーキングと装備表を照合してください。'],
   'kicks-p15-crosstrek-gu-suv-drive.html': ['kicks-p15-2020-2022-propilot-fcw', 'キックスP15のプロパイロットは2020年発売時から全車標準。2022年改良では前方衝突予測警報FCWを全グレード標準化し、周囲確認装備には上位グレード条件があります。駆動比較と安全装備の年式差を分けます。'],
-  'legacy-bp5-levorg-vn-wagon-replacement.html': ['levorg-vm-vn-eyesight-x-used', 'レヴォーグへ乗り換える際は、VM系のEyeSight ver.3、VN系の新世代アイサイト、搭載グレードに限るアイサイトXを区別します。安全装備名だけで同じ運転支援を保証できません。'],
+  'legacy-bp5-levorg-vn-wagon-replacement.html': ['levorg-vm-2014-2017-eyesight-touring', 'レガシィBP5からVN型へ乗り換える前に、中間の中古VM型も検討するなら2014年発売のEyeSight ver.3と2017年8月改良のツーリングアシスト全グレード標準を分けてください。荷室と予算に加え、高速の支援と後退時自動ブレーキの個別装着を確認します。', '中間候補VMの2017年改良を確認する'],
   'tanto-la650-spacia-mk94-opening.html': ['tanto-la650-2021-acc-electric-parking', 'タントLA650系を家族の送迎で選ぶ際、助手席側の開口だけで運転支援の有無を決めません。2021年改良ではXターボ・カスタムRS系の電動パーキング標準化と、X・カスタムX系のスマートクルーズパックのオプション設定を分けて確認します。'],
   'sienta-170-funbase-used-check.html': ['sienta-170-2015-vs-2018-safety', 'FUNBASEの2018年登場と安全装備の改良は別の確認点です。2015年型ではSafety Sense Cはオプション、2018年改良では昼間歩行者検知を追加。中古の個体ごとに装備表を照合します。'],
   'sienta-10-seats-used-check.html': ['sienta-170-2015-vs-2018-safety', '10系から170系も購入候補に戻すなら、古い世代の安全支援を現行型と同じ機能名だけで比較しません。2015年のオプション条件と2018年の改良内容を先に切り分けます。'],
@@ -34,7 +38,7 @@ export const safetyLinks = {
   'freed-2024-seats-used-check.html': ['freed-gb5-gt-honda-sensing', 'GT系のタイプ別設定にあるブラインドスポット情報や後退出庫サポートを、全車標準と誤認しないようにします。座席仕様と同じく、見積書にタイプ・メーカーオプションを明記して照合してください。'],
   'spacia-mk53s-used-check.html': ['spacia-mk53s-2020-safety-options', 'MK53Sの2020年仕様変更では夜間歩行者対応やACCの追加が発表されました。ただし非装着車とHYBRID Xのパッケージ条件があるため、2020年式という登録年だけでは装着を確定できません。'],
   'spacia-mk94s-family-used-check.html': ['spacia-mk53s-2020-safety-options', '先代MK53Sを価格候補に含めるなら2020年改良時の安全支援パッケージの装着有無を別に確認します。次世代MK94Sの機能名を先代へ当てはめず、年次の装備表を使ってください。'],
-  'serena-c27-powertrain-used-check.html': ['serena-c27-c28-propilot-used-check', 'C27のプロパイロットは2016年の期間限定エディションや2020年の一部グレード標準化を区別。e-POWERかガソリンかに加え、装着グレード・オプションの確認が必要です。'],
+  'serena-c27-powertrain-used-check.html': ['serena-c26-2013-2015-20s-emergency-brake', 'C27のガソリン/e-POWERを選ぶ前に旧C26を中古候補に残すなら、2013年12月改良の20Sは自動ブレーキ標準化の例外です。2015年11月の20S標準化を境にして、安全支援・駐車支援・動力の違いを個別の見積と装備票で確認してください。', '旧C26の20Sを候補に残す場合'],
   'serena-c28-seats-check.html': ['serena-c27-c28-propilot-used-check', 'C28は2022年発表でプロパイロット全車標準、2.0はe-POWER LUXION標準という区別があります。座席数と併せ、運転支援の種類とグレードを見積書で別々に確認してください。'],
   'used-car-condition-checklist.html': ['corolla-cross-2021-2023-safety', '安全装備を確認する具体例として、カローラクロスは2021年発売時にToyota Safety Sense全車標準、2023年改良時に交差点での検知範囲とPDAを拡充。候補車の発売月と装備表が必要です。'],
   'prius60-corolla-cross-family-choice.html': ['corolla-cross-2021-2023-safety', 'カローラクロスの2021年型と2023年改良型は、Toyota Safety Senseの搭載という共通表記だけで同じ機能とは扱えません。後席やサイズと同様、安全支援の必要項目を発売年で照合してください。'],
@@ -50,12 +54,12 @@ export const safetyLinks = {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [file, [slug, note]] of Object.entries(safetyLinks)) {
+  for (const [file, [slug, note, heading]] of Object.entries(safetyLinks)) {
     const path = resolve(root, file)
     const html = await readFile(path, 'utf8')
     const href = `/${slug}.html`
     if (html.includes(href)) continue
-    const section = `<section><h2>安全装備をモデル年で確認</h2><p>${note}</p><p><a href="${href}">公式資料に沿った装備の確認表</a></p></section>\n`
+    const section = `<section><h2>${heading || '安全装備をモデル年で確認'}</h2><p>${note}</p><p><a href="${href}">公式資料に沿った装備の確認表</a></p></section>\n`
     if (!html.includes('<footer class="guide-footer">')) throw Error(`Guide footer missing: ${file}`)
     await writeFile(path, html.replace('<footer class="guide-footer">', section + '<footer class="guide-footer">'))
   }

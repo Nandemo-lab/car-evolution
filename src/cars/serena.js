@@ -51,6 +51,7 @@ const generations = [
     era: '2代目',
     title: 'C24型',
     code: 'C24',
+    comparisonCodes: ['PC24', 'TC24', 'TNC24'],
     startYear: '1999',
     yearRange: '1999–2005',
     period: '1999年〜2005年',
