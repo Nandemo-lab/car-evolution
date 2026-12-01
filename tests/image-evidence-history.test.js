@@ -16,7 +16,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 42)
+  assert.equal(result.statuses.PARTIAL, 51)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
   assert.equal(result.statuses.UNVERIFIED, 116)
@@ -26,6 +26,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   const history = inputs().history.slice(1)
   assert.equal(history.filter(row => row[1] === 'VERIFIED' && row[2] === 'PARTIAL').length, 3)
   assert.equal(history.filter(row => row[7] === '86cf3733' && row[2] === 'PARTIAL').length, 7)
+  assert.equal(history.filter(row => row[7] === '2494b8d3' && row[2] === 'PARTIAL').length, 9)
 })
 
 test('newly registered artwork needs an explicit transition before promotion', () => {
