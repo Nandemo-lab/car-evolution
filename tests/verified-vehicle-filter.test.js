@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import voxy from '../src/cars/voxy.js'
 import sienta from '../src/cars/sienta.js'
 import noah from '../src/cars/noah.js'
+import crv from '../src/cars/cr-v.js'
 import superOne from '../src/cars/super-one.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from '../src/verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
 
@@ -24,6 +25,20 @@ test('tight turning and measurement-cycle filters keep missing catalog facts unk
   const missing = { ...rows[0], spec: { ...rows[0].spec, turningRadius: undefined, fuelEconomy: undefined } }
   assert.deepEqual(filterVerifiedVehicles([missing], { turningRadiusMax: '5.5' }), [])
   assert.deepEqual(filterVerifiedVehicles([missing], { fuelCycle: 'WLTC' }), [])
+})
+
+test('older 10・15 catalog grades remain searchable only under their stated cycle', () => {
+  const older = verifiedVehicleRows([{ ...crv, slug: 'cr-v' }])
+  const matched = filterVerifiedVehicles(older, { fuelCycle: '10・15' })
+  assert.ok(matched.length > 0)
+  assert.ok(matched.every(row => row.spec.fuelEconomy?.cycle === '10・15'))
+  assert.deepEqual(filterVerifiedVehicles(matched, { fuelCycle: 'WLTC' }), [])
+})
+
+test('contradictory year bounds are explained instead of suggesting missing catalog data', () => {
+  assert.match(filterInputConflict({ yearMin: '2026', yearMax: '2019' }), /下限が上限より後/)
+  assert.equal(filterInputConflict({ yearMin: '2019', yearMax: '2026' }), null)
+  assert.equal(filterInputConflict({ yearMin: '2026' }), null)
 })
 
 test('three verified candidates expose only same-cycle fuel values as directly aligned', () => {

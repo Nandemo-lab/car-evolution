@@ -192,6 +192,82 @@ export function validateExactSpec(spec, generation, label) {
             (old && (isG || isGAwd)) || spec.code !== code || spec.drive !== (isG ? 'FF' : '4WD') || spec.seats !== 5) {
           report('Nissan KICKS PDF grade table column differs from selected grade')
         }
+      } else if (slug === 'serena' && /^nissan-(?:201908|202008)-serena-c27-/.test(spec.id)) {
+        const columns = [
+          ['201908', 'e-POWER X', 'FF', 'DAA-HC27', 4685, 1695, 1865, 1740, 7, 5.5, 26.2, 'series'],
+          ['201908', 'e-POWER ハイウェイスターG', 'FF', 'DAA-HFC27', 4770, 1740, 1865, 1780, 7, 5.7, 23.4, 'series'],
+          ['201908', 'X', 'FF', 'DAA-GC27', 4685, 1695, 1865, 1650, 8, 5.5, 17.2, 'mild'],
+          ['201908', 'ハイウェイスターG', 'FF', 'DAA-GFC27', 4770, 1740, 1865, 1710, 8, 5.7, 16.6, 'mild'],
+          ['201908', 'X', '4WD', 'DAA-GNC27', 4685, 1695, 1875, 1750, 8, 5.5, 15.8, 'mild'],
+          ['201908', 'ハイウェイスターV', '4WD', 'DAA-GFNC27', 4770, 1740, 1875, 1790, 8, 5.5, 15.0, 'mild'],
+          ['202008', 'e-POWER X', 'FF', '6AA-HC27', 4685, 1695, 1865, 1740, 7, 5.5, 18.0, 'series'],
+          ['202008', 'e-POWER ハイウェイスターG', 'FF', '6AA-HFC27', 4770, 1740, 1865, 1780, 7, 5.7, 17.2, 'series'],
+          ['202008', 'X', 'FF', '5AA-GC27', 4685, 1695, 1865, 1650, 8, 5.5, 13.2, 'mild'],
+          ['202008', 'ハイウェイスターV', 'FF', '5AA-GFC27', 4770, 1740, 1865, 1720, 8, 5.7, 13.2, 'mild'],
+          ['202008', 'X', '4WD', '5AA-GNC27', 4685, 1695, 1875, 1750, 8, 5.5, 11.8, 'mild'],
+          ['202008', 'ハイウェイスターV', '4WD', '5AA-GFNC27', 4770, 1740, 1875, 1790, 8, 5.5, 11.8, 'mild'],
+        ]
+        const month = spec.id.match(/^nissan-(\d{6})-serena-c27-/)?.[1]
+        const index = Number(spec.id.match(/-(\d+)$/)?.[1]) - 1
+        const [expectedMonth, trim, drive, code, length, width, height, weight, seats, radius, economy, kind] = columns[index] ?? []
+        const source = `https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C27/${month === '201908' ? '20190801' : '20200817'}/serena_specsheet.pdf#page=3`
+        const release = `https://global.nissannews.com/ja-JP/releases/${month === '201908' ? '190801-02' : '200817-01'}-j`
+        if (!trim || month !== expectedMonth || spec.source !== source || spec.releaseSource !== release ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / ${seats} / ${month} no options` ||
+            !spec.grade.startsWith(`${month.slice(0, 4)}年${+month.slice(4)}月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.length !== length || spec.width !== width ||
+            spec.height !== height || spec.wheelbase !== 2860 || spec.turningRadius !== radius ||
+            spec.seats !== seats || spec.weight !== weight || spec.fuelEconomy?.cycle !== (month === '201908' ? 'JC08' : 'WLTC') ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            !spec.powertrain.includes(kind === 'series' ? 'シリーズ式' : 'マイルド式')) {
+          report('Nissan SERENA C27 2019 facelift or 2020 WLTC exact PDF column differs')
+        }
+      } else if (slug === 'serena' && /^nissan-201809-serena-c27-/.test(spec.id)) {
+        const columns = [
+          ['e-POWER X', 'FF', 'DAA-HC27', 4690, 1695, 1865, 1730, 7, 5.5, 26.2, 'series'],
+          ['e-POWER ハイウェイスター V', 'FF', 'DAA-HFC27', 4770, 1740, 1865, 1760, 7, 5.5, 26.2, 'series'],
+          ['S', 'FF', 'DBA-C27', 4690, 1695, 1865, 1630, 8, 5.5, 15.0, 'gas'],
+          ['X', 'FF', 'DAA-GC27', 4690, 1695, 1865, 1650, 8, 5.5, 17.2, 'mild'],
+          ['X', '4WD', 'DAA-GNC27', 4690, 1695, 1875, 1740, 8, 5.5, 15.8, 'mild'],
+          ['ハイウェイスター', 'FF', 'DAA-GFC27', 4770, 1740, 1865, 1650, 8, 5.5, 17.2, 'mild'],
+          ['ハイウェイスター', '4WD', 'DAA-GFNC27', 4770, 1740, 1875, 1740, 8, 5.5, 15.8, 'mild'],
+          ['ハイウェイスター G', 'FF', 'DAA-GFC27', 4770, 1740, 1865, 1700, 8, 5.7, 16.6, 'mild'],
+        ]
+        const index = Number(spec.id.match(/-(\d+)$/)?.[1]) - 1
+        const [trim, drive, code, length, width, height, weight, seats, radius, economy, kind] = columns[index] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/SERENA/C27/1608/www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/1809/specifications/pdf/serena_specsheet.pdf#page=3' ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/180906-02-j' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / ${seats} / 2018-09 no options` ||
+            !spec.grade.startsWith(`2018年9月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.length !== length || spec.width !== width ||
+            spec.height !== height || spec.wheelbase !== 2860 || spec.turningRadius !== radius ||
+            spec.seats !== seats || spec.weight !== weight || spec.fuelEconomy?.cycle !== 'JC08' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            !spec.powertrain.includes(kind === 'series' ? 'シリーズ式' : kind === 'mild' ? 'マイルド式' : 'ガソリン・CVT')) {
+          report('Nissan SERENA 2018 exact C27 trim, powertrain or official PDF column differs')
+        }
+      } else if (slug === 'serena' && /^nissan-201511-serena-c26-/.test(spec.id)) {
+        // Each November 2015 grade detail is independently cross-referenced
+        // with the matching chassis column in Nissan's archived PDF.
+        const columns = {
+          '01': ['20S', 'FF', 'DBA-C26', 4685, 1695, 1865, 1610, 5.5, 13.8],
+          '23': ['20X', 'FF', 'DAA-HC26', 4685, 1695, 1865, 1650, 5.5, 16.0],
+          '24': ['20G', 'FF', 'DAA-HC26', 4685, 1695, 1865, 1660, 5.5, 15.4],
+          '26': ['ハイウェイスターG', 'FF', 'DAA-HFC26', 4770, 1735, 1865, 1680, 5.7, 15.4],
+          '05': ['20S', '4WD', 'DBA-NC26', 4685, 1695, 1875, 1700, 5.5, 12.6],
+          '06': ['20X', '4WD', 'DBA-NC26', 4685, 1695, 1875, 1720, 5.5, 13.6],
+          '08': ['ハイウェイスター', '4WD', 'DBA-FNC26', 4770, 1735, 1875, 1730, 5.5, 13.6],
+        }
+        const n = /^nissan-201511-serena-c26-(\d{2})$/.exec(spec.id)?.[1]
+        const [trim, drive, code, length, width, height, weight, radius, economy] = columns[n] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/SERENA/C26/1312/PDF/serena_specification.pdf#page=1' ||
+            spec.gradeSource !== `https://history.nissan.co.jp/SERENA/C26/1312/c261011g${n}.html?gradeID=G${n}&model=SERENA` ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : drive} / ${code} / 8 / no options / November 2015` ||
+            !spec.grade.startsWith(`2015年11月 ${trim} ${drive}・8人乗り`) || spec.code !== code ||
+            spec.drive !== drive || spec.length !== length || spec.width !== width || spec.height !== height ||
+            spec.wheelbase !== 2860 || spec.turningRadius !== radius || spec.seats !== 8 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy)
+          report('Nissan SERENA C26 November 2015 grade differs from official PDF and grade page')
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/SERENA/C26/1011/PDF/serena_specification.pdf#page=1') {
         if (spec.sourceColumn !== '20X S-HYBRID / 2WD / DAA-HC26 / 8' ||
             !spec.grade.startsWith('2012年8月 20X S-HYBRID ') || spec.drive !== 'FF' ||
@@ -532,6 +608,265 @@ export function validateExactSpec(spec, generation, label) {
             spec.fuelEconomy.kmPerL !== economy ||
             spec.releaseSource !== 'https://global.honda/jp/news/2022/4220526-stepwgn.html') {
           report('Honda STEP WGN 2022 launch column differs from registered grade')
+        }
+      } else if (slug === 'freed' && /^honda-202206-freed-archive-/.test(spec.id)) {
+        const columns = [
+          ['G', 'FF', '5BA-GB5', 6, 1710, 1350, 17.0, 'gas'],
+          ['G', '4WD', '5BA-GB6', 7, 1735, 1440, 15.6, 'gas'],
+          ['HYBRID G', 'FF', '6AA-GB7', 6, 1710, 1410, 20.9, 'hybrid'],
+          ['HYBRID G', '4WD', '6AA-GB8', 6, 1735, 1500, 19.8, 'hybrid'],
+          ['CROSSTAR', 'FF', '5BA-GB5', 6, 1710, undefined, 17.0, 'gas'],
+          ['HYBRID CROSSTAR', '4WD', '6AA-GB8', 6, 1735, undefined, 19.8, 'hybrid'],
+        ]
+        const index = Number(spec.id.match(/-(\d+)$/)?.[1]) - 1
+        const [trim, drive, code, seats, height, weight, economy, kind] = columns[index] ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/auto-archive/freed/2024/common/pdf/freed_spec_list.pdf#page=1' ||
+            spec.gradeSource !== 'https://www.honda.co.jp/auto-archive/freed/2024/webcatalog/type/compare/' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2022/4220623-freed.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats} / 2024-05 archive / no options` ||
+            !spec.grade.startsWith(`2022年6月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== seats || spec.weight !== weight ||
+            spec.length !== 4265 || spec.width !== 1695 || spec.height !== height || spec.wheelbase !== 2740 ||
+            spec.turningRadius !== 5.2 || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== economy || !spec.powertrain.includes(kind === 'gas' ? 'CVT' : 'i-DCD')) {
+          report('Honda FREED 2022 CROSSTAR/seat/drive grade differs from 2024 archived source')
+        }
+      } else if (slug === 'cr-v' && /^honda-199812-crv-/.test(spec.id)) {
+        const columns = [
+          ['フルマーク', 'FF', 'GF-RD2', 4385, '4AT'],
+          ['パフォーマ', '4WD', 'GF-RD1', 4480, '5MT'],
+        ]
+        const [trim, drive, code, length, gearbox] = columns.find(c => spec.id === `honda-199812-crv-${c[1].toLowerCase()}-${c[4].toLowerCase()}`) ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2001/shogen98.html' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/1998/4981218.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${gearbox} / 5` ||
+            !spec.grade.startsWith(`1998年12月 ${trim} `) || spec.code !== code || spec.drive !== drive ||
+            spec.length !== length || spec.width !== 1750 || spec.height !== 1710 || spec.wheelbase !== 2620 ||
+            spec.turningRadius !== 5.3 || spec.seats !== 5 || !spec.powertrain.endsWith(gearbox)) {
+          report('Honda CR-V 1998 facelift FF/fullmark and 4WD/performa differ from source')
+        }
+      } else if (slug === 'cr-v' && /^honda-200510-crv-/.test(spec.id)) {
+        const columns = [
+          ['iL', '4WD', 'CBA-RD7', 4540, 1500, 11.6, 5.3],
+          ['iL-D', '4WD', 'CBA-RD7', 4420, 1520, 11.0, 5.5],
+          ['iL-D', 'FF', 'CBA-RD6', 4420, 1450, 12.0, 5.5],
+        ]
+        const [trim, drive, code, length, weight, economy, radius] = columns.find(c => spec.id === `honda-200510-crv-${c[0].toLowerCase()}-${c[1].toLowerCase()}`) ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2006/grade-data/' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / 5 / no options` ||
+            !spec.grade.startsWith(`2005年10月 ${trim} `) || spec.code !== code || spec.drive !== drive ||
+            spec.length !== length || spec.width !== 1785 || spec.height !== 1710 || spec.wheelbase !== 2620 ||
+            spec.turningRadius !== radius || spec.seats !== 5 || spec.weight !== weight ||
+            spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Honda CR-V 2005 grade/drivetrain/spare-tire column differs from source')
+        }
+      } else if (slug === 'stepwgn' && /^honda-199605-stepwgn-/.test(spec.id)) {
+        const columns = [
+          ['W', '4WD', 'E-RF2', 8, 1520, 9.9, 'デュアルAC・回転対座', 1845],
+          ['N', 'FF', 'E-RF1', 5, 1410, 11.2, 'シングルAC・ポップアップ', 1830],
+          ['N', '4WD', 'E-RF2', 5, 1460, 10.6, 'シングルAC・ポップアップ', 1845],
+        ]
+        const [trim, drive, code, seats, weight, economy, equipment, height] = columns.find(c => spec.id === `honda-199605-stepwgn-${c[0].toLowerCase()}-${c[1].toLowerCase()}`) ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/factbook/auto/STEPWGN/19960508/st96-014.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats} / ${equipment} / no options` ||
+            !spec.grade.startsWith(`1996年5月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== seats || spec.weight !== weight ||
+            spec.length !== 4605 || spec.width !== 1695 || spec.height !== height || spec.wheelbase !== 2800 ||
+            spec.turningRadius !== 5.6 || spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Honda STEP WGN 1996 launch seat/AC column differs from official table')
+        }
+      } else if (slug === 'stepwgn' && /^honda-199905-stepwgn-facelift-/.test(spec.id)) {
+        const columns = [
+          ['G', 'FF', 'GF-RF1', 4610, 1830, 1490, 11.4, '99_g.html', 'デュアルAC・回転対座'],
+          ['G', '4WD', 'GF-RF2', 4610, 1845, 1550, 10.2, '99_g.html', 'デュアルAC・回転対座'],
+          ['N', 'FF', 'GF-RF1', 4610, 1830, 1440, 11.4, '99_n.html', 'シングルAC・ポップアップ'],
+          ['スピーディー', 'FF', 'GF-RF1', 4615, 1915, 1500, 11.4, 'sp.html', 'デュアルAC・リアスポイラー・回転対座'],
+          ['スピーディー', '4WD', 'GF-RF2', 4615, 1930, 1560, 10.2, 'sp.html', 'デュアルAC・リアスポイラー・回転対座'],
+          ['デラクシー', 'FF', 'GF-RF1', 4610, 1830, 1490, 11.4, '99dx.html', 'デュアルAC・回転対座'],
+          ['W', 'FF', 'GF-RF1', 4610, 1830, 1500, 11.4, '99_w.html', 'デュアルAC・回転対座'],
+        ]
+        const index = Number(spec.id.match(/-(\d+)$/)?.[1]) - 1
+        const [trim, drive, code, length, height, weight, economy, page, equipment] = columns[index] ?? []
+        const seats = trim === 'N' ? 5 : 8
+        if (!trim || spec.source !== `https://www.honda.co.jp/auto-archive/stepwgn/normal/2001/spec/${page}` ||
+            spec.releaseSource !== 'https://global.honda/jp/news/1999/4990520a.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats} / ${equipment} / no sunroof` ||
+            !spec.grade.startsWith(`1999年5月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== seats || spec.weight !== weight ||
+            spec.length !== length || spec.width !== 1695 || spec.height !== height || spec.wheelbase !== 2800 ||
+            spec.turningRadius !== 5.6 || spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Honda STEP WGN 1999 facelift grade/seat/AC differs from official archive')
+        }
+      } else if (slug === 'stepwgn' && /honda-200(?:104|504|505)-stepwgn-/.test(spec.id)) {
+        // Independently transcribed Honda press/archive grade columns. The
+        // archived SPADA page is an April 2005 state, not a 2003 launch table.
+        const columns = {
+          'honda-200104-stepwgn-d-4wd': ['D', '4WD', 'LA-RF4', 1540, 11.8, 4670, 1695, 1860, 2805, 5.3, 8, 'standard vehicle', 'https://www.honda.co.jp/factbook/auto/STEPWGN/200104/16.html'],
+          'honda-200504-stepwgn-spada-24t-ff': ['SPADA 24T', 'FF', 'CBA-RF7', 1580, 11.2, 4680, 1725, 1845, 2805, 5.5, 8, 'standard equipment', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2005/shogen.html'],
+          'honda-200504-stepwgn-spada-24t-4wd': ['SPADA 24T', '4WD', 'CBA-RF8', 1620, 11.0, 4680, 1725, 1860, 2805, 5.5, 8, 'standard equipment', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2005/shogen.html'],
+          'honda-200504-stepwgn-spada-s-ff': ['SPADA S', 'FF', 'CBA-RF5', 1540, 12.0, 4680, 1725, 1845, 2805, 5.3, 8, 'standard equipment', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2005/shogen.html'],
+          'honda-200504-stepwgn-spada-s-4wd': ['SPADA S', '4WD', 'CBA-RF6', 1600, 11.6, 4680, 1725, 1860, 2805, 5.3, 8, 'standard equipment', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2005/shogen.html'],
+          'honda-200505-stepwgn-g-4wd': ['G', '4WD', 'DBA-RG2', 1590, 11.6, 4630, 1695, 1785, 2855, 5.3, 8, 'no maker option', 'https://www.honda.co.jp/factbook/auto/STEPWGN/200505/4050526-stepwgn.pdf#page=20'],
+          'honda-200505-stepwgn-24z-ff': ['24Z', 'FF', 'DBA-RG3', 1570, 12.2, 4630, 1695, 1770, 2855, 5.3, 8, 'no maker option', 'https://www.honda.co.jp/factbook/auto/STEPWGN/200505/4050526-stepwgn.pdf#page=20'],
+          'honda-200505-stepwgn-24z-4wd': ['24Z', '4WD', 'DBA-RG4', 1630, 11.2, 4630, 1695, 1785, 2855, 5.3, 8, 'no maker option', 'https://www.honda.co.jp/factbook/auto/STEPWGN/200505/4050526-stepwgn.pdf#page=20'],
+          'honda-200505-stepwgn-g-side-lift-ff': ['G サイドリフトアップシート', 'FF', 'DBA-RG1', 1590, 12.2, 4630, 1695, 1770, 2855, 5.3, 7, 'no maker option', 'https://www.honda.co.jp/factbook/auto/STEPWGN/200505/4050526-stepwgn.pdf#page=20'],
+        }
+        const [trim, drive, code, weight, economy, length, width, height, wheelbase, radius, seats, condition, source] = columns[spec.id] ?? []
+        if (!trim || spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${condition}` ||
+            spec.source !== source || spec.drive !== drive || spec.code !== code ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== '10・15' ||
+            spec.fuelEconomy.kmPerL !== economy || spec.length !== length ||
+            spec.width !== width || spec.height !== height || spec.wheelbase !== wheelbase ||
+            spec.turningRadius !== radius || spec.seats !== seats) report('Honda historical STEP WGN grade column differs from official table')
+      } else if (slug === 'stepwgn' && /^honda-201(?:203|409)-stepwgn-/.test(spec.id)) {
+        const columns = {
+          'honda-201203-stepwgn-g-4wd': ['G', '4WD', 'DBA-RK2', 1650, 11.8, 5.3],
+          'honda-201203-stepwgn-l-ff': ['L', 'FF', 'DBA-RK1', 1600, 13.4, 5.3],
+          'honda-201203-stepwgn-li-4wd': ['Li', '4WD', 'DBA-RK2', 1710, 11.6, 5.3],
+          'honda-201409-stepwgn-spada-s-ff': ['SPADA S', 'FF', 'DBA-RK5', 1640, 14.8, 5.3],
+          'honda-201409-stepwgn-spada-s-4wd': ['SPADA S', '4WD', 'DBA-RK6', 1710, 13.6, 5.6],
+          'honda-201409-stepwgn-spada-z-ff': ['SPADA Z', 'FF', 'DBA-RK5', 1650, 14.8, 5.3],
+          'honda-201409-stepwgn-spada-z-4wd': ['SPADA Z', '4WD', 'DBA-RK6', 1720, 13.6, 5.6],
+          'honda-201409-stepwgn-spada-zi-ff': ['SPADA Zi', 'FF', 'DBA-RK5', 1690, 13.8, 5.3],
+          'honda-201409-stepwgn-spada-zi-4wd': ['SPADA Zi', '4WD', 'DBA-RK6', 1750, 13.6, 5.6],
+          'honda-201409-stepwgn-e-selection-ff': ['Eセレクション', 'FF', 'DBA-RK1', 1610, 15.0, 5.3],
+          'honda-201409-stepwgn-e-selection-4wd': ['Eセレクション', '4WD', 'DBA-RK2', 1700, 13.6, 5.6],
+        }
+        const [trim, drive, code, weight, economy, radius] = columns[spec.id] ?? []
+        const old = spec.id.includes('201203')
+        const source = old ? 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2012/webcatalog/spec/pdf/stepwgn_spec0401.pdf#page=1' :
+          'https://www.honda.co.jp/auto-archive/stepwgn/normal/2015/webcatalog/performance/spec/pdf/stepwgn_spec140919.pdf#page=1'
+        if (!trim || spec.source !== source || spec.sourceColumn !== `${trim} / ${drive} / ${code} / 8 / without options` ||
+            !spec.grade.startsWith(`${old ? '2012年3月' : '2014年9月'} ${trim} ${drive}`) ||
+            spec.code !== code || spec.drive !== drive || spec.weight !== weight ||
+            spec.length !== 4690 || spec.width !== 1695 || spec.height !== (drive === '4WD' ? 1830 : 1815) ||
+            spec.wheelbase !== 2855 || spec.turningRadius !== radius || spec.seats !== 8 ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy)
+          report('Honda STEP WGN archive PDF column differs from official table')
+      } else if (slug === 'stepwgn' && /^honda-200702-stepwgn-/.test(spec.id)) {
+        const columns = {
+          'honda-200702-stepwgn-g-ff': ['G', 'FF', 'DBA-RG1', 1510, 13.2, 1770, 8],
+          'honda-200702-stepwgn-g-4wd': ['G', '4WD', 'DBA-RG2', 1600, 11.6, 1785, 8],
+          'honda-200702-stepwgn-g-side-lift-ff': ['G サイドリフトアップシート車', 'FF', 'DBA-RG1', 1590, 12.2, 1770, 7],
+          'honda-200702-stepwgn-g-side-lift-4wd': ['G サイドリフトアップシート車', '4WD', 'DBA-RG2', 1670, 11.6, 1785, 7],
+        }
+        const [trim, drive, code, weight, economy, height, seats] = columns[spec.id] ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2007/spec/index.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats} / without options` ||
+            !spec.grade.startsWith(`2007年2月 ${trim} ${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.weight !== weight ||
+            spec.length !== 4630 || spec.width !== 1695 || spec.height !== height ||
+            spec.wheelbase !== 2855 || spec.turningRadius !== 5.3 || spec.seats !== seats ||
+            spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== economy)
+          report('Honda STEP WGN 2007 facelift column differs from official table')
+      } else if (slug === 'stepwgn' && /^honda-201504-stepwgn-launch-/.test(spec.id)) {
+        const columns = [
+          ['SPADA・Cool Spirit', 'FF', 'DBA-RP3', 4735, 1840, 1700, 15.4, 5.7],
+          ['SPADA・Cool Spirit', '4WD', 'DBA-RP4', 4735, 1855, 1770, 15.0, 5.7],
+          ['SPADA', 'FF', 'DBA-RP3', 4735, 1840, 1690, 16.0, 5.4],
+          ['SPADA', '4WD', 'DBA-RP4', 4735, 1855, 1770, 15.0, 5.4],
+          ['G・EX', 'FF', 'DBA-RP1', 4690, 1840, 1670, 16.2, 5.4],
+          ['G・EX', '4WD', 'DBA-RP2', 4690, 1855, 1740, 15.4, 5.4],
+          ['B', 'FF', 'DBA-RP1', 4690, 1840, 1630, 17.0, 5.4],
+          ['B', '4WD', 'DBA-RP2', 4690, 1855, 1720, 15.4, 5.4],
+        ]
+        const n = Number(/^honda-201504-stepwgn-launch-(\d+)$/.exec(spec.id)?.[1])
+        const [trim, drive, code, length, height, weight, economy, radius] = columns[n - 1] ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/factbook/auto/STEPWGN/201504/STEPWGN_201504.pdf#page=21' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / 7 / without options` ||
+            !spec.grade.startsWith(`2015年4月 ${trim} 1.5Lターボ ${drive}`) ||
+            spec.code !== code || spec.drive !== drive || spec.length !== length ||
+            spec.width !== 1695 || spec.height !== height || spec.wheelbase !== 2890 ||
+            spec.turningRadius !== radius || spec.seats !== 7 || spec.weight !== weight ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy)
+          report('Honda STEP WGN 2015 launch PDF column differs from official table')
+      } else if (slug === 'stepwgn' && /^honda-201912-stepwgn-(hybrid|gas)-/.test(spec.id)) {
+        const hybrids = [
+          ['SPADA HYBRID G・EX Honda SENSING', 1820],
+          ['SPADA HYBRID G Honda SENSING', 1790],
+          ['SPADA HYBRID B Honda SENSING', 1780],
+        ]
+        const gases = [
+          ['G・EX Honda SENSING', 'FF', 'DBA-RP1', 1840, 1680, 16.2],
+          ['G・EX Honda SENSING', '4WD', 'DBA-RP2', 1855, 1750, 15.4],
+          ['G Honda SENSING', 'FF', 'DBA-RP1', 1840, 1660, 16.2],
+          ['G Honda SENSING', '4WD', 'DBA-RP2', 1855, 1740, 15.4],
+          ['B Honda SENSING', 'FF', 'DBA-RP1', 1840, 1620, 17.0],
+          ['B Honda SENSING', '4WD', 'DBA-RP2', 1855, 1720, 15.4],
+        ]
+        const row = /^honda-201912-stepwgn-(hybrid|gas)-(\d+)$/.exec(spec.id)
+        const hybrid = row?.[1] === 'hybrid'
+        const [trim, driveOrWeight, code, height, weight, economy] = (hybrid ? hybrids : gases)[Number(row?.[2]) - 1] ?? []
+        const drive = hybrid ? 'FF' : driveOrWeight
+        const type = hybrid ? '6AA-RP5' : code
+        if (!trim || spec.source !== 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2019/common/pdf/stepwgn_spec_list.pdf#page=1' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${type} / 7 / without options / December 2019 archive` ||
+            !spec.grade.startsWith(`2019年12月 ${trim} `) || !spec.grade.includes('2017年9月発表型') ||
+            spec.code !== type || spec.drive !== drive || spec.length !== (hybrid ? 4760 : 4690) ||
+            spec.width !== 1695 || spec.height !== (hybrid ? 1840 : height) || spec.wheelbase !== 2890 ||
+            spec.turningRadius !== 5.4 || spec.seats !== 7 || spec.weight !== (hybrid ? driveOrWeight : weight) ||
+            spec.fuelEconomy?.cycle !== (hybrid ? 'WLTC' : 'JC08') ||
+            spec.fuelEconomy.kmPerL !== (hybrid ? 20.0 : economy))
+          report('Honda STEP WGN 2019 archive grade differs from official table')
+      } else if (slug === 'pajero' && /^mitsubishi-202610-pajero-/.test(spec.id)) {
+        const announced = {
+          'mitsubishi-202610-pajero-super-exceed-announced': ['SUPER EXCEED', 1910, 2460],
+          'mitsubishi-202610-pajero-gsr-announced': ['GSR', 1900, 2400],
+        }
+        const [trim, height, weight] = announced[spec.id] ?? []
+        if (!trim || spec.source !== 'https://www.mitsubishi-motors.co.jp/lineup/pajero/spec/spe_02.html' ||
+            spec.releaseSource !== 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261029_1.html' ||
+            spec.sourceColumn !== `${trim} / 4WD / 3DA-LH3W / 7 / no sunroof / announced before sale` ||
+            !spec.grade.startsWith(`2026年10月 ${trim} `) || !spec.grade.includes('国内発売前') ||
+            spec.code !== '3DA-LH3W' || spec.length !== 4920 || spec.width !== 1925 ||
+            spec.height !== height || spec.wheelbase !== 2870 || spec.turningRadius !== 5.8 ||
+            spec.seats !== 7 || spec.weight !== weight || spec.drive !== '4WD' ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 12.1)
+          report('Mitsubishi announced PAJERO grade differs from official table')
+      } else if (slug === 'freed' && /^honda-200805-freed-/.test(spec.id)) {
+        const column = spec.id === 'honda-200805-freed-g-seven-4wd' ?
+          ['G', '4WD', 'DBA-GB4', 7, 1745, 1370, 14.0, '5AT'] :
+          spec.id === 'honda-200805-freed-g-eight-ff' ?
+            ['G Lパッケージ', 'FF', 'DBA-GB3', 8, 1715, 1300, 16.4, 'CVT'] : []
+        const [trim, drive, code, seats, height, weight, economy, gearbox] = column
+        if (!trim || spec.source !== 'https://www.honda.co.jp/factbook/auto/FREED/200805/17.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats} / ${gearbox}` ||
+            !spec.grade.startsWith(`2008年5月 ${trim} `) || spec.code !== code || spec.drive !== drive ||
+            spec.seats !== seats || spec.length !== 4215 || spec.width !== 1695 ||
+            spec.height !== height || spec.wheelbase !== 2740 || spec.turningRadius !== 5.2 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== '10・15' ||
+            spec.fuelEconomy.kmPerL !== economy)
+          report('Honda FREED 2008 launch seat configuration differs from official table')
+      } else if (slug === 'cr-v' && spec.id === 'honda-201210-crv-24g-4wd') {
+        if (spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2016/webcatalog/driving/pdf/cr_v_spec.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2012/4121011-cr-v.html' ||
+            spec.sourceColumn !== '24G / 4WD / DBA-RM4 / 5 / standard no leather' ||
+            !spec.grade.startsWith('2012年10月 24G ') || spec.code !== 'DBA-RM4' ||
+            spec.drive !== '4WD' || spec.length !== 4535 || spec.width !== 1820 ||
+            spec.height !== 1685 || spec.wheelbase !== 2620 || spec.turningRadius !== 5.5 ||
+            spec.seats !== 5 || spec.weight !== 1540 || spec.fuelEconomy?.cycle !== 'JC08' ||
+            spec.fuelEconomy.kmPerL !== 11.6)
+          report('Honda CR-V 2012 facelift grade differs from archived official table')
+      } else if (slug === 'cx-5' && /^mazda-202512-cx5-/.test(spec.id)) {
+        // The KF catalog fixes the 17/19-inch standard wheels and roof condition.
+        // Keep each PDF column tied to its engine, drive, weight and WLTC value.
+        const columns = [
+          ['20S i Selection', 'FF', '6BA-KFEP', 1540, 14.6, 2],
+          ['20S i Selection', '4WD', '6BA-KFEP', 1600, 14.0, 2],
+          ['25S Sports Appearance', 'FF', '6BA-KF5P', 1590, 13.8, 2],
+          ['25S Sports Appearance', '4WD', '6BA-KF5P', 1650, 13.0, 2],
+          ['XD i Selection', 'FF', '3DA-KF2P', 1630, 17.4, 3],
+          ['XD i Selection', '4WD', '3DA-KF2P', 1690, 16.6, 3],
+        ]
+        const row = columns.find(([trim, drive]) => spec.id === `mazda-202512-cx5-${trim.toLowerCase().replaceAll(' ', '-')}-${drive.toLowerCase()}`)
+        const [trim, drive, code, weight, economy, page] = row ?? []
+        if (!trim || spec.source !== `https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/cx-5_kf/common/pdf/cx-5_specification_202510.pdf#page=${page}` ||
+            spec.sourceColumn !== `${trim} / ${drive} / 6EC-AT / ${code} / 5 / standard roof and wheel` ||
+            !spec.grade.startsWith(`2025年12月 ${trim} ${drive}・`) || spec.code !== code ||
+            spec.drive !== drive || spec.seats !== 5 || spec.length !== 4575 || spec.width !== 1845 ||
+            spec.height !== 1690 || spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Mazda CX-5 KF catalog PDF column differs from grade, drive or measurement')
         }
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')

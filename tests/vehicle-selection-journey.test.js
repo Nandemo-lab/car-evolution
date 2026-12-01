@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addCandidate, candidateShareQuery, selectCandidateKeys, specJourneyLinks } from '../src/vehicle-selection-journey.js'
+import { addCandidate, candidateShareQuery, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks } from '../src/vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from '../src/vehicle-running-cost.js'
 import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 
@@ -18,15 +18,25 @@ test('candidate URL accepts only unique exact published grade keys, at most thre
 
 test('share URL contains only selected grades and known nonpersonal filters', () => {
   const query = candidateShareQuery([rows[0].key, rows[1].key], rows,
-    { seats: '7', slidingDoors: true, query: 'private', lengthMax: '4700' }, '?left=voxy%3A3&right=sienta%3A2')
+    { seats: '7', slidingDoors: true, query: 'private', lengthMax: '4700' }, '?left=voxy%3A3&right=sienta%3A2&purchaseYen=3000000&candidates=unknown')
   const values = new URLSearchParams(query)
   assert.equal(values.get('candidates'), `${rows[0].key},${rows[1].key}`)
   assert.equal(values.get('left'), 'voxy:3')
   assert.equal(values.get('right'), 'sienta:2')
   assert.equal(values.get('seats'), '7')
   assert.equal(values.has('query'), false)
+  assert.equal(values.has('purchaseYen'), false)
   assert.equal(specJourneyLinks('unknown', rows), null)
   assert.equal(specJourneyLinks(rows[1].key, rows).parking, '/parking-clearance.html?spec=sienta%3A2%3A2022-hybrid-z-5-ff')
+})
+
+test('changing several filters flags stale shortlist grades while preserving exact keys', () => {
+  const keys = rows.map(row => row.key)
+  const narrow = [rows[1]]
+  assert.deepEqual(shortlistFilterStatus(keys, rows, narrow),
+    { total: 3, matching: 1, outside: [rows[0].key, rows[2].key] })
+  assert.deepEqual(shortlistFilterStatus(keys, rows, rows), { total: 3, matching: 3, outside: [] })
+  assert.deepEqual(shortlistFilterStatus(['unknown'], rows, rows), { total: 0, matching: 0, outside: [] })
 })
 
 test('fuel cost keeps test cycle fixed and recovers only a positive premium with savings', () => {

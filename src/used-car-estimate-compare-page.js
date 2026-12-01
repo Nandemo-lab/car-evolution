@@ -1,7 +1,7 @@
 import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
-import { compareUsedOffers } from './used-offer-compare.js'
+import { compareUsedOffers, borrowableOfferDifference } from './used-offer-compare.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
 import { compareAutoLoanTerms } from './auto-loan-scenarios.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -16,7 +16,11 @@ const session = () => { try { return sessionStorage } catch { return null } }
 
 const form = document.getElementById('standalone-offer-form')
 const result = document.getElementById('standalone-offer-result')
-form?.addEventListener('input', () => { result.textContent = '' })
+const offerToLoan = document.createElement('p')
+offerToLoan.setAttribute('data-offer-to-loan', '')
+offerToLoan.hidden = true
+result?.after(offerToLoan)
+form?.addEventListener('input', () => { result.textContent = ''; offerToLoan.hidden = true; offerToLoan.replaceChildren() })
 form?.addEventListener('submit', event => {
   event.preventDefault()
   try {
@@ -24,7 +28,31 @@ form?.addEventListener('submit', event => {
     const { totalA, totalB, difference, lower } = compareUsedOffers(values)
     const lowerText = lower === 'same' ? '同額です。' : `候補${lower}が${difference}万円低い計算です。`
     result.textContent = `候補Aの差額は${totalA}万円、候補Bは${totalB}万円。${lowerText}保証・整備・修復歴・納車条件は別に確認してください。`
+    offerToLoan.replaceChildren()
+    for (const candidate of ['A', 'B']) {
+      const principal = borrowableOfferDifference(values, candidate)
+      if (principal == null) continue
+      if (offerToLoan.childNodes.length) offerToLoan.append(' ／ ')
+      const link = document.createElement('a')
+      link.href = '#loan-estimate-title'
+      link.textContent = `候補${candidate}の差額${principal}万円を借入額へ仮入力`
+      link.addEventListener('click', () => {
+        if (!loanForm) return
+        loanForm.elements.purchaseMan.value = ''
+        loanForm.elements.downMan.value = ''
+        loanForm.elements.principalMan.value = principal
+        if (selectedRow) {
+          removePlanningValue('purchaseYen', session(), selectedRow.key)
+          removePlanningValue('downPaymentYen', session(), selectedRow.key)
+        }
+        loanForm.dispatchEvent(new Event('input', { bubbles: true }))
+        loanResult.textContent = '下取り額は差額から控除済みです。さらに使う現金の頭金や借入対象外の費用を差し引き、実際の借入額に直してください。'
+      })
+      offerToLoan.append(link)
+    }
+    offerToLoan.hidden = offerToLoan.childNodes.length === 0
   } catch {
+    offerToLoan.hidden = true
     result.textContent = '六つの金額を0以上、0.1万円単位で入力してください。未確認の費用を勝手に0円と扱わないでください。'
   }
 })

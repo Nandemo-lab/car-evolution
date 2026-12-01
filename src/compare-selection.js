@@ -31,6 +31,14 @@ import { phase12VitzSpecs } from './phase12-vitz-specs.js'
 import { phase12ToyotaFaceliftSpecs } from './phase12-toyota-facelift-specs.js'
 import { phase12ToyotaLegacySpecs } from './phase12-toyota-legacy-specs.js'
 import { phase12AlphardLaunchSpecs } from './phase12-alphard-launch-specs.js'
+import { phase13HondaLegacySpecs } from './phase13-honda-legacy-specs.js'
+import { phase13ToyotaSpecs } from './phase13-toyota-specs.js'
+import { phase13SubaruBodySpecs } from './phase13-subaru-body-specs.js'
+import { phase13MitsubishiAnnouncedSpecs } from './phase13-mitsubishi-announced-specs.js'
+import { phase13NissanSerenaSpecs } from './phase13-nissan-serena-specs.js'
+import { phase13DaihatsuSpecs } from './phase13-daihatsu-specs.js'
+import { phase13MazdaSpecs } from './phase13-mazda-specs.js'
+import { phase13Rav4Specs } from './phase13-rav4-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -442,6 +450,14 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase12ToyotaFaceliftSpecs[key] ?? []),
     ...(phase12ToyotaLegacySpecs[key] ?? []),
     ...(phase12AlphardLaunchSpecs[key] ?? []),
+    ...(phase13HondaLegacySpecs[key] ?? []),
+    ...(phase13ToyotaSpecs[key] ?? []),
+    ...(phase13SubaruBodySpecs[key] ?? []),
+    ...(phase13MitsubishiAnnouncedSpecs[key] ?? []),
+    ...(phase13NissanSerenaSpecs[key] ?? []),
+    ...(phase13DaihatsuSpecs[key] ?? []),
+    ...(phase13MazdaSpecs[key] ?? []),
+    ...(phase13Rav4Specs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

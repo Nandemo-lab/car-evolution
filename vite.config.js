@@ -156,7 +156,7 @@ const COMPARISON_PAGES = {
     name: 'VOXY・NOAH・ESQUIREを見比べる',
     title: 'VOXY・NOAH・ESQUIREの違い｜世代と選び方 | CarVista',
     description: '現行90系VOXY・NOAHと80系ESQUIREを画像で比較。世代、フロントマスク、新車・中古車としての選び方を整理します。',
-    image: '/images/og/voxy-noah-esquire.png',
+    image: '/images/og/voxy-noah.webp',
     models: [
       { name: 'トヨタ VOXY', url: '/cars/voxy.html' },
       { name: 'トヨタ NOAH', url: '/cars/noah.html' },
@@ -277,7 +277,7 @@ const COMPARISON_PAGES = {
     name: 'N-BOX・SPACIAの違い',
     title: 'N-BOXとスペーシアの違い｜後席・装備・選び方 | CarVista',
     description: '現行N-BOXとSPACIAを画像、後席、パワートレイン、使い勝手で比較。軽スーパーハイトワゴン2台の選び方を整理します。',
-    image: '/images/og/n-box-spacia.webp',
+    image: '/images/cars/n-box/gen3-2023.webp',
     models: [
       { name: 'ホンダ N-BOX', url: '/cars/n-box.html' },
       { name: 'スズキ SPACIA', url: '/cars/spacia.html' },

@@ -39,7 +39,7 @@ const generations = [
     era: '2代目',
     title: 'NSP/NHP170系',
     code: 'NSP170G / NHP170G ほか',
-    comparisonCodes: ['NCP175G'],
+    comparisonCodes: ['NCP175G', 'NSP172G'],
     startYear: '2015',
     yearRange: '2015–2022',
     period: '2015年〜2022年',

@@ -1,6 +1,11 @@
 // Each decision fixes a manufacturer catalog row on each side. Do not infer
 // interior measurements or equipment from the exterior illustrations.
 import { phase12SeatDriveGuides } from './phase12-seat-drive-guides.js'
+import { phase13SeatDriveGuides } from './phase13-seat-drive-guides.js'
+import { phase13SeatDriveMore } from './phase13-seat-drive-more.js'
+import { phase13SeatDriveThird } from './phase13-seat-drive-third.js'
+import { phase13SeatDriveFourth } from './phase13-seat-drive-fourth.js'
+import { phase13SeatDriveFifth } from './phase13-seat-drive-fifth.js'
 export const seatDriveDecisions = [
   {
     slug: 'sienta-10-hybrid-x-five-seven-cargo', car: 'sienta', generation: 2,
@@ -147,4 +152,9 @@ export const seatDriveDecisions = [
     related: '/raize-a202-vezel-rv-city-suv-choice.html', relatedLabel: '街で使うSUV候補',
   },
   ...phase12SeatDriveGuides,
+  ...phase13SeatDriveGuides,
+  ...phase13SeatDriveMore,
+  ...phase13SeatDriveThird,
+  ...phase13SeatDriveFourth,
+  ...phase13SeatDriveFifth,
 ]

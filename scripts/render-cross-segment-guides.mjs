@@ -2,6 +2,7 @@ import { writeFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
 import { crossSegmentPurchaseExamples } from '../src/data/cross-segment-purchase-examples.js'
+import { phase13AltRenderedFollowups } from '../src/data/phase13-alt-rendered-followups.js'
 
 const root = new URL('../', import.meta.url)
 const safe = value => String(value).replace(/[&<>"']/g, char =>
@@ -24,6 +25,8 @@ export async function renderCrossGuide(guide) {
   const questions = guide.questions.map(([question, method]) => `<tr><th scope="row">${safe(question)}</th><td>${safe(method)}</td></tr>`).join('')
   const related = guide.next.map(item => `<li><a href="${safe(item.href)}">${safe(item.text)}</a></li>`).join('')
   const gradeCheck = guide.gradeCheck ? `<section><h2>${safe(guide.gradeCheck.title)}</h2><p>${safe(guide.gradeCheck.text)}</p><p>${guide.gradeCheck.sources.map(([label, url]) => `<a href="${safe(url)}" rel="noopener noreferrer">${safe(label)}</a>`).join('／')}</p></section>` : ''
+  const alt = phase13AltRenderedFollowups[guide.slug]
+  const altFollowup = alt ? `<section data-phase13-alt-link="${safe(alt.slug)}"><h2>${safe(alt.heading)}</h2><p>${safe(alt.text)} <a href="/${safe(alt.slug)}.html">公式資料で対象仕様を確認する</a></p></section>` : ''
   return `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head><body>
 <main class="sibling-guide sienta-code-guide" data-guide-id="${safe(guide.slug)}">
 <nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav>
@@ -35,7 +38,7 @@ export async function renderCrossGuide(guide) {
 <section><h2>どちらを候補に残すか</h2><p>${safe(guide.decision)}</p><ol class="steps"><li>車検証または注文書で型式、初度登録、定員、駆動方式を確認する。</li><li>選んだグレードのメーカー資料と現車装備を照合し、試乗・荷物・車庫の条件をそろえる。</li><li>支払総額、修復歴、整備記録、保証を1台ごとに書き出す。実際の状態や価格は個体ごとに異なる。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリスト</a> ｜ <a href="/parking-clearance.html">駐車枠と寸法を確認</a> ｜ <a href="/choose-two-vehicles.html?${safe(comparisonQuery)}">世代を指定して比較</a></p></section>
 ${crossSegmentPurchaseExamples[guide.slug] ? `<section><h2>見積もり前に残る判断</h2><p>${safe(crossSegmentPurchaseExamples[guide.slug])}</p></section>\n` : ''}${gradeCheck}<section><h2>関連ガイド</h2><ul>${related}</ul><p><a href="/cars/${safe(cars[0].slug)}.html">${safe(cars[0].car.vehicleName)}の歴代</a> ／ <a href="/cars/${safe(cars[1].slug)}.html">${safe(cars[1].car.vehicleName)}の歴代</a></p></section>${guide.followUp ? `
 <section class="cross-segment-next"><h2>${safe(guide.followUp.title)}</h2><p>${safe(guide.followUp.text)}</p><p><a href="${safe(guide.followUp.href)}">2018年の定員と動力を照合</a>｜<a href="${safe(guide.followUp.source)}" rel="noopener noreferrer">Honda2018年発売資料</a></p></section>` : ''}${guide.safetyFollowUp ? `\n<section><h2>${safe(guide.safetyFollowUp.title)}</h2><p>${safe(guide.safetyFollowUp.text)}</p><p><a href="${safe(guide.safetyFollowUp.href)}">公式資料に沿った装備の確認表</a></p></section>` : ''}
-<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${altFollowup}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
 }
 
