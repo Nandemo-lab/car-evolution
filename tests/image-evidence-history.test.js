@@ -16,7 +16,7 @@ test('image evidence keeps the previous downgrades and tracks unregistered asset
   assert.deepEqual(result.errors, [])
   assert.equal(result.approved, 357)
   assert.equal(result.statuses.VERIFIED, 43)
-  assert.equal(result.statuses.PARTIAL, 36)
+  assert.equal(result.statuses.PARTIAL, 42)
   assert.equal(result.registered, 357)
   assert.equal(result.unregistered.length, 0)
   assert.equal(result.statuses.UNVERIFIED, 116)
