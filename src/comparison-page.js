@@ -20,7 +20,7 @@ const pages = {
     eyebrow: 'SIDE BY SIDE',
     title: 'NOAH・SERENA・STEP WGNの違い',
     intro: '家族で使うMクラスミニバンの3台を、同じ視点で並べました。フロントマスクから、それぞれが目指すキャラクターを見比べます。',
-    guideNote: 'ここでは、現行モデルの代表的な仕様を同一条件で比較しています。装備や価格ではなく、まずデザインがつくる印象に注目してください。',
+    guideNote: '画像の角度をそろえた外観比較です。下の諸元はNOAH 2022年HYBRID Z・7人、SERENA 2023年e-POWER ハイウェイスターV・8人、STEP WGN 2022年e:HEV SPADA・7人で、年式・定員・動力が同一ではありません。費用や装備は候補車の仕様をそろえて判断してください。',
     cars: [noah, serena, stepwgn],
     images: {
       NOAH: { standard: '/images/comparisons/noah-serena-stepwgn-noah-v1.png' },
@@ -70,7 +70,7 @@ const pages = {
     eyebrow: 'SIDE BY SIDE',
     title: 'FREED・SIENTAの違い',
     intro: '家族で使うコンパクトミニバンの2台を、同じ視点で並べました。取り回しのよさを保ちながら、顔つきの考え方がどう違うかを見比べます。',
-    guideNote: 'ここでは、現行モデルの代表的な仕様を同じ条件で比較しています。装備や価格ではなく、まずフロントマスクがつくる印象に注目してください。',
+    guideNote: '画像の視点をそろえた外観比較です。下の諸元はFREED 2024年AIR EX e:HEV・6人とSIENTA 2022年HYBRID Z・7人。年式・座席構成が違うため、室内や費用の差を車名全体の差とみなさず、購入候補のグレードで確認してください。',
     cars: [freed, sienta],
     images: {
       FREED: { standard: '/images/cars/freed/compare-standard-v2.png' },
@@ -94,7 +94,7 @@ const pages = {
     eyebrow: 'SIDE BY SIDE',
     title: 'N-BOX・SPACIAの違い',
     intro: '軽スーパーハイトワゴンを代表する2台を、同じ視点で並べました。背の高いボディに、どんな表情とキャラクターを与えているかを見比べます。',
-    guideNote: 'ここでは、現行モデルの代表的な仕様を同じ条件で比較しています。グレードや装備の優劣ではなく、デザインがつくる印象に注目してください。',
+    guideNote: '画像の視点をそろえた外観比較です。下の諸元は2023年N-BOX標準NA・FFとSPACIA HYBRID X・2WD。ガソリンとマイルドハイブリッド、運転支援の装着条件は異なります。外観画像から装備や燃料費を判断しないでください。',
     cars: [nBox, spacia],
     images: {
       'N-BOX': { standard: '/images/cars/n-box/compare-standard-v3.png' },
@@ -260,15 +260,18 @@ Object.assign(page, decisionGuides[slug] || {})
 
 const cards = page.cars.flatMap((car) => {
   const generations = page.cars.length === 1 ? car.generations : [car.generations.at(-1)]
-  return generations.map((generation) => `
+  return generations.map((generation) => {
+    const image = page.images?.[car.vehicleName]?.standard || generation.image
+    return `
     <a class="comparison-card" href="/cars/${car.vehicleName.toLowerCase().replaceAll(' ', '-')}.html">
-      <img src="${page.images?.[car.vehicleName]?.standard || generation.image}" alt="${car.vehicleName} ${generation.title}" decoding="async" />
+      ${image ? `<img src="${image}" alt="${car.vehicleName} ${generation.title}" decoding="async" />` : '<span class="comparison-next-image-hold">公式画像で照合</span>'}
       <span class="comparison-card-copy">
         <span class="comparison-card-name">${car.vehicleName}</span>
         <span class="comparison-card-meta">${generation.title} · ${generation.period}</span>
         ${page.notes?.[car.vehicleName] ? `<span class="comparison-card-note">${page.notes[car.vehicleName]}</span>` : ''}
       </span>
-    </a>`)
+    </a>`
+  })
 }).join('')
 
 // Preserve the parser-inserted ad and exact prerendered comparison; handlers below still attach.

@@ -308,7 +308,7 @@ if (form) {
     }).filter(Boolean).join(' ／ ') || '<a href="/parking-clearance.html">年式・グレードの寸法を確認して駐車枠と比べる</a>'
     const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p><a href="/used-car-estimate-compare.html">2件の見積書を同じ条件で比較する</a> ／ <a href="/used-car-condition-checklist.html">現車確認の項目を見る</a></p></section>`
     result.innerHTML = `<h2>比較結果</h2><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
-      ${row('代表画像', compared.map(item => `<figure class="guide-visual"><img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy"><figcaption>比較用の制作画像。実車の仕様は証明できません。</figcaption></figure>`))}
+      ${row('代表画像', compared.map(item => item.image ? `<figure class="guide-visual"><img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy"><figcaption>比較用の制作画像。実車の仕様は証明できません。</figcaption></figure>` : '<span>制作画像は外観不一致のため掲載停止。メーカー公式写真で対象年式を確認してください。</span>'))}
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
       ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
       ${row('外観の手がかり', compared.map(item => safe(item.features.join('／') || '車種ページの公式資料を確認')))}

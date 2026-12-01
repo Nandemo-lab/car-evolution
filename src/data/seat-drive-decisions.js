@@ -45,7 +45,7 @@ export const seatDriveDecisions = [
   },
   {
     slug: 'harrier-80-z-leather-gas-ff-vs-4wd', car: 'harrier', generation: 3,
-    image: '/images/cars/harrier/gen4-2020-mxua80.png',
+    image: null,
     title: 'ハリアー80系ZレザーパッケージFFと4WD｜2020年型の型式・燃費',
     description: '2020年ハリアー80系Zレザーパッケージ・2.0Lガソリン・5人乗りをFFと4WDで固定。公式重量とWLTC、車庫・冬道・中古車費用の確認。',
     left: '2020-10130073', right: '2020-10130080',

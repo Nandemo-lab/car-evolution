@@ -122,7 +122,7 @@ export default {
       "title": "ハリアー60系・80系比較",
       "text": "低いルーフのSUVとも使い勝手を見比べる。",
       "href": "/harrier-60-vs-80.html",
-      "image": "/images/cars/harrier/gen4-2020-mxua80.png"
+      "image": null
     }
   ],
   "sources": [
