@@ -46,8 +46,8 @@ mkdirSync(out, { recursive: true })
           const img = card.querySelector('img')
           const rect = card.getBoundingClientRect()
           const frame = card.querySelector('.mini-card-photo').getBoundingClientRect()
-          return { href: card.getAttribute('href'), x: rect.x, y: rect.y, width: rect.width,
-            height: rect.height, frame: [frame.x, frame.y, frame.width, frame.height],
+          return { href: card.getAttribute('href'), x: rect.x, y: rect.y + scrollY, width: rect.width,
+            height: rect.height, frame: [frame.x, frame.y + scrollY, frame.width, frame.height],
             scale: img ? Number(getComputedStyle(img).getPropertyValue('--top-card-scale')) : null,
             src: img?.getAttribute('src') || null, loaded: img ? img.naturalWidth > 0 : true }
         }))
@@ -62,7 +62,12 @@ mkdirSync(out, { recursive: true })
               new Promise(resolve => setTimeout(resolve, 3500)),
             ])))
           })
-          await group.screenshot({ path: `${out}/${stage}-${width}-${name.toLowerCase()}.png`, animations: 'disabled' })
+          await group.screenshot({
+            path: `${out}/${stage}-${width}-${name.toLowerCase()}.png`, animations: 'disabled',
+            // Fixed navigation can cover the first row when Playwright scrolls
+            // a long group into the viewport. Hide overlays only for evidence.
+            style: '.mobile-site-header,.mobile-scroll-top{visibility:hidden!important}',
+          })
         }
       }
       if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) {
