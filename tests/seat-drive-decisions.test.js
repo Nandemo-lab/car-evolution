@@ -6,9 +6,9 @@ import { practicalGuides } from '../src/data/practical-guides.js'
 import { practicalVerification } from '../src/data/practical-verification.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
-test('ten distinct seat and drive decisions retain two exact official rows', async () => {
-  assert.equal(seatDriveDecisions.length, 10)
-  assert.equal(new Set(seatDriveDecisions.map(item => item.slug)).size, 10)
+test('distinct seat and drive decisions retain two exact official rows', async () => {
+  assert.ok(seatDriveDecisions.length >= 12)
+  assert.equal(new Set(seatDriveDecisions.map(item => item.slug)).size, seatDriveDecisions.length)
   for (const guide of seatDriveDecisions) {
     const specs = availableComparisonSpecs(guide.car, guide.generation)
     const [left, right] = [guide.left, guide.right].map(id => specs.find(spec => spec.id === id))
