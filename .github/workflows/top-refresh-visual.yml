@@ -5,6 +5,7 @@ on:
     paths:
       - index.html
       - src/home.js
+      - src/home-cars-html.js
       - src/home-refresh.css
       - src/assets/home/**
       - scripts/capture-home-refresh.cjs
@@ -29,6 +30,13 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-refresh.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
       - run: node scripts/capture-home-refresh.cjs
+      - uses: actions/upload-artifact@v5
+        with:
+          name: top-refresh-built-top
+          path: |
+            dist/index.html
+            dist/assets/
+          retention-days: 7
       - name: Capture unchanged TOP for before comparison
         run: |
           git fetch --depth=1 origin codex/top-card-scale-four-20261201
