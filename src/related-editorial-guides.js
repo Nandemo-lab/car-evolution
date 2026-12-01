@@ -1,5 +1,7 @@
 import { historyGuides } from './data/history-guide-data.js'
 import { gradeDecisionGuides } from './data/grade-decision-guides.js'
+import { phase19ParkingSeatGuides } from './data/phase19-parking-seat-guides.js'
+import { carCostRound3Guides } from './data/phase19-cost-round3-guides.js'
 import { safetyDecisionGuides } from './data/safety-decision-guides.js'
 import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
 import { seatDriveDecisions } from './data/seat-drive-decisions.js'
@@ -9,6 +11,33 @@ import { visualChangeGuides } from './data/visual-change-guides.js'
 // entry point from the model catalogue. Keep this list explicit: a newly
 // drafted guide should not become public just because it was added to data.
 const featured = new Set([
+  'roomy-2016-vs-2020-welcome-slide-usb-family',
+  'roox-b4-2020-vs-2023-comfort-pack-rear',
+  'cx5-kf-2017-feb-vs-aug-safety-standard',
+  'legacy-bn-bs-2014-b4-outback-cargo-use',
+  'kicks-p15-2020-vs-2022-epower-motor-ff',
+  'cx5-kf-2018-g25t-vs-d22-fuel-maintenance',
+  'wagonr-smile-2021-vs-2024-brake-hold-grade',
+  'forester-sk-2018-advance-vs-2020-sport-powertrain',
+  'alphard-30-2015-vs-2018-v6-eight-speed-used',
+  'harrier-60-2017-turbo-vs-hybrid-ff-awd',
+  'vezel-ru-2019-touring-turbo-vs-hybrid-rs',
+  'corollacross-2021-vs-2023-gas-engine-hybrid-update',
+  'delica-d5-2019-adblue-used-running-check',
+  'raize-2019-vs-2021-gas-ff-turbo-na',
+  'legacy-outback-bs-2014-vs-bt-2021-turbo-eyesightx',
+  'sienta-170-2015-vs-10-2022-rear-door-cycle',
+  'insight-ze2-2009-ima-vs-ze4-2018-immd-used',
+  'solio-ma36-2015-mild-vs-ma46-2016-hybrid-ags',
+  'crv-rw-2018-turbo-vs-hybrid-awd-running',
+  'stepwgn-rp-2015-turbo-vs-2017-spada-hybrid-used',
+  'freed-gb7-2016-idcd-vs-gt-2024-ehev-used',
+  'noah-80-2014-hev-ff-vs-90-2022-e-four-snow',
+  'serena-c27-2018-vs-c28-2023-epower-engine',
+  'delica-d5-2017-vs-2019-diesel-six-eight-at',
+  'aqua-nhp10-2011-vs-mxpk-2021-battery-power',
+  'none-jg1-2012-cvt-vs-jg3-2020-rs-six-mt',
+  'rav4-50-2019-three-awd-systems-used-choice',
   'prius-phv-2017-four-vs-2019-five-seat-used',
   'elgrand-e52-vip-four-vs-seven-seat-used',
   'yaris-2020-g-15-six-mt-vs-cvt-used',
@@ -97,6 +126,18 @@ export function relatedEditorialGuides(car, slug = car.slug) {
       href: `/${item.slug}.html`,
       label: item.title,
       description: item.answer,
+      image: item.image,
+    })),
+    ...phase19ParkingSeatGuides.filter(item => item.car === slug).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.lead,
+      image: '',
+    })),
+    ...carCostRound3Guides.filter(item => item.left[0] === slug || item.right[0] === slug).map(item => ({
+      href: `/${item.slug}.html`,
+      label: item.title,
+      description: item.description,
       image: item.image,
     })),
     ...safetyDecisionGuides.filter(item => item.models.some(model => model.url === `/cars/${slug}.html`)).map(item => ({

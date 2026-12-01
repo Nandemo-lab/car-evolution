@@ -82,7 +82,7 @@ const generations = [
     era: '現行モデル',
     title: 'MA27S / MA37S型',
     code: 'MA27S / MA37S',
-    comparisonCodes: ['MA47S'],
+    comparisonCodes: ['MA47S', 'MAD7S'],
     startYear: '2020',
     yearRange: '2020–現在',
     period: '2020年〜現在',

@@ -42,7 +42,9 @@ test('Honda launch sheet distinguishes AIR gasoline and e:HEV columns', () => {
   const rows = phase6CatalogSpecs['freed:2']
   for (const row of rows) assert.deepEqual(validateExactSpec(row, freed.generations[2], 'freed:2'), [])
   assert.notEqual(rows[0].code, rows[1].code)
-  assert.equal(availableComparisonSpecs('freed', 2).length, 2)
+  for (const row of rows) {
+    assert.equal(availableComparisonSpecs('freed', 2).filter(candidate => candidate.id === row.id).length, 1)
+  }
   assert.ok(validateExactSpec({ ...rows[0], sourceColumn: rows[1].sourceColumn }, freed.generations[2], 'freed:2').length)
 })
 

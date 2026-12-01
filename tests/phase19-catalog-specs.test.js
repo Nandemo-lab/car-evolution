@@ -43,7 +43,8 @@ test('2017 facelift, engine alternatives and 2018 Prius grades remain grade- and
   assert.deepEqual([x4wd.weight, z4wd.weight], [1430, 1450])
   const mazda = availableComparisonSpecs('cx-5', 0).filter(row => row.id.startsWith('mazda-201811'))
   assert.deepEqual(mazda.map(row => row.fuelEconomy.kmPerL), [14.6, 12.6, 12.2, 19.4, 18.6])
-  const roox = availableComparisonSpecs('roox', 0).filter(row => row.id.startsWith('nissan-202306'))
+  const originalIds = new Set(phase19CatalogSpecs['roox:0'].map(row => row.id))
+  const roox = availableComparisonSpecs('roox', 0).filter(row => originalIds.has(row.id))
   assert.deepEqual(roox.map(row => [row.code, row.height, row.weight]), [
     ['5AA-B44A', 1780, 950], ['4AA-B45A', 1780, 970], ['5AA-B47A', 1800, 1010],
   ])

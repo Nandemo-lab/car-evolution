@@ -25,7 +25,18 @@ for (const item of historyGuides.slice(0, limit)) {
   const neighborLinks = adjacent.length
     ? `<section><h2>前後の世代も確認する</h2><p>この比較に登場した世代から続けて確認できます。型式が連続していても、改良と全面改良は別の時期です。</p><div class="guide-actions">${adjacent.map(other => `<a href="/${escape(other.slug)}.html">${escape(other.title)}</a>`).join('')}</div></section>`
     : ''
-  const html = `<!doctype html>
+  const prior = await readFile(`${item.slug}.html`, 'utf8').catch(() => '')
+  const sourceEnd = '資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>'
+  const afterSource = prior.indexOf(sourceEnd)
+  const beforeFooter = prior.indexOf('<footer class="guide-footer">')
+  const specContinuation = item.slug === 'tanto-l350s-vs-l375s-exterior'
+    ? prior.match(/<section><h2>同じX・2WDで増えた高さとドアを分ける<\/h2>[\s\S]*?<\/section>/)?.[0] || '' : ''
+  const legacyAfter = afterSource >= 0 && beforeFooter > afterSource
+    ? prior.slice(afterSource + sourceEnd.length, beforeFooter)
+      .replace(/<section data-phase19-(?:detail|second|r2)[^>]*>[\s\S]*?<\/section>\s*/g, '')
+      .replace(/<section><h2>同じX・2WDで増えた高さとドアを分ける<\/h2>[\s\S]*?<\/section>/g, '').trim()
+    : ''
+  let html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav>
 <header class="guide-hero"><h1>${escape(item.title)}</h1><p>${escape(item.name)}を、発売資料と二つの代表制作画像から整理します。年式・グレード・駆動方式が異なる中古車の見た目と装備を一律に断定しません。</p></header>
@@ -41,6 +52,18 @@ ${neighborLinks}
 <section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>
 ${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
+  // The two legacy launch tables contain hand-verified captions and rows that
+  // must survive regeneration of the surrounding page.
+  const preserved = {
+    'kicks-p15-vs-p16-exterior': ['外観を並べて、見る場所を決める', '発売時期・型式の確認表'],
+    'vitz-10-vs-90-exterior': ['発売時期・型式の確認表'],
+  }[item.slug] || []
+  for (const heading of preserved) {
+    const section = new RegExp(`<section><h2>${heading}</h2>[\\s\\S]*?</section>`)
+    const original = prior.match(section)?.[0]
+    if (original) html = html.replace(section, original)
+  }
+  html = html.replace('<footer class="guide-footer">', `${specContinuation}${legacyAfter}<footer class="guide-footer">`)
   // Some existing guides have a hand-edited continuation into a later
   // cross-segment story. Preserve it when regenerating source-backed copy.
   const previous = await readFile(`${item.slug}.html`, 'utf8').catch(() => '')

@@ -330,6 +330,7 @@ if (form) {
       ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
       ${row('外観の手がかり', compared.map(item => safe(item.features.join('／') || '車種ページの公式資料を確認')))}
       ${row('数値の対象仕様', compared.map(item => safe(item.spec?.grade || '年式・グレードを特定した諸元は未確認')))}
+      ${compared.some(item => item.spec?.sourceCondition) ? row('資料の測定条件', compared.map(item => safe(item.spec?.sourceCondition || '対象資料の個別条件を確認してください'))) : ''}
       ${row('数値の対象型式', compared.map(item => safe(item.spec?.code || '未確認')))}
       ${row('全長', compared.map(item => dimension(item, 'length')))}
       ${row('全幅', compared.map(item => dimension(item, 'width')))}

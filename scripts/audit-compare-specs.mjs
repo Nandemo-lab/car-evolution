@@ -39,7 +39,7 @@ export function validateExactSpec(spec, generation, label) {
     if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
-    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|newsroom\.mazda\.com|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   // Catalog pages identify one model and release month. A valid Toyota URL
   // for another sibling car must never certify this grade's measurements.
@@ -51,6 +51,40 @@ export function validateExactSpec(spec, generation, label) {
       if (!expected.includes(catalog[1])) report('catalog vehicle differs from selected car')
       const month = (spec.grade ?? '').match(/^(\d{4})年(\d{1,2})月/)
       if (!month || +month[1] !== +catalog[2] || +month[2] !== +catalog[3]) report('catalog release month differs from stated grade')
+    }
+    // Additional manufacturer PDFs retain their actual table-column identity
+    // separately from the older sourceColumn matrices below. Check the
+    // identity and preserve it for duplicate-source detection in the full audit.
+    if (spec.sourceTableColumn !== undefined) {
+      const column = /^(.+?) \/ (2WD|4WD) \/ ([A-Z0-9-]+) \/ (\d+)(?: \/ .+)?$/.exec(spec.sourceTableColumn)
+      if (!/\.pdf#page=\d+$/.test(spec.source)) report('manufacturer table column requires a page-specific PDF source')
+      if (!column || !spec.grade.includes(column[1]) ||
+          (spec.drive === 'FF' ? '2WD' : spec.drive) !== column[2] ||
+          spec.code !== column[3] || spec.seats !== +column[4]) {
+        report('manufacturer PDF table column differs from grade, drive, type or seating')
+      }
+    }
+    // The 1998 AUTECH heritage page provides an explicit, non-PDF four-row
+    // matrix. Tie each historical E50 type to that official row without
+    // allowing the PDF-only sourceTableColumn to mask an HTML source.
+    if (spec.sourceHistoryRow !== undefined) {
+      const columns = [
+        ['KD-AVE50', '2WD', 1925, '3.2L ディーゼルターボ・4速AT'],
+        ['E-ALWE50', '4WD', 1930, '3.3L ガソリン・4速AT'],
+        ['KD-AVWE50', '4WD', 1930, '3.2L ディーゼルターボ・4速AT'],
+      ]
+      const row = columns.find(([code]) => spec.code === code)
+      const [code, drive, height, powertrain] = row ?? []
+      if (label.split(':')[0] !== 'elgrand' ||
+          spec.source !== 'https://www.autech.co.jp/history/sv/elgrand_rider_1998.html' ||
+          spec.sourceTableColumn !== undefined || spec.sourceColumn !== undefined ||
+          !row || spec.sourceHistoryRow !== `ライダー / ${drive} / ${code} / 8 / 1998-10 AUTECH history` ||
+          !spec.grade.startsWith(`1998年10月 ライダー ${powertrain.includes('ディーゼル') ? '3.2Lディーゼルターボ' : '3.3Lガソリン'}・${drive}・8人乗り`) ||
+          spec.drive !== drive || spec.length !== 4800 || spec.width !== 1775 ||
+          spec.height !== height || spec.seats !== 8 || spec.powertrain !== powertrain ||
+          spec.weight !== undefined || spec.fuelEconomy !== undefined) {
+        report('AUTECH history row differs from verified type, drive or dimensions')
+      }
     }
     if (spec.sourceColumn !== undefined) {
       if (slug === 'levorg' && spec.id === 'subaru-201708-levorg-sti-20-awd') {
@@ -181,6 +215,23 @@ export function validateExactSpec(spec, generation, label) {
             spec.weight !== weight || spec.fuelEconomy?.cycle !== 'JC08' ||
             spec.fuelEconomy.kmPerL !== economy) {
           report('Honda VEZEL 2018 facelift table column differs')
+        }
+      } else if (slug === 'vezel' && /^honda-201312-vezel-(?:hybrid-x|hybrid-z|x-ff|s-ff)/.test(spec.id) && spec.source === 'https://www.honda.co.jp/factbook/auto/VEZEL/201312/P26.pdf#page=1') {
+        const known = [
+          ['honda-201312-vezel-hybrid-x-ff', 'HYBRID X', 'FF', 'DAA-RU3', 1280, 26.0],
+          ['honda-201312-vezel-hybrid-x-lpackage-4wd', 'HYBRID X Lパッケージ', '4WD', 'DAA-RU4', 1370, 21.6],
+          ['honda-201312-vezel-hybrid-z-ff', 'HYBRID Z', 'FF', 'DAA-RU3', 1300, 24.2],
+          ['honda-201312-vezel-x-ff', 'X', 'FF', 'DBA-RU1', 1190, 20.6],
+          ['honda-201312-vezel-s-ff', 'S', 'FF', 'DBA-RU1', 1210, 19.2],
+        ]
+        const row = known.find(([id]) => id === spec.id)
+        if (!row || spec.sourceColumn !== `${row[1]} / ${row[2]} / ${row[3]} / 5 / standard wheel` ||
+            !spec.grade.startsWith(`2013年12月 ${row[1]} `) ||
+            spec.drive !== row[2] || spec.code !== row[3] || spec.weight !== row[4] ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy?.kmPerL !== row[5] ||
+            spec.length !== 4295 || spec.width !== 1770 || spec.height !== 1605 ||
+            spec.wheelbase !== 2610 || spec.turningRadius !== 5.3 || spec.seats !== 5) {
+          report('Honda VEZEL launch grade source differs from measured grade column')
         }
       } else if (slug === 'vezel' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/VEZEL\/(?:201312\/P26|202104\/P29)\.pdf#page=1$/.test(spec.source)) {
         const month = spec.source.includes('/201312/') ? '2013年12月 ' : '2021年4月 '
@@ -399,7 +450,12 @@ export function validateExactSpec(spec, generation, label) {
       } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/factbook/auto/CR-V/201808/P33.pdf#page=1') {
         const match = /^(HYBRID EX|EX) \/ (FF|4WD) \/ (6AA-RT[56]|DBA-RW[12]) \/ ([57])$/.exec(spec.sourceColumn)
         if (!match || !spec.grade.startsWith(match[1] === 'HYBRID EX' ? '2018年11月 ' : '2018年8月 ') ||
-            !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4]) {
+            !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4] ||
+            (/^honda-201808-crv-ex-gas-4wd-/.test(spec.id) &&
+              (spec.sourceColumn !== `EX / 4WD / DBA-RW2 / ${spec.seats}` ||
+                ![5, 7].includes(spec.seats) || spec.weight !== (spec.seats === 5 ? 1590 : 1640) ||
+                spec.length !== 4605 || spec.width !== 1855 || spec.height !== 1690 ||
+                spec.wheelbase !== 2660 || spec.fuelEconomy !== undefined))) {
           report('Honda CR-V PDF grade table column differs from selected grade')
         }
       } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/auto-archive/cr-v/2022/common/pdf/crv_spec_list.pdf#page=1') {
@@ -777,6 +833,8 @@ export function validateExactSpec(spec, generation, label) {
           'honda-201203-stepwgn-g-4wd': ['G', '4WD', 'DBA-RK2', 1650, 11.8, 5.3],
           'honda-201203-stepwgn-l-ff': ['L', 'FF', 'DBA-RK1', 1600, 13.4, 5.3],
           'honda-201203-stepwgn-li-4wd': ['Li', '4WD', 'DBA-RK2', 1710, 11.6, 5.3],
+          'honda-201203-stepwgn-smart-style-4wd': ['G スマートスタイル エディション', '4WD', 'DBA-RK2', 1670, 11.6, 5.3],
+          'honda-201203-stepwgn-li-ff': ['Li', 'FF', 'DBA-RK1', 1640, 13.4, 5.3],
           'honda-201409-stepwgn-spada-s-ff': ['SPADA S', 'FF', 'DBA-RK5', 1640, 14.8, 5.3],
           'honda-201409-stepwgn-spada-s-4wd': ['SPADA S', '4WD', 'DBA-RK6', 1710, 13.6, 5.6],
           'honda-201409-stepwgn-spada-z-ff': ['SPADA Z', 'FF', 'DBA-RK5', 1650, 14.8, 5.3],
@@ -790,8 +848,11 @@ export function validateExactSpec(spec, generation, label) {
         const old = spec.id.includes('201203')
         const source = old ? 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2012/webcatalog/spec/pdf/stepwgn_spec0401.pdf#page=1' :
           'https://www.honda.co.jp/auto-archive/stepwgn/normal/2015/webcatalog/performance/spec/pdf/stepwgn_spec140919.pdf#page=1'
-        if (!trim || spec.source !== source || spec.sourceColumn !== `${trim} / ${drive} / ${code} / 8 / without options` ||
-            !spec.grade.startsWith(`${old ? '2012年3月' : '2014年9月'} ${trim} ${drive}`) ||
+        const newArchiveColumn = ['honda-201203-stepwgn-smart-style-4wd', 'honda-201203-stepwgn-li-ff'].includes(spec.id)
+        const columnLabel = `${trim} / ${drive} / ${code} / 8 / ${newArchiveColumn ? '15-inch wheels' : 'without options'}`
+        const gradePrefix = `${old ? '2012年3月' : '2014年9月'} ${trim}${newArchiveColumn ? '・' : ' '}${drive}`
+        if (!trim || spec.source !== source || spec.sourceColumn !== columnLabel ||
+            !spec.grade.startsWith(gradePrefix) ||
             spec.code !== code || spec.drive !== drive || spec.weight !== weight ||
             spec.length !== 4690 || spec.width !== 1695 || spec.height !== (drive === '4WD' ? 1830 : 1815) ||
             spec.wheelbase !== 2855 || spec.turningRadius !== radius || spec.seats !== 8 ||
@@ -932,6 +993,159 @@ export function validateExactSpec(spec, generation, label) {
             spec.weight !== weight || spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
           report('Mazda CX-5 KF catalog PDF column differs from grade, drive or measurement')
         }
+      } else if (slug === 'jimny' && /^suzuki-20(?:25|26).*nomade-fc-/.test(spec.id)) {
+        const old = spec.id === 'suzuki-202504-nomade-fc-4at'
+        const gearbox = old ? '4AT' : /-(5mt|4at)$/.exec(spec.id)?.[1]?.toUpperCase()
+        const machine = old ? 'GFCR' : gearbox === '5MT' ? 'GFCU-2' : 'GFCR-2'
+        const weight = old ? 1190 : gearbox === '5MT' ? 1200 : 1210
+        const economy = gearbox === '5MT' ? 14.9 : 13.6
+        const source = old
+          ? 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/jimnysmall/214.pdf#page=1'
+          : 'https://www.suzuki.co.jp/car/accessory/webbook/jimny_nomade/data/all_page.pdf#page=18'
+        const month = old ? '2025年4月' : '2026年7月'
+        if (!gearbox || spec.source !== source || spec.sourceColumn !== `FC / 4WD / ${gearbox} / ${machine}` ||
+            !spec.grade.startsWith(`${month} ジムニーノマド FC・4WD・${gearbox}・4人乗り`) ||
+            spec.code !== '3BA-JC74W' || spec.drive !== '4WD' || spec.seats !== 4 ||
+            spec.length !== 3890 || spec.width !== 1645 || spec.height !== 1725 ||
+            spec.wheelbase !== 2590 || spec.turningRadius !== 5.7 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            (!old && spec.releaseSource !== 'https://www.suzuki.co.jp/release/a/2026/0130/')) {
+          report('Suzuki Jimny Nomade gearbox or revision differs from archived grade table')
+        }
+      } else if (slug === 'freed' && /^honda-202611-freed-/.test(spec.id)) {
+        const columns = [
+          ['e:HEV AIR', '4WD', '6AA-GT7', 1695, 1780, 6],
+          ['AIR', '4WD', '5BA-GT3', 1695, 1780, 6],
+          ['e:HEV CROSSTAR', 'FF', '6AA-GT6', 1720, 1755, 5],
+          ['CROSSTAR', '4WD', '5BA-GT4', 1720, 1780, 6],
+          ['e:HEV AIR EX', 'FF', '6AA-GT5', 1695, 1755, 5],
+          ['e:HEV AIR EX', '4WD', '6AA-GT7', 1695, 1780, 5],
+          ['AIR EX', 'FF', '5BA-GT1', 1695, 1755, 5],
+          ['AIR EX', '4WD', '5BA-GT3', 1695, 1780, 5],
+        ]
+        const row = columns.find(([trim, drive, code, , , seats]) =>
+          spec.id === `honda-202611-freed-${trim.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}-${drive.toLowerCase()}-${seats}`)
+        const [trim, drive, code, width, height, seats] = row ?? []
+        if (!trim || spec.source !== 'https://www.honda.co.jp/FREED/common/pdf/freed_spec_list.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2026/4261119-freed.html' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / ${seats}` ||
+            !spec.grade.startsWith(`2026年11月 ${trim}・${drive}・${seats}人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== seats ||
+            spec.length !== 4310 || spec.width !== width || spec.height !== height ||
+            spec.wheelbase !== 2740 || spec.turningRadius !== 5.2 ||
+            spec.weight !== undefined || spec.fuelEconomy !== undefined) {
+          report('Honda FREED 2026 grade, drive or measured dimensions differ from official table')
+        }
+      } else if (slug === 'solio' && spec.id === 'suzuki-200508-solio-13e-4wd-4at') {
+        if (spec.source !== 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/wagonrsolio/170.pdf' ||
+            spec.sourceColumn !== '1.3E / 4WD / ABA-MA34S / 4AT' ||
+            !spec.grade.startsWith('2005年8月 1.3E・フルタイム4WD・4AT・5人乗り') ||
+            spec.code !== 'ABA-MA34S' || spec.drive !== '4WD' ||
+            spec.length !== 3545 || spec.width !== 1620 || spec.height !== 1665 ||
+            spec.weight !== 1010 || spec.fuelEconomy?.cycle !== '10・15' ||
+            spec.fuelEconomy.kmPerL !== 16.4) {
+          report('Suzuki SOLIO 2005 4WD grade table differs')
+        }
+      } else if (slug === 'solio' && /^suzuki-202501-solio-hybrid-mz-z12e-/.test(spec.id)) {
+        const drive = spec.id.endsWith('-ff') ? 'FF' : '4WD'
+        const [weight, economy, machine] = drive === 'FF' ? [1030, 22.0, 'FBZB-3'] : [1070, 20.7, 'FBZP-ZN3']
+        if (spec.source !== 'https://www.suzuki.co.jp/car/accessory/webbook/solio/data/all_page.pdf#page=26' ||
+            spec.codeSource !== 'https://www.suzuki.co.jp/dealer/sj-admin/sharefiles/2025.01.16%E3%82%BD%E3%83%AA%E3%82%AA_67888b2426275.pdf#page=1' ||
+            spec.releaseSource !== 'https://www.suzuki.co.jp/release/a/2025/0116/index.html' ||
+            spec.sourceColumn !== `HYBRID MZ / ${drive} / ${machine} / 5AA-MAD7S` ||
+            !spec.grade.startsWith(`2025年1月 HYBRID MZ・${drive}・CVT・5人乗り`) ||
+            spec.code !== '5AA-MAD7S' || spec.drive !== drive || spec.seats !== 5 ||
+            spec.length !== 3810 || spec.width !== 1645 || spec.height !== 1745 ||
+            spec.wheelbase !== 2480 || spec.turningRadius !== 4.8 ||
+            spec.weight !== weight || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== economy || !spec.powertrain.startsWith('Z12E 1.197L')) {
+          report('Suzuki SOLIO 2025 engine or drive PDF column differs')
+        }
+      } else if (slug === 'roomy' && /^toyota-202009-roomy-/.test(spec.id)) {
+        const turbo = spec.id === 'toyota-202009-roomy-custom-gt-ff'
+        const [trim, drive, fullCode, code, length, radius, weight, economy, engine] = turbo
+          ? ['カスタムG-T', 'FF', '4BA-M900A-GBVJ', '4BA-M900A', 3705, 4.7, 1110, 16.8, '1KR-VET']
+          : ['G', '4WD', '5BA-M910A-GBGE', '5BA-M910A', 3700, 4.6, 1140, 16.8, '1KR-FE']
+        if (spec.source !== 'https://toyota.jp/pages/contents/roomy/001_p_006/4.0/pdf/spec/roomy_spec_202009.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.toyota/jp/newsroom/toyota/33670235.html' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : drive} / ${fullCode}` ||
+            !spec.grade.startsWith(`2020年9月 ${trim}・${drive === 'FF' ? '2WD' : drive}・CVT・5人乗り（${fullCode}）`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 5 ||
+            spec.length !== length || spec.width !== 1670 || spec.height !== 1735 ||
+            spec.wheelbase !== 2490 || spec.turningRadius !== radius ||
+            spec.weight !== weight || !spec.powertrain.startsWith(`${engine} 0.996L`) ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Toyota ROOMY 2020 facelift engine or 4WD PDF column differs')
+        }
+      } else if (/^https:\/\/u-catch\.daihatsu\.co\.jp\/catalog\/(?:MOVE|TANTO)\/GRADE__\d+\/$/.test(spec.source)) {
+        // The Daihatsu catalog supplies one HTML page per release-month grade,
+        // rather than a PDF table. Tie the exact source row to its model and
+        // type so a valid URL for another grade cannot certify this record.
+        const dai = {
+          'GRADE__10139898/': ['move', '2021年9月', 'カスタムRS ハイパーリミテッドSAIII', '3BA-LA150S', 'FF'],
+          'GRADE__10139883/': ['move', '2021年9月', 'L SAIII', '5BA-LA150S', 'FF'],
+          'GRADE__10139880/': ['move', '2021年9月', 'Xターボ SAIII', '3BA-LA150S', 'FF'],
+          'GRADE__10158403/': ['move', '2025年6月', 'L', '5BA-LA860S', '4WD'],
+          'GRADE__10145566/': ['tanto', '2022年10月', 'ファンクロス', '5BA-LA650S', 'FF'],
+          'GRADE__10145587/': ['tanto', '2022年10月', 'ファンクロスターボ', '5BA-LA660S', '4WD'],
+          'GRADE__10140066/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA650S', 'FF'],
+          'GRADE__10140078/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA660S', '4WD'],
+        }
+        const row = Object.entries(dai).find(([suffix]) => spec.source.endsWith(suffix))?.[1]
+        if (!row || slug !== row[0] || !spec.grade.startsWith(`${row[1]} ${row[2]}・`) ||
+            spec.code !== row[3] || spec.drive !== row[4] ||
+            spec.sourceColumn !== `${row[1]} / ${row[2]} / ${row[3]} / ${row[4]}`) {
+          report('Daihatsu catalog page differs from grade, release month, drive or type')
+        }
+      } else if (/^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-[A-Z0-9_]+\/\d{6}\/\d+\/$/.test(spec.source)) {
+        const match = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/$/.exec(spec.source)
+        const sourceModel = match?.[1].replace(/_HYBRID$/, '').toLowerCase()
+        if (!match || sourceModel !== slug ||
+            !spec.grade.startsWith(`${match[2]}年${Number(match[3])}月 `) ||
+            !spec.sourceColumn.includes(spec.code) ||
+            !spec.sourceColumn.includes(spec.drive) ||
+            !spec.sourceColumn.includes(`${spec.seats}人`)) {
+          report('Toyota U-Car grade page differs from model, release month, type, drive or seats')
+        }
+      } else if (/^https:\/\/www\.honda\.co\.jp\/auto-archive\//.test(spec.source)) {
+        if (!spec.sourceColumn.includes(spec.code) || !spec.sourceColumn.includes(spec.drive) ||
+            !spec.sourceCondition || spec.sourceCondition.length < 30) {
+          report('Honda archive grade source lacks type, drivetrain or measurement condition')
+        }
+      } else if (slug === 'spacia' && spec.source === 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/palette/85.pdf') {
+        const columns = new Map([
+          ['カスタムZターボ / 2WD / ZTZB-A / DAA-MK42S / standard', ['カスタムZターボ', 'FF', 'ZTZB-A', 1735, 890, 4.6, 26.8, true]],
+          ['カスタムZターボ / 4WD / ZTZP-A / DAA-MK42S / standard', ['カスタムZターボ', '4WD', 'ZTZP-A', 1740, 940, 4.6, 25.6, true]],
+          ['カスタムZ / 2WD / ZSZB-A / DAA-MK42S / standard', ['カスタムZ', 'FF', 'ZSZB-A', 1735, 870, 4.4, 30.6, false]],
+          ['カスタムZ / 4WD / ZSZP-A / DAA-MK42S / standard', ['カスタムZ', '4WD', 'ZSZP-A', 1740, 920, 4.4, 29.0, false]],
+        ])
+        const [trim, drive, machine, height, weight, radius, economy, turbo] = columns.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`2016年12月 スペーシア ${trim}・${drive}・CVT・4人乗り（機種記号${machine}・標準装備）`) ||
+            spec.code !== 'DAA-MK42S' || spec.drive !== drive || spec.length !== 3395 || spec.width !== 1475 ||
+            spec.height !== height || spec.wheelbase !== 2425 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || !spec.powertrain.startsWith(`R06A 0.658L ガソリン${turbo ? 'ターボ' : ''}＋WA04A`) ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.releaseSource !== 'https://www.suzuki.co.jp/release/a/2016/1226/index.html') {
+          report('Suzuki Spacia Custom Z 2016 PDF standard grade or drive column differs')
+        }
+      } else if (slug === 'hustler' && spec.source === 'https://www.suzuki.co.jp/about/csr/report/2016/pdf/2016_envj_07_01.pdf#page=1') {
+        const rows = new Map([
+          ['G / 2WD / DAA-MR41S / CVT', ['G', 'FF', 790, 32.0, '2015年5月', '0513', false]],
+          ['G / 4WD / DAA-MR41S / CVT', ['G', '4WD', 840, 30.4, '2015年5月', '0513', false]],
+          ['Xターボ / 2WD / DAA-MR41S / CVT', ['Xターボ', 'FF', 820, 27.8, '2015年12月', '1207', true]],
+          ['Xターボ / 4WD / DAA-MR41S / CVT', ['Xターボ', '4WD', 870, 26.2, '2015年12月', '1207', true]],
+        ])
+        const [trim, drive, weight, economy, month, releaseDay, turbo] = rows.get(spec.sourceColumn) ?? []
+        if (!trim || !spec.grade.startsWith(`${month} ${trim} S-エネチャージ・`) ||
+            spec.code !== 'DAA-MR41S' || spec.drive !== drive || spec.weight !== weight || spec.seats !== 4 ||
+            spec.length !== undefined || spec.width !== undefined || spec.height !== undefined ||
+            !spec.powertrain.startsWith('R06A 0.658L ガソリン' + (turbo ? 'ターボ' : '')) ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.releaseSource !== `https://www.suzuki.co.jp/release/a/2015/${releaseDay}/` ||
+            !/^https:\/\/www\.suzuki\.co\.jp\/ucar\/detail\/\d+\/index\.html$/.test(spec.seatSource)) {
+          report('Suzuki HUSTLER 2015 S-Ene Charge environmental report column differs')
+        }
       } else {
         if (!/^https:\/\/www\.suzuki\.co\.jp\/suzuki_digital_library\/pdf\/1_auto\/.+\.pdf$/.test(spec.source)) report('sourceColumn requires an archived Suzuki grade table PDF')
         const [tablePath, month] = suzukiGradeTables[slug] ?? []
@@ -972,7 +1186,8 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       const fingerprint = `${selection.car.slug}|${spec.grade}|${spec.code}|${spec.drive}|${spec.seats}`
       if (fingerprints.has(fingerprint)) errors.push(`${label}: duplicated year-grade-code-drive-seat configuration`)
       fingerprints.add(fingerprint)
-      const sourceKey = spec.sourceColumn ? `${spec.source}#${spec.sourceColumn}` : spec.source
+      const sourceKey = spec.sourceColumn || spec.sourceTableColumn || spec.sourceHistoryRow ?
+        `${spec.source}#${spec.sourceColumn ?? spec.sourceTableColumn ?? spec.sourceHistoryRow}` : spec.source
       if (sourceUrls.has(sourceKey)) errors.push(`${label}: manufacturer grade source column reused`)
       sourceUrls.add(sourceKey)
       const other = selection === generations[0] ? generations[1] : generations[0]
