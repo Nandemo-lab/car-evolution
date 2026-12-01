@@ -38,6 +38,8 @@ const japaneseNames = {
   'super-one': 'SuperONE スーパーONE スーパーワン すーぱーわん',
 }
 
+export const japaneseModelAliases = slug => (japaneseNames[slug] || '').split(/\s+/).filter(Boolean)
+
 const hiragana = value => value.replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60))
 const expandCompactCodes = value => String(value).replace(/\b([A-Z]{2,}\d+)([A-Z])\/([A-Z])\b/gi,
   (_, prefix, first, second) => `${prefix}${first} ${prefix}${second}`)

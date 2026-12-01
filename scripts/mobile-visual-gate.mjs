@@ -331,6 +331,8 @@ try {
       const threeCandidateFilterProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
         // Follow the actual phone journey, including the navigation back from
         // parking. Search words stay in the tab, never in the shared URL.
+        // Earlier probes use the same browser context; begin as a new visitor.
+        await page.evaluate(() => { sessionStorage.clear(); localStorage.removeItem('carvista.verified-candidates.v1') })
         await page.goto(base + '/', { waitUntil: 'networkidle' })
         await page.locator('#model-query').fill('ノア 2022')
         await page.locator('#model-finder button[type="submit"]').click()
@@ -346,6 +348,8 @@ try {
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
         await page.locator('.vehicle-filter-controls input[name="yearMin"]').fill('2022')
         const keys = ['noah:3:2022-10141632', 'noah:3:2022-10141633', 'noah:3:2022-10141635']
+        const matched = await page.locator('[data-verified-candidates] button[data-verified-add]').count()
+        if (matched < 3) throw new Error(`Noah 2022 seven-seat filter found only ${matched} grades: ${await page.locator('[data-verified-candidates]').innerText()}`)
         for (const key of keys) await page.locator(`[data-verified-candidates] button[data-verified-add="${key}"]`).click()
         const threeSelected = await page.locator('[data-candidate-list] li').count() === 3
         await page.locator('[data-save-candidates]').click()

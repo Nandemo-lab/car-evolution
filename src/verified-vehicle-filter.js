@@ -1,5 +1,5 @@
 import { availableComparisonSpecs } from './compare-selection.js'
-import { normalizeModelQuery } from './model-finder.js'
+import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
 
 // A row represents one year/grade/drive combination backed by its own source.
 // Missing facts remain unknown; a model name or body shape never fills a gap.
@@ -18,7 +18,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (filters.vehicleQuery) {
       const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
-      const labels = [car.vehicleName, car.slug, ...(car.aliases || []), car.brand || car.maker,
+      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...(car.aliases || []), car.brand || car.maker,
         generation?.title, generation?.code,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
