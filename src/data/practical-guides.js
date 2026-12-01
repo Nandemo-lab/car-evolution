@@ -42,10 +42,10 @@ export const practicalGuides = [
     visual: 'ノアとセレナの前面、側面の窓とスライドドアの位置を並べ、乗車前に候補車の外観を特定します。画像では中央通路の有無やマルチセンターシートを認定できません。ドアを開けた実車で7人・8人仕様を見分けます。',
     answer: '8人乗りという定員だけでは通路、2列目の着座、3列目を使用した荷室は決まりません。2022年のノアには7人乗りと8人乗りがあり、同年発表のセレナはe-POWER車にも8人乗りを用意しています。候補車のグレードと席数を指定したうえで、同乗者の実際の座る位置を先に割り当てます。',
     fact: 'ノアの発売資料には2列目の7人乗り仕様と8人乗り仕様のシート構成が示されています。セレナはマルチセンターシートを採用し、車種名だけで「中央の通路が必ずある」とは言えません。エスクァイア2014年型Xiでも7人乗りはキャプテンシート、8人乗りは中央席のあるベンチシートで、同じXiという名称でも2列目の使い方が変わります。個体の内装写真と車検証で席数を確認します。',
-    exercise: '8人全員が着座した状態で、学校行事の荷物、傘、チャイルドシートをどこに載せるか図にします。最後列に座る人の乗降動線と、各席のシートベルトの使い方を現車で確認し、定員超過を荷室利用でごまかさないようにします。',
+    exercise: '8人全員が着座した状態で、学校行事の荷物、傘、チャイルドシートをどこに載せるか図にします。最後列に座る人の乗降動線と、各席のシートベルトの使い方を現車で確認し、定員超過を荷室利用でごまかさないようにします。2014年型エルグランドE52を候補にするなら、3列目の前方スライドで荷室を増やす位置でも、その席の乗員に必要な足元を残せるか実車で試します。',
     pitfall: '福祉仕様や特装車、年次改良で座席配置は変わります。中古車のグレード名に「8人乗り」の記載があっても、車検証の定員と実車の配置を突き合わせてから見積もります。',
-    related: ['/compare-noah-serena-stepwgn.html', '/serena-c28-seats-check.html', '/esquire-2014-xi-seven-eight-seats.html', '/three-child-seats-minivan-layout.html'],
-    additionalSources: [{ label: 'トヨタ2014年エスクァイア発売・2列目と定員', url: 'https://global.toyota/jp/newsroom/toyota/21796684.html' }],
+    related: ['/compare-noah-serena-stepwgn.html', '/serena-c28-seats-check.html', '/esquire-2014-xi-seven-eight-seats.html', '/elgrand-e52-2010-vs-2014-third-row-face.html', '/three-child-seats-minivan-layout.html'],
+    additionalSources: [{ label: 'トヨタ2014年エスクァイア発売・2列目と定員', url: 'https://global.toyota/jp/newsroom/toyota/21796684.html' }, { label: '日産2014年エルグランドE52改良・3列目スライド', url: 'https://global.nissannews.com/ja-JP/releases/140115-01-j' }],
   },
   {
     slug: 'third-row-everyday-or-occasional', title: '3列目を毎日使うか、年に数回か｜ミニバンの選択手順', cars: ['sienta', 'stepwgn'],

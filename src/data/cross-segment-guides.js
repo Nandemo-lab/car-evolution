@@ -198,7 +198,7 @@ export const crossSegmentGuides = [
     title: '新型エルグランドE53とアルファード40系｜3列と荷室を選ぶ',
     description: '2026年エルグランドE53とアルファード40系を3列目使用時の荷室、駆動、後席装備で比較。公式資料の測定条件と現車の確認方法を分けます。',
     lead: '大型ミニバンは最大荷室だけを見ると、3列目を使う日の積載を誤りやすくなります。新型エルグランドE53とアルファード40系を、席を使う状態で比較します。',
-    answer: '日産のE53は2026年7月の新型。公式FAQは3列目を最前端／最後端にしたときの荷室奥行きを別条件で案内します。アルファード40系は2023年発売車と後年のPHEV追加車を混ぜず、7人／6人仕様を先に分けます。',
+    answer: '日産のE53は2026年7月の新型。公式FAQは3列目を最前端／最後端にしたときの荷室奥行きを別条件で案内します。中古E52の2014年改良で追加された3列目の前方240mmスライドとも別条件です。アルファード40系は2023年発売車と後年のPHEV追加車を混ぜず、7人／6人仕様を先に分けます。',
     cars: [
       { slug: 'elgrand', generation: 3, label: 'エルグランド E53', source: 'https://faq2.nissan.co.jp/faq/show/82671', fact: '3列目を使う位置で変わる奥行きと、跳ね上げ時の条件を確認。' },
       { slug: 'alphard', generation: 3, label: 'アルファード 40系', source: 'https://global.toyota/jp/newsroom/toyota/39287263.html', fact: '2023年発売時のZ／Executive Loungeと後席装備を確認。' },
@@ -209,7 +209,7 @@ export const crossSegmentGuides = [
       ['駐車場とゲート', '大型車を現地の駐車枠へ入れ、ミラー・ドア・バックドアの余白と重量制限を確認。車体寸法の差だけでは駐車可能性を保証しない。'],
     ],
     decision: '3列目を使った積載が重要なら両車に同じ荷物を持ち込む。後席の装備を優先するなら型式・グレード・年次・駆動方式を固定し、納期と支払総額まで含む見積もりを並べる。',
-    next: [{ href: '/alphard-40-z-vs-executive-lounge.html', text: 'アルファード40系のグレード差' }, { href: '/alphard-40-hev-vs-phev-seats.html', text: '40系HEV／PHEVの定員差' }],
+    next: [{ href: '/elgrand-e52-2010-vs-2014-third-row-face.html', text: '中古E52の2014年改良と3列目' }, { href: '/alphard-40-z-vs-executive-lounge.html', text: 'アルファード40系のグレード差' }, { href: '/alphard-40-hev-vs-phev-seats.html', text: '40系HEV／PHEVの定員差' }],
   },
   {
     slug: 'rav4-60-crv-rs-2026-suv-choice',
