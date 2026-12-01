@@ -7,6 +7,19 @@ const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
 const number = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
 
+// Explain unusable grade combinations before the visitor fills in the many
+// monetary assumptions. A catalog row without a verified fuel cycle remains
+// usable for parking, the checklist and estimates, but not this cost total.
+export function planningEligibility(selected) {
+  if (selected.length < 2) return '費用比較には確認済み仕様を2台以上、比較リストに追加してください。'
+  const unsupported = selected.find(item => /プラグイン|PHEV|ディーゼル|電気自動車|BEV/i.test(item.spec.powertrain || '') ||
+    !['JC08', 'WLTC'].includes(item.spec.fuelEconomy?.cycle) || !Number.isFinite(item.spec.fuelEconomy?.kmPerL))
+  if (unsupported) return `${unsupported.car.vehicleName} ${unsupported.spec.grade}には、この費用計算で比較できる同一燃料・公式燃費がありません。候補を変更するか、見積・ローンと現車チェックを個別に確認してください。`
+  const cycles = [...new Set(selected.map(item => item.spec.fuelEconomy.cycle))]
+  if (cycles.length !== 1) return `選んだ仕様の燃費測定方式が${cycles.join('と')}で異なります。同じ測定方式の候補に変更してから費用を比べてください。`
+  return null
+}
+
 // Mount next to the existing comparison flow; no independent copy of the
 // catalog registry, no default vehicle prices or operating costs.
 export function mountBuyerPlanning(finder, rows, getKeys) {
@@ -37,6 +50,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   function renderInputs() {
     const selected = candidates()
     const state = read()
+    const eligibility = planningEligibility(selected)
     inputs.innerHTML = selected.length >= 2 ? selected.map((item, i) => {
       const price = state.purchaseByGrade?.[item.key] ?? ''
       const costs = state.costByGrade?.[item.key] || {}
@@ -54,7 +68,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         ${input('resale10Yen', '10年後の売却想定額（円）', costs.resale10Yen)}
       </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
-    result.textContent = ''
+    result.textContent = eligibility || ''
   }
   renderInputs()
   form.addEventListener('input', event => {
@@ -86,6 +100,8 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     event.preventDefault()
     try {
       const selected = candidates()
+      const eligibility = planningEligibility(selected)
+      if (eligibility) throw new RangeError(eligibility)
       const assumptions = selected.map((item, index) => ({ key: item.key, economy: item.spec.fuelEconomy, powertrain: item.spec.powertrain,
         purchaseYen: form.elements[`purchaseYen${index}`].value,
         downPaymentYen: form.elements[`downPaymentYen${index}`].value,

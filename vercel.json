@@ -1,5 +1,12 @@
 {
   "ignoreCommand": "node scripts/ignore-vercel-preview.mjs",
+  "git": {
+    "deploymentEnabled": {
+      "codex/phase*-*": false,
+      "codex/phase*-stable-review-*": true,
+      "main": true
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

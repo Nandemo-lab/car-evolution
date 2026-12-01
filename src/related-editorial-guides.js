@@ -31,6 +31,12 @@ const featured = new Set([
   'jimny-jb64-vs-sierra-jb74-2018',
   'wagon-r-smile-mx81-g-vs-mx91-hybrid-x-2021',
   'harrier-80-2020-g-leather-vs-z-leather',
+  'prius-50-2015-s-vs-a-safety',
+  'aqua-mxpk-2021-b-vs-z-grade',
+  'corolla-cross-2021-hybrid-g-vs-z',
+  'hustler-mr92-2020-hybrid-g-vs-x',
+  'forester-sk-2018-xbreak-vs-advance',
+  'cx5-kf-2020-proactive-vs-black-tone',
 ])
 
 export function relatedEditorialGuides(car, slug = car.slug) {

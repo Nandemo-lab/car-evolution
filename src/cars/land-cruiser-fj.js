@@ -18,10 +18,11 @@ export default {
   ]},
   tagline:'2026年5月発売。VX標準外装と2027年予定オプションを混同せず確認。',
   heroImage:'/images/cars/land-cruiser-fj/land-cruiser-fj-2026-studio-v1.webp',homeCardImage:'/images/top-cards/land-cruiser-fj.webp',
-  generationGuide:{title:'LAND CRUISER FJを確認',intro:'現行は初代のVXのみ。発売時の標準外装と、後から発表された外装オプションを分けて確認します。',layout:'chronology',items:[{title:'初代 LAND CRUISER FJ',description:'全長4,575mm、5人乗りの新しいランドクルーザーシリーズ。',meta:'VX · 2026年5月14日発売'}]},
+  generationGuide:{title:'LAND CRUISER FJを確認',intro:'2026年5月14日発売時の国内設定はVX・5人乗り・パートタイム4WD。掲載の角形ランプは標準外装で、後から発表された丸目などの用品とは分けて見積もります。',layout:'chronology',items:[{title:'初代 LAND CRUISER FJ',description:'全長4,575mm、全幅1,855mm。後席は6:4分割可倒でスライド・リクライニングを備え、荷物と乗員の配分を確認できます。',meta:'VX · 2026年5月14日発売'}]},
   evolutionNotes:[
     {title:'標準フロント',text:'角形LEDランプ、TOYOTA文字の黒色グリル、縦スリット状ロア開口が発売時VXの基準です。',meta:'VX標準'},
     {title:'車体と駆動',text:'全長4,575mm・全幅1,855mm、ホイールベース2,580mm。2.7Lガソリンとパートタイム4WDを採用します。',meta:'5人乗り'},
+    {title:'購入費用と荷室',text:'発売時VXのメーカー希望小売価格は450万100円で、リサイクル料金などは別。後席を前にスライドさせた荷室と、5人乗車時の荷室は条件が違うため、荷物の実物で確認します。',meta:'VX・2026年発売時'},
     {title:'オプション注意',text:'丸目ヘッドランプとアドベンチャーバンパーは2027年1月上旬以降の発売予定。標準VXと混同しません。',meta:'別外装'},
   ],
   guides:[

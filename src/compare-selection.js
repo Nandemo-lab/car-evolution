@@ -3,6 +3,8 @@ import { phase5CatalogSpecs } from './phase5-catalog-specs.js'
 import { phase6CatalogSpecs } from './phase6-catalog-specs.js'
 import { phase7CatalogSpecs } from './phase7-catalog-specs.js'
 import { phase8CatalogSpecs } from './phase8-catalog-specs.js'
+import { phase9CatalogSpecs } from './phase9-catalog-specs.js'
+import { phase9MoreCatalogSpecs } from './phase9-more-catalog-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
@@ -385,6 +387,8 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase6CatalogSpecs[key] ?? []),
     ...(phase7CatalogSpecs[key] ?? []),
     ...(phase8CatalogSpecs[key] ?? []),
+    ...(phase9CatalogSpecs[key] ?? []),
+    ...(phase9MoreCatalogSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
   ]
 }
@@ -434,8 +438,11 @@ export function verifiedSeatCandidates(cars, seats) {
 
 export function compareSelection(left, right) {
   if (!left?.car || !right?.car || !left.generation || !right.generation) return null
-  if (left.car.slug === right.car.slug && left.generation === right.generation &&
-      (!left.specId || left.specId === right.specId)) return null
+  if (left.car.slug === right.car.slug && left.generation === right.generation) {
+    const index = left.index ?? left.car.generations.indexOf(left.generation)
+    const defaultId = availableComparisonSpecs(left.car.slug, index)[0]?.id
+    if ((left.specId || defaultId) === (right.specId || defaultId)) return null
+  }
   return [left, right].map(({ car, generation, index, specId }) => ({
     name: car.vehicleName, slug: car.slug, era: generation.era, title: generation.title,
     code: generation.code, period: generation.period, image: generation.image,
