@@ -21,9 +21,10 @@ export function validateExactSpec(spec, generation, label) {
   const errors = []
   const report = message => errors.push(`${label}: ${message}`)
   if (!/^\d{4}年\d{1,2}月\s+\S/.test(spec.grade ?? '')) report('catalog month and grade missing')
-  if (!/^[A-Z0-9]+-[A-Z0-9]+$/.test(spec.code ?? '')) report('exact type code missing')
-  const bareCode = (spec.code ?? '').split('-').at(-1)
+  if (!/^[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)?$/.test(spec.code ?? '')) report('exact type code missing')
+  const bareCode = (spec.code ?? '').split('-')[1]
   if (bareCode && !generation.code?.includes(bareCode) && !generation.comparisonCodes?.includes(bareCode)) report('type code differs from generation')
+  if ((spec.code ?? '').split('-').length === 3 && !generation.code?.includes(spec.code) && !generation.comparisonCodes?.includes(spec.code)) report('grade-specific type differs from generation')
   const gradeYear = Number((spec.grade ?? '').match(/^\d{4}/)?.[0])
   if (Number.isFinite(gradeYear) && Number(generation.startYear) > gradeYear) report('grade predates generation')
   for (const [key, min, max] of [

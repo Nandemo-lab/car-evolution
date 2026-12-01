@@ -4,6 +4,19 @@ import { writeFile } from 'node:fs/promises'
 import { canonicalLinks, inspectSitemap } from './site-integrity.mjs'
 
 const fixedPaths = ['/', '/cars/voxy.html']
+const incidentMarker = /<!-- carvista-health-paths:(\[[^\n]*\]) -->/
+
+export function incidentPathsFromBody(body = '') {
+  const raw = String(body).match(incidentMarker)?.[1]
+  if (!raw) return []
+  try {
+    const paths = JSON.parse(raw)
+    if (!Array.isArray(paths)) return []
+    return [...new Set(paths.filter(path => typeof path === 'string' &&
+      /^\/(?:[a-z0-9._-]+\/)*[a-z0-9._-]*$/i.test(path) &&
+      !path.split('/').includes('..') && !path.includes('//')))].slice(0, 20)
+  } catch { return [] }
+}
 
 export function dailySample(paths, date = new Date()) {
   const candidates = [...paths].filter(path => !fixedPaths.includes(path))
@@ -15,6 +28,9 @@ export function dailySample(paths, date = new Date()) {
 
 export function healthIncidentBody(report, runUrl) {
   const errors = Array.isArray(report?.errors) ? report.errors : []
+  const paths = (Array.isArray(report?.checkedPaths) ? report.checkedPaths : [])
+    .filter(path => errors.some(error => error.startsWith(`${path}: `)))
+  const marker = `<!-- carvista-health-paths:${JSON.stringify([...new Set(paths)].slice(0, 20))} -->`
   const details = errors.slice(0, 8).map(error => `- ${String(error).replace(/[\r\n`]/g, ' ').slice(0, 240)}`)
   const categories = new Set(errors.map(error => {
     if (error.includes('/sitemap.xml: invalid sitemap')) return 'サイトマップの内容と公開済みURLを確認する'
@@ -34,10 +50,11 @@ export function healthIncidentBody(report, runUrl) {
     '',
     '復旧確認: 原因への対応後、同じURLとサイトマップを再検査してください。正常時の次回実行でこのIssueを閉じます。公開版の切り戻しやDNS操作は承認済み手順に従ってください。',
     'このIssueが開いている間は同じ障害通知を重複作成しません。',
+    marker,
   ].join('\n')
 }
 
-export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvista.jp', date = new Date()) {
+export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvista.jp', date = new Date(), incidentPaths = []) {
   const errors = []
   const checkedPaths = []
   const check = async path => {
@@ -65,7 +82,15 @@ export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvist
   }
   for (const path of fixedPaths) await check(path)
   const sitemapPaths = await check('/sitemap.xml')
-  if (sitemapPaths) for (const path of dailySample(sitemapPaths, date)) await check(path)
+  if (sitemapPaths) {
+    const extra = incidentPaths.filter(path => path === '/sitemap.xml' || sitemapPaths.has(path))
+    for (const path of [...new Set([...dailySample(sitemapPaths, date), ...extra])]) {
+      if (!checkedPaths.includes(path)) await check(path)
+    }
+    for (const path of incidentPaths.filter(path => path !== '/sitemap.xml' && !sitemapPaths.has(path))) {
+      errors.push(`${path}: previously failed URL absent from current sitemap`)
+    }
+  }
   return { origin, checkedPaths, errors }
 }
 

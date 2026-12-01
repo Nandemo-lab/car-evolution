@@ -31,14 +31,28 @@ jobs:
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               ...context.repo, state: 'open', per_page: 100,
             });
-            if (issues.some(issue => issue.title === title)) return;
             const fs = require('node:fs');
             const path = require('node:path');
             const { pathToFileURL } = require('node:url');
             const reportPath = path.join(process.env.RUNNER_TEMP, 'carvista-health.json');
             let report;
             try { report = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch { report = null; }
-            const { healthIncidentBody } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
+            // Runner/setup failures have no site report and need no outage notification.
+            if (!report?.errors?.length) return;
+            const { healthIncidentBody, incidentPathsFromBody } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
+            const existing = issues.find(issue => issue.title === title);
+            if (existing) {
+              const prior = incidentPathsFromBody(existing.body);
+              const current = incidentPathsFromBody(healthIncidentBody(report, ''));
+              if (current.every(path => prior.includes(path))) return;
+              // A distinct broken path merits one update to the existing issue.
+              const merged = [...new Set([...prior, ...current])].slice(0, 20);
+              const body = healthIncidentBody(report, `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`)
+                .replace(/<!-- carvista-health-paths:\[[^\n]*\] -->/, `<!-- carvista-health-paths:${JSON.stringify(merged)} -->`);
+              await github.rest.issues.update({ ...context.repo, issue_number: existing.number,
+                body });
+              return;
+            }
             await github.rest.issues.create({
               ...context.repo, title,
               body: healthIncidentBody(report, `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`),
@@ -52,6 +66,14 @@ jobs:
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               ...context.repo, state: 'open', per_page: 100,
             });
+            const path = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { checkLiveHealth, incidentPathsFromBody } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
             for (const issue of issues.filter(item => item.title === title)) {
+              const paths = incidentPathsFromBody(issue.body);
+              if (paths.length) {
+                const recovery = await checkLiveHealth(fetch, 'https://carvista.jp', new Date(), paths);
+                if (recovery.errors.length) continue;
+              }
               await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
             }

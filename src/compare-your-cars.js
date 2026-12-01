@@ -158,6 +158,15 @@ if (form) {
       trackEvent('share_vehicle_candidates', { candidate_count: candidateKeys.length })
       return
     }
+    const route = event.target.closest('a[href]')
+    if (route) {
+      const step = { '/parking-clearance.html': 'parking', '/used-car-estimate-compare.html': 'offer-loan',
+        '/used-car-condition-checklist.html': 'condition-check' }[route.pathname]
+      if (step && route.origin === location.origin) trackEvent('open_vehicle_purchase_step', {
+        source: 'candidate-list', step, candidate_count: candidateKeys.length,
+      })
+      return
+    }
     const remove = event.target.closest('button[data-list-remove]')
     if (remove) { candidateKeys = candidateKeys.filter(key => key !== remove.dataset.listRemove); trackEvent('remove_vehicle_candidate', { candidate_count: candidateKeys.length }); renderCandidates(); return }
     const select = event.target.closest('button[data-list-key]')
@@ -189,7 +198,8 @@ if (form) {
   // A shared shortlist is a fresh set of choices. Never mix another tab's
   // private search words or old filters into a link opened from an article.
   const returningFromTool = hasSharedCandidates && incoming.get('journey') === 'return'
-  const restoredFilters = (hasSharedCandidates && !returningFromTool) || sharedFilters.some(name => incoming.has(name)) ? {} : readJourneyFilters(session())
+  const restoredFilters = (hasSharedCandidates && !returningFromTool) || incoming.has('vehicleQuery') || sharedFilters.some(name => incoming.has(name))
+    ? {} : readJourneyFilters(session())
   for (const input of filterControls.querySelectorAll('select,input')) {
     const value = incoming.has(input.name) ? incoming.get(input.name) : restoredFilters[input.name]
     if (value == null) continue

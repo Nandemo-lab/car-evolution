@@ -27,6 +27,13 @@ test('Japanese car names resolve the same verified grades as the home search', (
   assert.ok(filterVerifiedVehicles(noahRows, { vehicleQuery: '不明な車名' }).length === 0)
 })
 
+test('a vehicle-page generation route narrows verified grades to that model and generation', () => {
+  const noahRows = verifiedVehicleRows([{ ...noah, slug: 'noah' }])
+  const matched = filterVerifiedVehicles(noahRows, { vehicleQuery: 'NOAH 80系' })
+  assert.ok(matched.length > 0)
+  assert.ok(matched.every(row => row.car.slug === 'noah' && row.index === 2))
+})
+
 test('door filter requires explicit positive evidence tied to the selected grade', () => {
   const result = filterVerifiedVehicles(rows, { slidingDoors: true })
   assert.ok(result.length > 0)

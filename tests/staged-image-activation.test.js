@@ -28,10 +28,10 @@ test('hash and individual photo approval guard a prepared model', () => {
   const evidence = model.images.plannedFiles.map(file => ({
     path: `/images/cars/${model.slug}/${file.filename}`, result: 'APPROVED',
     sha256: createHash('sha256').update(bytes).digest('hex'),
-    official_photo_url: file.referenceURL, confirmed_grade: 'G FF', confirmed_color: '白',
+    official_photo_url: file.referenceURL, confirmed_grade: file.grade, confirmed_color: '白',
     visual_cues: '灯火、グリル、側面を写真と個別照合', reviewed_at: '2026-11-30',
   }))
-  const io = { hasFile: () => true, readFile: () => bytes }
+  const io = { hasFile: path => !path.includes('/public/'), readFile: () => bytes }
   assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, true)
   evidence[0].sha256 = '0'.repeat(64)
   const mismatch = auditStagedActivation([model], evidence, io)
@@ -47,13 +47,19 @@ test('an unrelated or lookalike photo domain cannot approve a draft vehicle', ()
   const bytes = Buffer.from('image')
   const evidence = model.images.plannedFiles.map(file => ({ path: `/images/cars/${model.slug}/${file.filename}`,
     result: 'APPROVED', sha256: createHash('sha256').update(bytes).digest('hex'),
-    official_photo_url: file.referenceURL, confirmed_grade: 'G FF', confirmed_color: '白',
+    official_photo_url: file.referenceURL, confirmed_grade: file.grade, confirmed_color: '白',
     visual_cues: '正面の灯火とグリルを照合', reviewed_at: '2026-11-30' }))
-  const io = { hasFile: () => true, readFile: () => bytes }
+  const io = { hasFile: path => !path.includes('/public/'), readFile: () => bytes }
   evidence[0].official_photo_url = 'https://global.honda.example.com/photo'
   assert.match(auditStagedActivation([model], evidence, io).errors.join('\n'), /incomplete visual approval/)
   evidence[0].official_photo_url = 'https://unrelated.example/photo'
   assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, false)
   evidence[0].official_photo_url = model.images.plannedFiles[0].referenceURL
   assert.equal(auditStagedActivation([model], evidence, io).rows[0].eligibleForPromotion, true)
+  evidence[0].confirmed_grade = '別グレード'
+  assert.match(auditStagedActivation([model], evidence, io).errors.join('\n'), /incomplete visual approval/)
+  evidence[0].confirmed_grade = model.images.plannedFiles[0].grade
+  const leaked = auditStagedActivation([model], evidence, { ...io, hasFile: () => true })
+  assert.match(leaked.errors.join('\n'), /unapproved image entered public assets/)
+  assert.equal(leaked.rows[0].eligibleForPromotion, false)
 })

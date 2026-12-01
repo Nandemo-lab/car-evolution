@@ -40,6 +40,12 @@ for (const draft of unpublishedVehicles) {
       throw Error(`Duplicate or incomplete image job: ${draft.slug}/${file.filename}`)
     }
     imageJobs.add(file.filename)
+    // Even after a candidate image arrives, it must stay in the editorial
+    // directory. Vite copies public/ wholesale, irrespective of page links.
+    for (const path of [join(root, 'public/images/cars', draft.slug, file.filename),
+      join(dist, 'images/cars', draft.slug, file.filename)]) {
+      if (existsSync(path)) throw Error(`Unapproved draft image entered build assets: ${draft.slug}/${file.filename}`)
+    }
   }
   for (const file of [
     join(root, 'src/cars', `${draft.slug}.js`),

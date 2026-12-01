@@ -89,11 +89,17 @@ const queuedWithImagePlans = firstFiveUnpublishedVehicles.map(item => {
         referenceYear: stage.period.match(/\d{4}/)?.[0] ?? '未確認',
         referenceCode: stage.exampleCode,
         grade: stage.grade,
-        bodyColor: '白は比較表現色。正式な塗色名・装着可能色は公式資料で照合待ち',
+        bodyColor: item.slug === 'fit' && stage.filename === 'fit-gd1-2001-a-ff-review.png'
+          ? 'タフタホワイト（2001年Honda発売情報でAに選択可能。写真の色と同一とは断定しない）'
+          : '白は比較表現色。正式な塗色名・装着可能色は公式資料で照合待ち',
         distinguishingCues: stage.appearance,
-        referenceURL: stage.source,
+        referenceURL: item.slug === 'fit' && stage.filename === 'fit-gd1-2001-a-ff-review.png'
+          ? 'https://global.honda/jp/news/2001/4010621-fit/image_download.html'
+          : stage.source,
         capture: '左前方斜め3/4。各世代で同じ画角、車体占有率、床面、光で制作。',
-        review: '公式写真と灯火・グリル・側面・年次・グレードを照合。制作画像を実車仕様の証拠にしない。',
+        review: item.slug === 'fit' && stage.filename === 'fit-gd1-2001-a-ff-review.png'
+          ? '2001年A正面写真とFパッケージ斜め写真を分けて参照。A標準車にはFのルーフセンターアンテナと後部プライバシーガラスを入れない。制作後に未装着の側面を個別に照合。'
+          : '公式写真と灯火・グリル・側面・年次・グレードを照合。制作画像を実車仕様の証拠にしない。',
       })),
     },
   }

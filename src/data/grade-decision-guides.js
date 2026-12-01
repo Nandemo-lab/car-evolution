@@ -2,6 +2,25 @@
 // alternate grade. Each guide points to the manufacturer's real grade photos.
 export const gradeDecisionGuides = [
   {
+    slug: 'spacia-mk94-2023-multi-use-flap', car: 'spacia',
+    title: 'スペーシアMK94のマルチユースフラップ｜HYBRID GとXの装備差',
+    intro: '2023年11月発売のMK94Sで、後席フラップの3モードとHYBRID G非採用、HYBRID X・カスタムXS系の採用条件を分けます。',
+    answer: 'スズキの発売資料ではマルチユースフラップはスペーシアHYBRID X、カスタムHYBRID XS/XSターボに採用。HYBRID GとカスタムGSは対象外です。後席で足を支える、座面の荷物を留めるなど3モードがあり、ベビーカーやチャイルドシートを固定する安全装置ではありません。',
+    image: '/images/cars/spacia/gen3-2023.webp', imageLabel: '2023年型スペーシアの制作画像。後席フラップの形状・操作位置・純正シートを示しません。',
+    facts: [
+      ['採用グレード', '2023年発売時のHYBRID X、カスタムHYBRID XS、XSターボ。標準HYBRID GとカスタムGSは資料の対象外'],
+      ['モード', 'オットマン、レッグサポート、座面の荷物ストッパーの3つ。角度を変えて使う'],
+      ['後席周辺', '後席中央アームレスト、パーソナルテーブル、スリムサーキュレーターにも同じ脚注のグレード条件'],
+      ['ACCとの区別', 'HYBRID Xの電動パーキング・停止保持付きACCは別のセーフティプラスパッケージ。フラップ採用とは独立'],
+      ['座席を倒す場合', '後席格納で床が平らになる説明と、後席を起こして人を乗せた状態の荷室は別'],
+    ],
+    inspection: '中古車広告の「後席快適装備」という表現だけでHYBRID Gにフラップが付くと推定しません。ドアを開き左右のフラップとアームレストを現車で操作し、破損・ロック状態を確認。アクセサリーや後付け用品の膝当てを純正フラップと誤認しないよう注文書も照合します。',
+    fieldCheck: '子どもが座る時は座席とチャイルドシート双方の取扱説明書を優先し、フラップを拘束装置や足台として無理に使いません。買い物袋を座面に置く日、後席に人が乗る日、後席を畳んで大きな荷物を載せる日を分け、同じ荷物で3モードを販売店と試してください。',
+    decision: 'フラップを毎日使うならHYBRID XまたはカスタムXS系の対象個体を探します。不要ならHYBRID Gとの本体・維持費差を同じ年式と駆動方式で比較。セーフティプラスパッケージの必要性はACCや停止保持の用途から別に決めてください。',
+    sources: [['スズキ2023年新型スペーシア・脚注と3モード', 'https://www.suzuki.co.jp/release/a/2023/1109/index.html'], ['スズキ2023年公式プレス資料・装備表', 'https://www.suzuki.co.jp/release/a/2023/1109/pdf/1109.pdf']],
+    related: '/spacia-mk94-hybrid-g-vs-x-2023.html', actionHref: '/choose-two-vehicles.html?leftCar=spacia', actionLabel: 'MK94のグレード仕様を比較する',
+  },
+  {
     slug: 'esquire-2014-vs-2017-face-premium', car: 'esquire',
     title: 'エスクァイア2014年型と2017年改良｜前期後期の顔とGi Premium Package',
     intro: '初代エスクァイアの2014年発売車と2017年7月改良車を区別します。Gi“Premium Package”は後期の設定で、Xiの7/8人座席選択とは別の条件です。',

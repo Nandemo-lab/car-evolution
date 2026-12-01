@@ -4,6 +4,17 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const safetyLinks = {
+  'roomy-2016-vs-2020-face.html': ['roomy-m900-2016-2018-2020-smart-assist', 'ルーミーの顔つきが2016年型から2020年改良型へ変わる間にも、2018年11月にスマートアシストⅢが導入されました。ただしXは標準化の対象外。2016年のⅡ、2018年のⅢ、2020年の全車標準化を初度登録と正式グレードで分けてください。'],
+  'roomy-2016-gs-ff-4wd-used-choice.html': ['roomy-m900-2016-2018-2020-smart-assist', '2016年発売時のG“S”はスマートアシストⅡを標準装備しますが、同じ2016年のGやXと混同できません。FFと4WDを先に決めたらG“S”の正式名称と装備票を照合し、2018年以降のⅢを初期型へ遡らせないでください。'],
+  'roomy-m900-sienta-10-family-size.html': ['roomy-m900-2016-2018-2020-smart-assist', 'ルーミーM900系をシエンタ10系より取り回しで選ぶ時も、2016年発売のGとG“S”の安全支援は同一ではありません。2018年スマートアシストⅢのX除外、2020年の全車標準化を分け、家族が必要な支援機能を候補車の注文書で確認します。'],
+  'aqua-nhp10-2014-vs-2017-face.html': ['aqua-nhp10-2015-2018-safety-sense-pedestrian', '初代アクアの2014年型と2017年型を外装で比べても、2015年11月に導入されたSafety Sense CがS/Lに付くとは限りません。さらに2018年4月の昼間歩行者検知とICSオプションは別条件です。必要機能を年次・グレード・装備票で確認してください。'],
+  'aqua-nhp10-2011-vs-2014-face.html': ['aqua-nhp10-2015-2018-safety-sense-pedestrian', '2011年と2014年の顔を見分けた後に2015年以降の中古候補を加える場合、Toyota Safety Sense Cは2015年11月改良からの設定です。S/Lはオプションだったため、後期風の外装だけで装着車と判断せず車台番号と注文書を照合してください。'],
+  'aqua-2011-vs-2021-exterior.html': ['aqua-nhp10-2015-2018-safety-sense-pedestrian', '初代NHP10と2021年発売の2代目を比較する時は、初代内でも2015年Safety Sense C設定と2018年昼間歩行者検知の導入が分かれます。NHP10のS/Lは2015年時点ではオプション。安全装備を一律の「初代」として扱わないでください。'],
+  'freed-2024-gas-vs-ehev-choice.html': ['freed-gb5-2016-2019-sensing-reverse', '新型GT系との費用比較で旧GB5系も候補に残すなら、2016年発売時のHonda SENSINGはタイプ別、2019年改良時には全タイプ標準と後方誤発進抑制追加という年次差があります。燃費と安全装備を同じ個体の発売時仕様でそろえて比較してください。'],
+  'harrier-30-2003-vs-2007-grille.html': ['harrier-60-2013-2017-safety-sense-parking', '30系から60系へ乗り換えるなら、2013年発売の60系と2017年6月改良車を同じ安全装備として扱いません。2017年のToyota Safety Sense P全車標準と、別条件のICS・電動パーキングを分け、型式と装備票を照合してください。'],
+  'vezel-ru-2013-vs-2018-face.html': ['vezel-ru-2013-2018-honda-sensing', 'RU系ヴェゼルは2013年発売時のタイプ別あんしんパッケージと、2018年2月改良時のHonda SENSING全タイプ標準を区別します。顔つきでは装着を確定できないため、2018年登録車は改良月と注文書のタイプを確認してください。'],
+  'cx5-kf-2017-vs-2021-face.html': ['cx5-kf-2017-feb-aug-safety', 'KF系CX-5の2017年2月発売車と同年8月の先進安全技術全機種標準化は別の仕様です。顔の2017年・2021年差だけではALHやMRCC装着を判断できず、2017年式は発売月とグレード別装備表を照合します。'],
+  'cx5-kf-gas-vs-diesel-2020.html': ['cx5-kf-2017-feb-aug-safety', 'CX-5 KFの燃料方式を選ぶ前に、安全支援を2017年2月発売車と8月標準化車で分けます。先進ライト等の全車標準化と、ALH・MRCCの個別装備条件を同一視せず、候補車の年次カタログを確認してください。'],
   'n-one-jg1-2012-vs-2017-style.html': ['n-one-jg1-jg3-honda-sensing-mt', 'N-ONE初代JG1の前期後期を外観で見分けた後、2代目JG3を選ぶ場合はHonda SENSINGを別の世代条件として確認します。2020年型RS 6MTにもACCはありますが、渋滞追従ACCと誤発進抑制等は6MT対象外です。'],
   'move-la150-2014-vs-2017-face.html': ['move-la150-2014-2015-2017-smart-assist', 'ムーヴLA150の2014年発売、2015年のスマートアシストII採用、2017年のIII採用は別の境界です。後期の顔つきだけで歩行者対応とパノラマモニター装着を断定せず、グレードと装備表を照合します。'],
   'roox-b4-2020-vs-2023-face.html': ['roox-b4-2020-2023-propilot-mirror', 'B4系ルークスは2020年発売時から対象のプロパイロットエディションがあります。2023年のインテリジェントルームミラーはメーカーオプションで、自動防眩式ミラー全車標準とは別の装備です。外観差と装備差を分けます。'],
@@ -19,7 +30,7 @@ export const safetyLinks = {
   'voxy-80-used-check.html': ['noah-voxy-80-2016-vs-2017-safety', '80系ヴォクシーの2016年一部改良と2017年マイナーチェンジは異なる区切りです。Safety Sense Cの装着条件を希望グレードで確かめる手順を別記事にまとめました。'],
   'n-box-jf3-used-check.html': ['nbox-jf3-jf5-honda-sensing', 'JF3/JF4はHonda SENSINGの表記だけでJF5/JF6の近距離衝突軽減ブレーキや駐車センサーと同一視できません。Hondaのモデル年別表で必要機能を一つずつ確認します。'],
   'n-box-jf5-used-check.html': ['nbox-jf3-jf5-honda-sensing', '2023年登場のJF5/JF6を探す際は、Hondaのモデル年別安全装備一覧を利用し、JF3/JF4とACC・近距離衝突軽減・駐車センサーの範囲を分けます。作動を試す危険な確認は行いません。'],
-  'freed-gb5-used-check.html': ['freed-gb5-gt-honda-sensing', 'GB5～8の中古フリードと2024年以降のGT系では、Honda公式の安全装備表が別列です。後方誤発進や渋滞運転支援など、家族が必要とする機能だけをグレードとモデル年で比較します。'],
+  'freed-gb5-used-check.html': ['freed-gb5-2016-2019-sensing-reverse', 'GB5系フリードは2016年発売時のHonda SENSINGタイプ別装着と、2019年10月改良時の全タイプ標準・後方誤発進抑制追加を区別します。2019年登録車は改良月を車台番号で確認し、バンパー修理と後方センサーを販売店で照合してください。'],
   'freed-2024-seats-used-check.html': ['freed-gb5-gt-honda-sensing', 'GT系のタイプ別設定にあるブラインドスポット情報や後退出庫サポートを、全車標準と誤認しないようにします。座席仕様と同じく、見積書にタイプ・メーカーオプションを明記して照合してください。'],
   'spacia-mk53s-used-check.html': ['spacia-mk53s-2020-safety-options', 'MK53Sの2020年仕様変更では夜間歩行者対応やACCの追加が発表されました。ただし非装着車とHYBRID Xのパッケージ条件があるため、2020年式という登録年だけでは装着を確定できません。'],
   'spacia-mk94s-family-used-check.html': ['spacia-mk53s-2020-safety-options', '先代MK53Sを価格候補に含めるなら2020年改良時の安全支援パッケージの装着有無を別に確認します。次世代MK94Sの機能名を先代へ当てはめず、年次の装備表を使ってください。'],

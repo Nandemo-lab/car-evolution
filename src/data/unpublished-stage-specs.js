@@ -2,6 +2,12 @@
 // Never import these rows into public comparison until the corresponding
 // images, generation mapping and release review are complete.
 export const unpublishedStageSpecs = [
+  { slug: 'fit', generationIndex: 0, year: 2001, grade: 'A 標準', code: 'LA-GD1', drive: 'FF',
+    length: 3830, width: 1675, height: 1525, wheelbase: 2450, turningRadius: 4.7, seats: 5, weightKg: 990,
+    powertrain: 'L13A 1.339L ガソリン・ホンダマルチマチックS（CVT）',
+    conditions: '2001年6月発売のA・FF標準仕様。Fパッケージ非装着、ルーフセンターアンテナと後部プライバシーガラスを描かない。標準重量990kgはFパッケージ装着車の重量証拠ではない。外観のメーカー写真はAの正面とA・Fパッケージ前方斜めを分離して参照し、生成後の個別照合を要する。',
+    source: 'https://www.honda.co.jp/factbook/auto/fit/200106/17.html',
+    supportingSources: ['https://www.honda.co.jp/factbook/auto/fit/200106/16.html', 'https://global.honda/jp/news/2001/4010621-fit/image_download.html'] },
   { slug: 'fit', generationIndex: 1, year: 2007, grade: 'G CVT', code: 'DBA-GE6', drive: 'FF',
     length: 3900, width: 1695, height: 1525, wheelbase: 2500, turningRadius: 4.7, seats: 5, weightKg: 1010,
     powertrain: 'L13A 1.339L ガソリン・CVT',
