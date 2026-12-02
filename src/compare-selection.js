@@ -91,6 +91,7 @@ import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-miniv
 import { phase55Toyota2011MinivanGasSpecs } from './phase55-toyota-2011-minivan-gas-specs.js'
 import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-minivan-gas-4wd-specs.js'
 import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
+import { phase58ToyotaRav42008StyleSpecs } from './phase58-toyota-rav4-2008-style-specs.js'
 import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
@@ -565,6 +566,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase55Toyota2011MinivanGasSpecs[key] ?? []),
     ...(phase56Toyota2011MinivanGas4wdSpecs[key] ?? []),
     ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
+    ...(phase58ToyotaRav42008StyleSpecs[key] ?? []),
     ...(phase31NissanDayzRoox2016Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
