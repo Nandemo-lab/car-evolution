@@ -36,6 +36,7 @@ export const phase13SeatDriveThird = [
   },
   {
     slug: 'kicks-p16-2026-x-simple-vs-g-ff-fuel', car: 'kicks', generation: 1, image: '',
+    nextGuide: { href: '/kicks-p16-2026-x-simple-vs-x-audio.html', label: '同じX系の音響・価格を確認', reason: '燃費の比較相手GはXと装備・車重が異なります。オーディオレスが必要十分なら、Xシンプルパッケージと標準Xの2026年本体差259,600円を先に見積もり、画面や通信機能は注文する個体のオプション欄で確認します。' },
     title: '新型キックスXシンプルとG｜FF同士の燃費差を読む',
     description: '2026年6月P16、e-POWER FF・5人のXシンプルパッケージとG。WLTC 25.7/23.4km/Lと車重差をグレード条件とともに確認。',
     left: 'nissan-202606-kicks-x-simple-ff', right: 'nissan-202606-kicks-g-ff',
