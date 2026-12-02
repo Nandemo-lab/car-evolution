@@ -29,6 +29,31 @@ jobs:
           curl -sSI https://carvista-static-preview.nandemomail24.workers.dev/cars/noah.html | grep -qi 'x-robots-tag: noindex, nofollow'
       - name: Check approved production routes and ad placement
         run: MOBILE_QA_ORIGIN=https://carvista.jp MOBILE_QA_PATHS=/,/cars/noah.html,/noah-80-vs-90.html,/cars/prius.html,/cars/freed.html,/cars/spacia.html,/cars/n-box.html,/cars/vezel.html,/cars/sienta.html,/cars/esquire.html,/cars/solio.html,/prius-30-vs-50.html,/prius-50-vs-60.html MOBILE_QA_OUTPUT_DIR=mobile-production-evidence node scripts/mobile-visual-gate.mjs
+      - name: Check approved production TOP at 1440px
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright'
+          const browser = await chromium.launch({ headless: true })
+          try {
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
+            const response = await page.goto('https://carvista.jp/', { waitUntil: 'networkidle' })
+            await page.locator('.home-hero-image').evaluate(image => image.decode())
+            const state = await page.evaluate(() => ({
+              viewport: innerWidth,
+              documentWidth: document.documentElement.scrollWidth,
+              heroWidth: document.querySelector('.home-hero-image')?.naturalWidth,
+              heading: document.querySelector('h1')?.innerText,
+              yearFinder: !!document.querySelector('a[href="#year-finder"]'),
+              makerFilter: !!document.querySelector('#maker-filter'),
+            }))
+            console.log(JSON.stringify({ status: response.status(), ...state }))
+            if (response.status() !== 200 || state.viewport !== 1440 || state.documentWidth > 1441 ||
+                !state.heroWidth || !state.heading?.includes('見てわかる。') || !state.yearFinder || !state.makerFilter) {
+              throw new Error('Production 1440px TOP smoke failed')
+            }
+            await page.screenshot({ path: 'mobile-production-evidence/home-1440.png', fullPage: true })
+          } finally { await browser.close() }
+          NODE
       - uses: actions/upload-artifact@v5
         if: always()
         with:
