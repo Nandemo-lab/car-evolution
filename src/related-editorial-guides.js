@@ -11,6 +11,9 @@ import { visualChangeGuides } from './data/visual-change-guides.js'
 // entry point from the model catalogue. Keep this list explicit: a newly
 // drafted guide should not become public just because it was added to data.
 const featured = new Set([
+  'cx5-ke-2012-xd-ff-vs-4wd-snow-budget',
+  'cx5-ke-2012-20s-vs-xd-ff-diesel-used',
+  'corollacross-2025-hybrid-g-vs-z-ff-equipment-budget',
   'noah-90-2026-hybrid-sx-vs-sg-seven-budget',
   'cx5-kf-2018-20s-vs-25t-ff-gasoline',
   'legacy-outback-bs-2017-limited-vs-2018-xbreak-roof',

@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { phase13AltRenderedFollowups } from '../src/data/phase13-alt-rendered-followups.js'
 import { phase20SafetyYearEvidence } from '../src/data/phase20-safety-year-evidence.js'
+import { phase21SafetyPurchaseFollowups } from '../src/data/phase21-safety-purchase-followups.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -23,6 +24,10 @@ export function renderSafetyGuide(item) {
   const specContext = item.specContext
     ? `<section><h2>${escape(item.specContext.title)}</h2><p>${escape(item.specContext.text)}</p><p>${item.specContext.sources.map(([name, url]) => `<a href="${escape(url)}" rel="noopener noreferrer">${escape(name)}</a>`).join(' ／ ')}</p></section>`
     : ''
+  const purchase = phase21SafetyPurchaseFollowups[item.slug]
+  const purchaseSource = purchase && item.sources[purchase.sourceIndex]
+  if (purchase && !purchaseSource) throw Error(`${item.slug}: purchase evidence source missing`)
+  const purchaseFollowup = purchase ? `<section data-phase21-safety-purchase="${escape(item.slug)}"><h2>${escape(purchase.heading)}</h2><p>${escape(purchase.text)}</p><p><a href="${escape(purchaseSource[1])}" rel="noopener noreferrer">${escape(purchaseSource[0])}</a> ／ <a href="/used-car-estimate-compare.html">購入総額と整備費を比較</a></p><p>装備と修理状態は対象個体の書類と現車で確かめ、運転支援の作動を危険な方法で試さないでください。</p></section>` : ''
   const evidence = phase20SafetyYearEvidence[item.slug]
   const exactRows = evidence && [evidence.left, evidence.right].map(([slug, generation, id]) => {
     const spec = availableComparisonSpecs(slug, generation).find(row => row.id === id)
@@ -46,7 +51,7 @@ ${item.image ? `<figure class="guide-visual"><img src="${escape(item.image)}" al
 <section class="guide-answer"><h2>先に結論</h2><p>${escape(item.answer)}</p></section>
 <section><h2>発売時期と装備を照合する</h2><div class="table-scroll"><table><thead><tr><th scope="col">対象</th><th scope="col">メーカー発表で確認した範囲</th><th scope="col">購入候補での確認</th></tr></thead><tbody>${rows}</tbody></table></div><p class="source-note">発売資料・モデル年別一覧は発表時点の設定を示します。初度登録年だけで装着を断定できず、グレード・オプション・車台番号・整備状態で個体差があります。運転支援の作動を保証する記事ではありません。</p></section>
 <section><h2>この条件で選ぶなら</h2><p>${escape(item.decision)}</p>${item.fieldCheck ? `<p>${escape(item.fieldCheck)}</p>` : ''}</section>
-${specContext}${safetyYearExample}<section><h2>現車確認の順番</h2><ol class="steps"><li>販売票の初度登録と型式を読み、販売店に車台番号から該当モデル年・グレードを照会する。</li><li>必要な機能名を発売当時の公式装備表と突き合わせ、標準、メーカーオプション、非装着を区別する。</li><li>警告灯、センサー・カメラ周辺の修理記録、取扱説明書、保証内容を確認する。運転支援を作動させる危険な試験はしない。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリストを開く</a></p></section>
+${specContext}${safetyYearExample}${purchaseFollowup}<section><h2>現車確認の順番</h2><ol class="steps"><li>販売票の初度登録と型式を読み、販売店に車台番号から該当モデル年・グレードを照会する。</li><li>必要な機能名を発売当時の公式装備表と突き合わせ、標準、メーカーオプション、非装着を区別する。</li><li>警告灯、センサー・カメラ周辺の修理記録、取扱説明書、保証内容を確認する。運転支援を作動させる危険な試験はしない。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリストを開く</a></p></section>
 <section><h2>比較・関連記事</h2><p>${compare}｜<a href="/parking-clearance.html">駐車スペースも確かめる</a></p><ul>${related}</ul></section>
 <section><h2>公式資料</h2><ul class="sources">${sources}</ul></section>
 ${altFollowup}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer>

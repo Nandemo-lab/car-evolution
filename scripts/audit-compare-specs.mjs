@@ -4,7 +4,7 @@ import { availableComparisonSpecs, compareSelection } from '../src/compare-selec
 const catalogCars = {
   alphard: ['ALPHARD', 'ALPHARD_G', 'ALPHARD_HYBRID', 'ALPHARD_PHEV'],
   harrier: ['HARRIER', 'HARRIER_HYBRID', 'HARRIER_PHEV'], prius: ['PRIUS', 'PRIUS_PHV'],
-  rav4: ['RAV4', 'RAV4_PHV'], vellfire: ['VELLFIRE', 'VELLFIRE_HYBRID', 'VELLFIRE_PHEV'],
+  rav4: ['RAV4', 'RAV4J', 'RAV4L', 'RAV4_PHV'], vellfire: ['VELLFIRE', 'VELLFIRE_HYBRID', 'VELLFIRE_PHEV'],
   yaris: ['YARIS', 'VITZ'],
   'corolla-cross': ['COROLLA_CROSS'],
 }
@@ -1157,6 +1157,9 @@ export function validateExactSpec(spec, generation, label) {
         // rather than a PDF table. Tie the exact source row to its model and
         // type so a valid URL for another grade cannot certify this record.
         const dai = {
+          'GRADE__10036481/': ['move', '2006年10月', 'L', 'DBA-L175S', 'FF'],
+          'GRADE__10066862/': ['move', '2010年12月', 'L', 'DBA-LA100S', 'FF'],
+          'GRADE__10066865/': ['move', '2010年12月', 'X', 'DBA-LA110S', '4WD'],
           'GRADE__10139898/': ['move', '2021年9月', 'カスタムRS ハイパーリミテッドSAIII', '3BA-LA150S', 'FF'],
           'GRADE__10139883/': ['move', '2021年9月', 'L SAIII', '5BA-LA150S', 'FF'],
           'GRADE__10139880/': ['move', '2021年9月', 'Xターボ SAIII', '3BA-LA150S', 'FF'],
@@ -1175,7 +1178,8 @@ export function validateExactSpec(spec, generation, label) {
       } else if (/^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-[A-Z0-9_]+\/\d{6}\/\d+\/$/.test(spec.source)) {
         const match = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/$/.exec(spec.source)
         const sourceModel = match?.[1].replace(/_HYBRID$/, '').toLowerCase()
-        if (!match || sourceModel !== slug ||
+        const sameModel = sourceModel === slug || (slug === 'rav4' && ['rav4j', 'rav4l'].includes(sourceModel))
+        if (!match || !sameModel ||
             !spec.grade.startsWith(`${match[2]}年${Number(match[3])}月 `) ||
             !spec.sourceColumn.includes(spec.code) ||
             !spec.sourceColumn.includes(spec.drive) ||

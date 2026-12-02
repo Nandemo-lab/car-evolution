@@ -34,6 +34,9 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',
+  '/cx5-ke-2012-20s-vs-xd-ff-diesel-used.html',
+  '/corollacross-2025-hybrid-g-vs-z-ff-equipment-budget.html',
   '/noah-90-2026-hybrid-sx-vs-sg-seven-budget.html',
   '/cx5-kf-2018-20s-vs-25t-ff-gasoline.html',
   '/legacy-outback-bs-2017-limited-vs-2018-xbreak-roof.html',
