@@ -1,5 +1,11 @@
 import { estimateAutoLoanYen } from './auto-loan-estimate.js'
 
+// A saved down payment cannot create a purchase-total calculation without
+// its matching price. In that case the visitor can still enter a principal.
+export function loanInputMode({ purchaseMan }) {
+  return purchaseMan !== '' && purchaseMan != null ? 'purchase' : 'principal'
+}
+
 export function compareAutoLoanTerms({ purchaseMan, downMan, annualRatePercent }) {
   const price = Number(purchaseMan), down = Number(downMan)
   const priceYen = Math.round(price * 10000), downYen = Math.round(down * 10000)

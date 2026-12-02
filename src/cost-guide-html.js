@@ -14,6 +14,7 @@ export function renderVehicleCostGuide(guide, car, left, right) {
   const row = (label, key, unit = '') => `<tr><th scope="row">${label}</th><td>${esc(left[key])}${unit}</td><td>${esc(right[key])}${unit}</td></tr>`
   if (!guide.sensitivity) throw new Error(`${guide.slug}: scenario interpretation required`)
   if (!guide.purchaseTest || !guide.purchaseTest.includes('仮定')) throw new Error(`${guide.slug}: concrete purchase comparison and assumption required`)
+  if (!guide.contractCheck || guide.contractCheck.length < 120) throw new Error(`${guide.slug}: vehicle-specific contract check required`)
   const mileageRows = [5000, 15000, 25000].map(distanceKm => {
     const value = annualFuelComparison({ distanceKm, yenPerLitre: 170,
       leftEconomy: left.fuelEconomy, rightEconomy: right.fuelEconomy })
@@ -34,6 +35,7 @@ ${row('型式', 'code')}${row('駆動方式', 'drive')}${row('動力', 'powertra
 <section><h2>${esc(guide.situationTitle)}</h2><p>${esc(guide.situation)}</p></section>
 <section><h2>購入総額と燃料費をどう合わせるか</h2><p>${esc(guide.decision)}</p><p><a href="/used-car-estimate-compare.html">支払総額・整備費・下取りを別に比較</a>。燃料費差の試算だけで購入価格や年間維持費を保証しません。</p></section>
 <section><h2>見積書で判断が変わる例</h2><p>${esc(guide.purchaseTest)}</p><p>例示した購入価格、売却額、整備費、駐車契約はメーカー公表値ではありません。対象個体の見積書と現車に置き換えてください。</p></section>
+<section><h2>契約前にこの2仕様で確認する書類</h2><p>${esc(guide.contractCheck)}</p><div class="guide-actions"><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(`${guide.car}:${guide.generation}:${left.id}`)}">左の仕様で見積もりを始める</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(`${guide.car}:${guide.generation}:${right.id}`)}">右の仕様で見積もりを始める</a></div><p>最初の一台の仕様を引き継ぎます。見積画面で二台目と実際の支払総額を入力し、条件を保存して比較してください。</p></section>
 ${guide.additionalContext ? `<section><h2>${esc(guide.additionalContext.title)}</h2><p>${esc(guide.additionalContext.text)}</p><p><a href="${esc(guide.additionalContext.link)}">対象グレードを比較する</a> ／ <a href="${esc(guide.additionalContext.source)}" rel="noopener noreferrer">メーカー個別諸元</a></p></section>` : ''}<section><h2>中古車の個体で確かめること</h2><p>${esc(guide.used)}</p><div class="guide-actions"><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="/cars/${esc(guide.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a></div></section>
 <section><h2>公式出典と計算条件</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のトヨタ個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のトヨタ個別諸元</a></li></ul><p>メーカーの試験値と当ページの仮定による試算を区別しています。計算結果は将来の購入負担や実燃費を保証しません。</p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>

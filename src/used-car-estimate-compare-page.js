@@ -3,7 +3,7 @@ import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
 import { compareUsedOffers, borrowableOfferDifference } from './used-offer-compare.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
-import { compareAutoLoanTerms } from './auto-loan-scenarios.js'
+import { compareAutoLoanTerms, loanInputMode } from './auto-loan-scenarios.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
@@ -89,7 +89,7 @@ if (loanForm) {
   guidance.textContent = budget != null ? `比較画面で入力した購入予算の上限：${budget.toLocaleString('ja-JP')}万円。これは見積価格ではありません。` : '支払総額と頭金を入力すると、返済期間ごとの違いも表示できます。'
   loanForm.prepend(guidance)
   const fields = document.createElement('div')
-  fields.innerHTML = `<label>支払総額（万円・期間比較時に入力、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label>`
+  fields.innerHTML = `<label>支払総額（万円・期間比較時に入力、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（支払総額入力時のみ反映、万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label>`
   loanForm.insertBefore(fields, loanForm.querySelector('button'))
   if (price != null) loanForm.elements.purchaseMan.value = price / 10000
   const cost = selected && saved.costByGrade?.[selected]
@@ -97,7 +97,11 @@ if (loanForm) {
   if (cost?.annualRatePercent != null) loanForm.elements.annualRatePercent.value = cost.annualRatePercent
   const terms = document.createElement('div'); terms.id = 'auto-loan-terms'; terms.setAttribute('role', 'status'); terms.setAttribute('aria-live', 'polite')
   loanResult.after(terms)
-  const syncLoanMode = () => { loanForm.elements.principalMan.disabled = Boolean(loanForm.elements.purchaseMan.value || loanForm.elements.downMan.value) }
+  const syncLoanMode = () => {
+    const purchase = loanInputMode({ purchaseMan: loanForm.elements.purchaseMan.value }) === 'purchase'
+    loanForm.elements.principalMan.disabled = purchase
+    loanForm.elements.downMan.disabled = !purchase
+  }
   syncLoanMode()
   loanForm.addEventListener('input', () => { terms.textContent = ''; syncLoanMode() })
   loanForm.addEventListener('input', event => {
@@ -137,7 +141,7 @@ loanForm?.addEventListener('submit', event => {
   event.preventDefault()
   try {
     const values = Object.fromEntries(new FormData(loanForm).entries())
-    const hasTerms = values.purchaseMan !== '' || values.downMan !== ''
+    const hasTerms = loanInputMode(values) === 'purchase'
     const comparison = hasTerms ? compareAutoLoanTerms(values) : null
     const estimate = comparison ? estimateAutoLoanYen({ principalYen: comparison.principalYen,
       annualRatePercent: values.annualRatePercent, months: values.months }) : estimateAutoLoan(values)

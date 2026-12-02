@@ -5,10 +5,12 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
+import { bindResultFreshness } from './calculation-freshness.js'
+import { chronologicalGenerationEntries } from './generation-order.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -42,7 +44,7 @@ if (form) {
     const { car, generation } = pair
     const selected = bySlug.get(car.value)
     generation.replaceChildren(new Option('世代を選ぶ', ''))
-    for (const [index, item] of (selected?.generations || []).entries()) {
+    for (const { index, generation: item } of chronologicalGenerationEntries(selected?.generations || [])) {
       generation.add(new Option(`${item.era} ${item.title}（${item.period}）`, String(index)))
     }
     populateSpecs(pair)
@@ -323,7 +325,10 @@ if (form) {
     const estimateLinks = selectedGradeKeys.map((key, index) => verifiedRows.some(item => item.key === key)
       ? `<a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(key)}">${index === 0 ? '左' : '右'}の対象仕様で見積・ローンを確認</a>` : '')
       .filter(Boolean).join(' ／ ') || '<a href="/used-car-estimate-compare.html">2件の見積書を同じ条件で比較する</a>'
-    const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ <a href="/used-car-condition-checklist.html">現車確認の項目を見る</a></p></section>`
+    const checklistLinks = comparisonChecklistLinks(selectedGradeKeys, verifiedRows)
+      .map(({ side, href }) => `<a href="${safe(href)}">${side}の対象仕様で現車チェック</a>`)
+      .join(' ／ ') || '<a href="/used-car-condition-checklist.html">現車確認の項目を見る</a>'
+    const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ ${checklistLinks}</p></section>`
     result.innerHTML = `<h2>比較結果</h2><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
       ${row('代表画像', compared.map(item => item.image ? `<figure class="guide-visual"><img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy"><figcaption>比較用の制作画像。実車の仕様は証明できません。</figcaption></figure>` : '<span>制作画像は外観不一致のため掲載停止。メーカー公式写真で対象年式を確認してください。</span>'))}
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
@@ -349,8 +354,10 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
-    result.querySelector('[data-fuel-planning]')?.addEventListener('input', event => {
+    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    const fuelForm = result.querySelector('[data-fuel-planning]')
+    if (fuelForm) bindResultFreshness(fuelForm, result.querySelector('[data-fuel-result]'), '入力条件が変わりました。燃料費を計算し直してください。')
+    fuelForm?.addEventListener('input', event => {
       const field = event.target
       if (field.value === '') {
         if (['distanceKm', 'yenPerLitre'].includes(field.name)) removePlanningValue(field.name, session())

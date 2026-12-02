@@ -34,6 +34,24 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/noah-90-2026-hybrid-sx-vs-sg-seven-budget.html',
+  '/cx5-kf-2018-20s-vs-25t-ff-gasoline.html',
+  '/legacy-outback-bs-2017-limited-vs-2018-xbreak-roof.html',
+  '/freed-gt-2026-air-ex-five-ff-4wd-garage.html',
+  '/move-la150-2021-x-turbo-vs-custom-rs-turning-used.html',
+  '/delica-d5-2025-vs-2026-width-side-step-parking.html',
+  '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
+  '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
+  '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
+  '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',
+  '/noah-70-2012-x-g-edition-power-door-ff-4wd.html',
+  '/stepwgn-rp3-2020-modulox-seven-eight-seat-used.html',
+  '/jimny-nomade-2025-vs-2026-acc-mt-at-used.html',
+  '/spacia-mk42-2016-custom-z-turbo-vs-na-turning.html',
+  '/nbox-jf1-2015-modulox-vs-regular-parking-height.html',
+  '/noah-90-2026-hybrid-sx-ff-efour-parking-winter.html',
+  '/alphard-20-2011-hybrid-g-vs-350s-4wd-running.html',
+  '/forester-sg9-2004-vs-2005-sti-used-dimensions.html',
   // New source-backed buyer guides intentionally omit unmatched vehicle art.
   '/roomy-2016-vs-2020-welcome-slide-usb-family.html',
   '/roox-b4-2020-vs-2023-comfort-pack-rear.html',
@@ -187,7 +205,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {

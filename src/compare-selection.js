@@ -46,6 +46,13 @@ import { phase19Round2SpecsB } from './phase19-round2-specs-b.js'
 import { phase19Round3SpecsC } from './phase19-round3-specs-c.js'
 import { phase19Round3SpecsF } from './phase19-round3-specs-f.js'
 import { phase19Round3SpecsE } from './phase19-round3-specs-e.js'
+import { phase20SubaruSuzukiSpecs } from './phase20-subaru-suzuki-specs.js'
+import { phase20HondaCrvSpecs } from './phase20-honda-crv-specs.js'
+import { phase20HondaInsightSpecs } from './phase20-honda-insight-specs.js'
+import { phase20NissanOptionSpecs } from './phase20-nissan-option-specs.js'
+import { phase20HondaNboxAccessibleSpecs } from './phase20-honda-nbox-accessible-specs.js'
+import { phase20HondaInsight2004Specs } from './phase20-honda-insight-2004-specs.js'
+import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -85,7 +92,7 @@ export const exactSpecs = {
   'alphard:0': { grade: '2005年4月 アルファードG AX Lエディション ガソリン 2WD・8人乗り', code: 'DBA-ANH10W', length: 4840, width: 1805, height: 1935, wheelbase: 2900, turningRadius: 5.6, seats: 8, powertrain: '2.4L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027294/' },
   'harrier:0': { grade: '2000年11月 ハリアー3.0 エアロツアラー ガソリン 2WD・5人乗り', code: 'TA-MCU10W', length: 4575, width: 1815, height: 1650, wheelbase: 2615, turningRadius: 5.7, seats: 5, powertrain: '3.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008766/' },
   'harrier:1': { grade: '2003年2月 300G ガソリン 4WD・5人乗り', code: 'UA-MCU35W', length: 4730, width: 1845, height: 1680, wheelbase: 2715, turningRadius: 5.7, seats: 5, powertrain: '3.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200302/10003011/' },
-  'prius:0': { grade: '1997年12月 プリウス ハイブリッド 2WD・5人乗り', code: 'HK-NHW10', length: 4275, width: 1695, height: 1490, wheelbase: 2550, turningRadius: 4.7, seats: 5, powertrain: '1.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/199712/1003891/' },
+  'prius:0': { grade: '1997年12月 プリウス ハイブリッド 2WD・5人乗り', code: 'HK-NHW10', length: 4275, width: 1695, height: 1490, wheelbase: 2550, turningRadius: 4.7, seats: 5, powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: '10・15', kmPerL: 28.0 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/199712/1003891/' },
   'prius:1': { grade: '2003年9月 G ハイブリッド 2WD・5人乗り', code: 'ZA-NHW20', length: 4445, width: 1725, height: 1490, wheelbase: 2700, turningRadius: 5.1, seats: 5, powertrain: '1.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/200309/10012143/' },
   'yaris:0': { grade: '1999年1月 ヴィッツ U ガソリン 2WD・5人乗り', code: 'GF-SCP10', length: 3610, width: 1660, height: 1500, wheelbase: 2370, turningRadius: 4.3, seats: 5, powertrain: '1.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VITZ/199901/1003963/' },
   'yaris:1': { grade: '2005年2月 ヴィッツ U ガソリン 2WD・5人乗り', code: 'DBA-SCP90', length: 3750, width: 1695, height: 1520, wheelbase: 2460, turningRadius: 4.7, seats: 5, powertrain: '1.3L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VITZ/200502/10026145/' },
@@ -472,6 +479,13 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase19Round3SpecsC[key] ?? []),
     ...(phase19Round3SpecsF[key] ?? []),
     ...(phase19Round3SpecsE[key] ?? []),
+    ...(phase20SubaruSuzukiSpecs[key] ?? []),
+    ...(phase20HondaCrvSpecs[key] ?? []),
+    ...(phase20HondaInsightSpecs[key] ?? []),
+    ...(phase20NissanOptionSpecs[key] ?? []),
+    ...(phase20HondaNboxAccessibleSpecs[key] ?? []),
+    ...(phase20HondaInsight2004Specs[key] ?? []),
+    ...(phase20MazdaCx5KeLaunchSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

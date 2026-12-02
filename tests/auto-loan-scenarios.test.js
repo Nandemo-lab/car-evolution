@@ -1,6 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareAutoLoanTerms } from '../src/auto-loan-scenarios.js'
+import { compareAutoLoanTerms, loanInputMode } from '../src/auto-loan-scenarios.js'
+
+test('an orphaned saved down payment cannot disable principal-only estimation', () => {
+  assert.equal(loanInputMode({ purchaseMan: '', downMan: '50.0123' }), 'principal')
+  assert.equal(loanInputMode({ purchaseMan: '250.0123', downMan: '50.0123' }), 'purchase')
+  assert.equal(loanInputMode({ purchaseMan: undefined, downMan: '50' }), 'principal')
+})
 
 test('same actual borrowed principal yields 3/5/10 year monthly payment and total interest', () => {
   const { principalMan, terms } = compareAutoLoanTerms({ purchaseMan: 250, downMan: 100, annualRatePercent: 2 })

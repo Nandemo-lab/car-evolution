@@ -31,6 +31,19 @@ export function pathForLocalLink(from, href) {
   } catch { return null }
 }
 
+// These tools can load without a grade, but a supplied grade must resolve to
+// one exact, published comparison row. A path-only link audit cannot see this.
+export function toolSpecLinkFailure(href, publishedKeys) {
+  let url
+  try { url = new URL(href.replaceAll('&amp;', '&'), 'https://carvista.jp/') }
+  catch { return null }
+  if (url.origin !== 'https://carvista.jp' ||
+      !['/parking-clearance.html', '/used-car-estimate-compare.html', '/used-car-condition-checklist.html'].includes(url.pathname) ||
+      !url.searchParams.has('spec')) return null
+  const values = url.searchParams.getAll('spec')
+  return values.length === 1 && publishedKeys.has(values[0]) ? null : { type: 'tool-spec-unpublished', href }
+}
+
 export function staticFragmentFailure(targetHtml, href) {
   const encoded = href.includes('#') ? href.slice(href.indexOf('#') + 1) : ''
   if (!encoded) return null
