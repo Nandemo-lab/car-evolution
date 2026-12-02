@@ -3,14 +3,19 @@
 import { loanPositionAtMonth } from './auto-loan-estimate.js'
 import { hasConfirmedPricedFuel, mixedPremiumFuel } from './vehicle-running-cost.js'
 const requiredMoney = (value, name) => {
-  if (value === '' || value == null || !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 100000000) {
+  if ((typeof value !== 'string' && typeof value !== 'number') || String(value).trim() === '' ||
+      !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 100000000) {
     throw new RangeError(`${name}は0～1億円の整数で入力してください`)
   }
   return Number(value)
 }
 
-export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, includeSevenYear = false, includeParkingCost = false }) {
-  const years = includeSevenYear === true ? [3, 5, 7, 10] : [3, 5, 10]
+export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, includeSevenYear = false, includeParkingCost = false, periodYears }) {
+  const years = periodYears === undefined ? includeSevenYear === true ? [3, 5, 7, 10] : [3, 5, 10] : periodYears
+  if (!Array.isArray(years) || !years.length || years.length > 4 ||
+      years.some((year, index) => ![3, 5, 7, 10].includes(year) || index > 0 && year <= years[index - 1])) {
+    throw new RangeError('比較する保有期間は3・5・7・10年から順に選んでください')
+  }
   if (!Array.isArray(candidates) || candidates.length < 2 || candidates.length > 3 ||
       candidates.some(item => !item.key || candidates.filter(other => other.key === item.key).length !== 1) ||
       !Number.isInteger(Number(distanceKm)) || Number(distanceKm) < 1 || Number(distanceKm) > 100000 ||
@@ -34,7 +39,8 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
     const purchaseYen = requiredMoney(item.purchaseYen, '購入総額')
     const downPaymentYen = requiredMoney(item.downPaymentYen, '頭金・売却充当額')
     const cashPurchase = purchaseYen === downPaymentYen
-    const missingRate = item.annualRatePercent === '' || item.annualRatePercent == null
+    const missingRate = item.annualRatePercent == null ||
+      (typeof item.annualRatePercent === 'string' && item.annualRatePercent.trim() === '')
     const annualRatePercent = missingRate && cashPurchase ? 0 : Number(item.annualRatePercent)
     if (purchaseYen < 1 || downPaymentYen > purchaseYen || (!cashPurchase && missingRate) ||
         !Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 30) {
@@ -53,7 +59,6 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
     return { key: item.key, annualYen, fuelYen, parkingYen: includeParkingCost === true ? parkingYen : null,
       years: years.map(year => {
       const resaleYen = requiredMoney(item.resaleYen?.[year], `${year}年後の売却想定額`)
-      if (resaleYen > purchaseYen) throw new RangeError('売却想定額が購入総額を超えています。条件を確認してください')
       const loan = cashPurchase ? { paidYen: 0, balanceYen: 0, interestYen: 0, regularPayment: 0 }
         : loanPositionAtMonth({ principalYen: purchaseYen - downPaymentYen, annualRatePercent,
           months: fixedLoanMonths ?? year * 12, elapsedMonths: year * 12 })

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planningEligibility, planningNumberInput, planningRateInput, clearPlanningInputs, loanRateRequired } from '../src/buyer-planning-ui.js'
+import { planningEligibility, planningNumberInput, planningRateInput, clearPlanningInputs, loanRateRequired, enteredOwnershipYears, ownershipNetLabel } from '../src/buyer-planning-ui.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
@@ -69,6 +69,20 @@ test('the rate field is optional only after a full cash payment is entered', () 
 
 test('ownership rate accepts the actual quoted precision while retaining bounds', () => {
   assert.match(planningRateInput('annualRatePercent0', 1.325), /min="0" max="30" step="any"[^>]*value="1.325"/)
+})
+
+test('resale quotes select only periods entered for every candidate', () => {
+  assert.deepEqual(enteredOwnershipYears([{ 3: '1200000', 5: '', 7: '', 10: '' },
+    { 3: '800000', 5: '', 7: '', 10: '' }]), [3])
+  assert.deepEqual(enteredOwnershipYears([{ 3: '', 5: '0', 7: '', 10: '200000' },
+    { 3: '', 5: '100000', 7: '', 10: '0' }]), [5, 10], 'explicit zero remains a quote')
+  assert.throws(() => enteredOwnershipYears([{ 3: '' }, { 3: '' }]), /1つ以上/)
+  assert.throws(() => enteredOwnershipYears([{ 3: '1200000' }, { 3: '' }]), /全候補の3年後/)
+})
+
+test('a negative ownership total is identified as a net receipt, not a negative bill', () => {
+  assert.equal(ownershipNetLabel(-580000), '差引受取580,000円')
+  assert.equal(ownershipNetLabel(0), '差引負担0円')
 })
 
 test('clearing buyer assumptions announces every changed field to the linked fuel calculator', () => {

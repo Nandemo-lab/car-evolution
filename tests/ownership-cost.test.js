@@ -33,9 +33,40 @@ test('seven year comparison is opt-in, requires each resale amount, and uses an 
   assert.throws(() => compareOwnershipCosts({ ...args, candidates: [loanCar, car('b', 10)], includeSevenYear: true }), /7年後の売却想定額/)
 })
 
+test('a three-year plan does not invent five or ten-year resale quotes', () => {
+  const candidates = [car('a', 20, { resaleYen: { 3: 1200000 } }),
+    car('b', 10, { resaleYen: { 3: 800000 } })]
+  const args = { candidates, distanceKm: 10000, yenPerLitre: 170, periodYears: [3] }
+  const estimate = compareOwnershipCosts(args)
+  assert.deepEqual(estimate.rows.map(row => row.years.map(period => period.year)), [[3], [3]])
+  assert.equal(estimate.rows[0].years[0].resaleYen, 1200000)
+  assert.throws(() => compareOwnershipCosts({ ...args, periodYears: [3, 5] }), /5年後の売却想定額/)
+  for (const periodYears of [[], [5, 3], [3, 3], [2], [3, 15]]) {
+    assert.throws(() => compareOwnershipCosts({ ...args, periodYears }), /保有期間/)
+  }
+})
+
+test('an entered resale above purchase price is not discarded or capped', () => {
+  const estimate = compareOwnershipCosts({ candidates: [car('a', 20, { purchaseYen: 1000000,
+    downPaymentYen: 1000000, resaleYen: { 3: 2000000 } }), car('b', 10, { resaleYen: { 3: 500000 } })],
+  distanceKm: 1, yenPerLitre: 1, periodYears: [3] })
+  assert.equal(estimate.rows[0].years[0].resaleYen, 2000000)
+  assert.equal(estimate.rows[0].years[0].totalYen, -580000)
+})
+
 test('rejects missing purchase or resale instead of treating unknown costs as zero', () => {
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, { purchaseYen: '' }), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, { resaleYen: { 3: 100 } }), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }))
+})
+
+test('whitespace in a required quote never becomes an explicit zero', () => {
+  const args = { candidates: [car('a', 20), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }
+  for (const broken of [{ downPaymentYen: '   ' }, { taxYen: '  ' },
+    { resaleYen: { 3: ' ', 5: 800000, 10: 200000 } },
+    { downPaymentYen: 500000, annualRatePercent: '  ' }]) {
+    assert.throws(() => compareOwnershipCosts({ ...args, candidates: [car('a', 20, broken), car('b', 10)] }), RangeError)
+  }
+  assert.doesNotThrow(() => compareOwnershipCosts({ ...args, candidates: [car('a', 20, { taxYen: '0' }), car('b', 10)] }))
 })
 
 test('never ranks vehicles from incompatible fuel test cycles or unknown catalog economy', () => {
