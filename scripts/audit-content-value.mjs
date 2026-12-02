@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { phase29Pages } from './phase29-page-source.mjs'
+import { phase30Pages } from './phase30-page-source.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -34,6 +36,26 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/e-sky-super-one-2026-ev-parking-charge-choice.html',
+  '/e-sky-2026-g-vs-x-acc-power-outlet.html',
+  '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
+  '/crv-rs-2026-ff-vs-4wd-winter-fuel.html',
+  ...phase30Pages.map((page) => `/${page.slug}.html`),
+  ...phase29Pages.map((page) => `/${page.slug}.html`),
+  '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html',
+  '/move-la850-2025-x-vs-g-parking-hold.html',
+  '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',
+  '/tanto-la650-2025-x-limited-dual-power-door.html',
+  '/nbox-jf5-2026-joy-black-style-equipment.html',
+  '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
+  '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
+  '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
+  '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
+  '/kicks-p16-2026-x-simple-vs-x-audio.html',
+  // The 2026 grade and accessory decisions have no individually matched art.
+  '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
+  '/roox-bb-2026-x-vs-x-turbo-uphill.html',
+  '/roox-bb-2026-rock-creek-turbo-price.html',
   '/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html',
   '/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html',
   '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',
@@ -181,6 +203,11 @@ const officialPhotoFallbackGuides = new Set([
   '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
   '/cx5-kf-2023-retro-sports-vs-black-tone.html',
   '/serena-c28-2026-camera-parking-check.html',
+  // 2008 Style/X do not share a manufacturer-matched illustration; exact
+  // individual Toyota grade pages provide the source and photo handoff.
+  '/rav4-2008-style-x-parking-drive.html',
+  // No illustration accurately identifies both 2003 Harrier base engines.
+  '/harrier-30-2003-240g-vs-300g-fuel-maintenance.html',
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))

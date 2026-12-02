@@ -11,6 +11,8 @@ import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
 import { phase22BuyerGuides } from './phase22-buyer-guides.js'
+import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
+import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -23,6 +25,8 @@ export const gradeDecisionGuides = [
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
   ...phase22BuyerGuides,
+  phase58Rav4StyleGuide,
+  phase59HarrierEngineGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -397,6 +401,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'spacia-mk94-hybrid-g-vs-x-2023', car: 'spacia',
+    nextGuide: { href: '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html', label: '現行Xの安全パック66,000円差', reason: '2023年発売時のG/Xの174,900円差と、現行Xにセーフティプラスを追加する66,000円差は別の選択です。2023年のXという表記だけでACC・電動パーキングを標準装備とせず、注文書のパッケージ名と実車の操作部を確認してください。' },
     title: 'スペーシアMK94S HYBRID GとX｜2023年型の後席・安全装備・総額',
     intro: '2023年11月発売の3代目標準スペーシア、HYBRID GとHYBRID Xを同じ2WDで比較します。カスタムや2024年登場のギアとは別です。',
     answer: '後席のマルチユースフラップ、テーブル、スリムサーキュレーターは2023年発表でHYBRID X等の対象装備です。HYBRID Gには同じ装備を前提にできません。発表時の2WD車両価格はG 1,530,100円、X 1,705,000円で差174,900円ですが、XのACC・停止保持などはセーフティプラスパッケージ装着車の条件です。',
@@ -697,6 +702,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'tanto-la650-standard-vs-custom', car: 'tanto',
+    nextGuide: { href: '/tanto-la650-2025-x-limited-dual-power-door.html', label: '2025年標準X Limitedの右側電動ドア', reason: 'このページは2019年発売時の標準XとカスタムRSの外観比較です。2025年X Limitedは標準系Xへ右側パワースライドドアを追加した別年次の特別仕様で、カスタムLimitedのスマートクルーズ標準化と混ぜないでください。送迎で右側を使う場合は駐車向きを再現して決めます。' },
     title: 'タントLA650S標準車とカスタム｜2019年型の顔・ドア',
     intro: '4代目タントの標準XとカスタムRSを2019年発売資料で区別します。LA600Sとの世代差や2015年改良の前後期とは別の話です。',
     answer: 'ダイハツは標準車をシンプルで親しみやすい外観、カスタムを厚みあるフロントとクリアなリア灯火を持つ外観として紹介しています。公式写真の標準XとカスタムRSには動力・用品条件も異なり、顔の差をエンジン性能の証拠にしません。',
@@ -981,6 +987,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'forester-sl-2025-premium-vs-xbreak-shev', car: 'forester',
+    nextGuide: { href: '/forester-sl-xbreak-shev-vs-ex-eyesightx.html', label: 'X-BREAKのEXを追加した場合の14.3万円差', reason: 'Premium対X-BREAKは非EX同士の比較です。X-BREAKの撥水荷室を選んだ後に、EyeSight Xが必要なら同じX-BREAK内で非EXとEXを見積もり直します。EyeSight Xを非EXに装着済みと扱わず、渋滞支援の条件も公式説明で確認します。' },
     title: 'フォレスターSL 2025年PremiumとX-BREAK S:HEV｜同じ動力で荷室・タイヤを比較',
     intro: '2025年4月発表のPremium S:HEVとX-BREAK S:HEVの非EX同士を比較。SPORTのターボや2018年SKのe-BOXER、EXのアイサイトXを混ぜません。',
     answer: '両車とも2.5Lシリーズ・パラレル式ストロングハイブリッドとAWDで、発表時の車体は4655×1830×1730mm。Premiumは235/50R19、X-BREAKは225/55R18のオールシーズンタイヤ。荷物が濡れる家庭はX-BREAKの撥水ポリウレタン/合成皮革、Premiumの撥水ファブリック/撥水トリコットの手入れを現車で比べます。',
