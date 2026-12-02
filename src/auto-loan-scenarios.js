@@ -1,4 +1,18 @@
-import { estimateAutoLoanYen } from './auto-loan-estimate.js'
+import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
+
+const termsFor = (principalYen, annualRatePercent) => {
+  if (annualRatePercent === '' || annualRatePercent == null || !Number.isFinite(Number(annualRatePercent)) ||
+      Number(annualRatePercent) < 0 || Number(annualRatePercent) > 30) throw new RangeError('年利を確認してください')
+  const terms = [], unavailableMonths = []
+  for (const months of [36, 60, 120]) {
+    try { terms.push({ months, ...estimateAutoLoanYen({ principalYen, annualRatePercent, months }) }) }
+    catch (error) {
+      if (!(error instanceof RangeError)) throw error
+      unavailableMonths.push(months)
+    }
+  }
+  return { terms, unavailableMonths }
+}
 
 // A saved down payment cannot create a purchase-total calculation without
 // its matching price. In that case the visitor can still enter a principal.
@@ -9,11 +23,20 @@ export function loanInputMode({ purchaseMan }) {
 export function compareAutoLoanTerms({ purchaseMan, downMan, annualRatePercent }) {
   const price = Number(purchaseMan), down = Number(downMan)
   const priceYen = Math.round(price * 10000), downYen = Math.round(down * 10000)
-  if ([purchaseMan, downMan, annualRatePercent].some(value => value === '' || value == null) ||
+  if ([purchaseMan, downMan].some(value => value === '' || value == null) ||
     !Number.isFinite(price) || !Number.isFinite(down) || price <= 0 || price > 10000 || down < 0 || down >= price ||
     Math.abs(price * 10000 - priceYen) > 1e-6 ||
     Math.abs(down * 10000 - downYen) > 1e-6) throw new RangeError('支払総額と頭金は1円単位までで、借入額が残る条件を入力してください')
   const principalYen = priceYen - downYen
-  return { principalMan: principalYen / 10000, principalYen, terms: [36, 60, 120].map(months => ({ months,
-    ...estimateAutoLoanYen({ principalYen, annualRatePercent, months }) })) }
+  return { principalMan: principalYen / 10000, principalYen, ...termsFor(principalYen, annualRatePercent) }
+}
+
+// A visitor with only an actual loan quote can compare the same principal
+// across durations. No purchase price or down payment is inferred from it.
+export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent }) {
+  // A selected short loan can be valid even if a 36-month reference term
+  // cannot amortize a small exact-yen principal.
+  estimateAutoLoan({ principalMan, annualRatePercent, months: 1 })
+  const principalYen = Math.round(Number(principalMan) * 10000)
+  return { principalMan: Number(principalMan), principalYen, ...termsFor(principalYen, annualRatePercent) }
 }
