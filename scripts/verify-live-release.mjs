@@ -59,8 +59,13 @@ for (const path of [
 
 let checkedImages = 0
 if (process.env.VERIFY_LIVE_IMAGES === '1') {
-  const lines = (await readFile('docs/operations/approved-asset-sha256.txt', 'utf8')).trim().split('\n')
-  if (lines.length !== 357) throw new Error(`Unexpected approved image count: ${lines.length}`)
+  const original = (await readFile('docs/operations/approved-asset-sha256.txt', 'utf8')).trim().split('\n')
+  if (original.length !== 357) throw new Error(`Unexpected approved image count: ${original.length}`)
+  const reviewedText = await readFile('docs/operations/top-reviewed-assets-sha256.txt', 'utf8')
+    .catch(error => { if (error.code === 'ENOENT') return ''; throw error })
+  const reviewed = reviewedText ? reviewedText.trim().split('\n') : []
+  if (reviewed.length && reviewed.length !== 7) throw new Error(`Unexpected reviewed TOP image count: ${reviewed.length}`)
+  const lines = [...original, ...reviewed]
   for (let i = 0; i < lines.length; i += 8) {
     await Promise.all(lines.slice(i, i + 8).map(async line => {
       const match = /^([0-9a-f]{64})  (public\/.+)$/.exec(line)
@@ -75,6 +80,21 @@ if (process.env.VERIFY_LIVE_IMAGES === '1') {
         checkedImages++
       } catch (error) { errors.push(`${path}: ${error.message}`) }
     }))
+  }
+}
+
+if (process.env.VERIFY_LIVE_IMAGES === '1' && checkedImages > 357) {
+  const builtHome = await readFile('dist/index.html', 'utf8')
+  const liveHome = (await fetchText('/')).body
+  const heroAssets = [...new Set([...builtHome.matchAll(/(?:src|srcset|href)="(\/assets\/voxy-90-forest-20261202-[^"]+)"/g)].map(([, path]) => path))]
+  if (heroAssets.length !== 3) errors.push(`Unexpected approved VOXY hero asset count: ${heroAssets.length}`)
+  for (const path of heroAssets) {
+    try {
+      if (!liveHome.includes(path)) errors.push(`Missing live VOXY hero reference: ${path}`)
+      const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(30000) })
+      if (response.status !== 200) errors.push(`${path}: HTTP ${response.status}`)
+      else if (!Buffer.from(await response.arrayBuffer()).equals(await readFile(`dist${path}`))) errors.push(`${path}: hero bytes differ`)
+    } catch (error) { errors.push(`${path}: ${error.message}`) }
   }
 }
 
