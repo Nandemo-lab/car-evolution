@@ -125,6 +125,13 @@ test('cash purchases need no invented interest rate, while explicit invalid rate
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, { annualRatePercent: 31 }), financed], distanceKm: 10000, yenPerLitre: 170 }), /固定年利/)
 })
 
+test('a financed ownership plan keeps a quoted three-decimal annual rate', () => {
+  const financed = car('a', 20, { downPaymentYen: 500000, annualRatePercent: 1.325, loanMonths: 60 })
+  const result = compareOwnershipCosts({ candidates: [financed, car('b', 10)], distanceKm: 10000, yenPerLitre: 170 })
+  assert.equal(result.rows[0].years[1].loanInterestYen,
+    estimateAutoLoanYen({ principalYen: 2000000, annualRatePercent: 1.325, months: 60 }).interest)
+})
+
 test('parking cost enters each ownership period only when explicitly enabled for every candidate', () => {
   const first = car('a', 20, { parkingYen: 120000 })
   const second = car('b', 10, { parkingYen: 180000 })

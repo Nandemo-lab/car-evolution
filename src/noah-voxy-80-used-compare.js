@@ -20,6 +20,6 @@ form?.addEventListener('submit', (event) => {
     result.textContent = `候補Aは${describeUsedOfferNet(comparison.totalA)}、候補Bは${describeUsedOfferNet(comparison.totalB)}。${verdict} 保証範囲・状態・引き渡し条件も照合してください。`
     trackEvent('used_offer_compare', { guide_id: 'noah_voxy_80_used_compare' })
   } catch {
-    result.textContent = '6つの金額を0万円以上、0.1万円単位で入力してください。見積書にない費用は勝手に0円とせず、販売店に確認してください。'
+    result.textContent = '6つの金額を0万円以上、1円単位で入力してください。見積書にない費用は勝手に0円とせず、販売店に確認してください。'
   }
 })

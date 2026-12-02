@@ -9,6 +9,7 @@ const storage = () => { try { return sessionStorage } catch { return null } }
 const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
 export const planningNumberInput = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="${name === 'yenPerLitre' ? 'decimal' : 'numeric'}" min="${min}" max="${max}" step="${name === 'yenPerLitre' ? '0.1' : '1'}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+export const planningRateInput = (name, value = '') => `<input name="${name}" type="number" min="0" max="30" step="any" inputmode="decimal" value="${value}" required>`
 
 export function loanRateRequired(purchaseYen, downPaymentYen) {
   return purchaseYen === '' || downPaymentYen === '' || Number(purchaseYen) !== Number(downPaymentYen)
@@ -33,8 +34,9 @@ export function planningEligibility(selected, filterWarning = null) {
   const reason = fuelCostEligibility(selected.map(item => item.spec))
   if (reason) {
     const unsupported = selected.find(item => fuelCostEligibility([item.spec, item.spec]))
+    const cycles = [...new Set(selected.map(item => item.spec.fuelEconomy?.cycle).filter(Boolean))]
     const detail = unsupported ? `${unsupported.car.vehicleName} ${unsupported.spec.grade}：${reason}`
-      : `選んだ仕様の燃費測定方式が${[...new Set(selected.map(item => item.spec.fuelEconomy.cycle))].join('と')}で異なります。${reason}`
+      : cycles.length > 1 ? `選んだ仕様の燃費測定方式が${cycles.join('と')}で異なります。${reason}` : reason
     return `${detail} 候補を変更するか、見積・ローンと現車チェックを個別に確認してください。`
   }
   return null
@@ -80,7 +82,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="vehicle-filter-controls">
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
-        <label>全期間固定と仮定する年利（%）<input name="annualRatePercent${i}" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="${costs.annualRatePercent ?? ''}" required></label>
+        <label>全期間固定と仮定する年利（%）${planningRateInput(`annualRatePercent${i}`, costs.annualRatePercent ?? '')}</label>
         <label>借入期間（か月・任意）<input name="loanMonths${i}" type="number" min="1" max="180" step="1" inputmode="numeric" value="${costs.loanMonths ?? ''}"></label>
         ${input('taxYen', '年間の税金（円）', costs.taxYen)}
         ${input('insuranceYen', '年間の保険（円）', costs.insuranceYen)}

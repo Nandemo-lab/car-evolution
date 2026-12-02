@@ -19,7 +19,7 @@ export function bindReplacementCost(guideId) {
       result.textContent = `下取りなら${describe(comparison.tradeInDifference)}、別に売るなら${describe(comparison.separateSaleDifference)}。${answer}。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に${comparison.separatePurchaseBeforeSaleMan}万円を支払います。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。`
       trackEvent('replacement_cost_compare', { guide_id: guideId })
     } catch {
-      result.textContent = '見積書と売却見積もりの4つの金額を、0万円以上で入力してください。'
+      result.textContent = '見積書と売却見積もりの4つの金額を、0万円以上・1円単位で入力してください。'
     }
   })
 }

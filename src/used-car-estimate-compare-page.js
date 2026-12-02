@@ -52,7 +52,7 @@ form?.addEventListener('submit', event => {
     offerToLoan.hidden = offerToLoan.childNodes.length === 0
   } catch {
     offerToLoan.hidden = true
-    result.textContent = '六つの金額を0以上、0.1万円単位で入力してください。未確認の費用を勝手に0円と扱わないでください。'
+    result.textContent = '六つの金額を0以上、1円単位で入力してください。未確認の費用を勝手に0円と扱わないでください。'
   }
 })
 
@@ -151,11 +151,14 @@ loanForm?.addEventListener('submit', event => {
     const schedule = estimate.months === 1 ? `1回の返済は約${yen(estimate.finalPayment)}円。`
       : `初回から${estimate.months - 1}回は約${yen(estimate.regularPayment)}円、最終回は約${yen(estimate.finalPayment)}円。`
     loanResult.textContent = `${schedule}総返済額は約${yen(estimate.total)}円、うち利息は約${yen(estimate.interest)}円です。入力金利が全期間固定という仮定です。`
-    document.getElementById('auto-loan-terms').textContent = comparison.terms
+    const availableTerms = comparison.terms
       .map(item => `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円`)
       .join('／')
+    const unavailable = comparison.unavailableMonths.length
+      ? `${comparison.unavailableMonths.map(months => `${months / 12}年`).join('・')}は円単位では指定期間の元利均等返済が成立しないため参考比較から除外しました。` : ''
+    document.getElementById('auto-loan-terms').textContent = [availableTerms, unavailable].filter(Boolean).join('／')
     trackEvent('estimate_vehicle_loan', { mode: hasTerms ? 'purchase-total' : 'principal', selected_spec: Boolean(selectedRow) })
   } catch {
-    loanResult.textContent = '借入額は0.1万円単位、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。少額・長期で円単位の元利均等返済が成立しない場合は返済回数を短くしてください。'
+    loanResult.textContent = '借入額、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。少額・長期で円単位の元利均等返済が成立しない場合は返済回数を短くしてください。'
   }
 })

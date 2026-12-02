@@ -19,7 +19,7 @@ test('fixed-rate equal payment amortizes principal and reports positive interest
 test('unset amounts, excessive terms and negative rates cannot become zero', () => {
   const valid = { principalMan: '200', annualRatePercent: '2.5', months: '60' }
   for (const broken of [
-    { principalMan: '' }, { principalMan: '-1' }, { principalMan: '0.01' },
+    { principalMan: '' }, { principalMan: '-1' }, { principalMan: '0.00001' },
     { annualRatePercent: '' }, { annualRatePercent: '-0.1' },
     { months: '0' }, { months: '181' }, { months: '60.5' },
   ]) assert.throws(() => estimateAutoLoan({ ...valid, ...broken }), RangeError)

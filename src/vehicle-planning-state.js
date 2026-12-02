@@ -34,11 +34,11 @@ export function cleanPlanningState(source) {
       const accepted = Object.fromEntries(costFields.filter(field => suppliedNumber(value[field]) &&
         Number.isInteger(Number(value[field])) && Number(value[field]) >= 0 && Number(value[field]) <= 100000000)
         .map(field => [field, Number(value[field])]))
-      // Principal-only loans use 0.1万円 increments; a saved amount must fit
+      // Principal-only loans accept exact yen; a saved amount must fit
       // the same controls and never be silently rounded on restoration.
       if (suppliedNumber(value.loanPrincipalYen) &&
-          Number.isInteger(Number(value.loanPrincipalYen)) && Number(value.loanPrincipalYen) >= 1000 &&
-          Number(value.loanPrincipalYen) <= 100000000 && Number(value.loanPrincipalYen) % 1000 === 0) {
+          Number.isInteger(Number(value.loanPrincipalYen)) && Number(value.loanPrincipalYen) >= 1 &&
+          Number(value.loanPrincipalYen) <= 100000000) {
         accepted.loanPrincipalYen = Number(value.loanPrincipalYen)
       }
       if (suppliedNumber(value.loanMonths) &&

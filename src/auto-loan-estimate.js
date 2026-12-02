@@ -6,7 +6,7 @@ export function estimateAutoLoan({ principalMan, annualRatePercent, months }) {
   const count = Number(months)
   if (![principalMan, annualRatePercent, months].every(value => String(value).trim() !== '') ||
       !Number.isFinite(principal) || principal <= 0 || principal > 10000 ||
-      Math.abs(principal * 10 - Math.round(principal * 10)) > 1e-8 ||
+      Math.abs(principal * 10000 - Math.round(principal * 10000)) > 1e-6 ||
       !Number.isFinite(rate) || rate < 0 || rate > 30 ||
       !Number.isInteger(count) || count < 1 || count > 180) {
     throw new RangeError('借入額、年利、回数を指定範囲で入力してください')

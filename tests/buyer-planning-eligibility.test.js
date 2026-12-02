@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planningEligibility, planningNumberInput, clearPlanningInputs, loanRateRequired } from '../src/buyer-planning-ui.js'
+import { planningEligibility, planningNumberInput, planningRateInput, clearPlanningInputs, loanRateRequired } from '../src/buyer-planning-ui.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
@@ -20,6 +20,15 @@ test('a one-car or unsupported-grade journey explains the next action before ask
 test('mixed test cycles are rejected even when both figures exist, while a matching pair remains available', () => {
   assert.match(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'WLTC', 15)]), /JC08とWLTC/)
   assert.equal(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'JC08', 14.8)]), null)
+})
+
+test('a mixed premium-fuel pair reports its real blocker instead of a fictitious cycle mismatch', () => {
+  const selected = [row('フォレスター', 'JC08', 13.2, '無鉛プレミアムガソリン'),
+    row('別の仕様', 'JC08', 14.4, 'ガソリン')]
+  const explanation = planningEligibility(selected)
+  assert.match(explanation, /プレミアムガソリン指定と他の燃料指定が混在/)
+  assert.doesNotMatch(explanation, /燃費測定方式が.*異なります/)
+  assert.match(explanation, /候補を変更するか/)
 })
 
 test('a saved grade outside the active seat filter cannot enter ownership costs', () => {
@@ -56,6 +65,10 @@ test('the rate field is optional only after a full cash payment is entered', () 
   for (const [price, down] of [['2500000', ''], ['', ''], ['2500000', '500000'], ['2500000', '2499999']]) {
     assert.equal(loanRateRequired(price, down), true)
   }
+})
+
+test('ownership rate accepts the actual quoted precision while retaining bounds', () => {
+  assert.match(planningRateInput('annualRatePercent0', 1.325), /min="0" max="30" step="any"[^>]*value="1.325"/)
 })
 
 test('clearing buyer assumptions announces every changed field to the linked fuel calculator', () => {

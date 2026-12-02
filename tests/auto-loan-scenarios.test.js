@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode } from '../src/auto-loan-scenarios.js'
+import { estimateAutoLoan } from '../src/auto-loan-estimate.js'
+import { readFileSync } from 'node:fs'
 
 test('an orphaned saved down payment cannot disable principal-only estimation', () => {
   assert.equal(loanInputMode({ purchaseMan: '', downMan: '50.0123' }), 'principal')
@@ -41,9 +43,29 @@ test('an actual principal alone compares repayment durations without inventing a
   assert.ok(fromPrincipal.terms[0].interest < fromPrincipal.terms[2].interest)
 })
 
-test('principal-only comparisons reject blank, fractional-0.1-man, and invalid rates', () => {
-  for (const principalMan of ['', '0', '0.01', '10000.1']) {
+test('principal-only comparisons reject blank, sub-yen, and invalid rates', () => {
+  for (const principalMan of ['', '0', '0.00001', '10000.1']) {
     assert.throws(() => compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent: '2' }), RangeError)
   }
   assert.throws(() => compareAutoLoanPrincipalTerms({ principalMan: '100', annualRatePercent: '' }), RangeError)
+})
+
+test('an impossible reference duration does not erase a valid selected loan estimate', () => {
+  const selected = estimateAutoLoan({ principalMan: '0.1', annualRatePercent: '0', months: '36' })
+  assert.equal(selected.total, 1000)
+  const principal = compareAutoLoanPrincipalTerms({ principalMan: '0.1', annualRatePercent: '0' })
+  assert.deepEqual(principal.terms.map(item => item.months), [36, 120])
+  assert.deepEqual(principal.unavailableMonths, [60])
+  const purchase = compareAutoLoanTerms({ purchaseMan: '0.2', downMan: '0.1', annualRatePercent: '0' })
+  assert.deepEqual(purchase.terms, principal.terms)
+  assert.deepEqual(purchase.unavailableMonths, [60])
+  assert.throws(() => compareAutoLoanTerms({ purchaseMan: '0.2', downMan: '0.1', annualRatePercent: '' }), /年利/)
+})
+
+test('a quoted rate with three decimal places can be entered without changing its value', () => {
+  const form = readFileSync(new URL('../used-car-estimate-compare.html', import.meta.url), 'utf8')
+  assert.match(form, /name="annualRatePercent"[^>]*min="0"[^>]*max="30"[^>]*step="any"/)
+  const estimate = estimateAutoLoan({ principalMan: '150', annualRatePercent: '1.325', months: '60' })
+  assert.ok(estimate.interest > 0)
+  assert.deepEqual(compareAutoLoanPrincipalTerms({ principalMan: '150', annualRatePercent: '1.325' }).terms.map(term => term.months), [36, 60, 120])
 })

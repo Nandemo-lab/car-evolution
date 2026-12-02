@@ -198,11 +198,13 @@ test('principal-only loan amount and repayment months resume for the same publis
 
 test('invalid or forged loan assumptions cannot be restored as a usable grade', () => {
   const key = rows[0].key
-  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 1234500, loanMonths: 181 },
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 1234500.5, loanMonths: 181 },
     'forged<script>': { loanPrincipalYen: 900000, loanMonths: 60 } } }), {})
   assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 0, loanMonths: 0 } } }), {})
   assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } }),
     { costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } })
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 1234501, loanMonths: 60 } } }),
+    { costByGrade: { [key]: { loanPrincipalYen: 1234501, loanMonths: 60 } } })
 })
 
 test('an unassigned B offer never becomes the verified A grade loan amount', () => {
