@@ -39,6 +39,11 @@ test('contradictory year bounds are explained instead of suggesting missing cata
   assert.match(filterInputConflict({ yearMin: '2026', yearMax: '2019' }), /下限が上限より後/)
   assert.equal(filterInputConflict({ yearMin: '2019', yearMax: '2026' }), null)
   assert.equal(filterInputConflict({ yearMin: '2026' }), null)
+  assert.match(filterInputConflict({ yearMin: '1800' }), /発売年以降は1990〜2035/)
+  assert.match(filterInputConflict({ yearMax: '2020.5' }), /整数/)
+  assert.match(filterInputConflict({ widthMax: '900' }), /全幅の上限/)
+  assert.match(filterInputConflict({ turningRadiusMax: '5.55' }), /0.1刻み/)
+  assert.equal(filterInputConflict({ turningRadiusMax: '5.5', lengthMax: '4700' }), null)
 })
 
 test('three verified candidates expose only same-cycle fuel values as directly aligned', () => {

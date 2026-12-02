@@ -31,3 +31,14 @@ test('exact-yen principal is paid once including a small non-thousand-yen balanc
   assert.ok(loan.interest > 0 && loan.finalPayment > 0)
   assert.throws(() => estimateAutoLoanYen({ principalYen: 0, annualRatePercent: 2.5, months: 36 }))
 })
+
+test('yen rounding never mislabels an early payoff or interest-only loop as a full fixed-payment term', () => {
+  assert.throws(() => estimateAutoLoanYen({ principalYen: 1000, annualRatePercent: 0, months: 180 }),
+    /指定期間の元利均等返済/)
+  assert.throws(() => estimateAutoLoanYen({ principalYen: 1000, annualRatePercent: 30, months: 180 }),
+    /指定期間の元利均等返済/)
+  assert.throws(() => estimateAutoLoanYen({ principalYen: 1, annualRatePercent: 0, months: 36 }),
+    /指定期間の元利均等返済/)
+  const short = estimateAutoLoanYen({ principalYen: 1000, annualRatePercent: 0, months: 10 })
+  assert.deepEqual([short.regularPayment, short.finalPayment, short.total], [100, 100, 1000])
+})

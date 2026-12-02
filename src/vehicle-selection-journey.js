@@ -172,12 +172,18 @@ export function saveCandidateList(keys, rows, storage) {
   } catch { return false }
 }
 
-export function restoreCandidateList(rows, storage) {
+export function restoreCandidateListStatus(rows, storage) {
   try {
     const saved = JSON.parse(storage.getItem(SAVED_CANDIDATES_KEY) || 'null')
-    if (saved?.version !== 1) return []
-    return recoverSavedCandidateKeys(saved.keys, rows) ?? []
-  } catch { return [] }
+    if (saved?.version !== 1) return { keys: [], removed: 0 }
+    const keys = recoverSavedCandidateKeys(saved.keys, rows)
+    if (!keys) return { keys: [], removed: 0 }
+    return { keys, removed: saved.keys.length - keys.length }
+  } catch { return { keys: [], removed: 0 } }
+}
+
+export function restoreCandidateList(rows, storage) {
+  return restoreCandidateListStatus(rows, storage).keys
 }
 
 export function clearSavedCandidates(storage) {

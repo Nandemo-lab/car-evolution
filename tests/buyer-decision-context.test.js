@@ -23,6 +23,16 @@ test('unknown dimensions, missing conditions and exceeding a limit remain explic
   assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: '' }).budgetText, '予算上限は未入力')
 })
 
+test('a side clearance alone cannot read as a parking pass when length or height exceeds the limit', () => {
+  for (const values of [{ spaceLength: '4600' }, { limitHeight: '1800' }]) {
+    const result = buyerDecisionContext(grade, { ...plan, sideMargin: '100', ...values })
+    assert.match(result.parkingText, /車両外寸が入力した駐車枠または高さ制限を超過/)
+    assert.doesNotMatch(result.parkingText, /片側余白を満たす計算/)
+  }
+  const fits = buyerDecisionContext(grade, { ...plan, sideMargin: '100' })
+  assert.match(fits.parkingText, /片側余白を満たす計算/)
+})
+
 test('an unknown purchase quote cannot become a zero-yen bargain against the entered budget', () => {
   for (const purchaseYen of ['', '   ', null, undefined]) {
     assert.equal(buyerDecisionContext(grade, { ...plan, purchaseYen }).budgetText,

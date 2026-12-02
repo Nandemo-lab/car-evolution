@@ -9,6 +9,9 @@ export function fuelCostEligibility(specs) {
   if (specs.some(spec => /プラグイン|PHEV|PHV|ディーゼル|電気自動車|BEV/i.test(spec?.powertrain || ''))) {
     return 'プラグイン車・ディーゼル車・電気自動車は、この共通燃料単価による試算の対象外です。'
   }
+  if (specs.some(spec => typeof spec?.powertrain !== 'string' || !spec.powertrain.trim())) {
+    return '対象仕様の動力方式が確認できません。燃料種を推測して共通の燃料単価を使いません。'
+  }
   if (specs.some(spec => !['WLTC', 'JC08'].includes(spec?.fuelEconomy?.cycle) ||
       !Number.isFinite(spec?.fuelEconomy?.kmPerL) || spec.fuelEconomy.kmPerL < 1 || spec.fuelEconomy.kmPerL > 100)) {
     return '対象仕様の公式燃費がWLTCまたはJC08でそろっていません。旧10・15モードや未確認値は、この費用試算に使いません。'

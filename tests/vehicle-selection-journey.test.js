@@ -137,6 +137,7 @@ test('fuel cost is offered only for comparable gasoline-priced catalog modes', (
   const modern = { powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 23 } }
   const older = { powertrain: '1.5L ガソリン', fuelEconomy: { cycle: '10・15', kmPerL: 18 } }
   assert.equal(fuelCostEligibility([modern, modern]), null)
+  assert.match(fuelCostEligibility([modern, { ...modern, powertrain: undefined }]), /動力方式が確認できません/)
   assert.match(fuelCostEligibility([older, older]), /旧10・15/)
   assert.match(fuelCostEligibility([modern, { ...modern, fuelEconomy: { cycle: 'JC08', kmPerL: 24 } }]), /測定方式/)
   for (const powertrain of ['プラグインハイブリッド', 'ディーゼル', '電気自動車（BEV）']) {

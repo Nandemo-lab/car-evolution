@@ -5,11 +5,12 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
 import { bindResultFreshness, syncCalculatedInput } from './calculation-freshness.js'
+import { candidateFuelNote } from './candidate-fuel-note.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
@@ -138,7 +139,7 @@ if (form) {
       ${row('型式', spec => spec.code)}${row('全長', spec => mm(spec.length))}${row('全幅', spec => mm(spec.width))}${row('全高', spec => mm(spec.height))}
       ${row('最小回転半径', spec => Number.isFinite(spec.turningRadius) ? `${spec.turningRadius} m` : null)}${row('定員', spec => Number.isInteger(spec.seats) ? `${spec.seats}人` : null)}
       ${row('駆動', spec => spec.drive)}${row('動力', spec => spec.powertrain)}${row('公表燃費', fuel)}</tbody></table></div>
-      <p>${commonFuelCycle ? `公表燃費は全車${safe(commonFuelCycle)}方式です。${commonFuelCycle === '10・15' ? '旧測定方式のため、現行WLTC値と直接比べられません。' : ''}` : '燃費の測定方式や公表値が揃わないため、燃費の数値だけで順位を付けられません。'} 燃料種・実燃費・年間走行距離・単価は、次の費用計算で個別に確認してください。未確認項目は推定していません。</p>`
+      <p>${safe(candidateFuelNote(selected.map(item => item.spec), commonFuelCycle))} 燃料種・実燃費・年間走行距離・単価は、次の費用計算で個別に確認してください。未確認項目は推定していません。</p>`
   }
   function updateCandidateList(filteredRows = verifiedRows) {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
@@ -240,14 +241,15 @@ if (form) {
       ? '現在の候補をこの端末に保存しました。' : '候補がないか、この端末では保存機能を利用できません。'
   })
   finder.querySelector('[data-restore-candidates]').addEventListener('click', () => {
-    const restored = restoreCandidateList(verifiedRows, local())
+    const { keys: restored, removed } = restoreCandidateListStatus(verifiedRows, local())
     if (restored.length) {
       candidateKeys = restored
       renderCandidates()
     }
     finder.querySelector('[data-save-status]').textContent = restored.length
-      ? `${restored.length}台の確認済み候補を復元しました。現在の検索条件との一致も確認してください。`
-      : '復元できる保存候補はありません。現在の比較候補はそのままです。'
+      ? `${restored.length}台の確認済み候補を復元しました。${removed ? `以前の候補${removed}台は現在の公開対象外のため復元していません。保存データは変更していません。` : ''}現在の検索条件との一致も確認してください。`
+      : removed ? `以前の候補${removed}台は現在の公開対象外のため復元できません。現在の比較候補と保存データは変更していません。`
+        : '復元できる保存候補はありません。現在の比較候補はそのままです。'
   })
   finder.querySelector('[data-clear-candidates]').addEventListener('click', () => {
     const cleared = clearSavedCandidates(local())

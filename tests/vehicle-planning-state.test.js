@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec, readJourneyFilters, writeJourneyFilters, candidateShareQuery } from '../src/vehicle-selection-journey.js'
+import { saveCandidateList, restoreCandidateList, restoreCandidateListStatus, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec, readJourneyFilters, writeJourneyFilters, candidateShareQuery } from '../src/vehicle-selection-journey.js'
 import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, clearGradeFinanceForUnboundOffer, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
 
 const storage = () => {
@@ -82,12 +82,19 @@ test('a withdrawn grade drops out of saved choices without losing the remaining 
   assert.ok(writeJourneyCandidates(before, rows, store))
   const after = rows.filter(row => row.key !== rows[1].key)
   assert.deepEqual(restoreCandidateList(after, store), [rows[0].key, rows[2].key])
+  assert.deepEqual(restoreCandidateListStatus(after, store), { keys: [rows[0].key, rows[2].key], removed: 1 })
+  assert.deepEqual(restoreCandidateListStatus([], store), { keys: [], removed: 3 })
+  assert.deepEqual(restoreCandidateListStatus(rows, store), { keys: before, removed: 0 },
+    'a partial restoration never rewrites the saved snapshot')
   assert.deepEqual(readJourneyCandidates(after, store), [rows[0].key, rows[2].key])
   // Visitor-supplied URLs are deliberately stricter than on-device recovery.
   assert.deepEqual(new URLSearchParams(candidateShareQuery(before, after)).get('candidates'), null)
   assert.deepEqual(restoreCandidateList(rows, store), before, 'reading does not silently rewrite saved data')
   store.setItem('carvista.buyer-candidates-session.v1', JSON.stringify({ version: 1, keys: [rows[0].key, rows[0].key] }))
   assert.equal(readJourneyCandidates(rows, store), null, 'duplicated session choices are rejected')
+  store.setItem('carvista.verified-candidates.v1', JSON.stringify({ version: 1, keys: [rows[0].key, rows[0].key] }))
+  assert.deepEqual(restoreCandidateListStatus(rows, store), { keys: [], removed: 0 },
+    'an invalid saved list is not misreported as a withdrawn publication')
 })
 
 test('session planning state accepts only bounded numeric assumptions and at most three grade prices', () => {
@@ -158,6 +165,19 @@ test('optional seven-year resale stays per grade in this tab and clears without 
   assert.deepEqual(readPlanningState(store).costByGrade[rows[0].key], { resale5Yen: 1100000 })
   assert.deepEqual(readPlanningState(store).costByGrade[rows[1].key], { resale7Yen: 650000 })
   assert.deepEqual(cleanPlanningState({ costByGrade: { [rows[0].key]: { resale7Yen: -1 } } }), {})
+})
+
+test('entered annual parking costs stay grade specific and can be removed independently', () => {
+  const store = storage()
+  const [first, second] = rows.map(row => row.key)
+  updatePlanningState({ costByGrade: { [first]: { parkingYen: 120000 }, [second]: { parkingYen: 0 } } }, store)
+  assert.equal(readPlanningState(store).costByGrade[first].parkingYen, 120000)
+  assert.equal(readPlanningState(store).costByGrade[second].parkingYen, 0)
+  assert.ok(!candidateShareQuery([first, second], rows).includes('parkingYen'))
+  assert.ok(removePlanningValue('parkingYen', store, first))
+  assert.equal(readPlanningState(store).costByGrade[first], undefined)
+  assert.equal(readPlanningState(store).costByGrade[second].parkingYen, 0)
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [first]: { parkingYen: '' } } }), {})
 })
 
 test('principal-only loan amount and repayment months resume for the same published grade', () => {

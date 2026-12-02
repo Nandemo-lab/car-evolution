@@ -29,7 +29,8 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
     const signed = value => value < 0 ? `${mm(-value)}超過` : `${mm(value)}の差`
     const dimensions = `奥行き${signed(clearance.lengthLeft)}、幅${signed(clearance.widthLeft)}`
     const height = clearance.heightLeft === null ? '高さ制限は未入力' : `高さ${signed(clearance.heightLeft)}`
-    const margin = clearance.meetsEnteredSideMarginIfCentered ? '中央置きの片側余白を満たす計算' : '中央置きの片側余白が不足'
+    const margin = clearance.exceedsAnyLimit ? '車両外寸が入力した駐車枠または高さ制限を超過'
+      : clearance.meetsEnteredSideMarginIfCentered ? '中央置きの片側余白を満たす計算' : '中央置きの片側余白が不足'
     return { budgetText, parkingText: `${dimensions}、${height}。${margin}。実際の駐車・乗降は別途確認` }
   } catch {
     return { budgetText, parkingText: '駐車枠の入力条件を確認' }

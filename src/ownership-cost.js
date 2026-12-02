@@ -8,7 +8,7 @@ const requiredMoney = (value, name) => {
   return Number(value)
 }
 
-export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, includeSevenYear = false }) {
+export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, includeSevenYear = false, includeParkingCost = false }) {
   const years = includeSevenYear === true ? [3, 5, 7, 10] : [3, 5, 10]
   if (!Array.isArray(candidates) || candidates.length < 2 || candidates.length > 3 ||
       candidates.some(item => !item.key || candidates.filter(other => other.key === item.key).length !== 1) ||
@@ -18,9 +18,10 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
   }
   const cycle = candidates[0].economy?.cycle
   if (!['WLTC', 'JC08'].includes(cycle) || candidates.some(item => item.economy?.cycle !== cycle ||
-      /プラグイン|PHEV|ディーゼル|電気自動車|BEV/i.test(item.powertrain || '') ||
+      /プラグイン|PHEV|PHV|ディーゼル|電気自動車|BEV/i.test(item.powertrain || '') ||
+      typeof item.powertrain !== 'string' || !item.powertrain.trim() ||
       !Number.isFinite(item.economy.kmPerL) || item.economy.kmPerL < 1 || item.economy.kmPerL > 100)) {
-    throw new RangeError('同一測定方式の公式燃費と同じ燃料単価を使える候補が必要です。プラグイン車・ディーゼル車・電気自動車は対象外です')
+    throw new RangeError('同一測定方式の公式燃費と燃料種を確認できる候補が必要です。プラグイン車・ディーゼル車・電気自動車、動力方式未確認は対象外です')
   }
   return { cycle, rows: candidates.map(item => {
     const purchaseYen = requiredMoney(item.purchaseYen, '購入総額')
@@ -33,13 +34,15 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
     const taxYen = requiredMoney(item.taxYen, '年額の税金')
     const insuranceYen = requiredMoney(item.insuranceYen, '年額の保険')
     const maintenanceYen = requiredMoney(item.maintenanceYen, '年額の整備・車検')
+    const parkingYen = includeParkingCost === true ? requiredMoney(item.parkingYen, '年額の駐車場代') : 0
     const fuelYen = Math.round(Number(distanceKm) / item.economy.kmPerL * Number(yenPerLitre))
-    const annualYen = fuelYen + taxYen + insuranceYen + maintenanceYen
+    const annualYen = fuelYen + taxYen + insuranceYen + maintenanceYen + parkingYen
     const fixedLoanMonths = item.loanMonths === '' || item.loanMonths == null ? null : Number(item.loanMonths)
     if (fixedLoanMonths !== null && (!Number.isInteger(fixedLoanMonths) || fixedLoanMonths < 1 || fixedLoanMonths > 180)) {
       throw new RangeError('借入期間は1〜180か月で入力してください')
     }
-    return { key: item.key, annualYen, fuelYen, years: years.map(year => {
+    return { key: item.key, annualYen, fuelYen, parkingYen: includeParkingCost === true ? parkingYen : null,
+      years: years.map(year => {
       const resaleYen = requiredMoney(item.resaleYen?.[year], `${year}年後の売却想定額`)
       if (resaleYen > purchaseYen) throw new RangeError('売却想定額が購入総額を超えています。条件を確認してください')
       const loan = purchaseYen === downPaymentYen ? { paidYen: 0, balanceYen: 0, interestYen: 0, regularPayment: 0 }
@@ -51,7 +54,8 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
       return { year, totalYen: financeTotalYen + annualYen * year - resaleYen,
         resaleYen, financeTotalYen, remainingLoanYen: loan.balanceYen,
         saleCashGapYen: Math.max(0, loan.balanceYen - resaleYen),
-        loanInterestYen: loan.interestYen, monthlyPaymentYen: loan.regularPayment }
+        loanInterestYen: loan.interestYen, monthlyPaymentYen: loan.regularPayment,
+        loanMonths: purchaseYen === downPaymentYen ? 0 : fixedLoanMonths ?? year * 12 }
     }) }
   }) }
 }

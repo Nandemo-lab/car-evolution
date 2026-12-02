@@ -72,6 +72,12 @@ import { phase36SubaruForesterHeritageSpecs } from './phase36-subaru-forester-he
 import { phase37NissanRoox2020Specs } from './phase37-nissan-roox-2020-specs.js'
 import { phase38NissanRoox2023Specs } from './phase38-nissan-roox-2023-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
+import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
+import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
+import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
+import { phase42HondaNboxJoySpecs } from './phase42-honda-nbox-joy-specs.js'
+import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
+import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
@@ -527,6 +533,12 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase37NissanRoox2020Specs[key] ?? []),
     ...(phase38NissanRoox2023Specs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
+    ...(phase41MazdaCx5Specs[key] ?? []),
+    ...(phase41SubaruForesterSpecs[key] ?? []),
+    ...(phase42ToyotaRav42004Specs[key] ?? []),
+    ...(phase42HondaNboxJoySpecs[key] ?? []),
+    ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
+    ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase31NissanDayzRoox2016Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),

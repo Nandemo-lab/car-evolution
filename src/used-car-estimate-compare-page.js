@@ -1,9 +1,9 @@
 import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
-import { compareUsedOffers, borrowableOfferDifference } from './used-offer-compare.js'
+import { compareUsedOffers, borrowableOfferDifference, describeUsedOfferNet } from './used-offer-compare.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
-import { compareAutoLoanTerms, loanInputMode } from './auto-loan-scenarios.js'
+import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode } from './auto-loan-scenarios.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, clearGradeFinanceForUnboundOffer, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
@@ -27,7 +27,7 @@ form?.addEventListener('submit', event => {
     const values = Object.fromEntries(new FormData(form).entries())
     const { totalA, totalB, difference, lower } = compareUsedOffers(values)
     const lowerText = lower === 'same' ? '同額です。' : `候補${lower}が${difference}万円低い計算です。`
-    result.textContent = `候補Aの差額は${totalA}万円、候補Bは${totalB}万円。${lowerText}保証・整備・修復歴・納車条件は別に確認してください。`
+    result.textContent = `候補Aは${describeUsedOfferNet(totalA)}、候補Bは${describeUsedOfferNet(totalB)}。${lowerText}保証・整備・修復歴・納車条件は別に確認してください。`
     offerToLoan.replaceChildren()
     for (const candidate of ['A', 'B']) {
       const principal = borrowableOfferDifference(values, candidate)
@@ -85,10 +85,10 @@ if (loanForm) {
   const price = selected && saved.purchaseByGrade?.[selected]
   const budget = saved.purchaseBudgetMan
   const guidance = document.createElement('p')
-  guidance.textContent = budget != null ? `比較画面で入力した購入予算の上限：${budget.toLocaleString('ja-JP')}万円。これは見積価格ではありません。` : '支払総額と頭金を入力すると、返済期間ごとの違いも表示できます。'
+  guidance.textContent = budget != null ? `比較画面で入力した購入予算の上限：${budget.toLocaleString('ja-JP')}万円。これは見積価格ではありません。` : '借入額だけでも返済期間ごとの違いを比較できます。支払総額と頭金があれば、その差額で試算します。'
   loanForm.prepend(guidance)
   const fields = document.createElement('div')
-  fields.innerHTML = `<label>支払総額（万円・期間比較時に入力、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（支払総額入力時のみ反映、万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label>`
+  fields.innerHTML = `<label>支払総額（万円・任意、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（支払総額入力時のみ反映、万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label>`
   loanForm.insertBefore(fields, loanForm.querySelector('button'))
   if (price != null) loanForm.elements.purchaseMan.value = price / 10000
   const cost = selected && saved.costByGrade?.[selected]
@@ -144,18 +144,18 @@ loanForm?.addEventListener('submit', event => {
   try {
     const values = Object.fromEntries(new FormData(loanForm).entries())
     const hasTerms = loanInputMode(values) === 'purchase'
-    const comparison = hasTerms ? compareAutoLoanTerms(values) : null
-    const estimate = comparison ? estimateAutoLoanYen({ principalYen: comparison.principalYen,
+    const comparison = hasTerms ? compareAutoLoanTerms(values) : compareAutoLoanPrincipalTerms(values)
+    const estimate = hasTerms ? estimateAutoLoanYen({ principalYen: comparison.principalYen,
       annualRatePercent: values.annualRatePercent, months: values.months }) : estimateAutoLoan(values)
     const yen = value => value.toLocaleString('ja-JP')
     const schedule = estimate.months === 1 ? `1回の返済は約${yen(estimate.finalPayment)}円。`
       : `初回から${estimate.months - 1}回は約${yen(estimate.regularPayment)}円、最終回は約${yen(estimate.finalPayment)}円。`
     loanResult.textContent = `${schedule}総返済額は約${yen(estimate.total)}円、うち利息は約${yen(estimate.interest)}円です。入力金利が全期間固定という仮定です。`
-    if (comparison) document.getElementById('auto-loan-terms').textContent = comparison.terms
+    document.getElementById('auto-loan-terms').textContent = comparison.terms
       .map(item => `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円`)
       .join('／')
-    trackEvent('estimate_vehicle_loan', { mode: comparison ? 'purchase-total' : 'principal', selected_spec: Boolean(selectedRow) })
+    trackEvent('estimate_vehicle_loan', { mode: hasTerms ? 'purchase-total' : 'principal', selected_spec: Boolean(selectedRow) })
   } catch {
-    loanResult.textContent = '借入額は0.1万円単位、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。'
+    loanResult.textContent = '借入額は0.1万円単位、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月です。少額・長期で円単位の元利均等返済が成立しない場合は返済回数を短くしてください。'
   }
 })

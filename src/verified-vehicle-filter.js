@@ -65,6 +65,22 @@ export function filterVerifiedVehicles(rows, filters = {}) {
 }
 
 export function filterInputConflict(filters = {}) {
+  // Invalid numeric controls must not look like an absence of documented
+  // grades. Browser form validation does not run when filters update on input.
+  const numeric = {
+    yearMin: ['発売年以降', 1990, 2035, 1], yearMax: ['発売年以前', 1990, 2035, 1],
+    lengthMax: ['全長の上限', 2000, 7000, 1], widthMax: ['全幅の上限', 1200, 2600, 1],
+    heightMax: ['全高の上限', 1100, 3500, 1], turningRadiusMax: ['最小回転半径の上限', 3, 9, 0.1],
+  }
+  for (const [name, [label, min, max, step]] of Object.entries(numeric)) {
+    const raw = filters[name]
+    if (raw === '' || raw == null) continue
+    const value = Number(raw)
+    if (!Number.isFinite(value) || value < min || value > max ||
+        Math.abs(value / step - Math.round(value / step)) > 1e-8) {
+      return `${label}は${min}〜${max}の範囲で${step === 1 ? '整数' : '0.1刻み'}を入力してください。`
+    }
+  }
   const min = Number(filters.yearMin)
   const max = Number(filters.yearMax)
   if (filters.yearMin && filters.yearMax && Number.isFinite(min) && Number.isFinite(max) && min > max) {

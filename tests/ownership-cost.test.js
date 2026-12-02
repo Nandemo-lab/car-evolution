@@ -4,7 +4,7 @@ import { compareOwnershipCosts } from '../src/ownership-cost.js'
 import { estimateAutoLoanYen, loanPositionAtMonth } from '../src/auto-loan-estimate.js'
 
 const car = (key, kmPerL, extra = {}) => ({ key, economy: { cycle: 'WLTC', kmPerL }, purchaseYen: 2500000,
-  downPaymentYen: 2500000, annualRatePercent: 0,
+  powertrain: 'ガソリン', downPaymentYen: 2500000, annualRatePercent: 0,
   taxYen: 30000, insuranceYen: 60000, maintenanceYen: 50000,
   resaleYen: { 3: 1200000, 5: 800000, 10: 200000 }, ...extra })
 
@@ -42,6 +42,8 @@ test('never ranks vehicles from incompatible fuel test cycles or unknown catalog
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { economy: { cycle: 'JC08', kmPerL: 10 } })], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { economy: null })], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'プラグインハイブリッド' })], distanceKm: 10000, yenPerLitre: 170 }))
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'PHV' })], distanceKm: 10000, yenPerLitre: 170 }))
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: undefined })], distanceKm: 10000, yenPerLitre: 170 }), /動力方式未確認/)
 })
 
 test('financing adds interest once without counting the financed principal twice', () => {
@@ -106,4 +108,27 @@ test('missing head payment or interest rate is never inferred from purchase pric
     assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, broken), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }))
   }
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('a', 20)], distanceKm: 10000, yenPerLitre: 170 }))
+})
+
+test('parking cost enters each ownership period only when explicitly enabled for every candidate', () => {
+  const first = car('a', 20, { parkingYen: 120000 })
+  const second = car('b', 10, { parkingYen: 180000 })
+  const args = { candidates: [first, second], distanceKm: 10000, yenPerLitre: 170 }
+  const excluded = compareOwnershipCosts(args)
+  const included = compareOwnershipCosts({ ...args, includeParkingCost: true })
+  assert.equal(excluded.rows[0].parkingYen, null, 'an unselected parking assumption is not silently included')
+  assert.equal(included.rows[0].parkingYen, 120000)
+  assert.equal(included.rows[1].parkingYen, 180000)
+  for (const [index, amount] of [120000, 180000].entries()) {
+    assert.equal(included.rows[index].annualYen - excluded.rows[index].annualYen, amount)
+    for (const [period, baseline] of included.rows[index].years.map((row, i) => [row, excluded.rows[index].years[i]])) {
+      assert.equal(period.totalYen - baseline.totalYen, amount * period.year)
+    }
+  }
+  assert.throws(() => compareOwnershipCosts({ ...args, includeParkingCost: true,
+    candidates: [first, car('b', 10)] }), /駐車場代/)
+  assert.throws(() => compareOwnershipCosts({ ...args, includeParkingCost: true,
+    candidates: [first, car('b', 10, { parkingYen: '' })] }), /駐車場代/)
+  assert.equal(compareOwnershipCosts({ ...args, includeParkingCost: true,
+    candidates: [first, car('b', 10, { parkingYen: 0 })] }).rows[1].parkingYen, 0)
 })

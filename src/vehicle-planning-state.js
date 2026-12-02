@@ -9,7 +9,7 @@ const limits = {
   distanceKm: [1, 100000], yenPerLitre: [1, 1000], purchaseBudgetMan: [0, 10000],
 }
 const gradeKey = /^[a-z0-9-]+:\d+:[a-z0-9-]+$/
-const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale7Yen', 'resale10Yen']
+const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'parkingYen', 'resale3Yen', 'resale5Yen', 'resale7Yen', 'resale10Yen']
 const suppliedNumber = value => (typeof value === 'string' || typeof value === 'number') &&
   String(value).trim() !== '' && Number.isFinite(Number(value))
 

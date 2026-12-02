@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareUsedOffers, borrowableOfferDifference } from '../src/used-offer-compare.js'
+import { compareUsedOffers, borrowableOfferDifference, describeUsedOfferNet } from '../src/used-offer-compare.js'
 
 test('two different purchase offers include immediate costs and separate trade-in quotes', () => {
   assert.deepEqual(compareUsedOffers({ priceA:'250.5', repairA:'12.3', tradeA:'80', priceB:'240', repairB:'30', tradeB:'70' }), {
@@ -22,4 +22,15 @@ test('loan handoff uses the already netted amount and does not create a loan fro
   assert.equal(borrowableOfferDifference({ ...quotes, tradeA: '200' }, 'A'), null)
   assert.throws(() => borrowableOfferDifference({ ...quotes, repairA: '' }, 'A'))
   assert.throws(() => borrowableOfferDifference(quotes, 'C'))
+})
+
+test('a trade-in larger than purchase and immediate costs is a net receipt, never a loan', () => {
+  const quotes = { priceA: '150', repairA: '5', tradeA: '200', priceB: '145', repairB: '10', tradeB: '25' }
+  const comparison = compareUsedOffers(quotes)
+  assert.deepEqual([comparison.totalA, comparison.totalB, comparison.lower], [-45, 130, 'A'])
+  assert.equal(describeUsedOfferNet(comparison.totalA), '下取り手取りが購入・整備費を45万円上回る')
+  assert.equal(describeUsedOfferNet(comparison.totalB), '実質負担130万円')
+  assert.equal(borrowableOfferDifference(quotes, 'A'), null)
+  assert.equal(borrowableOfferDifference(quotes, 'B'), 130)
+  assert.throws(() => describeUsedOfferNet(NaN), RangeError)
 })

@@ -35,6 +35,12 @@ export function estimateAutoLoanYen({ principalYen, annualRatePercent, months })
   for (let month = 1; month <= count; month++) {
     const interest = Math.round(balance * monthlyRate)
     const payment = month === count ? balance + interest : Math.min(balance + interest, regularPayment)
+    // At tiny principals or unusually long terms, yen rounding can make a
+    // nominal fixed instalment repay no principal, or finish before the
+    // requested final month. Neither is the stated equal-payment schedule.
+    if (month < count && (payment <= interest || payment >= balance + interest)) {
+      throw new RangeError('円単位では指定期間の元利均等返済になりません。借入額・返済回数を見直してください')
+    }
     balance += interest - payment
     total += payment
     if (month === count) finalPayment = payment

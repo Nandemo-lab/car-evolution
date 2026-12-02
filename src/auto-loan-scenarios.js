@@ -1,4 +1,7 @@
-import { estimateAutoLoanYen } from './auto-loan-estimate.js'
+import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
+
+const termsFor = (principalYen, annualRatePercent) => [36, 60, 120].map(months => ({ months,
+  ...estimateAutoLoanYen({ principalYen, annualRatePercent, months }) }))
 
 // A saved down payment cannot create a purchase-total calculation without
 // its matching price. In that case the visitor can still enter a principal.
@@ -14,6 +17,13 @@ export function compareAutoLoanTerms({ purchaseMan, downMan, annualRatePercent }
     Math.abs(price * 10000 - priceYen) > 1e-6 ||
     Math.abs(down * 10000 - downYen) > 1e-6) throw new RangeError('支払総額と頭金は1円単位までで、借入額が残る条件を入力してください')
   const principalYen = priceYen - downYen
-  return { principalMan: principalYen / 10000, principalYen, terms: [36, 60, 120].map(months => ({ months,
-    ...estimateAutoLoanYen({ principalYen, annualRatePercent, months }) })) }
+  return { principalMan: principalYen / 10000, principalYen, terms: termsFor(principalYen, annualRatePercent) }
+}
+
+// A visitor with only an actual loan quote can compare the same principal
+// across durations. No purchase price or down payment is inferred from it.
+export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent }) {
+  estimateAutoLoan({ principalMan, annualRatePercent, months: 36 })
+  const principalYen = Math.round(Number(principalMan) * 10000)
+  return { principalMan: Number(principalMan), principalYen, terms: termsFor(principalYen, annualRatePercent) }
 }

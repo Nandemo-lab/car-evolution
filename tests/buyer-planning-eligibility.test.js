@@ -14,6 +14,7 @@ test('a one-car or unsupported-grade journey explains the next action before ask
   assert.match(planningEligibility([row('ノア', 'WLTC', 15)]), /2台以上/)
   assert.match(planningEligibility([row('ノア', 'WLTC', 15), row('セレナ', null, null)]), /セレナ.*候補を変更/)
   assert.match(planningEligibility([row('ノア', 'WLTC', 15), row('プリウス', 'WLTC', 25, 'プラグインハイブリッド')]), /プリウス.*見積・ローン/)
+  assert.match(planningEligibility([row('ノア', 'WLTC', 15), row('型式のみ確認', 'WLTC', 18, null)]), /型式のみ確認.*動力方式が確認できません/)
 })
 
 test('mixed test cycles are rejected even when both figures exist, while a matching pair remains available', () => {
@@ -44,7 +45,7 @@ test('a decimal fuel price survives the pair comparison handoff to the ownership
   assert.equal(updatePlanningState(values, session), true)
   const saved = readPlanningState(session)
   assert.equal(saved.yenPerLitre, 170.5)
-  const candidate = key => ({ key, economy, purchaseYen: 2500000, downPaymentYen: 2500000, annualRatePercent: 0,
+  const candidate = key => ({ key, economy, powertrain: 'ガソリン', purchaseYen: 2500000, downPaymentYen: 2500000, annualRatePercent: 0,
     taxYen: 30000, insuranceYen: 60000, maintenanceYen: 50000, resaleYen: { 3: 1200000, 5: 800000, 10: 200000 } })
   const ownership = compareOwnershipCosts({ candidates: [candidate('a'), candidate('b')], ...saved })
   assert.equal(ownership.rows[0].fuelYen, pair.leftAnnualYen)

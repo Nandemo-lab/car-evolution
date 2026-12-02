@@ -282,7 +282,7 @@ export function validateExactSpec(spec, generation, label) {
               year === '2009年2月 ' ? match[2] !== 'DAA-ZE2' || match[3] !== '5' : match[2] !== '6AA-ZE4' || match[3] !== '5')) {
           report('Honda INSIGHT grade table column differs from selected grade')
         }
-      } else if (slug === 'n-one' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/n-one\/(?:201211\/20121101_N-ONE\.pdf#page=19|202011\/202011_N-ONE\.pdf#page=20)$/.test(spec.source)) {
+      } else if (slug === 'n-one' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/n-one\/(?:201211\/20121101_N-ONE\.pdf#page=20|202011\/202011_N-ONE\.pdf#page=20)$/.test(spec.source)) {
         const old = spec.source.includes('/201211/')
         const expected = old ? 'Premium Tourer / FF / DBA-JG1 / 4' : 'RS / FF / 6BA-JG3 / 4'
         if (spec.sourceColumn !== expected || !spec.grade.startsWith(old ? '2012年11月 Premium Tourer ' : '2020年11月 RS ') ||
@@ -1650,9 +1650,27 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
     if (selection.car.slug === 'forester' && selection.index === 3) {
       const measured = spec => [spec.code, spec.length, spec.width, spec.height, spec.weight,
         spec.drive, spec.powertrain].join('|')
-      for (const row of candidates.filter(spec => /^subaru-phase38-forester-sj-/.test(spec.id))) {
+      for (const row of candidates.filter(spec => /^subaru-phase(?:38|41)-forester-sj-/.test(spec.id))) {
         if (candidates.some(other => other.id !== row.id && measured(other) === measured(row)))
           errors.push(`forester:3:${row.id}: duplicated measured grade configuration`)
+      }
+      const rows = {
+        '10094333': ['X-BREAK', 'DBA-SJ5', 1735, 1480, 'FB20 1.995L ガソリン・CVT', 15.2],
+        '10094337': ['tS', 'DBA-SJG', 1700, 1620, 'FA20 1.998L ガソリンターボ・CVT', undefined],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('subaru-phase41-forester-sj-'))
+      if (additions.length !== 2) errors.push('forester:3: Subaru individual grade matrix is incomplete')
+      for (const spec of additions) {
+        const catalogId = spec.id.replace('subaru-phase41-forester-sj-', '')
+        const [trim, code, height, weight, powertrain, economy] = rows[catalogId] ?? []
+        if (!trim || spec.grade !== `2014年11月 ${trim}・2.0L${economy ? '自然吸気' : 'ターボ'}・CVT・4WD・5人乗り` ||
+            spec.code !== code || spec.length !== 4595 || spec.width !== 1795 ||
+            spec.height !== height || spec.wheelbase !== 2640 || spec.turningRadius !== 5.3 ||
+            spec.seats !== 5 || spec.weight !== weight || spec.drive !== '4WD' ||
+            spec.powertrain !== powertrain || spec.source !== `https://ucar.subaru.jp/php/catalog/grade.php?cat_id=${catalogId}` ||
+            (economy ? (spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) :
+              (spec.fuelEconomy !== undefined || !spec.sourceCondition?.includes('燃費欄は10・15/JC08とも「-」'))))
+          errors.push(`forester:3:${spec.id}: Subaru U-Car individual grade differs`)
       }
     }
     if (selection.car.slug === 'roox' && selection.index === 0) {
@@ -1662,6 +1680,198 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       for (const row of candidates.filter(spec => /^nissan-(?:202002-roox-phase37|202306-roox-phase38)-/.test(spec.id))) {
         if (candidates.some(other => other.id !== row.id && measured(other) === measured(row)))
           errors.push(`roox:0:${row.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'cx-5' && selection.index === 0) {
+      const source = 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_202210.pdf'
+      const rows = {
+        '20s-proactive-ff-19': ['20S Proactive', 'FF', '6BA-KFEP', '6EC-AT', 19, 1550, 14.6, 1],
+        '20s-proactive-4wd-19': ['20S Proactive', '4WD', '6BA-KFEP', '6EC-AT', 19, 1610, 14.0, 1],
+        'xd-smart-ff-mt-17': ['XD Smart Edition', 'FF', '3DA-KF2P', '6MT', 17, 1620, 19.5, 2],
+        'xd-smart-4wd-mt-17': ['XD Smart Edition', '4WD', '3DA-KF2P', '6MT', 17, 1680, 18.7, 2],
+        'xd-proactive-ff-at-19': ['XD Proactive', 'FF', '3DA-KF2P', '6EC-AT', 19, 1650, 17.4, 2],
+        'xd-proactive-4wd-at-19': ['XD Proactive', '4WD', '3DA-KF2P', '6EC-AT', 19, 1710, 16.6, 2],
+        'xd-proactive-ff-mt-19': ['XD Proactive', 'FF', '3DA-KF2P', '6MT', 19, 1640, 19.5, 2],
+        'xd-proactive-4wd-mt-19': ['XD Proactive', '4WD', '3DA-KF2P', '6MT', 19, 1700, 18.7, 2],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('mazda-202305-cx5-phase41-'))
+      if (additions.length !== Object.keys(rows).length) errors.push('cx-5:0: Mazda May 2023 matrix is incomplete')
+      for (const spec of additions) {
+        const key = spec.id.replace('mazda-202305-cx5-phase41-', '')
+        const [trim, drive, code, gearbox, tire, weight, economy, page] = rows[key] ?? []
+        if (!trim || spec.grade !== `2023年5月 ${trim}・${drive}・${gearbox}・${tire}インチタイヤ装着車・5人乗り（同月時点の仕様）` ||
+            spec.code !== code || spec.length !== 4575 || spec.width !== 1845 ||
+            spec.height !== 1690 || spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 ||
+            spec.seats !== 5 || spec.weight !== weight || spec.drive !== drive ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== `${source}#page=${page}` ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 5 / ${gearbox} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}` ||
+            !spec.powertrain?.includes(gearbox)) errors.push(`cx-5:0:${spec.id}: Mazda official tire and gearbox column differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`cx-5:0:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'rav4' && selection.index === 3) {
+      const rows = {
+        '10018985': ['X', 'CBA-ZCA25W', 3760, 1735, 1670, 2280, 4, 1160, 'FF', 14.4, 5.0],
+        '10018982': ['X', 'CBA-ZCA26W', 4155, 1735, 1680, 2490, 5, 1220, 'FF', 14.4, 5.3],
+        '10018976': ['X', 'CBA-ACA20W', 3760, 1735, 1680, 2280, 4, 1300, '4WD', 13.2, 5.0],
+        '10018964': ['X', 'CBA-ACA21W', 4155, 1735, 1690, 2490, 5, 1350, '4WD', 13.2, 5.3],
+        '10018981': ['ワイドスポーツ', 'CBA-ACA20W', 3760, 1785, 1685, 2280, 4, 1320, '4WD', 13.2, 5.0],
+        '10018971': ['ワイドスポーツ', 'CBA-ACA21W', 4155, 1785, 1705, 2490, 5, 1370, '4WD', 13.2, 5.3],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('toyota-200404-rav4l-phase42-'))
+      if (additions.length !== 6) errors.push('rav4:3: Toyota April 2004 matrix incomplete')
+      for (const spec of additions) {
+        const catalogId = spec.id.replace('toyota-200404-rav4l-phase42-', '')
+        const [trim, code, length, width, height, wheelbase, seats, weight, drive, economy, radius] = rows[catalogId] ?? []
+        if (!trim || spec.grade !== `2004年4月 RAV4 L ${trim}・${seats === 4 ? '3' : '5'}ドア・${seats}人乗り・Super ECT 4AT・${drive}` ||
+            spec.code !== code || spec.length !== length || spec.width !== width || spec.height !== height ||
+            spec.wheelbase !== wheelbase || spec.turningRadius !== radius || spec.seats !== seats ||
+            spec.weight !== weight || spec.drive !== drive || spec.fuelEconomy?.cycle !== '10・15' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== `https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/${catalogId}/`)
+          errors.push(`rav4:3:${spec.id}: Toyota individual catalog differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.seats, row.drive,
+          row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`rav4:3:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'n-box' && selection.index === 2) {
+      const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
+      if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')
+      for (const spec of additions) {
+        const ff = spec.id.includes('-ff-'), drive = ff ? 'FF' : '4WD', weight = ff ? 920 : 980,
+          economy = ff ? 21.3 : 19.3, code = ff ? '6BA-JF5' : '6BA-JF6'
+        if (spec.grade !== `2024年9月 N-BOX JOY・${drive}・CVT・4人乗り（発売時標準仕様）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 ||
+            spec.height !== (ff ? 1790 : 1815) || spec.wheelbase !== 2520 ||
+            spec.turningRadius !== 4.5 || spec.seats !== 4 || spec.weight !== weight ||
+            spec.drive !== drive || spec.powertrain !== 'S07B 0.658L ガソリン・CVT' ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/202409/4240926-n-box.pdf#page=12' ||
+            spec.sourceTableColumn !== `N-BOX JOY / ${ff ? '2WD' : '4WD'} / ${code} / 4 / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:2:${spec.id}: Honda launch matrix differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:2:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'delica-d5' && selection.index === 1) {
+      const rows = { 'g-7': ['G', 7, 1940], 'm-8': ['M', 8, 1930] }
+      const additions = candidates.filter(spec => spec.id?.startsWith('mitsubishi-201902-delica-d5-'))
+      if (additions.length !== 2) errors.push('delica-d5:1: Mitsubishi 2019 distinct matrix incomplete')
+      for (const spec of additions) {
+        const [trim, seats, weight] = rows[spec.id.replace('mitsubishi-201902-delica-d5-', '')] ?? []
+        if (!trim || spec.grade !== `2019年2月 ${trim} ディーゼル・8AT・4WD・${seats}人乗り（諸元表掲載重量）` ||
+            spec.code !== '3DA-CV1W' || spec.length !== 4800 || spec.width !== 1795 ||
+            spec.height !== 1875 || spec.wheelbase !== 2850 || spec.turningRadius !== 5.6 ||
+            spec.seats !== seats || spec.weight !== weight || spec.drive !== '4WD' ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 12.6 ||
+            spec.source !== 'https://www.mitsubishi-motors.co.jp/lineup/delica_d5_standard/spec/pdf/delica_d5_spec_figure.pdf#page=1' ||
+            spec.releaseSource !== 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190215_1.html' ||
+            spec.sourceTableColumn !== `${trim} / 4WD / 3DA-CV1W / ${seats} / ${weight}kg` ||
+            !spec.sourceCondition?.includes('電動サイドステップ非装着車は20kg減'))
+          errors.push(`delica-d5:1:${spec.id}: Mitsubishi 2019 catalog column differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight,
+          row.seats, row.drive, row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`delica-d5:1:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'legacy' && selection.index === 4) {
+      // Manufacturer U-Car individual grade records, indexed by catalog ID.
+      const rows = {
+        '10073260': ['2011年11月', 'B4', '2.5i EyeSight B-SPORT', 'DBA-BM9', 4730, 1780, 1505, 2750, 1450, 14.0, '10・15', 'EJ25 2.457L'],
+        '10088852': ['2014年4月', 'B4', '2.5i B-SPORT', 'DBA-BMM', 4745, 1780, 1505, 2750, 1470, 14.4, 'JC08', 'FB25 2.498L'],
+        '10088857': ['2014年4月', 'B4', '2.5i B-SPORT EyeSight G Package', 'DBA-BMM', 4745, 1780, 1505, 2750, 1490, 14.4, 'JC08', 'FB25 2.498L'],
+        '10088839': ['2014年4月', 'B4', '2.5i EyeSight S Package', 'DBA-BMM', 4745, 1780, 1505, 2750, 1500, 13.2, 'JC08', 'FB25 2.498L'],
+        '10088846': ['2014年4月', 'B4', '2.0GT DIT EyeSight', 'DBA-BMG', 4745, 1780, 1505, 2750, 1560, 12.4, 'JC08', 'FA20 1.998L'],
+        '10089772': ['2014年4月', 'B4', '2.0GT DIT spec.B EyeSight', 'DBA-BMG', 4745, 1780, 1505, 2750, 1550, 12.4, 'JC08', 'FA20 1.998L'],
+        '10088858': ['2014年4月', 'Touring Wagon', '2.5i B-SPORT EyeSight G Package', 'DBA-BRM', 4790, 1780, 1535, 2750, 1530, 14.4, 'JC08', 'FB25 2.498L'],
+        '10088841': ['2014年4月', 'Touring Wagon', '2.5i EyeSight S Package', 'DBA-BRM', 4790, 1780, 1535, 2750, 1540, 12.4, 'JC08', 'FB25 2.498L'],
+        '10088836': ['2014年4月', 'Outback', '2.5i EyeSight S Package', 'DBA-BRM', 4790, 1820, 1605, 2745, 1560, 12.4, 'JC08', 'FB25 2.498L'],
+        '10089766': ['2014年4月', 'Outback', '2.5i EyeSight EX Edition II', 'DBA-BRM', 4790, 1820, 1650, 2745, 1550, 13.6, 'JC08', 'FB25 2.498L'],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('subaru-phase43-legacy-'))
+      if (additions.length !== 10) errors.push('legacy:4: Subaru individual grade matrix incomplete')
+      for (const spec of additions) {
+        const catalogId = spec.id.replace('subaru-phase43-legacy-', '')
+        const [month, body, trim, code, length, width, height, wheelbase, weight, economy, cycle, engine] = rows[catalogId] ?? []
+        if (!month || spec.grade !== `${month} ${body} ${trim}・CVT・4WD・5人乗り` ||
+            spec.code !== code || spec.length !== length || spec.width !== width || spec.height !== height ||
+            spec.wheelbase !== wheelbase || spec.turningRadius !== 5.5 || spec.seats !== 5 ||
+            spec.weight !== weight || spec.drive !== '4WD' || spec.fuelEconomy?.cycle !== cycle ||
+            spec.fuelEconomy.kmPerL !== economy || spec.powertrain !== `${engine} ガソリン${engine?.startsWith('FA20') ? 'ターボ' : ''}・CVT` ||
+            spec.source !== `https://ucar.subaru.jp/php/catalog/grade.php?cat_id=${catalogId}`)
+          errors.push(`legacy:4:${spec.id}: Subaru individual grade catalog differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight,
+          row.seats, row.drive, row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`legacy:4:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'n-one' && selection.index === 0) {
+      const rows = {
+        'premium-ff': ['Premium', 'FF', 850, 27.0, false],
+        'premium-4wd': ['Premium', '4WD', 900, 25.0, false],
+        'premium-tourer-4wd': ['Premium Tourer', '4WD', 910, 21.8, true],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('honda-phase44-201211-none-'))
+      if (additions.length !== 3) errors.push('n-one:0: 2012 Honda distinct grade matrix incomplete')
+      for (const spec of additions) {
+        const [name, drive, weight, economy, turbo] = rows[spec.id.replace('honda-phase44-201211-none-', '')] ?? []
+        const code = drive === 'FF' ? 'DBA-JG1' : 'DBA-JG2'
+        if (!name || spec.grade !== `2012年11月 ${name}・${drive}・CVT・4人乗り（標準仕様）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 ||
+            spec.height !== (drive === 'FF' ? 1610 : 1630) || spec.wheelbase !== 2520 ||
+            spec.turningRadius !== (drive === 'FF' ? 4.5 : 4.7) || spec.seats !== 4 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== `S07A 0.658L ガソリン${turbo ? 'ターボ' : ''}・CVT` ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/factbook/auto/n-one/201211/20121101_N-ONE.pdf#page=20' ||
+            spec.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`n-one:0:${spec.id}: Honda 2012 grade matrix differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight,
+          row.seats, row.drive, row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-one:0:${spec.id}: duplicated measured grade configuration`)
+      }
+      const corrected = candidates.find(spec => spec.id === 'honda-201211-none-premium-tourer-ff')
+      if (corrected?.fuelEconomy?.kmPerL !== 23.2 ||
+          corrected.source !== 'https://www.honda.co.jp/factbook/auto/n-one/201211/20121101_N-ONE.pdf#page=20')
+        errors.push('n-one:0: Premium Tourer FF launch fuel/source correction reverted')
+    }
+    if (selection.car.slug === 'freed' && selection.index === 0) {
+      const rows = {
+        'flex-ff': ['FLEX', 'FF', 1270, 16.6],
+        'flex-4wd': ['FLEX', '4WD', 1360, 13.2],
+        'flexi-aero-ff': ['FLEXi Aero', 'FF', 1310, 16.6],
+      }
+      const additions = candidates.filter(spec => spec.id?.startsWith('honda-phase44-201011-freed-'))
+      if (additions.length !== 3) errors.push('freed:0: 2010 Honda five-seat matrix incomplete')
+      for (const spec of additions) {
+        const [name, drive, weight, economy] = rows[spec.id.replace('honda-phase44-201011-freed-', '')] ?? []
+        const gearbox = drive === 'FF' ? 'CVT' : '5AT'
+        if (!name || spec.grade !== `2010年11月 ${name}・2列シート・5人乗り・${drive}・${gearbox}` ||
+            spec.code !== (drive === 'FF' ? 'DBA-GB3' : 'DBA-GB4') ||
+            spec.length !== 4215 || spec.width !== 1695 || spec.height !== (drive === 'FF' ? 1715 : 1745) ||
+            spec.wheelbase !== 2740 || spec.turningRadius !== 5.2 || spec.seats !== 5 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== `L15A 1.496L ガソリン・${gearbox}` ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/freed/2011/webcatalog/spec/pdf/freed-spec-list.pdf#page=1' ||
+            spec.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${spec.code} / 5 / ${weight}kg / JC08 ${economy.toFixed(1)}` ||
+            spec.releaseSource !== 'https://www.honda.co.jp/auto-archive/freed/2011/')
+          errors.push(`freed:0:${spec.id}: Honda 2010 five-seat matrix differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight,
+          row.seats, row.drive, row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`freed:0:${spec.id}: duplicated measured grade configuration`)
       }
     }
     const ids = new Set()
