@@ -114,6 +114,9 @@ try {
         await query.fill('JF1')
         await page.locator('#model-finder button[type="submit"]').click()
         const modelMatches = await page.locator('#model-results a').count()
+        if (!await page.locator('[data-year-car]').isVisible()) {
+          await page.getByRole('link', { name: '年式から探す' }).click()
+        }
         await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
         await page.locator('[data-year-value]').selectOption('2012')
         await page.locator('[data-year-finder-form] button[type="submit"]').click()

@@ -36,3 +36,9 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 - CloudflareのAccount API tokenを `carvista-static` 個別WorkerのEditorに限定する。DNS/Routes Write、全WorkersのEditor/Admin、他の製品の権限は付けない。画面で個別Workerを選べない場合は権限を広げずに止め、実際の選択肢をOWNERへ伝える。発行時の有効期限は任意なので、期限なしを選ぶ場合でも対象Workerと権限を定期確認し、漏えい疑い・権限変更・失効・Cloudflareの仕様変更時に同等権限で更新する。期限を設定した場合は満了前にSecretを差し替え、読み取り検査が成功してから旧トークンを失効する。
 - スマートフォンからの設定入口: Cloudflareアカウントのトークン `https://dash.cloudflare.com/?to=/:account/api-tokens`、Account IDはCloudflareのWorkers & Pages のAccount Details、GitHub環境Secretは `https://github.com/Nandemo-lab/car-evolution/settings/environments/28889381056/edit`。Secret名は `CARVISTA_CF_DEPLOY_TOKEN` と `CARVISTA_CF_ACCOUNT_ID`。秘密値をチャット、ソース、ログへ貼らない。
 - 両Workflowとも配信直前に現行Worker versionを取得し、全URLと承認済み画像の配信照合が失敗した場合は直前versionへ自動復旧する。一般公開版の手動検査にはスマホ390px/PC1440px・検索・YEAR FINDER・比較・GA4・広告も含む。ロールバック実時間は未測定で、本番配信の成功とは別に記録する。
+
+## 2026-12-02: 公開結果・次回からの入力
+
+- OWNER承認を受けた固定候補 `8573baf161e99f1cd02734d5acd06cdafa38d997` を既存Workerへ配信。Worker version `0369868e-637d-4241-a02b-156312e4f098`。実行は GitHub Actions run `46839101114`。111 URLのHTTP・canonical、357+7画像のSHA256、VOXYメイン3形式のバイト一致を配信後に検査し、エラー0。外部アクセスで新TOPを確認。異常による切り戻しは発生していない。
+- 次回の通常公開では承認済みのmain先端SHAを `expected_sha`、承認済みサイトマップ件数を `expected_url_count` に指定し、`carvista-production` のRequired reviewerがその実行を承認する。サイトマップが111件未満、入力件数と不一致、既存357画像または新規7画像・VOXYメイン画像のハッシュ不一致、採用TOPのCSS差分、AdSense識別子・canonical・主要TOP機能の欠落なら公開しない。配信後に全URL・画像を照合し、失敗時は記録したWorker versionへ切り戻す。
+- この通常公開経路は採用TOPを含むmain候補が審査・統合されるまで実行しない。PR #114や後続成果はこの公開で混入していない。トークンの実際の有効期限はGitHub Secretから読めないため、Cloudflare発行時の設定をOWNERの非秘密の運用記録で確認し、期限があれば満了前に同範囲で更新する。
