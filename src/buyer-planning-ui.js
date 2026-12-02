@@ -41,7 +41,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       ${number('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
-    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。返済期間は各保有期間と同じ36・60・120か月、元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
+    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。7年を追加する場合は全候補の7年後売却想定額も入力してください。返済期間は各保有期間と同じ36・60・84・120か月、元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
@@ -59,7 +59,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       const price = state.purchaseByGrade?.[item.key] ?? ''
       const costs = state.costByGrade?.[item.key] || {}
       const title = `${item.car.vehicleName} ${item.generation.title} ${item.spec.grade}`
-      const input = (name, label, value) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" required></label>`
+      const input = (name, label, value, required = true) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" ${required ? 'required' : ''}></label>`
       return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="vehicle-filter-controls">
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
@@ -69,6 +69,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         ${input('maintenanceYen', '年間の整備・車検（円）', costs.maintenanceYen)}
         ${input('resale3Yen', '3年後の売却想定額（円）', costs.resale3Yen)}
         ${input('resale5Yen', '5年後の売却想定額（円）', costs.resale5Yen)}
+        ${input('resale7Yen', '7年後の売却想定額（円・任意）', costs.resale7Yen, false)}
         ${input('resale10Yen', '10年後の売却想定額（円）', costs.resale10Yen)}
       </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
@@ -79,7 +80,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     result.textContent = ''
     const field = event.target
     if (!field.name) return
-    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale10Yen)([0-2])$/)
+    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
     const key = match ? candidates()[Number(match[2])]?.key : null
     if (field.value === '') {
       if (key) removePlanningValue(match[1], storage(), key)
@@ -106,6 +107,11 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       const selected = candidates()
       const eligibility = planningEligibility(selected)
       if (eligibility) throw new RangeError(eligibility)
+      const sevenYearValues = selected.map((_, index) => form.elements[`resale7Yen${index}`].value)
+      const includeSevenYear = sevenYearValues.some(value => value !== '')
+      if (includeSevenYear && sevenYearValues.some(value => value === '')) {
+        throw new RangeError('7年の費用比較には、全候補の7年後の売却想定額を入力してください。未確認の売却額を0円とはみなしません。')
+      }
       const assumptions = selected.map((item, index) => ({ key: item.key, economy: item.spec.fuelEconomy, powertrain: item.spec.powertrain,
         purchaseYen: form.elements[`purchaseYen${index}`].value,
         downPaymentYen: form.elements[`downPaymentYen${index}`].value,
@@ -113,9 +119,9 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         taxYen: form.elements[`taxYen${index}`].value,
         insuranceYen: form.elements[`insuranceYen${index}`].value,
         maintenanceYen: form.elements[`maintenanceYen${index}`].value,
-        resaleYen: Object.fromEntries([3, 5, 10].map(year => [year, form.elements[`resale${year}Yen${index}`].value])) }))
+        resaleYen: Object.fromEntries((includeSevenYear ? [3, 5, 7, 10] : [3, 5, 10]).map(year => [year, form.elements[`resale${year}Yen${index}`].value])) }))
       const estimate = compareOwnershipCosts({ candidates: assumptions, distanceKm: form.elements.distanceKm.value,
-        yenPerLitre: form.elements.yenPerLitre.value })
+        yenPerLitre: form.elements.yenPerLitre.value, includeSevenYear })
       result.replaceChildren()
       const header = document.createElement('p')
       header.textContent = `公式${estimate.cycle}モードの燃費に基づく試算。年間走行距離${yen(Number(form.elements.distanceKm.value))} km、燃料単価${yen(Number(form.elements.yenPerLitre.value))}円/L。`
@@ -123,7 +129,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       const table = document.createElement('table')
       const scroll = document.createElement('div'); scroll.className = 'table-scroll'
       const heading = document.createElement('thead'); const headerRow = document.createElement('tr')
-      for (const name of ['候補（対象仕様）', '年間燃料費', '年間費用計', '3年', '5年', '10年']) { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = name; headerRow.append(cell) }
+      for (const name of ['候補（対象仕様）', '年間燃料費', '年間費用計', ...(includeSevenYear ? ['3年', '5年', '7年', '10年'] : ['3年', '5年', '10年'])]) { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = name; headerRow.append(cell) }
       heading.append(headerRow); table.append(heading)
       const body = document.createElement('tbody')
       for (const [index, row] of estimate.rows.entries()) {

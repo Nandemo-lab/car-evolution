@@ -311,6 +311,18 @@ if (form) {
     // A shared comparison may omit grade parameters and still resolve the
     // source-backed representative. Carry that exact grade into later steps.
     const selectedGradeKeys = resolvedComparisonKeys(selection, compared, verifiedRows)
+    if (!userAction) {
+      // Article links often specify generations without grades. The renderer
+      // resolves their published representatives, so an old session shortlist
+      // or hand-edited URL must not point the next purchase step at other cars.
+      const aligned = alignSharedComparisonKeys(candidateKeys, selectedGradeKeys, verifiedRows)
+      if (aligned.changed) {
+        candidateKeys = aligned.keys
+        renderCandidates()
+        finder.querySelector('[data-shared-candidates-status]').textContent =
+          '表示中の2仕様を比較候補の先頭に揃えました。端末に保存した候補は変更していません。'
+      }
+    }
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
     const fuelCostReason = fuelCostEligibility(compared.map(item => item.spec))
     const economyDifference = economy

@@ -91,6 +91,18 @@ test('operating cost assumptions remain grade specific, bounded and session only
   assert.ok(!JSON.stringify([...store.raw.values()]).includes('secret@example.com'))
 })
 
+test('optional seven-year resale stays per grade in this tab and clears without affecting other terms', () => {
+  const store = storage()
+  updatePlanningState({ costByGrade: { [rows[0].key]: { resale7Yen: 850000, resale5Yen: 1100000 },
+    [rows[1].key]: { resale7Yen: 650000 } } }, store)
+  assert.deepEqual(readPlanningState(store).costByGrade[rows[0].key], { resale5Yen: 1100000, resale7Yen: 850000 })
+  assert.equal(new URLSearchParams(candidateShareQuery([rows[0].key, rows[1].key], rows)).has('resale7Yen'), false)
+  assert.ok(removePlanningValue('resale7Yen', store, rows[0].key))
+  assert.deepEqual(readPlanningState(store).costByGrade[rows[0].key], { resale5Yen: 1100000 })
+  assert.deepEqual(readPlanningState(store).costByGrade[rows[1].key], { resale7Yen: 650000 })
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [rows[0].key]: { resale7Yen: -1 } } }), {})
+})
+
 test('replacing a compared car retains the newly entered price and costs', () => {
   const store = storage()
   for (const [index, row] of rows.entries()) {
@@ -130,6 +142,21 @@ test('temporary shortlist survives same-tab parking and checklist routes, but re
   assert.equal(writeJourneyCandidates(['forged:0:id'], rows, store), false)
   assert.ok(writeJourneyCandidates([], rows, store))
   assert.deepEqual(readJourneyCandidates(rows, store), [])
+})
+
+test('returning from the third candidate puts its exact grade into the detailed comparison pair', () => {
+  const store = storage()
+  const original = rows.map(row => row.key)
+  assert.ok(writeJourneyCandidates(original, rows, store))
+  const returning = routeCandidatesForSpec(rows[2].key, readJourneyCandidates(rows, store), rows)
+  assert.deepEqual(returning, [rows[0].key, rows[2].key, rows[1].key])
+  assert.ok(writeJourneyCandidates(returning, rows, store))
+  const query = new URLSearchParams({ candidates: returning.join(','), journey: 'return' })
+  assert.deepEqual(query.get('candidates').split(',').slice(0, 2), [rows[0].key, rows[2].key])
+  assert.deepEqual(readJourneyCandidates(rows, store), returning)
+  assert.deepEqual(routeCandidatesForSpec(rows[2].key, returning, rows), returning, 'repeated visits do not reshuffle candidates')
+  assert.deepEqual(routeCandidatesForSpec(rows[1].key, original, rows), original, 'the original first two remain stable')
+  assert.deepEqual(routeCandidatesForSpec('forged:0:grade', original, rows), [], 'unpublished grades never enter the return link')
 })
 
 test('cleared price, annual cost, or parking value cannot reappear on the next screen', () => {

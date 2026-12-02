@@ -56,6 +56,7 @@ import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-spec
 import { phase21Rav4LegacySpecs } from './phase21-rav4-legacy-specs.js'
 import { phase21MoveLegacySpecs } from './phase21-move-legacy-specs.js'
 import { phase21RooxHeritageSpecs } from './phase21-roox-heritage-specs.js'
+import { phase23MoveLaunchGrades } from './phase23-move-launch-grades.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -492,6 +493,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase21Rav4LegacySpecs[key] ?? []),
     ...(phase21MoveLegacySpecs[key] ?? []),
     ...(phase21RooxHeritageSpecs[key] ?? []),
+    ...(phase23MoveLaunchGrades[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

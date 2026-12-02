@@ -73,6 +73,12 @@ test('a shared generation comparison without grade parameters still hands off it
   const selection = [rows[0], rows[2]].map(item => ({ car: item.car, index: item.index }))
   const compared = [rows[0], rows[2]].map(item => ({ slug: item.car.slug, spec: item.spec }))
   assert.deepEqual(resolvedComparisonKeys(selection, compared, rows), [rows[0].key, rows[2].key])
+  assert.deepEqual(alignSharedComparisonKeys([rows[1].key], resolvedComparisonKeys(selection, compared, rows), rows),
+    { keys: [rows[0].key, rows[2].key, rows[1].key], changed: true },
+    'an old shortlist must follow the two published representatives actually shown on screen')
+  assert.deepEqual(alignSharedComparisonKeys([rows[1].key],
+    resolvedComparisonKeys(selection, [{ ...compared[0], spec: { id: 'unpublished' } }, compared[1]], rows), rows),
+    { keys: [rows[1].key], changed: false }, 'an unavailable grade must not enter the shortlist')
   assert.deepEqual(resolvedComparisonKeys(selection, [{ ...compared[0], spec: { id: 'unpublished' } }, compared[1]], rows), ['', rows[2].key])
   assert.deepEqual(resolvedComparisonKeys(selection, [{ ...compared[0], slug: 'sienta' }, compared[1]], rows), ['', rows[2].key])
 })

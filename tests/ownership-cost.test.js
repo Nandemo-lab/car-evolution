@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
+import { estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
 
 const car = (key, kmPerL, extra = {}) => ({ key, economy: { cycle: 'WLTC', kmPerL }, purchaseYen: 2500000,
   downPaymentYen: 2500000, annualRatePercent: 0,
@@ -13,6 +14,23 @@ test('three, five and ten year costs use entered purchase, fuel, recurring costs
   assert.equal(result.rows[0].fuelYen, 85000)
   assert.deepEqual(result.rows[0].years.map(row => row.totalYen), [1975000, 2825000, 4550000])
   assert.equal(result.rows[1].years[0].totalYen, 2230000)
+})
+
+test('seven year comparison is opt-in, requires each resale amount, and uses an 84-month loan', () => {
+  const loanCar = car('a', 20, { downPaymentYen: 500000, annualRatePercent: 2.5,
+    resaleYen: { 3: 1200000, 5: 800000, 7: 500000, 10: 200000 } })
+  const cashCar = car('b', 10, { resaleYen: { 3: 1200000, 5: 800000, 7: 500000, 10: 200000 } })
+  const args = { candidates: [loanCar, cashCar], distanceKm: 10000, yenPerLitre: 170 }
+  assert.deepEqual(compareOwnershipCosts(args).rows[0].years.map(row => row.year), [3, 5, 10])
+  const result = compareOwnershipCosts({ ...args, includeSevenYear: true })
+  assert.deepEqual(result.rows[0].years.map(row => row.year), [3, 5, 7, 10])
+  const sevenYearLoan = result.rows[0].years[2]
+  assert.equal(sevenYearLoan.loanInterestYen,
+    estimateAutoLoanYen({ principalYen: 2000000, annualRatePercent: 2.5, months: 84 }).interest)
+  assert.equal(sevenYearLoan.financeTotalYen, loanCar.purchaseYen + sevenYearLoan.loanInterestYen)
+  assert.equal(sevenYearLoan.totalYen, 2500000 + sevenYearLoan.loanInterestYen + 225000 * 7 - 500000)
+  assert.equal(result.rows[1].years[2].totalYen, 2500000 + 310000 * 7 - 500000)
+  assert.throws(() => compareOwnershipCosts({ ...args, candidates: [loanCar, car('b', 10)], includeSevenYear: true }), /7年後の売却想定額/)
 })
 
 test('rejects missing purchase or resale instead of treating unknown costs as zero', () => {

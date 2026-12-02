@@ -106,7 +106,11 @@ export function resolvedComparisonKeys(selection, compared, rows) {
 export function routeCandidatesForSpec(key, keys, rows) {
   if (!rows.some(row => row.key === key)) return []
   const accepted = selectCandidateKeys((keys || []).join(','), rows)
-  return accepted.includes(key) ? accepted : [key, ...accepted.filter(item => item !== key)].slice(0, MAX_CANDIDATES)
+  const index = accepted.indexOf(key)
+  // Returning from the third candidate's checklist, parking or loan page
+  // must make that exact grade part of the first two cars to compare.
+  if (index >= 2) return [accepted[0], key, ...accepted.slice(1).filter(item => item !== key)]
+  return index >= 0 ? accepted : [key, ...accepted].slice(0, MAX_CANDIDATES)
 }
 
 export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {

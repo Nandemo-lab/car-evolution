@@ -9,7 +9,7 @@ const limits = {
   distanceKm: [1, 100000], yenPerLitre: [1, 1000], purchaseBudgetMan: [0, 10000],
 }
 const gradeKey = /^[a-z0-9-]+:\d+:[a-z0-9-]+$/
-const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale10Yen']
+const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale7Yen', 'resale10Yen']
 
 export function cleanPlanningState(source) {
   if (!source || typeof source !== 'object' || Array.isArray(source)) return {}

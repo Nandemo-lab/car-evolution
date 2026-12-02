@@ -8,8 +8,8 @@ const requiredMoney = (value, name) => {
   return Number(value)
 }
 
-export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre }) {
-  const years = [3, 5, 10]
+export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, includeSevenYear = false }) {
+  const years = includeSevenYear === true ? [3, 5, 7, 10] : [3, 5, 10]
   if (!Array.isArray(candidates) || candidates.length < 2 || candidates.length > 3 ||
       candidates.some(item => !item.key || candidates.filter(other => other.key === item.key).length !== 1) ||
       !Number.isInteger(Number(distanceKm)) || Number(distanceKm) < 1 || Number(distanceKm) > 100000 ||
