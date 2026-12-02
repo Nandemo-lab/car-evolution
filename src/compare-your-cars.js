@@ -9,7 +9,7 @@ import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, compariso
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
-import { bindResultFreshness } from './calculation-freshness.js'
+import { bindResultFreshness, syncCalculatedInput } from './calculation-freshness.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
@@ -105,14 +105,19 @@ if (form) {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
     if (!fuelForm) return
-    if (['distanceKm', 'yenPerLitre'].includes(field.name)) fuelForm.elements[field.name].value = field.value
+    const fuelOutput = result.querySelector('[data-fuel-result]')
+    const staleFuel = '入力条件が変わりました。燃料費を計算し直してください。'
+    if (['distanceKm', 'yenPerLitre'].includes(field.name)) {
+      syncCalculatedInput(fuelForm.elements[field.name], field.value, fuelOutput, 'p', staleFuel)
+    }
     const match = field.name?.match(/^purchaseYen([0-2])$/)
     if (match) {
       const key = candidateKeys[Number(match[1])]
       const selection = selectedVehicles()
       selection.forEach((item, index) => {
         if (`${item.car?.slug}:${item.index}:${item.specId}` === key) {
-          fuelForm.elements[index === 0 ? 'leftPriceYen' : 'rightPriceYen'].value = field.value
+          syncCalculatedInput(fuelForm.elements[index === 0 ? 'leftPriceYen' : 'rightPriceYen'], field.value,
+            fuelOutput, 'p', staleFuel)
         }
       })
     }
@@ -369,6 +374,13 @@ if (form) {
     </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
     const fuelForm = result.querySelector('[data-fuel-planning]')
     if (fuelForm) bindResultFreshness(fuelForm, result.querySelector('[data-fuel-result]'), '入力条件が変わりました。燃料費を計算し直してください。')
+    const syncPlanningAssumption = field => {
+      if (!['distanceKm', 'yenPerLitre'].includes(field.name)) return
+      const planningForm = planning.section.querySelector('[data-planning-form]')
+      syncCalculatedInput(planningForm.elements[field.name], field.value,
+        planning.section.querySelector('[data-planning-result]'), 'table',
+        '入力条件が変わりました。候補の保有費を比較し直してください。')
+    }
     fuelForm?.addEventListener('input', event => {
       const field = event.target
       if (field.value === '') {
@@ -377,7 +389,7 @@ if (form) {
           const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
           if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
         }
-        if (['distanceKm', 'yenPerLitre'].includes(field.name)) planning.section.querySelector(`[data-planning-form] [name="${field.name}"]`).value = ''
+        syncPlanningAssumption(field)
         if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
         return
       }
@@ -387,6 +399,8 @@ if (form) {
           const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
           if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
         }
+        syncPlanningAssumption(field)
+        if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
         return
       }
       if (['distanceKm', 'yenPerLitre'].includes(field.name)) updatePlanningState({ [field.name]: Number(field.value) }, session())
@@ -394,7 +408,7 @@ if (form) {
         const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
         if (verifiedRows.some(row => row.key === key)) updatePlanningState({ purchaseByGrade: { [key]: Number(field.value) } }, session())
       }
-      if (['distanceKm', 'yenPerLitre'].includes(field.name)) planning.section.querySelector(`[data-planning-form] [name="${field.name}"]`).value = field.value
+      syncPlanningAssumption(field)
       if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
     })
     result.querySelector('[data-fuel-planning]')?.addEventListener('submit', event => {

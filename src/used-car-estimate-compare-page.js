@@ -44,6 +44,7 @@ form?.addEventListener('submit', event => {
         if (selectedRow) {
           removePlanningValue('purchaseYen', session(), selectedRow.key)
           removePlanningValue('downPaymentYen', session(), selectedRow.key)
+          updatePlanningState({ costByGrade: { [selectedRow.key]: { loanPrincipalYen: Math.round(principal * 10000) } } }, session())
         }
         loanForm.dispatchEvent(new Event('input', { bubbles: true }))
         loanResult.textContent = '下取り額は差額から控除済みです。さらに使う現金の頭金や借入対象外の費用を差し引き、実際の借入額に直してください。'
@@ -95,6 +96,8 @@ if (loanForm) {
   const cost = selected && saved.costByGrade?.[selected]
   if (cost?.downPaymentYen != null) loanForm.elements.downMan.value = cost.downPaymentYen / 10000
   if (cost?.annualRatePercent != null) loanForm.elements.annualRatePercent.value = cost.annualRatePercent
+  if (cost?.loanPrincipalYen != null) loanForm.elements.principalMan.value = cost.loanPrincipalYen / 10000
+  if (cost?.loanMonths != null) loanForm.elements.months.value = cost.loanMonths
   const terms = document.createElement('div'); terms.id = 'auto-loan-terms'; terms.setAttribute('role', 'status'); terms.setAttribute('aria-live', 'polite')
   loanResult.after(terms)
   const syncLoanMode = () => {
@@ -107,17 +110,18 @@ if (loanForm) {
   loanForm.addEventListener('input', event => {
     if (!selected) return
     const field = event.target
-    const name = { purchaseMan: 'purchaseYen', downMan: 'downPaymentYen', annualRatePercent: 'annualRatePercent' }[field.name]
+    const name = { purchaseMan: 'purchaseYen', downMan: 'downPaymentYen', annualRatePercent: 'annualRatePercent',
+      principalMan: 'loanPrincipalYen', months: 'loanMonths' }[field.name]
     if (!name) return
     if (field.value === '') { removePlanningValue(name, session(), selected); return }
     if (!field.checkValidity()) { removePlanningValue(name, session(), selected); return }
-    if (field.name === 'annualRatePercent') {
-      updatePlanningState({ costByGrade: { [selected]: { ...(readPlanningState(session()).costByGrade?.[selected] || {}), annualRatePercent: Number(field.value) } } }, session())
+    if (field.name === 'annualRatePercent' || field.name === 'months') {
+      updatePlanningState({ costByGrade: { [selected]: { [name]: Number(field.value) } } }, session())
     } else {
       const yen = Math.round(Number(field.value) * 10000)
       if (Math.abs(Number(field.value) * 10000 - yen) > 1e-6) return
       if (field.name === 'purchaseMan') updatePlanningState({ purchaseByGrade: { [selected]: yen } }, session())
-      else updatePlanningState({ costByGrade: { [selected]: { ...(readPlanningState(session()).costByGrade?.[selected] || {}), downPaymentYen: yen } } }, session())
+      else updatePlanningState({ costByGrade: { [selected]: { [name]: yen } } }, session())
     }
   })
   if (selected) {

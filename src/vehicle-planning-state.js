@@ -32,6 +32,17 @@ export function cleanPlanningState(source) {
       const accepted = Object.fromEntries(costFields.filter(field => value[field] !== '' && value[field] != null &&
         Number.isInteger(Number(value[field])) && Number(value[field]) >= 0 && Number(value[field]) <= 100000000)
         .map(field => [field, Number(value[field])]))
+      // Principal-only loans use 0.1万円 increments; a saved amount must fit
+      // the same controls and never be silently rounded on restoration.
+      if (value.loanPrincipalYen !== '' && value.loanPrincipalYen != null &&
+          Number.isInteger(Number(value.loanPrincipalYen)) && Number(value.loanPrincipalYen) >= 1000 &&
+          Number(value.loanPrincipalYen) <= 100000000 && Number(value.loanPrincipalYen) % 1000 === 0) {
+        accepted.loanPrincipalYen = Number(value.loanPrincipalYen)
+      }
+      if (value.loanMonths !== '' && value.loanMonths != null &&
+          Number.isInteger(Number(value.loanMonths)) && Number(value.loanMonths) >= 1 && Number(value.loanMonths) <= 180) {
+        accepted.loanMonths = Number(value.loanMonths)
+      }
       if (value.annualRatePercent !== '' && value.annualRatePercent != null &&
           Number.isFinite(Number(value.annualRatePercent)) && Number(value.annualRatePercent) >= 0 && Number(value.annualRatePercent) <= 30) {
         accepted.annualRatePercent = Number(value.annualRatePercent)
@@ -82,7 +93,7 @@ export function removePlanningValue(name, storage, key = null) {
   if (key == null && Object.hasOwn(limits, name)) delete state[name]
   else if (gradeKey.test(key || '') && name === 'purchaseYen') {
     if (state.purchaseByGrade) delete state.purchaseByGrade[key]
-  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent'].includes(name)) {
+  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent', 'loanPrincipalYen', 'loanMonths'].includes(name)) {
     if (state.costByGrade?.[key]) delete state.costByGrade[key][name]
   } else return false
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }

@@ -34,6 +34,16 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html',
+  '/move-la850-2025-x-vs-g-parking-hold.html',
+  '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',
+  '/tanto-la650-2025-x-limited-dual-power-door.html',
+  '/nbox-jf5-2026-joy-black-style-equipment.html',
+  '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
+  '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
+  '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
+  '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
+  '/kicks-p16-2026-x-simple-vs-x-audio.html',
   // The 2026 grade and accessory decisions have no individually matched art.
   '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
   '/roox-bb-2026-x-vs-x-turbo-uphill.html',

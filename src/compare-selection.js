@@ -60,6 +60,8 @@ import { phase23MoveLaunchGrades } from './phase23-move-launch-grades.js'
 import { phase24TantoHeritageSpecs } from './phase24-tanto-heritage-specs.js'
 import { phase25Pajero1999Specs } from './phase25-pajero-1999-specs.js'
 import { phase25Move2006Specs } from './phase25-move-2006-specs.js'
+import { phase26MoveHeritageSpecs } from './phase26-move-heritage-specs.js'
+import { phase27PajeroFinalEditionSpecs } from './phase27-pajero-final-edition-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -500,6 +502,8 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase24TantoHeritageSpecs[key] ?? []),
     ...(phase25Pajero1999Specs[key] ?? []),
     ...(phase25Move2006Specs[key] ?? []),
+    ...(phase26MoveHeritageSpecs[key] ?? []),
+    ...(phase27PajeroFinalEditionSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

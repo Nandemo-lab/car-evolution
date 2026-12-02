@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planningEligibility, planningNumberInput } from '../src/buyer-planning-ui.js'
+import { planningEligibility, planningNumberInput, clearPlanningInputs } from '../src/buyer-planning-ui.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
-import { readPlanningState, updatePlanningState } from '../src/vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
 
 const row = (name, cycle, kmPerL, powertrain = 'ガソリン') => ({
   car: { vehicleName: name }, spec: { grade: '2020年 X FF', fuelEconomy: cycle ? { cycle, kmPerL } : undefined, powertrain },
@@ -36,4 +36,18 @@ test('a decimal fuel price survives the pair comparison handoff to the ownership
     taxYen: 30000, insuranceYen: 60000, maintenanceYen: 50000, resaleYen: { 3: 1200000, 5: 800000, 10: 200000 } })
   const ownership = compareOwnershipCosts({ candidates: [candidate('a'), candidate('b')], ...saved })
   assert.equal(ownership.rows[0].fuelYen, pair.leftAnnualYen)
+})
+
+test('clearing buyer assumptions announces every changed field to the linked fuel calculator', () => {
+  const fields = [10000, 170.5, 2500000, ''].map(value => Object.assign(new EventTarget(), { value: String(value) }))
+  const observed = []
+  fields.forEach((field, index) => field.addEventListener('input', event => observed.push([index, field.value, event.bubbles])))
+  const store = new Map()
+  const session = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value), removeItem: key => store.delete(key) }
+  updatePlanningState({ distanceKm: 10000, yenPerLitre: 170.5 }, session)
+  clearPlanningState(session)
+  clearPlanningInputs({ querySelectorAll: selector => selector === 'input' ? fields : [] })
+  assert.deepEqual(observed, [[0, '', true], [1, '', true], [2, '', true]])
+  assert.deepEqual(fields.map(field => field.value), ['', '', '', ''])
+  assert.deepEqual(readPlanningState(session), {})
 })

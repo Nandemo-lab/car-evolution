@@ -22,7 +22,7 @@ test('1999 Mitsubishi report unlocks the third Pajero generation without guessed
   assert.ok(long.powertrain.includes('GDI'))
   assert.equal(availableComparisonSpecs('pajero', 0).length, 0)
   assert.equal(availableComparisonSpecs('pajero', 1).length, 0)
-  assert.equal(availableComparisonSpecs('pajero', 3).length, 0)
+  assert.equal(availableComparisonSpecs('pajero', 3).length, 1)
 })
 
 test('eight 2006 Move official grade pages keep transmission, drive, turbo and parking differences', () => {

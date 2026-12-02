@@ -997,6 +997,17 @@ export function validateExactSpec(spec, generation, label) {
             spec.fuelEconomy?.cycle !== (hybrid ? 'WLTC' : 'JC08') ||
             spec.fuelEconomy.kmPerL !== (hybrid ? 20.0 : economy))
           report('Honda STEP WGN 2019 archive grade differs from official table')
+      } else if (slug === 'pajero' && spec.id === 'mitsubishi-201904-pajero-final-edition-v98w') {
+        if (spec.source !== 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190424_1.html' ||
+            spec.codeSource !== 'https://ucar.mitsubishi-motors.co.jp/ucar/detail/U00053899940/' ||
+            spec.sourceColumn !== 'FINAL EDITION / 3.2L DI-D / 5AT / Super Select 4WD-II / 2019-04' ||
+            spec.grade !== '2019年4月 FINAL EDITION・ロング・4WD・5AT・7人乗り' ||
+            spec.code !== 'LDA-V98W' || spec.seats !== 7 || spec.drive !== '4WD' ||
+            spec.powertrain !== '3.2L DOHC 4気筒コモンレール式DI-Dクリーンディーゼル・5速スポーツモードAT' ||
+            !spec.sourceCondition?.includes('車体寸法・重量・燃費は両資料にないため非表示') ||
+            ['length', 'width', 'height', 'wheelbase', 'turningRadius', 'weight', 'fuelEconomy'].some(key => spec[key] !== undefined)) {
+          report('Mitsubishi 2019 FINAL EDITION release or certified vehicle type/seating differs')
+        }
       } else if (slug === 'pajero' && /^mitsubishi-1999(?:09|10)-pajero-/.test(spec.id)) {
         const columns = {
           'mitsubishi-199909-pajero-short-v68w': ['1999年9月 ショートホイールベース', 'KH-V68W', 'Pajero short wheelbase / 1999 September / KH-V68W / 5 / 4M41 / 4WD / 4AT', 5, 1940, 10.8, '4M41 3.200L 直噴ディーゼルターボ・4AT'],
@@ -1171,6 +1182,27 @@ export function validateExactSpec(spec, generation, label) {
         // rather than a PDF table. Tie the exact source row to its model and
         // type so a valid URL for another grade cannot certify this record.
         const dai = {
+          'GRADE__5001986/': ['move', '1995年8月', 'CA', 'E-L600S', 'FF'],
+          'GRADE__5001985/': ['move', '1995年8月', 'CG', 'E-L600S', 'FF'],
+          'GRADE__5001982/': ['move', '1995年8月', 'CL', 'E-L600S', 'FF'],
+          'GRADE__5002006/': ['move', '1995年8月', 'CS', 'E-L610S', '4WD'],
+          'GRADE__5001987/': ['move', '1995年8月', 'Z4', 'E-L610S', '4WD'],
+          'GRADE__5001978/': ['move', '1995年8月', 'SR', 'E-L602S', 'FF'],
+          'GRADE__5001979/': ['move', '1995年8月', 'SR', 'E-L602S', 'FF'],
+          'GRADE__5001336/': ['move', '1998年10月', 'CG', 'GF-L900S', 'FF'],
+          'GRADE__5001335/': ['move', '1998年10月', 'CL', 'GF-L900S', 'FF'],
+          'GRADE__5001333/': ['move', '1998年10月', 'CX', 'GF-L900S', 'FF'],
+          'GRADE__5001342/': ['move', '1998年10月', 'Z4', 'GF-L910S', '4WD'],
+          'GRADE__5001330/': ['move', '1998年10月', 'SR-XX', 'GF-L902S', 'FF'],
+          'GRADE__5001338/': ['move', '1998年10月', 'エアロダウンカスタム', 'GF-L910S', '4WD'],
+          'GRADE__5001341/': ['move', '1998年10月', 'カスタム', 'GF-L910S', '4WD'],
+          'GRADE__5003649/': ['move', '2002年10月', 'L', 'UA-L150S', 'FF'],
+          'GRADE__5003650/': ['move', '2002年10月', 'L', 'UA-L150S', 'FF'],
+          'GRADE__5003659/': ['move', '2002年10月', 'カスタムX', 'UA-L150S', 'FF'],
+          'GRADE__5003667/': ['move', '2002年10月', 'カスタムX', 'LA-L160S', '4WD'],
+          'GRADE__5003657/': ['move', '2002年10月', 'カスタムR', 'LA-L150S', 'FF'],
+          'GRADE__5003656/': ['move', '2002年10月', 'カスタムRS', 'LA-L152S', 'FF'],
+          'GRADE__5003662/': ['move', '2002年10月', 'カスタムRS', 'LA-L160S', '4WD'],
           'GRADE__10036481/': ['move', '2006年10月', 'L', 'DBA-L175S', 'FF'],
           'GRADE__10036496/': ['move', '2006年10月', 'L', 'DBA-L185S', '4WD'],
           'GRADE__10066862/': ['move', '2010年12月', 'L', 'DBA-LA100S', 'FF'],

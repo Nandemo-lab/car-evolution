@@ -9,6 +9,16 @@ const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
 export const planningNumberInput = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="${name === 'yenPerLitre' ? 'decimal' : 'numeric'}" min="${min}" max="${max}" step="${name === 'yenPerLitre' ? '0.1' : '1'}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
 
+// The nearby fuel calculator listens to input events from this section.
+// Clearing only DOM values leaves its copied assumptions and result stale.
+export function clearPlanningInputs(form) {
+  for (const field of form.querySelectorAll('input')) {
+    if (field.value === '') continue
+    field.value = ''
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+}
+
 // Explain unusable grade combinations before the visitor fills in the many
 // monetary assumptions. A catalog row without a verified fuel cycle remains
 // usable for parking, the checklist and estimates, but not this cost total.
@@ -160,7 +170,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   })
   section.querySelector('[data-clear-assumptions]').addEventListener('click', () => {
     clearPlanningState(storage())
-    for (const field of form.querySelectorAll('input')) field.value = ''
+    clearPlanningInputs(form)
     result.textContent = 'このタブの入力条件を消去しました。'
   })
   return { section, renderInputs }

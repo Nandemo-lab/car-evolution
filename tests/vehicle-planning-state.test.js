@@ -103,6 +103,31 @@ test('optional seven-year resale stays per grade in this tab and clears without 
   assert.deepEqual(cleanPlanningState({ costByGrade: { [rows[0].key]: { resale7Yen: -1 } } }), {})
 })
 
+test('principal-only loan amount and repayment months resume for the same published grade', () => {
+  const store = storage()
+  const key = rows[0].key
+  assert.ok(updatePlanningState({ costByGrade: { [key]: { loanPrincipalYen: 1234000, loanMonths: 84,
+    annualRatePercent: 2.45 }, [rows[1].key]: { loanPrincipalYen: 900000, loanMonths: 60 } } }, store))
+  assert.deepEqual(readPlanningState(store).costByGrade[key],
+    { annualRatePercent: 2.45, loanPrincipalYen: 1234000, loanMonths: 84 })
+  assert.deepEqual(readPlanningState(store).costByGrade[rows[1].key], { loanPrincipalYen: 900000, loanMonths: 60 })
+  const shared = candidateShareQuery([key, rows[1].key], rows)
+  assert.ok(!shared.includes('loanPrincipalYen') && !shared.includes('loanMonths'))
+  assert.ok(removePlanningValue('loanPrincipalYen', store, key))
+  assert.ok(removePlanningValue('loanMonths', store, key))
+  assert.deepEqual(readPlanningState(store).costByGrade[key], { annualRatePercent: 2.45 })
+  assert.deepEqual(readPlanningState(store).costByGrade[rows[1].key], { loanPrincipalYen: 900000, loanMonths: 60 })
+})
+
+test('invalid or forged loan assumptions cannot be restored as a usable grade', () => {
+  const key = rows[0].key
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 1234500, loanMonths: 181 },
+    'forged<script>': { loanPrincipalYen: 900000, loanMonths: 60 } } }), {})
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 0, loanMonths: 0 } } }), {})
+  assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } }),
+    { costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } })
+})
+
 test('replacing a compared car retains the newly entered price and costs', () => {
   const store = storage()
   for (const [index, row] of rows.entries()) {
