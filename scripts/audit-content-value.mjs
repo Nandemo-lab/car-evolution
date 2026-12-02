@@ -36,6 +36,9 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/e-sky-super-one-2026-ev-parking-charge-choice.html',
+  '/e-sky-2026-g-vs-x-acc-power-outlet.html',
+  '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
   '/crv-rs-2026-ff-vs-4wd-winter-fuel.html',
   ...phase30Pages.map((page) => `/${page.slug}.html`),
   ...phase29Pages.map((page) => `/${page.slug}.html`),

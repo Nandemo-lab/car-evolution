@@ -587,6 +587,9 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'e-sky-super-one-2026-ev-parking-charge-choice.html': { name: '2026年e SKYとSuper-ONEの車庫・充電', title: 'e SKYとSuper-ONE｜軽EV・小型EVの車庫幅と充電 | CarVista', description: '軽EV e SKYと小型EV Super-ONEの全幅100mm差、G/X別価格と充電環境を公式諸元で確認。', image: '/favicon.ico', models: [{ name: 'e SKY', url: '/cars/e-sky.html' }, { name: 'Super-ONE', url: '/cars/super-one.html' }] },
+  'e-sky-2026-g-vs-x-acc-power-outlet.html': { name: '2026年e SKY GとXのACC・給電', title: 'e SKY GとX｜ACC・1500Wコンセントと40万円差 | CarVista', description: '同じ26kWh・2WDのG/X。急速充電は共通、XのACCと車内1500Wコンセント、画面用品を別条件で見積もる。', image: '/favicon.ico', models: [{ name: 'e SKY G', url: '/cars/e-sky.html' }, { name: 'e SKY X', url: '/cars/e-sky.html' }] },
+  'super-one-2026-vs-n-one-original-2025-ev-gas-garage.html': { name: 'Super-ONEとN-ONE Originalの車庫・費用', title: 'Super-ONEとN-ONE Original｜EVか軽ガソリンか | CarVista', description: '小型EVと軽ガソリンを全幅100mm・全高70mm差、購入本体、充電設置と給油から比較する。', image: '/favicon.ico', models: [{ name: 'Super-ONE', url: '/cars/super-one.html' }, { name: 'N-ONE Original', url: '/cars/n-one.html' }] },
   'crv-rs-2026-ff-vs-4wd-winter-fuel.html': { name: '2026年CR-V RSのFFと4WD', title: '2026年CR-V RSのFFと4WD｜冬の装備と燃料費 | CarVista', description: '同じRSのFF/4WDで本体269,500円差、WLTC21.8/19.6km/L。前後席ヒーターと仮定燃料費を分けて判断。', image: '/favicon.ico', models: [{ name: 'CR-V 6代目', url: '/cars/cr-v.html' }] },
   ...Object.fromEntries(phase30Pages.map((page) => [`${page.slug}.html`, {
     name: page.title,

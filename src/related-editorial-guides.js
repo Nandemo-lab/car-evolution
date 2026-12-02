@@ -20,8 +20,19 @@ const phase29Featured = [
   ['super-one', 'super-one-2026-6kw-charge-daily', 'Super-ONEの自宅充電時間', '16Aと30A、追加充電器と工事を分ける。'],
 ]
 
-const phase30Featured = [
+const phase32Featured = [
+  ['e-sky', 'e-sky-super-one-2026-ev-parking-charge-choice', 'e SKYとSuper-ONEの車庫・充電', '軽EVと小型EVの幅100mm差と購入費を確認。'],
+  ['super-one', 'e-sky-super-one-2026-ev-parking-charge-choice', 'e SKYとSuper-ONEの車庫・充電', '軽EVと小型EVの幅100mm差と購入費を確認。'],
+  ['e-sky', 'e-sky-2026-g-vs-x-acc-power-outlet', 'e SKY GとXのACC・給電', '急速充電は共通、車内1500WとACCの差を判断。'],
+  ['super-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '車庫の高さと充電・給油の成立条件を確認。'],
+  ['n-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '軽と小型EVの駐車・総額を確認。'],
+]
+
+const phase31Featured = [
   ['cr-v', 'crv-rs-2026-ff-vs-4wd-winter-fuel', '2026年CR-V RSのFFと4WD', '冬の装備、燃料費と本体差を同条件で判断。'],
+]
+
+const phase30Featured = [
   ['n-box', 'nbox-jf5-2026-fashion-vs-standard-white-roof', 'N-BOXファッションスタイルの白い屋根', '同じ駆動の標準車と9万9000円差、共通装備を区別。'],
   ['elgrand', 'elgrand-e53-2026-autech-line-x-g-spec', '新型エルグランド AUTECH LINEのXとG-spec', '専用加飾とベース車装備を分ける。'],
   ['elgrand', 'elgrand-e53-2026-vip-vs-g-rear-seat', '新型エルグランドVIPとGの後席', '標準BOSEと後席画面の費用を検討。'],
@@ -158,6 +169,12 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...phase32Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
+    ...phase31Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
     ...phase30Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
       href: `/${guideSlug}.html`, label, description, image: '',
     })),

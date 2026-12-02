@@ -46,6 +46,25 @@ export function validateExactSpec(spec, generation, label) {
   if (spec.source) {
     const catalog = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/?$/.exec(spec.source)
     const slug = label.split(':')[0]
+    if (slug === 'forester' && /^subaru-phase33-\d{6}-forester-.*-(?:4at|5mt)$/.test(spec.id)) {
+      const rows = {
+        'subaru-phase33-199702-forester-c-tb-4at': ['1997年2月 C/tb・2.0Lターボ・4AT・4WD・5人乗り', 'E-SF5', 4450, 1735, 1580, 2525, 5.4, 1370, 'EJ20 1.994L ガソリンICターボ・4AT', 4501797],
+        'subaru-phase33-199804-forester-s-tb-5mt': ['1998年4月 S/tb・2.0Lターボ・5MT・4WD・5人乗り', 'E-SF5', 4450, 1735, 1580, 2525, 5.4, 1350, 'EJ20 1.994L ガソリンICターボ・5MT', 4502347],
+        'subaru-phase33-200501-forester-20xt-5mt': ['2005年1月 2.0XT・2.0Lターボ・5MT・4WD・5人乗り', 'TA-SG5', 4485, 1735, 1585, 2525, 5.4, 1430, 'EJ20 1.994L ガソリンICターボ・5MT', 10026047],
+        'subaru-phase33-200512-forester-20xs-4at': ['2005年12月 2.0XS・2.0L自然吸気・4AT・4WD・5人乗り', 'CBA-SG5', 4485, 1735, 1590, 2525, 5.4, 1390, 'EJ20 1.994L ガソリン・4AT', 10031547],
+        'subaru-phase33-200712-forester-20xs-5mt': ['2007年12月 2.0XS・2.0L自然吸気・5MT・4WD・5人乗り', 'DBA-SH5', 4560, 1780, 1675, 2615, 5.3, 1430, 'EJ20 1.994L ガソリン・5MT', 10045172],
+        'subaru-phase33-200712-forester-20xt-4at': ['2007年12月 2.0XT・2.0Lターボ・4AT・4WD・5人乗り', 'CBA-SH5', 4560, 1780, 1675, 2615, 5.3, 1480, 'EJ20 1.994L ガソリンICターボ・4AT', 10045171],
+      }
+      const [grade, code, length, width, height, wheelbase, radius, weight, powertrain, catalogId] = rows[spec.id] ?? []
+      if (!grade || spec.source !== `https://ucar.subaru.jp/php/catalog/grade.php?cat_id=${catalogId}` ||
+          spec.grade !== grade || spec.code !== code || spec.length !== length ||
+          spec.width !== width || spec.height !== height || spec.wheelbase !== wheelbase ||
+          spec.turningRadius !== radius || spec.seats !== 5 || spec.weight !== weight ||
+          spec.drive !== '4WD' || spec.powertrain !== powertrain || spec.fuelEconomy !== undefined ||
+          !spec.sourceCondition?.includes('燃費欄が10モード／10・15モード複合表示')) {
+        report('SUBARU FORESTER old U-Car individual grade or economy cycle differs')
+      }
+    }
     if (catalog) {
       const expected = catalogCars[slug] ?? [slug.replaceAll('-', '_').toUpperCase()]
       if (!expected.includes(catalog[1])) report('catalog vehicle differs from selected car')
@@ -360,6 +379,28 @@ export function validateExactSpec(spec, generation, label) {
               spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
               (spec.turningRadius !== undefined && spec.turningRadius !== turning)))) {
           report('Honda VEZEL PDF grade table column differs from selected grade')
+        }
+      } else if (slug === 'forester' && /^subaru-202404-forester-/.test(spec.id)) {
+        const rows = {
+          Touring: ['5AA-SKE', 1715, 1620, 'FB20 1.995L ガソリン＋モーター・e-BOXER（マイルドハイブリッド）・CVT', 14.0],
+          'X-EDITION': ['5AA-SKE', 1730, 1630, 'FB20 1.995L ガソリン＋モーター・e-BOXER（マイルドハイブリッド）・CVT', 14.0],
+          'X-BREAK': ['5AA-SKE', 1715, 1640, 'FB20 1.995L ガソリン＋モーター・e-BOXER（マイルドハイブリッド）・CVT', 14.0],
+          Advance: ['5AA-SKE', 1730, 1640, 'FB20 1.995L ガソリン＋モーター・e-BOXER（マイルドハイブリッド）・CVT', 14.0],
+          SPORT: ['4BA-SK5', 1715, 1570, 'CB18 1.795L 直噴ターボガソリン・CVT', 13.6],
+        }
+        const [, trim] = /^2024\.04 \/ (.+?) \/ AWD \/ (?:5AA-SKE|4BA-SK5) \/ 5 \/ standard$/.exec(spec.sourceColumn) ?? []
+        const [code, height, weight, powertrain, economy] = rows[trim] ?? []
+        if (!code || spec.source !== 'https://www.subaru.jp/forester/forester/grade/docs/forester_specifications.pdf#page=1' ||
+            spec.id !== `subaru-202404-forester-${trim.toLowerCase().replaceAll(/[^a-z]+/g, '-')}-standard` ||
+            spec.sourceColumn !== `2024.04 / ${trim} / AWD / ${code} / 5 / standard` ||
+            spec.grade !== `2024年4月 ${trim}・AWD・CVT・5人乗り（標準装備値）` ||
+            spec.code !== code || spec.drive !== 'AWD' || spec.seats !== 5 ||
+            spec.length !== 4640 || spec.width !== 1815 || spec.height !== height ||
+            spec.wheelbase !== 2670 || spec.turningRadius !== 5.4 || spec.weight !== weight ||
+            spec.powertrain !== powertrain || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            !spec.sourceCondition?.includes('オプションの最大車両重量（山括弧内）を除く標準装備値')) {
+          report('SUBARU FORESTER 2024 grade or standard-option column differs')
         }
       } else if (slug === 'forester' && spec.source === 'https://www.subaru.jp/forester/specification/docs/specifications.pdf#page=1') {
         if (spec.sourceColumn !== '2026.05 / X-BREAK S:HEV / AWD / 5AA-SLG / 5' ||

@@ -274,11 +274,18 @@ try {
           candidates, selected, evFound, evExcludedFromGas }
       })() : null
       const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
-        // The comparison probe above can leave two candidates in this tab.
-        // Start this separate journey from the UI's explicit empty shortlist.
+        // The comparison probe above can leave candidates in this tab.
+        // Clearing the saved snapshot does not remove the working shortlist.
         const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
         if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
+        const workingList = page.locator('[data-candidate-list] li')
+        const beforeSavedClear = await workingList.count()
         await page.locator('[data-clear-candidates]').click()
+        if (await workingList.count() !== beforeSavedClear) throw new Error('Clearing saved candidates changed the working shortlist')
+        for (let remaining = beforeSavedClear; remaining > 0; remaining--) {
+          await page.locator('[data-candidate-list] button[data-list-remove]').first().click()
+          if (await workingList.count() !== remaining - 1) throw new Error('Removing a working candidate did not update the shortlist')
+        }
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
         const addable = page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])')
         if (await addable.count() < 2) throw new Error('Expected at least two verified seven-seat grades after clearing the shortlist')
