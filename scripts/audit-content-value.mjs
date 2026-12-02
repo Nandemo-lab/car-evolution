@@ -203,6 +203,9 @@ const officialPhotoFallbackGuides = new Set([
   '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
   '/cx5-kf-2023-retro-sports-vs-black-tone.html',
   '/serena-c28-2026-camera-parking-check.html',
+  // 2008 Style/X do not share a manufacturer-matched illustration; exact
+  // individual Toyota grade pages provide the source and photo handoff.
+  '/rav4-2008-style-x-parking-drive.html',
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
