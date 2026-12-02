@@ -22,8 +22,11 @@ const publishedKeys = live ? null : new Set(verifiedVehicleRows(await Promise.al
   (await readdir(join(root, 'src/cars'))).filter(name => name.endsWith('.js'))
     .map(async name => ({ ...(await import(`../src/cars/${name}`)).default, slug: name.slice(0, -3) }))
 )).map(row => row.key))
-const imageRegistry = new Map((await readFile(join(root, 'docs/product/vehicle-image-verification-registry.tsv'), 'utf8'))
-  .trimEnd().split(/\r?\n/).slice(1).map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
+const imageRegistry = new Map((await Promise.all([
+  readFile(join(root, 'docs/product/vehicle-image-verification-registry.tsv'), 'utf8'),
+  readFile(join(root, 'docs/product/top-reviewed-image-verification.tsv'), 'utf8'),
+])).flatMap(content => content.trimEnd().split(/\r?\n/).slice(1))
+  .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 
 const fileForPath = pathname => join(dist, pathname === '/' ? 'index.html' : pathname.replace(/^\//, ''))
 const getHtml = async pathname => {

@@ -179,6 +179,24 @@ export function validateExactSpec(spec, generation, label) {
             spec.releaseSource !== 'https://global.honda/jp/news/2025/4251120-n-one.html') {
           report('Honda N-ONE 2025 transmission or grade column differs')
         }
+      } else if (slug === 'cx-5' && /^mazda-201202-cx5-ke-/.test(spec.id)) {
+        const columns = [
+          ['20S', 'FF', 'DBA-KEEFW', 1440, 16.0],
+          ['XD', 'FF', 'LDA-KE2FW', 1510, 18.6],
+          ['XD', '4WD', 'LDA-KE2AW', 1610, 18.0],
+        ]
+        const row = columns.find(([, , code]) => code === spec.code)
+        const [trim, drive, code, weight, economy] = row ?? []
+        if (!row || spec.source !== 'https://newsroom.mazda.com/ja/publicity/release/2012/201202/120216a.html' ||
+            spec.codeSource !== 'https://www2.mazda.co.jp/service/recall/ima/20151203113/' ||
+            !spec.grade.startsWith(`2012年2月 ${trim} SKYACTIV-`) || !spec.grade.includes('6EC-AT・5人乗り') ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD（FF）' : '4WD'} / 6EC-AT / ${weight}kg / JC08 ${economy.toFixed(1)}` ||
+            spec.drive !== drive || spec.code !== code || spec.seats !== 5 ||
+            spec.length !== 4540 || spec.width !== 1840 || spec.height !== 1705 ||
+            spec.wheelbase !== 2700 || spec.weight !== weight ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Mazda CX-5 KE 2012 release and type code column differ')
+        }
       } else if (slug === 'cx-5' && spec.source === 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_201810.pdf#page=1') {
         const columns = new Map([
           ['20S / 2WD / 6EC-AT / 6BA-KFEP / 5', ['20S', 'FF', '6BA-KFEP', 14.6]],

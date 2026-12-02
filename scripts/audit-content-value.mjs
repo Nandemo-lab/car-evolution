@@ -34,6 +34,7 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/noah-90-2026-hybrid-sx-vs-sg-seven-budget.html',
   '/cx5-kf-2018-20s-vs-25t-ff-gasoline.html',
   '/legacy-outback-bs-2017-limited-vs-2018-xbreak-roof.html',
   '/freed-gt-2026-air-ex-five-ff-4wd-garage.html',

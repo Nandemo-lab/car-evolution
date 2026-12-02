@@ -52,6 +52,7 @@ import { phase20HondaInsightSpecs } from './phase20-honda-insight-specs.js'
 import { phase20NissanOptionSpecs } from './phase20-nissan-option-specs.js'
 import { phase20HondaNboxAccessibleSpecs } from './phase20-honda-nbox-accessible-specs.js'
 import { phase20HondaInsight2004Specs } from './phase20-honda-insight-2004-specs.js'
+import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -484,6 +485,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase20NissanOptionSpecs[key] ?? []),
     ...(phase20HondaNboxAccessibleSpecs[key] ?? []),
     ...(phase20HondaInsight2004Specs[key] ?? []),
+    ...(phase20MazdaCx5KeLaunchSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

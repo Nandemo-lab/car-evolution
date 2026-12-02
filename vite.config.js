@@ -11,6 +11,7 @@ import { homeCarsHtml, homeCatalog, homeComparisonLinksHtml, modelDirectoryHtml 
 import { resolveReferences } from './src/official-sources.js'
 import roadmap from './src/roadmap.js'
 import { generationComparisonHtml } from './src/generation-comparison-html.js'
+import { chronologicalGenerationEntries } from './src/generation-order.js'
 import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './src/facelift-detail-tools.js'
 import { voxy80Enhancement } from './src/facelift-enhancements.js'
 import { vehicleDecisionHtml } from './src/affiliate.js'
@@ -321,7 +322,7 @@ function escapeHtml(value) {
 function buildStaticVehicleFallback(car, slug, cars) {
   const isSingleGeneration = car.generations.length === 1
   const yearLabel = value => /\d$/.test(String(value)) ? `${escapeHtml(value)}年` : escapeHtml(value)
-  const generations = car.generations.map((generation, index) => {
+  const generations = chronologicalGenerationEntries(car.generations).map(({ generation }, index) => {
     const clues = (generation.annotations || []).map(note => escapeHtml(note.label.replace(/<[^>]*>/g,''))).join(' ／ ')
     const changePeriod = generation.facelift?.fromYear && generation.facelift?.toYear
       ? `${yearLabel(generation.facelift.fromYear)}から${yearLabel(generation.facelift.toYear)}までの主な変化`
@@ -488,7 +489,7 @@ function buildJsonLd(brand, vehicleName, generations) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${brand} ${vehicleName} 歴代モデル`,
-    itemListElement: generations.map((gen) => {
+    itemListElement: chronologicalGenerationEntries(generations).map(({ generation: gen }) => {
       const [start, end] = gen.yearRange.split('–') // en dash
       const item = { '@type': 'Car', name: `${brand} ${vehicleName} ${gen.title}`, vehicleModelDate: start }
       if (end !== '現在') item.productionDate = `${start}/${end}`
@@ -1565,7 +1566,7 @@ function seoInjectPlugin() {
       if (filename === 'index.html') {
         const cars = await loadAllCars()
         return { html: html
-          .replace('<p class="all-cars-count" id="all-cars-count"></p>', `<p class="all-cars-count" id="all-cars-count">${homeCatalog(cars).length} Models</p>`)
+          .replace('<p class="all-cars-count" id="all-cars-count"></p>', `<p class="all-cars-count" id="all-cars-count">全${homeCatalog(cars).length}車種 ›</p>`)
           .replace('<div class="maker-groups" id="maker-groups"></div>', `<div class="maker-groups" id="maker-groups">${homeCarsHtml(cars, roadmap)}</div>`)
           .replace('<div class="model-directory" id="model-directory"></div>', `<div class="model-directory" id="model-directory">${modelDirectoryHtml(cars)}</div>`)
           .replace('<div id="auto-comparison-links"></div>', `<div id="auto-comparison-links">${homeComparisonLinksHtml()}</div>`), tags: withAdSenseVerification(buildHomeTags(cars)) }
@@ -1686,6 +1687,13 @@ export default defineConfig({
   appType: 'mpa',
   plugins: [ninjaParserPlugin(root),seoInjectPlugin(), sitemapPlugin()],
   build: {
+    modulePreload: {
+      // TOP's large, below-the-fold discovery graph otherwise competes
+      // with the hero for the first connection. The module graph itself
+      // remains intact and loads when the entry script executes.
+      resolveDependencies: (_filename, deps, { hostId, hostType }) =>
+        hostType === 'html' && /(^|\/)index\.html$/.test(hostId) ? [] : deps,
+    },
     rollupOptions: {
       input: discoverEntries(),
     },

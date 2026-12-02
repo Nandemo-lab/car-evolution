@@ -8,6 +8,7 @@ import { vehicleDecisionHtml } from './affiliate.js'
 import { referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
 import { availableComparisonSpecs } from './compare-selection.js'
+import { chronologicalGenerationEntries } from './generation-order.js'
 
 // vite.config.js supplies a compact, data-derived HTML fallback for
 // non-JavaScript crawlers. The interactive catalogue takes over as soon as
@@ -436,9 +437,10 @@ function renderHero(config) {
 // alone carry the sense of history.
 function renderHeritage(generations) {
   const el = document.getElementById('heritage')
-  const points = generations.map((gen, index) => {
-    const isLast = index === generations.length - 1
-    const year = isLast ? '現在' : gen.startYear
+  const ordered = chronologicalGenerationEntries(generations)
+  const points = ordered.map(({ generation }, index) => {
+    const isLast = index === ordered.length - 1
+    const year = isLast ? '現在' : generation.startYear
     return `<div class="heritage-point"><span class="heritage-year">${year}</span></div>`
   })
   el.innerHTML = points.join('<span class="heritage-line"></span>')
@@ -484,7 +486,9 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
   // own hover/cursor CSS, which `disabled` alone doesn't touch.
   const isStatic = generations.length === 1
 
-  generations.forEach((gen, index) => {
+  const ordered = chronologicalGenerationEntries(generations)
+  const newestIndex = ordered.at(-1)?.index
+  ordered.forEach(({ generation: gen, index }) => {
     const btn = document.createElement('button')
     btn.className = isStatic ? 'timeline-item timeline-item--static' : 'timeline-item'
     btn.type = 'button'
@@ -499,7 +503,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
       // generation and never moves, so that card keeps a quiet cue even
       // once browsing an older one has dimmed it back down.
     }
-    if (index === generations.length - 1) btn.dataset.latest = 'true'
+    if (index === newestIndex) btn.dataset.latest = 'true'
     const label = generationLabel(index, gen)
     btn.setAttribute('aria-label', `${label} ${gen.title} ${gen.yearRange}を表示`)
     btn.innerHTML = `
@@ -603,6 +607,7 @@ function renderFacelift(refs, data) {
 }
 
 function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) {
+  const generationRank = new Map(chronologicalGenerationEntries(generations).map(({ index }, position) => [index, position]))
   const SLIDE_PX = 20
   const SWAP_DELAY_MS = 260
   const GROUPS = [refs.image, refs.dots, refs.callouts, refs.text, refs.quickFacts]
@@ -638,7 +643,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
   function renderQuickFacts(gen, index) {
     refs.quickFacts.replaceChildren()
     const heading = document.createElement('strong')
-    heading.textContent = '画像で見るポイント'
+    heading.textContent = gen.image ? '画像で見るポイント' : '型式と仕様で選ぶ'
     const list = document.createElement('ul')
     ;(gen.annotations || []).slice(0, 3).forEach((annotation) => {
       const item = document.createElement('li')
@@ -695,7 +700,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
   function showGeneration(index) {
     if (index === currentIndex) return
     const gen = generations[index]
-    const goingForward = index > currentIndex
+    const goingForward = generationRank.get(index) > generationRank.get(currentIndex)
     currentIndex = index
 
     document.querySelectorAll('.timeline-item').forEach((btn) => {
@@ -750,6 +755,8 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
 // newer is always the visible base layer; older is the overlay
 // revealed from the left as the drag handle moves right.
 function initCompare(generations, vehicleName) {
+  const ordered = chronologicalGenerationEntries(generations)
+  const rank = new Map(ordered.map(({ index }, position) => [index, position]))
   const tabs = document.getElementById('compare-tabs')
   const stage = document.getElementById('compare-stage')
   const baseImage = document.getElementById('compare-base-image')
@@ -812,8 +819,8 @@ function initCompare(generations, vehicleName) {
       </div>
     </div>
   `
-  const chipsHtml = generations
-    .map((gen, i) => `<button class="compare-chip" type="button" data-index="${i}" aria-label="${generationLabel(i)}を選択">${generationLabel(i)}</button>`)
+  const chipsHtml = ordered
+    .map(({ generation, index }) => `<button class="compare-chip" type="button" data-index="${index}" aria-label="${generationLabel(index, generation)}を選択">${generationLabel(index, generation)}</button>`)
     .join('')
   const pairToggle = document.getElementById('compare-pair-toggle')
   const pairText = document.getElementById('compare-pair-text')
@@ -853,12 +860,12 @@ function initCompare(generations, vehicleName) {
     pickerLeft.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === oldIndex))
-      chip.disabled = i >= rightIndex
+      chip.disabled = rank.get(i) >= rank.get(rightIndex)
     })
     pickerRight.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === newIndex))
-      chip.disabled = i <= leftIndex
+      chip.disabled = rank.get(i) <= rank.get(leftIndex)
     })
 
     const imagesAvailable = Boolean(older.image && newer.image)
@@ -1006,7 +1013,7 @@ function initCompare(generations, vehicleName) {
   })
 
   // Default: latest generation vs. the one right before it.
-  loadPair(Math.max(0, generations.length - 2), generations.length - 1)
+  loadPair(ordered.at(-2).index, ordered.at(-1).index)
 
   // Discover, don't explain: instead of an instruction label telling the
   // reader to drag, the divider gives itself a small nudge the first

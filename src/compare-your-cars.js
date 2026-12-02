@@ -10,6 +10,7 @@ import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cos
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
 import { bindResultFreshness } from './calculation-freshness.js'
+import { chronologicalGenerationEntries } from './generation-order.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -43,7 +44,7 @@ if (form) {
     const { car, generation } = pair
     const selected = bySlug.get(car.value)
     generation.replaceChildren(new Option('世代を選ぶ', ''))
-    for (const [index, item] of (selected?.generations || []).entries()) {
+    for (const { index, generation: item } of chronologicalGenerationEntries(selected?.generations || [])) {
       generation.add(new Option(`${item.era} ${item.title}（${item.period}）`, String(index)))
     }
     populateSpecs(pair)

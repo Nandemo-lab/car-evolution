@@ -1,14 +1,17 @@
 const generations = [
-  { numeral: 'II', era: '2代目', title: 'KF系', code: 'KFEP / KF5P / KF2P', startYear: '2017', yearRange: '2017–2026', period: '2017年2月〜2026年', image: '/images/cars/cx-5/kf5p-sports-appearance.webp', annotations: [{ x: 29, y: 45, label: '低いヘッドランプと<wbr>大型グリル', dir: 'top', labelX: 26 }, { x: 71, y: 48, label: '流れる<wbr>ボディ面', dir: 'top', labelX: 72 }], facelift: { fromYear: '2017', toYear: '2021', note: '2021年の商品改良で前後意匠を変更。エンジンと特別仕様を混同しません。', points: ['2021年：前後バンパーと灯火意匠を変更', 'ガソリン／ディーゼルで型式が異なる', 'Sports Appearance等はグレード固有外装'] } },
-  { numeral: 'III', era: '3代目', title: 'KM系', code: 'KMYSDP', startYear: '2026', yearRange: '2026–現在', period: '2026年5月〜現在', image: '/images/cars/cx-5/kmysdp-2026-l.webp', annotations: [{ x: 29, y: 43, label: '幅広いグリルと<wbr>分離感のある灯火', dir: 'top', labelX: 26 }, { x: 70, y: 49, label: '長い軸距と<wbr>大きなキャビン', dir: 'top', labelX: 72 }], facelift: { fromYear: '2026', toYear: '現行', note: '掲載車は国内L・e-SKYACTIV G 2.5・4WD代表です。', points: ['3代目へフルモデルチェンジ', '2.5Lマイルドハイブリッドを採用', 'グレードで画面サイズや装備が異なる'] } },
+  { numeral: 'II', era: '2代目', generationLabel: '2代目', title: 'KF系', code: 'KFEP / KF5P / KF2P', startYear: '2017', yearRange: '2017–2026', period: '2017年2月〜2026年', image: '/images/cars/cx-5/kf5p-sports-appearance.webp', annotations: [{ x: 29, y: 45, label: '低いヘッドランプと<wbr>大型グリル', dir: 'top', labelX: 26 }, { x: 71, y: 48, label: '流れる<wbr>ボディ面', dir: 'top', labelX: 72 }], facelift: { fromYear: '2017', toYear: '2021', note: '2021年の商品改良で前後意匠を変更。エンジンと特別仕様を混同しません。', points: ['2021年：前後バンパーと灯火意匠を変更', 'ガソリン／ディーゼルで型式が異なる', 'Sports Appearance等はグレード固有外装'] } },
+  { numeral: 'III', era: '3代目', generationLabel: '3代目', title: 'KM系', code: 'KMYSDP', startYear: '2026', yearRange: '2026–現在', period: '2026年5月〜現在', image: '/images/cars/cx-5/kmysdp-2026-l.webp', annotations: [{ x: 29, y: 43, label: '幅広いグリルと<wbr>分離感のある灯火', dir: 'top', labelX: 26 }, { x: 70, y: 49, label: '長い軸距と<wbr>大きなキャビン', dir: 'top', labelX: 72 }], facelift: { fromYear: '2026', toYear: '現行', note: '掲載車は国内L・e-SKYACTIV G 2.5・4WD代表です。', points: ['3代目へフルモデルチェンジ', '2.5Lマイルドハイブリッドを採用', 'グレードで画面サイズや装備が異なる'] } },
+  { numeral: 'I', era: '初代', generationLabel: '初代', title: 'KE系', code: 'KEEFW / KE2FW / KE2AW', startYear: '2012', yearRange: '2012–2017', period: '2012年2月〜2017年', facelift: { fromYear: '2012', toYear: '2015', note: '初代KE系はガソリンとディーゼルの型式を分けて確認します。掲載画像はありません。', points: ['2012年：CX-5初代を発売', '2015年：商品改良による前後意匠・装備の変更', 'KE2FW／KE2AWはディーゼル、KEEFWはガソリン'] } },
 ]
 
 export default {
   eyebrow: 'CARVISTA', vehicleName: 'CX-5', brand: 'マツダ', maker: 'Mazda', order: 23, aliases: ['CX5', 'シーエックスファイブ'],
   designRole: 'Mazda’s core crossover SUV.', designIdentity: ['Kodo', 'Skyactiv', 'Daily SUV'], designAvoid: ['CX-60', 'Overseas-only grade', 'Modified aero'], representativeGrade: '2026年 L・4WD', representativeColor: 'Soul Red Crystal Metallic', heroScrim: '10, 12, 15', referenceLengthMm: 4690,
-  references: { checkedAt: '2026年10月29日', items: [
+  references: { checkedAt: '2026年12月2日', items: [
     { generations: '全世代', label: 'Mazda CX-5車種情報・系図', url: 'https://newsroom.mazda.com/ja/cars/1171/index.html' },
     { generations: '初代・2代目・3代目', label: 'Mazda CX-5累計500万台・沿革', url: 'https://newsroom.mazda.com/ja/publicity/release/2026/202601/260129a.html' },
+    { generations: '初代KE系・2012年発売', label: 'Mazda CX-5発売資料・主要諸元', url: 'https://newsroom.mazda.com/ja/publicity/release/2012/201202/120216a.html' },
+    { generations: '初代KE系・登録型式', label: 'Mazda KE型式の公式届出資料', url: 'https://www2.mazda.co.jp/service/recall/ima/20151203113/' },
     { generations: '2代目KF系', label: 'Mazda 2021年商品改良資料', url: 'https://newsroom.mazda.com/ja/publicity/release/2021/202111/211108a.html' },
     { generations: '3代目KM系', label: 'Mazda 新型CX-5国内発売資料', url: 'https://newsroom.mazda.com/ja/publicity/release/2026/202605/260521a.html' },
   ] },

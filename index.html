@@ -10,63 +10,76 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/src/assets/home/voxy-90-forest-20261202-mobile.webp" media="(max-width: 699px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" href="/src/assets/home/voxy-90-forest-20261202.avif" media="(min-width: 700px)" fetchpriority="high" />
     <!-- title/description/canonical/OGP/Twitter/JSON-LD are injected at
          build+dev time by the seo-inject Vite plugin (see vite.config.js),
          which aggregates every src/cars/*.js file for the JSON-LD list of
          published vehicles. Do not hand-add SEO tags here. -->
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript></head>
   <body>
-    <main id="home">
+    <main id="home" class="home-refresh">
       <header class="home-hero">
-        <div class="home-hero-motif" aria-hidden="true">
-          <span>I</span><span>II</span><span>III</span><span>IV</span>
-        </div>
-        <div class="home-hero-layout">
-        <div class="home-hero-copy">
-          <p class="home-eyebrow home-eyebrow--mark">CARVISTA</p>
-          <h1 class="home-hero-title">CarVista</h1>
-          <!-- "見るだけで、進化がわかる。" -> "クルマの進化が、見てわかる。"
-               (2026-07-30): the original never named the subject -- only
-               the wordmark's "Car" supplied it. Reordered, not padded,
-               so the line stays effectively the same length (14 vs 13
-               chars) and still fits one line at 320px -- see the nowrap
-               note below. -->
-          <p class="home-hero-tagline">クルマの進化が、見てわかる。</p>
-          <!-- Manual break points, not left to the browser -- verified
-               (2026-07-26) that unconstrained wrapping put the break in
-               a different, sometimes mid-word spot at 320/390/1280px
-               (e.g. splitting "進化" or "できる" across lines). Each
-               .line span is nowrap so it can never internally re-wrap;
-               the <br> is what forces the break, at the same phrase
-               boundary regardless of viewport. -->
-          <p class="home-hero-desc">歴代モデルを同じ視点で比較。<br />年式・型式や外観の違いも確認できます。</p>
-          <a class="home-cta" href="#model-finder" id="home-cta">
-            <span>車名から探す</span>
-            <span class="home-cta-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <a class="home-hero-evolution" href="/cars/voxy.html">
-          <span class="home-hero-evolution-head">
-            <span>DESIGN EVOLUTION</span><span>VOXY</span>
-          </span>
-          <span class="home-hero-evolution-grid" aria-hidden="true">
-            <span class="home-hero-era home-hero-era--first">
-              <img src="/images/cars/voxy/top-70-standard-v3.jpg" alt="" decoding="async" />
-              <span class="home-hero-era-label"><span>2007</span><strong>70<em>&#31995;</em></strong></span>
-            </span>
-            <span class="home-hero-era home-hero-era--second">
-              <img src="/images/cars/voxy/top-80-standard-v3.jpg" alt="" decoding="async" />
-              <span class="home-hero-era-label"><span>2014</span><strong>80<em>&#31995;</em></strong></span>
-            </span>
-            <span class="home-hero-era home-hero-era--current">
-              <img src="/images/cars/voxy/top-90-standard-v3.jpg" alt="" fetchpriority="high" decoding="async" />
-              <span class="home-hero-era-label"><span>2022</span><strong>90<em>&#31995;</em></strong></span>
-            </span>
-          </span>
-          <span class="home-hero-evolution-caption"><span>&#21516;&#12376;&#35222;&#28857;&#12391;&#12289;&#19990;&#20195;&#12398;&#36949;&#12356;&#12364;&#35211;&#12360;&#12427;&#12290;</span><strong>70&#12539;80&#12539;90&#31995;&#12398;&#36949;&#12356;&#12434;&#35211;&#12427; <b aria-hidden="true">&#8594;</b></strong></span>
-        </a>
+        <picture>
+          <source media="(max-width: 699px)" srcset="/src/assets/home/voxy-90-forest-20261202-mobile.webp" />
+          <source media="(min-width: 700px)" type="image/avif" srcset="/src/assets/home/voxy-90-forest-20261202.avif" />
+          <img class="home-hero-image" src="/src/assets/home/voxy-90-forest-20261202.webp" width="1672" height="941" alt="黒いVOXY 90系を左前から描いた制作ビジュアル" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="home-hero-inner">
+          <div class="home-topbar">
+            <a class="home-logo" href="/" aria-label="CarVista トップ">CarVista</a>
+            <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-label="メニューを開く" aria-controls="home-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <nav class="home-menu" id="home-menu" aria-label="サイト内メニュー" hidden>
+              <a href="#model-finder">車名・型式で探す</a>
+              <a href="#year-finder" data-open-year>年式から探す</a>
+              <a href="#maker-filter">メーカーから探す</a>
+              <a href="#home-evolution">VOXYの歴代</a>
+              <a href="/choose-two-vehicles.html">2車種を比較</a>
+            </nav>
+          </div>
+          <div class="home-hero-copy">
+            <h1 class="home-hero-title">クルマの進化が、<br />見てわかる。</h1>
+            <p class="home-hero-desc">歴代モデルの外観・年式・型式を比較。</p>
+          </div>
         </div>
       </header>
+      <div class="home-dark-content">
+        <div class="home-discovery">
+          <form id="model-finder" class="model-finder home-search-form" role="search">
+            <label class="home-visually-hidden" for="model-query">車名・型式で検索</label>
+            <div class="home-search-row">
+              <svg class="home-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"></circle><path d="m16.3 16.3 5.1 5.1"></path></svg>
+              <input id="model-query" type="search" role="combobox" maxlength="60" placeholder="車名・型式で検索" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="model-results" />
+              <button type="submit">検索</button>
+            </div>
+            <div id="model-results" data-model-results aria-live="polite"></div>
+          </form>
+          <nav class="home-shortcuts" aria-label="探し方">
+            <a href="#year-finder" data-open-year><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="2"></rect><path d="M9 3v8M23 3v8M4 13h24M10 18h3M18 18h3M10 23h3"></path></svg><span>年式から探す</span><b aria-hidden="true">›</b></a>
+            <a href="#maker-filter"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 17 2-8h16l2 8 2 2v7H4v-7zM9 9l2-5h10l2 5M4 17h24M8 21h4M20 21h4M7 26v3M25 26v3"></path></svg><span>メーカーから探す</span><b aria-hidden="true">›</b></a>
+          </nav>
+        </div>
+        <details class="home-year-disclosure" id="year-finder"><summary>年式から探す</summary>
+        <section class="year-finder" aria-labelledby="year-finder-title">
+          <div class="year-finder-heading"><h3 id="year-finder-title">初度登録年から探す</h3><p>境界年には複数の世代候補を表示します。</p></div>
+          <form data-year-finder-form><label>車種<select data-year-car required><option value="">車種を選ぶ</option></select></label><label>初度登録年<select data-year-value required><option value="">年を選ぶ</option></select></label><button type="submit">候補を確認</button></form>
+          <div class="year-finder-result" data-year-result aria-live="polite"><p>車種と年を選ぶと、世代・型式の候補を表示します。初度登録年は製造時期と異なる場合があります。</p></div>
+          <noscript><p class="year-finder-noscript">JavaScriptを使わない場合は、下の「掲載中の型式を一覧から探す」から各車種の販売期間と型式を確認できます。</p></noscript>
+        </section>
+        </details>
+        <section class="home-evolution" id="home-evolution" aria-labelledby="home-evolution-title">
+          <div class="home-evolution-heading">
+            <h2 id="home-evolution-title">歴代モデルを見比べる</h2>
+            <a href="/cars/voxy.html">TOYOTA <strong>VOXY</strong><span aria-hidden="true">›</span></a>
+          </div>
+          <div class="home-evolution-grid">
+            <div class="home-evolution-era home-evolution-era--70"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2007年の70系を描いた制作ビジュアル" /></div><span>2007<strong>70系</strong></span></div>
+            <div class="home-evolution-era home-evolution-era--80"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-80-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2014年の80系を描いた制作ビジュアル" /></div><span>2014<strong>80系</strong></span></div>
+            <div class="home-evolution-era home-evolution-era--90"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2022年の90系を描いた制作ビジュアル" /></div><span>2022<strong>90系</strong></span></div>
+          </div>
+          <a class="home-evolution-link" href="/cars/voxy.html">VOXYの歴代モデルを詳しく見る <span aria-hidden="true">›</span></a>
+        </section>
+      </div>
 
       <!-- CarVista is "pick a car, see its evolution," not a
            recommendation feed -- All Cars is the page's main content,
@@ -74,24 +87,13 @@
            section (curated subset, big photo cards) was removed
            (2026-07-30); see project history if it's ever reconsidered. -->
       <section class="all-cars" id="all-cars" aria-label="すべての車種">
-        <div class="all-cars-header fade-in">
-          <p class="section-eyebrow">ALL CARS</p>
+        <div class="all-cars-header">
           <h2 class="all-cars-heading">車種から探す</h2>
-          <!-- The Japanese helper copy explains how to choose between search
-               and the maker groups; the English eyebrow remains branding. -->
-          <p class="all-cars-intro">車名を入力するか、メーカー一覧から選んでください。</p>
           <p class="all-cars-count" id="all-cars-count"></p>
         </div>
-        <form id="model-finder" class="model-finder" role="search"><label for="model-query">車名・型式で検索</label><div><input id="model-query" type="search" role="combobox" maxlength="60" placeholder="例：N-BOX、JF1" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="model-results"><button type="submit">検索</button></div><p class="model-finder-help">ひらがなにも対応。車台番号など個人情報は入力しないでください。</p><div id="model-results" data-model-results aria-live="polite"></div></form>
-        <section id="year-finder" class="year-finder" aria-labelledby="year-finder-title">
-          <div class="year-finder-heading"><h3 id="year-finder-title">初度登録年から探す</h3><p>境界年には複数の世代候補を表示します。</p></div>
-          <form data-year-finder-form><label>車種<select data-year-car required><option value="">車種を選ぶ</option></select></label><label>初度登録年<select data-year-value required><option value="">年を選ぶ</option></select></label><button type="submit">候補を確認</button></form>
-          <div class="year-finder-result" data-year-result aria-live="polite"><p>車種と年を選ぶと、世代・型式の候補を表示します。初度登録年は製造時期と異なる場合があります。</p></div>
-          <noscript><p class="year-finder-noscript">JavaScriptを使わない場合は、下の「掲載中の型式を一覧から探す」から各車種の販売期間と型式を確認できます。</p></noscript>
-        </section>
-        <details class="model-directory-wrap"><summary>掲載中の型式を一覧から探す</summary><p>JavaScriptを使わずに、掲載している代表型式と世代を確認できます。型式はグレードや駆動方式で枝番が異なるため、最終確認は車検証と販売店で行ってください。</p><div class="model-directory" id="model-directory"></div></details>
         <nav class="maker-filter" id="maker-filter" aria-label="メーカーで車種を絞る" hidden></nav>
         <div class="maker-groups" id="maker-groups"></div>
+        <details class="model-directory-wrap"><summary>掲載中の型式を一覧から探す</summary><p>JavaScriptを使わずに、掲載している代表型式と世代を確認できます。型式はグレードや駆動方式で枝番が異なるため、最終確認は車検証と販売店で行ってください。</p><div class="model-directory" id="model-directory"></div></details>
       </section>
 
       <section class="comparison-links" aria-labelledby="comparison-links-title">

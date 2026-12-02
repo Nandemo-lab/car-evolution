@@ -18,6 +18,7 @@ import { unpublishedVehicles } from '../src/data/unpublished-vehicles.js'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { chronologicalGenerationEntries } from '../src/generation-order.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -118,7 +119,6 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
   const seen = new Map()
   for (const car of cars) {
     const image = getDiscoveryImage(car)
-    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     const bytes = readFileSync(new URL(`../public${image}`, import.meta.url))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.ok(!seen.has(hash), `${car.slug} duplicates ${seen.get(hash)}`)
@@ -128,20 +128,20 @@ test('TOP車種カードで別車種が同一画像データを共有しない',
 test('TOP全車種カードは軽量WebP派生画像を使いMaster Assetを直接配信しない', () => {
   const images=cars.map(car=>getDiscoveryImage(car))
   assert.equal(images.length,43)
-  assert.equal(new Set(images).size,37)
-  assert.equal(images.filter(Boolean).length,36)
+  assert.equal(new Set(images).size,43)
+  assert.equal(images.filter(Boolean).length,43)
   for(const image of images.filter(Boolean)){
-    assert.match(image,/^\/images\/top-cards\/[a-z0-9-]+\.webp$/)
+    assert.match(image,/^\/images\/top-cards\/(?:reviewed-20261202\/)?[a-z0-9-]+\.webp$/)
     const file=new URL(`../public${image}`,import.meta.url)
     assert.ok(existsSync(file),image)
     assert.ok(statSync(file).size<250_000,`${image} is too large`)
   }
 })
-test('不一致TOP画像の保留時も関連車カードは壊れたURLを出さず確認中と表示する', () => {
+test('再考証したTOP画像は関連車カードにも表示され、保留表示を残さない', () => {
   for (const slug of ['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn']) {
     const car = cars.find(item => item.slug === slug)
-    assert.equal(getDiscoveryImage(car), null, slug)
-    assert.match(discoveryCardVisualHtml(car), /画像照合中.*公式写真で確認/, slug)
+    assert.equal(getDiscoveryImage(car), `/images/top-cards/reviewed-20261202/${slug}.webp`, slug)
+    assert.match(discoveryCardVisualHtml(car), /<img\b/, slug)
   }
   for (const car of cars) {
     const html = discoveryCardVisualHtml(car)
@@ -481,7 +481,7 @@ test('ホームはJavaScript実行前から43車種すべての歴代ページ�
     assert.ok(catalog.some(car=>car.slug===slug && car.href===`/cars/${slug}.html`),slug)
     assert.ok(html.includes(`href="/cars/${slug}.html"`),slug)
   }
-  assert.ok(html.includes('43 Models'))
+  assert.ok(html.includes('全43車種'))
   assert.ok(!html.includes('mini-card-kind'))
   assert.ok(!html.includes('>新旧比較<'))
 })
@@ -548,7 +548,6 @@ test('TOP車種カードは全車フロント右向き・フロント優勢3/4�
   for(const car of cars){
     assert.deepEqual(topCardVisualAudit[car.slug],{direction:'front-right',angle:'front-dominant-3q'},car.slug)
     const image=getDiscoveryImage(car)
-    if (['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn'].includes(car.slug)) { assert.equal(image, null); continue }
     assert.ok(image && existsSync(new URL(`../public${image}`,import.meta.url)),`${car.slug}: missing audited TOP asset`)
   }
   const corollaCross=cars.find(car=>car.slug==='corolla-cross')
@@ -611,16 +610,17 @@ test('歴代ページの世代表示値と変化期間は全車種で展開済�
     const html=readFileSync(new URL(`../dist/cars/${car.slug}.html`,import.meta.url),'utf8')
     const cards=[...html.matchAll(/<article class="static-generation-card">([\s\S]*?)<\/article>/g)]
     assert.equal(cards.length,car.generations.length,`${car.slug}: static generation card count`)
+    const displayedGenerations = chronologicalGenerationEntries(car.generations).map(entry => entry.generation)
     for(const [index,match] of cards.entries()){
       const text=match[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
-      assert.ok(text.includes(car.generations[index].title),`${car.slug}: generation title`)
-      assert.ok(text.includes(car.generations[index].code),`${car.slug}: generation code`)
-      assert.ok(text.includes(car.generations[index].period),`${car.slug}: generation period`)
+      assert.ok(text.includes(displayedGenerations[index].title),`${car.slug}: generation title`)
+      assert.ok(text.includes(displayedGenerations[index].code),`${car.slug}: generation code`)
+      assert.ok(text.includes(displayedGenerations[index].period),`${car.slug}: generation period`)
       assert.ok(!/undefined|null|NaN|\[object Object\]/i.test(text),`${car.slug}: invalid visible value`)
-      if(car.generations[index].facelift?.points?.length){
+      if(displayedGenerations[index].facelift?.points?.length){
         const yearLabel=value=>/\d$/.test(String(value))?`${value}年`:String(value)
-        const period=car.generations[index].facelift.fromYear && car.generations[index].facelift.toYear
-          ? `${yearLabel(car.generations[index].facelift.fromYear)}から${yearLabel(car.generations[index].facelift.toYear)}までの主な変化`
+        const period=displayedGenerations[index].facelift.fromYear && displayedGenerations[index].facelift.toYear
+          ? `${yearLabel(displayedGenerations[index].facelift.fromYear)}から${yearLabel(displayedGenerations[index].facelift.toYear)}までの主な変化`
           : '主な変化'
         assert.ok(text.includes(period),`${car.slug}: change heading fallback`)
       }
@@ -753,14 +753,17 @@ test('SERENA C26後期HOLD画像は公開HTMLから参照しない',()=>{
 test('公開車両画像は考証台帳に登録され、未確認を検証済みとして扱わない',()=>{
   const registry=readFileSync(new URL('../docs/product/vehicle-image-verification-registry.tsv',import.meta.url),'utf8')
     .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'))
-  const byPath=new Map(registry.map(row=>[row[0],row]))
+  const reviewed=readFileSync(new URL('../docs/product/top-reviewed-image-verification.tsv',import.meta.url),'utf8')
+    .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'))
+  assert.equal(reviewed.length,7)
+  const byPath=new Map([...registry,...reviewed].map(row=>[row[0],row]))
   const published=new Set()
   for(const file of readdirSync(new URL('../dist',import.meta.url),{recursive:true}).filter(name=>name.endsWith('.html'))){
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
   }
   assert.ok(published.size>=179)
-  assert.ok(registry.length>=published.size)
+  assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)
     assert.ok(['VERIFIED','CORRECTED','PARTIAL','MISMATCH','UNVERIFIED','HOLD'].includes(byPath.get(image)[3]),`${image}: invalid status`)
@@ -880,7 +883,8 @@ test('ホームは入力欄を先に示しno-JS型式一覧も持つ',()=>{
 test('TOPの信頼情報は読めるコントラストと一致するアクセシブル名を持つ',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/home.css',import.meta.url),'utf8')
-  assert.ok(html.includes('<a class="home-hero-evolution" href="/cars/voxy.html">'))
+  assert.ok(html.includes('class="home-evolution" id="home-evolution"'))
+  assert.ok(html.includes('id="home-menu-toggle"'))
   assert.ok(!html.includes('aria-label="VOXYの歴代モデルを見る"'))
   assert.match(css,/\.policy-text\s*\{[^}]*color:\s*rgba\(244,243,240,\.62\)/s)
   assert.match(css,/\.site-updates time\s*\{[^}]*rgba\(244,243,240,\.62\)/s)
@@ -1015,12 +1019,12 @@ test('歴代ページは世代数別UIでも全世代を初期HTMLに保持す�
 test('歴代ページは選択世代の判別点を連動表示し詳細を段階表示する',()=>{
   const js=readFileSync(new URL('../src/car-page.js',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/car-page.css',import.meta.url),'utf8')
-  assert.ok(js.includes("heading.textContent = '画像で見るポイント'"))
+  assert.ok(js.includes("heading.textContent = gen.image ? '画像で見るポイント' : '型式と仕様で選ぶ'"))
   assert.ok(js.includes("refs.numeral.textContent = '選択中'"))
   assert.ok(js.includes("faceliftLabel.textContent = 'この世代の主な改良'"))
   assert.ok(js.includes('全世代の見分け方'))
   assert.ok(js.includes('技術・装備の変化を見る'))
-  assert.ok(js.includes('aria-label="${generationLabel(i)}を選択"'))
+  assert.ok(js.includes('aria-label="${generationLabel(index, generation)}を選択"'))
   assert.match(css,/\.generation-quick-facts/)
   assert.match(css,/\.history-disclosure > summary/)
   assert.match(css,/\.compare-chip\s*\{[\s\S]*min-width:\s*44px;[\s\S]*height:\s*44px;/)
