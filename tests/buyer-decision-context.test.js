@@ -22,3 +22,15 @@ test('unknown dimensions, missing conditions and exceeding a limit remain explic
   assert.match(buyerDecisionContext(grade, { ...plan, spaceLength: 'bad' }).parkingText, /入力条件を確認/)
   assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: '' }).budgetText, '予算上限は未入力')
 })
+
+test('an unknown purchase quote cannot become a zero-yen bargain against the entered budget', () => {
+  for (const purchaseYen of ['', '   ', null, undefined]) {
+    assert.equal(buyerDecisionContext(grade, { ...plan, purchaseYen }).budgetText,
+      '購入総額を入力して予算との差を確認')
+  }
+  for (const purchaseYen of [false, 0, '0', 'bad']) {
+    assert.equal(buyerDecisionContext(grade, { ...plan, purchaseYen }).budgetText, '入力条件を確認')
+  }
+  assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: false }).budgetText, '入力条件を確認')
+  assert.match(buyerDecisionContext(grade, { ...plan, purchaseYen: 2600000 }).budgetText, /200,000円の余裕/)
+})

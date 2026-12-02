@@ -6,10 +6,14 @@ const yen = value => `${value.toLocaleString('ja-JP')}円`
 // A budget is the visitor's upper limit, never a catalog price. Parking is
 // geometric clearance only; unknown dimensions do not become a pass.
 export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spaceLength, spaceWidth, limitHeight = '', sideMargin = '' }) {
-  const price = Number(purchaseYen)
-  const budget = purchaseBudgetMan === '' || purchaseBudgetMan == null ? null : Number(purchaseBudgetMan) * 10000
-  const budgetText = budget == null ? '予算上限は未入力' : !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ||
-    !Number.isSafeInteger(price) || price < 0 || price > 100000000 ? '入力条件を確認' :
+  const supplied = value => (typeof value === 'string' || typeof value === 'number') && String(value).trim() !== ''
+  const priceMissing = purchaseYen == null || (typeof purchaseYen === 'string' && purchaseYen.trim() === '')
+  const price = supplied(purchaseYen) ? Number(purchaseYen) : null
+  const budget = supplied(purchaseBudgetMan) ? Number(purchaseBudgetMan) * 10000 : null
+  const budgetText = purchaseBudgetMan === '' || purchaseBudgetMan == null ? '予算上限は未入力' :
+    !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ? '入力条件を確認' :
+    price == null ? priceMissing ? '購入総額を入力して予算との差を確認' : '入力条件を確認' :
+    !Number.isSafeInteger(price) || price < 1 || price > 100000000 ? '入力条件を確認' :
       budget >= price ? `予算上限との差：${yen(budget - price)}の余裕` : `予算上限を${yen(price - budget)}超過`
 
   if (spaceLength === '' || spaceWidth === '' || spaceLength == null || spaceWidth == null) {

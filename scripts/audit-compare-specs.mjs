@@ -646,6 +646,28 @@ export function validateExactSpec(spec, generation, label) {
             spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
           report('Nissan ROOX BA2 additional grade column differs')
         }
+      } else if (slug === 'roox' && /^nissan-202002-roox-phase37-/.test(spec.id)) {
+        const columns = {
+          'ff-2': ['X', 'FF', '5AA-B44A', 950, false, 20.8, 1780],
+          'ff-4': ['ハイウェイスターX プロパイロットエディション', 'FF', '5AA-B44A', 970, false, 20.8, 1780],
+          'ff-5': ['ハイウェイスターGターボ プロパイロットエディション', 'FF', '4AA-B45A', 1000, true, 18.8, 1780],
+          '4wd-6': ['S', '4WD', '5AA-B47A', 1000, false, 18.2, 1800],
+          '4wd-7': ['X', '4WD', '5AA-B47A', 1010, false, 18.2, 1800],
+          '4wd-9': ['ハイウェイスターX プロパイロットエディション', '4WD', '5AA-B47A', 1030, false, 18.2, 1800],
+          '4wd-10': ['ハイウェイスターGターボ プロパイロットエディション', '4WD', '4AA-B48A', 1050, true, 16.4, 1800],
+        }
+        const number = spec.id.replace('nissan-202002-roox-phase37-', '')
+        const [trim, drive, code, weight, turbo, economy, height] = columns[number] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA1/20200225/roox_specsheet.pdf#page=2' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${number.split('-')[1]} / ${weight}kg / 2020 launch standard` ||
+            spec.grade !== `2020年2月 ${trim}・${drive}・CVT・4人乗り（メーカーオプション非装着）` ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2495 || spec.turningRadius !== (turbo ? 4.8 : 4.5) || spec.weight !== weight ||
+            spec.powertrain !== `BR06 0.659L ガソリン${turbo ? 'ICターボ' : ''}＋SM21マイルドハイブリッド・CVT` ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Nissan ROOX 2020 launch grade column differs')
+        }
       } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
         const old = spec.source.includes('/BA1/')
         const ff = spec.sourceColumn === 'ハイウェイスターGターボ / 2WD / 4BA-BB2A / 4'
@@ -1581,6 +1603,15 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    if (selection.car.slug === 'roox' && selection.index === 0) {
+      const measured = spec => [spec.grade.match(/^\d{4}年\d+月/)?.[0], spec.code, spec.length,
+        spec.width, spec.height, spec.weight, spec.drive, spec.turningRadius,
+        spec.fuelEconomy?.cycle, spec.fuelEconomy?.kmPerL].join('|')
+      for (const row of candidates.filter(spec => /^nissan-202002-roox-phase37-/.test(spec.id))) {
+        if (candidates.some(other => other.id !== row.id && measured(other) === measured(row)))
+          errors.push(`roox:0:${row.id}: duplicated measured grade configuration`)
+      }
+    }
     const ids = new Set()
     for (const spec of candidates) {
       verified++
