@@ -206,6 +206,8 @@ const officialPhotoFallbackGuides = new Set([
   // 2008 Style/X do not share a manufacturer-matched illustration; exact
   // individual Toyota grade pages provide the source and photo handoff.
   '/rav4-2008-style-x-parking-drive.html',
+  // No illustration accurately identifies both 2003 Harrier base engines.
+  '/harrier-30-2003-240g-vs-300g-fuel-maintenance.html',
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))

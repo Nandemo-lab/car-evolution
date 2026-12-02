@@ -160,7 +160,7 @@ export const phase11ToyotaSpecs = {
       grade: '2003年2月 240G ガソリン・FF・5人乗り',
       code: 'UA-ACU30W', length: 4730, width: 1845, height: 1680,
       wheelbase: 2715, turningRadius: 5.7, seats: 5, weight: 1600,
-      drive: 'FF', powertrain: '2AZ-FE 2.4L ガソリン・4AT',
+      drive: 'FF', powertrain: '2AZ-FE 2.362L レギュラーガソリン・Super ECT 4AT',
       fuelEconomy: { cycle: '10・15', kmPerL: 11 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200302/10003001/',
       cycleSource: 'https://global.toyota/jp/newsroom/toyota/21778597.html',
