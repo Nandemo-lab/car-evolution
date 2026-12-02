@@ -65,3 +65,10 @@ test('an unknown purchase quote cannot become a zero-yen bargain against the ent
   assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: false }).budgetText, '入力条件を確認')
   assert.match(buyerDecisionContext(grade, { ...plan, purchaseYen: 2600000 }).budgetText, /200,000円の余裕/)
 })
+
+test('budget is counted in whole 万円 consistently with the form step', () => {
+  for (const purchaseBudgetMan of ['280.5', 0.0001, '10000.0001']) {
+    assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan }).budgetText, '入力条件を確認')
+  }
+  assert.match(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: '290' }).budgetText, /0円の余裕/)
+})

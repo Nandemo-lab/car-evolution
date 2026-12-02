@@ -11,7 +11,10 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
   const price = supplied(purchaseYen) ? Number(purchaseYen) : null
   const budget = supplied(purchaseBudgetMan) ? Number(purchaseBudgetMan) * 10000 : null
   const budgetText = purchaseBudgetMan === '' || purchaseBudgetMan == null ? '予算上限は未入力' :
-    !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ? '入力条件を確認' :
+    // The form asks for whole 万円; a fractional amount can appear in restored
+    // session data even though the input's step=1 prevents submitting it.
+    // Do not show an apparently valid budget result from that invalid input.
+    !Number.isSafeInteger(Number(purchaseBudgetMan)) || !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ? '入力条件を確認' :
     price == null ? priceMissing ? '購入総額を入力して予算との差を確認' : '入力条件を確認' :
     !Number.isSafeInteger(price) || price < 1 || price > 100000000 ? '入力条件を確認' :
       budget >= price ? `予算上限との差：${yen(budget - price)}の余裕` : `予算上限を${yen(price - budget)}超過`
