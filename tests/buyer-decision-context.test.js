@@ -37,6 +37,13 @@ test('published length and width remain useful when the grade height is unknown'
   assert.match(buyerDecisionContext(partial, { ...plan, limitHeight: 'bad' }).parkingText, /入力条件を確認/)
 })
 
+test('out-of-range catalog dimensions cannot be presented as verified clearance', () => {
+  assert.match(buyerDecisionContext({ ...grade, length: 0 }, plan).parkingText, /全長・全幅がそろっていません/)
+  const invalidHeight = buyerDecisionContext({ ...grade, height: 0 }, plan)
+  assert.match(invalidHeight.parkingText, /車高は未確認のため高さ判定を保留/)
+  assert.doesNotMatch(invalidHeight.parkingText, /高さ2000 mmの差|駐車可能/)
+})
+
 test('a side clearance alone cannot read as a parking pass when length or height exceeds the limit', () => {
   for (const values of [{ spaceLength: '4600' }, { limitHeight: '1800' }]) {
     const result = buyerDecisionContext(grade, { ...plan, sideMargin: '100', ...values })
@@ -57,4 +64,11 @@ test('an unknown purchase quote cannot become a zero-yen bargain against the ent
   }
   assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: false }).budgetText, '入力条件を確認')
   assert.match(buyerDecisionContext(grade, { ...plan, purchaseYen: 2600000 }).budgetText, /200,000円の余裕/)
+})
+
+test('budget is counted in whole 万円 consistently with the form step', () => {
+  for (const purchaseBudgetMan of ['280.5', 0.0001, '10000.0001']) {
+    assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan }).budgetText, '入力条件を確認')
+  }
+  assert.match(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: '290' }).budgetText, /0円の余裕/)
 })

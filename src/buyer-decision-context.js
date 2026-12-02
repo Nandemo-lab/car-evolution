@@ -1,4 +1,4 @@
-import { parkingClearance, parkingFootprintClearance } from './parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from './parking-clearance.js'
 
 const mm = value => `${value.toLocaleString('ja-JP')} mm`
 const yen = value => `${value.toLocaleString('ja-JP')}円`
@@ -11,7 +11,10 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
   const price = supplied(purchaseYen) ? Number(purchaseYen) : null
   const budget = supplied(purchaseBudgetMan) ? Number(purchaseBudgetMan) * 10000 : null
   const budgetText = purchaseBudgetMan === '' || purchaseBudgetMan == null ? '予算上限は未入力' :
-    !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ? '入力条件を確認' :
+    // The form asks for whole 万円; a fractional amount can appear in restored
+    // session data even though the input's step=1 prevents submitting it.
+    // Do not show an apparently valid budget result from that invalid input.
+    !Number.isSafeInteger(Number(purchaseBudgetMan)) || !Number.isSafeInteger(budget) || budget < 0 || budget > 100000000 ? '入力条件を確認' :
     price == null ? priceMissing ? '購入総額を入力して予算との差を確認' : '入力条件を確認' :
     !Number.isSafeInteger(price) || price < 1 || price > 100000000 ? '入力条件を確認' :
       budget >= price ? `予算上限との差：${yen(budget - price)}の余裕` : `予算上限を${yen(price - budget)}超過`
@@ -19,11 +22,11 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
   if (spaceLength === '' || spaceWidth === '' || spaceLength == null || spaceWidth == null) {
     return { budgetText, parkingText: '駐車枠の奥行き・幅を両方入力して確認' }
   }
-  if (!['length', 'width'].every(name => Number.isSafeInteger(spec?.[name]))) {
+  if (!hasVerifiedFootprint(spec)) {
     return { budgetText, parkingText: 'この年式・グレードの全長・全幅がそろっていません' }
   }
   try {
-    const heightKnown = Number.isSafeInteger(spec.height)
+    const heightKnown = Number.isSafeInteger(spec.height) && spec.height >= 1100 && spec.height <= 3500
     const values = { carLength: spec.length, carWidth: spec.width,
       spaceLength: Number(spaceLength), spaceWidth: Number(spaceWidth),
       limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) }
