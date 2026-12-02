@@ -42,7 +42,7 @@ test('CX-5 2012 fuel types and Nissan equipment weights retain their original co
     diesel4WD.weight, diesel4WD.fuelEconomy.kmPerL], [1460, 16, 1530, 18.6, 1620, 18])
   const modern = added['roox:1']
   assert.deepEqual(modern.map(spec => spec.weight), [970, 990, 1020, 1030, 1040])
-  assert.ok(modern.every(spec => spec.fuelEconomy === undefined))
+  assert.deepEqual(modern.map(spec => spec.fuelEconomy.kmPerL), [21, 19.3, 18.8, 18.8, 17.4])
   const old = added['roox:2']
   assert.deepEqual(old.map(spec => spec.fuelEconomy.kmPerL), [22.2, 18.6, 17.2])
   assert.equal(comparableFuelEconomy(modern[0], old[0]), null)

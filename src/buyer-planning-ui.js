@@ -52,7 +52,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       ${planningNumberInput('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
-    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。7年を追加する場合は全候補の7年後売却想定額も入力してください。返済期間は各保有期間と同じ36・60・84・120か月、元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
+    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。7年を追加する場合は全候補の7年後売却想定額も入力してください。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
@@ -76,6 +76,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
         <label>全期間固定と仮定する年利（%）<input name="annualRatePercent${i}" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="${costs.annualRatePercent ?? ''}" required></label>
+        <label>借入期間（か月・任意）<input name="loanMonths${i}" type="number" min="1" max="180" step="1" inputmode="numeric" value="${costs.loanMonths ?? ''}"></label>
         ${input('taxYen', '年間の税金（円）', costs.taxYen)}
         ${input('insuranceYen', '年間の保険（円）', costs.insuranceYen)}
         ${input('maintenanceYen', '年間の整備・車検（円）', costs.maintenanceYen)}
@@ -93,7 +94,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     result.textContent = ''
     const field = event.target
     if (!field.name) return
-    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
+    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|loanMonths|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
     const key = match ? candidates()[Number(match[2])]?.key : null
     if (field.value === '') {
       if (key) removePlanningValue(match[1], storage(), key)
@@ -129,6 +130,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         purchaseYen: form.elements[`purchaseYen${index}`].value,
         downPaymentYen: form.elements[`downPaymentYen${index}`].value,
         annualRatePercent: form.elements[`annualRatePercent${index}`].value,
+        loanMonths: form.elements[`loanMonths${index}`].value,
         taxYen: form.elements[`taxYen${index}`].value,
         insuranceYen: form.elements[`insuranceYen${index}`].value,
         maintenanceYen: form.elements[`maintenanceYen${index}`].value,
@@ -148,7 +150,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       for (const [index, row] of estimate.rows.entries()) {
         const tr = document.createElement('tr')
         const item = selected[index]
-        for (const text of [`${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${yen(period.totalYen)}円（うち借入利息${yen(period.loanInterestYen)}円）`)]) {
+        for (const text of [`${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${yen(period.totalYen)}円（借入利息${yen(period.loanInterestYen)}円${period.remainingLoanYen ? `・売却時残債${yen(period.remainingLoanYen)}円を精算` : ''}${period.saleCashGapYen ? `・売却額を全額充当しても${yen(period.saleCashGapYen)}円不足` : ''}）`)]) {
           const td = document.createElement('td'); td.textContent = text; tr.append(td)
         }
         body.append(tr)
@@ -168,7 +170,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         decision.append(paragraph)
       }
       result.append(decision)
-      const note = document.createElement('p'); note.textContent = '頭金＋返済総額＋保有年数分の燃料・税金・保険・整備費－その年数の売却想定額。借入元金と購入総額は重複して加算していません。将来の価格や実費を保証しません。'; result.append(note)
+      const note = document.createElement('p'); note.textContent = '頭金＋保有期間中の返済額＋売却時の残債精算＋保有年数分の燃料・税金・保険・整備費－その年数の売却想定額。不足額は総費用に含まれており、重ねて加算しません。借入元金と購入総額も重複して加算していません。将来の価格や実費を保証しません。'; result.append(note)
     } catch (error) { result.textContent = error instanceof Error ? error.message : '入力値を確認してください' }
   })
   section.querySelector('[data-clear-assumptions]').addEventListener('click', () => {

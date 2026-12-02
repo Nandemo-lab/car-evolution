@@ -1,6 +1,6 @@
 // Every monetary assumption is entered by the visitor. Catalog fuel figures
 // may be compared only when their official measurement cycles match.
-import { estimateAutoLoanYen } from './auto-loan-estimate.js'
+import { loanPositionAtMonth } from './auto-loan-estimate.js'
 const requiredMoney = (value, name) => {
   if (value === '' || value == null || !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 100000000) {
     throw new RangeError(`${name}は0～1億円の整数で入力してください`)
@@ -35,15 +35,23 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
     const maintenanceYen = requiredMoney(item.maintenanceYen, '年額の整備・車検')
     const fuelYen = Math.round(Number(distanceKm) / item.economy.kmPerL * Number(yenPerLitre))
     const annualYen = fuelYen + taxYen + insuranceYen + maintenanceYen
+    const fixedLoanMonths = item.loanMonths === '' || item.loanMonths == null ? null : Number(item.loanMonths)
+    if (fixedLoanMonths !== null && (!Number.isInteger(fixedLoanMonths) || fixedLoanMonths < 1 || fixedLoanMonths > 180)) {
+      throw new RangeError('借入期間は1〜180か月で入力してください')
+    }
     return { key: item.key, annualYen, fuelYen, years: years.map(year => {
       const resaleYen = requiredMoney(item.resaleYen?.[year], `${year}年後の売却想定額`)
       if (resaleYen > purchaseYen) throw new RangeError('売却想定額が購入総額を超えています。条件を確認してください')
-      const loan = purchaseYen === downPaymentYen ? { total: 0, interest: 0, regularPayment: 0, finalPayment: 0 }
-        : estimateAutoLoanYen({ principalYen: purchaseYen - downPaymentYen, annualRatePercent, months: year * 12 })
-      // Down payment + the whole loan repayment includes principal exactly once.
-      const financeTotalYen = downPaymentYen + loan.total
+      const loan = purchaseYen === downPaymentYen ? { paidYen: 0, balanceYen: 0, interestYen: 0, regularPayment: 0 }
+        : loanPositionAtMonth({ principalYen: purchaseYen - downPaymentYen, annualRatePercent,
+          months: fixedLoanMonths ?? year * 12, elapsedMonths: year * 12 })
+      // At sale, remaining principal is settled. The total includes only
+      // interest accrued up to that date, without charging future interest.
+      const financeTotalYen = downPaymentYen + loan.paidYen + loan.balanceYen
       return { year, totalYen: financeTotalYen + annualYen * year - resaleYen,
-        resaleYen, financeTotalYen, loanInterestYen: loan.interest, monthlyPaymentYen: loan.regularPayment }
+        resaleYen, financeTotalYen, remainingLoanYen: loan.balanceYen,
+        saleCashGapYen: Math.max(0, loan.balanceYen - resaleYen),
+        loanInterestYen: loan.interestYen, monthlyPaymentYen: loan.regularPayment }
     }) }
   }) }
 }

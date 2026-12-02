@@ -10,40 +10,42 @@ const limits = {
 }
 const gradeKey = /^[a-z0-9-]+:\d+:[a-z0-9-]+$/
 const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale7Yen', 'resale10Yen']
+const suppliedNumber = value => (typeof value === 'string' || typeof value === 'number') &&
+  String(value).trim() !== '' && Number.isFinite(Number(value))
 
 export function cleanPlanningState(source) {
   if (!source || typeof source !== 'object' || Array.isArray(source)) return {}
   const state = {}
   for (const [key, [min, max]] of Object.entries(limits)) {
     const value = source[key]
-    if (value === '' || value == null || typeof value === 'boolean') continue
+    if (!suppliedNumber(value)) continue
     const number = Number(value)
     if (Number.isFinite(number) && number >= min && number <= max) state[key] = number
   }
   const prices = source.purchaseByGrade
   if (prices && typeof prices === 'object' && !Array.isArray(prices)) {
-    const valid = Object.entries(prices).filter(([key, value]) => gradeKey.test(key) &&
+    const valid = Object.entries(prices).filter(([key, value]) => gradeKey.test(key) && suppliedNumber(value) &&
       Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 100000000).slice(0, 3)
     if (valid.length) state.purchaseByGrade = Object.fromEntries(valid.map(([key, value]) => [key, Number(value)]))
   }
   if (source.costByGrade && typeof source.costByGrade === 'object' && !Array.isArray(source.costByGrade)) {
     const costs = Object.entries(source.costByGrade).filter(([key]) => gradeKey.test(key)).slice(0, 3).map(([key, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [key, {}]
-      const accepted = Object.fromEntries(costFields.filter(field => value[field] !== '' && value[field] != null &&
+      const accepted = Object.fromEntries(costFields.filter(field => suppliedNumber(value[field]) &&
         Number.isInteger(Number(value[field])) && Number(value[field]) >= 0 && Number(value[field]) <= 100000000)
         .map(field => [field, Number(value[field])]))
       // Principal-only loans use 0.1万円 increments; a saved amount must fit
       // the same controls and never be silently rounded on restoration.
-      if (value.loanPrincipalYen !== '' && value.loanPrincipalYen != null &&
+      if (suppliedNumber(value.loanPrincipalYen) &&
           Number.isInteger(Number(value.loanPrincipalYen)) && Number(value.loanPrincipalYen) >= 1000 &&
           Number(value.loanPrincipalYen) <= 100000000 && Number(value.loanPrincipalYen) % 1000 === 0) {
         accepted.loanPrincipalYen = Number(value.loanPrincipalYen)
       }
-      if (value.loanMonths !== '' && value.loanMonths != null &&
+      if (suppliedNumber(value.loanMonths) &&
           Number.isInteger(Number(value.loanMonths)) && Number(value.loanMonths) >= 1 && Number(value.loanMonths) <= 180) {
         accepted.loanMonths = Number(value.loanMonths)
       }
-      if (value.annualRatePercent !== '' && value.annualRatePercent != null &&
+      if (suppliedNumber(value.annualRatePercent) &&
           Number.isFinite(Number(value.annualRatePercent)) && Number(value.annualRatePercent) >= 0 && Number(value.annualRatePercent) <= 30) {
         accepted.annualRatePercent = Number(value.annualRatePercent)
       }
@@ -78,9 +80,12 @@ function mergeRecentGrades(before, patch, nested = false) {
 
 export function updatePlanningState(patch, storage) {
   const before = readPlanningState(storage)
-  const next = cleanPlanningState({ ...before, ...patch,
-    purchaseByGrade: mergeRecentGrades(before.purchaseByGrade, patch.purchaseByGrade),
-    costByGrade: mergeRecentGrades(before.costByGrade, patch.costByGrade, true) })
+  // Validate before bounding the most recent three grades. An invalid fourth
+  // price must not evict a genuine quote and then disappear during cleaning.
+  const validPatch = cleanPlanningState(patch)
+  const next = cleanPlanningState({ ...before, ...validPatch,
+    purchaseByGrade: mergeRecentGrades(before.purchaseByGrade, validPatch.purchaseByGrade),
+    costByGrade: mergeRecentGrades(before.costByGrade, validPatch.costByGrade, true) })
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: next })); return true } catch { return false }
 }
 

@@ -99,6 +99,33 @@ test('session planning state accepts only bounded numeric assumptions and at mos
   assert.deepEqual(cleanPlanningState({ distanceKm: 0, spaceLength: 100000, purchaseBudgetMan: Infinity }), {})
 })
 
+test('empty or malformed saved quotes remain unknown instead of becoming zero yen', () => {
+  const [first, second, third] = rows.map(row => row.key)
+  assert.deepEqual(cleanPlanningState({ purchaseByGrade: { [first]: '', [second]: null, [third]: false },
+    costByGrade: { [first]: { downPaymentYen: false, taxYen: '', annualRatePercent: false, loanMonths: [] } } }), {})
+  assert.deepEqual(cleanPlanningState({ purchaseByGrade: { [first]: '0' }, costByGrade: { [first]: { taxYen: '0' } } }),
+    { purchaseByGrade: { [first]: 0 }, costByGrade: { [first]: { taxYen: 0 } } },
+    'a deliberately entered numeric zero remains available')
+  const store = storage()
+  store.setItem('carvista.buyer-planning.v1', JSON.stringify({ version: 1,
+    values: { purchaseByGrade: { [first]: null, [second]: 2500000 } } }))
+  assert.deepEqual(readPlanningState(store).purchaseByGrade, { [second]: 2500000 })
+})
+
+test('an invalid fourth quote cannot evict one of three valid estimates', () => {
+  const store = storage()
+  for (const [index, row] of rows.entries()) {
+    assert.ok(updatePlanningState({ purchaseByGrade: { [row.key]: 2000000 + index },
+      costByGrade: { [row.key]: { taxYen: 30000 + index } } }, store))
+  }
+  const before = readPlanningState(store)
+  assert.ok(updatePlanningState({ purchaseByGrade: { [replacement]: '' },
+    costByGrade: { [replacement]: { taxYen: null } } }, store))
+  assert.deepEqual(readPlanningState(store), before)
+  assert.ok(updatePlanningState({ purchaseByGrade: { [replacement]: 2500000 } }, store))
+  assert.equal(readPlanningState(store).purchaseByGrade[replacement], 2500000)
+})
+
 test('session state handoff merges parking and fuel inputs without an external request', () => {
   const store = storage()
   assert.equal(updatePlanningState({ spaceLength: 5200, spaceWidth: 2500 }, store), true)

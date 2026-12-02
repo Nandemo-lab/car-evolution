@@ -41,3 +41,23 @@ export function estimateAutoLoanYen({ principalYen, annualRatePercent, months })
   }
   return { regularPayment, finalPayment, total, interest: total - yen, months: count }
 }
+
+// Position when the car is sold before the entered loan has matured. The
+// outstanding principal is settled at sale, so neither unpaid principal nor
+// interest on payments that never happen is counted as a holding-period cost.
+export function loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths }) {
+  const estimate = estimateAutoLoanYen({ principalYen, annualRatePercent, months })
+  const elapsed = Number(elapsedMonths)
+  if (!Number.isInteger(elapsed) || elapsed < 0 || elapsed > 180) throw new RangeError('保有月数を確認してください')
+  const rate = Number(annualRatePercent) / 1200
+  let balanceYen = Number(principalYen)
+  let paidYen = 0
+  for (let month = 1; month <= Math.min(elapsed, estimate.months); month++) {
+    const interest = Math.round(balanceYen * rate)
+    const payment = month === estimate.months ? balanceYen + interest : Math.min(balanceYen + interest, estimate.regularPayment)
+    balanceYen += interest - payment
+    paidYen += payment
+  }
+  return { paidYen, balanceYen, interestYen: paidYen + balanceYen - Number(principalYen),
+    regularPayment: estimate.regularPayment }
+}

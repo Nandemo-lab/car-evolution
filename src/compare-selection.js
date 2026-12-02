@@ -66,6 +66,9 @@ import { phase29DaihatsuContrastSpecs } from './phase29-daihatsu-contrast-specs.
 import { phase29Rav4GradeContrastSpecs } from './phase29-rav4-grade-contrast-specs.js'
 import { phase30HondaMazdaContrastSpecs } from './phase30-honda-mazda-contrast-specs.js'
 import { phase30NissanRooxEquipmentSpecs } from './phase30-nissan-roox-equipment-specs.js'
+import { phase34VerifiedContrastSpecs } from './phase34-verified-contrast-specs.js'
+import { phase35NissanRoox2025Specs } from './phase35-nissan-roox-2025-specs.js'
+import { phase36SubaruForesterHeritageSpecs } from './phase36-subaru-forester-heritage-specs.js'
 import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
@@ -515,6 +518,9 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase29Rav4GradeContrastSpecs[key] ?? []),
     ...(phase30HondaMazdaContrastSpecs[key] ?? []),
     ...(phase30NissanRooxEquipmentSpecs[key] ?? []),
+    ...(phase34VerifiedContrastSpecs[key] ?? []),
+    ...(phase35NissanRoox2025Specs[key] ?? []),
+    ...(phase36SubaruForesterHeritageSpecs[key] ?? []),
     ...(phase31NissanDayzRoox2016Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),

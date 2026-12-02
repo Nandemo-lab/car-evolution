@@ -1,12 +1,15 @@
 import { compareReplacementCosts } from './replacement-cost.js'
 import { trackEvent } from './analytics.js'
+import { bindResultFreshness } from './calculation-freshness.js'
 
 // The quote amounts remain in the browser. Analytics receives only the guide ID.
 export function bindReplacementCost(guideId) {
   const form = document.getElementById('replacement-cost-form')
-  form?.addEventListener('submit', (event) => {
+  const result = document.getElementById('replacement-cost-result')
+  if (!form || !result) return
+  bindResultFreshness(form, result, '見積額が変わりました。再計算してください。')
+  form.addEventListener('submit', (event) => {
     event.preventDefault()
-    const result = document.getElementById('replacement-cost-result')
     const values = Object.fromEntries(new FormData(form).entries())
     try {
       const comparison = compareReplacementCosts(values)

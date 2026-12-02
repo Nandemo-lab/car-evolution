@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
-import { estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
+import { estimateAutoLoanYen, loanPositionAtMonth } from '../src/auto-loan-estimate.js'
 
 const car = (key, kmPerL, extra = {}) => ({ key, economy: { cycle: 'WLTC', kmPerL }, purchaseYen: 2500000,
   downPaymentYen: 2500000, annualRatePercent: 0,
@@ -53,6 +53,52 @@ test('financing adds interest once without counting the financed principal twice
   }
   assert.ok(result.rows[0].years[2].loanInterestYen > result.rows[0].years[0].loanInterestYen)
   assert.equal(result.rows[1].years[0].loanInterestYen, 0)
+})
+
+test('a fixed loan term counts only accrued interest and settles the outstanding balance at an early sale', () => {
+  const input = car('a', 20, { downPaymentYen: 500000, annualRatePercent: 2.5, loanMonths: 120 })
+  const result = compareOwnershipCosts({ candidates: [input, car('b', 10)], distanceKm: 10000, yenPerLitre: 170 })
+  const [three, five, ten] = result.rows[0].years
+  assert.ok(three.remainingLoanYen > five.remainingLoanYen)
+  assert.ok(five.remainingLoanYen > 0)
+  assert.equal(three.saleCashGapYen, Math.max(0, three.remainingLoanYen - input.resaleYen[3]))
+  assert.equal(ten.remainingLoanYen, 0)
+  assert.equal(ten.loanInterestYen, estimateAutoLoanYen({ principalYen: 2000000, annualRatePercent: 2.5, months: 120 }).interest)
+  for (const period of result.rows[0].years) {
+    assert.equal(period.financeTotalYen, input.purchaseYen + period.loanInterestYen)
+    assert.equal(period.totalYen, input.purchaseYen + period.loanInterestYen + 225000 * period.year - period.resaleYen)
+  }
+  assert.ok(three.loanInterestYen < ten.loanInterestYen)
+})
+
+test('a low resale quote exposes the extra cash needed to settle debt at sale', () => {
+  const input = car('a', 20, { downPaymentYen: 500000, annualRatePercent: 2.5, loanMonths: 120,
+    resaleYen: { 3: 100000, 5: 400000, 10: 200000 } })
+  const result = compareOwnershipCosts({ candidates: [input, car('b', 10)], distanceKm: 10000, yenPerLitre: 170 })
+  const [three, five, ten] = result.rows[0].years
+  assert.ok(three.saleCashGapYen > 0)
+  assert.equal(three.saleCashGapYen + three.resaleYen, three.remainingLoanYen)
+  assert.equal(five.saleCashGapYen, Math.max(0, five.remainingLoanYen - 400000))
+  assert.equal(ten.saleCashGapYen, 0)
+  assert.equal(result.rows[1].years[0].saleCashGapYen, 0, 'cash purchase has no loan shortfall')
+})
+
+test('a shorter entered loan ends before sale and does not accrue interest afterwards', () => {
+  const result = compareOwnershipCosts({ candidates: [car('a', 20, { downPaymentYen: 500000, annualRatePercent: 2.5, loanMonths: 24 }),
+    car('b', 10)], distanceKm: 10000, yenPerLitre: 170 })
+  assert.deepEqual(new Set(result.rows[0].years.map(period => period.loanInterestYen)),
+    new Set([estimateAutoLoanYen({ principalYen: 2000000, annualRatePercent: 2.5, months: 24 }).interest]))
+  assert.deepEqual(result.rows[0].years.map(period => period.remainingLoanYen), [0, 0, 0])
+  for (const bad of ['0', '181', '12.5', '-1']) assert.throws(() => compareOwnershipCosts({
+    candidates: [car('a', 20, { loanMonths: bad }), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }), /借入期間/)
+})
+
+test('loan payoff follows the same yen rounding as the loan estimate and never counts future interest', () => {
+  const full = estimateAutoLoanYen({ principalYen: 2000001, annualRatePercent: 3.1, months: 120 })
+  const halfway = loanPositionAtMonth({ principalYen: 2000001, annualRatePercent: 3.1, months: 120, elapsedMonths: 36 })
+  assert.equal(halfway.paidYen + halfway.balanceYen, 2000001 + halfway.interestYen)
+  assert.ok(halfway.interestYen < full.interest)
+  assert.equal(loanPositionAtMonth({ principalYen: 2000001, annualRatePercent: 3.1, months: 120, elapsedMonths: 120 }).paidYen, full.total)
 })
 
 test('missing head payment or interest rate is never inferred from purchase price', () => {
