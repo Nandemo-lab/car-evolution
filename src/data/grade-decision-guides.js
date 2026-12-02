@@ -10,6 +10,7 @@ import { phase20FourthBuyerGuides } from './phase20-fourth-buyer-guides.js'
 import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
+import { phase22BuyerGuides } from './phase22-buyer-guides.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -21,6 +22,7 @@ export const gradeDecisionGuides = [
   ...phase20FifthBuyerGuides,
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
+  ...phase22BuyerGuides,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

@@ -1158,8 +1158,10 @@ export function validateExactSpec(spec, generation, label) {
         // type so a valid URL for another grade cannot certify this record.
         const dai = {
           'GRADE__10036481/': ['move', '2006年10月', 'L', 'DBA-L175S', 'FF'],
+          'GRADE__10036496/': ['move', '2006年10月', 'L', 'DBA-L185S', '4WD'],
           'GRADE__10066862/': ['move', '2010年12月', 'L', 'DBA-LA100S', 'FF'],
           'GRADE__10066865/': ['move', '2010年12月', 'X', 'DBA-LA110S', '4WD'],
+          'GRADE__10066867/': ['move', '2010年12月', 'カスタムRS', 'CBA-LA100S', 'FF'],
           'GRADE__10139898/': ['move', '2021年9月', 'カスタムRS ハイパーリミテッドSAIII', '3BA-LA150S', 'FF'],
           'GRADE__10139883/': ['move', '2021年9月', 'L SAIII', '5BA-LA150S', 'FF'],
           'GRADE__10139880/': ['move', '2021年9月', 'Xターボ SAIII', '3BA-LA150S', 'FF'],

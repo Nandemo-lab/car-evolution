@@ -22,7 +22,7 @@ test('first ROOX and DAYZ ROOX have individual catalog comparisons without inven
     }
   }
   assert.deepEqual(phase21RooxHeritageSpecs['roox:2'].map(row => [row.drive, row.height, row.weight, row.fuelEconomy.kmPerL]),
-    [['FF', 1735, 920, 20.8], ['4WD', 1745, 970, 19.2]])
+    [['FF', 1735, 920, 20.8], ['4WD', 1745, 970, 19.2], ['FF', 1735, 960, 18.8]])
   assert.deepEqual(phase21RooxHeritageSpecs['roox:3'].map(row => [row.drive, row.height, row.weight, row.fuelEconomy.kmPerL]),
     [['FF', 1775, 920, 22.0], ['4WD', 1775, 970, 21.8]])
 })

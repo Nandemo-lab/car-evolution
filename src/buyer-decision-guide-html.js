@@ -1,5 +1,6 @@
 import { comparableFuelEconomy } from './compare-selection.js'
 import { phase21CostDecisionMatrices } from './data/phase21-cost-decision-matrices.js'
+import { phase22BuyerDecisionMatrices } from './data/phase22-buyer-decision-matrices.js'
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 const specKey = ([slug, generation, id]) => `${slug}:${generation}:${id}`
@@ -28,7 +29,7 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
     [`${commonEconomy.cycle}公表燃費`, `${left.fuelEconomy.kmPerL.toFixed(1)} km/L`, `${right.fuelEconomy.kmPerL.toFixed(1)} km/L`],
   ]
   if (rows.some(([, a, b]) => [a, b].some(value => /(?:undefined|null)/.test(String(value))))) throw new Error(`${guide.slug}: official fields missing`)
-  const matrix = phase21CostDecisionMatrices[guide.slug]
+  const matrix = phase21CostDecisionMatrices[guide.slug] || phase22BuyerDecisionMatrices[guide.slug]
   const decisionMatrix = matrix ? `<section data-phase21-cost-matrix="${esc(guide.slug)}"><h2>${esc(matrix.heading)}</h2><div class="table-scroll"><table><thead><tr><th scope="col">案</th><th scope="col">この仮定での計算</th><th scope="col">実際に確認する書類</th></tr></thead><tbody>${matrix.rows.map(([option, calculation, evidence]) => `<tr><th scope="row">${esc(option)}</th><td>${esc(calculation)}</td><td>${esc(evidence)}</td></tr>`).join('')}</tbody></table></div><p>表の金額・期間は購入判断の仮定でありメーカー公表値ではありません。上の公式諸元は対象仕様の識別に使い、査定・保証・保険・借入の実額は契約書で置き換えてください。</p></section>\n` : ''
   return `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>

@@ -22,9 +22,10 @@ test('Daihatsu 2006/2010 Move configurations compare without images or renumberi
     }
   }
   assert.deepEqual(phase21MoveLegacySpecs['move:2'].map(row => [row.code, row.weight, row.fuelEconomy.kmPerL]),
-    [['DBA-L175S', 810, 23.5]])
+    [['DBA-L175S', 810, 23.5], ['DBA-L185S', 870, 19.8]])
   assert.deepEqual(phase21MoveLegacySpecs['move:3'].map(row => [row.code, row.drive, row.weight, row.fuelEconomy.kmPerL]),
-    [['DBA-LA100S', 'FF', 810, 25.0], ['DBA-LA110S', '4WD', 860, 24.5]])
+    [['DBA-LA100S', 'FF', 810, 25.0], ['DBA-LA110S', '4WD', 860, 24.5],
+      ['CBA-LA100S', 'FF', 850, 22.0]])
 })
 
 test('published 6/7 comparison selection and saved candidate keys remain stable', () => {
