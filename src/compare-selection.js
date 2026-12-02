@@ -53,6 +53,9 @@ import { phase20NissanOptionSpecs } from './phase20-nissan-option-specs.js'
 import { phase20HondaNboxAccessibleSpecs } from './phase20-honda-nbox-accessible-specs.js'
 import { phase20HondaInsight2004Specs } from './phase20-honda-insight-2004-specs.js'
 import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-specs.js'
+import { phase21Rav4LegacySpecs } from './phase21-rav4-legacy-specs.js'
+import { phase21MoveLegacySpecs } from './phase21-move-legacy-specs.js'
+import { phase21RooxHeritageSpecs } from './phase21-roox-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -486,6 +489,9 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase20HondaNboxAccessibleSpecs[key] ?? []),
     ...(phase20HondaInsight2004Specs[key] ?? []),
     ...(phase20MazdaCx5KeLaunchSpecs[key] ?? []),
+    ...(phase21Rav4LegacySpecs[key] ?? []),
+    ...(phase21MoveLegacySpecs[key] ?? []),
+    ...(phase21RooxHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

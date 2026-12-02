@@ -1,4 +1,5 @@
 import { comparableFuelEconomy } from './compare-selection.js'
+import { phase21CostDecisionMatrices } from './data/phase21-cost-decision-matrices.js'
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 const specKey = ([slug, generation, id]) => `${slug}:${generation}:${id}`
@@ -27,6 +28,8 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
     [`${commonEconomy.cycle}公表燃費`, `${left.fuelEconomy.kmPerL.toFixed(1)} km/L`, `${right.fuelEconomy.kmPerL.toFixed(1)} km/L`],
   ]
   if (rows.some(([, a, b]) => [a, b].some(value => /(?:undefined|null)/.test(String(value))))) throw new Error(`${guide.slug}: official fields missing`)
+  const matrix = phase21CostDecisionMatrices[guide.slug]
+  const decisionMatrix = matrix ? `<section data-phase21-cost-matrix="${esc(guide.slug)}"><h2>${esc(matrix.heading)}</h2><div class="table-scroll"><table><thead><tr><th scope="col">案</th><th scope="col">この仮定での計算</th><th scope="col">実際に確認する書類</th></tr></thead><tbody>${matrix.rows.map(([option, calculation, evidence]) => `<tr><th scope="row">${esc(option)}</th><td>${esc(calculation)}</td><td>${esc(evidence)}</td></tr>`).join('')}</tbody></table></div><p>表の金額・期間は購入判断の仮定でありメーカー公表値ではありません。上の公式諸元は対象仕様の識別に使い、査定・保証・保険・借入の実額は契約書で置き換えてください。</p></section>\n` : ''
   return `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${esc(guide.slug)}"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a> <a href="/choose-two-vehicles.html">車種・世代を比較</a></nav>
@@ -39,7 +42,7 @@ ${rows.map(([label, a, b]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(a
 <section><h2>${esc(guide.scenarioTitle)}</h2><p>${esc(guide.scenario)}</p></section>
 <section><h2>${esc(guide.checkTitle)}</h2><p>${esc(guide.check)}</p></section>
 <section><h2>見積りを自分の条件へ置き換える例</h2><p>${esc(guide.worked)}</p><p>ここで示す購入額、税・保険、金利、売却額はメーカー公表値ではありません。実際の見積書と契約条件に置き換え、候補の装備と現車状態を確認してください。</p></section>
-<section><h2>同じ仕様を選んで3・5・10年を試算</h2><p>${esc(guide.decision)}</p><div class="guide-actions"><a href="${esc(comparison)}">この2仕様の総費用を比較</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(specKey(guide.left))}">見積差額とローン返済</a><a href="/parking-clearance.html?spec=${encodeURIComponent(specKey(guide.left))}">駐車枠との差</a><a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(specKey(guide.left))}">現車チェック</a></div><p>価格、税金、保険、整備、頭金、固定年利、売却額はメーカー諸元ではありません。利用者の見積値を全候補・各期間に入力します。未入力額は0円と推定せず、計算結果を表示しません。購入総額は借入元金と重複計上しません。ローンは保有期間と同じ36・60・120か月、全期間固定金利・元利均等の仮定です。手数料、駐車場代、電気代、将来の実燃費は含みません。</p></section>
+${decisionMatrix}<section><h2>同じ仕様を選んで3・5・10年を試算</h2><p>${esc(guide.decision)}</p><div class="guide-actions"><a href="${esc(comparison)}">この2仕様の総費用を比較</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(specKey(guide.left))}">見積差額とローン返済</a><a href="/parking-clearance.html?spec=${encodeURIComponent(specKey(guide.left))}">駐車枠との差</a><a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(specKey(guide.left))}">現車チェック</a></div><p>価格、税金、保険、整備、頭金、固定年利、売却額はメーカー諸元ではありません。利用者の見積値を全候補・各期間に入力します。未入力額は0円と推定せず、計算結果を表示しません。購入総額は借入元金と重複計上しません。ローンは保有期間と同じ36・60・120か月、全期間固定金利・元利均等の仮定です。手数料、駐車場代、電気代、将来の実燃費は含みません。</p></section>
 <section><h2>関連する判断と公式資料</h2><p><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a> ／ ${generationLinks}</p><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のメーカー個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のメーカー個別諸元</a></li></ul><p>掲載した方法は購入判断のための編集上の提案です。実際の見積額、契約条件、売却額や運用費を保証しません。</p></section>
 <footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
