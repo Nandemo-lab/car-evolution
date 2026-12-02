@@ -16,7 +16,7 @@ export function bindReplacementCost(guideId) {
       const smaller = comparison.separateSaleDifference < comparison.tradeInDifference ? '別売却' : '下取り'
       const describe = value => value < 0 ? `売却手取りが購入額を${Math.abs(value)}万円上回る計算` : `実質負担${value}万円`
       const answer = comparison.saving === 0 ? '計算上の負担は同じです' : `${comparison.saving}万円の差で${smaller}の負担が小さくなります`
-      result.textContent = `下取りなら${describe(comparison.tradeInDifference)}、別に売るなら${describe(comparison.separateSaleDifference)}。${answer}。残債精算と入金・引き渡し条件も比べてください。`
+      result.textContent = `下取りなら${describe(comparison.tradeInDifference)}、別に売るなら${describe(comparison.separateSaleDifference)}。${answer}。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に${comparison.separatePurchaseBeforeSaleMan}万円を支払います。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。`
       trackEvent('replacement_cost_compare', { guide_id: guideId })
     } catch {
       result.textContent = '見積書と売却見積もりの4つの金額を、0万円以上で入力してください。'

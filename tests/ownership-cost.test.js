@@ -43,6 +43,10 @@ test('never ranks vehicles from incompatible fuel test cycles or unknown catalog
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { economy: null })], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'プラグインハイブリッド' })], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'PHV' })], distanceKm: 10000, yenPerLitre: 170 }))
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'SH-VPTS SKYACTIV-D（軽油）' })], distanceKm: 10000, yenPerLitre: 170 }), /ディーゼル車/)
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'FA20 直噴ターボガソリン（無鉛プレミアム）' })], distanceKm: 10000, yenPerLitre: 170 }), /プレミアムガソリン指定/)
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: '1.6L 直噴ターボ' })], distanceKm: 10000, yenPerLitre: 170 }), /燃料種が明示されていません/)
+  assert.doesNotThrow(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: 'SPORT HYBRID i-MMD' })], distanceKm: 10000, yenPerLitre: 170 }))
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('b', 10, { powertrain: undefined })], distanceKm: 10000, yenPerLitre: 170 }), /動力方式未確認/)
 })
 
@@ -104,10 +108,21 @@ test('loan payoff follows the same yen rounding as the loan estimate and never c
 })
 
 test('missing head payment or interest rate is never inferred from purchase price', () => {
-  for (const broken of [{ downPaymentYen: '' }, { annualRatePercent: '' }, { downPaymentYen: 2500001 }]) {
+  for (const broken of [{ downPaymentYen: '' }, { downPaymentYen: 2500001 }]) {
     assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, broken), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }))
   }
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, { downPaymentYen: 500000, annualRatePercent: '' }), car('b', 10)], distanceKm: 10000, yenPerLitre: 170 }), /固定年利/)
   assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20), car('a', 20)], distanceKm: 10000, yenPerLitre: 170 }))
+})
+
+test('cash purchases need no invented interest rate, while explicit invalid rates still fail', () => {
+  const cash = car('a', 20, { annualRatePercent: '' })
+  const financed = car('b', 10, { downPaymentYen: 500000, annualRatePercent: 2.5 })
+  const result = compareOwnershipCosts({ candidates: [cash, financed], distanceKm: 10000, yenPerLitre: 170 })
+  assert.deepEqual(result.rows[0].years.map(period => period.loanInterestYen), [0, 0, 0])
+  assert.deepEqual(result.rows[0].years.map(period => period.loanMonths), [0, 0, 0])
+  assert.ok(result.rows[1].years[0].loanInterestYen > 0)
+  assert.throws(() => compareOwnershipCosts({ candidates: [car('a', 20, { annualRatePercent: 31 }), financed], distanceKm: 10000, yenPerLitre: 170 }), /固定年利/)
 })
 
 test('parking cost enters each ownership period only when explicitly enabled for every candidate', () => {

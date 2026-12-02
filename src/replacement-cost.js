@@ -14,5 +14,9 @@ export function compareReplacementCosts({ purchaseWithTrade, purchaseWithoutTrad
     tradeInDifference,
     separateSaleDifference,
     saving: Math.abs((withTrade - trade) - (withoutTrade - sale)) / 10,
+    // If the separate sale settles only after a cash purchase, its proceeds
+    // cannot fund the purchase-day payment. This is a timing scenario, not
+    // an extra expense to add to the net difference above.
+    separatePurchaseBeforeSaleMan: withoutTrade / 10,
   }
 }

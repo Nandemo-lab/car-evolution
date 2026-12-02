@@ -16,11 +16,25 @@ test('budget and parking use the same specified grade and never certify actual a
 })
 
 test('unknown dimensions, missing conditions and exceeding a limit remain explicit', () => {
-  assert.match(buyerDecisionContext({ ...grade, height: undefined }, plan).parkingText, /外寸がそろっていません/)
+  assert.match(buyerDecisionContext({ ...grade, width: undefined }, plan).parkingText, /全長・全幅がそろっていません/)
   assert.match(buyerDecisionContext(grade, { ...plan, spaceWidth: '' }).parkingText, /両方入力/)
   assert.match(buyerDecisionContext(grade, { ...plan, spaceWidth: '1650', limitHeight: '' }).parkingText, /幅80 mm超過、高さ制限は未入力/)
   assert.match(buyerDecisionContext(grade, { ...plan, spaceLength: 'bad' }).parkingText, /入力条件を確認/)
   assert.equal(buyerDecisionContext(grade, { ...plan, purchaseBudgetMan: '' }).budgetText, '予算上限は未入力')
+})
+
+test('published length and width remain useful when the grade height is unknown', () => {
+  const partial = { ...grade, height: undefined }
+  const result = buyerDecisionContext(partial, plan)
+  assert.match(result.parkingText, /奥行き305 mmの差、幅270 mmの差/)
+  assert.match(result.parkingText, /車高は未確認のため高さ判定を保留/)
+  assert.match(result.parkingText, /片側余白が不足/)
+  assert.doesNotMatch(result.parkingText, /高さ105 mmの差|駐車可能/)
+  assert.match(buyerDecisionContext(partial, { ...plan, spaceLength: '4600', sideMargin: '100' }).parkingText,
+    /奥行き95 mm超過.*全長・全幅が入力した駐車枠を超過/)
+  assert.match(buyerDecisionContext(partial, { ...plan, limitHeight: '', sideMargin: '100' }).parkingText,
+    /高さ判定を保留.*片側余白を満たす計算/)
+  assert.match(buyerDecisionContext(partial, { ...plan, limitHeight: 'bad' }).parkingText, /入力条件を確認/)
 })
 
 test('a side clearance alone cannot read as a parking pass when length or height exceeds the limit', () => {

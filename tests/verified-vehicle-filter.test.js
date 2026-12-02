@@ -5,6 +5,7 @@ import sienta from '../src/cars/sienta.js'
 import noah from '../src/cars/noah.js'
 import crv from '../src/cars/cr-v.js'
 import superOne from '../src/cars/super-one.js'
+import cx5 from '../src/cars/cx-5.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
@@ -93,6 +94,8 @@ test('powertrain filter separates pure gasoline, series hybrid, plug-in and batt
   assert.equal(powertrainCategory('1.2L ガソリン'), 'ガソリン')
   assert.equal(powertrainCategory('発電用ガソリンエンジン＋e-POWER'), 'ハイブリッド')
   assert.equal(powertrainCategory('1.2L シリーズ式ハイブリッド'), 'ハイブリッド')
+  assert.equal(powertrainCategory('2.0L SPORT HYBRID i-MMD'), 'ハイブリッド')
+  assert.equal(powertrainCategory('1.6L 直噴ターボ'), null)
   assert.equal(powertrainCategory('2.0L プラグインハイブリッド'), 'プラグインハイブリッド')
   assert.equal(powertrainCategory('MCF7 電気モーター（BEV）'), '電気自動車')
   assert.equal(powertrainCategory('1.8L 直噴ターボ'), null)
@@ -112,6 +115,15 @@ test('model questions distinguish source-backed grade fields from unknown fields
   assert.ok(questions.some(question => question.includes('E-Four')))
   assert.deepEqual(checkedVehicleQuestions({ grade: 'unknown' }), [])
   assert.ok(!questions.some(question => question.includes('故障')))
+})
+
+test('official CX-5 powertrains marked light oil are diesel in the verified filter', () => {
+  const mazda = verifiedVehicleRows([{ ...cx5, slug: 'cx-5' }])
+  const lightOil = mazda.filter(row => row.spec.powertrain?.includes('軽油'))
+  assert.ok(lightOil.length >= 5)
+  assert.ok(lightOil.every(row => powertrainCategory(row.spec.powertrain) === 'ディーゼル'))
+  assert.ok(lightOil.every(row => filterVerifiedVehicles([row], { powertrain: 'ガソリン' }).length === 0))
+  assert.equal(filterVerifiedVehicles(lightOil, { powertrain: 'ディーゼル' }).length, lightOil.length)
 })
 
 test('a search link only preselects an existing generation with a canonical index', () => {

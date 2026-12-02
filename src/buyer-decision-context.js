@@ -1,4 +1,4 @@
-import { parkingClearance } from './parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance } from './parking-clearance.js'
 
 const mm = value => `${value.toLocaleString('ja-JP')} mm`
 const yen = value => `${value.toLocaleString('ja-JP')}円`
@@ -19,16 +19,25 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
   if (spaceLength === '' || spaceWidth === '' || spaceLength == null || spaceWidth == null) {
     return { budgetText, parkingText: '駐車枠の奥行き・幅を両方入力して確認' }
   }
-  if (!['length', 'width', 'height'].every(name => Number.isSafeInteger(spec?.[name]))) {
-    return { budgetText, parkingText: 'この年式・グレードの外寸がそろっていません' }
+  if (!['length', 'width'].every(name => Number.isSafeInteger(spec?.[name]))) {
+    return { budgetText, parkingText: 'この年式・グレードの全長・全幅がそろっていません' }
   }
   try {
-    const clearance = parkingClearance({ carLength: spec.length, carWidth: spec.width, carHeight: spec.height,
+    const heightKnown = Number.isSafeInteger(spec.height)
+    const values = { carLength: spec.length, carWidth: spec.width,
       spaceLength: Number(spaceLength), spaceWidth: Number(spaceWidth),
-      limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) })
+      limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) }
+    const clearance = heightKnown ? parkingClearance({ ...values, carHeight: spec.height }) : parkingFootprintClearance(values)
     const signed = value => value < 0 ? `${mm(-value)}超過` : `${mm(value)}の差`
     const dimensions = `奥行き${signed(clearance.lengthLeft)}、幅${signed(clearance.widthLeft)}`
-    const height = clearance.heightLeft === null ? '高さ制限は未入力' : `高さ${signed(clearance.heightLeft)}`
+    const height = !heightKnown ? 'この仕様の車高は未確認のため高さ判定を保留' :
+      clearance.heightLeft === null ? '高さ制限は未入力' : `高さ${signed(clearance.heightLeft)}`
+    if (!heightKnown) {
+      const footprint = clearance.exceedsFootprint ? '全長・全幅が入力した駐車枠を超過'
+        : clearance.meetsEnteredSideMarginIfCentered ? '全長・全幅は枠内で、中央置きの片側余白を満たす計算'
+          : '全長・全幅は枠内ですが、中央置きの片側余白が不足'
+      return { budgetText, parkingText: `${dimensions}、${height}。${footprint}。実際の駐車・乗降は別途確認` }
+    }
     const margin = clearance.exceedsAnyLimit ? '車両外寸が入力した駐車枠または高さ制限を超過'
       : clearance.meetsEnteredSideMarginIfCentered ? '中央置きの片側余白を満たす計算' : '中央置きの片側余白が不足'
     return { budgetText, parkingText: `${dimensions}、${height}。${margin}。実際の駐車・乗降は別途確認` }

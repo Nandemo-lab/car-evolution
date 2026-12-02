@@ -2,13 +2,17 @@ import { compareOwnershipCosts } from './ownership-cost.js'
 import { fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { buyerDecisionContext } from './buyer-decision-context.js'
-import { ownershipPaymentSummary } from './ownership-payment-summary.js'
+import { ownershipPaymentSummary, ownershipMonthlyAllowance } from './ownership-payment-summary.js'
 
 const yen = value => value.toLocaleString('ja-JP')
 const storage = () => { try { return sessionStorage } catch { return null } }
 const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
 export const planningNumberInput = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="${name === 'yenPerLitre' ? 'decimal' : 'numeric'}" min="${min}" max="${max}" step="${name === 'yenPerLitre' ? '0.1' : '1'}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+
+export function loanRateRequired(purchaseYen, downPaymentYen) {
+  return purchaseYen === '' || downPaymentYen === '' || Number(purchaseYen) !== Number(downPaymentYen)
+}
 
 // The nearby fuel calculator listens to input events from this section.
 // Clearing only DOM values leaves its copied assumptions and result stale.
@@ -53,7 +57,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       ${planningNumberInput('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
-    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。年間駐車場代は任意ですが、計算に加える場合は全候補分を入力してください。空欄なら計算対象外です。7年を追加する場合は全候補の7年後売却想定額も入力してください。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
+    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、借入がある候補の固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。全額を頭金で支払う現金購入なら年利は空欄で計算できます。年間駐車場代は任意ですが、計算に加える場合は全候補分を入力してください。空欄なら計算対象外です。7年を追加する場合は全候補の7年後売却想定額も入力してください。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
@@ -88,6 +92,10 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         ${input('resale10Yen', '10年後の売却想定額（円）', costs.resale10Yen)}
       </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
+    selected.forEach((_, index) => {
+      const rate = form.elements[`annualRatePercent${index}`]
+      if (rate) rate.required = loanRateRequired(form.elements[`purchaseYen${index}`].value, form.elements[`downPaymentYen${index}`].value)
+    })
     form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)
     result.textContent = eligibility || ''
   }
@@ -96,6 +104,9 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     result.textContent = ''
     const field = event.target
     if (!field.name) return
+    const paymentInput = field.name.match(/^(purchaseYen|downPaymentYen)([0-2])$/)
+    if (paymentInput) form.elements[`annualRatePercent${paymentInput[2]}`].required =
+      loanRateRequired(form.elements[`purchaseYen${paymentInput[2]}`].value, form.elements[`downPaymentYen${paymentInput[2]}`].value)
     const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|loanMonths|taxYen|insuranceYen|maintenanceYen|parkingYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
     const key = match ? candidates()[Number(match[2])]?.key : null
     if (field.value === '') {
@@ -168,9 +179,12 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         const paragraph = document.createElement('p')
         paragraph.textContent = `${selected[index].car.vehicleName} ${selected[index].spec.grade}の返済：${ownershipPaymentSummary(row.years, assumptions[index].loanMonths)}`
         result.append(paragraph)
+        const allowance = document.createElement('p')
+        allowance.textContent = `${selected[index].car.vehicleName} ${selected[index].spec.grade}の月々の備え：${ownershipMonthlyAllowance(row, assumptions[index].loanMonths)}`
+        result.append(allowance)
       }
       const paymentNote = document.createElement('p')
-      paymentNote.textContent = '上の月額はローン返済中の目安です。燃料・税金・保険・整備費・駐車場代の月割り、頭金、売却時の入出金は含みません。'
+      paymentNote.textContent = '月々の備えは年額費用を12か月に均した家計上の目安です。税金・保険・整備・駐車場代の実際の支払月は異なります。頭金、売却時の残債精算・売却代金、返済の最終回差額は含みません。'
       result.append(paymentNote)
       const decision = document.createElement('section')
       const title = document.createElement('h4'); title.textContent = '同じ候補の予算・駐車寸法も確認'; decision.append(title)

@@ -1,6 +1,7 @@
 // Every monetary assumption is entered by the visitor. Catalog fuel figures
 // may be compared only when their official measurement cycles match.
 import { loanPositionAtMonth } from './auto-loan-estimate.js'
+import { hasConfirmedPricedFuel, mixedPremiumFuel } from './vehicle-running-cost.js'
 const requiredMoney = (value, name) => {
   if (value === '' || value == null || !Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 100000000) {
     throw new RangeError(`${name}は0～1億円の整数で入力してください`)
@@ -18,18 +19,26 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
   }
   const cycle = candidates[0].economy?.cycle
   if (!['WLTC', 'JC08'].includes(cycle) || candidates.some(item => item.economy?.cycle !== cycle ||
-      /プラグイン|PHEV|PHV|ディーゼル|電気自動車|BEV/i.test(item.powertrain || '') ||
+      /プラグイン|plug[\s-]*in|PHEV|PHV|ディーゼル|軽油|電気自動車|BEV/i.test(item.powertrain || '') ||
       typeof item.powertrain !== 'string' || !item.powertrain.trim() ||
       !Number.isFinite(item.economy.kmPerL) || item.economy.kmPerL < 1 || item.economy.kmPerL > 100)) {
     throw new RangeError('同一測定方式の公式燃費と燃料種を確認できる候補が必要です。プラグイン車・ディーゼル車・電気自動車、動力方式未確認は対象外です')
   }
+  if (candidates.some(item => !hasConfirmedPricedFuel(item.powertrain))) {
+    throw new RangeError('対象仕様の燃料種が明示されていません。エンジン型式や排気量から燃料単価を推測しません')
+  }
+  if (mixedPremiumFuel(candidates)) {
+    throw new RangeError('プレミアムガソリン指定と他の燃料指定が混在します。共通の燃料単価では費用を比較できません')
+  }
   return { cycle, rows: candidates.map(item => {
     const purchaseYen = requiredMoney(item.purchaseYen, '購入総額')
     const downPaymentYen = requiredMoney(item.downPaymentYen, '頭金・売却充当額')
-    const annualRatePercent = Number(item.annualRatePercent)
-    if (purchaseYen < 1 || downPaymentYen > purchaseYen || item.annualRatePercent === '' || item.annualRatePercent == null ||
+    const cashPurchase = purchaseYen === downPaymentYen
+    const missingRate = item.annualRatePercent === '' || item.annualRatePercent == null
+    const annualRatePercent = missingRate && cashPurchase ? 0 : Number(item.annualRatePercent)
+    if (purchaseYen < 1 || downPaymentYen > purchaseYen || (!cashPurchase && missingRate) ||
         !Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 30) {
-      throw new RangeError('購入総額、頭金・売却充当額、固定年利を全候補で入力してください')
+      throw new RangeError('購入総額、頭金・売却充当額、借入がある候補の固定年利を入力してください')
     }
     const taxYen = requiredMoney(item.taxYen, '年額の税金')
     const insuranceYen = requiredMoney(item.insuranceYen, '年額の保険')
@@ -45,7 +54,7 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
       years: years.map(year => {
       const resaleYen = requiredMoney(item.resaleYen?.[year], `${year}年後の売却想定額`)
       if (resaleYen > purchaseYen) throw new RangeError('売却想定額が購入総額を超えています。条件を確認してください')
-      const loan = purchaseYen === downPaymentYen ? { paidYen: 0, balanceYen: 0, interestYen: 0, regularPayment: 0 }
+      const loan = cashPurchase ? { paidYen: 0, balanceYen: 0, interestYen: 0, regularPayment: 0 }
         : loanPositionAtMonth({ principalYen: purchaseYen - downPaymentYen, annualRatePercent,
           months: fixedLoanMonths ?? year * 12, elapsedMonths: year * 12 })
       // At sale, remaining principal is settled. The total includes only
@@ -55,7 +64,7 @@ export function compareOwnershipCosts({ candidates, distanceKm, yenPerLitre, inc
         resaleYen, financeTotalYen, remainingLoanYen: loan.balanceYen,
         saleCashGapYen: Math.max(0, loan.balanceYen - resaleYen),
         loanInterestYen: loan.interestYen, monthlyPaymentYen: loan.regularPayment,
-        loanMonths: purchaseYen === downPaymentYen ? 0 : fixedLoanMonths ?? year * 12 }
+        loanMonths: cashPurchase ? 0 : fixedLoanMonths ?? year * 12 }
     }) }
   }) }
 }

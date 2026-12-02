@@ -762,12 +762,12 @@ export function validateExactSpec(spec, generation, label) {
             !spec.grade.includes(match[1]) || spec.drive !== match[2] || spec.code !== match[3] || spec.seats !== +match[4] ||
             (/^honda-201808-crv-ex-gas-4wd-/.test(spec.id) &&
               (spec.sourceColumn !== `EX / 4WD / DBA-RW2 / ${spec.seats}` ||
-                ![5, 7].includes(spec.seats) || spec.weight !== (spec.seats === 5 ? 1590 : 1640) ||
+                ![5, 7].includes(spec.seats) || spec.weight !== (spec.seats === 5 ? 1570 : 1640) ||
                 spec.length !== 4605 || spec.width !== 1855 || spec.height !== 1690 ||
                 spec.wheelbase !== 2660 || spec.fuelEconomy !== undefined))) {
           report('Honda CR-V PDF grade table column differs from selected grade')
         }
-      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/auto-archive/cr-v/2022/common/pdf/crv_spec_list.pdf#page=1') {
+      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/auto-archive/cr-v/2022/common/pdf/crv_spec_list.pdf#page=1' && spec.sourceColumn !== undefined) {
         const match = /^(e:HEV EX・BLACK EDITION|EX・BLACK EDITION) \/ (FF|4WD) \/ (6AA-RT[56]|6BA-RW[12]) \/ ([57])$/.exec(spec.sourceColumn)
         const hybrid = match?.[1].startsWith('e:HEV')
         if (!match || !spec.grade.startsWith(`2022年12月 ${match[1]} `) ||

@@ -5,13 +5,14 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
 import { bindResultFreshness, syncCalculatedInput } from './calculation-freshness.js'
 import { candidateFuelNote } from './candidate-fuel-note.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
+import { hasVerifiedFootprint } from './parking-clearance.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -347,7 +348,7 @@ if (form) {
       : '両車とも同じ測定モードで確認できた数値がそろっていません'
     const parkingLinks = selectedGradeKeys.map((key, index) => {
       const selected = verifiedRows.find(item => item.key === key)
-      if (!selected || !['length', 'width', 'height'].every(name => Number.isInteger(selected.spec[name]))) return ''
+      if (!selected || !hasVerifiedFootprint(selected.spec)) return ''
       return `<a href="/parking-clearance.html?spec=${encodeURIComponent(key)}">${index === 0 ? '左' : '右'}の対象仕様で駐車寸法差を確かめる</a>`
     }).filter(Boolean).join(' ／ ') || '<a href="/parking-clearance.html">年式・グレードの寸法を確認して駐車枠と比べる</a>'
     const estimateLinks = selectedGradeKeys.map((key, index) => verifiedRows.some(item => item.key === key)

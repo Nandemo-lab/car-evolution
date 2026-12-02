@@ -169,6 +169,11 @@ try {
         const route = new URL(page.url())
         const routeExact = route.searchParams.get('leftCar') === 'noah' &&
           route.searchParams.get('leftGeneration') === '2' && route.searchParams.get('vehicleQuery') === 'NOAH 80系'
+        if (await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').count() === 0) {
+          return { passed: false, route: page.url(), routeExact, errors: [...errors],
+            formCount: await page.locator('#custom-compare').count(),
+            scriptCount: await page.locator('script[src]').count() }
+        }
         const query = await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').inputValue()
         const generationPrefilled = await page.locator('[name="leftCar"]').inputValue() === 'noah' &&
           await page.locator('[name="leftGeneration"]').inputValue() === '2'

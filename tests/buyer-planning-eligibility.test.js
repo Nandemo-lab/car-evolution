@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planningEligibility, planningNumberInput, clearPlanningInputs } from '../src/buyer-planning-ui.js'
+import { planningEligibility, planningNumberInput, clearPlanningInputs, loanRateRequired } from '../src/buyer-planning-ui.js'
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
@@ -49,6 +49,13 @@ test('a decimal fuel price survives the pair comparison handoff to the ownership
     taxYen: 30000, insuranceYen: 60000, maintenanceYen: 50000, resaleYen: { 3: 1200000, 5: 800000, 10: 200000 } })
   const ownership = compareOwnershipCosts({ candidates: [candidate('a'), candidate('b')], ...saved })
   assert.equal(ownership.rows[0].fuelYen, pair.leftAnnualYen)
+})
+
+test('the rate field is optional only after a full cash payment is entered', () => {
+  assert.equal(loanRateRequired('2500000', '2500000'), false)
+  for (const [price, down] of [['2500000', ''], ['', ''], ['2500000', '500000'], ['2500000', '2499999']]) {
+    assert.equal(loanRateRequired(price, down), true)
+  }
 })
 
 test('clearing buyer assumptions announces every changed field to the linked fuel calculator', () => {

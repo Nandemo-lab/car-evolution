@@ -17,11 +17,11 @@ export function verifiedVehicleRows(cars) {
 // hybrids also contain a gasoline engine, while a BEV has no fuel economy.
 export function powertrainCategory(value) {
   const text = String(value || '')
-  if (/プラグインハイブリッド|PHEV|PHV/i.test(text)) return 'プラグインハイブリッド'
+  if (/プラグインハイブリッド|plug[\s-]*in|PHEV|PHV/i.test(text)) return 'プラグインハイブリッド'
   if (/BEV|電気自動車/.test(text)) return '電気自動車'
-  if (/ハイブリッド|e:HEV|e-POWER|e-BOXER|ガソリン.*モーター/i.test(text)) return 'ハイブリッド'
-  if (/ディーゼル/.test(text)) return 'ディーゼル'
-  if (/ガソリン/.test(text)) return 'ガソリン'
+  if (/ハイブリッド|HYBRID|e:HEV|e-POWER|e-BOXER|ガソリン.*モーター/i.test(text)) return 'ハイブリッド'
+  if (/ディーゼル|軽油/.test(text)) return 'ディーゼル'
+  if (/ガソリン|レギュラー|ハイオク|無鉛プレミアム/.test(text)) return 'ガソリン'
   return null
 }
 

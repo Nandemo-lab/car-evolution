@@ -489,7 +489,7 @@ export const phase11CatalogSpecs = {
       id: 'honda-201808-crv-ex-gas-ff-seven',
       grade: '2018年8月 EX 1.5L ガソリン・FF・7人乗り',
       code: 'DBA-RW1', length: 4605, width: 1855, height: 1680,
-      wheelbase: 2660, seats: 7, drive: 'FF',
+      wheelbase: 2660, seats: 7, weight: 1590, drive: 'FF',
       powertrain: 'L15B 1.5L ガソリンターボ・CVT',
       fuelEconomy: { cycle: 'JC08', kmPerL: 15.4 },
       source: 'https://www.honda.co.jp/factbook/auto/CR-V/201808/P33.pdf#page=1',
