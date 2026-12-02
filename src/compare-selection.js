@@ -56,6 +56,44 @@ import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-spec
 import { phase21Rav4LegacySpecs } from './phase21-rav4-legacy-specs.js'
 import { phase21MoveLegacySpecs } from './phase21-move-legacy-specs.js'
 import { phase21RooxHeritageSpecs } from './phase21-roox-heritage-specs.js'
+import { phase23MoveLaunchGrades } from './phase23-move-launch-grades.js'
+import { phase24TantoHeritageSpecs } from './phase24-tanto-heritage-specs.js'
+import { phase25Pajero1999Specs } from './phase25-pajero-1999-specs.js'
+import { phase25Move2006Specs } from './phase25-move-2006-specs.js'
+import { phase26MoveHeritageSpecs } from './phase26-move-heritage-specs.js'
+import { phase27PajeroFinalEditionSpecs } from './phase27-pajero-final-edition-specs.js'
+import { phase29DaihatsuContrastSpecs } from './phase29-daihatsu-contrast-specs.js'
+import { phase29Rav4GradeContrastSpecs } from './phase29-rav4-grade-contrast-specs.js'
+import { phase30HondaMazdaContrastSpecs } from './phase30-honda-mazda-contrast-specs.js'
+import { phase30NissanRooxEquipmentSpecs } from './phase30-nissan-roox-equipment-specs.js'
+import { phase34VerifiedContrastSpecs } from './phase34-verified-contrast-specs.js'
+import { phase35NissanRoox2025Specs } from './phase35-nissan-roox-2025-specs.js'
+import { phase36SubaruForesterHeritageSpecs } from './phase36-subaru-forester-heritage-specs.js'
+import { phase37NissanRoox2020Specs } from './phase37-nissan-roox-2020-specs.js'
+import { phase38NissanRoox2023Specs } from './phase38-nissan-roox-2023-specs.js'
+import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
+import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
+import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
+import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
+import { phase42HondaNboxJoySpecs } from './phase42-honda-nbox-joy-specs.js'
+import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
+import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
+import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
+import { phase46MazdaCx52019Specs } from './phase46-mazda-cx5-2019-specs.js'
+import { phase47HondaCrv20182020Specs } from './phase47-honda-crv-2018-2020-specs.js'
+import { phase48ToyotaVellfireHybridSpecs } from './phase48-toyota-vellfire-hybrid-specs.js'
+import { phase49Toyota2020MinivanHybridSpecs } from './phase49-toyota-2020-minivan-hybrid-specs.js'
+import { phase50ToyotaAlphard2018HybridSpecs } from './phase50-toyota-alphard-2018-hybrid-specs.js'
+import { phase51ToyotaHarrierHybridSpecs } from './phase51-toyota-harrier-hybrid-specs.js'
+import { phase52ToyotaHarrier2017Specs } from './phase52-toyota-harrier-2017-specs.js'
+import { phase53ToyotaPrius20182020Specs } from './phase53-toyota-prius-2018-2020-specs.js'
+import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-minivan-hybrid-specs.js'
+import { phase55Toyota2011MinivanGasSpecs } from './phase55-toyota-2011-minivan-gas-specs.js'
+import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-minivan-gas-4wd-specs.js'
+import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
+import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
+import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
+import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -492,6 +530,44 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase21Rav4LegacySpecs[key] ?? []),
     ...(phase21MoveLegacySpecs[key] ?? []),
     ...(phase21RooxHeritageSpecs[key] ?? []),
+    ...(phase23MoveLaunchGrades[key] ?? []),
+    ...(phase24TantoHeritageSpecs[key] ?? []),
+    ...(phase25Pajero1999Specs[key] ?? []),
+    ...(phase25Move2006Specs[key] ?? []),
+    ...(phase26MoveHeritageSpecs[key] ?? []),
+    ...(phase27PajeroFinalEditionSpecs[key] ?? []),
+    ...(phase29DaihatsuContrastSpecs[key] ?? []),
+    ...(phase29Rav4GradeContrastSpecs[key] ?? []),
+    ...(phase30HondaMazdaContrastSpecs[key] ?? []),
+    ...(phase30NissanRooxEquipmentSpecs[key] ?? []),
+    ...(phase34VerifiedContrastSpecs[key] ?? []),
+    ...(phase35NissanRoox2025Specs[key] ?? []),
+    ...(phase36SubaruForesterHeritageSpecs[key] ?? []),
+    ...(phase37NissanRoox2020Specs[key] ?? []),
+    ...(phase38NissanRoox2023Specs[key] ?? []),
+    ...(phase38SubaruForesterSjSpecs[key] ?? []),
+    ...(phase41MazdaCx5Specs[key] ?? []),
+    ...(phase41SubaruForesterSpecs[key] ?? []),
+    ...(phase42ToyotaRav42004Specs[key] ?? []),
+    ...(phase42HondaNboxJoySpecs[key] ?? []),
+    ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
+    ...(phase44Honda20122010Specs[key] ?? []),
+    ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
+    ...(phase46MazdaCx52019Specs[key] ?? []),
+    ...(phase47HondaCrv20182020Specs[key] ?? []),
+    ...(phase48ToyotaVellfireHybridSpecs[key] ?? []),
+    ...(phase49Toyota2020MinivanHybridSpecs[key] ?? []),
+    ...(phase50ToyotaAlphard2018HybridSpecs[key] ?? []),
+    ...(phase51ToyotaHarrierHybridSpecs[key] ?? []),
+    ...(phase52ToyotaHarrier2017Specs[key] ?? []),
+    ...(phase53ToyotaPrius20182020Specs[key] ?? []),
+    ...(phase54Toyota2011MinivanHybridSpecs[key] ?? []),
+    ...(phase55Toyota2011MinivanGasSpecs[key] ?? []),
+    ...(phase56Toyota2011MinivanGas4wdSpecs[key] ?? []),
+    ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
+    ...(phase31NissanDayzRoox2016Specs[key] ?? []),
+    ...(phase32SubaruForester2024Specs[key] ?? []),
+    ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]
