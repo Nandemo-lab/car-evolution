@@ -1,0 +1,75 @@
+name: Deploy approved CarVista TOP only (pinned)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: carvista-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+      APPROVED_SHA: 7ba67e123ed5812f57375517987d0926fd96c54c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7ba67e123ed5812f57375517987d0926fd96c54c
+          persist-credentials: false
+      - name: Verify pinned source and credentials
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:cloudflare
+      - run: npm test
+      - name: Check exact TOP-only release scope
+        run: |
+          test "$(grep -c '<loc>' dist/sitemap.xml)" -eq 111
+          test "$(find public -type f \( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.ico' \) | wc -l)" -eq 364
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = 5741e7bcddaf69269ea65b65d2490e12360467d8
+          ! grep -qi noindex dist/index.html
+          grep -q 'voxy-90-forest-20261202' dist/index.html
+          grep -q 'ca-pub-7907331904833321' dist/index.html
+          node scripts/audit-full-site.mjs
+      - name: Verify production is still the old 111 URL release
+        run: |
+          node --input-type=module <<'NODE'
+          const [home, sitemap] = await Promise.all(['/', '/sitemap.xml'].map(async path => {
+            const response = await fetch(`https://carvista.jp${path}`, { signal: AbortSignal.timeout(15000), cache: 'no-store' })
+            if (!response.ok) throw new Error(`${path}: ${response.status}`)
+            return response.text()
+          }))
+          if ((sitemap.match(/<loc>/g) || []).length !== 111) throw new Error('Production URL set changed; stop before deploy')
+          if (!home.includes('home-hero-evolution') || home.includes('voxy-90-forest-20261202')) throw new Error('Production TOP changed; stop before deploy')
+          NODE
+      - name: Record current Cloudflare deployment for recovery
+        run: npx --yes wrangler@4.169.0 deployments list --name carvista-static
+      - name: Deploy approved release to existing Worker
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
+      - name: Verify live URLs, canonicals, fonts and every image
+        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+      - name: Verify live TOP and settings
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://carvista.jp/', { signal: AbortSignal.timeout(15000), cache: 'no-store' })
+          const html = await response.text()
+          for (const marker of ['voxy-90-forest-20261202', 'reviewed-20261202', 'year-finder', 'maker-filter', 'ca-pub-7907331904833321']) {
+            if (!html.includes(marker)) throw new Error(`Missing deployed marker: ${marker}`)
+          }
+          if (response.status !== 200 || /noindex/i.test(html)) throw new Error('Unexpected TOP response or noindex')
+          NODE
