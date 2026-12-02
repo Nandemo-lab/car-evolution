@@ -48,11 +48,25 @@ const topCardImages = Object.fromEntries([
   'alphard','vellfire','noah','voxy','esquire','prius','harrier','sienta','corolla-cross','aqua','rav4','yaris','raize','roomy','serena','roox','stepwgn','freed','n-box','vezel','n-one','delica-d5','delica-mini','solio','spacia','jimny','hustler','wagon-r-smile','tanto','move','cx-5','pajero','forester','crosstrek','levorg','legacy','e-sky','land-cruiser-fj','elgrand','kicks','cr-v','insight','super-one',
 ].map(slug=>[slug,`/images/top-cards/${slug}.webp`]))
 
+// Reviewed TOP-only replacements; the original 357 vehicle images remain untouched.
+for (const slug of ['voxy', 'noah', 'prius', 'vezel', 'solio', 'delica-mini', 'stepwgn']) {
+  topCardImages[slug] = `/images/top-cards/reviewed-20261202/${slug}.webp`
+}
+
 const topCardPresentation = {
   tanto: 1.15,
   'n-box': 1.07,
   spacia: 1.07,
   legacy: 1.1,
+  kicks: 1.23,
+  'cr-v': 1.27,
+  insight: 1.20,
+  'super-one': 1.28,
+  voxy: 1.07,
+  noah: 1.05,
+  prius: 1.08,
+  vezel: 1.08,
+  stepwgn: 1.18,
 }
 
 // Every published TOP card must be visually checked before its slug is added
