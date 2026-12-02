@@ -34,6 +34,9 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/cx5-kf-2018-20s-vs-25t-ff-gasoline.html',
+  '/legacy-outback-bs-2017-limited-vs-2018-xbreak-roof.html',
+  '/freed-gt-2026-air-ex-five-ff-4wd-garage.html',
   '/move-la150-2021-x-turbo-vs-custom-rs-turning-used.html',
   '/delica-d5-2025-vs-2026-width-side-step-parking.html',
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',

@@ -25,6 +25,8 @@ test('distinct cost questions retain year/grade/drive and their two manufacturer
     assert.ok(actual.includes(`leftGrade=${encodeURIComponent(a.id)}`) && actual.includes(`rightGrade=${encodeURIComponent(b.id)}`), guide.slug)
     assert.ok(guide.purchaseTest.includes('仮定') && guide.purchaseTest.length > 100, guide.slug)
     assert.ok(actual.includes('見積書で判断が変わる例') && actual.includes(guide.purchaseTest), guide.slug)
+    assert.ok(guide.contractCheck.length >= 120 && actual.includes(guide.contractCheck), guide.slug)
+    for (const spec of [a, b]) assert.ok(actual.includes(`/used-car-estimate-compare.html?spec=${encodeURIComponent(`${guide.car}:${guide.generation}:${spec.id}`)}`), guide.slug)
   }
 })
 
