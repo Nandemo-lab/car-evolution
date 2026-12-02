@@ -15,11 +15,11 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
-      APPROVED_SHA: 7ba67e123ed5812f57375517987d0926fd96c54c
+      APPROVED_SHA: 8573baf161e99f1cd02734d5acd06cdafa38d997
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7ba67e123ed5812f57375517987d0926fd96c54c
+          ref: 8573baf161e99f1cd02734d5acd06cdafa38d997
           persist-credentials: false
       - name: Verify pinned source and credentials
         run: |
