@@ -1173,6 +1173,17 @@ export function validateExactSpec(spec, generation, label) {
           'GRADE__10145587/': ['tanto', '2022年10月', 'ファンクロスターボ', '5BA-LA660S', '4WD'],
           'GRADE__10140066/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA650S', 'FF'],
           'GRADE__10140078/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA660S', '4WD'],
+          'GRADE__10044866/': ['tanto', '2007年12月', 'Xリミテッド', 'DBA-L375S', 'FF'],
+          'GRADE__10044869/': ['tanto', '2007年12月', 'Xリミテッドスペシャル', 'DBA-L375S', 'FF'],
+          'GRADE__10065228/': ['tanto', '2010年9月', 'Xスペシャル', 'DBA-L385S', '4WD'],
+          'GRADE__10065234/': ['tanto', '2010年9月', 'カスタムX', 'DBA-L385S', '4WD'],
+          'GRADE__10065233/': ['tanto', '2010年9月', 'カスタムRS', 'CBA-L385S', '4WD'],
+          'GRADE__10073421/': ['tanto', '2011年11月', 'G', 'DBA-L375S', 'FF'],
+          'GRADE__10085043/': ['tanto', '2013年10月', 'L SA', 'DBA-LA600S', 'FF'],
+          'GRADE__10085046/': ['tanto', '2013年10月', 'G', 'DBA-LA610S', '4WD'],
+          'GRADE__10085056/': ['tanto', '2013年10月', 'カスタムRS', 'DBA-LA610S', '4WD'],
+          'GRADE__10093263/': ['tanto', '2014年10月', 'L SA', 'DBA-LA610S', '4WD'],
+          'GRADE__10093267/': ['tanto', '2014年10月', 'カスタムX SA', 'DBA-LA600S', 'FF'],
         }
         const row = Object.entries(dai).find(([suffix]) => spec.source.endsWith(suffix))?.[1]
         if (!row || slug !== row[0] || !spec.grade.startsWith(`${row[1]} ${row[2]}・`) ||

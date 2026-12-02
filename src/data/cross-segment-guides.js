@@ -300,6 +300,18 @@ export const crossSegmentGuides = [
       { slug: 'kicks', generation: 1, label: 'キックス P16・2026年型', source: 'https://global.nissannews.com/ja-JP/releases/260617-01-j', fact: 'X／G、2WD／e-4ORCEで対象車を分ける。' },
       { slug: 'corolla-cross', generation: 0, label: 'カローラクロス 2025年改良', source: 'https://global.toyota/jp/newsroom/toyota/42821873.html', fact: '改良時期とZ／GR SPORTのグレードを分ける。' },
     ],
+    priceStudy: {
+      title: '駆動を揃えた発表時本体価格',
+      intro: '2026年キックスXと2025年改良カローラクロス ハイブリッドZのメーカー公表価格を、2WD同士と4WD同士に分けます。年次・グレード・装備が違う車両の本体差であり、同一装備に揃えた価格差ではありません。',
+      caption: '日産2026年6月発表とトヨタ2025年5月発売期の税込参考価格',
+      columns: ['駆動', 'キックスX', 'カローラクロス ハイブリッドZ', '発表時の本体差'],
+      rows: [
+        ['2WD・FF', '3,259,300円', '3,430,000円', 'カローラクロスが170,700円高い'],
+        ['4WD・e-4ORCE／E-Four', '3,599,200円', '3,689,000円', 'カローラクロスが89,800円高い'],
+      ],
+      detail: 'キックスXは2WDからe-4ORCEへ339,900円、カローラクロスZはFFからE-Fourへ259,000円の本体差です。日産はe-4ORCEにSNOWモードを設定と説明していますが、トヨタのE-Fourとは制御もグレード構成も異なります。4WDを選ぶ前に冬タイヤ、駐車枠、使う坂道を固定して試乗し、装備と諸費用を含めた販売店の見積書で比べてください。',
+      sources: [['日産の価格表', 'https://global.nissannews.com/ja-JP/releases/260617-01-j'], ['トヨタの2025年5月グレード別資料', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/']],
+    },
     questions: [
       ['駆動の必要性', '冬季や坂道など自分の使用場面を書き出し、選んだグレードの駆動方式とタイヤ条件を確認。4WD名だけで雪道の制動を保証しない。'],
       ['後席を同じ条件で試す', '大人を座らせ前席位置を揃え、ベビーカーや荷物も入れてみる。荷室寸法が未確認のグレードはメーカー資料で確認する。'],
