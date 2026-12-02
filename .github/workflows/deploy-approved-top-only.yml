@@ -57,6 +57,14 @@ jobs:
           if ((sitemap.match(/<loc>/g) || []).length !== 111) throw new Error('Production URL set changed; stop before deploy')
           if (!home.includes('home-hero-evolution') || home.includes('voxy-90-forest-20261202')) throw new Error('Production TOP changed; stop before deploy')
           NODE
+      - name: Load current release verification only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: release-gates
+          sparse-checkout: scripts/verify-pinned-top-release.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Record current Cloudflare version for recovery
         id: baseline
         run: |
@@ -76,8 +84,8 @@ jobs:
       - name: Deploy approved release to existing Worker
         id: deploy
         run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
-      - name: Verify live URLs, canonicals, fonts and every image
-        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+      - name: Verify live URLs, referenced fonts, hero and every image
+        run: VERIFY_LIVE_IMAGES=1 node release-gates/scripts/verify-pinned-top-release.mjs
       - name: Verify live TOP and settings
         run: |
           node --input-type=module <<'NODE'
