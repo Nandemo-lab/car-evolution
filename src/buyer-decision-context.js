@@ -1,4 +1,4 @@
-import { parkingClearance, parkingFootprintClearance } from './parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from './parking-clearance.js'
 
 const mm = value => `${value.toLocaleString('ja-JP')} mm`
 const yen = value => `${value.toLocaleString('ja-JP')}円`
@@ -19,11 +19,11 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
   if (spaceLength === '' || spaceWidth === '' || spaceLength == null || spaceWidth == null) {
     return { budgetText, parkingText: '駐車枠の奥行き・幅を両方入力して確認' }
   }
-  if (!['length', 'width'].every(name => Number.isSafeInteger(spec?.[name]))) {
+  if (!hasVerifiedFootprint(spec)) {
     return { budgetText, parkingText: 'この年式・グレードの全長・全幅がそろっていません' }
   }
   try {
-    const heightKnown = Number.isSafeInteger(spec.height)
+    const heightKnown = Number.isSafeInteger(spec.height) && spec.height >= 1100 && spec.height <= 3500
     const values = { carLength: spec.length, carWidth: spec.width,
       spaceLength: Number(spaceLength), spaceWidth: Number(spaceWidth),
       limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) }

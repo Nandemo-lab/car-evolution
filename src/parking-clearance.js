@@ -1,5 +1,6 @@
 /** Geometric comparison only. It cannot certify parking, manoeuvring or door access. */
-export const hasVerifiedFootprint = spec => ['length', 'width'].every(name => Number.isSafeInteger(spec?.[name]))
+export const hasVerifiedFootprint = spec => Number.isSafeInteger(spec?.length) && spec.length >= 2000 && spec.length <= 7000 &&
+  Number.isSafeInteger(spec?.width) && spec.width >= 1200 && spec.width <= 2600
 
 export function parkingFootprintClearance({ carLength, carWidth, spaceLength, spaceWidth, limitHeight = 0, sideMargin = 0 }) {
   const values = { carLength, carWidth, spaceLength, spaceWidth, limitHeight, sideMargin }

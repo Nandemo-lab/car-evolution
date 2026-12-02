@@ -26,6 +26,10 @@ test('高さ制限の省略、寸法超過、無効入力を区別する', () =>
 test('公式の全長・全幅だけが既知でも平面寸法を比較し、高さの差を作らない', () => {
   assert.equal(hasVerifiedFootprint({ length: 4695, width: 1730, height: undefined }), true)
   assert.equal(hasVerifiedFootprint({ length: 4695, width: undefined, height: 1895 }), false)
+  for (const invalid of [{ length: 0, width: 1730 }, { length: 4695, width: 0 },
+    { length: 4695, width: 2601 }, { length: 7001, width: 1730 }]) {
+    assert.equal(hasVerifiedFootprint(invalid), false, 'an invalid catalog dimension must not populate the verified picker')
+  }
   const { carHeight, ...footprintInputs } = dimensions
   assert.deepEqual(parkingFootprintClearance(footprintInputs), {
     lengthLeft: 305, widthLeft: 270, eachSideIfCentered: 135,
