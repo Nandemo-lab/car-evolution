@@ -34,6 +34,8 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html',
+  '/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html',
   '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',
   '/cx5-ke-2012-20s-vs-xd-ff-diesel-used.html',
   '/corollacross-2025-hybrid-g-vs-z-ff-equipment-budget.html',
