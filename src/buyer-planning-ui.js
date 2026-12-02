@@ -22,8 +22,9 @@ export function clearPlanningInputs(form) {
 // Explain unusable grade combinations before the visitor fills in the many
 // monetary assumptions. A catalog row without a verified fuel cycle remains
 // usable for parking, the checklist and estimates, but not this cost total.
-export function planningEligibility(selected) {
+export function planningEligibility(selected, filterWarning = null) {
   if (selected.length < 2) return '費用比較には確認済み仕様を2台以上、比較リストに追加してください。'
+  if (filterWarning) return filterWarning
   const reason = fuelCostEligibility(selected.map(item => item.spec))
   if (reason) {
     const unsupported = selected.find(item => fuelCostEligibility([item.spec, item.spec]))
@@ -36,7 +37,7 @@ export function planningEligibility(selected) {
 
 // Mount next to the existing comparison flow; no independent copy of the
 // catalog registry, no default vehicle prices or operating costs.
-export function mountBuyerPlanning(finder, rows, getKeys) {
+export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () => null) {
   const section = document.createElement('details')
   section.className = 'comparison-notebook'
   section.innerHTML = `<summary>候補の条件を引き継いで、3・5・10年の費用を比べる</summary>
@@ -64,7 +65,8 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   function renderInputs() {
     const selected = candidates()
     const state = read()
-    const eligibility = planningEligibility(selected)
+    const filterWarning = getFilterWarning()
+    const eligibility = planningEligibility(selected, filterWarning)
     inputs.innerHTML = selected.length >= 2 ? selected.map((item, i) => {
       const price = state.purchaseByGrade?.[item.key] ?? ''
       const costs = state.costByGrade?.[item.key] || {}
@@ -83,6 +85,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         ${input('resale10Yen', '10年後の売却想定額（円）', costs.resale10Yen)}
       </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
+    form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)
     result.textContent = eligibility || ''
   }
   renderInputs()
@@ -115,7 +118,7 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     event.preventDefault()
     try {
       const selected = candidates()
-      const eligibility = planningEligibility(selected)
+      const eligibility = planningEligibility(selected, getFilterWarning())
       if (eligibility) throw new RangeError(eligibility)
       const sevenYearValues = selected.map((_, index) => form.elements[`resale7Yen${index}`].value)
       const includeSevenYear = sevenYearValues.some(value => value !== '')

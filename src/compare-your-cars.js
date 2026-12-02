@@ -5,7 +5,7 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { mountBuyerPlanning } from './buyer-planning-ui.js'
@@ -89,7 +89,7 @@ if (form) {
       <label>燃費の測定方式 <select name="fuelCycle"><option value="">指定なし</option><option value="WLTC">WLTC公表値</option><option value="JC08">JC08公表値</option><option value="10・15">旧10・15公表値</option></select></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label>
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
-    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
+    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
   form.after(finder)
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
@@ -100,7 +100,8 @@ if (form) {
       ? '共有URLの候補に公開済みの仕様が見つかりません。候補を改めて選んでください。'
       : '共有URLの候補と比較中の仕様が一致しなかったため、比較中の確認済み2仕様を候補の先頭に揃えました。'
   }
-  const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys)
+  let activeFilterWarning = null
+  const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys, () => activeFilterWarning)
   planning.section.addEventListener('input', event => {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
@@ -143,6 +144,8 @@ if (form) {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
     const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
     const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, filteredRows)
+    activeFilterWarning = filterInputConflict(selectedFilters()) || (filterStatus.outside.length
+      ? '検索条件から外れた候補があります。条件を見直すか候補を入れ替えてから保有費を比較してください。' : null)
     const filterNote = filterStatus.outside.length
       ? `<p role="status">現在の絞り込みと一致する候補は${filterStatus.matching}/${filterStatus.total}台です。一致しない候補は保存されていますが、条件を見直してから比較してください。</p>` : ''
     candidateList.innerHTML = selected.length ? `<ol>${selected.map(item => {
@@ -236,20 +239,30 @@ if (form) {
     finder.querySelector('[data-save-status]').textContent = saved
       ? '現在の候補をこの端末に保存しました。' : '候補がないか、この端末では保存機能を利用できません。'
   })
+  finder.querySelector('[data-restore-candidates]').addEventListener('click', () => {
+    const restored = restoreCandidateList(verifiedRows, local())
+    if (restored.length) {
+      candidateKeys = restored
+      renderCandidates()
+    }
+    finder.querySelector('[data-save-status]').textContent = restored.length
+      ? `${restored.length}台の確認済み候補を復元しました。現在の検索条件との一致も確認してください。`
+      : '復元できる保存候補はありません。現在の比較候補はそのままです。'
+  })
   finder.querySelector('[data-clear-candidates]').addEventListener('click', () => {
     const cleared = clearSavedCandidates(local())
-    candidateKeys = []
-    renderCandidates()
-    finder.querySelector('[data-save-status]').textContent = cleared ? '保存候補を消去しました。' : '端末への保存を利用できません。'
+    finder.querySelector('[data-save-status]').textContent = cleared
+      ? '端末の保存候補を消去しました。現在の比較候補はこのタブに残ります。' : '端末への保存を利用できません。'
   })
   const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors']
   // A shared shortlist is a fresh set of choices. Never mix another tab's
   // private search words or old filters into a link opened from an article.
-  const returningFromTool = hasSharedCandidates && incoming.get('journey') === 'return'
+  const savedCandidates = readJourneyCandidates(verifiedRows, session())
+  const returningFromTool = hasSharedCandidates && sameTabJourneyReturn(
+    incoming.get('candidates'), verifiedRows, savedCandidates, incoming.get('journey'))
   // The URL intentionally omits search words. A reload of this tab's own
   // shortlist should still recover its private word, but a newly opened
   // shared URL must not inherit a previous visitor choice from this tab.
-  const savedCandidates = readJourneyCandidates(verifiedRows, session())
   const ownReload = hasSharedCandidates && candidateKeys.length > 0 && savedCandidates?.join(',') === candidateKeys.join(',') &&
     performance.getEntriesByType('navigation')[0]?.type === 'reload'
   const urlControlsSession = (hasSharedCandidates && !returningFromTool) || incoming.has('vehicleQuery') || sharedFilters.some(name => incoming.has(name))
@@ -314,19 +327,15 @@ if (form) {
     })
     const planningState = readPlanningState(session())
     // A shared comparison may omit grade parameters and still resolve the
-    // source-backed representative. Carry that exact grade into later steps.
+    // source-backed representative. A manually selected pair also needs to
+    // replace any unrelated shortlist before the purchase-cost steps.
     const selectedGradeKeys = resolvedComparisonKeys(selection, compared, verifiedRows)
-    if (!userAction) {
-      // Article links often specify generations without grades. The renderer
-      // resolves their published representatives, so an old session shortlist
-      // or hand-edited URL must not point the next purchase step at other cars.
-      const aligned = alignSharedComparisonKeys(candidateKeys, selectedGradeKeys, verifiedRows)
-      if (aligned.changed) {
-        candidateKeys = aligned.keys
-        renderCandidates()
-        finder.querySelector('[data-shared-candidates-status]').textContent =
-          '表示中の2仕様を比較候補の先頭に揃えました。端末に保存した候補は変更していません。'
-      }
+    const aligned = alignSharedComparisonKeys(candidateKeys, selectedGradeKeys, verifiedRows)
+    if (aligned.changed) {
+      candidateKeys = aligned.keys
+      renderCandidates()
+      finder.querySelector('[data-shared-candidates-status]').textContent =
+        '表示中の2仕様を比較候補の先頭に揃えました。端末に保存した候補は変更していません。'
     }
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
     const fuelCostReason = fuelCostEligibility(compared.map(item => item.spec))

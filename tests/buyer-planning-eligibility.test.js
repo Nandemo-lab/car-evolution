@@ -4,6 +4,7 @@ import { planningEligibility, planningNumberInput, clearPlanningInputs } from '.
 import { annualFuelComparison } from '../src/vehicle-running-cost.js'
 import { compareOwnershipCosts } from '../src/ownership-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState } from '../src/vehicle-planning-state.js'
+import { shortlistFilterStatus } from '../src/vehicle-selection-journey.js'
 
 const row = (name, cycle, kmPerL, powertrain = 'ガソリン') => ({
   car: { vehicleName: name }, spec: { grade: '2020年 X FF', fuelEconomy: cycle ? { cycle, kmPerL } : undefined, powertrain },
@@ -18,6 +19,17 @@ test('a one-car or unsupported-grade journey explains the next action before ask
 test('mixed test cycles are rejected even when both figures exist, while a matching pair remains available', () => {
   assert.match(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'WLTC', 15)]), /JC08とWLTC/)
   assert.equal(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'JC08', 14.8)]), null)
+})
+
+test('a saved grade outside the active seat filter cannot enter ownership costs', () => {
+  const candidates = [row('ノア', 'WLTC', 15), row('シエンタ', 'WLTC', 16)]
+    .map((item, index) => ({ ...item, key: `grade:${index}:verified`, spec: { ...item.spec, seats: index === 0 ? 7 : 5 } }))
+  const keys = candidates.map(item => item.key)
+  const status = shortlistFilterStatus(keys, candidates, candidates.filter(item => item.spec.seats === 7))
+  assert.deepEqual(status.outside, [keys[1]])
+  const warning = status.outside.length ? '検索条件から外れた候補があります。' : null
+  assert.equal(planningEligibility(candidates, warning), warning)
+  assert.equal(planningEligibility(candidates, null), null, 'removing the filter makes both verified grades comparable again')
 })
 
 test('a decimal fuel price survives the pair comparison handoff to the ownership form', () => {

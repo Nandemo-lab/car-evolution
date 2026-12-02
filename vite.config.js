@@ -31,6 +31,8 @@ import { carCostRound3Guides } from './src/data/phase19-cost-round3-guides.js'
 import { crossSegmentGuides } from './src/data/cross-segment-guides.js'
 import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
 import { verifiedVisualGuides } from './src/data/verified-visual-guides.js'
+import { phase29Pages } from './scripts/phase29-page-source.mjs'
+import { phase30Pages } from './scripts/phase30-page-source.mjs'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -585,6 +587,21 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'crv-rs-2026-ff-vs-4wd-winter-fuel.html': { name: '2026年CR-V RSのFFと4WD', title: '2026年CR-V RSのFFと4WD｜冬の装備と燃料費 | CarVista', description: '同じRSのFF/4WDで本体269,500円差、WLTC21.8/19.6km/L。前後席ヒーターと仮定燃料費を分けて判断。', image: '/favicon.ico', models: [{ name: 'CR-V 6代目', url: '/cars/cr-v.html' }] },
+  ...Object.fromEntries(phase30Pages.map((page) => [`${page.slug}.html`, {
+    name: page.title,
+    title: `${page.title} | CarVista`,
+    description: page.description,
+    image: '/favicon.ico',
+    models: [{ name: page.model, url: `/cars/${page.model}.html` }],
+  }])),
+  ...Object.fromEntries(phase29Pages.map((page) => [`${page.slug}.html`, {
+    name: page.title,
+    title: `${page.title} | CarVista`,
+    description: page.description,
+    image: '/favicon.ico',
+    models: [{ name: page.model, url: `/cars/${page.model}.html` }],
+  }])),
   'crosstrek-gu-2026-premium-shev-ex-navigation-audio.html': { name: '2026年クロストレックS:HEVのナビ・音響', title: '2026年クロストレックS:HEVとEX｜ナビ・音響の条件 | CarVista', description: '同じストロングハイブリッドAWDで本体22万円差。非EXのナビ追加、EX標準ナビとEXの音響オプションを分けて見積もる。', image: '/favicon.ico', models: [{ name: 'クロストレック GU系', url: '/cars/crosstrek.html' }] },
   'move-la850-2025-x-vs-g-parking-hold.html': { name: '2025年ムーヴXとGの停止保持', title: '2025年ムーヴXとG｜電動パーキングと価格 | CarVista', description: '同じ自然吸気2WDのX/Gで本体225,500円差。G標準の電動パーキング・ホールドと右側電動ドアの別条件を確認。', image: '/favicon.ico', models: [{ name: 'ムーヴ LA850系', url: '/cars/move.html' }] },
   'spacia-mk94-2026-hybrid-x-safety-plus-66k.html': { name: '現行スペーシアXの安全パック', title: 'スペーシアXセーフティプラス｜6.6万円の判断 | CarVista', description: '同じHYBRID X 2WDの通常車と安全パック装着車。ACC・電動パーキングをグレード標準と混ぜず注文書で照合。', image: '/favicon.ico', models: [{ name: 'スペーシア MK94S', url: '/cars/spacia.html' }] },

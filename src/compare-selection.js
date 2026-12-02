@@ -62,6 +62,11 @@ import { phase25Pajero1999Specs } from './phase25-pajero-1999-specs.js'
 import { phase25Move2006Specs } from './phase25-move-2006-specs.js'
 import { phase26MoveHeritageSpecs } from './phase26-move-heritage-specs.js'
 import { phase27PajeroFinalEditionSpecs } from './phase27-pajero-final-edition-specs.js'
+import { phase29DaihatsuContrastSpecs } from './phase29-daihatsu-contrast-specs.js'
+import { phase29Rav4GradeContrastSpecs } from './phase29-rav4-grade-contrast-specs.js'
+import { phase30HondaMazdaContrastSpecs } from './phase30-honda-mazda-contrast-specs.js'
+import { phase30NissanRooxEquipmentSpecs } from './phase30-nissan-roox-equipment-specs.js'
+import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -504,6 +509,11 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase25Move2006Specs[key] ?? []),
     ...(phase26MoveHeritageSpecs[key] ?? []),
     ...(phase27PajeroFinalEditionSpecs[key] ?? []),
+    ...(phase29DaihatsuContrastSpecs[key] ?? []),
+    ...(phase29Rav4GradeContrastSpecs[key] ?? []),
+    ...(phase30HondaMazdaContrastSpecs[key] ?? []),
+    ...(phase30NissanRooxEquipmentSpecs[key] ?? []),
+    ...(phase31NissanDayzRoox2016Specs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

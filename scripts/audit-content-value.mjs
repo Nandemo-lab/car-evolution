@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { phase29Pages } from './phase29-page-source.mjs'
+import { phase30Pages } from './phase30-page-source.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -34,6 +36,9 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/crv-rs-2026-ff-vs-4wd-winter-fuel.html',
+  ...phase30Pages.map((page) => `/${page.slug}.html`),
+  ...phase29Pages.map((page) => `/${page.slug}.html`),
   '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html',
   '/move-la850-2025-x-vs-g-parking-hold.html',
   '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',

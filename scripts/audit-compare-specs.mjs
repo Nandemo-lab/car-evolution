@@ -68,6 +68,49 @@ export function validateExactSpec(spec, generation, label) {
           spec.code !== column[3] || spec.seats !== +column[4]) {
         report('manufacturer PDF table column differs from grade, drive, type or seating')
       }
+      if (slug === 'roox' && /^nissan-201301-roox-phase30-/.test(spec.id)) {
+        const rows = {
+          'x-ff': ['X', 'FF', 'DBA-ML21S', 1735, 940, 4.2, 22.2, '3', false],
+          'x-4wd': ['X', '4WD', 'DBA-ML21S', 1745, 980, 4.2, 18.6, '4', false],
+          'highwaystar-turbo-4wd': ['ハイウェイスター ターボ', '4WD', 'CBA-ML21S', 1745, 1010, 4.5, 17.2, '9', true],
+        }
+        const id = spec.id.replace('nissan-201301-roox-phase30-', '')
+        const [trim, drive, code, height, weight, radius, economy, number, turbo] = rows[id] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/ROOX/VA0/0912/PDF/roox_specification.pdf#page=1' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : drive} / ${code} / 4 / 2013年1月版 column ${number}` ||
+            !spec.grade.startsWith(`2013年1月 ${trim}・${drive === 'FF' ? '2WD' : drive}・CVT・4人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2400 || spec.turningRadius !== radius || spec.weight !== weight ||
+            spec.powertrain !== `K6A 0.658L ガソリン${turbo ? 'ICターボ' : ''}・CVT` ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Nissan ROOX 2013 archived grade column differs')
+        }
+      }
+      if (slug === 'roox' && /^nissan-201610-dayz-roox-phase31-/.test(spec.id)) {
+        const rows = {
+          'x-ff': ['X', 'FF', 930, 4.4, 22.0, false, 2],
+          'x-4wd': ['X', '4WD', 980, 4.4, 20.6, false, 8],
+          'highwaystar-x-ff': ['ハイウェイスターX', 'FF', 940, 4.4, 22.0, false, 4],
+          'highwaystar-x-4wd': ['ハイウェイスターX', '4WD', 990, 4.4, 20.6, false, 10],
+          'highwaystar-x-g-ff': ['ハイウェイスターX Gパッケージ', 'FF', 950, 4.7, 22.0, false, 5],
+          'highwaystar-x-g-4wd': ['ハイウェイスターX Gパッケージ', '4WD', 1000, 4.7, 20.6, false, 11],
+          'highwaystar-turbo-ff': ['ハイウェイスター ターボ', 'FF', 960, 4.7, 22.0, true, 6],
+          'highwaystar-turbo-4wd': ['ハイウェイスター ターボ', '4WD', 1010, 4.7, 20.2, true, 12],
+        }
+        const id = spec.id.replace('nissan-201610-dayz-roox-phase31-', '')
+        const [trim, drive, weight, radius, economy, turbo, columnNumber] = rows[id] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/DAYZROOX/BA0/1402/PDF/dayzroox_specification.pdf#page=1' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : drive} / DBA-B21A / 4 / 2016年10月版 column ${columnNumber}` ||
+            !spec.grade.startsWith(`2016年10月 デイズ ルークス ${trim}・${drive === 'FF' ? '2WD' : drive}・CVT・4人乗り`) ||
+            spec.code !== 'DBA-B21A' || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== 1775 ||
+            spec.wheelbase !== 2430 || spec.turningRadius !== radius || spec.weight !== weight ||
+            spec.powertrain !== `3B20 0.659L ガソリン${turbo ? 'ICターボ' : ''}・CVT` ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Nissan DAYZ ROOX 2016 archived grade column differs')
+        }
+      }
     }
     // The 1998 AUTECH heritage page provides an explicit, non-PDF four-row
     // matrix. Tie each historical E50 type to that official row without
@@ -178,6 +221,24 @@ export function validateExactSpec(spec, generation, label) {
             !spec.powertrain.endsWith(match[3]) || spec.code !== match[4] || spec.seats !== 4 ||
             spec.releaseSource !== 'https://global.honda/jp/news/2025/4251120-n-one.html') {
           report('Honda N-ONE 2025 transmission or grade column differs')
+        }
+      } else if (slug === 'cx-5' && /^mazda-201202-cx5-phase30-/.test(spec.id)) {
+        const columns = {
+          '20c-ff': ['20C', 'FF', 'DBA-KEEFW', 1460, 16.0, 'PE-VPS'],
+          'xd-l-ff': ['XD L Package', 'FF', 'LDA-KE2FW', 1530, 18.6, 'SH-VPTS'],
+          'xd-l-4wd': ['XD L Package', '4WD', 'LDA-KE2AW', 1620, 18.0, 'SH-VPTS'],
+        }
+        const column = spec.id.replace('mazda-201202-cx5-phase30-', '')
+        const [trim, drive, code, weight, economy, engine] = columns[column] ?? []
+        if (!trim || spec.source !== 'https://newsroom.mazda.com/ja/publicity/release/2012/201202/120216a.html' ||
+            spec.codeSource !== 'https://www2.mazda.co.jp/service/recall/ima/20151203113/' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD（FF）' : drive} / 6EC-AT / ${weight}kg / JC08 ${economy.toFixed(1)}` ||
+            !spec.grade.startsWith(`2012年2月 ${trim} SKYACTIV-`) || spec.code !== code ||
+            spec.drive !== drive || spec.seats !== 5 || spec.length !== 4540 || spec.width !== 1840 ||
+            spec.height !== 1705 || spec.wheelbase !== 2700 || spec.turningRadius !== undefined ||
+            spec.weight !== weight || !spec.powertrain.startsWith(engine) ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Mazda CX-5 KE 2012 extra launch column differs')
         }
       } else if (slug === 'cx-5' && /^mazda-201202-cx5-ke-/.test(spec.id)) {
         const columns = [
@@ -467,6 +528,26 @@ export function validateExactSpec(spec, generation, label) {
             spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230417-01-j') {
           report('Nissan ROOX 2023 catalog grade, drive or standard weight differs')
         }
+      } else if (slug === 'roox' && /^nissan-202509-roox-phase30-/.test(spec.id)) {
+        const columns = {
+          'x-pp-ff': ['ハイウェイスターX プロパイロットエディション', 'FF', '5BA-BB1A', 970, false],
+          'turbo-pp-ff': ['ハイウェイスターGターボ プロパイロットエディション', 'FF', '4BA-BB2A', 990, true],
+          'x-4wd': ['ハイウェイスターX', '4WD', '5BA-BB5A', 1020, false],
+          'x-pp-4wd': ['ハイウェイスターX プロパイロットエディション', '4WD', '5BA-BB5A', 1030, false],
+          'turbo-pp-4wd': ['ハイウェイスターGターボ プロパイロットエディション', '4WD', '4BA-BB6A', 1040, true],
+        }
+        const column = spec.id.replace('nissan-202509-roox-phase30-', '')
+        const [trim, drive, code, weight, turbo] = columns[column] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA2/20250919/roox_specsheet.pdf#page=3' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / ${column} / standard` ||
+            !spec.grade.startsWith(`2025年9月 ${trim}・${drive}・CVT・4人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== (drive === 'FF' ? 1785 : 1805) ||
+            spec.wheelbase !== 2495 || spec.weight !== weight ||
+            spec.powertrain !== `BR06 0.659L ガソリン${turbo ? 'ICターボ' : ''}・CVT` ||
+            spec.fuelEconomy !== undefined || !spec.sourceCondition?.includes('燃費はPDF抽出列の対応を確定できず')) {
+          report('Nissan ROOX BA2 equipment and grade weight column differs')
+        }
       } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
         const old = spec.source.includes('/BA1/')
         const ff = spec.sourceColumn === 'ハイウェイスターGターボ / 2WD / 4BA-BB2A / 4'
@@ -594,6 +675,26 @@ export function validateExactSpec(spec, generation, label) {
             spec.code !== code || spec.drive !== drive || spec.seats !== 4 || spec.weight !== weight ||
             spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
           report('Honda N-BOX second-generation launch grade differs')
+        }
+      } else if (slug === 'n-box' && /^honda-202310-nbox-phase30-/.test(spec.id)) {
+        const columns = {
+          'slope-4wd': ['N-BOX スロープ', '4WD', 1020, 19.1, 4.8, false],
+          'custom-ff': ['N-BOX CUSTOM', 'FF', 920, 21.5, 4.5, false],
+          'custom-4wd': ['N-BOX CUSTOM', '4WD', 980, 19.4, 4.8, false],
+          'custom-slope-4wd': ['N-BOX CUSTOM スロープ', '4WD', 1030, 19.0, undefined, false],
+        }
+        const column = spec.id.replace('honda-202310-nbox-phase30-', '')
+        const [trim, drive, weight, economy, radius, turbo] = columns[column] ?? []
+        const code = drive === 'FF' ? '6BA-JF5' : '6BA-JF6'
+        if (!trim || spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/202310/4231005-n-box.pdf#page=37' ||
+            spec.sourceColumn !== `${trim} / ${drive} / ${code} / 4 / ${column.replace(/-(?:ff|4wd)$/, '')} / standard` ||
+            !spec.grade.startsWith(`2023年10月 ${trim}・${drive}・CVT・4人乗り`) ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== (drive === 'FF' ? 1790 : 1815) ||
+            spec.wheelbase !== 2520 || spec.turningRadius !== radius || spec.weight !== weight ||
+            spec.powertrain !== `S07B 0.658L ガソリン${turbo ? 'ターボ' : ''}・CVT` ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Honda N-BOX 2023 launch grade or WLTC column differs')
         }
       } else if (slug === 'n-box' && /^https:\/\/www\.honda\.co\.jp\/factbook\/auto\/nbox\/(?:201708\/P26\.pdf#page=1|202310\/4231005-n-box\.pdf#page=37)$/.test(spec.source)) {
         const match = /^(G・Lターボ Honda SENSING|N-BOX Custom G・Lターボ Honda SENSING|N-BOX|N-BOX CUSTOM ターボ) \/ (FF|4WD) \/ (DBA-JF[34]|6BA-JF[56]) \/ 4$/.exec(spec.sourceColumn)
@@ -1182,6 +1283,13 @@ export function validateExactSpec(spec, generation, label) {
         // rather than a PDF table. Tie the exact source row to its model and
         // type so a valid URL for another grade cannot certify this record.
         const dai = {
+          'GRADE__10028545/': ['tanto', '2005年6月', 'カスタムX', 'CBA-L350S', 'FF'],
+          'GRADE__10028555/': ['tanto', '2005年6月', 'カスタムX', 'ABA-L360S', '4WD'],
+          'GRADE__10028551/': ['tanto', '2005年6月', 'カスタムRS', 'ABA-L350S', 'FF'],
+          'GRADE__10028556/': ['tanto', '2005年6月', 'カスタムRS', 'ABA-L360S', '4WD'],
+          'GRADE__10094803/': ['move', '2014年12月', 'カスタムX SA', 'DBA-LA160S', '4WD'],
+          'GRADE__10094791/': ['move', '2014年12月', 'カスタムRS SA', 'DBA-LA150S', 'FF'],
+          'GRADE__10094800/': ['move', '2014年12月', 'カスタムRS', 'DBA-LA160S', '4WD'],
           'GRADE__5001986/': ['move', '1995年8月', 'CA', 'E-L600S', 'FF'],
           'GRADE__5001985/': ['move', '1995年8月', 'CG', 'E-L600S', 'FF'],
           'GRADE__5001982/': ['move', '1995年8月', 'CL', 'E-L600S', 'FF'],
@@ -1246,6 +1354,39 @@ export function validateExactSpec(spec, generation, label) {
           report('Daihatsu catalog page differs from grade, release month, drive or type')
         }
       } else if (/^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-[A-Z0-9_]+\/\d{6}\/\d+\/$/.test(spec.source)) {
+        if (new Set([
+          'toyota-200005-rav4l-wide-sport-aca20w-4at',
+          'toyota-200005-rav4l-wide-sport-aca20w-5mt',
+          'toyota-200005-rav4l-wide-sport-aca21w-4at',
+          'toyota-200005-rav4l-xg-aca21w-5mt',
+          'toyota-200511-rav4-sport-aca31w-4wd',
+          'toyota-200511-rav4-x-aca31w-4wd',
+          'toyota-200511-rav4-g-aca36w-ff',
+        ]).has(spec.id)) {
+          const rows = {
+            '1000217': ['rav4:3', 'TA-ACA20W', 3750, 1785, 1685, 2280, 5.0, 4, 1300, '4WD', 14.0, '1AZ-FSE', 'RAV4L'],
+            '1000216': ['rav4:3', 'TA-ACA20W', 3750, 1785, 1685, 2280, 5.0, 4, 1270, '4WD', 15.0, '1AZ-FSE', 'RAV4L'],
+            '1000005': ['rav4:3', 'TA-ACA21W', 4145, 1785, 1705, 2490, 5.3, 5, 1350, '4WD', 14.0, '1AZ-FSE', 'RAV4L'],
+            '1000222': ['rav4:3', 'TA-ACA21W', 4145, 1735, 1690, 2490, 5.3, 5, 1300, '4WD', 15.0, '1AZ-FSE', 'RAV4L'],
+            '10030650': ['rav4:4', 'DBA-ACA31W', 4335, 1855, 1685, 2560, 5.4, 5, 1530, '4WD', 12.6, '2AZ-FE', 'RAV4'],
+            '10030651': ['rav4:4', 'DBA-ACA31W', 4335, 1815, 1685, 2560, 5.1, 5, 1530, '4WD', 12.6, '2AZ-FE', 'RAV4'],
+            '10030649': ['rav4:4', 'DBA-ACA36W', 4335, 1815, 1685, 2560, 5.1, 5, 1460, 'FF', 13.4, '2AZ-FE', 'RAV4'],
+          }
+          const id = spec.source.match(/\/(\d+)\/$/)?.[1]
+          const [key, code, length, width, height, wheelbase, radius, seats, weight, drive, economy, engine, model] = rows[id] ?? []
+          const launchSource = key === 'rav4:3'
+            ? 'https://global.toyota/jp/detail/12743130'
+            : 'https://global.toyota/jp/newsroom/toyota/21779736.html'
+          if (!key || (label.includes(':') && label.split(':').slice(0, 2).join(':') !== key) ||
+              spec.source !== `https://toyota.jp/ucar/catalog/brand-TOYOTA/car-${model}/${key === 'rav4:3' ? '200005' : '200511'}/${id}/` ||
+              spec.launchSource !== launchSource || spec.code !== code ||
+              spec.length !== length || spec.width !== width || spec.height !== height ||
+              spec.wheelbase !== wheelbase || spec.turningRadius !== radius || spec.seats !== seats ||
+              spec.weight !== weight || spec.drive !== drive || spec.fuelEconomy?.cycle !== '10・15' ||
+              spec.fuelEconomy.kmPerL !== economy || !spec.powertrain.startsWith(engine)) {
+            report('Toyota RAV4 source grade, dimensions, drive or fuel table differs')
+          }
+        }
         const match = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/$/.exec(spec.source)
         const sourceModel = match?.[1].replace(/_HYBRID$/, '').toLowerCase()
         const sameModel = sourceModel === slug || (slug === 'rav4' && ['rav4j', 'rav4l'].includes(sourceModel))

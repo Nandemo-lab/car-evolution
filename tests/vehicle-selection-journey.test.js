@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, verifiedResultPage } from '../src/vehicle-selection-journey.js'
+import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, sameTabJourneyReturn, verifiedResultPage } from '../src/vehicle-selection-journey.js'
 
 test('large verified searches expose every exact grade through bounded pages', () => {
   const matches = Array.from({ length: 97 }, (_, index) => ({ key: `noah:3:grade-${index}` }))
@@ -46,6 +46,20 @@ test('a valid comparison cannot be paired with an unrelated shared shortlist', (
     { keys: [], changed: false })
 })
 
+test('manually comparing two other verified grades replaces an old purchase shortlist pair', () => {
+  const added = { key: 'prius:4:2023-z', car: { slug: 'prius' }, index: 4, spec: { id: '2023-z' } }
+  const published = [...rows, added]
+  const previous = [rows[0].key, rows[1].key]
+  const compared = [rows[2], added]
+  const keys = resolvedComparisonKeys(compared.map(item => ({ car: item.car, index: item.index })),
+    compared.map(item => ({ slug: item.car.slug, spec: item.spec })), published)
+  assert.deepEqual(keys, [rows[2].key, added.key])
+  const aligned = alignSharedComparisonKeys(previous, keys, published)
+  assert.deepEqual(aligned, { keys: [rows[2].key, added.key, rows[0].key], changed: true })
+  assert.deepEqual(aligned.keys.slice(0, 2), keys, 'purchase steps use the pair just displayed')
+  assert.deepEqual(previous, [rows[0].key, rows[1].key], 'saved snapshot is not modified')
+})
+
 test('share URL contains only selected grades and known nonpersonal filters', () => {
   const query = candidateShareQuery([rows[0].key, rows[1].key], rows,
     { seats: '7', slidingDoors: true, query: 'private', lengthMax: '4700' }, '?left=voxy%3A3&right=sienta%3A2&purchaseYen=3000000&candidates=unknown')
@@ -58,6 +72,19 @@ test('share URL contains only selected grades and known nonpersonal filters', ()
   assert.equal(values.has('purchaseYen'), false)
   assert.equal(specJourneyLinks('unknown', rows), null)
   assert.equal(specJourneyLinks(rows[1].key, rows).parking, '/parking-clearance.html?spec=sienta%3A2%3A2022-hybrid-z-5-ff')
+})
+
+test('a copied return URL for another shortlist cannot inherit this tab search', () => {
+  const saved = [rows[0].key, rows[1].key]
+  const returnUrl = new URLSearchParams({ candidates: saved.join(','), journey: 'return' })
+  assert.equal(sameTabJourneyReturn(returnUrl.get('candidates'), rows, saved, returnUrl.get('journey')), true)
+  const copied = new URLSearchParams({ candidates: [rows[2].key, rows[1].key].join(','), journey: 'return' })
+  assert.equal(sameTabJourneyReturn(copied.get('candidates'), rows, saved, copied.get('journey')), false)
+  assert.equal(sameTabJourneyReturn(saved.join(','), rows, [rows[1].key, rows[0].key], 'return'), false,
+    'a reordered shared pair is also a different journey')
+  assert.equal(sameTabJourneyReturn(saved.join(','), rows, saved, null), false)
+  assert.equal(sameTabJourneyReturn(`${saved[0]},forged:0:grade`, rows, saved, 'return'), false)
+  assert.equal(sameTabJourneyReturn(saved.join(','), rows, null, 'return'), false, 'new tabs do not recover old filters')
 })
 
 test('changing several filters flags stale shortlist grades while preserving exact keys', () => {

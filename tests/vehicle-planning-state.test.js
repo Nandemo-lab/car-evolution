@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { saveCandidateList, restoreCandidateList, clearSavedCandidates, exactComparisonKeys, routeCandidatesForSpec, readJourneyFilters, writeJourneyFilters, candidateShareQuery } from '../src/vehicle-selection-journey.js'
-import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
+import { cleanPlanningState, updatePlanningState, readPlanningState, clearPlanningState, removePlanningValue, clearGradeFinanceForUnboundOffer, readJourneyCandidates, writeJourneyCandidates } from '../src/vehicle-planning-state.js'
 
 const storage = () => {
   const data = new Map()
@@ -20,6 +20,36 @@ test('local candidate save is explicit, limited to three published grades and cl
   assert.equal(clearSavedCandidates(store), true)
   assert.deepEqual(restoreCandidateList(rows, store), [])
   assert.equal(saveCandidateList(['invented:0:grade'], rows, store), false)
+})
+
+test('deleting only the saved snapshot keeps the current shortlist through parking and back', () => {
+  const local = storage()
+  const session = storage()
+  const keys = rows.slice(0, 2).map(row => row.key)
+  assert.ok(saveCandidateList(keys, rows, local))
+  assert.ok(writeJourneyCandidates(keys, rows, session))
+  assert.ok(clearSavedCandidates(local))
+  assert.deepEqual(restoreCandidateList(rows, local), [])
+  assert.deepEqual(readJourneyCandidates(rows, session), keys)
+  assert.deepEqual(routeCandidatesForSpec(keys[1], readJourneyCandidates(rows, session), rows), keys)
+})
+
+test('an explicitly saved shortlist can be restored after this tab removes every working candidate', () => {
+  const local = storage()
+  const session = storage()
+  const keys = rows.slice(0, 2).map(row => row.key)
+  assert.ok(saveCandidateList(keys, rows, local))
+  assert.ok(writeJourneyCandidates([], rows, session))
+  assert.deepEqual(readJourneyCandidates(rows, session), [], 'an intentionally empty working list suppresses automatic restore')
+  const restored = restoreCandidateList(rows, local)
+  assert.deepEqual(restored, keys)
+  assert.ok(writeJourneyCandidates(restored, rows, session))
+  assert.deepEqual(readJourneyCandidates(rows, session), keys)
+  assert.deepEqual(routeCandidatesForSpec(keys[1], readJourneyCandidates(rows, session), rows), keys)
+  assert.equal(local.getItem('carvista.buyer-planning.v1'), null, 'private planning values are never saved with candidates')
+  assert.ok(clearSavedCandidates(local))
+  assert.deepEqual(restoreCandidateList(rows, local), [])
+  assert.deepEqual(readJourneyCandidates(rows, session), keys, 'an unavailable snapshot cannot replace current candidates')
 })
 
 test('same-tab filter choices survive tool navigation without entering the shared URL or local save', () => {
@@ -126,6 +156,23 @@ test('invalid or forged loan assumptions cannot be restored as a usable grade', 
   assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 0, loanMonths: 0 } } }), {})
   assert.deepEqual(cleanPlanningState({ costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } }),
     { costByGrade: { [key]: { loanPrincipalYen: 100000000, loanMonths: 1 } } })
+})
+
+test('an unassigned B offer never becomes the verified A grade loan amount', () => {
+  const store = storage()
+  const [first, second] = rows.map(row => row.key)
+  updatePlanningState({ purchaseByGrade: { [first]: 2800000, [second]: 2100000 },
+    costByGrade: { [first]: { downPaymentYen: 300000, loanPrincipalYen: 2500000, loanMonths: 84, annualRatePercent: 2.4 },
+      [second]: { downPaymentYen: 100000, loanPrincipalYen: 2000000, loanMonths: 60 } } }, store)
+  assert.equal(clearGradeFinanceForUnboundOffer(first, store), true)
+  const state = readPlanningState(store)
+  assert.equal(state.purchaseByGrade[first], undefined)
+  assert.deepEqual(state.costByGrade[first], { loanMonths: 84, annualRatePercent: 2.4 })
+  assert.equal(state.purchaseByGrade[second], 2100000)
+  assert.deepEqual(state.costByGrade[second], { downPaymentYen: 100000, loanPrincipalYen: 2000000, loanMonths: 60 })
+  assert.equal(clearGradeFinanceForUnboundOffer('forged<script>', store), false)
+  assert.deepEqual(readPlanningState(store), state)
+  assert.equal(store.getItem('carvista.verified-candidates.v1'), null)
 })
 
 test('replacing a compared car retains the newly entered price and costs', () => {

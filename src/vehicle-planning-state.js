@@ -99,6 +99,20 @@ export function removePlanningValue(name, storage, key = null) {
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
 }
 
+// The generic offer form's A/B labels have no verified-grade assignment.
+// A transferred amount is an on-screen draft, not a new price or principal
+// for the grade identified by the separate loan page URL.
+export function clearGradeFinanceForUnboundOffer(key, storage) {
+  if (!gradeKey.test(key || '')) return false
+  const state = readPlanningState(storage)
+  if (state.purchaseByGrade) delete state.purchaseByGrade[key]
+  if (state.costByGrade?.[key]) {
+    delete state.costByGrade[key].downPaymentYen
+    delete state.costByGrade[key].loanPrincipalYen
+  }
+  try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
+}
+
 // A temporary route back to exact published grades. Empty is an intentional
 // cleared list; null means this tab has not begun a candidate journey.
 export function readJourneyCandidates(rows, storage) {

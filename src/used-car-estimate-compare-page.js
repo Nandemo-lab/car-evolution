@@ -4,7 +4,7 @@ import './used-offer-compare.css'
 import { compareUsedOffers, borrowableOfferDifference } from './used-offer-compare.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
 import { compareAutoLoanTerms, loanInputMode } from './auto-loan-scenarios.js'
-import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
+import { readPlanningState, updatePlanningState, removePlanningValue, clearGradeFinanceForUnboundOffer, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { trackEvent } from './analytics.js'
@@ -42,9 +42,7 @@ form?.addEventListener('submit', event => {
         loanForm.elements.downMan.value = ''
         loanForm.elements.principalMan.value = principal
         if (selectedRow) {
-          removePlanningValue('purchaseYen', session(), selectedRow.key)
-          removePlanningValue('downPaymentYen', session(), selectedRow.key)
-          updatePlanningState({ costByGrade: { [selectedRow.key]: { loanPrincipalYen: Math.round(principal * 10000) } } }, session())
+          clearGradeFinanceForUnboundOffer(selectedRow.key, session())
         }
         loanForm.dispatchEvent(new Event('input', { bubbles: true }))
         loanResult.textContent = '下取り額は差額から控除済みです。さらに使う現金の頭金や借入対象外の費用を差し引き、実際の借入額に直してください。'

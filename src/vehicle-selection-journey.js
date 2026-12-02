@@ -40,6 +40,15 @@ export function selectCandidateKeys(raw, rows) {
   return keys.every(key => published.has(key)) ? keys : []
 }
 
+// A return link has no private search word. Restore the tab's filters only
+// when its exact shortlist is the one the visitor just took to another tool.
+// A copied return URL for different cars behaves as a fresh shared URL.
+export function sameTabJourneyReturn(raw, rows, sessionKeys, marker) {
+  const shared = selectCandidateKeys(raw, rows)
+  return marker === 'return' && shared.length > 0 && Array.isArray(sessionKeys) &&
+    shared.length === sessionKeys.length && shared.every((key, index) => key === sessionKeys[index])
+}
+
 // A previously published grade can later be withheld. Recover the other
 // still-published choices from this device, while keeping shared URL parsing
 // strict and refusing duplicated or overlong saved lists.
