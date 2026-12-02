@@ -26,3 +26,13 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 **追加状態（同日）：** PR #9 はコミット `7a26a1a7c2286f704618456f43f2a68d9fd3ac9e` で main に統合。フリード型式ガイドを含む114 URLの隔離ビルド、67件のスマホ/PC画面確認、357画像のバイト一致、公開後の全URL照合スクリプトの隔離実配信検証が成功。本番の111 URLを114 URLへ更新した証拠ではない。この記録を含む後続コミットを公開する場合、Workflowの `expected_sha` は実際のmain先端へ更新してから実行する。
 
 **追加状態（同日、認証経路変更）：** PR #12とPR #14をmainに統合し121 URLの公開候補。PR #13の全面デザインは別ブランチ。クラウドブラウザでGoogleとメール方式が403となり再試行しない。`docs/operations/local-codex-bootstrap-2026-11-29.md` の一経路を推奨。Workflowに357画像の固定SHA256台帳、現行デザインCSSのblob固定、3新記事の存在、公開後の全URL・3フォント・357画像の実配信バイト照合を追加。変更済み検証スクリプトは同一121 URLの隔離サーバーで `errors: []`、画像357件を確認。本番公開、トークン、環境Secretの実確認は依然未完了。
+
+
+## 2026-12-02: TOP先行公開と今後の手動配信
+
+- OWNER承認済みTOPだけの候補は `8573baf161e99f1cd02734d5acd06cdafa38d997`。main統合済みの `deploy-approved-top-only.yml` はこのSHAに固定し、111 URL・既存357画像・新規7車種画像・VOXYメイン画像を検査する。PR #114以降の開発候補は公開しない。
+- 今後mainの成果を公開する場合は `deploy-cloudflare-static.yml` を使い、OWNERが承認したmainの完全SHAを `expected_sha` に指定する。mainが変わればジョブは停止する。両Workflowとも `carvista-production` 環境のmain限定ルールを使い、公開前にbuild、全テスト、画像ハッシュとURLを検査する。
+- GitHub環境でOWNERをRequired reviewerに設定し、本人が実行ごとに承認する。承認者のGitHubアカウントは本人の明示確認を得て設定する。環境のSecretはジョブ承認まで提供されない。現在、承認者設定と配信Secretは未完了。
+- CloudflareのAccount API tokenを `carvista-static` 個別WorkerのEditorに限定する。DNS/Routes Write、全WorkersのEditor/Admin、他の製品の権限は付けない。画面で個別Workerを選べない場合は権限を広げずに止め、実際の選択肢をOWNERへ伝える。発行時の有効期限は任意なので、期限なしを選ぶ場合でも対象Workerと権限を定期確認し、漏えい疑い・権限変更・失効・Cloudflareの仕様変更時に同等権限で更新する。期限を設定した場合は満了前にSecretを差し替え、読み取り検査が成功してから旧トークンを失効する。
+- スマートフォンからの設定入口: Cloudflareアカウントのトークン `https://dash.cloudflare.com/?to=/:account/api-tokens`、Account IDはCloudflareのWorkers & Pages のAccount Details、GitHub環境Secretは `https://github.com/Nandemo-lab/car-evolution/settings/environments/28889381056/edit`。Secret名は `CARVISTA_CF_DEPLOY_TOKEN` と `CARVISTA_CF_ACCOUNT_ID`。秘密値をチャット、ソース、ログへ貼らない。
+- 両Workflowとも配信直前に現行Worker versionを取得し、全URLと承認済み画像の配信照合が失敗した場合は直前versionへ自動復旧する。一般公開版の手動検査にはスマホ390px/PC1440px・検索・YEAR FINDER・比較・GA4・広告も含む。ロールバック実時間は未測定で、本番配信の成功とは別に記録する。
