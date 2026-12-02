@@ -83,6 +83,26 @@ export function validateExactSpec(spec, generation, label) {
         report('SUBARU FORESTER phase36 individual U-Car grade differs')
       }
     }
+    if (slug === 'forester' && /^subaru-phase38-forester-sj-/.test(spec.id)) {
+      const rows = {
+        '10079762': ['2012年11月 2.0i-L', 4595, 1695, 1480, 'CVT', 15.2, true],
+        '10094330': ['2014年11月 2.0i-L', 4595, 1715, 1440, '6MT', 13.4, true],
+        '10100330': ['2015年11月 2.0i', 4610, 1715, 1450, '6MT', 13.4, true],
+        '10100341': ['2015年11月 X-BREAK', 4610, 1735, 1510, 'CVT', 16.0, false],
+        '10100343': ['2015年11月 S-Limited', 4595, 1715, 1510, 'CVT', 16.0, false],
+      }
+      const id = spec.id.replace('subaru-phase38-forester-sj-', '')
+      const [grade, length, height, weight, gearbox, economy, mobile] = rows[id] ?? []
+      if (!grade || spec.source !== `https://ucar.subaru.jp/php/catalog/grade.php?${mobile ? 'baitai=iphone&' : ''}cat_id=${id}` ||
+          spec.grade !== `${grade}・2.0L自然吸気・${gearbox}・4WD・5人乗り` ||
+          spec.code !== 'DBA-SJ5' || spec.length !== length || spec.width !== 1795 ||
+          spec.height !== height || spec.wheelbase !== 2640 || spec.turningRadius !== 5.3 ||
+          spec.seats !== 5 || spec.weight !== weight || spec.drive !== '4WD' ||
+          spec.powertrain !== `FB20 1.995L ガソリン・${gearbox}` ||
+          spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy) {
+        report('SUBARU FORESTER SJ individual U-Car grade or JC08 differs')
+      }
+    }
     if (catalog) {
       const expected = catalogCars[slug] ?? [slug.replaceAll('-', '_').toUpperCase()]
       if (!expected.includes(catalog[1])) report('catalog vehicle differs from selected car')
@@ -593,7 +613,7 @@ export function validateExactSpec(spec, generation, label) {
             spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230413-01-j') {
           report('Nissan SERENA PDF grade table or e-POWER release differs')
         }
-      } else if (slug === 'roox' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA1/20230417/roox_specsheet.pdf#page=3') {
+      } else if (slug === 'roox' && !/^nissan-202306-roox-phase38-/.test(spec.id) && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA1/20230417/roox_specsheet.pdf#page=3') {
         const columns = new Map([
           ['S / 2WD / 5AA-B44A / 4', ['S', 'FF', '5AA-B44A', 1780, 950]],
           ['Xターボ / 2WD / 4AA-B45A / 4', ['Xターボ', 'FF', '4AA-B45A', 1780, 970]],
@@ -667,6 +687,30 @@ export function validateExactSpec(spec, generation, label) {
             spec.powertrain !== `BR06 0.659L ガソリン${turbo ? 'ICターボ' : ''}＋SM21マイルドハイブリッド・CVT` ||
             spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
           report('Nissan ROOX 2020 launch grade column differs')
+        }
+      } else if (slug === 'roox' && /^nissan-202306-roox-phase38-/.test(spec.id)) {
+        const columns = {
+          'ff-4': ['ハイウェイスターX', 'FF', '5AA-B44A', 960, false, 20.9],
+          'ff-5': ['ハイウェイスターX プロパイロットエディション', 'FF', '5AA-B44A', 980, false, 20.9],
+          'ff-6': ['ハイウェイスターGターボ', 'FF', '4AA-B45A', 990, true, 19.2],
+          'ff-7': ['ハイウェイスターGターボ プロパイロットエディション', 'FF', '4AA-B45A', 1010, true, 19.2],
+          '4wd-4': ['ハイウェイスターX', '4WD', '5AA-B47A', 1020, false, 19.0],
+          '4wd-5': ['ハイウェイスターX プロパイロットエディション', '4WD', '5AA-B47A', 1040, false, 19.0],
+          '4wd-6': ['ハイウェイスターGターボ', '4WD', '4AA-B48A', 1040, true, 17.5],
+          '4wd-7': ['ハイウェイスターGターボ プロパイロットエディション', '4WD', '4AA-B48A', 1060, true, 17.5],
+        }
+        const number = spec.id.replace('nissan-202306-roox-phase38-', '')
+        const [trim, drive, code, weight, turbo, economy] = columns[number] ?? []
+        if (!trim || spec.source !== 'https://history.nissan.co.jp/ARCHIVES/PDF/ROOX/BA1/20230417/roox_specsheet.pdf#page=3' ||
+            spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/230417-01-j' ||
+            spec.sourceColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${number.split('-')[1]} / ${weight}kg / 2023 facelift standard` ||
+            spec.grade !== `2023年6月 ${trim}・${drive}・CVT・4人乗り（2023年4月発表、メーカーオプション非装着）` ||
+            spec.code !== code || spec.drive !== drive || spec.seats !== 4 ||
+            spec.length !== 3395 || spec.width !== 1475 || spec.height !== (drive === 'FF' ? 1780 : 1800) ||
+            spec.wheelbase !== 2495 || spec.turningRadius !== (turbo ? 4.8 : 4.5) || spec.weight !== weight ||
+            spec.powertrain !== `BR06 0.659L ガソリン${turbo ? 'ICターボ' : ''}＋SM21マイルドハイブリッド・CVT` ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy) {
+          report('Nissan ROOX 2023 facelift grade column differs')
         }
       } else if (slug === 'roox' && /^https:\/\/history\.nissan\.co\.jp\/ARCHIVES\/PDF\/ROOX\/(?:BA1\/20200225\/roox_specsheet\.pdf#page=2|BA2\/20250919\/roox_specsheet\.pdf#page=3)$/.test(spec.source)) {
         const old = spec.source.includes('/BA1/')
@@ -1603,11 +1647,19 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    if (selection.car.slug === 'forester' && selection.index === 3) {
+      const measured = spec => [spec.code, spec.length, spec.width, spec.height, spec.weight,
+        spec.drive, spec.powertrain].join('|')
+      for (const row of candidates.filter(spec => /^subaru-phase38-forester-sj-/.test(spec.id))) {
+        if (candidates.some(other => other.id !== row.id && measured(other) === measured(row)))
+          errors.push(`forester:3:${row.id}: duplicated measured grade configuration`)
+      }
+    }
     if (selection.car.slug === 'roox' && selection.index === 0) {
       const measured = spec => [spec.grade.match(/^\d{4}年\d+月/)?.[0], spec.code, spec.length,
         spec.width, spec.height, spec.weight, spec.drive, spec.turningRadius,
         spec.fuelEconomy?.cycle, spec.fuelEconomy?.kmPerL].join('|')
-      for (const row of candidates.filter(spec => /^nissan-202002-roox-phase37-/.test(spec.id))) {
+      for (const row of candidates.filter(spec => /^nissan-(?:202002-roox-phase37|202306-roox-phase38)-/.test(spec.id))) {
         if (candidates.some(other => other.id !== row.id && measured(other) === measured(row)))
           errors.push(`roox:0:${row.id}: duplicated measured grade configuration`)
       }

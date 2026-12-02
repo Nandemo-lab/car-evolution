@@ -117,14 +117,20 @@ test('fuel cost keeps test cycle fixed and recovers only a positive premium with
   const result = annualFuelComparison(params)
   assert.deepEqual([result.leftAnnualYen, result.rightAnnualYen, result.differenceYen], [90000, 135000, 45000])
   assert.equal(result.recoveryYears, 300000 / 45000)
+  assert.equal(result.recoverySide, 'left', 'the dearer left car is the one recovering its premium')
   assert.equal(annualFuelComparison({ ...params, leftPriceYen: '', rightPriceYen: '' }).recoveryYears, null)
+  assert.equal(annualFuelComparison({ ...params, leftPriceYen: '', rightPriceYen: '' }).recoverySide, null)
   assert.throws(() => annualFuelComparison({ ...params, rightEconomy: { cycle: 'JC08', kmPerL: 16 } }), /同一測定方式/)
   assert.throws(() => annualFuelComparison({ ...params, distanceKm: -2 }), /年間走行距離/)
   assert.throws(() => annualFuelComparison({ ...params, yenPerLitre: 0 }), /燃料単価/)
   assert.throws(() => annualFuelComparison({ ...params, leftPriceYen: 2500000, rightPriceYen: -1 }), /購入総額/)
   assert.throws(() => annualFuelComparison({ ...params, leftPriceYen: 2500000, rightPriceYen: '' }), /左右両方/)
   assert.throws(() => annualFuelComparison({ ...params, leftPriceYen: 2500000.5, rightPriceYen: 2500000 }), /購入総額/)
-  assert.equal(annualFuelComparison({ ...params, leftEconomy: { cycle: 'WLTC', kmPerL: 16 }, rightEconomy: { cycle: 'WLTC', kmPerL: 24 }, leftPriceYen: 2200000, rightPriceYen: 2500000 }).recoveryYears, 300000 / 45000)
+  const reverse = annualFuelComparison({ ...params, leftEconomy: { cycle: 'WLTC', kmPerL: 16 }, rightEconomy: { cycle: 'WLTC', kmPerL: 24 }, leftPriceYen: 2200000, rightPriceYen: 2500000 })
+  assert.equal(reverse.recoveryYears, 300000 / 45000)
+  assert.equal(reverse.recoverySide, 'right', 'the dearer right car is the one recovering its premium')
+  assert.equal(annualFuelComparison({ ...params, leftPriceYen: 2200000, rightPriceYen: 2500000 }).recoverySide, null,
+    'a cheaper car with lower fuel cost has no premium to recover')
 })
 
 test('fuel cost is offered only for comparable gasoline-priced catalog modes', () => {

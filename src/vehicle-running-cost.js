@@ -28,7 +28,7 @@ export function annualFuelComparison({ distanceKm, yenPerLitre, leftEconomy, rig
   }
   const annualYen = economy => Math.round(Number(distanceKm) / economy.kmPerL * Number(yenPerLitre))
   const left = annualYen(leftEconomy), right = annualYen(rightEconomy)
-  let recoveryYears = null
+  let recoveryYears = null, recoverySide = null
   const hasPrices = supplied(leftPriceYen) && supplied(rightPriceYen)
   if (supplied(leftPriceYen) !== supplied(rightPriceYen)) throw new RangeError('購入総額は左右両方を入力してください')
   if (hasPrices) {
@@ -36,9 +36,10 @@ export function annualFuelComparison({ distanceKm, yenPerLitre, leftEconomy, rig
         !Number.isInteger(Number(leftPriceYen)) || !Number.isInteger(Number(rightPriceYen))) throw new RangeError('購入総額を確認してください')
     const premium = Number(leftPriceYen) - Number(rightPriceYen)
     const saving = right - left
-    if (premium > 0 && saving > 0) recoveryYears = premium / saving
-    else if (premium < 0 && saving < 0) recoveryYears = -premium / -saving
+    if (premium > 0 && saving > 0) { recoveryYears = premium / saving; recoverySide = 'left' }
+    else if (premium < 0 && saving < 0) { recoveryYears = -premium / -saving; recoverySide = 'right' }
   }
   return { cycle: leftEconomy.cycle, leftAnnualYen: left, rightAnnualYen: right,
-    differenceYen: Math.abs(left - right), lowerFuelSide: left === right ? null : left < right ? 'left' : 'right', recoveryYears }
+    differenceYen: Math.abs(left - right), lowerFuelSide: left === right ? null : left < right ? 'left' : 'right',
+    recoveryYears, recoverySide }
 }

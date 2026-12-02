@@ -429,7 +429,7 @@ if (form) {
           leftEconomy: compared[0].spec.fuelEconomy, rightEconomy: compared[1].spec.fuelEconomy,
           leftPriceYen: fields.leftPriceYen.value, rightPriceYen: fields.rightPriceYen.value })
         const yen = value => value.toLocaleString('ja-JP')
-        output.innerHTML = `<p>左：約${yen(estimate.leftAnnualYen)}円/年、右：約${yen(estimate.rightAnnualYen)}円/年。${estimate.lowerFuelSide ? `${estimate.lowerFuelSide === 'left' ? '左' : '右'}が約${yen(estimate.differenceYen)}円/年少ない試算です。` : '燃料費は同じ試算額です。'}${estimate.recoveryYears != null ? ` 燃料費差だけによる購入総額差の回収：約${estimate.recoveryYears.toFixed(1)}年。` : ' 購入額の差を燃料費だけで回収する条件は表示できません。'}</p>`
+        output.innerHTML = `<p>左：約${yen(estimate.leftAnnualYen)}円/年、右：約${yen(estimate.rightAnnualYen)}円/年。${estimate.lowerFuelSide ? `${estimate.lowerFuelSide === 'left' ? '左' : '右'}が約${yen(estimate.differenceYen)}円/年少ない試算です。` : '燃料費は同じ試算額です。'}${estimate.recoveryYears != null ? ` 購入額が高い${estimate.recoverySide === 'left' ? '左' : '右'}の差額を燃料費差だけで回収：${estimate.recoveryYears < 0.05 ? '0.1年未満' : `約${estimate.recoveryYears.toFixed(1)}年`}。` : ' 購入額の差を燃料費だけで回収する条件は表示できません。'}</p>`
       } catch (error) { output.textContent = error.message }
     })
     if (userAction) trackEvent('compare_custom_generations', { left: compared[0].slug, right: compared[1].slug })

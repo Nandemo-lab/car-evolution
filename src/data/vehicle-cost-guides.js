@@ -17,6 +17,13 @@ export const vehicleCostGuides = [
     contractCheck: '2021年改良後のG二台の販売票で、ハイブリッドA202Aの駆動用電池に関する保証対象・期限と、ガソリンA201Aの12か月点検記録を別々に確認します。値札差30万円を例にした約11.7年は、保証修理や売却額を含まない燃料だけの仮定です。5年で乗り換える見積りなら、両車の実際の購入総額と5年後売却額の想定を同時に入れ、燃料差のために整備費をゼロ扱いしないでください。',
     used: '型式5AA-A202Aと5BA-A201Aを車検証で照合します。2021年以前の1.0Lターボ・4WD、後年の一部改良仕様へ28.0/20.7の公表値を移さないでください。掲載画像はハイブリッドZの制作物でGの外観や装備を証明しません。',
     related: '/raize-2019-g-ff-4wd-city-suv.html', relatedLabel: '2019年Gの駆動方式を区別',
+    batteryContext: {
+      title: '購入後の補機電池の規格',
+      prefix: '燃料費と購入総額を比べる際も、整備履歴の電池が何か確認します。ライズはハイブリッドのLN0、ガソリンの電動パーキング有無によるM-42/N-55で条件が異なります。',
+      href: '/raize-a202-hybrid-gas-aux-battery-epb.html',
+      label: '補機電池と装備の照合順',
+      suffix: 'を確認してください。',
+    },
   },
   {
     slug: 'noah-90-hybrid-ff-efour-fuel-cost', car: 'noah', generation: 3,
