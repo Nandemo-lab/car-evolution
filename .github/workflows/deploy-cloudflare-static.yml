@@ -7,6 +7,10 @@ on:
         description: Full commit SHA reviewed for release
         required: true
         type: string
+      expected_url_count:
+        description: Approved sitemap URL count (111 or more)
+        required: true
+        type: number
 
 permissions:
   contents: read
@@ -29,6 +33,7 @@ jobs:
         shell: bash
         run: |
           test "$GITHUB_REF" = 'refs/heads/main' || { echo 'Main branch only'; exit 1; }
+          [[ '${{ inputs.expected_sha }}' =~ ^[0-9a-f]{40}$ ]] || { echo 'A full commit SHA is required'; exit 1; }
           test "$GITHUB_SHA" = "${{ inputs.expected_sha }}" || { echo 'Reviewed SHA mismatch'; exit 1; }
       - uses: actions/setup-node@v4
         with:
@@ -40,24 +45,19 @@ jobs:
       - name: Check release contents without modifying source assets
         shell: bash
         run: |
-          test -f dist/sienta-10-model-codes.html
-          test -f dist/noah-80-used-check.html
-          test -f dist/solio-family-used-check.html
-          test -f dist/freed-2024-seats-used-check.html
-          test -f dist/fonts/ZenKakuGothicNew-Regular.woff2
-          test -f dist/fonts/ZenKakuGothicNew-Medium.woff2
-          test -f dist/fonts/ZenKakuGothicNew-Bold.woff2
+          test '${{ inputs.expected_url_count }}' -ge 111
+          test "$(grep -c '<loc>' dist/sitemap.xml)" -eq '${{ inputs.expected_url_count }}'
+          grep -q 'voxy-90-forest-20261202' dist/index.html
+          grep -q 'ca-pub-7907331904833321' dist/index.html
+          ! grep -qi noindex dist/index.html
           mapfile -d '' images < <(find public -type f \( -iname '*.png' -o -iname '*.webp' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.svg' -o -iname '*.ico' \) -print0)
-          test "${#images[@]}" -ge 357
+          test "${#images[@]}" -ge 364
           test "$(wc -l < docs/operations/approved-asset-sha256.txt)" -eq 357
+          test "$(wc -l < docs/operations/top-reviewed-assets-sha256.txt)" -eq 7
           sha256sum --check --status docs/operations/approved-asset-sha256.txt || { echo 'An approved source image differs'; exit 1; }
-          if [ "${#images[@]}" -gt 357 ]; then
-            test -f docs/operations/top-reviewed-assets-sha256.txt
-            test -f docs/operations/top-hero-asset-sha256.txt
-            sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
-            sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
-          fi
-          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6 || { echo 'Unapproved full design in release'; exit 1; }
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = 5741e7bcddaf69269ea65b65d2490e12360467d8 || { echo 'Adopted TOP design changed'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Record active Worker version before deployment
         id: baseline
@@ -86,7 +86,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
       - name: Verify every production URL, canonical, font and approved image
-        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-approved-release.mjs
       - name: Restore previous Worker version when verification fails
         if: ${{ failure() && steps.deploy.outcome == 'success' && steps.baseline.outputs.version != '' }}
         env:
