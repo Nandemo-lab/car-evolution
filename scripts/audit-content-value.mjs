@@ -34,6 +34,10 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  // The 2026 grade and accessory decisions have no individually matched art.
+  '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
+  '/roox-bb-2026-x-vs-x-turbo-uphill.html',
+  '/roox-bb-2026-rock-creek-turbo-price.html',
   '/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html',
   '/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html',
   '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',

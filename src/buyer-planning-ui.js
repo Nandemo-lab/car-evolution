@@ -7,7 +7,7 @@ const yen = value => value.toLocaleString('ja-JP')
 const storage = () => { try { return sessionStorage } catch { return null } }
 const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
-const number = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+export const planningNumberInput = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="${name === 'yenPerLitre' ? 'decimal' : 'numeric'}" min="${min}" max="${max}" step="${name === 'yenPerLitre' ? '0.1' : '1'}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
 
 // Explain unusable grade combinations before the visitor fills in the many
 // monetary assumptions. A catalog row without a verified fuel cycle remains
@@ -32,13 +32,13 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   section.innerHTML = `<summary>候補の条件を引き継いで、3・5・10年の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
     <form data-planning-form><div class="vehicle-filter-controls">
-      ${number('spaceLength', '駐車枠の奥行き（mm）', 2000, 15000)}
-      ${number('spaceWidth', '駐車枠の幅（mm）', 1200, 10000)}
-      ${number('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
-      ${number('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
-      ${number('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
-      ${number('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
-      ${number('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
+      ${planningNumberInput('spaceLength', '駐車枠の奥行き（mm）', 2000, 15000)}
+      ${planningNumberInput('spaceWidth', '駐車枠の幅（mm）', 1200, 10000)}
+      ${planningNumberInput('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
+      ${planningNumberInput('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
+      ${planningNumberInput('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
+      ${planningNumberInput('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
+      ${planningNumberInput('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
     <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。7年を追加する場合は全候補の7年後売却想定額も入力してください。返済期間は各保有期間と同じ36・60・84・120か月、元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`

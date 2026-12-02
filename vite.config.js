@@ -585,6 +585,9 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'hustler-mr92-2026-g-vs-x-safety-cabin.html': { name: '2026年ハスラーG/Xの安全と室内', title: '2026年ハスラーGとX｜共通安全装備と室内の価格差 | CarVista', description: '2026年改良の自然吸気2WD・CVTでG/Xを固定。BSM・RCTAや電動パーキングは共通、発表時159,500円差とナビ込み予算を確認。', image: '/favicon.ico', models: [{ name: 'ハスラー MR92S', url: '/cars/hustler.html' }] },
+  'roox-bb-2026-x-vs-x-turbo-uphill.html': { name: '2026年ルークスXの自然吸気とターボ', title: '2026年ルークスXとXターボ｜坂道と本体価格差 | CarVista', description: '2026年11月の同じ標準外装Xで自然吸気とターボを2WD・4WD別に比較。本体201,300円差と共通の快適装備を分ける。', image: '/favicon.ico', models: [{ name: 'ルークス BB系', url: '/cars/roox.html' }] },
+  'roox-bb-2026-rock-creek-turbo-price.html': { name: '2026年ルークスROCK CREEKターボの防水装備', title: '2026年ルークスROCK CREEKターボ｜防水装備と価格 | CarVista', description: 'XターボとROCK CREEKターボを同じ駆動で比較。発表時の本体差、防水シート・防汚荷室と専用オプションの見積条件を確認。', image: '/favicon.ico', models: [{ name: 'ルークス BB系', url: '/cars/roox.html' }] },
   'hustler-toughwild-2024-spacia-gear-2024-school-run.html': { name: '2024年タフワイルドとギアの送迎', title: '2024年ハスラー タフワイルドとスペーシア ギア｜送迎 | CarVista', description: '同じ自然吸気2WD・CVTでも後席ドアと荷室の使い方が異なる。本体192,500円差、WLTC25.0/23.9km/Lを条件固定。', image: '/favicon.ico', models: [{ name: 'ハスラー MR92S', url: '/cars/hustler.html' }, { name: 'スペーシア ギア', url: '/cars/spacia.html' }] },
   'serena-c28-2026-black-epower-2wd-e4orce-snow.html': { name: '2026年セレナBlackの2WD/4WD', title: '2026年セレナBlack Edition｜e-POWERとe-4ORCE | CarVista', description: '同じ7人乗りBlack Editionの2WD 393.25万円と4WD 429.88万円。雪道での駆動、冬タイヤと総費用を分けて判断。', image: '/favicon.ico', models: [{ name: 'セレナ C28', url: '/cars/serena.html' }] },
 

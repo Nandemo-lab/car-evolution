@@ -39,7 +39,7 @@ export function validateExactSpec(spec, generation, label) {
     if (key === 'doorSource' && !spec[key]) { report('sliding-door source missing'); continue }
     let url
     try { url = new URL(spec[key]) } catch { report(`${key} URL invalid`); continue }
-    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.co\.jp)|newsroom\.mazda\.com|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
+    if (url.protocol !== 'https:' || !/^(?:(?:[a-z0-9-]+\.)*(?:toyota\.jp|global\.toyota|honda\.co\.jp|nissan\.co\.jp|autech\.co\.jp|suzuki\.co\.jp|mazda\.co\.jp|subaru\.jp|daihatsu\.co\.jp|mitsubishi-motors\.(?:co\.jp|com))|newsroom\.mazda\.com|www-asia\.nissan-cdn\.net)$/.test(url.hostname)) report(`${key} must be an official HTTPS source`)
   }
   // Catalog pages identify one model and release month. A valid Toyota URL
   // for another sibling car must never certify this grade's measurements.
@@ -997,6 +997,20 @@ export function validateExactSpec(spec, generation, label) {
             spec.fuelEconomy?.cycle !== (hybrid ? 'WLTC' : 'JC08') ||
             spec.fuelEconomy.kmPerL !== (hybrid ? 20.0 : economy))
           report('Honda STEP WGN 2019 archive grade differs from official table')
+      } else if (slug === 'pajero' && /^mitsubishi-1999(?:09|10)-pajero-/.test(spec.id)) {
+        const columns = {
+          'mitsubishi-199909-pajero-short-v68w': ['1999年9月 ショートホイールベース', 'KH-V68W', 'Pajero short wheelbase / 1999 September / KH-V68W / 5 / 4M41 / 4WD / 4AT', 5, 1940, 10.8, '4M41 3.200L 直噴ディーゼルターボ・4AT'],
+          'mitsubishi-199910-pajero-long-v75w': ['1999年10月 ロングホイールベース', 'GH-V75W', 'Pajero long wheelbase / 1999 October / GH-V75W / 7 / 6G74 / 4WD / 4AT', 7, 2020, 8.7, '6G74 3.496L GDI ガソリン・4AT'],
+        }
+        const [grade, code, column, seats, weight, economy, engine] = columns[spec.id] ?? []
+        if (!grade || spec.source !== 'https://www.mitsubishi-motors.com/en/corporate/social/pdf/2000e_all.pdf#page=22' ||
+            !spec.grade.startsWith(grade) || spec.code !== code || spec.sourceColumn !== column ||
+            spec.drive !== '4WD' || spec.seats !== seats || spec.weight !== weight ||
+            spec.powertrain !== engine || spec.fuelEconomy?.cycle !== '10・15' ||
+            spec.fuelEconomy.kmPerL !== economy ||
+            ['length', 'width', 'height', 'wheelbase', 'turningRadius'].some(key => spec[key] !== undefined)) {
+          report('Mitsubishi 1999 environmental report model column or unsupported body dimension differs')
+        }
       } else if (slug === 'pajero' && /^mitsubishi-202610-pajero-/.test(spec.id)) {
         const announced = {
           'mitsubishi-202610-pajero-super-exceed-announced': ['SUPER EXCEED', 1910, 2460],
@@ -1169,6 +1183,14 @@ export function validateExactSpec(spec, generation, label) {
           'GRADE__10139883/': ['move', '2021年9月', 'L SAIII', '5BA-LA150S', 'FF'],
           'GRADE__10139880/': ['move', '2021年9月', 'Xターボ SAIII', '3BA-LA150S', 'FF'],
           'GRADE__10158403/': ['move', '2025年6月', 'L', '5BA-LA860S', '4WD'],
+          'GRADE__10036495/': ['move', '2006年10月', 'X', 'DBA-L175S', 'FF'],
+          'GRADE__10036490/': ['move', '2006年10月', 'Xリミテッド', 'DBA-L175S', 'FF'],
+          'GRADE__10036487/': ['move', '2006年10月', 'カスタムX', 'DBA-L185S', '4WD'],
+          'GRADE__10036485/': ['move', '2006年10月', 'カスタムXリミテッド', 'DBA-L175S', 'FF'],
+          'GRADE__10036494/': ['move', '2006年10月', 'カスタムXリミテッド', 'DBA-L185S', '4WD'],
+          'GRADE__10036486/': ['move', '2006年10月', 'カスタムR', 'CBA-L175S', 'FF'],
+          'GRADE__10036493/': ['move', '2006年10月', 'カスタムR', 'CBA-L185S', '4WD'],
+          'GRADE__10036492/': ['move', '2006年10月', 'カスタムRS', 'CBA-L185S', '4WD'],
           'GRADE__10145566/': ['tanto', '2022年10月', 'ファンクロス', '5BA-LA650S', 'FF'],
           'GRADE__10145587/': ['tanto', '2022年10月', 'ファンクロスターボ', '5BA-LA660S', '4WD'],
           'GRADE__10140066/': ['tanto', '2021年9月', 'Xターボ', '5BA-LA650S', 'FF'],

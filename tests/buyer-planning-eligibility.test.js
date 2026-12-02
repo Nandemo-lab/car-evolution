@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planningEligibility } from '../src/buyer-planning-ui.js'
+import { planningEligibility, planningNumberInput } from '../src/buyer-planning-ui.js'
+import { annualFuelComparison } from '../src/vehicle-running-cost.js'
+import { compareOwnershipCosts } from '../src/ownership-cost.js'
+import { readPlanningState, updatePlanningState } from '../src/vehicle-planning-state.js'
 
 const row = (name, cycle, kmPerL, powertrain = 'ガソリン') => ({
   car: { vehicleName: name }, spec: { grade: '2020年 X FF', fuelEconomy: cycle ? { cycle, kmPerL } : undefined, powertrain },
@@ -15,4 +18,22 @@ test('a one-car or unsupported-grade journey explains the next action before ask
 test('mixed test cycles are rejected even when both figures exist, while a matching pair remains available', () => {
   assert.match(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'WLTC', 15)]), /JC08とWLTC/)
   assert.equal(planningEligibility([row('ノア', 'JC08', 16), row('ヴォクシー', 'JC08', 14.8)]), null)
+})
+
+test('a decimal fuel price survives the pair comparison handoff to the ownership form', () => {
+  const fuelInput = planningNumberInput('yenPerLitre', '燃料単価', 1, 1000, 170.5)
+  assert.match(fuelInput, /name="yenPerLitre"[^>]*inputmode="decimal"[^>]*step="0\.1"[^>]*value="170\.5"/)
+  assert.match(planningNumberInput('distanceKm', '走行距離', 1, 100000), /step="1"/)
+  const store = new Map()
+  const session = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) }
+  const economy = { cycle: 'WLTC', kmPerL: 20 }
+  const values = { distanceKm: 10000, yenPerLitre: 170.5 }
+  const pair = annualFuelComparison({ ...values, leftEconomy: economy, rightEconomy: economy, leftPriceYen: '', rightPriceYen: '' })
+  assert.equal(updatePlanningState(values, session), true)
+  const saved = readPlanningState(session)
+  assert.equal(saved.yenPerLitre, 170.5)
+  const candidate = key => ({ key, economy, purchaseYen: 2500000, downPaymentYen: 2500000, annualRatePercent: 0,
+    taxYen: 30000, insuranceYen: 60000, maintenanceYen: 50000, resaleYen: { 3: 1200000, 5: 800000, 10: 200000 } })
+  const ownership = compareOwnershipCosts({ candidates: [candidate('a'), candidate('b')], ...saved })
+  assert.equal(ownership.rows[0].fuelYen, pair.leftAnnualYen)
 })

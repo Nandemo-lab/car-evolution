@@ -1,7 +1,7 @@
 const generations = [
   { numeral:'I', era:'初代', title:'L系', code:'L04系（L044G / L049GWほか）', startYear:'1982', yearRange:'1982–1991', period:'1982年5月〜1991年', annotations:[{x:50,y:50,label:'角形ボディと短い前後オーバーハング',dir:'top',labelX:50}], facelift:{fromYear:'1982',toYear:'1991',note:'3ドアから始まり、5ドアを追加。型式・ボディで確認します。',points:['1982年：初代発売','1983年：5ドアを追加','中古車は型式とボディ長を照合']} },
   { numeral:'II', era:'2代目', title:'V20 / V40系', code:'V14 / V24 / V44 / V46系ほか', startYear:'1991', yearRange:'1991–1999', period:'1991年1月〜1999年', annotations:[{x:50,y:50,label:'丸みを帯びた大型ボディ',dir:'top',labelX:50}], facelift:{fromYear:'1991',toYear:'1999',note:'ワイド系を含め仕様が多いため、外観だけでグレードを断定しません。',points:['SUPER SELECT 4WDを採用','3ドア／5ドアを設定','型式とエンジンの組み合わせを確認']} },
-  { numeral:'III', era:'3代目', title:'V60 / V70系', code:'V63 / V65 / V73 / V75 / V78系ほか', startYear:'1999', yearRange:'1999–2006', period:'1999年9月〜2006年', annotations:[{x:50,y:50,label:'張り出したフェンダーと一体感あるボディ',dir:'top',labelX:50}], facelift:{fromYear:'1999',toYear:'2006',note:'モノコックを組み合わせた車体構造へ移行した世代です。',points:['1999年：3代目発売','2002年：外観を含む改良','年式と車両型式を併記して確認']} },
+  { numeral:'III', era:'3代目', title:'V60 / V70系', code:'V63 / V65 / V68 / V73 / V75 / V78系ほか', comparisonCodes:['V68W','V75W'], startYear:'1999', yearRange:'1999–2006', period:'1999年9月〜2006年', annotations:[{x:50,y:50,label:'張り出したフェンダーと一体感あるボディ',dir:'top',labelX:50}], facelift:{fromYear:'1999',toYear:'2006',note:'モノコックを組み合わせた車体構造へ移行した世代です。',points:['1999年：3代目発売','2002年：外観を含む改良','年式と車両型式を併記して確認']} },
   { numeral:'IV', era:'4代目', title:'V80 / V90系', code:'V83 / V87 / V88 / V93 / V97 / V98系ほか', startYear:'2006', yearRange:'2006–2019', period:'2006年10月〜2019年8月（国内）', annotations:[{x:50,y:50,label:'縦基調グリルと直線的なフロント',dir:'top',labelX:50}], facelift:{fromYear:'2006',toYear:'2019',note:'国内向けは2019年に販売を終了。海外向け生産終了時期とは分けます。',points:['2006年：4代目発売','2014年：外観を含む改良','2019年：国内向け販売終了']} },
   { numeral:'NEW', era:'新型・発売予定', generationLabel:'新型（発売予定）', title:'2026年モデル', code:'3DA-LH3W（メーカー発表値・発売前）', comparisonCodes:['LH3W'], startYear:'2026', yearRange:'2026年12月発売予定', period:'2026年12月17日 国内発売予定', image:'/images/cars/pajero/pajero-current-studio-v1.webp', excludeFromYearFinder:true, annotations:[{x:54,y:42,label:'SUPER EXCEED専用ハニカムグリル',dir:'top',labelX:55},{x:72,y:57,label:'縦型ランプのフロント意匠',dir:'bottom',labelX:75}], facelift:{fromYear:'2026',toYear:'発売予定',note:'掲載画像はSUPER EXCEED代表。EXCEED・GSR・GLSの横桟グリルと混同しません。',points:['2026年12月17日：国内発売予定','2.4Lクリーンディーゼルターボ＋8AT','7人乗り・Super Select 4WD-II／S-AWC']} },
 ]
@@ -17,19 +17,20 @@ export default {
     {generations:'4代目',label:'三菱自動車 対象年式・型式一覧：2006年発売型の型式と発表日',url:'https://www.mitsubishi-motors.com/jp/newsroom/important/detailg420_jp/pdf/entity_list_02.pdf'},
     {generations:'歴代',label:'三菱自動車 PAJERO 40周年公式資料',url:'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2023/20231107_1.html'},
     {generations:'歴代',label:'MITSUBISHI MOTORS Heritage car history',url:'https://www.mitsubishi-motors.com/en/company/history/car/'},
+    {generations:'3代目',label:'三菱自動車 2000年環境報告書・1999年ショートKH-V68W／ロングGH-V75W型式別列',url:'https://www.mitsubishi-motors.com/en/corporate/social/pdf/2000e_all.pdf#page=22'},
   ]},
   tagline:'1982年からの4世代と、2026年12月発売予定の新型を分けて確認。', heroImage:'/images/cars/pajero/pajero-current-studio-v1.webp', homeCardImage:'/images/top-cards/pajero.webp',
-  generationGuide:{title:'PAJEROの世代は型式と国内販売時期で確認',intro:'パジェロミニ、パジェロイオ、パジェロスポーツは別車種です。三菱の車史に載る旧型の寸法はボディ別の代表値で、年式・型式・グレード・駆動を固定した比較諸元ではありません。駐車枠や中古車の判断では車検証と同年式の諸元表を別途確認してください。新型は国内発売前のため、初度登録年からの判定対象には含めません。',layout:'chronology',items:generations.map((g,index)=>({title:`${g.era} ${g.title}`,description:[
+  generationGuide:{title:'PAJEROの世代は型式と国内販売時期で確認',intro:'パジェロミニ、パジェロイオ、パジェロスポーツは別車種です。三菱の車史に載る旧型の寸法はボディ別の代表値で、年式・型式・グレード・駆動を固定した比較諸元ではありません。3代目の1999年環境報告書はショートKH-V68WとロングGH-V75Wの型式・定員・重量・10・15モード燃費を同じ表で比較できますが、グレード名・車体寸法を示しません。駐車枠や中古車の判断では車検証と同年式の諸元表を別途確認してください。新型は国内発売前のため、初度登録年からの判定対象には含めません。',layout:'chronology',items:generations.map((g,index)=>({title:`${g.era} ${g.title}`,description:[
     '1982年のメタルトップとキャンバストップを分けます。三菱の車史にあるメタルトップ代表は3,930×1,680×1,865mm。1983年に追加されたロングボディへ、この寸法を転用しないでください。',
     '2代目欄のメタルトップ・ワイドフェンダー代表は4,030×1,785×1,815mm、ミッドルーフ・ワイドフェンダー代表は4,650×1,785×1,870mm。1993年追加エンジンや1997年ブリスターフェンダー車をこの代表値で断定しません。',
-    '3代目欄のショート代表は4,220×1,875×1,845mm、ロング代表は4,735×1,875×1,855mm。ビルトインフレーム構造と4輪独立懸架へ移行した世代ですが、2002年改良車の型式や寸法は現車の年次資料で確定します。',
+    '3代目の1999年環境報告書ではショートKH-V68W・ディーゼル4AT・5人乗りが1,940kg、10・15モード10.8km/L、ロングGH-V75W・GDIガソリン4AT・7人乗りが2,020kg、8.7km/Lです。別の車史掲載ショート・ロング代表寸法をこの型式の全長等として合成しません。2002年改良車も年次資料で確定します。',
     '4代目欄のショート代表は4,385×1,875×1,850mm、ロング代表は4,900×1,875×1,870mm。メーカーの年式・型式一覧は2006年発表型のCBA-V87Wなどを示しますが、代表寸法と特定グレードを組み合わせて比較データへ登録しません。',
     g.facelift.note,
   ][index],meta:`${g.code} · ${g.period}`}))},
   evolutionNotes:[
     {title:'車庫はボディ別に',text:'三菱の代表値では、1991年ワイドフェンダーと1999年ショートの全幅は1,785→1,875mm。全高もボディ形状で異なります。販売車の仕様が未確定の段階では駐車可否を断定せず、現車と車庫の開口・余裕を測ってください。',meta:'代表値は比較計算に使わない'},
     {title:'中古車は型式と改良月を分ける',text:'初代の1983年ロング追加、2代目の1993年エンジン追加・1997年外観変更、4代目の2008年ディーゼル追加・2010年改良は別の条件です。初度登録年だけではボディやエンジンを確定できません。',meta:'同年式のカタログと車検証を照合'},
-    {title:'2026年新型',text:'発売予定車として扱い、旧型4世代の代表寸法や燃費を新型へ転用しません。旧型のグレード別数値はメーカー公式の年式固定諸元が揃うまで比較対象外です。',meta:'2026年12月17日 国内発売予定'},
+    {title:'2026年新型',text:'発売予定車として扱い、旧型4世代の代表寸法や燃費を新型へ転用しません。旧型3代目の1999年環境報告書の数値は型式別の2列のみで、他年式や型式へ広げません。',meta:'2026年12月17日 国内発売予定'},
   ],
   guides:[{href:'/cars/delica-d5.html',label:'DELICA D:5を見る',description:'三菱の3列車を用途の違いから確認。',image:'/images/top-cards/delica-d5.webp'},{href:'/cars/forester.html',label:'FORESTERを見る',description:'現行AWD SUVの世代を比較。',image:'/images/top-cards/forester.webp'}],
   seo:{title:'パジェロ歴代・型式｜1982年初代から2026年新型まで | CarVista',description:'三菱PAJEROの初代L系からV系4世代、2026年12月17日発売予定の新型までを公式資料で整理。型式、見分け方、SUPER EXCEEDの外観差を確認できます。'},
