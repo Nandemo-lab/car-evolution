@@ -87,6 +87,7 @@ import { phase50ToyotaAlphard2018HybridSpecs } from './phase50-toyota-alphard-20
 import { phase51ToyotaHarrierHybridSpecs } from './phase51-toyota-harrier-hybrid-specs.js'
 import { phase52ToyotaHarrier2017Specs } from './phase52-toyota-harrier-2017-specs.js'
 import { phase53ToyotaPrius20182020Specs } from './phase53-toyota-prius-2018-2020-specs.js'
+import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-minivan-hybrid-specs.js'
 import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
@@ -557,6 +558,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase51ToyotaHarrierHybridSpecs[key] ?? []),
     ...(phase52ToyotaHarrier2017Specs[key] ?? []),
     ...(phase53ToyotaPrius20182020Specs[key] ?? []),
+    ...(phase54Toyota2011MinivanHybridSpecs[key] ?? []),
     ...(phase31NissanDayzRoox2016Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
