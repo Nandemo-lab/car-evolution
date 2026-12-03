@@ -80,6 +80,7 @@ const officialPhotoFallbackGuides = new Set([
   '/nbox-jf3-2020-l-vs-ex-front-seat-door-airbag.html',
   '/nbox-jf3-2020-l-turbo-vs-ex-turbo-front-seat.html',
   '/nbox-jf3-2020-g-slope-vs-l-slope-wheelchair-budget.html',
+  '/nbox-jf3-2020-l-slope-vs-turbo-wheelchair-hill.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
