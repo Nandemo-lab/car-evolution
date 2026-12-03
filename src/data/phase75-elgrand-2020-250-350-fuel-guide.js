@@ -22,5 +22,6 @@ export const phase75Elgrand2020250350FuelGuide = {
     ['日産：E52のQR25DE・VQ35DE指定燃料', 'https://faq2.nissan.co.jp/faq/show/8073?category_id=603&site_domain=default'],
   ],
   related: '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html',
+  nextGuide: { href: '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html', label: '350のPremiumと通常仕様を7席・車重・発売時価格で比較', reason: '3.5Lの350でPremiumも候補なら、同じVQ35DEの通常350より標準重量が20kg増え、7人乗り限定になります。Urban CHROMEの全長と、発売時価格差576,400円も分けて確認します。' },
   actionHref: '/used-car-estimate-compare.html', actionLabel: '中古車の見積条件を比べる',
 }
