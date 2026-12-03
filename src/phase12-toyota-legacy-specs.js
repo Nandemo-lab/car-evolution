@@ -82,7 +82,8 @@ export const phase12ToyotaLegacySpecs = {
       seats: 5,
       weight: 1670,
       drive: "FF",
-      powertrain: "1MZ-FE 3.0L ガソリン",
+      powertrain: "1MZ-FE 2.994L プレミアムガソリン・5 Super ECT 5AT",
+      fuelEconomy: { cycle: "10・15", kmPerL: 9.7 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200302/10003007/",
     },
     {

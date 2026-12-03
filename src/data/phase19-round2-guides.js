@@ -20,6 +20,16 @@ export const phase19Round2Guides = [
     checkSteps: ['2016年のパワースライドと2020年改良のウェルカム機能を分ける。', '左右のドア、鍵、USBと後席乗降を現車で試す。', '電動ドアの補修保証と支払総額を比べる。'],
     sources: [['トヨタ2016年ルーミー発売・乗降装備','https://global.toyota/jp/newsroom/toyota/21819934.html'], ['トヨタ2020年ルーミー改良・ウェルカムドアとUSB','https://global.toyota/jp/newsroom/toyota/33670235.html']],
     related: '/roomy-2016-vs-2020-face.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '電動ドアと保証を確認',
+    decisionTable: {
+      title: '同じ「電動スライド」でも使い方を分ける',
+      columns: ['送迎で使う機能', '2016年発売期', '2020年9月改良期'],
+      rows: [
+        ['ドアの電動開閉', '当時のタイプ・オプション設定を照合', '改良後の年次別装備を照合'],
+        ['ウェルカムパワースライド', '2020年の名称だけで装着済みとしない', '予約開閉の操作を販売車の鍵で試す'],
+        ['USB端子', '購入個体の装着と位置を確認', '発表時の標準化対象、現車で位置を確認'],
+      ],
+      body: '子どもを抱える送迎地点で左右どちらのドアを使えるか実車で試し、修理保証と支払総額を分けて比較してください。初度登録2020年の個体は改良前の可能性もあります。',
+    },
   },
   {
     slug: 'roox-b4-2020-vs-2023-comfort-pack-rear', car: 'roox',
@@ -150,6 +160,15 @@ export const phase19Round2Guides = [
     checkSteps: ['2015年2GR-FE／6ATと2018年2GR-FKS／8ATを型式で分ける。','同じ同乗人数で変速と加速を試乗し、整備記録を照合する。','税・保険・車検・タイヤを同じ年数の見積りで比べる。'],
     sources: [['トヨタ2015年30系発売・V6と6 Super ECT','https://global.toyota/jp/newsroom/toyota/21800077.html'],['トヨタ2018年改良・V6 2GR-FKSと8AT','https://global.toyota/jp/newsroom/toyota/20433735.html']],
     related: '/alphard-30-zenki-kouki.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '3.5Lの購入総額を比較',
+    decisionTable: {
+      title: 'V6の二候補を見積書に書き分ける',
+      columns: ['候補', 'メーカーが発売時に示した構成', '中古車で確認する書面・状態'],
+      rows: [
+        ['2015年発売期3.5L', '2GR-FEと6 Super ECT', '車台番号・エンジン型式、変速の作動と整備記録'],
+        ['2018年1月改良期3.5L', '2GR-FKSとDirect Shift-8AT', '改良時点と実車の型式、8速ATの整備記録'],
+      ],
+      body: '初度登録が2018年の車をすべて改良後と扱わず、部品交換費と保証を個体ごとに見積もります。安全装備や外観の差は動力変更とは別の項目で照合してください。',
+    },
   },
   {
     slug: 'harrier-60-2017-turbo-vs-hybrid-ff-awd', car: 'harrier',
@@ -164,6 +183,22 @@ export const phase19Round2Guides = [
     checkSteps: ['2017年6月改良前後とエンジン型式・変速機を車台番号で確認する。','ターボ／自然吸気／E-Fourの駆動と整備記録を分ける。','同じ年間距離で燃料と修理保証を見積もる。'],
     sources: [['トヨタ2013年60系ハリアー発売とHVの発売予定','https://global.toyota/jp/newsroom/toyota/21777239.html'],['トヨタ2017年ターボ追加・エンジンと駆動の価格表','https://global.toyota/jp/newsroom/toyota/21822546.html']],
     related: '/harrier-60-2013-2017-safety-sense-parking.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '動力別の購入総額を比較',
+    decisionTable: {
+      title: '発売時価格は駆動を固定して読み替える',
+      columns: ['2017年PREMIUM発売時', '本体価格', 'ターボFFとの差'],
+      rows: [
+        ['2.0LターボFF', '3,519,720円', '基準'],
+        ['2.0Lターボ4WD', '3,714,120円', '194,400円。動力は同じで駆動が異なる'],
+        ['2.5LハイブリッドE-Four', '4,074,840円', '555,120円。動力も駆動も異なる'],
+      ],
+      body: 'ターボ4WDとハイブリッドE-Fourの本体差は360,720円ですが、これも同じ駆動機構の価格差ではありません。中古価格や燃料費へ発売時価格を流用せず、個体の過給系・電池・保証と現時点の支払総額を比べてください。',
+    },
+    decisionNote: {
+      title: '2017年PREMIUMでもターボFFとハイブリッドE-Fourは別条件',
+      intro: 'トヨタ2017年改良価格表ではPREMIUMの2.0LターボFFが3,519,720円、2.5LハイブリッドE-Fourが4,074,840円、本体差555,120円です。これは動力だけの差額ではなく駆動構成も異なります。ハイブリッドをターボ4WDと同条件にしたい場合はターボ4WDの3,714,120円を別に並べ、型式、変速機、駆動を見積書へ記載してください。',
+      body: 'カタログ燃費差から維持費を即断せず、試乗でターボの変速とハイブリッドの電装を確認。中古では過給機・駆動用電池の整備と保証、諸費用を同じ期間で比べます。',
+      href: '/used-car-estimate-compare.html', label: '購入総額の確認',
+    },
   },
   {
     slug: 'vezel-ru-2019-touring-turbo-vs-hybrid-rs', car: 'vezel',
@@ -307,6 +342,7 @@ export const phase19Round2Guides = [
   },
   {
     slug: 'freed-gb7-2016-idcd-vs-gt-2024-ehev-used', car: 'freed',
+    nextGuide: { href: '/freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six.html', label: '2代目末期の2022年CROSSTARを比べる', reason: '2022年の2代目末期でガソリンとi-DCDを同じ席数・駆動で比較し、2024年の2モーターe:HEVの寸法と分けてください。' },
     title: 'フリードの2016年i-DCDと2024年e:HEV｜中古ハイブリッドの世代差',
     intro: 'フリードのハイブリッドを世代横断で選ぶ場合、ガソリン車との差ではなく、旧型の1モーター7速DCTと新型の2モーター電気式無段変速機を区別します。同じハイブリッド名で整備や試乗の注意点が変わります。',
     answer: 'Hondaの2016年発売資料は1.5Lアトキンソンエンジンと1モーター内蔵7速DCTのSPORT HYBRID i-DCDを説明し、2024年はフリード初の2モーターe:HEVと電気式無段変速機を設定。どちらもFFと4WDの設定があります。年式や「ハイブリッド」の表示だけで同じ変速機と決めないでください。',
@@ -332,6 +368,16 @@ export const phase19Round2Guides = [
     checkSteps: ['80系HEVのFFと90系HEVのE-Fourを駆動表で分ける。','タイヤ・駆動系・電池診断と7人定員を現車で確認する。','冬道用途と総支払を同じ条件で比較する。'],
     sources: [['トヨタ2014年ノア・ヴォクシー発売と駆動表','https://global.toyota/jp/newsroom/toyota/21775271.html'],['トヨタ2022年新型ノア・E-Fourと価格表','https://global.toyota/jp/newsroom/toyota/36614622.html']],
     related: '/noah-80-2014-si-ff-4wd-height.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '冬用タイヤを含む総額を比較',
+    decisionTable: {
+      title: '冬の駆動条件から候補を減らす',
+      columns: ['必要条件', '2014年80系ハイブリッド', '2022年90系ハイブリッド'],
+      rows: [
+        ['電気式4WDが必須', '発売時はFFのみ。候補から外す', 'E-Fourを候補に残す。発売時は7人仕様を照合'],
+        ['FFでも運用できる', 'FF個体の整備と価格を確認', 'FFも含めて同じ席数と荷物で比べる'],
+        ['燃料差を金額にしたい', '2014年のJC08だけをWLTCから引かない', '同じ測定方式・正確な型式の値を揃えてから試算'],
+      ],
+      body: '冬用タイヤを装着したときの車庫出入口と、三列目を使う日の荷室を両世代で試してください。E-Fourという名称は雪道での停止距離を保証しません。',
+    },
   },
   {
     slug: 'serena-c27-2018-vs-c28-2023-epower-engine', car: 'serena',
@@ -374,6 +420,27 @@ export const phase19Round2Guides = [
     checkSteps: ['NHP10初代とMXPK新型、2021年Bの電池例外を固定する。','電池診断、警告、POWER+と事故履歴を現車で確認する。','同モード燃費と電池保証、車両総額を比較する。'],
     sources: [['トヨタ2011年新型アクア発売・小型ハイブリッド','https://global.toyota/jp/newsroom/toyota/21780024.html'],['トヨタ2021年新型アクア・バイポーラ型電池とB注記','https://global.toyota/jp/newsroom/toyota/35550666.html']],
     related: '/aqua-mxpk-2021-b-vs-z-grade.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '電池保証込みの総額を比較',
+    decisionTable: {
+      title: '電池の種類と電池の状態を別の質問にする',
+      columns: ['候補', '発売資料から言えること', '中古車で追加確認'],
+      rows: [
+        ['2011年初代NHP10', '初代の小型ハイブリッドシステム。2021年型の電池の説明を遡らせない', '駆動用電池の警告・点検結果と保証'],
+        ['2021年MXPK系B', 'バイポーラ型ニッケル水素電池搭載の対象から除外', 'Bの正式グレードと搭載電池の諸元'],
+        ['2021年MXPK系B以外', '発表時のバイポーラ型ニッケル水素電池搭載対象', 'その電池の現時点の状態、保証と修理履歴'],
+      ],
+      body: '発表資料の「搭載対象」と、走行距離の多い個体での「健全性」は別です。年式の新しさや電池の名称だけで診断費・交換費や残る保証を推定せず、候補二台の販売書面を揃えてください。',
+    },
+    decisionNote: {
+      title: '補機電池の交換と駆動用電池を分ける',
+      intro: '2021年以降のアクアで中古の「バッテリー交換済み」を見るなら、補機12Vと駆動用のどちらの作業か明細を確認します。',
+      body: '補機LN0の規格と後席下の位置は、駆動用電池の保証とは別の確認です。',
+      href: '/aqua-mxpk-auxiliary-battery-ln0-used-check.html', label: '補機LN0の現車確認',
+    },
+    relatedDecision: {
+      title: '関連する購入判断',
+      reason: '初代の候補をさらに絞る際は、2011年発売時のLとSの価格・燃費表示を別に比較できます。',
+      href: '/aqua-nhp10-2011-l-vs-s-ff-used-value.html', label: '初代アクアLとSの中古比較',
+    },
   },
   {
     slug: 'none-jg1-2012-cvt-vs-jg3-2020-rs-six-mt', car: 'n-one',

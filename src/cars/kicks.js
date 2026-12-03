@@ -4,7 +4,7 @@ const generations = [
 ]
 export default {
   eyebrow:'NEW MODEL',vehicleName:'KICKS',brand:'日産',maker:'NISSAN',order:40,
-  aliases:['KICKS','キックス','きっくす','P15','RP15','SNP15','P16','SNP16','6AA-RP15','6AA-P16','6AA-SNP16','X+','ROCK CREEK'],
+  aliases:['KICKS','キックス','きっくす','P15','RP15','SNP15','P16','SNP16','6AA-RP15','6AA-P16','6AA-SNP16'],
   designRole:'国内初代P15から新型P16までを、標準外装と派生仕様を分けて確認。',designIdentity:['Stacked lamps','3rd-generation e-POWER','e-4ORCE'],designAvoid:['overseas specification','ROCK CREEK mixing','G exterior generalization'],
   representativeGrade:'X・2WD',representativeColor:'レゾナンスブルー／ブラック2トーン',heroScrim:'8, 10, 13',
   references:{checkedAt:'2026年11月7日',items:[
