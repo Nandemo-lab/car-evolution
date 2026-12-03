@@ -190,6 +190,7 @@ import { phase53ToyotaPrius20182020Specs } from './phase53-toyota-prius-2018-202
 import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-minivan-hybrid-specs.js'
 import { phase118Toyota2012HybridPremiumSpecs } from './phase118-toyota-2012-hybrid-premium-specs.js'
 import { phase119Toyota2012GasSpecialSpecs } from './phase119-toyota-2012-gas-special-specs.js'
+import { phase120ToyotaHeritageSpecialSpecs } from './phase120-toyota-heritage-special-specs.js'
 import { phase55Toyota2011MinivanGasSpecs } from './phase55-toyota-2011-minivan-gas-specs.js'
 import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-minivan-gas-4wd-specs.js'
 import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
@@ -767,6 +768,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase54Toyota2011MinivanHybridSpecs[key] ?? []),
     ...(phase118Toyota2012HybridPremiumSpecs[key] ?? []),
     ...(phase119Toyota2012GasSpecialSpecs[key] ?? []),
+    ...(phase120ToyotaHeritageSpecialSpecs[key] ?? []),
     ...(phase55Toyota2011MinivanGasSpecs[key] ?? []),
     ...(phase56Toyota2011MinivanGas4wdSpecs[key] ?? []),
     ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
