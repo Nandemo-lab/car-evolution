@@ -24,6 +24,7 @@ export const phase21PowertrainGradeGuides = [
   },
   {
     slug: 'corollacross-2025-hybrid-g-vs-z-ff-equipment-budget', car: 'corolla-cross',
+    nextGuide: { href: '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html', label: 'GとSの22万円差・ホイール', reason: '2025年5月のハイブリッドFFでGからSは220,000円、SからZは450,000円、GからZは670,000円。G/Sの公表WLTCは同じ26.4km/Lで、純正17インチでもGはスチール、Sはアルミです。Zで必要な装備と67万円差を現車と見積書で評価します。' },
     title: '2025年カローラクロスのハイブリッドGとZ｜同じ燃費で67万円差を選ぶ',
     intro: '2025年5月改良後のハイブリッドGとZを、どちらも5人乗りFF・ZVG13で固定。2021年発売時のG/ZやGR SPORT、E-Fourとは別の価格・装備判断です。',
     answer: 'トヨタの2025年5月個別カタログではGが276万円、Zが343万円で発売時価格差は67万円。両車とも4455×1825×1620mm、WLTC 26.4km/L、最小回転半径5.2mです。燃費差でZの価格を回収する関係ではありません。Gに必要な用品を追加した総額と、Zの標準装備・メーカーオプションを分けて比較します。',
