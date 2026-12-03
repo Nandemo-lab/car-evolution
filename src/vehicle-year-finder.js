@@ -25,6 +25,15 @@ export function findGenerationsByYear(car, year) {
   })
 }
 
+export function yearFinderOptions(cars, now = new Date().getFullYear()) {
+  const starts = cars.flatMap(car => (car.generations || [])
+    .filter(generation => !generation.excludeFromYearFinder)
+    .map(generation => generationYearBounds(generation).start)
+    .filter(year => Number.isInteger(year) && year <= now))
+  const earliest = Math.min(now, ...starts)
+  return Array.from({ length: now - earliest + 1 }, (_, index) => now - index)
+}
+
 export function buildDealerQuestions(car, year, candidates) {
   const candidateNames = candidates.map(item => `${item.era} ${item.title}`).join('／') || '該当する世代'
   return `${car.vehicleName}（初度登録${year}年）の確認をお願いします。\n1. 車検証の型式と、車台番号の先頭部分を教えてください。\n2. 製造時期と、${candidateNames}のどれに該当するか確認できますか。\n3. グレード、2WD／4WD、パワートレインを教えてください。\n4. フロントまわりの交換・社外部品・修復歴があれば、その箇所を教えてください。`
@@ -41,7 +50,7 @@ export function bindYearFinder(cars) {
   carSelect.insertAdjacentHTML('beforeend', cars
     .slice().sort((a, b) => a.vehicleName.localeCompare(b.vehicleName, 'ja'))
     .map(car => `<option value="${escapeText(car.slug)}">${escapeText(car.vehicleName)}</option>`).join(''))
-  yearSelect.insertAdjacentHTML('beforeend', Array.from({ length: now - 1989 }, (_, index) => now - index)
+  yearSelect.insertAdjacentHTML('beforeend', yearFinderOptions(cars, now)
     .map(year => `<option value="${year}">${year}年</option>`).join(''))
 
   form.addEventListener('submit', event => {
