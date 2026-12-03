@@ -12,6 +12,8 @@ test('2025 STEP WGN welfare choice distinguishes wheelchair riding from second-r
   assert.match(guide.facts.find(([label]) => label === '2025年・2列目スロープ')?.[1] ?? '', /通常時6名／車いす乗車時7名/)
   assert.match(guide.facts.find(([label]) => label === '2025年・2列目リフト')?.[1] ?? '', /7名.*車いすから座席へ移乗/)
   assert.match(guide.fieldCheck, /2022年写真を2025年個体の寸法保証として使わず/)
+  assert.match(guide.facts.find(([label]) => label === 'スロープ2列目の実寸条件')?.[1] ?? '', /全幅700mm以下.*前端1,510mm以下、後端1,265mm以下/)
+  assert.match(guide.fieldCheck, /運転者の安全な着座位置と実車の固定具/)
   const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
   assert.match(html, /非課税/)
   const prior = await readFile(new URL('../stepwgn-2025-spada-slope-second-third-wheelchair-layout.html', import.meta.url), 'utf8')
