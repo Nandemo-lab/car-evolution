@@ -45,6 +45,7 @@ const officialPhotoFallbackGuides = new Set([
   '/rav4j-first-1994-three-five-door-gear-seats-garage.html',
   '/aqua-2013-gs-2014-height-turning-fuel-unknown.html',
   '/harrier-2000-g-package-four-aero-ir-height-fuel.html',
+  '/harrier-2000-v6-24-g-ff-four-premium-fuel-choice.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
