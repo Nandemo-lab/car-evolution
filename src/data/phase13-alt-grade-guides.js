@@ -10,8 +10,9 @@ export const phase13AltGradeGuides = [
     facts: [['対象年次', '2024年6月発売時のFREED CROSSTAR福祉車両。2026年改良車の装備・価格を混ぜない'], ['スロープ車の乗車', 'FFのe:HEVとガソリン。通常時5名／車いす乗車時6名。電動ウインチとリアクーラーを発表'], ['助手席リフトアップ', '2024年発売時はガソリンFF・6名。助手席の回転、昇降、背もたれ・位置調整を電動化'], ['発売時の希望価格', 'e:HEVスロープ3,295,000円、ガソリンスロープ2,977,000円、ガソリンリフトアップ2,995,000円。消費税非課税の表示'], ['使い方の分岐', '車いすのまま乗車するか助手席へ移乗するかで介助動線と荷室の残り方が異なる']],
     inspection: '中古車の「福祉仕様」は同じ構造とは限りません。車検証の定員・型式、ウインチの作動、車いす固定具、助手席の回転・昇降、取扱説明書と修理記録を販売店で照合します。2024年当時の非課税希望価格と今の支払総額は別です。',
     fieldCheck: '実際に使う車いすと介助者、同乗家族で駐車場から乗車まで試します。後方にスロープを伸ばす余地、助手席側の開閉余地、後席の人の足元、荷物の残る空間を測り、日常の駐車枠で再現してください。',
-    decision: '車いすから移乗しない利用が中心ならスロープ機構の状態と後方余地を優先。助手席に移乗できるならリフトアップの操作・座り心地と家族6人の席を確認します。正式仕様と納車後の整備費を同条件の見積書に分けてください。',
-    sources: [['Honda 2024年新型FREED発売・福祉車両と価格','https://global.honda/jp/news/2024/4240627-freed.html'], ['Honda 2024年発売資料PDF・福祉車両一覧','https://global.honda/content/dam/site/global-jp/news-new/cq_img/2024/06/4240627-freed/4240627-freed.pdf#page=6']], related: '/freed-2024-air-vs-crosstar.html',
+    decision: '車いすから移乗しない利用が中心ならスロープ機構の状態と後方余地を優先。助手席に移乗できるならリフトアップの操作・座り心地と家族6人の席を確認します。2025年登録のスロープ候補ではe:HEVの2月とガソリンの7月で改良時期が違い、カメラ等は設定可能でも装着済みとは限りません。正式仕様と納車後の整備費を同条件の見積書に分けてください。',
+    sources: [['Honda 2024年新型FREED発売・福祉車両と価格','https://global.honda/jp/news/2024/4240627-freed.html'], ['Honda 2024年発売資料PDF・福祉車両一覧','https://global.honda/content/dam/site/global-jp/news-new/cq_img/2024/06/4240627-freed/4240627-freed.pdf#page=6'], ['Honda 2025年改良・安全装備設定時点', 'https://global.honda/jp/news/2025/4250327-freed.html']], related: '/freed-2024-air-vs-crosstar.html',
+    nextGuide: { href: '/freed-2025-crosstar-slope-gas-ehev-camera-option-timing.html', label: '2025年ガソリンとe:HEVの装備適用を分ける', reason: '車いすで乗るスロープ仕様を2025年登録車から選ぶなら、動力ごとに異なる改良月とメーカーオプションの実装を確認します。' },
   },
   {
     slug: 'freed-gte-2024-vs-2025-camera-option-expansion', car: 'freed',
