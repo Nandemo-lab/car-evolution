@@ -1,5 +1,6 @@
 import { availableComparisonSpecs } from './compare-selection.js'
 import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
+import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
 
 // Keep the controls aligned with the earliest published source-backed grade.
 export const VERIFIED_YEAR_BOUNDS = Object.freeze({ min: 1989, max: 2035 })
@@ -45,7 +46,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
         .map(normalizeModelQuery).filter(Boolean)
       // Model aliases may include chassis codes. A code has to belong to
       // this exact grade row; a generation's code list can contain other drives.
-      const aliases = (car.aliases || []).filter(alias => !/\d/.test(alias) ||
+      const aliases = scopedVehicleAliases(car, [spec.grade, generation?.title]).filter(alias => !/\d/.test(alias) ||
         [generation?.title, spec.grade, spec.code].some(value =>
           value && normalizeModelQuery(value).includes(normalizeModelQuery(alias))))
       const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...aliases, car.brand || car.maker,

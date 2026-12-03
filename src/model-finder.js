@@ -2,6 +2,7 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { findGenerationsByYear } from './vehicle-year-finder.js'
 import { availableComparisonSpecs } from './compare-selection.js'
+import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
 
 const japaneseNames = {
   alphard: 'アルファード',
@@ -26,7 +27,7 @@ const japaneseNames = {
   'cx-5': 'CX5 シーエックスファイブ',
   roox: 'ルークス ROOX',
   'delica-mini': 'デリカミニ DELICAMINI',
-  jimny: 'ジムニー シエラ ノマド JIMNY SIERRA NOMADE',
+  jimny: 'ジムニー JIMNY',
   aqua: 'アクア AQUA',
   yaris: 'ヤリス ヴィッツ ビッツ YARIS VITZ',
   raize: 'ライズ RAIZE',
@@ -69,7 +70,7 @@ function searchTokens(car, generation, specs = []) {
   return [
     car.maker,
     car.vehicleName,
-    ...(car.aliases || []).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
+    ...scopedVehicleAliases(car, [generation.title, ...specs.map(spec => spec.grade)]).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
       knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
     japaneseNames[car.slug],
     generation.title,

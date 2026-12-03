@@ -1,6 +1,7 @@
 import { writeFile, readFile } from 'node:fs/promises'
 import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { phase113HondaGuideSupplements } from '../src/data/phase113-honda-guide-supplements.js'
+import { phase118HondaGuideSupplements } from '../src/data/phase118-honda-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -52,10 +53,16 @@ for (const item of gradeDecisionGuides) {
     const family = continuation.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0]
     if (family) continuation = continuation.replace(family, '') + family
   }
-  const renderedWithExisting = continuation
-    ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`)
+  const durableHondaEvidence = phase118HondaGuideSupplements[item.slug] || ''
+  const withHondaEvidence = durableHondaEvidence
+    ? html.replace('<footer class="guide-footer">', `${durableHondaEvidence}<footer class="guide-footer">`)
     : html
-  let rendered = renderedWithExisting
+  const remainingContinuation = durableHondaEvidence
+    ? continuation.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableHondaEvidence.includes(section) ? '' : section)
+    : continuation
+  let rendered = remainingContinuation
+    ? withHondaEvidence.replace('<footer class="guide-footer">', `${remainingContinuation}<footer class="guide-footer">`)
+    : withHondaEvidence
   for (const { before, html: supplement } of nissanGradeRegenerationSupplements[item.slug] || []) {
     // Some addenda follow a published continuation retained from the previous
     // page. A fresh temporary render has no such continuation to anchor to.
