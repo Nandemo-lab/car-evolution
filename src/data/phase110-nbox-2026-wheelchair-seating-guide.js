@@ -22,5 +22,6 @@ export const phase110Nbox2026WheelchairSeatingGuide = {
     ['Honda 2026年7月N-BOX改良と福祉車非課税価格', 'https://global.honda/jp/news/2026/4260716-n-box.html'],
   ],
   related: '/nbox-jf5-2026-slope-normal-vs-custom-wheelchair-door-budget.html',
+  nextGuide: { href: '/nbox-vs-freed-2026-wheelchair-family-seats-garage-budget.html', label: 'フリードスロープの通常席5人＋車いす1人と比較する', reason: '車いす乗車の日にも通常席が3人以上必要なら、N-BOXの2人＋車いす1人では足りません。Honda 2026年発売時点を分け、FREED CROSSTARスロープの後方動線と車庫適合を試します。' },
   actionHref: '/used-car-condition-checklist.html', actionLabel: '車いす固定と家族の席を点検する',
 }
