@@ -71,6 +71,16 @@ export const phase19DistinctGuides = [
     checkSteps: ['1.5L Gのペダル・シフトで6MTかCVTかを確認する。', 'MTならFF、4WDならCVTという発売時の設定と車検証を照合する。', 'クラッチまたはCVTの整備履歴を見積書の保証範囲と比べる。'],
     sources: [['トヨタ2020年ヤリス発売・駆動と価格表','https://global.toyota/jp/newsroom/toyota/30486400.html'], ['トヨタ認定中古車の2020年ヤリス型式・変速機一覧','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/']],
     related: '/yaris-2020-gas-vs-hybrid-choice.html', actionHref: '/choose-two-vehicles.html?leftCar=yaris', actionLabel: 'ヤリスの世代と寸法を比較',
+    decisionTable: {
+      title: 'G・1.5Lの三つの候補を混同しない',
+      columns: ['発売時の組み合わせ', '先に決める理由', '現車での確認'],
+      rows: [
+        ['6速MT・FF', 'MT操作を希望する場合の候補。4WDを同時に希望してもこの発売時設定にはない', 'ペダルとクラッチ、型式、整備記録'],
+        ['Direct Shift-CVT・FF', 'MTなしで2WDを選ぶ場合の候補', '変速状態と車検証の駆動方式'],
+        ['Direct Shift-CVT・4WD', '4WDが必須のときに発売時の対象として絞る', '2020年4月発売予定という当時の案内と、実際の車台番号・年次'],
+      ],
+      body: 'この表は2020年発売資料のG・1.5Lに限定します。後年改良車や別グレードの設定を推定せず、MTの操作性と4WDの必要性を先に分けてから、個体の支払総額・保証を比較してください。',
+    },
   },
   {
     slug: 'esquire-2016-vs-2019-black-tailored-name', car: 'esquire',
