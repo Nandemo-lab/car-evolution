@@ -5,6 +5,7 @@ import { phase118HondaGuideSupplements } from '../src/data/phase118-honda-guide-
 import { phase119HondaGuideSupplements } from '../src/data/phase119-honda-guide-supplements.js'
 import { phase120SubaruGuideSupplements } from '../src/data/phase120-subaru-guide-supplements.js'
 import { phase122MazdaGuideSupplements } from '../src/data/phase122-mazda-guide-supplements.js'
+import { phase125SuzukiGuideSupplements } from '../src/data/phase125-suzuki-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -57,7 +58,7 @@ for (const item of gradeDecisionGuides) {
     const family = continuation.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0]
     if (family) continuation = continuation.replace(family, '') + family
   }
-  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '') + (phase122MazdaGuideSupplements[item.slug] || '')
+  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '') + (phase122MazdaGuideSupplements[item.slug] || '') + (phase125SuzukiGuideSupplements[item.slug] || '')
   const withGuideEvidence = durableGuideEvidence
     ? html.replace('<footer class="guide-footer">', `${durableGuideEvidence}<footer class="guide-footer">`)
     : html
@@ -74,7 +75,7 @@ for (const item of gradeDecisionGuides) {
     if (rendered.split(before).length !== 2) throw Error(`Missing or ambiguous supplement anchor: ${item.slug}`)
     rendered = rendered.replace(before, `${supplement}${before}`)
   }
-  const relatedDecision = item.relatedDecision ? `<section data-phase38-navigation="buyer-intent"><h2>同じ年式と仕様で選ぶ</h2><p>グレードと装備をそろえ、次の条件を詳しく確かめます。</p><ul><li><a href="${esc(item.relatedDecision.href)}">${esc(item.relatedDecision.label)}</a></li></ul></section>` : ''
+  const relatedDecision = item.relatedDecision ? `<section data-phase38-navigation="buyer-intent"><h2>${esc(item.relatedDecision.title || '同じ年式と仕様で選ぶ')}</h2><p>${esc(item.relatedDecision.reason || 'グレードと装備をそろえ、次の条件を詳しく確かめます。')}</p><ul><li><a href="${esc(item.relatedDecision.href)}">${esc(item.relatedDecision.label)}</a></li></ul></section>` : ''
   const decisionNote = item.decisionNote ? `<section><h2>${esc(item.decisionNote.title)}</h2><p>${esc(item.decisionNote.intro)}</p><p>${esc(item.decisionNote.body)} <a href="${esc(item.decisionNote.href)}">${esc(item.decisionNote.label)}</a></p></section>` : ''
   if (decisionNote || relatedDecision) rendered = rendered.replace('<footer class="guide-footer">', `${decisionNote}${relatedDecision}<footer class="guide-footer">`)
   if (checkOnly) {

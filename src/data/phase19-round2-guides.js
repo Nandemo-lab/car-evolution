@@ -420,6 +420,27 @@ export const phase19Round2Guides = [
     checkSteps: ['NHP10初代とMXPK新型、2021年Bの電池例外を固定する。','電池診断、警告、POWER+と事故履歴を現車で確認する。','同モード燃費と電池保証、車両総額を比較する。'],
     sources: [['トヨタ2011年新型アクア発売・小型ハイブリッド','https://global.toyota/jp/newsroom/toyota/21780024.html'],['トヨタ2021年新型アクア・バイポーラ型電池とB注記','https://global.toyota/jp/newsroom/toyota/35550666.html']],
     related: '/aqua-mxpk-2021-b-vs-z-grade.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '電池保証込みの総額を比較',
+    decisionTable: {
+      title: '電池の種類と電池の状態を別の質問にする',
+      columns: ['候補', '発売資料から言えること', '中古車で追加確認'],
+      rows: [
+        ['2011年初代NHP10', '初代の小型ハイブリッドシステム。2021年型の電池の説明を遡らせない', '駆動用電池の警告・点検結果と保証'],
+        ['2021年MXPK系B', 'バイポーラ型ニッケル水素電池搭載の対象から除外', 'Bの正式グレードと搭載電池の諸元'],
+        ['2021年MXPK系B以外', '発表時のバイポーラ型ニッケル水素電池搭載対象', 'その電池の現時点の状態、保証と修理履歴'],
+      ],
+      body: '発表資料の「搭載対象」と、走行距離の多い個体での「健全性」は別です。年式の新しさや電池の名称だけで診断費・交換費や残る保証を推定せず、候補二台の販売書面を揃えてください。',
+    },
+    decisionNote: {
+      title: '補機電池の交換と駆動用電池を分ける',
+      intro: '2021年以降のアクアで中古の「バッテリー交換済み」を見るなら、補機12Vと駆動用のどちらの作業か明細を確認します。',
+      body: '補機LN0の規格と後席下の位置は、駆動用電池の保証とは別の確認です。',
+      href: '/aqua-mxpk-auxiliary-battery-ln0-used-check.html', label: '補機LN0の現車確認',
+    },
+    relatedDecision: {
+      title: '関連する購入判断',
+      reason: '初代の候補をさらに絞る際は、2011年発売時のLとSの価格・燃費表示を別に比較できます。',
+      href: '/aqua-nhp10-2011-l-vs-s-ff-used-value.html', label: '初代アクアLとSの中古比較',
+    },
   },
   {
     slug: 'none-jg1-2012-cvt-vs-jg3-2020-rs-six-mt', car: 'n-one',
