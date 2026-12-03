@@ -35,7 +35,7 @@ test('Nissan model year and seat count keep the C27 and C28 apart', () => {
   assert.deepEqual(validateExactSpec(next, serena.generations[5], 'serena:5'), [])
   assert.equal(availableComparisonSpecs('serena', 4).find(row => row.id === old.id), old)
   assert.equal(availableComparisonSpecs('serena', 5).find(row => row.id === next.id), next)
-  assert.deepEqual([old.seats, next.seats, old.powertrain, next.powertrain], [7, 8, 'e-POWER', '2.0L ガソリン'])
+  assert.deepEqual([old.seats, next.seats, old.powertrain, next.powertrain], [7, 8, 'e-POWER', 'MR20DD 1.997L ガソリン・CVT'])
 })
 
 test('Honda launch sheet distinguishes AIR gasoline and e:HEV columns', () => {

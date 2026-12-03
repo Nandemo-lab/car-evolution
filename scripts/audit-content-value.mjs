@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { phase29Pages } from './phase29-page-source.mjs'
+import { phase30Pages } from './phase30-page-source.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -34,6 +36,100 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
+  '/stepwgn-2025-air-ex-seven-eight-seat-tailgate.html',
+  '/stepwgn-2025-premium-vs-2026-spada-black-edition.html',
+  '/stepwgn-2025-air-ex-vs-spada-30th-safety-seats.html',
+  '/stepwgn-2015-wakuwaku-vs-2025-air-ex-power-gate-parking.html',
+  '/nbox-jf5-2026-joy-black-style-na-vs-turbo-nav-camera.html',
+  '/nbox-jf5-2026-slope-normal-vs-custom-wheelchair-door-budget.html',
+  '/freed-2026-crosstar-slope-gas-vs-ehev-wheelchair-budget.html',
+  '/freed-2026-crosstar-slope-vs-passenger-lift-wheelchair-space.html',
+  '/stepwgn-2025-spada-slope-second-third-wheelchair-layout.html',
+  '/nbox-jf5-slope-2025-vs-2026-wheelchair-equipment-price.html',
+  '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
+  '/freed-gt-2024-air-ex-six-seven-seat-price.html',
+  '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
+  '/noah-70-2010-si-seven-eight-4wd-parking.html',
+  '/noah-70-2010-g-vs-si-4wd-garage-width.html',
+  '/noah-70-2010-x-l-selection-hid-4wd-used.html',
+  '/rav4l-2004-three-five-door-wide-parking.html',
+  '/noah-70-2010-si-gs-edge-height-tires.html',
+  '/voxy-70-2010-z-zs-gs-edge-seats-hid-wheel.html',
+  '/rav4j-first-1994-three-five-door-gear-seats-garage.html',
+  '/aqua-2013-gs-2014-height-turning-fuel-unknown.html',
+  '/harrier-2000-g-package-four-aero-ir-height-fuel.html',
+  '/harrier-2000-v6-24-g-ff-four-premium-fuel-choice.html',
+  '/vitz-rs-2000-three-door-13-15-mt-at-parking.html',
+  '/vellfire-20-2008-24x-vs-24z-eight-garage.html',
+  '/vellfire-20-2008-24x-lift-seven-vs-eight.html',
+  '/vellfire-20-2008-24v-seven-eight-x-equipment.html',
+  '/vellfire-20-2008-x-24-vs-35-gas-fuel.html',
+  '/alphard-10-2002-ax-as-four-eight-garage.html',
+  '/alphard-10-2002-as-ms-ff-eight-fuel-garage.html',
+  '/alphard-10-2002-mx-ff-four-eight-drive-parking.html',
+  '/alphard-10-2002-side-lift-ff-ax-mx-access.html',
+  '/alphard-10-2005-mz-g-roof-safety-parking.html',
+  '/alphard-10-2005-mx-l-side-lift-drive-access.html',
+  '/alphard-10-2005-as-ms-seven-four-fuel-parking.html',
+  '/alphard-10-2005-ax-vs-ax-l-roof-wheel-used.html',
+  '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
+  '/e-sky-super-one-2026-ev-parking-charge-choice.html',
+  '/e-sky-2026-g-vs-x-acc-power-outlet.html',
+  '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
+  '/crv-rs-2026-ff-vs-4wd-winter-fuel.html',
+  ...phase30Pages.map((page) => `/${page.slug}.html`),
+  ...phase29Pages.map((page) => `/${page.slug}.html`),
+  '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html',
+  '/move-la850-2025-x-vs-g-parking-hold.html',
+  '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',
+  '/tanto-la650-2025-x-limited-dual-power-door.html',
+  '/nbox-jf5-2026-joy-black-style-equipment.html',
+  '/nbox-joy-2024-na-vs-turbo-ff-4wd.html',
+  '/freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six.html',
+  '/crv-rm-2012-20g-24g-leather-package-used.html',
+  '/crv-rd-2005-ild-sunroof-ff-4wd-headroom.html',
+  '/nbox-jf1-2015-turbo-slide-rear-seat-used.html',
+  '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html',
+  '/nbox-jf1-2011-navigation-package-height-custom-gl.html',
+  '/nbox-jf1-2011-custom-g-vs-turbo-driving-cost.html',
+  '/nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking.html',
+  '/nbox-jf1-2013-g-vs-custom-g-safety-options.html',
+  '/nbox-jf3-2017-custom-gl-vs-ex-front-seat-family.html',
+  '/stepwgn-rk-2011-hdd-smart-style-used-navigation.html',
+  '/stepwgn-rg-2007-g-l-hdd-navigation-seat-parking.html',
+  '/stepwgn-rg-2007-spada-24sz-vs-24szi-cmbs-cvt.html',
+  '/nbox-jf3-2019-sensing-camera-g-vs-custom-ex-turbo.html',
+  '/nbox-jf3-2019-slope-g-vs-l-turbo-wheelchair-fit.html',
+  '/nbox-jf3-2019-custom-slope-l-vs-standard-l-equipment.html',
+  '/nbox-jf3-2019-gl-turbo-normal-vs-custom-wheel-cost.html',
+  '/nbox-jf3-2019-ex-vs-ex-turbo-super-slide-cost.html',
+  '/nbox-jf3-2019-custom-gl-vs-ex-front-seat-budget.html',
+  '/nbox-jf3-2020-l-vs-l-turbo-right-door-parking.html',
+  '/nbox-jf3-2020-l-normal-vs-custom-side-airbag.html',
+  '/nbox-jf3-2020-l-vs-ex-front-seat-door-airbag.html',
+  '/nbox-jf3-2020-l-turbo-vs-ex-turbo-front-seat.html',
+  '/nbox-jf3-2020-g-slope-vs-l-slope-wheelchair-budget.html',
+  '/nbox-jf3-2020-l-slope-vs-turbo-wheelchair-hill.html',
+  '/nbox-jf3-2020-slope-l-normal-vs-custom-airbag-budget.html',
+  '/nbox-jf4-custom-ex-2019-vs-2020-sensor-seat.html',
+  '/nbox-jf3-2020-vs-2021-custom-slope-brake-hold-wheelchair.html',
+  '/nbox-jf3-2020-vs-2021-ex-turbo-traffic-brake-hold.html',
+  '/nbox-jf4-custom-l-2020-vs-2021-winter-parking-brake.html',
+  '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
+  '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
+  '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
+  '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
+  '/kicks-p16-2026-x-simple-vs-x-audio.html',
+  '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html',
+  '/serena-c28-2026-x-xv-package-weight-seat-fuel.html',
+  '/elgrand-e53-2026-g-vip-weight-height-garage.html',
+  '/kicks-p16-2026-rock-creek-garage-approach-roof.html',
+  '/serena-c27-2021-xv-aero-width-tire-parking.html',
+  // The 2026 grade and accessory decisions have no individually matched art.
+  '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
+  '/roox-bb-2026-x-vs-x-turbo-uphill.html',
+  '/roox-bb-2026-rock-creek-turbo-price.html',
   '/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html',
   '/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html',
   '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',
@@ -46,6 +142,20 @@ const officialPhotoFallbackGuides = new Set([
   '/move-la150-2021-x-turbo-vs-custom-rs-turning-used.html',
   '/delica-d5-2025-vs-2026-width-side-step-parking.html',
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
+  '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html',
+  '/roox-bb-2026-rock-creek-4wd-height-turning-garage.html',
+  '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html',
+  '/serena-c26-2015-highwaystar-s-edition-vs-20s-width-safety.html',
+  '/serena-c27-2021-urban-chrome-epower-seven-vs-gas-eight.html',
+  '/serena-c27-2020-epower-xv-highwaystar-v-width-propilot.html',
+  '/elgrand-e52-2020-250-premium-vs-s-seven-seat-cost.html',
+  '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html',
+  '/elgrand-e52-2018-250xg-vs-highwaystar-garage-cruise.html',
+  '/elgrand-e52-2018-350-premium-urban-seven-eight-garage.html',
+  '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
+  '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
+  '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
+  '/elgrand-e52-2012-black-leather-4wd-weight-fuel.html',
   '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
   '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
   '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',
@@ -181,6 +291,12 @@ const officialPhotoFallbackGuides = new Set([
   '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
   '/cx5-kf-2023-retro-sports-vs-black-tone.html',
   '/serena-c28-2026-camera-parking-check.html',
+  // 2008 Style/X do not share a manufacturer-matched illustration; exact
+  // individual Toyota grade pages provide the source and photo handoff.
+  '/rav4-2008-style-x-parking-drive.html',
+  '/roox-ml21s-2013-e-highwaystar-turbo-turning-fuel.html',
+  // No illustration accurately identifies both 2003 Harrier base engines.
+  '/harrier-30-2003-240g-vs-300g-fuel-maintenance.html',
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
@@ -210,7 +326,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
