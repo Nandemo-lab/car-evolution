@@ -2,6 +2,7 @@ import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { findGenerationsByYear } from './vehicle-year-finder.js'
 import { availableComparisonSpecs } from './compare-selection.js'
+import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
 
 const japaneseNames = {
   alphard: 'アルファード',
@@ -16,7 +17,7 @@ const japaneseNames = {
   stepwgn: 'ステップワゴン ステップワゴン',
   'n-box': 'エヌボックス エヌボクス NBOX',
   freed: 'フリード',
-  'delica-d5': 'デリカ デリカD5',
+  'delica-d5': 'デリカ デリカD5 DELICA D5',
   solio: 'ソリオ',
   spacia: 'スペーシア',
   tanto: 'タント',
@@ -26,9 +27,9 @@ const japaneseNames = {
   'cx-5': 'CX5 シーエックスファイブ',
   roox: 'ルークス ROOX',
   'delica-mini': 'デリカミニ DELICAMINI',
-  jimny: 'ジムニー シエラ ノマド JIMNY SIERRA NOMADE',
+  jimny: 'ジムニー JIMNY',
   aqua: 'アクア AQUA',
-  yaris: 'ヤリス ヴィッツ ビッツ YARIS VITZ',
+  yaris: 'ヤリス YARIS',
   raize: 'ライズ RAIZE',
   'n-one': 'エヌワン えぬわん NONE N ONE',
   'wagon-r-smile': 'ワゴンRスマイル ワゴンアールスマイル わごんあーるすまいる WAGONRSMILE',
@@ -63,13 +64,15 @@ function withinOneEdit(a, b) {
   return edits + Number(i < a.length || j < b.length) <= 1
 }
 
-function searchTokens(car, generation, specs = []) {
+function searchTokens(car, generation, specs = [], index = car.generations.indexOf(generation)) {
   const knownCodes = [generation.code, ...(generation.comparisonCodes || []), ...specs.map(spec => spec.code)]
     .filter(Boolean).map(normalizeModelQuery)
   return [
     car.maker,
-    car.vehicleName,
-    ...(car.aliases || []).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
+    car.searchName || car.vehicleName,
+    car.slug,
+    ...scopedVehicleAliases(car, [generation.title, ...specs.map(spec => spec.grade)]).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
+      car.codeAliasGenerations?.[alias] === index ||
       knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
     japaneseNames[car.slug],
     generation.title,
@@ -196,11 +199,13 @@ export function findModels(cars, query) {
   if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
   return cars.flatMap(car => car.generations.filter((g, index) => {
     const specs = availableComparisonSpecs(car.slug, index)
-    const tokens = searchTokens(car, g, specs)
+    const tokens = searchTokens(car, g, specs, index)
     // Grade names are searchable only when an exact manufacturer catalog row
     // belongs to this published generation. A trim name alone cannot identify
     // a vehicle and never creates a guessed grade for another model year.
-    const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2)
+    // A one-letter trim is meaningful only after a model identity term has
+    // matched; it must never establish the model by itself.
+    const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2 || /^[a-z]$/.test(token))
     const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
     if (!identity) return false
     const year = terms.map(term => /^(?:19|20)\d{2}年?$/.test(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
