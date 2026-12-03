@@ -91,6 +91,7 @@ import { phase94NboxCustomEx4wdYearGuide } from './phase94-nbox-custom-ex-4wd-ye
 import { phase95NboxCustomSlopeBrakeHoldGuide } from './phase95-nbox-custom-slope-brake-hold-guide.js'
 import { phase96NboxExTurboBrakeHoldGuide } from './phase96-nbox-ex-turbo-brake-hold-guide.js'
 import { phase97NboxCustomL4wdWinterGuide } from './phase97-nbox-custom-l-4wd-winter-guide.js'
+import { phase98Stepwgn2025AirExSeatGuide } from './phase98-stepwgn-2025-air-ex-seat-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -183,6 +184,7 @@ export const gradeDecisionGuides = [
   phase95NboxCustomSlopeBrakeHoldGuide,
   phase96NboxExTurboBrakeHoldGuide,
   phase97NboxCustomL4wdWinterGuide,
+  phase98Stepwgn2025AirExSeatGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -813,6 +815,7 @@ export const gradeDecisionGuides = [
     inspection: '同じC28の黒い外観でも、通常のハイウェイスターV、Black Edition、用品装着車で内外装の出所が違います。注文書の正式名称、専用2トーンの色、ドアミラーとホイールの仕様を日産の写真で照合してください。e-POWERとe-4ORCEでは駆動条件も別です。',
     decision: 'Black Editionの外観を優先するなら正式な仕様書と注文書を確認し、ベースとなる通常のハイウェイスターVと同じ駆動・オプションで総額を比較。3列目の乗降、荷室、駐車場を家族と試し、装備の差額が用途に合うか決めます。',
     sources: [['日産 2026年セレナ改良・Black Edition発表','https://global.nissannews.com/ja-JP/releases/261105-01-j'],['日産 2022年新型セレナ・C28発売資料','https://global.nissannews.com/ja-JP/releases/221128-01-j']], related: '/serena-c28-x-vs-highwaystar.html',
+    nextGuide: { href: '/serena-c28-2026-highwaystar-v-gas-4wd-vs-e4orce-seats-height.html', label: '通常のハイウェイスターVで4WDの席数を確認', reason: 'Black Editionはガソリン4WDの設定ではありません。2026年3月版の通常グレードではガソリン4WDが8人・全高1895mm、e-4ORCEは7人・1885mmです。11月の特別仕様車と3月の通常車の販売時点・装備を混ぜず、現車の定員を確かめてください。' },
   },
 
   {
