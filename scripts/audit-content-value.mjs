@@ -45,6 +45,7 @@ const officialPhotoFallbackGuides = new Set([
   '/nbox-jf5-2026-slope-normal-vs-custom-wheelchair-door-budget.html',
   '/freed-2026-crosstar-slope-gas-vs-ehev-wheelchair-budget.html',
   '/freed-2026-crosstar-slope-vs-passenger-lift-wheelchair-space.html',
+  '/stepwgn-2025-spada-slope-second-third-wheelchair-layout.html',
   '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
   '/freed-gt-2024-air-ex-six-seven-seat-price.html',
   '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
