@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs'
 import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { renderSafetyGuide } from '../scripts/render-safety-guides.mjs'
 import { safetyLinks } from '../scripts/link-safety-guides.mjs'
+import { assertSafetyGuideCore } from './safety-guide-core.js'
 
 test('manufacturer-scoped decisions include launch date and conditional equipment', () => {
   assert.ok(safetyDecisionGuides.length >= 13)
   assert.equal(new Set(safetyDecisionGuides.map(item => item.slug)).size, safetyDecisionGuides.length)
   for (const item of safetyDecisionGuides) {
     const html = readFileSync(new URL(`../${item.slug}.html`, import.meta.url), 'utf8')
-    assert.equal(html.trim(), renderSafetyGuide(item))
+    assertSafetyGuideCore(html, renderSafetyGuide(item), item.slug)
     assert.ok(item.rows.length >= 3)
     assert.ok(item.sources.length > 0)
     assert.ok(item.sources.every(([, url]) => /^https:\/\/(?:global\.toyota|global\.nissannews|global\.honda|www\.honda\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|toyota\.jp|faq2\.nissan\.co\.jp|www\.subaru\.co\.jp|newsroom\.mazda\.com|www\.mitsubishi-motors\.com)/.test(url)))
