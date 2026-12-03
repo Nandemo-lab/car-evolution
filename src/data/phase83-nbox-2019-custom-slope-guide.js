@@ -1,0 +1,28 @@
+export const phase83Nbox2019CustomSlopeGuide = {
+  slug: 'nbox-jf3-2019-custom-slope-l-vs-standard-l-equipment', car: 'n-box',
+  title: '2019年N-BOX CustomスロープL｜通常ボディLとの装備・費用',
+  intro: '2019年10月改良の車いす対応スロープ。N-BOX Custom G・スロープLと通常ボディG・スロープLを同じ駆動とSENSING装着で比較します。外装の好みだけでなく、車いすの固定具、車庫と装備費を現車で揃えます。',
+  answer: 'Honda公式諸元のCustom G・スロープLはFF960kg・WLTC21.8km/L、4WD1020kg・20.4km/L。通常ボディG・スロープLはFF940kg・4WD1010kgで、標準車重差はFF20kg／4WD10kgです。両者の公表室内長はスロープ仕様の2060mm。2019年発売時の同駆動の非課税本体差199,800円は装備差を含み、今の中古価格や車いす適合を表す数字ではありません。',
+  imageOmittedReason: '2019年Customと通常ボディのスロープ装置・固定点を同条件で照合した制作画像がないため掲載しません。普通のCustom座席車の写真を代用しません。',
+  facts: [
+    ['年式・駆動', '2019年10月改良、2020年11月終了型のSENSING装着車。CustomスロープFF 6BA-JF3／4WD 6BA-JF4、定員表は4人'],
+    ['標準車重', 'CustomスロープL FF960kg／4WD1020kg。通常ボディのスロープL FF940kg／4WD1010kg。メーカーオプション最大車重やSENSING非装着車の値と混ぜない'],
+    ['燃費条件', 'CustomスロープL自然吸気 FF WLTC21.8、4WD20.4km/L。旧型のJC08値を同じ試験条件として並べない'],
+    ['スロープの用途', '室内長2060mmは両スロープ車の公表値。通常の後席車2240mmとは違う。電動ウインチ、固定ベルト、リモコンを現車で照合'],
+    ['装備差', 'Honda装備表はCustomスロープLに14インチアルミ、LEDフォグ、8スピーカー、通常ボディのスロープLには14インチスチール、4スピーカーを掲載。後席右側の電動ドアはそれぞれ設定条件を要確認'],
+    ['車庫の高さ', '全長3395／全幅1475mm、全高FF1790／4WD1815mmは両ボディの標準公表値。1800mm上限の設備に4WDは公表値では入らない'],
+    ['発売時本体差', '通常ボディG・スロープL FF1,699,040円／4WD1,820,040円、Custom FF1,898,840円／4WD2,019,840円。同駆動差199,800円、いずれも非課税価格'],
+  ],
+  inspection: '車検証の6BA-JF3/JF4と正式グレードを確認し、Custom G・スロープLと通常ボディG・スロープLを分けます。ウインチの操作、リモコン、ベルト、後退防止などを販売店の手順で試し、利用者の車いすの寸法と固定位置を実車に合わせてください。安全支援のSENSING非装着選択車を年式だけで除外できないため、装着記録と警告灯・整備記録を確認。アルミホイールやフォグの有無だけで福祉装備の作動を保証しません。',
+  fieldCheck: '同じ車いすを両候補で乗せ、スロープ展開時の後方余裕、テールゲート下の頭上、介助者の立ち位置、固定ベルトの経路を比較します。4WDは全高1815mmで1800mm制限を超えます。実車のタイヤとスロープの整備費、右側パワースライドドアの個体ごとの装着を確認し、施設の入口と介助する側で実地に試します。',
+  decision: 'スロープと固定具が車いすに合うことが最優先です。同条件で通常ボディLを選ぶなら必要なドア・ナビ・照明と整備費を見積もり、Customなら14インチアルミや照明等の装備価値を個別に確認します。非課税本体へ消費税を再加算せず、購入総額にウインチや固定ベルトの修理保証を含めて比較してください。',
+  checkSteps: ['2019年のCustom／通常ボディのG・スロープL、駆動とSENSING装着を特定。', '同じ車いすで昇降・固定、後方余裕と車庫高さを実測。', '非課税本体と整備・保証・装備費を分けて総額を比較。'],
+  sources: [
+    ['Honda 2019年改良と福祉車両の本体価格', 'https://global.honda/jp/news/2019/4191003-n-box.html'],
+    ['Honda 2020年11月終了型のCustom／通常スロープ諸元', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1'],
+    ['Honda 2019年スロープ装備とホイール・価格', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_list.pdf#page=1'],
+  ],
+  related: '/nbox-jf3-2019-slope-g-vs-l-turbo-wheelchair-fit.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A1&leftGrade=honda-201910-nbox-custom-slope-l-ff-phase83&right=n-box%3A1&rightGrade=honda-201910-nbox-custom-slope-l-4wd-phase83',
+  actionLabel: 'CustomスロープのFFと4WDを比較する',
+}
