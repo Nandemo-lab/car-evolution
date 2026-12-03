@@ -1740,6 +1740,29 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`rav4:3:${spec.id}: duplicated measured grade configuration`)
       }
     }
+    if (selection.car.slug === 'freed' && selection.index === 1) {
+      const rows = {
+        'honda-202206-freed-crosstar-gas-4wd-six-phase68': ['CROSSTAR', '4WD', '5BA-GB6', 1735, 15.6, 'L15B 1.496L ガソリン・CVT'],
+        'honda-202206-freed-hybrid-crosstar-ff-six-phase68': ['HYBRID CROSSTAR', 'FF', '6AA-GB7', 1710, 20.9, 'LEB 1.496L ガソリン＋H1モーター・i-DCD パラレル式・7速DCT'],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase68') && spec.id?.includes('freed-'))
+      if (additions.length !== 2) errors.push('freed:1: Honda 2022 CROSSTAR completion incomplete')
+      for (const spec of additions) {
+        const [trim, drive, code, height, economy, powertrain] = rows[spec.id] ?? []
+        if (!trim || spec.grade !== `2022年6月 ${trim}・${trim === 'CROSSTAR' ? 'ガソリン・' : ''}${drive}・6人乗り（2024年5月終売時掲載諸元）` ||
+            spec.code !== code || spec.length !== 4265 || spec.width !== 1695 || spec.height !== height ||
+            spec.wheelbase !== 2740 || spec.turningRadius !== 5.2 || spec.seats !== 6 ||
+            spec.weight !== undefined || spec.drive !== drive || spec.powertrain !== powertrain ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/freed/2024/common/pdf/freed_spec_list.pdf#page=1' ||
+            spec.gradeSource !== 'https://www.honda.co.jp/auto-archive/freed/2024/webcatalog/type/compare/' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2022/4220623-freed.html' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 6 / 2024-05 archive / WLTC ${economy.toFixed(1)}`)
+          errors.push(`freed:1:${spec.id}: Honda 2022 CROSSTAR catalog differs`)
+        if (candidates.some(other => other.id !== spec.id && other.grade === spec.grade))
+          errors.push(`freed:1:${spec.id}: duplicate grade and drive`)
+      }
+    }
     if (selection.car.slug === 'n-box' && selection.index === 2) {
       const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
       if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')
