@@ -6,6 +6,7 @@ import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
 import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
+import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
@@ -39,6 +40,7 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  ...phase134SubaruLegacy2006Guides.map(guide => `/${guide.slug}.html`),
   '/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html',
   '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
   '/stepwgn-2025-air-ex-seven-eight-seat-tailgate.html',

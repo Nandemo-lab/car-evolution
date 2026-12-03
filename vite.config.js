@@ -34,6 +34,7 @@ import { verifiedVisualGuides } from './src/data/verified-visual-guides.js'
 import { phase29Pages } from './scripts/phase29-page-source.mjs'
 import { phase30Pages } from './scripts/phase30-page-source.mjs'
 import { phaseGUsedGradeGuides } from './src/data/phaseg-used-grade-guides.js'
+import { phase134SubaruLegacy2006Guides } from './src/data/phase134-subaru-legacy-2006-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -588,6 +589,13 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(phase134SubaruLegacy2006Guides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.intro,
+    image: '/favicon.ico',
+    models: [{ name: 'SUBARU LEGACY 4代目', url: '/cars/legacy.html' }],
+  }])),
   ...Object.fromEntries(phaseGUsedGradeGuides.map(guide => [`${guide.slug}.html`, {
     name: guide.title,
     title: `${guide.title} | CarVista`,
