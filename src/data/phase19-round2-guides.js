@@ -183,6 +183,22 @@ export const phase19Round2Guides = [
     checkSteps: ['2017年6月改良前後とエンジン型式・変速機を車台番号で確認する。','ターボ／自然吸気／E-Fourの駆動と整備記録を分ける。','同じ年間距離で燃料と修理保証を見積もる。'],
     sources: [['トヨタ2013年60系ハリアー発売とHVの発売予定','https://global.toyota/jp/newsroom/toyota/21777239.html'],['トヨタ2017年ターボ追加・エンジンと駆動の価格表','https://global.toyota/jp/newsroom/toyota/21822546.html']],
     related: '/harrier-60-2013-2017-safety-sense-parking.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '動力別の購入総額を比較',
+    decisionTable: {
+      title: '発売時価格は駆動を固定して読み替える',
+      columns: ['2017年PREMIUM発売時', '本体価格', 'ターボFFとの差'],
+      rows: [
+        ['2.0LターボFF', '3,519,720円', '基準'],
+        ['2.0Lターボ4WD', '3,714,120円', '194,400円。動力は同じで駆動が異なる'],
+        ['2.5LハイブリッドE-Four', '4,074,840円', '555,120円。動力も駆動も異なる'],
+      ],
+      body: 'ターボ4WDとハイブリッドE-Fourの本体差は360,720円ですが、これも同じ駆動機構の価格差ではありません。中古価格や燃料費へ発売時価格を流用せず、個体の過給系・電池・保証と現時点の支払総額を比べてください。',
+    },
+    decisionNote: {
+      title: '2017年PREMIUMでもターボFFとハイブリッドE-Fourは別条件',
+      intro: 'トヨタ2017年改良価格表ではPREMIUMの2.0LターボFFが3,519,720円、2.5LハイブリッドE-Fourが4,074,840円、本体差555,120円です。これは動力だけの差額ではなく駆動構成も異なります。ハイブリッドをターボ4WDと同条件にしたい場合はターボ4WDの3,714,120円を別に並べ、型式、変速機、駆動を見積書へ記載してください。',
+      body: 'カタログ燃費差から維持費を即断せず、試乗でターボの変速とハイブリッドの電装を確認。中古では過給機・駆動用電池の整備と保証、諸費用を同じ期間で比べます。',
+      href: '/used-car-estimate-compare.html', label: '購入総額の確認',
+    },
   },
   {
     slug: 'vezel-ru-2019-touring-turbo-vs-hybrid-rs', car: 'vezel',
