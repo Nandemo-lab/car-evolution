@@ -1947,6 +1947,23 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const customEx2020 = candidates.filter(row => row.id === 'honda-202012-nbox-custom-ex-4wd-phase94')
+      if (customEx2020.length !== 1) errors.push('n-box:1: Honda 2020 Custom EX 4WD missing')
+      for (const row of customEx2020) {
+        if (row.grade !== '2020年12月 N-BOX Custom EX・4WD・CVT・4人乗り（助手席スーパースライド、Honda SENSING標準）' ||
+            row.code !== '6BA-JF4' || row.length !== 3395 || row.width !== 1475 || row.height !== 1815 ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== 1000 || row.drive !== '4WD' ||
+            row.powertrain !== 'S07B 0.658L ガソリン・CVT' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== 19.8 ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
+            row.sourceTableColumn !== 'N-BOX Custom EX / 4WD / 6BA-JF4 / 4 / super-slide / 1000kg / WLTC 19.8')
+          errors.push('n-box:1: Honda 2020 Custom EX 4WD official column mismatch')
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push('n-box:1: Honda 2020 Custom EX 4WD duplicate measured configuration')
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
