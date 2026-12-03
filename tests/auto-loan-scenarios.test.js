@@ -86,3 +86,30 @@ test('an early sale settles only remaining principal and interest paid by that m
     assert.throws(() => loanSaleSnapshot({ ...input, saleAfterMonths }), /売却時点/)
   }
 })
+
+test('an entered sale quote exposes either the extra cash needed or the cash left after payoff', () => {
+  const input = { principalYen: 2000001, annualRatePercent: 2.5, months: 120, saleAfterMonths: '36' }
+  const position = loanSaleSnapshot(input)
+  const short = loanSaleSnapshot({ ...input, salePriceMan: '50.0001' })
+  assert.equal(short.salePriceYen, 500001)
+  assert.equal(short.settlementShortfallYen, Math.max(0, position.balanceYen - 500001))
+  assert.equal(short.saleProceedsAfterLoanYen, 0)
+
+  const enough = loanSaleSnapshot({ ...input, salePriceMan: '250.0001' })
+  assert.equal(enough.salePriceYen, 2500001)
+  assert.equal(enough.settlementShortfallYen, 0)
+  assert.equal(enough.saleProceedsAfterLoanYen, 2500001 - position.balanceYen)
+
+  assert.equal(loanSaleSnapshot({ ...input, salePriceMan: '' }).salePriceYen, undefined,
+    'omitting the optional quote keeps the existing sale-position result shape')
+  assert.throws(() => loanSaleSnapshot({ ...input, salePriceMan: '0.00001' }), /売却想定額/)
+  assert.throws(() => loanSaleSnapshot({ ...input, salePriceMan: '-1' }), /売却想定額/)
+  assert.throws(() => loanSaleSnapshot({ ...input, salePriceMan: false }), /売却想定額/)
+  assert.throws(() => loanSaleSnapshot({ ...input, saleAfterMonths: '', salePriceMan: '100' }), /売却時点/)
+
+  const page = readFileSync(new URL('../src/used-car-estimate-compare-page.js', import.meta.url), 'utf8')
+  assert.match(page, /name="salePriceMan"[^>]*min="0"[^>]*max="10000"[^>]*step="0\.0001"/)
+  assert.match(page, /salePriceMan: values\.salePriceMan/)
+  assert.match(page, /settlementShortfallYen/)
+  assert.match(page, /saleProceedsAfterLoanYen/)
+})
