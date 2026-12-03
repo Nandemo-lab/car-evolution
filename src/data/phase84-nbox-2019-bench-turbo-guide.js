@@ -1,0 +1,28 @@
+export const phase84Nbox2019BenchTurboGuide = {
+  slug: 'nbox-jf3-2019-gl-turbo-normal-vs-custom-wheel-cost', car: 'n-box',
+  title: '2019年N-BOX G・Lターボ｜通常ボディとCustomの車重・タイヤ費',
+  intro: '2019年10月改良型のベンチシート付きG・Lターボ Honda SENSINGを、通常ボディとCustom、FF/4WDで比較します。助手席スーパースライドのG・EXターボやスロープ仕様は別条件です。',
+  answer: 'Honda公式諸元のG・Lターボは通常ボディFF910／4WD980kg、Custom FF930／4WD990kg。WLTC値は通常FF20.4／4WD19.4、Custom FF20.2／4WD19.0km/L。どちらもS07Bターボとベンチシートですが、通常ボディの14インチとCustomの15インチで交換タイヤを分けて見積もります。発売時同駆動の本体差203,500円を今の中古差額と決めつけません。',
+  imageOmittedReason: '2019年改良型の同駆動G・Lターボ、通常ボディとCustomのホイール・後席ドアを厳密に照合した制作画像がないため掲載しません。',
+  facts: [
+    ['正式仕様', '2019年10月改良・2020年11月終了型、Honda SENSING装着のG・Lターボ。FF 6BA-JF3、4WD 6BA-JF4。両ボディともベンチシート・4人'],
+    ['通常ボディ', 'FF910kg・WLTC20.4、4WD980kg・19.4km/L。公式装備表の標準ホイールは14インチスチール'],
+    ['Custom', 'FF930kg・WLTC20.2、4WD990kg・19.0km/L。標準15インチアルミと本革巻セレクトノブはCustomターボ向けの2019年装備'],
+    ['共通の用途', 'G・Lターボの後席左右パワースライドドアとターボのパドルシフトを両車で現車確認。EXの助手席スーパースライドは両車にない'],
+    ['車庫・寸法', '全長3395・全幅1475mm、全高FF1790／4WD1815mm。4WDは1800mm制限設備を公表値で超え、用品込みの実車高とドア開閉幅を確認'],
+    ['発売時本体差', '通常G・Lターボ FF1,738,000／4WD1,871,100円、Custom FF1,941,500／4WD2,074,600円。同駆動差203,500円。車体価格以外にタイヤ・整備・保証を見積もる'],
+    ['測定・装備条件', 'WLTCと2017年車のJC08を直接引き算しない。SENSING非装着選択車の重量、メーカーオプション最大重量はこの標準列と別'],
+  ],
+  inspection: '車検証の6BA-JF3/JF4と2019年改良型、G・Lターボ Honda SENSINGの正式グレードを確認。ベンチシートと後席左右の電動ドア、パドルシフト、Customの15インチホイールとセレクトノブを実車で照合します。SENSINGは装着履歴・スイッチ・警告灯と整備記録で確認し、外観のCustom表示だけでセンサーの作動を保証しません。ホイール交換車では現在のタイヤサイズと車検適合、交換履歴を確かめます。',
+  fieldCheck: '送迎する側の後席ドアを壁や柱のある普段の駐車枠で開閉し、ベンチシートの横移動を再現します。4WDは全高1815mmで1800mm制限へ公表値上入りません。14インチと15インチの購入候補ごとに実際のタイヤ銘柄・残溝を確認し、次回交換の同サイズ見積もりを同一条件で取得します。',
+  decision: 'ベンチシートと両側電動ドアを重視してCustomの装備が不要なら通常G・Lターボの同駆動を見積もります。Customのホイール・灯火・内装を使うなら、現在の中古差額に15インチ交換費と保証を足して比べます。発売時203,500円は各装備の単独価格でも中古の残価でもありません。',
+  checkSteps: ['2019年G・Lターボのベンチ仕様、通常／Custom、駆動とSENSING装着を照合。', '両側ドア・前席・タイヤ現物と車庫高を試す。', '同駆動の購入総額に次回タイヤ交換・整備・保証を足す。'],
+  sources: [
+    ['Honda 2019年改良・Custom本革巻セレクトノブと価格', 'https://global.honda/jp/news/2019/4191003-n-box.html'],
+    ['Honda 2020年11月終了型のベンチターボ別諸元', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1'],
+    ['Honda 同型のスライドドア・ホイール装備表', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_list.pdf#page=1'],
+  ],
+  related: '/nbox-jf3-2019-sensing-camera-g-vs-custom-ex-turbo.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A1&leftGrade=honda-201910-nbox-bench-turbo-normal-ff-phase84&right=n-box%3A1&rightGrade=honda-201910-nbox-bench-turbo-custom-ff-phase84',
+  actionLabel: 'FFの通常G・LターボとCustomを比較する',
+}

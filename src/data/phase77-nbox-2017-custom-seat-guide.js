@@ -1,0 +1,27 @@
+export const phase77Nbox2017CustomSeatGuide = {
+  slug: 'nbox-jf3-2017-custom-gl-vs-ex-front-seat-family', car: 'n-box',
+  title: '2017年N-BOX Custom G・LとG・EX｜助手席の動きと家族の乗り降り',
+  intro: '2017年8月発表の2代目JF3/JF4、Honda SENSING装着車のCustom自然吸気G・LベンチシートとG・EX助手席スーパースライドを同駆動で比較します。SENSING非装着の選択車、ターボ、別年式は重量を混ぜません。',
+  answer: 'Honda発売時諸元ではCustom G・LはFF900kg・JC08 27.0、4WD970kg・25.4km/L。G・EXはFF930kg・27.0、4WD1000kg・24.2km/Lで、いずれもG・Lより30kg重いです。2017年発売時本体差は同駆動54,000円。違いの中心は前席で、G・Lのベンチに対してG・EXは助手席を前後570mm動かせます。後席スライドは発売時に標準設定なので、助手席との取り違えを避けます。',
+  imageOmittedReason: '2017年Custom G・LのベンチとG・EXの助手席スーパースライドを同一条件で照合した制作画像がないため掲載しません。実車で前席・後席を別々に操作してください。',
+  facts: [
+    ['対象・型式', '2017年8月発表の2代目Custom自然吸気、FF DBA-JF3／4WD DBA-JF4、Honda SENSING装着車。非装着の選択車は公表車重が異なる'],
+    ['G・Lのベンチ', 'FF900kg・JC08 27.0km/L、4WD970kg・25.4km/L。助手席スーパースライド仕様とは異なる前席構成'],
+    ['G・EXの助手席', '既登録の公式諸元でFF930kg・JC08 27.0km/L、4WD1000kg・24.2km/L。助手席の最大前後スライド量570mmは後席のスライド機構ではない'],
+    ['共通寸法と車庫', '3395×1475mm、全高FF1790／4WD1815mm、定員4人、回転半径FF4.5／4WD4.7m。装着用品と駐車場は現車で測る'],
+    ['安全装備の選択', '2017年発売時はCustom G・LとG・EXでHonda SENSING非装着仕様も選択できた。両グレード名に「Honda SENSING」とあっても中古個体の装着を履歴と現物で確認'],
+    ['発売時本体', 'G・L FF169万8840円／4WD182万9520円、G・EX FF175万2840円／4WD188万3520円。同駆動54,000円差。現在の中古価格と用品費は別'],
+  ],
+  inspection: '車検証でJF3/JF4と初度登録、メーカーの正式グレードとHonda SENSING装着履歴を照会します。助手席の前後スライド操作、固定位置、レールの異音、前席間の移動動線を現車で確認。後席スライドと助手席スライドのレバーを別々に試し、シートカバーや販売写真だけでG・EXと判定しません。警告表示と修理記録、センサー周辺の交換履歴も確認します。',
+  fieldCheck: '子どもの乗降ではチャイルドシートをいつもの位置に置き、助手席を前へ出した時の後席へのアクセスと運転者の動線、買い物荷物の置き場を再現します。助手席を後方へ寄せる場合も後席乗員の足元を確認。4WDは全高1815mmなので1800mm制限車庫へ公表値上入れず、用品込みの高さと施設条件を購入前に確かめます。',
+  decision: '前席ベンチの横移動と軽さを重視するならG・L、助手席を大きく動かす家族の使い方があるならG・EXを実車で比較します。発売時54,000円差は中古差額ではありません。同じ駆動・SENSING装着条件で購入総額、シート機構の状態、保証、4WDのJC08差を並べ、燃費値は実燃費保証にしません。',
+  checkSteps: ['2017年2代目CustomのG・L／G・EXとFF／4WD、SENSING装着を固定する。', '助手席と後席を別々に操作し、家族の乗降・車庫高を現車で試す。', '保証とシート修理履歴を含む支払総額で比べる。'],
+  sources: [
+    ['Honda 2017年新型N-BOX発売・助手席570mmと価格・SENSING脚注', 'https://global.honda/jp/news/2017/4170831-n-box.html'],
+    ['Honda 2017年主要諸元・Custom G・L／G・EX列と非装着脚注', 'https://www.honda.co.jp/factbook/auto/nbox/201708/P26.pdf#page=1'],
+    ['Honda 2017年シート構成の説明', 'https://www.honda.co.jp/factbook/auto/nbox/201708/201708_nbox.pdf#page=13'],
+  ],
+  related: '/nbox-jf1-2013-g-vs-custom-g-safety-options.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A1&leftGrade=honda-201708-custom-gl-sensing-ff-phase77&right=n-box%3A1&rightGrade=honda-201708-nbox-second-7',
+  actionLabel: '2代目CustomのベンチとEXを比較する',
+}
