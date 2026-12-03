@@ -20,5 +20,6 @@ export const phase79Elgrand250Premium2020Guide = {
     ['日産：2020年エルグランドの座席・駆動・重量・WLTC諸元表3ページ', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3'],
   ],
   related: '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html',
+  nextGuide: { href: '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html', label: '350 Premiumの座席と駐車条件も見る', reason: 'Premiumの室内装備を優先して3.5Lも候補に入れる場合は、VQ35DEのプレミアム燃料と2WD2020kg／4WD2080kgの標準重量を、250 Premiumの同じ駆動と区別します。' },
   actionHref: '/used-car-estimate-compare.html', actionLabel: '中古の支払総額を比較する',
 }
