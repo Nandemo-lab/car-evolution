@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase126SuzukiSeatDriveSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
+import { phase129MitsubishiSeatSupplements } from '../src/data/phase129-mitsubishi-seat-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -43,7 +44,8 @@ for (const item of seatDriveDecisions) {
   const addenda = afterSource >= 0 && beforeFooter > afterSource
     ? previous.slice(afterSource + sourceEnd.length, beforeFooter).trim() : ''
   const supplement = item.supplement ? `<section><h2>${esc(item.supplement.title)}</h2>${item.supplement.intro ? `<p>${esc(item.supplement.intro)}</p>` : ''}${item.supplement.columns ? `<div class="table-scroll"><table><thead><tr>${item.supplement.columns.map(column => `<th scope="col">${esc(column)}</th>`).join('')}</tr></thead><tbody>${item.supplement.rows.map(([label, left, right]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(left)}</td><td>${esc(right)}</td></tr>`).join('')}</tbody></table></div>` : ''}<p>${esc(item.supplement.body)}</p>${item.supplement.sources ? `<p>${item.supplement.sources.map(([label, url]) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a>`).join('／')}</p>` : ''}</section>` : ''
-  const durableEvidence = phase126SuzukiSeatDriveSupplements[item.slug] || ''
+  const durableEvidence = (phase126SuzukiSeatDriveSupplements[item.slug] || '') + (phase129MitsubishiSeatSupplements[item.slug] || '')
+
   const remainingAddenda = durableEvidence
     ? addenda.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
     : addenda

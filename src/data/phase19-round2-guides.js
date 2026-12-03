@@ -269,8 +269,15 @@ export const phase19Round2Guides = [
     inspection: '車検証・正式グレード票で1KR-VETかWA-VEかWA-VEXか、FFか4WDかを確認します。2021年登録でも在庫の改良前車があり得るため、初度登録年と製造仕様を分けます。ターボの過給機・油脂類、自然吸気の冷却・吸排気系の整備履歴を現車と照合してください。',
     fieldCheck: '街中の発進と坂、高速合流を同じ人数・積載で試し、ターボの応答と自然吸気の使いやすさを比較します。年間距離から燃料費を正式WLTC値で仮定し、タイヤ、保険、車検、整備保証と本体価格を別に積み上げます。4WDの必要性は冬道や勾配から別に決めます。',
     decision: 'FFで購入価格や運転感覚を比べるなら2019年ターボと2021年1.2Lを明確に分けます。4WDが必要なら2021年改良後も1.0Lターボ設定を確認し、同じ「G」の広告を動力同一として比較しないでください。',
+    decisionNote: {
+      title: '同じZ・ガソリンFFの発表価格を比較',
+      intro: '2019年11月のライズZ・ガソリンFF・5人は1KR-VETの1.0Lターボで税込2,060,000円、2021年11月の同Z・ガソリンFF・5人はWA-VEの1.2L自然吸気で2,039,000円。メーカー発表時の車両本体差は改良後が21,000円低いものの、安全・装備の年次条件も異なり、21,000円をターボの交換費用とは扱いません。',
+      body: '2021年登録の車にも改良前の1.0Lターボ・FFがあり得るため、車台番号、5BA-A200A／5BA-A201A、原動機を販売店の書面で確認。街中と高速合流を同じ乗員・積載で試し、中古の支払総額、過給機や冷却系の点検記録、燃費の測定方式を別々に並べます。4WDの1.0Lターボ継続を、FFの2021年変更へ混ぜないでください。',
+      href: '/used-car-estimate-compare.html',
+      label: '購入総額を個体別に比較する',
+    },
     checkSteps: ['2019年FFターボと2021年11月以降FF 1.2Lを車台番号で分ける。','2021年4WDのターボ継続とHEVの別システムを確認する。','同じ用途で試乗し、燃料と整備保証を個体別に比較する。'],
-    sources: [['トヨタ2019年ライズ発売・全車1.0Lターボ','https://global.toyota/jp/newsroom/toyota/30286397.html'],['トヨタ2021年改良・ガソリンFFを1.2Lに変更','https://global.toyota/jp/newsroom/toyota/36254806.html']],
+    sources: [['トヨタ2019年ライズ発売・全車1.0Lターボ','https://global.toyota/jp/newsroom/toyota/30286397.html'],['トヨタ2021年改良・ガソリンFFを1.2Lに変更','https://global.toyota/jp/newsroom/toyota/36254806.html'],['トヨタ2021年ライズZ・FF個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAIZE/202111/10140651/']],
     related: '/raize-2021-g-hybrid-gas-purchase-cost.html', actionHref: '/used-car-estimate-compare.html', actionLabel: 'FFの購入総額を比較',
   },
   {
