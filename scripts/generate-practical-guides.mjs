@@ -1,7 +1,9 @@
 import { writeFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { practicalGuides, practicalSteps, cars } from '../src/data/practical-guides.js'
 import { practicalVerification } from '../src/data/practical-verification.js'
+import { phase136PracticalWelfareSupplements } from '../src/data/phase136-practical-welfare-supplements.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 // Earlier editorial additions were placed directly in generated HTML. Preserve
@@ -21,7 +23,16 @@ const titleFor = url => {
   return title
 }
 
-const requestedSlug = process.argv[2] === '--slug' ? process.argv[3] : null
+const args = process.argv.slice(2)
+const requestedSlug = args[0] === '--slug' ? args[1] : null
+const options = requestedSlug ? args.slice(2) : args
+const outputDir = options.find(arg => arg.startsWith('--output-dir='))?.slice('--output-dir='.length)
+const checkOnly = options.includes('--check')
+if ((args[0] === '--slug' && !requestedSlug) || options.filter(arg => arg.startsWith('--output-dir=')).length > 1 ||
+    options.includes('--output-dir=') || options.some(arg => arg !== '--check' && !arg.startsWith('--output-dir=')) ||
+    options.filter(arg => arg === '--check').length > 1 || ((outputDir || checkOnly) && !requestedSlug)) {
+  throw new Error('Use --slug <existing-slug> [--check] [--output-dir=<directory>] for targeted rendering')
+}
 if (requestedSlug && !practicalGuides.some(item => item.slug === requestedSlug)) throw new Error(`Unknown practical guide: ${requestedSlug}`)
 for (const item of practicalGuides.filter(item => !requestedSlug || item.slug === requestedSlug)) {
   const [first, second] = item.cars.map(id => cars[id])
@@ -37,7 +48,7 @@ for (const item of practicalGuides.filter(item => !requestedSlug || item.slug ==
 <section class="guide-answer"><h2>先に結論</h2><p>${escape(item.answer)}</p></section>
 <section><h2>候補車の外観を並べる</h2><div class="sibling-grid">${image(first)}${image(second)}</div><p>${escape(item.visual)}</p><p>画像は外観を見比べる入口です。灯火、ドア、窓まわりの特徴は、同じ年式・グレードの公式写真および現車で照合してください。画像の表示倍率から実際の車体寸法、荷室、座席や安全装備は判断できません。</p></section>
 ${section('公式資料で確かめられる範囲', item.fact)}
-${section('現車で同じ条件を試す', item.exercise)}
+${section('現車で同じ条件を試す', item.exercise)}${phase136PracticalWelfareSupplements[item.slug] ? `\n${phase136PracticalWelfareSupplements[item.slug]}` : ''}
 ${section('間違えやすい条件', item.pitfall)}
 ${section('購入前にもう一度試すこと', practicalVerification[item.slug])}
 <section><h2>候補を絞る順番</h2><ol class="steps">${practicalSteps[item.slug].map(step => `<li>${escape(step)}</li>`).join('')}</ol><p>中古車は同じ車名でも仕様と状態が異なります。候補の個体について整備記録、修復歴、保証範囲と追加費用を販売店に確認してください。</p></section>
@@ -46,6 +57,9 @@ ${section('購入前にもう一度試すこと', practicalVerification[item.slu
 ${addenda[item.slug] || ''}
 <footer class="guide-footer">${link('/about.html', '運営情報')}${link('/editorial-policy.html', '画像・編集方針')}${link('/contact.html', '訂正依頼')}</footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
-  writeFileSync(new URL(`${item.slug}.html`, `file://${root}`), html)
+  const target = outputDir ? resolve(outputDir, `${item.slug}.html`) : new URL(`${item.slug}.html`, `file://${root}`)
+  if (checkOnly) {
+    if (readFileSync(target, 'utf8') !== html) throw new Error(`Outdated practical guide: ${item.slug}`)
+  } else writeFileSync(target, html)
 }
-console.log(`Generated ${requestedSlug ? 1 : practicalGuides.length} practical decision guides`)
+console.log(`${checkOnly ? 'Checked' : 'Generated'} ${requestedSlug ? 1 : practicalGuides.length} practical decision guides`)
