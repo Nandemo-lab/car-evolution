@@ -24,6 +24,7 @@ export const phase11ToyotaSixthSpecs = {
     code: 'DBA-ANH15W', length: 4840, width: 1805, height: 1935,
     wheelbase: 2900, turningRadius: 5.6, seats: 8, weight: 1880,
     drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・4AT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 9.4 },
     source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027313/',
   }],
   'alphard:1': [{
@@ -32,6 +33,7 @@ export const phase11ToyotaSixthSpecs = {
     code: 'DBA-ANH25W', length: 4850, width: 1830, height: 1905,
     wheelbase: 2950, turningRadius: 5.7, seats: 8, weight: 1950,
     drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.4 },
     source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/200808/10047793/',
   }],
   'alphard:2': [{
@@ -50,6 +52,7 @@ export const phase11ToyotaSixthSpecs = {
       code: 'DBA-ANH25W', length: 4865, width: 1840, height: 1915,
       wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1950,
       drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 11.4 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200808/10047801/',
     },
     {
@@ -57,7 +60,8 @@ export const phase11ToyotaSixthSpecs = {
       grade: '2008年5月 3.5Z 3.5L ガソリン・4WD・8人乗り',
       code: 'DBA-GGH25W', length: 4865, width: 1840, height: 1915,
       wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 2010,
-      drive: '4WD', powertrain: '2GR-FE 3.5L ガソリン・6AT',
+      drive: '4WD', powertrain: '2GR-FE 3.456L プレミアムガソリン・6 Super ECT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.4 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047837/',
     },
   ],
