@@ -11,6 +11,20 @@ import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
 import { phase22BuyerGuides } from './phase22-buyer-guides.js'
+import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
+import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
+import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
+import { phase61NoahGSiWidthGuide } from './phase61-noah-g-si-width-guide.js'
+import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.js'
+import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
+import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
+import { phase66VoxyGsSeatsEquipmentGuide } from './phase66-voxy-gs-seats-equipment-guide.js'
+import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
+import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
+import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
+import { phase64FreedSeatDriveGuides } from './phase64-freed-seat-drive-guides.js'
+import { phase65ElgrandSeatDriveGuide } from './phase65-elgrand-seat-drive-guide.js'
+import { phase65FreedCrosstarFive4wdGuide } from './phase65-freed-crosstar-five-4wd-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -23,6 +37,20 @@ export const gradeDecisionGuides = [
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
   ...phase22BuyerGuides,
+  phase58Rav4StyleGuide,
+  phase59HarrierEngineGuide,
+  phase60NoahSiSeatsGuide,
+  phase61NoahGSiWidthGuide,
+  phase62NoahXlEquipmentGuide,
+  phase63Rav4lShortWideGuide,
+  phase64NoahGsHeightGuide,
+  phase66VoxyGsSeatsEquipmentGuide,
+  phase65HarrierHybridWeightGuide,
+  phase62RooxHighwaystarGuide,
+  phase64ElgrandE52XgHighwayGuide,
+  ...phase64FreedSeatDriveGuides,
+  phase65ElgrandSeatDriveGuide,
+  phase65FreedCrosstarFive4wdGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -155,6 +183,7 @@ export const gradeDecisionGuides = [
     fieldCheck: '2014年改良で三列目を前へ240mm動かすと後部の荷室長を増やせますが、乗員の膝元も同時に最大にはなりません。250XGは新しい前面意匠の対象外なので、旧顔の2014年登録車を2010年車と決めつけず車台番号・グレードを照会。7人か8人の定員を車検証で確定し、三列目を使う日の実際の荷物と乗員でスライド位置を固定して試します。',
     decision: '前期の車両価格と後期の3列目荷室機能を同じ年式・走行距離・グレードで比べます。2014年の顔を優先するなら250XG例外に注意。2026年E53との比較記事は世代が変わる別判断です。',
     sources: [['日産2010年新型エルグランド発売', 'https://global.nissannews.com/ja-JP/releases/100804-01-j'], ['日産2014年E52ビッグマイナーチェンジ・250XG例外と3列目', 'https://global.nissannews.com/ja-JP/releases/140115-01-j']],
+    nextGuide: { href: '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html', label: '2010年型XGとHighway STARの高さ・小回り・燃料を照合', reason: '2010年型を選ぶ場合は、250XGとHighway STARの標準全高、最小回転半径、定員と燃料指定を公式個別諸元で確認します。' },
     related: '/elgrand-e53-alphard40-2026-minivan-choice.html', actionHref: '/choose-two-vehicles.html?leftCar=elgrand', actionLabel: 'E52の条件を車種比較で確認する',
   },
   {
@@ -397,6 +426,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'spacia-mk94-hybrid-g-vs-x-2023', car: 'spacia',
+    nextGuide: { href: '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html', label: '現行Xの安全パック66,000円差', reason: '2023年発売時のG/Xの174,900円差と、現行Xにセーフティプラスを追加する66,000円差は別の選択です。2023年のXという表記だけでACC・電動パーキングを標準装備とせず、注文書のパッケージ名と実車の操作部を確認してください。' },
     title: 'スペーシアMK94S HYBRID GとX｜2023年型の後席・安全装備・総額',
     intro: '2023年11月発売の3代目標準スペーシア、HYBRID GとHYBRID Xを同じ2WDで比較します。カスタムや2024年登場のギアとは別です。',
     answer: '後席のマルチユースフラップ、テーブル、スリムサーキュレーターは2023年発表でHYBRID X等の対象装備です。HYBRID Gには同じ装備を前提にできません。発表時の2WD車両価格はG 1,530,100円、X 1,705,000円で差174,900円ですが、XのACC・停止保持などはセーフティプラスパッケージ装着車の条件です。',
@@ -697,6 +727,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'tanto-la650-standard-vs-custom', car: 'tanto',
+    nextGuide: { href: '/tanto-la650-2025-x-limited-dual-power-door.html', label: '2025年標準X Limitedの右側電動ドア', reason: 'このページは2019年発売時の標準XとカスタムRSの外観比較です。2025年X Limitedは標準系Xへ右側パワースライドドアを追加した別年次の特別仕様で、カスタムLimitedのスマートクルーズ標準化と混ぜないでください。送迎で右側を使う場合は駐車向きを再現して決めます。' },
     title: 'タントLA650S標準車とカスタム｜2019年型の顔・ドア',
     intro: '4代目タントの標準XとカスタムRSを2019年発売資料で区別します。LA600Sとの世代差や2015年改良の前後期とは別の話です。',
     answer: 'ダイハツは標準車をシンプルで親しみやすい外観、カスタムを厚みあるフロントとクリアなリア灯火を持つ外観として紹介しています。公式写真の標準XとカスタムRSには動力・用品条件も異なり、顔の差をエンジン性能の証拠にしません。',
@@ -981,6 +1012,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'forester-sl-2025-premium-vs-xbreak-shev', car: 'forester',
+    nextGuide: { href: '/forester-sl-xbreak-shev-vs-ex-eyesightx.html', label: 'X-BREAKのEXを追加した場合の14.3万円差', reason: 'Premium対X-BREAKは非EX同士の比較です。X-BREAKの撥水荷室を選んだ後に、EyeSight Xが必要なら同じX-BREAK内で非EXとEXを見積もり直します。EyeSight Xを非EXに装着済みと扱わず、渋滞支援の条件も公式説明で確認します。' },
     title: 'フォレスターSL 2025年PremiumとX-BREAK S:HEV｜同じ動力で荷室・タイヤを比較',
     intro: '2025年4月発表のPremium S:HEVとX-BREAK S:HEVの非EX同士を比較。SPORTのターボや2018年SKのe-BOXER、EXのアイサイトXを混ぜません。',
     answer: '両車とも2.5Lシリーズ・パラレル式ストロングハイブリッドとAWDで、発表時の車体は4655×1830×1730mm。Premiumは235/50R19、X-BREAKは225/55R18のオールシーズンタイヤ。荷物が濡れる家庭はX-BREAKの撥水ポリウレタン/合成皮革、Premiumの撥水ファブリック/撥水トリコットの手入れを現車で比べます。',
