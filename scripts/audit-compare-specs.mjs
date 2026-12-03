@@ -1806,6 +1806,32 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`freed:1:${spec.id}: duplicate grade and drive`)
       }
     }
+    if (selection.car.slug === 'n-box' && selection.index === 0) {
+      const rows = {
+        'honda-201502-nbox-turbo-l-ff-slide-phase71': ['N-BOX G・ターボLパッケージ', 'FF', 'DBA-JF1', 1780, 970, 23.8, 4.5],
+        'honda-201502-nbox-turbo-l-4wd-slide-phase71': ['N-BOX G・ターボLパッケージ', '4WD', 'DBA-JF2', 1800, 1020, 21.4, 4.7],
+        'honda-201502-custom-turbo-l-ff-slide-phase71': ['N-BOX Custom G・ターボLパッケージ', 'FF', 'DBA-JF1', 1780, 1000, 22.0, 4.7],
+        'honda-201502-custom-turbo-l-4wd-slide-phase71': ['N-BOX Custom G・ターボLパッケージ', '4WD', 'DBA-JF2', 1800, 1050, 20.8, 4.7],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase71') && spec.id?.startsWith('honda-201502-'))
+      if (additions.length !== 4) errors.push('n-box:0: Honda 2015 sliding-rear-seat matrix incomplete')
+      for (const spec of additions) {
+        const [trim, drive, code, height, weight, economy, radius] = rows[spec.id] ?? []
+        if (!trim || spec.grade !== `2015年2月 ${trim}・${drive}・CVT・4人乗り（スライドリアシート装着）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2520 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== 'S07A 0.658L ガソリンターボ・CVT＋パドルシフト' ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2015/4150205-n-box.html' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / slide seat ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`n-box:0:${spec.id}: Honda 2015 slide-seat option differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:0:${spec.id}: duplicated measured configuration`)
+      }
+    }
     if (selection.car.slug === 'n-box' && selection.index === 2) {
       const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
       if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')
