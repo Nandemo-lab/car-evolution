@@ -3,6 +3,7 @@ import { fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { buyerDecisionContext } from './buyer-decision-context.js'
 import { ownershipPaymentSummary, ownershipMonthlyAllowance } from './ownership-payment-summary.js'
+import { ownershipPeriodLeaders } from './ownership-cost-rankings.js'
 
 const yen = value => value.toLocaleString('ja-JP')
 export const ownershipNetLabel = totalYen => totalYen < 0
@@ -182,12 +183,22 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       for (const [index, row] of estimate.rows.entries()) {
         const tr = document.createElement('tr')
         const item = selected[index]
-        for (const text of [`${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${ownershipNetLabel(period.totalYen)}（借入利息${yen(period.loanInterestYen)}円${period.remainingLoanYen ? `・売却時残債${yen(period.remainingLoanYen)}円を精算` : ''}${period.saleCashGapYen ? `・売却額を全額充当しても${yen(period.saleCashGapYen)}円不足` : ''}）`)]) {
+        for (const text of [`候補${index + 1}：${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${ownershipNetLabel(period.totalYen)}（借入利息${yen(period.loanInterestYen)}円${period.remainingLoanYen ? `・売却時残債${yen(period.remainingLoanYen)}円を精算` : ''}${period.saleCashGapYen ? `・売却額を全額充当しても${yen(period.saleCashGapYen)}円不足` : ''}）`)]) {
           const td = document.createElement('td'); td.textContent = text; tr.append(td)
         }
         body.append(tr)
       }
       table.append(body); scroll.append(table); result.append(scroll)
+      const rankingTitle = document.createElement('p')
+      rankingTitle.textContent = '入力した条件での期間別の最小負担です。車両状態・保証・使い勝手の優劣は含みません。'
+      result.append(rankingTitle)
+      for (const period of ownershipPeriodLeaders(estimate.rows)) {
+        const summary = document.createElement('p')
+        summary.textContent = period.leaders.length === selected.length
+          ? `${period.year}年：全候補が同額です。`
+          : `${period.year}年：候補${period.leaders.map(index => index + 1).join('・候補')}が${period.leaders.length > 1 ? '同額で' : ''}最小です。次の候補との差は${yen(period.nextDifferenceYen)}円です。`
+        result.append(summary)
+      }
       for (const [index, row] of estimate.rows.entries()) {
         const paragraph = document.createElement('p')
         paragraph.textContent = `${selected[index].car.vehicleName} ${selected[index].spec.grade}の返済：${ownershipPaymentSummary(row.years, assumptions[index].loanMonths)}`
