@@ -67,6 +67,7 @@ const officialPhotoFallbackGuides = new Set([
   '/nbox-jf1-2013-g-vs-custom-g-safety-options.html',
   '/nbox-jf3-2017-custom-gl-vs-ex-front-seat-family.html',
   '/stepwgn-rk-2011-hdd-smart-style-used-navigation.html',
+  '/stepwgn-rg-2007-g-l-hdd-navigation-seat-parking.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
