@@ -53,9 +53,33 @@ function scopedVehicleQuery(query, car) {
 }
 
 export function filterVerifiedVehicles(rows, filters = {}) {
+  // Catalog generation labels often print two alternative chassis codes with
+  // a slash. Each grade has one exact code, so treating both words as required
+  // would incorrectly return zero matches. Refuse the group if either printed
+  // code has no published exact-grade row; a typo must not broaden the search.
+  const query = String(filters.vehicleQuery || '').normalize('NFKC')
+  const alternativeCodes = []
+  const ungroupedQuery = query.replace(/\b([A-Za-z]{2,}\d+[A-Za-z0-9]*)\s*[/／]\s*([A-Za-z]{2,}\d+[A-Za-z0-9]*)\b/g,
+    (_, first, second) => {
+      alternativeCodes.push([normalizeModelQuery(first), normalizeModelQuery(second)])
+      return ' '
+    })
+  if (alternativeCodes.length) {
+    const publishedByCar = new Map()
+    for (const { car, spec } of rows) {
+      if (!publishedByCar.has(car.slug)) publishedByCar.set(car.slug, new Set())
+      for (const code of [spec.code, spec.code?.split('-').at(-1)].filter(Boolean)) {
+        publishedByCar.get(car.slug).add(normalizeModelQuery(code))
+      }
+    }
+    if (alternativeCodes.some(group => ![...publishedByCar.values()].some(codes =>
+      group.every(code => codes.has(code))))) return []
+  }
   return rows.filter(({ car, generation, spec, year }) => {
-    if (filters.vehicleQuery) {
-      const terms = scopedVehicleQuery(filters.vehicleQuery, car).split(/[\s,、／/]+/)
+    if (alternativeCodes.some(group => !group.some(code =>
+      [spec.code, spec.code?.split('-').at(-1)].filter(Boolean).map(normalizeModelQuery).includes(code)))) return false
+    if (ungroupedQuery.trim()) {
+      const terms = scopedVehicleQuery(ungroupedQuery, car).split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
       const modelLabels = [car.searchName || car.vehicleName, car.slug, ...japaneseModelAliases(car.slug)]
         .filter(Boolean).map(normalizeModelQuery)
