@@ -73,10 +73,10 @@ export const phase13SeatDriveFourth = [
     description: '2008年5月・3.5V・7人をFF/4WDで固定。全高1890/1905mm、1960/2030kgで機械式車庫と維持費を判断。',
     left: 'toyota-200805-vellfire-35v-ff-seven', right: 'toyota-200805-vellfire-35v-4wd-seven',
     lead: '初代ヴェルファイア3.5Vの7人乗りを選ぶときは、同じ2008年・3.5LでもFFと4WDの高さと重量が違います。後付けエアロや20系の別グレード数値を混ぜません。',
-    answer: 'トヨタの個別諸元でFFは4850×1830×1890mm・1960kg、4WDは4850×1830×1905mm・2030kg。最小回転半径5.7mは同じです。高さ15mm、重量70kgの差があります。両列の測定方式付き燃費値は本登録資料で未確認です。',
+    answer: 'トヨタの個別諸元でFFは4850×1830×1890mm・1960kg、4WDは4850×1830×1905mm・2030kg。最小回転半径5.7mは同じです。高さ15mm、重量70kgの差があり、10・15モード燃費はFF9.5、4WD9.1km/Lです。どちらもプレミアムガソリン指定で、試験値を実燃費として費用を確定しません。',
     situation: '1900mm制限ならFFの公表値との差は10mmで適合保証できず、4WDは5mm超えます。車庫の重量上限も管理者に確かめ、用品とタイヤ条件を記録。冬の坂道だけでなく燃料・税金・消耗品・保証を対象個体の見積で確認します。',
     check: 'FF/4WDの型式、定員7人と正式3.5Vを販売書面と車検証で照合。外装写真から駆動を判定せず、下回りの状態・タイヤ交換歴・スライドドアの作動を現車で見てください。',
-    related: '/vellfire-20-zenki-kouki.html', relatedLabel: '前期後期と分けて検討',
+    related: '/vellfire-20-2008-x-24-vs-35-gas-fuel.html', relatedLabel: '2.4Xと3.5Xの燃料・8人仕様を比較',
   },
   {
     slug: 'solio-ma36-2015-g-vs-hybrid-mx-ff-fuel', car: 'solio', generation: 2, image: '',

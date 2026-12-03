@@ -447,11 +447,12 @@ export const phase19Round2SpecsB = {
     },
     {
       id: 'nissan-201008-elgrand-250-urban-black-ff-seven',
-      grade: '2010年8月 250 Highway STAR Urban CHROME Black Leather 2.5L・2WD・7人乗り（オプション非装着）',
+      grade: '2012年12月 250 Highway STAR Urban CHROME Black Leather 2.5L・2WD・7人乗り（オプション非装着）',
       code: 'DBA-TE52', length: 4945, width: 1850, height: 1815,
       wheelbase: 3000, turningRadius: 5.7, seats: 7, weight: 1940,
       drive: 'FF', powertrain: 'QR25DE 2.488L ガソリン・エクストロニックCVT-M6',
       fuelEconomy: { cycle: 'JC08', kmPerL: 10.8 }, source: elgrandSource,
+      releaseSource: 'https://global.nissannews.com/ja-JP/releases/121122-01-j',
       sourceTableColumn: '250 Highway STAR Urban CHROME Black Leather / 2WD / DBA-TE52 / 7 / no options',
     },
     // The December 2012 Rider equipment revision has a 4,980 mm custom
