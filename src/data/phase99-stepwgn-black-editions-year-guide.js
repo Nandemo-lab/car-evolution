@@ -1,0 +1,25 @@
+export const phase99StepwgnBlackEditionsYearGuide = {
+  slug: 'stepwgn-2025-premium-vs-2026-spada-black-edition', car: 'stepwgn',
+  title: 'ステップワゴンBLACK EDITION｜2025年PREMIUM LINEと2026年SPADAの見分け方',
+  intro: '同じ「BLACK EDITION」でも、2025年5月発売車はe:HEV SPADA PREMIUM LINEをベースに、2026年10月の追加車はe:HEV SPADAをベースにします。17インチと16インチの純正ホイール、後方カメラ条件と購入総額を年次で分けて確認します。',
+  answer: 'Hondaの2025年発表はPREMIUM LINE BLACK EDITIONをe:HEV・FF・7人4,406,600円、2026年発表はSPADA BLACK EDITIONをe:HEV・FF・7人4,185,500円と掲載します。前者の専用ホイールは17インチのブラック塗装＋黒ナット、後者は16インチ。発売時希望小売価格の221,100円差を、年次をまたぐ値下げや中古車の実売差額として扱わないでください。',
+  imageOmittedReason: '両年のBLACK EDITION専用外装と16／17インチ純正ホイールを個別に照合した制作画像がないため掲載しません。',
+  facts: [
+    ['2025年の正式名称', '5月16日発売のSTEP WGN e:HEV SPADA PREMIUM LINE BLACK EDITION。FF・7人。PREMIUM LINEをベースとする'],
+    ['2026年の正式名称', '10月16日発売のSTEP WGN e:HEV SPADA BLACK EDITION。FF・7人。SPADAをベースとする別の特別仕様車'],
+    ['足まわり', '2025年車はPREMIUM LINE専用デザイン17インチホイールを全面ベルリナブラック塗装し黒ナットを採用。2026年車はベルリナブラック16インチホイールと黒ナット。タイヤ銘柄、残溝、交換費を実車ごとに確認'],
+    ['発売時の価格', '2025年車4,406,600円、2026年車4,185,500円。差221,100円は異なるベースグレード・年次の希望小売価格差。用品、税、登録・保険料や中古整備費を含まない'],
+    ['後方支援', '2025年改良で後退出庫サポートを追加したがマルチビューカメラ装備車に限る。2026年のSPADA BLACK EDITION発表はマルチビューカメラと後退出庫サポートを追加装備として明記。中古2025年車は装着票と画面を確認'],
+    ['2026年車の追加装備', 'Hondaはアダプティブドライビングビーム、2列目シートヒーター、LED室内灯も2026年SPADA BLACK EDITIONの追加装備と発表。2025年の別ベース車に有無を一律推定しない'],
+  ],
+  inspection: '販売票の「黒」や「PREMIUM」だけで判別せず、注文書の正式名称、初度登録、型式とHonda装備票を照合します。純正ホイール径と部品番号、黒ナット、専用エンブレム、交換・修理歴を確認。2025年車のマルチビューカメラ、2026年車の後退出庫サポートと2列目ヒーターは現車で画面・スイッチを試し、後付け用品と純正装備を区別します。',
+  fieldCheck: '同じ車庫でバックゲートの開度、3列目を使った荷物、後方視界とカメラ画面を比べます。両車のタイヤ径に対応した交換見積りと残溝、ホイールの傷や補修費を別に記録。外寸のカタログ値や重量は年式・オプションの合致した資料と購入個体で確かめ、片方の諸元を転用しません。',
+  decision: '外装だけを選ぶなら、まず同じFF・e:HEV・7人の中古支払総額、整備保証とタイヤ費を並べます。2026年車の後方カメラや2列目ヒーターが必要なら装備の作動を現車で確認し、2025年車でも希望する装備が付いていれば整備状態と総額で評価します。発売時の差221,100円を現在の査定や機能単価へ置き換えません。',
+  checkSteps: ['正式名称の「PREMIUM LINE」と年式、FF・e:HEV・7人を確認。', '16／17インチ純正タイヤと後方カメラ・2列目装備を実車照合。', '同条件の支払総額、タイヤ交換費、整備保証を比較。'],
+  sources: [
+    ['Honda 2025年PREMIUM LINE BLACK EDITION・17インチと価格', 'https://global.honda/jp/news/2025/4250515-stepwgn.html'],
+    ['Honda 2026年SPADA BLACK EDITION・16インチと追加装備', 'https://global.honda/jp/news/2026/4261015-stepwgn.html'],
+  ],
+  related: '/stepwgn-2026-spada-black-edition.html',
+  actionHref: '/used-car-condition-checklist.html', actionLabel: '二つの年次の現車を照合する',
+}

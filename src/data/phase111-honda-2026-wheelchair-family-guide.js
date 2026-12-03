@@ -1,0 +1,28 @@
+export const phase111Honda2026WheelchairFamilyGuide = {
+  slug: 'nbox-vs-freed-2026-wheelchair-family-seats-garage-budget', car: 'freed',
+  title: '2026年N-BOXとフリードのスロープ車｜車いす同乗人数と車庫・費用',
+  intro: '車いすに座ったまま乗る人と家族が同乗する場合、軽のN-BOXと普通車フリードCROSSTARでは使える通常席が違います。2026年改良のガソリン・FF同士で発売時点を分け、本人の車いすと家族の乗降・駐車動線を試すための比較です。',
+  answer: 'Hondaの福祉資料ではN-BOXスロープは通常時4名、車いす乗車時は通常席2名＋車いす1名の計3名。一方FREED CROSSTARスロープは通常時5名、車いす乗車時は通常席5名＋車いす1名の計6名です。2026年発売時の非課税本体はN-BOXガソリンFF1,946,000円（7月）、FREEDガソリンFF3,361,000円（11月）で、異なる月の希望価格差は1,415,000円。後部スロープの展開、介助者・家族の席、通院荷物、車庫への適合と現在の総額を個別に確認します。',
+  imageOmittedReason: '両車種の後部スロープと車いす固定・座席配置を同じ現車条件で照合した制作画像がないため掲載しません。',
+  facts: [
+    ['N-BOX通常時', '2026年7月改良スロープFFの通常時定員は4名。車いすを使わない日の後席と折りたたみ車いす・荷物の配置を確認'],
+    ['N-BOX車いす時', 'Hondaの福祉諸元は3名、配置資料は通常席2名＋車いす1名。2列目シートを格納し、通常席4人のまま車いすを足せない'],
+    ['FREED通常時', '2026年11月改良CROSSTARスロープ・ガソリンFFは通常時5名。普通のCROSSTAR 5人車にあるエクステンションボードをスロープ車の標準装備と思わない'],
+    ['FREED車いす時', 'Honda発売表は車いす乗車時6名。福祉タイプの案内は通常席5名＋車いす1名が可能と説明。本人・介助者・家族の席と荷物を実車で配置'],
+    ['2026年の非課税本体', 'N-BOXスロープFF1,946,000円（7月）、FREED CROSSTARスロープ・ガソリンFF3,361,000円（11月）。発表月が異なる希望価格差1,415,000円を中古差額や福祉装置単体の代金としない'],
+    ['駐車と維持費', 'どちらも後方に平坦なスロープ展開と介助余地が必要。車庫の幅・高さ・長さ、車いす実寸、車両区分による維持費、ウインチ点検・保証を個体ごとに確認'],
+  ],
+  inspection: '車検証と注文書でN-BOX 2026年7月改良のスロープJF5・FF、FREED 2026年11月改良のCROSSTARスロープ・ガソリンFFを確定。FREEDのe:HEVや助手席リフト、N-BOXのCUSTOM・4WDへ価格を混ぜないでください。本人の車いすと家族を連れて後席の格納、車いす固定位置、ウインチ、乗員用ベルトと荷物を二車で試し、販売店の装置点検記録・修理保証を照会します。',
+  fieldCheck: 'いつも使う平坦な駐車枠で後方ゲートを開け、スロープ、介助者、歩行者通路と荷物の置き場を確保します。車庫の内寸と高さを現車・用品込みで測り、両車で同じ車いすの全幅・長さ・背もたれを試す。N-BOXの後席格納とFREEDの通常席5人＋車いす配置では、同じ「スロープ」でも家族の残り席が違います。寸法や車重の未照合条件を推測で補いません。',
+  decision: '車いす利用者に加え通常席が2人で足り、狭い車庫に納まることが最優先ならN-BOXの現車適合を確認します。通常席が3～5人必要な日に車いすで同乗するならN-BOXの人数上限では足りず、FREEDの配置を本人と試します。発売時の非課税希望価格差だけで決めず、保険、税、駐車場、登録、用品、燃料と装置保守を同じ保有期間で見積もります。',
+  checkSteps: ['2026年のN-BOX 7月／FREED 11月、ガソリンFFスロープを固定。', '本人の車いすで通常席2人＋1人と5人＋1人、後方展開を試す。', '非課税本体に税を再加算せず、維持・駐車・装置保証込みで比較。'],
+  sources: [
+    ['Honda N-BOX車いす仕様の通常時4／車いす時3名', 'https://www.honda.co.jp/welfare/nbox/pdf/NBOX_welfare_spec.pdf#page=1'],
+    ['Honda N-BOX車いす配置の通常席2名＋車いす1名', 'https://www.honda.co.jp/welfare/nbox/pdf/welfare_wheelchair_size_A.pdf#page=2'],
+    ['Honda FREED車いす仕様の通常席5名＋車いす1名', 'https://www.honda.co.jp/welfare/freed/wheelchair/'],
+    ['Honda 2026年7月N-BOXスロープ発売時価格', 'https://global.honda/jp/news/2026/4260716-n-box.html'],
+    ['Honda 2026年11月FREEDスロープ発売時価格', 'https://global.honda/jp/news/2026/4261119-freed.html'],
+  ],
+  related: '/nbox-jf5-2026-slope-four-vs-three-wheelchair-family-seat-plan.html',
+  actionHref: '/choose-two-vehicles.html?leftCar=n-box&rightCar=freed', actionLabel: '両車の世代と維持費を比べる',
+}

@@ -1,0 +1,9 @@
+# CarVista 開発再開点（2026-12-03 JST）
+
+- 旧開発 PR #119 head `223967d76a9def3836dbbadb0634fb39deb47af3` は当時847 URL/公式仕様1,804件。固定公開候補 `c81046c2b1ef7aa30143bbf94f0a4aa7b8acfde8`、旧 PR は変更しない。GitHub 上の最新 head は再開時に確認する。
+- 前巡統合ドラフト PR #325 head `36bdad1e0bb0923b0c9c97cc8da2d58f9b4aab99` は960 URL/2,105件/比較可能138・140世代、765テスト。今回の統合候補は `codex/workmode-carvista-phase86-integrated-20261203`。Honda #326 head `6f4b98d854d48b2d6d93caf0bb9bb314716d7d51`、Nissan #316 head `e30e5ab76ab86d9e56d5490506238607c06fab30`、Toyota #321 head `2465a3bb2790c542b2e3d9adb56a46322b6a6965` の各増分1コミットだけを #325 に統合。最終 PR 番号/head は GitHub branch から動的に取得する。継続 base に対する PR 差分には #119 以降の旧成果も含む。
+- 今回の実装: N-BOXとFREEDの車椅子利用時の家族乗車・車庫・予算判断ガイドを追加。既存VOXY ZSの7/8席価格・車庫とSerena HWVステップ4WDの席数・価格を改善。未確認条件は仕様登録保留。共有registryの追加を保持。#325 比で新規1 URL→961/公式比較仕様0件→2,105。C26画像HOLDと高さ制限0判定修正を継続する。
+- 検査: 統合コード Tree `2ecb340570d6dbc7e3b44124480029fa7c175899`。`NODE_DISABLE_COMPILE_CACHE=1 NODE_OPTIONS=--max-old-space-size=1024 npm run build:cloudflare` で767/767テスト、サイトマップ961 URL/孤立0、公式仕様2,105件/エラー0、サイト監査失敗0/警告0。文書追加後の PR 最新 Tree は `git rev-parse HEAD^{tree}` と GitHub commit の tree を照合。#325と今回候補の最終head CIはGitHubで確認する。新規 clone では dist 前提のテストに先立ちビルドする。
+- 次の作業: PR #119、#325、今回の PR の最新 head と CI を確認し、Honda/Nissan/Toyotaの後続独立増分を競合なく統合する。パジェロ初代/二代目は公式比較項目が未確認のため比較可能138/140を維持。未確認の公式資料を転記しない。本番公開は OWNER 承認後に限定し、新 URL のサイトマップ送信と正規のインデックス登録申請は公開タスクで実施する。
+- 保全: 既存画像・新規車種画像・VOXY メイン画像、SERENA C26 HOLD、不一致画像の公開参照禁止、制作カード、採用済み TOP と 390/1440px CI、既存広告設定とカーネクスト6箇所、ガリバー正式コード取得まで無効。追加課金、DNS変更、未承認公開、新広告、AdSense再申請、画像/TOP変更は禁止。秘密情報を記録しない。
+- 再開: `git fetch origin codex/phase23-24-progress-20261202 codex/workmode-carvista-phase86-integrated-20261203`、`node scripts/check-report-increment.mjs <開始SHA40桁> <報告SHA40桁> --positive` で実増分を監査し、GitHub/ローカル Tree 一致を確認する。ローカル全QAは `NODE_DISABLE_COMPILE_CACHE=1` を標準指定。`/tmp` tmpfsが満杯なら再生成可能な `/tmp/node-compile-cache` のみ整理する。共有20GB領域が満杯なら完了済み作業ツリーの `node_modules`・`.next`・`dist` 等の生成物のみを整理し、ソースを保全する。
