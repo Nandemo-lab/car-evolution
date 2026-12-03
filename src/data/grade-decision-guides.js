@@ -583,6 +583,7 @@ export const gradeDecisionGuides = [
     inspection: '2026年価格表のe-POWERハイウェイスターVとLUXIONを同じ2WDで見積もり、各車の車検証に記載された定員を確認します。運転支援の名称が似ていてもProPILOT 2.0の装着や利用条件を双方へ一律に当てはめません。中古車は2026年以前の価格と装備を混ぜず、個体の注文書・整備履歴へ戻ります。',
     decision: '家族の席数、3列目への通路と旅行の荷物を同時に試し、必要な運転支援の作動条件は説明書で確認します。価格差は車両本体の公表値でなく、選んだ同じ動力・駆動・用品・保証の支払総額で見てください。安全機能の名称を自動運転の保証として扱いません。',
     sources: [['日産 2022年新型セレナ発表','https://global.nissannews.com/ja-JP/releases/221128-01-j'],['日産 2026年セレナ仕様変更・価格表','https://global.nissannews.com/ja-JP/releases/261105-01-j']], related: '/serena-c28-2026-black-edition.html',
+    nextGuide: { href: '/serena-c28-highwaystar-v-2023-vs-2026-fuel-option.html', label: 'ハイウェイスターVの年次別公表値を確認', reason: 'このページの2026年11月の装備・価格変更と、同年3月の個別諸元は対象時点が異なります。2023年発売時と2026年3月版のハイウェイスターVを比較し、型式が同じでも公表WLTCや装着条件を混ぜずに現車で確かめてください。' },
   },
   {
     slug: 'kicks-p16-x-vs-g-grade', car: 'kicks',
