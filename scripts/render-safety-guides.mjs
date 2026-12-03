@@ -6,6 +6,7 @@ import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { phase13AltRenderedFollowups } from '../src/data/phase13-alt-rendered-followups.js'
 import { phase20SafetyYearEvidence } from '../src/data/phase20-safety-year-evidence.js'
 import { phase21SafetyPurchaseFollowups } from '../src/data/phase21-safety-purchase-followups.js'
+import { phase130SubaruSafetySupplements } from '../src/data/phase130-subaru-safety-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -54,7 +55,7 @@ ${item.image ? `<figure class="guide-visual"><img src="${escape(item.image)}" al
 ${specContext}${safetyYearExample}${purchaseFollowup}<section><h2>現車確認の順番</h2><ol class="steps"><li>販売票の初度登録と型式を読み、販売店に車台番号から該当モデル年・グレードを照会する。</li><li>必要な機能名を発売当時の公式装備表と突き合わせ、標準、メーカーオプション、非装着を区別する。</li><li>警告灯、センサー・カメラ周辺の修理記録、取扱説明書、保証内容を確認する。運転支援を作動させる危険な試験はしない。</li></ol><p><a href="/used-car-condition-checklist.html">現車確認チェックリストを開く</a></p></section>
 <section><h2>比較・関連記事</h2><p>${compare}｜<a href="/parking-clearance.html">駐車スペースも確かめる</a></p><ul>${related}</ul></section>
 <section><h2>公式資料</h2><ul class="sources">${sources}</ul></section>
-${altFollowup}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer>
+${altFollowup}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}${phase130SubaruSafetySupplements[item.slug] || ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer>
 </main><script type="module" src="/src/safety-guide.js"></script></body></html>`
 }
 
