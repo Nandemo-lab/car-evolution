@@ -1674,6 +1674,28 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (row && candidates.some(item => item.id !== id && fingerprint(item) === fingerprint(row)))
           errors.push(`stepwgn:2:${id}: duplicate physical configuration`)
       }
+      const spada24 = {
+        'honda-200711-stepwgn-spada-24sz-ff-phase80': ['24SZ', 'FF', 'DBA-RG3', 1770, 1590, 12.2, 'CVT＋パドルシフト'],
+        'honda-200711-stepwgn-spada-24sz-4wd-phase80': ['24SZ', '4WD', 'DBA-RG4', 1785, 1650, 11.2, '5AT'],
+        'honda-200711-stepwgn-spada-24szi-ff-phase80': ['24SZi', 'FF', 'DBA-RG3', 1770, 1600, 12.2, 'CVT＋パドルシフト'],
+        'honda-200711-stepwgn-spada-24szi-4wd-phase80': ['24SZi', '4WD', 'DBA-RG4', 1785, 1660, 11.2, '5AT'],
+      }
+      for (const [id, [trim, drive, code, height, weight, economy, gearbox]] of Object.entries(spada24)) {
+        const matches = candidates.filter(row => row.id === id)
+        const row = matches[0]
+        if (matches.length !== 1 || !row.grade.includes(`スパーダ ${trim}・${drive}・${gearbox}・8人`) ||
+            row.code !== code || row.length !== 4660 || row.width !== 1695 || row.height !== height ||
+            row.wheelbase !== 2855 || row.turningRadius !== 5.3 || row.seats !== 8 ||
+            row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== `K24A 2.354L ガソリン・${gearbox}` ||
+            row.fuelEconomy?.cycle !== '10・15' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2009/webcatalogue/grade-data/spec-spada.html' ||
+            row.sourceColumn !== `${trim} / ${drive} / ${code} / 8 / 205/60R16 / ${weight}kg / 10・15 ${economy.toFixed(1)}` ||
+            !row.sourceCondition.includes('最大車重は除外'))
+          errors.push(`stepwgn:2:${id}: Honda 2007 SPADA 2.4L archive column mismatch`)
+        if (row && candidates.some(item => item.id !== id && fingerprint(item) === fingerprint(row)))
+          errors.push(`stepwgn:2:${id}: duplicate physical configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 3) {
       const rows = {
