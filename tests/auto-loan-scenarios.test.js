@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode } from '../src/auto-loan-scenarios.js'
-import { estimateAutoLoan } from '../src/auto-loan-estimate.js'
+import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot } from '../src/auto-loan-scenarios.js'
+import { estimateAutoLoan, estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
 import { readFileSync } from 'node:fs'
 
 test('an orphaned saved down payment cannot disable principal-only estimation', () => {
@@ -68,4 +68,21 @@ test('a quoted rate with three decimal places can be entered without changing it
   const estimate = estimateAutoLoan({ principalMan: '150', annualRatePercent: '1.325', months: '60' })
   assert.ok(estimate.interest > 0)
   assert.deepEqual(compareAutoLoanPrincipalTerms({ principalMan: '150', annualRatePercent: '1.325' }).terms.map(term => term.months), [36, 60, 120])
+})
+
+test('an early sale settles only remaining principal and interest paid by that month', () => {
+  const input = { principalYen: 2000001, annualRatePercent: 2.5, months: 120 }
+  const full = estimateAutoLoanYen(input)
+  const early = loanSaleSnapshot({ ...input, saleAfterMonths: '36' })
+  assert.equal(early.elapsedMonths, 36)
+  assert.ok(early.balanceYen > 0)
+  assert.equal(early.paidYen + early.balanceYen, input.principalYen + early.interestYen)
+  assert.ok(early.interestYen < full.interest)
+  const afterMaturity = loanSaleSnapshot({ ...input, saleAfterMonths: 144 })
+  assert.equal(afterMaturity.balanceYen, 0)
+  assert.equal(afterMaturity.interestYen, full.interest)
+  assert.equal(loanSaleSnapshot({ ...input, saleAfterMonths: '' }), null)
+  for (const saleAfterMonths of ['0', '181', '12.5', 'abc']) {
+    assert.throws(() => loanSaleSnapshot({ ...input, saleAfterMonths }), /売却時点/)
+  }
 })
