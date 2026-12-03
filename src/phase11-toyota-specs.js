@@ -221,6 +221,7 @@ export const phase11ToyotaSpecs = {
       code: 'TA-MNH10W', length: 4865, width: 1830, height: 1935,
       wheelbase: 2900, turningRadius: 5.8, seats: 7, weight: 1860,
       drive: 'FF', powertrain: '1MZ-FE 3.0L ガソリン・5AT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 8.9 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027287/',
     },
   ],
