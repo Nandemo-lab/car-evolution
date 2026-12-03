@@ -35,7 +35,7 @@ for (const item of gradeDecisionGuides.filter(item => !onlySlug || item.slug ===
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
-  const relatedDecision = item.relatedDecision ? `<section data-phase38-navigation="buyer-intent"><h2>同じ年式と仕様で選ぶ</h2><p>グレードと装備をそろえ、次の条件を詳しく確かめます。</p><ul><li><a href="${esc(item.relatedDecision.href)}">${esc(item.relatedDecision.label)}</a></li></ul></section>` : ''
+  const relatedDecision = item.relatedDecision ? `<section data-phase38-navigation="buyer-intent"><h2>${esc(item.relatedDecision.title || '同じ年式と仕様で選ぶ')}</h2><p>${esc(item.relatedDecision.reason || 'グレードと装備をそろえ、次の条件を詳しく確かめます。')}</p><ul><li><a href="${esc(item.relatedDecision.href)}">${esc(item.relatedDecision.label)}</a></li></ul></section>` : ''
   const decisionNote = item.decisionNote ? `<section><h2>${esc(item.decisionNote.title)}</h2><p>${esc(item.decisionNote.intro)}</p><p>${esc(item.decisionNote.body)} <a href="${esc(item.decisionNote.href)}">${esc(item.decisionNote.label)}</a></p></section>` : ''
   const generated = html.replace('<footer class="guide-footer">', `${continuation}${decisionNote}${relatedDecision}<footer class="guide-footer">`)
   if (process.argv.includes('--check')) {
