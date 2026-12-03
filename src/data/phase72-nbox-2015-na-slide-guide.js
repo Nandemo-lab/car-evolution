@@ -1,0 +1,28 @@
+export const phase72Nbox2015NaSlideGuide = {
+  slug: 'nbox-jf1-2015-gl-na-slide-vs-custom-family', car: 'n-box',
+  title: '2015年N-BOX G・Lの後席スライド｜標準車とCustomの家族選び',
+  intro: '初代N-BOXの2015年2月改良、自然吸気G・Lパッケージで後席スライド装着車を固定。ターボLのパドルシフトと20kg重量差、2015年11月改良の仕様は含めません。',
+  answer: 'Honda公式諸元ではG・Lのスライド装着車がFF960kg／4WD1010kg、Custom G・LはFF970kg／4WD1020kgです。それぞれ非装着車より10kg増ですが、同年CustomターボLの20kg増を当てはめません。自然吸気のJC08はどちらの外装もFF25.6／4WD23.6km/L。2015年発売時のG・LとCustom G・Lの本体差は同駆動で190,000円で、後席オプション費や現在の中古差額は含みません。',
+  imageOmittedReason: '2015年の標準車とCustomで後席スライド装着状態を完全照合した制作画像はありません。Hondaの装備表と中古個体のシート操作を確認してください。',
+  facts: [
+    ['年次・動力', '2015年2月改良の自然吸気G・Lパッケージ。FFはDBA-JF1、4WDはDBA-JF2。ターボLやModulo Xの別仕様を混ぜない'],
+    ['標準車の装着車重', 'FF 960kg／4WD 1010kg。非装着G・Lの950／1000kgより各10kg増'],
+    ['Customの装着車重', 'FF 970kg／4WD 1020kg。非装着Custom G・Lの960／1010kgより各10kg増'],
+    ['後席装備', '5:5分割のチップアップ＆ダイブダウン機構付スライドリアシートと4段リクライニングをメーカーオプション設定。装着時は前席アームレストが角度調整式'],
+    ['駆動別の車庫', 'FF全高1780mm、4WD1800mm。全長3395mm、全幅1475mm、4人定員。後席の動きは外寸では判断できない'],
+    ['発売時本体', 'G・L FF137万円／4WD150万円、Custom G・L FF156万円／4WD169万円。各駆動のCustom差19万円は後席オプション費を含まない'],
+  ],
+  inspection: '車検証のJF1/JF2と初度登録時期、当時の正式グレードとメーカーオプション票を確認します。後席の左右スライド、4段リクライニング、前席アームレストの角度調整を実車で試し、可動部のがたと固定状態を調べます。シートカバーや前面エンブレムだけで装着・Customの双方を断定しません。',
+  fieldCheck: 'チャイルドシートを載せた状態の後席足元とベビーカーの荷室を、左右の位置ごとに測ってください。送迎で使う側のスライドドア、荷室開口、後席テーブルも操作します。高さ制限1800mmの設備では4WDの公表値だけで余白がないため、アンテナや用品を含めて管理者と現車で確かめます。',
+  decision: '後席の前後移動が必要なら装着を車両ごとに確認し、同じ駆動の標準G・LとCustom G・Lを候補にします。Customの外装・装備に19万円の発売時本体差を払う価値があるかは個々の中古価格と整備状態で決め、オプション料金や故障費は店の現見積りを使います。25.6/23.6km/LはJC08の審査値で、別年の実燃費保証ではありません。',
+  checkSteps: ['2015年2月自然吸気G・L、FF/4WDと標準／Customを固定する。', '後席スライド・リクライニングとシート固定、駐車高さを現車で試す。', '同じ駆動で保証と整備、用品を含む支払総額を比較する。'],
+  sources: [
+    ['Honda 2015年N-BOX改良・自然吸気G・L価格と後席機能', 'https://global.honda/jp/news/2015/4150205-n-box.html'],
+    ['Honda 2015年終了型主要諸元・後席オプション別車重', 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1'],
+    ['Honda 2015年終了型・後席スライド装備条件', 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/equipment/list/'],
+  ],
+  related: '/nbox-jf1-2015-turbo-slide-rear-seat-used.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201502-nbox-gl-ff-slide-phase72&right=n-box%3A0&rightGrade=honda-201502-custom-gl-ff-slide-phase72',
+  actionLabel: '標準とCustomの自然吸気FFを比較する',
+  nextGuide: { href: '/nbox-jf1-2011-navigation-package-height-custom-gl.html', label: '初期型N BOXのナビ準備車とCustom', reason: '同じJF1/JF2でも2011年型のナビ準備オプションは後席スライドとは別の装備です。車高・車重と現車機能を年次ごとに確かめます。' },
+}
