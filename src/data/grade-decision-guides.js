@@ -17,6 +17,8 @@ import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
 import { phase61NoahGSiWidthGuide } from './phase61-noah-g-si-width-guide.js'
 import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.js'
 import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
+import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
+import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
@@ -36,6 +38,8 @@ export const gradeDecisionGuides = [
   phase61NoahGSiWidthGuide,
   phase62NoahXlEquipmentGuide,
   phase63Rav4lShortWideGuide,
+  phase64NoahGsHeightGuide,
+  phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
