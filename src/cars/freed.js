@@ -159,6 +159,8 @@ export default {
     links: [
       { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
       { href: '/freed-2024-seats-used-check.html', label: '2024年型の座席と現車確認' },
+      { href: '/freed-gt-2024-air-ex-six-seven-seat-price.html', label: 'AIR EXの6人・7人と発売時価格' },
+      { href: '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html', label: '4WDのAIR EXとCROSSTARの車庫寸法' },
       { href: '/freed-gb5-zenki-kouki.html', label: 'GB5前期・後期の画像比較' },
       { href: '/freed-gen2-vs-gen3.html', label: 'GB系とGT系の世代比較' },
     ],
