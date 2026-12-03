@@ -99,6 +99,7 @@ import { phase102NboxJoyBlackTurboGuide } from './phase102-nbox-joy-black-turbo-
 import { phase103Nbox2026SlopeGuide } from './phase103-nbox-2026-slope-guide.js'
 import { phase104Freed2026SlopeGuide } from './phase104-freed-2026-slope-guide.js'
 import { phase105Freed2026WelfareChoiceGuide } from './phase105-freed-2026-welfare-choice-guide.js'
+import { phase106Stepwgn2025WheelchairPositionsGuide } from './phase106-stepwgn-2025-wheelchair-positions-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -199,6 +200,7 @@ export const gradeDecisionGuides = [
   phase103Nbox2026SlopeGuide,
   phase104Freed2026SlopeGuide,
   phase105Freed2026WelfareChoiceGuide,
+  phase106Stepwgn2025WheelchairPositionsGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
