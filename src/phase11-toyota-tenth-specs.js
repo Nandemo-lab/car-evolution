@@ -8,6 +8,7 @@ export const phase11ToyotaTenthSpecs = {
       code: 'DBA-ANH10W', length: 4865, width: 1830, height: 1935,
       wheelbase: 2900, turningRadius: 5.8, seats: 7, weight: 1790,
       drive: 'FF', powertrain: '2AZ-FE 2.4L ガソリン・4AT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.7 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027292/',
     },
     {
