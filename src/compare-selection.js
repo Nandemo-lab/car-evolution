@@ -198,7 +198,7 @@ export const additionalExactSpecs = {
     { id: '2022-hybrid-sz-efour', grade: '2022年1月 ハイブリッド S-Z E-Four・7人乗り', code: '6AA-ZWR95W', length: 4695, width: 1730, height: 1925, wheelbase: 2850, seats: 7, weight: 1710, drive: 'E-Four', powertrain: '1.8L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141631/' },
   ],
   'noah:2': [
-    { id: '2014-hybrid-g-ff', grade: '2014年2月 ハイブリッド G 2WD・7人乗り', code: 'DAA-ZWR80G', length: 4695, width: 1695, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1620, drive: 'FF', powertrain: '1.8L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201402/10086720/' },
+    { id: '2014-hybrid-g-ff', grade: '2014年2月 ハイブリッド G 2WD・7人乗り', code: 'DAA-ZWR80G', length: 4695, width: 1695, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1620, drive: 'FF', powertrain: '1.8L ハイブリッド', fuelEconomy: { cycle: 'JC08', kmPerL: 23.8 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201402/10086720/' },
   ],
   'noah:1': [
     { id: '2007-gas-s-ff', grade: '2007年6月 S ガソリン 2WD・8人乗り', code: 'DBA-ZRR70W', length: 4630, width: 1720, height: 1850, wheelbase: 2825, seats: 8, weight: 1580, drive: 'FF', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/200706/10041845/' },
