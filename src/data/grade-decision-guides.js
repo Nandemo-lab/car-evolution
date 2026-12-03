@@ -75,6 +75,7 @@ import { phase81Elgrand2018250XgHighwayGarageGuide } from './phase81-elgrand-201
 import { phase82Nbox2019SlopeGuide } from './phase82-nbox-2019-slope-guide.js'
 import { phase83Nbox2019CustomSlopeGuide } from './phase83-nbox-2019-custom-slope-guide.js'
 import { phase83Elgrand2018350TrimGarageGuide } from './phase83-elgrand-2018-350-trim-garage-guide.js'
+import { phase84Nbox2019BenchTurboGuide } from './phase84-nbox-2019-bench-turbo-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -151,6 +152,7 @@ export const gradeDecisionGuides = [
   phase82Nbox2019SlopeGuide,
   phase83Nbox2019CustomSlopeGuide,
   phase83Elgrand2018350TrimGarageGuide,
+  phase84Nbox2019BenchTurboGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
