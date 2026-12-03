@@ -56,6 +56,7 @@ const officialPhotoFallbackGuides = new Set([
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
   '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
   '/kicks-p16-2026-x-simple-vs-x-audio.html',
+  '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html',
   // The 2026 grade and accessory decisions have no individually matched art.
   '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
   '/roox-bb-2026-x-vs-x-turbo-uphill.html',
