@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase126SuzukiSeatDriveSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
+import { phase129MitsubishiSeatSupplements } from '../src/data/phase129-mitsubishi-seat-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -41,7 +42,7 @@ for (const item of seatDriveDecisions) {
   const beforeFooter = previous.indexOf('<footer class="guide-footer">')
   const addenda = afterSource >= 0 && beforeFooter > afterSource
     ? previous.slice(afterSource + sourceEnd.length, beforeFooter).trim() : ''
-  const durableEvidence = phase126SuzukiSeatDriveSupplements[item.slug] || ''
+  const durableEvidence = (phase126SuzukiSeatDriveSupplements[item.slug] || '') + (phase129MitsubishiSeatSupplements[item.slug] || '')
   const remainingAddenda = durableEvidence
     ? addenda.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
     : addenda
