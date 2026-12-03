@@ -145,6 +145,7 @@ export const phase12AlphardLaunchSpecs = {
       drive: "4WD",
       powertrain: "2AZ-FE 2.4L ガソリン",
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011210/",
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.4 },
     },
   ],
 }
