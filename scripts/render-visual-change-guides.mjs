@@ -1,6 +1,7 @@
 import { writeFileSync, existsSync, readFileSync } from 'node:fs'
 import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { phase124MazdaVisualSupplements } from '../src/data/phase124-mazda-visual-supplements.js'
+import { phase126SuzukiVisualSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
 import { resolve } from 'node:path'
 import { visualChangeGuides } from '../src/data/visual-change-guides.js'
 
@@ -40,7 +41,7 @@ for (const guide of visualChangeGuides) {
       .replace(/<section data-phase19-(?:detail|second|r2)[^>]*>[\s\S]*?<\/section>\s*/g, '')
       .replace(/<section><h2>(?:標準車の数字をカスタムへ流用しない|同じカスタム系列でも動力を固定する)<\/h2>[\s\S]*?<\/section>/g, '').trim()
     : ''
-  const durableEvidence = phase124MazdaVisualSupplements[guide.slug] || ''
+  const durableEvidence = (phase124MazdaVisualSupplements[guide.slug] || '') + (phase126SuzukiVisualSupplements[guide.slug] || '')
   const legacy = durableEvidence
     ? (specContinuation + afterSourceSections).replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
     : specContinuation + afterSourceSections
