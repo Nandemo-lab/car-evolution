@@ -194,6 +194,7 @@ test('Nissan E51/E52/C28 and Mitsubishi D:5 rows match independent PDF column ma
     ],
     'serena:5': [
       ['5BA-FC28', '2WD', 4765, 1715, 1870, 13.0],
+      ['5BA-FNC28', '4WD', 4765, 1715, 1895, 11.6],
       ['6AA-GC28', '2WD', 4690, 1695, 1870, 20.3],
       ['6AA-GFC28', '2WD', 4765, 1715, 1870, 19.0],
       ['6AA-GFC28', '2WD', 4765, 1715, 1885, 18.1],
@@ -216,8 +217,8 @@ test('Nissan E51/E52/C28 and Mitsubishi D:5 rows match independent PDF column ma
   assert.deepEqual(phase19Round2SpecsB['delica-d5:1'].map(row => [row.seats, row.weight]), [[8, 1950], [7, 1930], [8, 1990], [7, 1950]])
   assert.deepEqual(phase19Round2SpecsB['elgrand:0'].slice(0, 2).map(row => [row.seats, row.weight]), [[7, 1980], [7, 2030]])
   assert.equal(phase19Round2SpecsB['elgrand:1'].at(-1).weight, 2130)
-  assert.deepEqual(phase19Round2SpecsB['serena:5'].slice(0, 5).map(row => [row.seats, row.weight]),
-    [[8, 1690], [8, 1790], [8, 1810], [7, 1850], [7, 1930]])
+  assert.deepEqual(phase19Round2SpecsB['serena:5'].slice(0, 6).map(row => [row.seats, row.weight]),
+    [[8, 1690], [8, 1790], [8, 1790], [8, 1810], [7, 1850], [7, 1930]])
   // The shared audit reserves sourceColumn for its preexisting source-specific
   // checks; retain provenance separately and keep it mandatory for new rows.
   assert.ok(Object.values(phase19Round2SpecsB).flat().every(row =>
@@ -243,5 +244,5 @@ test('shared validator accepts every new source column and rejects changed type 
       checked++
     }
   }
-  assert.equal(checked, 73)
+  assert.equal(checked, 74)
 })
