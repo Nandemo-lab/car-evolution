@@ -106,6 +106,17 @@ test('session planning state accepts only bounded numeric assumptions and at mos
   assert.deepEqual(cleanPlanningState({ distanceKm: 0, spaceLength: 100000, purchaseBudgetMan: Infinity }), {})
 })
 
+test('saved assumptions respect the form steps so restored inputs can be submitted', () => {
+  const store = storage()
+  store.setItem('carvista.buyer-planning.v1', JSON.stringify({ version: 1,
+    values: { spaceLength: 5000.5, spaceWidth: 2200.1, limitHeight: 1900.5, sideMargin: 100.5,
+      distanceKm: 10000.5, purchaseBudgetMan: 280.5, yenPerLitre: 170.05 } }))
+  assert.deepEqual(readPlanningState(store), {}, 'legacy fractional entries must not poison the next form')
+  assert.deepEqual(cleanPlanningState({ spaceLength: 5000, distanceKm: 10000,
+    purchaseBudgetMan: 280, yenPerLitre: 170.1 }),
+    { spaceLength: 5000, distanceKm: 10000, purchaseBudgetMan: 280, yenPerLitre: 170.1 })
+})
+
 test('empty or malformed saved quotes remain unknown instead of becoming zero yen', () => {
   const [first, second, third] = rows.map(row => row.key)
   assert.deepEqual(cleanPlanningState({ purchaseByGrade: { [first]: '', [second]: null, [third]: false },
