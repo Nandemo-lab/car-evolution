@@ -1,0 +1,26 @@
+export const phase75Nbox2013TurboStyleGuide = {
+  slug: 'nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking', car: 'n-box',
+  title: '2013年N-BOXターボLとCustomターボA｜狭い車庫と購入費',
+  intro: '2013年12月改良、2015年1月終了型の通常G・ターボLとCustom G・ターボAを比較します。Customの旧「ターボパッケージ」と2015年2月の後席スライド装着車は別年次です。',
+  answer: 'Honda公式諸元で通常ターボLはFF970kg・JC08 23.4km/L・最小回転半径4.5m、4WD1010kg・21.2km/L・4.7m。CustomターボAはFF980kg・21.6km/L・4.7m、4WD1030kg・20.6km/L・4.7mです。幅1475mmと全高FF1780／4WD1800mmは同じでも、FFの取り回しと15インチのCustom専用タイヤ費は別に確かめます。',
+  imageOmittedReason: '2013年12月型の通常ターボLとCustomターボAを厳密照合した制作画像はありません。外装写真で装備・年次を確定しないでください。',
+  facts: [
+    ['年式と型式', '2013年12月改良のJF1 FF／JF2 4WD、2015年1月終了時標準値。2015年2月以降の後席スライド装着車を混ぜない'],
+    ['通常ターボL', 'FF 970kg・JC08 23.4km/L・回転半径4.5m、4WD 1010kg・21.2km/L・4.7m。155/65R14タイヤ'],
+    ['CustomターボA', 'FF 980kg・JC08 21.6km/L・回転半径4.7m、4WD 1030kg・20.6km/L・4.7m。165/55R15タイヤ'],
+    ['共通寸法・走り', '全長3395mm、全幅1475mm、FF全高1780mm／4WD1800mm。双方S07Aターボの7スピードモード付CVTとパドルシフト'],
+    ['改良と装備', 'CustomのG・ターボパッケージは2013年12月にG・ターボAパッケージへ名称変更。あんしんパッケージは全グレード共通標準装備と断定せず、購入車のオプション票を確認'],
+    ['発売時本体', '通常ターボLはFF145万9900円／4WD157万9900円、CustomターボAはFF168万9900円／4WD180万9900円。同駆動で23万円差。色・用品・諸費用は別'],
+  ],
+  inspection: '車検証のJF1/JF2と初度登録、正式グレード・改良年次を販売店に照会します。タイヤが14/15インチのどちらか、社外ホイール交換の有無、ターボ配管・パドルの動作、オイル交換履歴を現車で確認。安全装備は2013年12月発売時の「あんしんパッケージ」の装着履歴と実物で確かめ、名前のAだけから機能を推測しません。',
+  fieldCheck: '狭いUターンと駐車場内の切り返しを候補車で再現し、通常FFの4.5mとCustom FFの4.7mの公表差が場所で問題になるか確かめます。高さ1800mm制限では4WDの公表値に余裕がないため用品・アンテナ込みの現車を測定。15インチタイヤの残溝と同等品交換費、保証の対象を見積書で確認してください。',
+  decision: '狭い車庫とタイヤ費を優先するなら通常ターボL FFを先に現車確認し、Customの外装と装備を選ぶ場合は同駆動の総支払と整備を比較します。発売時本体23万円差は中古差額ではありません。JC08は審査値であるため実燃費保証と扱わず、走行距離と候補車の点検費を別に見積もります。',
+  checkSteps: ['2013年12月型の通常ターボL／CustomターボAと駆動方式を固定する。', '車庫で切り返しと高さ、タイヤサイズ、安全装備と整備履歴を確かめる。', '同じ駆動の購入総額、タイヤ・整備・保証費を比較する。'],
+  sources: [
+    ['Honda 2013年12月改良・名称変更と発売時価格', 'https://global.honda/jp/news/2013/4131225-n-box.html'],
+    ['Honda 2015年1月終了型主要諸元・通常／Customターボ', 'https://www.honda.co.jp/auto-archive/nbox/2015/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1'],
+  ],
+  related: '/nbox-jf1-2011-custom-g-vs-turbo-driving-cost.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201312-nbox-turbo-l-ff-phase75&right=n-box%3A0&rightGrade=honda-201312-custom-turbo-a-ff-phase75',
+  actionLabel: '2013年通常とCustomターボFFを比較する',
+}

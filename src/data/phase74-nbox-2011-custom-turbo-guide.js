@@ -23,4 +23,5 @@ export const phase74Nbox2011CustomTurboGuide = {
   related: '/nbox-jf1-2011-navigation-package-height-custom-gl.html',
   actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201111-custom-g-ff-phase74&right=n-box%3A0&rightGrade=honda-201111-custom-turbo-ff-phase74',
   actionLabel: '初期Customの自然吸気とターボを比較する',
+  nextGuide: { href: '/nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking.html', label: '2013年通常ターボLとCustomターボA', reason: '改良後の通常型とCustomで車重・燃費・タイヤが変わります。初期型と年式を混ぜず同じ駆動で比べます。' },
 }
