@@ -24,6 +24,7 @@ export const phase20BuyerGuides = [
   },
   {
     slug: 'nbox-jf1-2015-modulox-vs-regular-parking-height', car: 'n-box',
+    nextGuide: { href: '/nbox-jf1-2015-turbo-slide-rear-seat-used.html', label: '2015年ターボLの後席スライド装備', reason: '同じ2015年初代でもターボLの後席スライド装着有無で車重と荷室の使い方が変わります。Modulo Xの全高とは別に装備を現車で確認します。' },
     title: '2015年N-BOX Modulo Xと通常車｜低い全高と個体の駐車条件',
     intro: '初代N-BOXのModulo Xを立体駐車場の候補にする場合、通常車のカタログ全高とModulo Xのデザイン参考値を同じ確度として扱わない確認方法です。',
     answer: 'Hondaの2015年2月資料でModulo XのFFは全高1765mm、通常N-BOXのFFは1780mm、4WDは1800mmです。ただしModulo Xの全高はデザイン上の参考値で、持ち込み検査のため個体差があり得ると公式注記されています。高さ制限に15mmの余裕を見込む判断は避け、現車を実測してください。',

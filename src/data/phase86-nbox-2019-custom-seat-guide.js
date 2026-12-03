@@ -1,0 +1,27 @@
+export const phase86Nbox2019CustomSeatGuide = {
+  slug: 'nbox-jf3-2019-custom-gl-vs-ex-front-seat-budget', car: 'n-box',
+  title: '2019年N-BOX Custom G・LとG・EX｜助手席移動と購入費',
+  intro: '2019年10月改良型Customの自然吸気G・LとG・EX、Honda SENSING装着車を同じ駆動で比較します。ベンチシートと助手席スーパースライドの価値を、車重・購入総額・現車の乗降で判定します。ターボとスロープは別条件です。',
+  answer: 'Honda公式表ではCustom G・Lの標準車重はFF900／4WD970kg、G・EXはFF930／4WD1000kgで各30kg差です。どちらも自然吸気S07BでWLTCはFF21.8／4WD20.4km/L。発売時本体差は同駆動55,000円ですが、現在の中古車の差額ではありません。助手席を動かす頻度と、駐車枠での乗降・整備状態を先に試してください。',
+  imageOmittedReason: '2019年Custom G・LベンチとG・EXスーパースライドの前席機構・同年式装備を厳密照合した制作画像がないため掲載しません。',
+  facts: [
+    ['年式と型式', '2019年10月改良のCustom G・L／G・EX Honda SENSING装着車。FF 6BA-JF3、4WD 6BA-JF4。2017年DBA型や通常ボディを分ける'],
+    ['前席と車重', 'G・Lは前席ベンチでFF900／4WD970kg。G・EXは助手席スーパースライドでFF930／4WD1000kg。どちらも4人乗りの標準車重で用品最大車重ではない'],
+    ['動力と燃費', '両車とも自然吸気S07B・CVT。WLTCはFF21.8／4WD20.4km/L。30kgの差があっても公表値は同じで、個体の実燃費を保証しない'],
+    ['発売時の本体差', 'G・L FF1,746,800／4WD1,879,900円、G・EX FF1,801,800／4WD1,934,900円。同駆動差55,000円は2019年発表時点の参考価格'],
+    ['車庫・乗降', '全長3395・全幅1475mm、FF全高1790／4WD1815mm。1800mm制限設備へ4WDの公表値では入らない。スライドシートを動かしたときの後席の足元と子どもの動線を再現'],
+    ['装備の誤認防止', 'Honda SENSING装着車の列だけを比較。Customの外観から前席機構を決めず、ターボのパドルシフトや15インチを自然吸気G・EXへ移さない'],
+  ],
+  inspection: '型式6BA-JF3/JF4、2019年改良後の正式G・L／G・EX、Honda SENSINGの装着を車検証、販売時装備記録、現車で照合します。G・EXは助手席の前後スライドを停車状態で端まで動かし、レールの汚れ・引っ掛かり・シートベルトとの干渉を確かめます。G・Lはベンチとの乗降動線を再現。中古車のシート交換歴や警告灯は整備記録で確認します。',
+  fieldCheck: '普段の車庫や保育園の狭い駐車枠で、前席、後席の足元、チャイルドシート、スライドドアの開閉を家族の乗員配置で試します。G・EXの移動量が使えるか、荷物を置いたまま操作できるかを確かめます。4WDの全高1815mmは1800mm制限を超えるため用品込みで現車高と設備規約を照合してください。',
+  decision: '助手席を大きく動かす必要がないならG・Lベンチを基準に同駆動の中古総額、状態と保証を見積もります。送迎時に助手席の前後移動が有用ならG・EXを実車で試し、現時点の差額とシート機構の修理保証を合わせて比較します。発売時55,000円は中古の支払差額でもシート単体の価格でもありません。',
+  checkSteps: ['2019年Custom自然吸気のG・LとG・EX、駆動とSENSING装着を固定。', 'ベンチ／スーパースライドの乗降をチャイルドシート・車庫幅で再現。', '同駆動の支払総額とシート機構・スライドドアの保証を比較。'],
+  sources: [
+    ['Honda 2019年改良型のCustom席別・駆動別諸元', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1'],
+    ['Honda 2019年10月改良のグレード別発売時価格', 'https://global.honda/jp/news/2019/4191003-n-box.html'],
+    ['Honda 同年Custom前席と装備表', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_list.pdf#page=1'],
+  ],
+  related: '/nbox-jf3-2019-ex-vs-ex-turbo-super-slide-cost.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A1&leftGrade=honda-201910-nbox-custom-gl-4wd-phase86&right=n-box%3A1&rightGrade=honda-201910-nbox-custom-ex-4wd-phase86',
+  actionLabel: '4WDのCustom G・LとG・EXを比較する',
+}
