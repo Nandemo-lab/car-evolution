@@ -1,13 +1,16 @@
 import { writeFileSync, readFileSync } from 'node:fs'
 import { powertrainGuides } from '../src/data/powertrain-guides.js'
 import { powertrainUseCases } from '../src/data/powertrain-use-cases.js'
+import { retainNissanPublishedEvidence } from '../src/data/nissan-other-regeneration-supplements.js'
 
 const htmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = ({ url, label }) => `<a href="${htmlEscape(url)}">${htmlEscape(label)}</a>`
 // Older editorial worked examples and follow-up links must survive rendering.
 const addenda = JSON.parse(readFileSync(new URL('../src/data/powertrain-addenda.json', import.meta.url), 'utf8'))
 
-for (const guide of powertrainGuides) {
+const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+if (slug && !powertrainGuides.some(guide => guide.slug === slug)) throw Error(`Unknown powertrain guide: ${slug}`)
+for (const guide of powertrainGuides.filter(guide => !slug || guide.slug === slug)) {
   if (!/^[a-z0-9-]+$/.test(guide.slug) || guide.rows.length < 4 || guide.sources.length < 1) throw new Error(`Invalid article: ${guide.slug}`)
   const table = guide.rows.map(([label, left, right]) => `<tr><th scope="row">${htmlEscape(label)}</th><td>${htmlEscape(left)}</td><td>${htmlEscape(right)}</td></tr>`).join('')
   const html = `<!doctype html>
@@ -23,6 +26,10 @@ ${powertrainUseCases[guide.slug] ? `<section><h2>${htmlEscape(powertrainUseCases
 <section><h2>メーカー公式資料</h2><ul class="sources">${guide.sources.map((source, index) => `${index === guide.sources.length - 1 ? addenda[guide.slug]?.sourcesBeforeLast || '' : ''}<li>${link(source)}</li>`).join('')}${addenda[guide.slug]?.sourcesExtra || ''}</ul><p>発売資料と個別諸元は掲載時点を示す資料です。中古車や後年の改良車は車検証と対象年次のメーカー資料で確認してください。</p></section>
 ${addenda[guide.slug]?.afterSources ? `${addenda[guide.slug].afterSources}\n` : ''}<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer>${addenda[guide.slug]?.afterFooter || ''}</main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
-  writeFileSync(new URL(`../${guide.slug}.html`, import.meta.url), html)
+  const target = new URL(`../${guide.slug}.html`, import.meta.url)
+  const rendered = retainNissanPublishedEvidence(guide.slug, html)
+  if (process.argv.includes('--check')) {
+    if (readFileSync(target, 'utf8') !== rendered) throw Error(`Outdated: ${guide.slug}`)
+  } else writeFileSync(target, rendered)
 }
 console.log(`Rendered ${powertrainGuides.length} grade-specific powertrain guides`)

@@ -20,6 +20,16 @@ export const phase19Round2Guides = [
     checkSteps: ['2016年のパワースライドと2020年改良のウェルカム機能を分ける。', '左右のドア、鍵、USBと後席乗降を現車で試す。', '電動ドアの補修保証と支払総額を比べる。'],
     sources: [['トヨタ2016年ルーミー発売・乗降装備','https://global.toyota/jp/newsroom/toyota/21819934.html'], ['トヨタ2020年ルーミー改良・ウェルカムドアとUSB','https://global.toyota/jp/newsroom/toyota/33670235.html']],
     related: '/roomy-2016-vs-2020-face.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '電動ドアと保証を確認',
+    decisionTable: {
+      title: '同じ「電動スライド」でも使い方を分ける',
+      columns: ['送迎で使う機能', '2016年発売期', '2020年9月改良期'],
+      rows: [
+        ['ドアの電動開閉', '当時のタイプ・オプション設定を照合', '改良後の年次別装備を照合'],
+        ['ウェルカムパワースライド', '2020年の名称だけで装着済みとしない', '予約開閉の操作を販売車の鍵で試す'],
+        ['USB端子', '購入個体の装着と位置を確認', '発表時の標準化対象、現車で位置を確認'],
+      ],
+      body: '子どもを抱える送迎地点で左右どちらのドアを使えるか実車で試し、修理保証と支払総額を分けて比較してください。初度登録2020年の個体は改良前の可能性もあります。',
+    },
   },
   {
     slug: 'roox-b4-2020-vs-2023-comfort-pack-rear', car: 'roox',
@@ -150,6 +160,15 @@ export const phase19Round2Guides = [
     checkSteps: ['2015年2GR-FE／6ATと2018年2GR-FKS／8ATを型式で分ける。','同じ同乗人数で変速と加速を試乗し、整備記録を照合する。','税・保険・車検・タイヤを同じ年数の見積りで比べる。'],
     sources: [['トヨタ2015年30系発売・V6と6 Super ECT','https://global.toyota/jp/newsroom/toyota/21800077.html'],['トヨタ2018年改良・V6 2GR-FKSと8AT','https://global.toyota/jp/newsroom/toyota/20433735.html']],
     related: '/alphard-30-zenki-kouki.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '3.5Lの購入総額を比較',
+    decisionTable: {
+      title: 'V6の二候補を見積書に書き分ける',
+      columns: ['候補', 'メーカーが発売時に示した構成', '中古車で確認する書面・状態'],
+      rows: [
+        ['2015年発売期3.5L', '2GR-FEと6 Super ECT', '車台番号・エンジン型式、変速の作動と整備記録'],
+        ['2018年1月改良期3.5L', '2GR-FKSとDirect Shift-8AT', '改良時点と実車の型式、8速ATの整備記録'],
+      ],
+      body: '初度登録が2018年の車をすべて改良後と扱わず、部品交換費と保証を個体ごとに見積もります。安全装備や外観の差は動力変更とは別の項目で照合してください。',
+    },
   },
   {
     slug: 'harrier-60-2017-turbo-vs-hybrid-ff-awd', car: 'harrier',
@@ -307,6 +326,7 @@ export const phase19Round2Guides = [
   },
   {
     slug: 'freed-gb7-2016-idcd-vs-gt-2024-ehev-used', car: 'freed',
+    nextGuide: { href: '/freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six.html', label: '2代目末期の2022年CROSSTARを比べる', reason: '2022年の2代目末期でガソリンとi-DCDを同じ席数・駆動で比較し、2024年の2モーターe:HEVの寸法と分けてください。' },
     title: 'フリードの2016年i-DCDと2024年e:HEV｜中古ハイブリッドの世代差',
     intro: 'フリードのハイブリッドを世代横断で選ぶ場合、ガソリン車との差ではなく、旧型の1モーター7速DCTと新型の2モーター電気式無段変速機を区別します。同じハイブリッド名で整備や試乗の注意点が変わります。',
     answer: 'Hondaの2016年発売資料は1.5Lアトキンソンエンジンと1モーター内蔵7速DCTのSPORT HYBRID i-DCDを説明し、2024年はフリード初の2モーターe:HEVと電気式無段変速機を設定。どちらもFFと4WDの設定があります。年式や「ハイブリッド」の表示だけで同じ変速機と決めないでください。',

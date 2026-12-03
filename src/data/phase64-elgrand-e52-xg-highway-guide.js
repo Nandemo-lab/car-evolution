@@ -1,0 +1,28 @@
+export const phase64ElgrandE52XgHighwayGuide = {
+  slug: 'elgrand-e52-2010-250xg-vs-highwaystar-turning-height', car: 'elgrand',
+  title: 'エルグランドE52の250XGとHighway STAR｜2010年型の高さ・小回り・燃料',
+  intro: '2010年8月版の個別グレード諸元で、8人乗り2WDの250XGと250Highway STARを固定して比較します。さらに4WD・7人乗りと3.5L・8人乗りへ候補を広げる際の条件も整理します。',
+  answer: '同じ8人乗り2WDの250XGと250Highway STARは全長4915mm、全幅1850mm、JC08 10.8km/Lが共通。一方、XGは全高1805mm・最小回転半径5.4m・1900kg・16インチ、Highway STARは1815mm・5.7m・1920kg・18インチです。高さ制限1810mmの設備ならXGの公表全高は5mm下回り、Highway STARは5mm上回ります。ただしXGの5mm差で入庫や開閉の適合を保証しません。',
+  imageOmittedReason: '2010年型の250XGと250/350Highway STARの外観を個別に照合した制作画像はありません。日産の個別グレード資料と現車を確認してください。',
+  facts: [
+    ['250XG・2WD・8人', 'DBA-TE52、4915×1850×1805mm、1900kg、最小回転半径5.4m、215/65R16、JC08 10.8km/L。レギュラーガソリン'],
+    ['250Highway STAR・2WD・8人', '同じDBA-TE52でも4915×1850×1815mm、1920kg、5.7m、225/55R18、JC08 10.8km/L。レギュラーガソリン'],
+    ['250Highway STAR・4WD・7人', 'DBA-TNE52、4915×1850×1815mm、1980kg、5.7m、JC08 10.4km/L。オプション装着で2000kg以上になると10.2km/L'],
+    ['350Highway STAR・4WD・8人', 'DBA-PNE52、4915×1850×1815mm、2060kg、5.7m、JC08 9.2km/L。プレミアムガソリン指定。オプション装着で2110kg以上になると9.0km/L'],
+    ['車庫の仮条件', '設備上限1810mmなら公表全高の差はXGで下回る5mm、Highway STARで上回る5mm。ミラー・用品・荷物や設備側の公差は別途確認'],
+    ['燃料と維持', '同じ年式・JC08モード値を比較。2.5L・2WD同士の公表燃費は同値だが、16/18インチのタイヤ交換費や3.5Lの燃料指定は別に見積もる'],
+  ],
+  inspection: '中古広告が「250」とだけ書く場合、250XGと250Highway STARの標準全高やタイヤを取り違えます。車検証の型式に加えて正式グレード、駆動方式、乗車定員を販売店で照合します。DBA-TE52という型式だけではXGとHighway STARの区別がつきません。屋根用品、交換ホイール、オプションによる重量・燃費条件も現車と書面で確認してください。',
+  fieldCheck: '高さ1810mmなど上限が近い設備では管理者から測定対象と許容差、重量制限を聞き、現車の最高部やアンテナ・用品を含めて測ります。最小回転半径5.4/5.7mは通路に必要な幅を示さないので実際の切り返しを確認します。8人乗りが必要なら4WDの250Highway STAR・7人乗りの諸元を8人仕様の代用にしません。',
+  decision: '車庫が厳しければXGの標準全高と小回りを起点に現車適合を確認します。車庫に余裕がありHighway STARを選ぶ場合は18インチタイヤの交換費を購入総額へ追加。4WD・7人乗りが必要なら重量によるJC08脚注と定員を確認します。3.5L・4WDの8人乗り候補はプレミアムガソリン指定を燃料費見積りに反映し、同名の2.5Lと混同しません。',
+  checkSteps: ['車検証、正式グレード、駆動、定員、オプションを2010年版個別諸元へ照合する。', '設備規約の高さ・幅・重量、現車の用品と切り返し、装着タイヤを確認する。', '購入総額、タイヤ交換、指定燃料、整備履歴と保証を同じ保有期間で見積もる。'],
+  sources: [
+    ['日産：2010年版250XG・2WD個別諸元', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g06.html?gradeID=G06&model=ELGRAND'],
+    ['日産：同250Highway STAR・2WD・8人個別諸元', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g05.html?gradeID=G05&model=ELGRAND'],
+    ['日産：同250Highway STAR・4WD・7人個別諸元', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g10.html?gradeID=G10&model=ELGRAND'],
+    ['日産：同350Highway STAR・4WD・8人個別諸元', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g09.html?gradeID=G09&model=ELGRAND'],
+  ],
+  related: '/elgrand-e52-2010-vs-2014-third-row-face.html',
+  nextGuide: { href: '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html', label: 'Highway STARの7・8人と2WD・4WDを照合', reason: '定員と駆動をさらに絞る場合は、同じ2010年版の個別グレード諸元で車両総重量と燃料指定を比べます。' },
+  actionHref: '/choose-two-vehicles.html?left=elgrand%3A2', actionLabel: 'E52の公式諸元を比較する',
+}
