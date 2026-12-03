@@ -52,6 +52,7 @@ export const phase11ToyotaTenthSpecs = {
       code: 'DBA-ANH20W', length: 4850, width: 1830, height: 1890,
       wheelbase: 2950, turningRadius: 5.7, seats: 7, weight: 1900,
       drive: 'FF', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 11.6 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047781/',
     },
     {
