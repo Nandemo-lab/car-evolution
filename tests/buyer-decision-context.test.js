@@ -44,6 +44,17 @@ test('out-of-range catalog dimensions cannot be presented as verified clearance'
   assert.doesNotMatch(invalidHeight.parkingText, /高さ2000 mmの差|駐車可能/)
 })
 
+test('an explicitly entered zero height limit is invalid rather than an omitted restriction', () => {
+  for (const height of [0, '0', '   ']) {
+    const known = buyerDecisionContext(grade, { ...plan, limitHeight: height, sideMargin: '100' })
+    assert.equal(known.parkingText, '駐車枠の入力条件を確認')
+    assert.doesNotMatch(known.parkingText, /高さ制限は未入力|片側余白を満たす/)
+    const unknown = buyerDecisionContext({ ...grade, height: undefined }, { ...plan, limitHeight: height })
+    assert.equal(unknown.parkingText, '駐車枠の入力条件を確認')
+  }
+  assert.match(buyerDecisionContext(grade, { ...plan, limitHeight: '' }).parkingText, /高さ制限は未入力/)
+})
+
 test('a side clearance alone cannot read as a parking pass when length or height exceeds the limit', () => {
   for (const values of [{ spaceLength: '4600' }, { limitHeight: '1800' }]) {
     const result = buyerDecisionContext(grade, { ...plan, sideMargin: '100', ...values })

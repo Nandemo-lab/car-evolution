@@ -26,10 +26,17 @@ export function buyerDecisionContext(spec, { purchaseYen, purchaseBudgetMan, spa
     return { budgetText, parkingText: 'この年式・グレードの全長・全幅がそろっていません' }
   }
   try {
+    // Zero is the calculator's internal sentinel for an omitted height limit.
+    // A visitor who explicitly entered zero must not see "height not entered"
+    // and an apparent clearance result from that invalid restriction.
+    const noHeightLimit = limitHeight === '' || limitHeight == null
+    if (!noHeightLimit && (String(limitHeight).trim() === '' || Number(limitHeight) === 0)) {
+      throw new RangeError('高さ制限を確認してください')
+    }
     const heightKnown = Number.isSafeInteger(spec.height) && spec.height >= 1100 && spec.height <= 3500
     const values = { carLength: spec.length, carWidth: spec.width,
       spaceLength: Number(spaceLength), spaceWidth: Number(spaceWidth),
-      limitHeight: limitHeight === '' ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) }
+      limitHeight: noHeightLimit ? 0 : Number(limitHeight), sideMargin: sideMargin === '' ? 0 : Number(sideMargin) }
     const clearance = heightKnown ? parkingClearance({ ...values, carHeight: spec.height }) : parkingFootprintClearance(values)
     const signed = value => value < 0 ? `${mm(-value)}超過` : `${mm(value)}の差`
     const dimensions = `奥行き${signed(clearance.lengthLeft)}、幅${signed(clearance.widthLeft)}`

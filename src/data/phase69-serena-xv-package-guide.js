@@ -22,7 +22,7 @@ export const phase69SerenaXvPackageGuide = {
     ['日産：2026年3月版セレナ主要諸元表・ガソリン/e-POWER/e-4ORCE', 'https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/2603/pdf/serena_2603_specsheet.pdf#page=3'],
     ['日産：2022年発表時C28主要諸元表・XとXVの別列', 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3'],
   ],
-  related: '/serena-c28-epower-x-2023-vs-2026-fuel-equipment.html', actionHref: '/choose-two-vehicles.html?left=serena%3A5', actionLabel: 'C28の公式仕様を比較する',
+  related: '/serena-c28-2026-x-ff-vs-4wd-parking-1900.html', actionHref: '/choose-two-vehicles.html?left=serena%3A5', actionLabel: 'C28の公式仕様を比較する',
   nextGuide: {
     href: '/choose-two-vehicles.html?left=serena%3A5&leftGrade=nissan-202602-serena-c28-x-gas-awd-eight&right=serena%3A5&rightGrade=nissan-202602-serena-c28-xv-gas-4wd',
     label: '2026年ガソリン4WDのXとXVパッケージを比較画面で開く',
