@@ -5,6 +5,7 @@ import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { phase20SafetyYearEvidence } from '../src/data/phase20-safety-year-evidence.js'
 import { availableComparisonSpecs, parseComparisonQuery } from '../src/compare-selection.js'
 import { renderSafetyGuide } from '../scripts/render-safety-guides.mjs'
+import { assertSafetyGuideCore } from './safety-guide-core.js'
 
 test('ten safety-year articles distinguish official grade examples from safety fitment', async () => {
   const guides = new Map(safetyDecisionGuides.map(guide => [guide.slug, guide]))
@@ -29,7 +30,7 @@ test('ten safety-year articles distinguish official grade examples from safety f
     })
     assert.deepEqual(parseComparisonQuery(query, cars)?.map(selection => selection.specId), [evidence.left[2], evidence.right[2]])
     const html = await readFile(new URL(`../${slug}.html`, import.meta.url), 'utf8')
-    assert.equal(html, `${renderSafetyGuide(guide)}\n`, `${slug}: generated source and HTML in sync`)
+    assertSafetyGuideCore(html, renderSafetyGuide(guide), slug, `data-phase20-safety-year="${slug}"`)
     assert.ok(html.includes('安全支援の装着を諸元の寸法やグレード名から判定せず'))
     assert.ok(html.includes(evidence.question))
     for (const row of rows) assert.ok(html.includes(row.source.replaceAll('&', '&amp;')), `${slug}: official row linked`)
