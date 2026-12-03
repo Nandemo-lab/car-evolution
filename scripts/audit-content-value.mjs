@@ -53,6 +53,7 @@ const officialPhotoFallbackGuides = new Set([
   '/vellfire-20-2008-x-24-vs-35-gas-fuel.html',
   '/alphard-10-2002-ax-as-four-eight-garage.html',
   '/alphard-10-2002-as-ms-ff-eight-fuel-garage.html',
+  '/alphard-10-2002-mx-ff-four-eight-drive-parking.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
