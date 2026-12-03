@@ -11,6 +11,41 @@ import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
 import { phase22BuyerGuides } from './phase22-buyer-guides.js'
+import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
+import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
+import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
+import { phase61NoahGSiWidthGuide } from './phase61-noah-g-si-width-guide.js'
+import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.js'
+import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
+import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
+import { phase66VoxyGsSeatsEquipmentGuide } from './phase66-voxy-gs-seats-equipment-guide.js'
+import { phase67Rav4jDoorGearGuide } from './phase67-rav4j-door-gear-guide.js'
+import { phase68AquaGsTurningGuide } from './phase68-aqua-gs-turning-guide.js'
+import { phase69HarrierFirstGAeroGuide } from './phase69-harrier-first-g-aero-guide.js'
+import { phase70HarrierV6GFuelGuide } from './phase70-harrier-v6-g-fuel-guide.js'
+import { phase71VitzRsThreeDoorUsedGuide } from './phase71-vitz-rs-three-door-used-guide.js'
+import { phase72Vellfire24XZEightGuide } from './phase72-vellfire-24x-z-eight-guide.js'
+import { phase73Vellfire24XLiftSeatsGuide } from './phase73-vellfire-24x-lift-seats-guide.js'
+import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
+import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
+import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
+import { phase64FreedSeatDriveGuides } from './phase64-freed-seat-drive-guides.js'
+import { phase65ElgrandSeatDriveGuide } from './phase65-elgrand-seat-drive-guide.js'
+import { phase65FreedCrosstarFive4wdGuide } from './phase65-freed-crosstar-five-4wd-guide.js'
+import { phase66ElgrandUrbanChromeGuide } from './phase66-elgrand-urban-chrome-guide.js'
+import { phase66StepwgnSpada4wdEightGuide } from './phase66-stepwgn-spada-4wd-eight-guide.js'
+import { phase67ElgrandBlackLeatherGuide } from './phase67-elgrand-black-leather-guide.js'
+import { phase67NboxJoyTurboGuide } from './phase67-nbox-joy-turbo-guide.js'
+import { phase68KicksXplusGTireGuide } from './phase68-kicks-xplus-g-tire-guide.js'
+import { phase68FreedCrosstar2022Guide } from './phase68-freed-crosstar-2022-guide.js'
+import { phase69SerenaXvPackageGuide } from './phase69-serena-xv-package-guide.js'
+import { phase69Crv2012LeatherGuide } from './phase69-crv-2012-leather-guide.js'
+import { phase70Crv2005SunroofGuide } from './phase70-crv-2005-sunroof-guide.js'
+import { phase70ElgrandGVipParkingGuide } from './phase70-elgrand-g-vip-parking-guide.js'
+import { phase71Nbox2015SlideGuide } from './phase71-nbox-2015-slide-guide.js'
+import { phase71KicksRockCreekParkingGuide } from './phase71-kicks-rock-creek-parking-guide.js'
+import { phase72Nbox2015NaSlideGuide } from './phase72-nbox-2015-na-slide-guide.js'
+import { phase72SerenaXvAeroGuide } from './phase72-serena-xv-aero-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -23,6 +58,41 @@ export const gradeDecisionGuides = [
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
   ...phase22BuyerGuides,
+  phase58Rav4StyleGuide,
+  phase59HarrierEngineGuide,
+  phase60NoahSiSeatsGuide,
+  phase61NoahGSiWidthGuide,
+  phase62NoahXlEquipmentGuide,
+  phase63Rav4lShortWideGuide,
+  phase64NoahGsHeightGuide,
+  phase66VoxyGsSeatsEquipmentGuide,
+  phase67Rav4jDoorGearGuide,
+  phase68AquaGsTurningGuide,
+  phase69HarrierFirstGAeroGuide,
+  phase70HarrierV6GFuelGuide,
+  phase71VitzRsThreeDoorUsedGuide,
+  phase72Vellfire24XZEightGuide,
+  phase73Vellfire24XLiftSeatsGuide,
+  phase65HarrierHybridWeightGuide,
+  phase62RooxHighwaystarGuide,
+  phase64ElgrandE52XgHighwayGuide,
+  ...phase64FreedSeatDriveGuides,
+  phase65ElgrandSeatDriveGuide,
+  phase65FreedCrosstarFive4wdGuide,
+  phase66ElgrandUrbanChromeGuide,
+  phase66StepwgnSpada4wdEightGuide,
+  phase67ElgrandBlackLeatherGuide,
+  phase67NboxJoyTurboGuide,
+  phase68KicksXplusGTireGuide,
+  phase68FreedCrosstar2022Guide,
+  phase69SerenaXvPackageGuide,
+  phase69Crv2012LeatherGuide,
+  phase70Crv2005SunroofGuide,
+  phase70ElgrandGVipParkingGuide,
+  phase71Nbox2015SlideGuide,
+  phase71KicksRockCreekParkingGuide,
+  phase72Nbox2015NaSlideGuide,
+  phase72SerenaXvAeroGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -155,6 +225,7 @@ export const gradeDecisionGuides = [
     fieldCheck: '2014年改良で三列目を前へ240mm動かすと後部の荷室長を増やせますが、乗員の膝元も同時に最大にはなりません。250XGは新しい前面意匠の対象外なので、旧顔の2014年登録車を2010年車と決めつけず車台番号・グレードを照会。7人か8人の定員を車検証で確定し、三列目を使う日の実際の荷物と乗員でスライド位置を固定して試します。',
     decision: '前期の車両価格と後期の3列目荷室機能を同じ年式・走行距離・グレードで比べます。2014年の顔を優先するなら250XG例外に注意。2026年E53との比較記事は世代が変わる別判断です。',
     sources: [['日産2010年新型エルグランド発売', 'https://global.nissannews.com/ja-JP/releases/100804-01-j'], ['日産2014年E52ビッグマイナーチェンジ・250XG例外と3列目', 'https://global.nissannews.com/ja-JP/releases/140115-01-j']],
+    nextGuide: { href: '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html', label: '2010年型XGとHighway STARの高さ・小回り・燃料を照合', reason: '2010年型を選ぶ場合は、250XGとHighway STARの標準全高、最小回転半径、定員と燃料指定を公式個別諸元で確認します。' },
     related: '/elgrand-e53-alphard40-2026-minivan-choice.html', actionHref: '/choose-two-vehicles.html?leftCar=elgrand', actionLabel: 'E52の条件を車種比較で確認する',
   },
   {
@@ -238,6 +309,7 @@ export const gradeDecisionGuides = [
     fieldCheck: '家族全員とチャイルドシートを想定位置に置き、2列目の横移動、3列目への通路、床下格納後の荷物位置を実車で試します。年に数回だけ8人を乗せる予定ならレンタル等も含めて必要性を整理し、22,000円の発売時差額を現在の中古価格差とみなしません。',
     decision: '毎日2列目を広く使い3列目へ通りたいなら7人のキャプテンを試し、中央席が必要なら8人のベンチとチャイルドシートの固定方法を現車で確認。乗員数、荷物、乗降の順番を一緒に試してから購入総額を比較します。',
     sources: [['Honda2022年新型ステップワゴン発売・7/8人価格とシート説明','https://global.honda/jp/news/2022/4220526-stepwgn.html'], ['Honda2022年型取扱説明書・2列目ベンチと乗車定員','https://www.honda.co.jp/ownersmanual/webom/jpn/stepwgn/2022/details/136222090-15246.html']], related: '/stepwgn-rp6-air-vs-spada.html', actionHref: '/choose-two-vehicles.html?leftCar=stepwgn', actionLabel: '同じ席数の候補を比較する',
+    nextGuide: { href: '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html', label: 'SPADA 4WDの7人・8人の違い', reason: 'SPADAの4WDを候補にする場合は、AIR e:HEV FFの発売時価格を流用せず、RP7の席数と車庫条件を確認します。' },
   },
   {
     slug: 'jimny-jb64-rear-seat-cargo-choice', car: 'jimny',
@@ -397,6 +469,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'spacia-mk94-hybrid-g-vs-x-2023', car: 'spacia',
+    nextGuide: { href: '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html', label: '現行Xの安全パック66,000円差', reason: '2023年発売時のG/Xの174,900円差と、現行Xにセーフティプラスを追加する66,000円差は別の選択です。2023年のXという表記だけでACC・電動パーキングを標準装備とせず、注文書のパッケージ名と実車の操作部を確認してください。' },
     title: 'スペーシアMK94S HYBRID GとX｜2023年型の後席・安全装備・総額',
     intro: '2023年11月発売の3代目標準スペーシア、HYBRID GとHYBRID Xを同じ2WDで比較します。カスタムや2024年登場のギアとは別です。',
     answer: '後席のマルチユースフラップ、テーブル、スリムサーキュレーターは2023年発表でHYBRID X等の対象装備です。HYBRID Gには同じ装備を前提にできません。発表時の2WD車両価格はG 1,530,100円、X 1,705,000円で差174,900円ですが、XのACC・停止保持などはセーフティプラスパッケージ装着車の条件です。',
@@ -546,6 +619,7 @@ export const gradeDecisionGuides = [
     decision: 'まず必要な駆動方式を決め、X・X+・Gで同じ駆動・メーカーオプションを揃えた見積もりを取ります。外装は日産の公式グレード写真で照合。試乗時には後席の乗降、荷室と自宅の駐車条件を確認します。発売時価格は契約時の支払総額を保証しません。',
     inspection: '同じXでもシンプルパッケージ、X、X+は注文書の名称が違います。Gと比較するなら、グロス塗装の範囲に加えてディスプレイや運転支援などのメーカーオプションを一項目ずつ見積もりで揃えます。公式写真にROCK CREEKやディーラー用品車が混ざっていないかも確認してください。',
     sources: [['日産 2026年新型キックス発表・X/G外装と全グレード','https://global.nissannews.com/ja-JP/releases/260617-01-j'],['日産 公式キックスWebカタログ・グレード写真','https://www3.nissan.co.jp/vehicles/new/kicks.html']], related: '/kicks-p15-vs-p16-exterior.html',
+    nextGuide: { href: '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html', label: 'X＋とGのタイヤ・公表燃費を比較', reason: '外装の次は同じ駆動で17/19インチ、重量とWLTCを揃え、購入後のタイヤ費を見積もります。' },
   },
   {
     slug: 'freed-2024-air-vs-crosstar', car: 'freed',
@@ -624,6 +698,7 @@ export const gradeDecisionGuides = [
     decision: '標準XとハイウェイスターVでは動力、駆動、座席数、オプションをそろえた見積もりを取得。後席のスライド、3列目と荷室、バックドアを実車で試します。中古車なら型式・車台番号と修復歴、電動ドアの状態を別々に確認します。',
     inspection: '日産のC28発売資料には標準X・XV、ハイウェイスターVのほか、e-POWERとガソリン、福祉仕様やAUTECHを別表で掲載しています。二つの中古候補を比べるなら、同じ8人乗りという表示だけで決めず、動力・車検証の定員・3列目の構成を記録します。写真で似た前面でも外装交換歴を確認してください。',
     sources: [['日産 2022年新型セレナ発表・グレードと派生仕様','https://global.nissannews.com/ja-JP/releases/221128-01-j'],['日産 2022年セレナ公式写真・装備案内','https://www3.nissan.co.jp/vehicles/new/serena.html']], related: '/serena-c27-vs-c28.html',
+    nextGuide: { href: '/serena-c28-2026-x-xv-package-weight-seat-fuel.html', label: '2026年改良後のX/XVを確認', reason: '2022年発売時から改良後へ候補を広げる場合は、同じ動力・駆動で重量、定員と公表WLTCを改めて照合します。' },
   },
 
   {
@@ -697,6 +772,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'tanto-la650-standard-vs-custom', car: 'tanto',
+    nextGuide: { href: '/tanto-la650-2025-x-limited-dual-power-door.html', label: '2025年標準X Limitedの右側電動ドア', reason: 'このページは2019年発売時の標準XとカスタムRSの外観比較です。2025年X Limitedは標準系Xへ右側パワースライドドアを追加した別年次の特別仕様で、カスタムLimitedのスマートクルーズ標準化と混ぜないでください。送迎で右側を使う場合は駐車向きを再現して決めます。' },
     title: 'タントLA650S標準車とカスタム｜2019年型の顔・ドア',
     intro: '4代目タントの標準XとカスタムRSを2019年発売資料で区別します。LA600Sとの世代差や2015年改良の前後期とは別の話です。',
     answer: 'ダイハツは標準車をシンプルで親しみやすい外観、カスタムを厚みあるフロントとクリアなリア灯火を持つ外観として紹介しています。公式写真の標準XとカスタムRSには動力・用品条件も異なり、顔の差をエンジン性能の証拠にしません。',
@@ -981,6 +1057,7 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'forester-sl-2025-premium-vs-xbreak-shev', car: 'forester',
+    nextGuide: { href: '/forester-sl-xbreak-shev-vs-ex-eyesightx.html', label: 'X-BREAKのEXを追加した場合の14.3万円差', reason: 'Premium対X-BREAKは非EX同士の比較です。X-BREAKの撥水荷室を選んだ後に、EyeSight Xが必要なら同じX-BREAK内で非EXとEXを見積もり直します。EyeSight Xを非EXに装着済みと扱わず、渋滞支援の条件も公式説明で確認します。' },
     title: 'フォレスターSL 2025年PremiumとX-BREAK S:HEV｜同じ動力で荷室・タイヤを比較',
     intro: '2025年4月発表のPremium S:HEVとX-BREAK S:HEVの非EX同士を比較。SPORTのターボや2018年SKのe-BOXER、EXのアイサイトXを混ぜません。',
     answer: '両車とも2.5Lシリーズ・パラレル式ストロングハイブリッドとAWDで、発表時の車体は4655×1830×1730mm。Premiumは235/50R19、X-BREAKは225/55R18のオールシーズンタイヤ。荷物が濡れる家庭はX-BREAKの撥水ポリウレタン/合成皮革、Premiumの撥水ファブリック/撥水トリコットの手入れを現車で比べます。',
