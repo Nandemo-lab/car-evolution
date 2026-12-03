@@ -6,9 +6,17 @@ import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
 import { nissanGradeRegenerationSupplements } from '../src/data/nissan-grade-regeneration-supplements.js'
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
-if (slug && !gradeDecisionGuides.some(item => item.slug === slug)) throw Error(`Unknown grade guide: ${slug}`)
-for (const item of gradeDecisionGuides.filter(item => !slug || item.slug === slug)) {
+const args = process.argv.slice(2)
+const selectedSlug = args.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+const checkOnly = args.includes('--check')
+if (args.some(arg => arg !== '--check' && !arg.startsWith('--slug=')) || args.filter(arg => arg.startsWith('--slug=')).length > 1 ||
+    args.some(arg => arg === '--slug=') ||
+    (checkOnly && !selectedSlug) || (selectedSlug && !gradeDecisionGuides.some(item => item.slug === selectedSlug))) {
+  throw Error('Use --slug=<existing-guide-slug> [--check] for targeted rendering or checking')
+}
+let renderedCount = 0
+for (const item of gradeDecisionGuides) {
+  if (selectedSlug && item.slug !== selectedSlug) continue
   if (item.facts.length < 4 || item.sources.length < 2 || !(item.imageOmittedReason || item.imageLabel?.includes('制作画像')) || !item.inspection) throw Error(`Insufficient grade guide ${item.slug}`)
   const rows = item.facts.map(([key, value]) => `<tr><th scope="row">${esc(key)}</th><td>${esc(value)}</td></tr>`).join('')
   const fieldCheck = item.fieldCheck || gradeVehicleChecks[item.slug]
@@ -49,11 +57,17 @@ for (const item of gradeDecisionGuides.filter(item => !slug || item.slug === slu
     : html
   let rendered = renderedWithExisting
   for (const { before, html: supplement } of nissanGradeRegenerationSupplements[item.slug] || []) {
+    // Some addenda follow a published continuation retained from the previous
+    // page. A fresh temporary render has no such continuation to anchor to.
+    if (!previous && !rendered.includes(before)) continue
     if (rendered.split(before).length !== 2) throw Error(`Missing or ambiguous supplement anchor: ${item.slug}`)
     rendered = rendered.replace(before, `${supplement}${before}`)
   }
-  if (process.argv.includes('--check')) {
-    if (previous !== rendered) throw Error(`Outdated: ${item.slug}`)
-  } else await writeFile(`${item.slug}.html`, rendered)
+  if (checkOnly) {
+    if (previous !== rendered) throw Error(`Generated guide differs from published HTML: ${item.slug}`)
+  } else {
+    await writeFile(`${item.slug}.html`, rendered)
+  }
+  renderedCount++
 }
-console.log(`Rendered ${gradeDecisionGuides.length} grade decision guides`)
+console.log(`${checkOnly ? 'Checked' : 'Rendered'} ${renderedCount} grade decision guides`)
