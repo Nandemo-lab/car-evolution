@@ -36,6 +36,7 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
   '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
   '/freed-gt-2024-air-ex-six-seven-seat-price.html',
   '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
@@ -45,6 +46,7 @@ const officialPhotoFallbackGuides = new Set([
   '/rav4l-2004-three-five-door-wide-parking.html',
   '/noah-70-2010-si-gs-edge-height-tires.html',
   '/voxy-70-2010-z-zs-gs-edge-seats-hid-wheel.html',
+  '/rav4j-first-1994-three-five-door-gear-seats-garage.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
@@ -80,6 +82,7 @@ const officialPhotoFallbackGuides = new Set([
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
   '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
+  '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
   '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
   '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
   '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',

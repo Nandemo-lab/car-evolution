@@ -19,12 +19,15 @@ import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.j
 import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
 import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
 import { phase66VoxyGsSeatsEquipmentGuide } from './phase66-voxy-gs-seats-equipment-guide.js'
+import { phase67Rav4jDoorGearGuide } from './phase67-rav4j-door-gear-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
 import { phase64FreedSeatDriveGuides } from './phase64-freed-seat-drive-guides.js'
 import { phase65ElgrandSeatDriveGuide } from './phase65-elgrand-seat-drive-guide.js'
 import { phase65FreedCrosstarFive4wdGuide } from './phase65-freed-crosstar-five-4wd-guide.js'
+import { phase66ElgrandUrbanChromeGuide } from './phase66-elgrand-urban-chrome-guide.js'
+import { phase66StepwgnSpada4wdEightGuide } from './phase66-stepwgn-spada-4wd-eight-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -45,12 +48,15 @@ export const gradeDecisionGuides = [
   phase63Rav4lShortWideGuide,
   phase64NoahGsHeightGuide,
   phase66VoxyGsSeatsEquipmentGuide,
+  phase67Rav4jDoorGearGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
   ...phase64FreedSeatDriveGuides,
   phase65ElgrandSeatDriveGuide,
   phase65FreedCrosstarFive4wdGuide,
+  phase66ElgrandUrbanChromeGuide,
+  phase66StepwgnSpada4wdEightGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -267,6 +273,7 @@ export const gradeDecisionGuides = [
     fieldCheck: '家族全員とチャイルドシートを想定位置に置き、2列目の横移動、3列目への通路、床下格納後の荷物位置を実車で試します。年に数回だけ8人を乗せる予定ならレンタル等も含めて必要性を整理し、22,000円の発売時差額を現在の中古価格差とみなしません。',
     decision: '毎日2列目を広く使い3列目へ通りたいなら7人のキャプテンを試し、中央席が必要なら8人のベンチとチャイルドシートの固定方法を現車で確認。乗員数、荷物、乗降の順番を一緒に試してから購入総額を比較します。',
     sources: [['Honda2022年新型ステップワゴン発売・7/8人価格とシート説明','https://global.honda/jp/news/2022/4220526-stepwgn.html'], ['Honda2022年型取扱説明書・2列目ベンチと乗車定員','https://www.honda.co.jp/ownersmanual/webom/jpn/stepwgn/2022/details/136222090-15246.html']], related: '/stepwgn-rp6-air-vs-spada.html', actionHref: '/choose-two-vehicles.html?leftCar=stepwgn', actionLabel: '同じ席数の候補を比較する',
+    nextGuide: { href: '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html', label: 'SPADA 4WDの7人・8人の違い', reason: 'SPADAの4WDを候補にする場合は、AIR e:HEV FFの発売時価格を流用せず、RP7の席数と車庫条件を確認します。' },
   },
   {
     slug: 'jimny-jb64-rear-seat-cargo-choice', car: 'jimny',
