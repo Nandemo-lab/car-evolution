@@ -1,0 +1,28 @@
+export const phase84Alphard2005AsMsSevenFourFuelGuide = {
+  slug: 'alphard-10-2005-as-ms-seven-four-fuel-parking', car: 'alphard',
+  title: '2005年アルファードG AS/MS・7人｜4WDと燃料・車庫の差',
+  intro: '2005年4月改良後の初代アルファードGのエアロ系AS・2.4LとMS・3.0Lを、同月・7人乗りで比較します。FFと4WDの4つの個別諸元を固定し、2002年発売車の寸法や変速機と混ぜません。',
+  answer: 'ASとMSの2005年4月・7人乗りは、どちらも4865×1830×1935mm・最小回転半径5.8m。ASはFF1790kg/4WD1890kg・2AZ-FE・レギュラー・4速AT・旧10・15モード9.7/9.4km/L。MSはFF1860kg/4WD1960kg・1MZ-FE・プレミアム・5速AT・8.9/8.6km/Lです。同じ駆動内ではMSが70kg重く、4WDは各FFより100kg重い。車庫の外寸が同じでも、燃料指定と動力系を揃えて購入費と維持費を見ます。',
+  imageOmittedReason: '2005年AS/MSの正式グレード・駆動・7人仕様まで照合済みの制作画像はありません。トヨタ個別諸元と現車資料で確認してください。',
+  facts: [
+    ['AS・FF・7人', 'DBA-ANH10W・1790kg・2AZ-FE・レギュラー・4速AT・旧10・15モード9.7km/L'],
+    ['AS・4WD・7人', 'DBA-ANH15W・1890kg・同じ2.362Lと燃料・4速AT・9.4km/L'],
+    ['MS・FF・7人', 'TA-MNH10W・1860kg・1MZ-FE・プレミアム・5速AT・8.9km/L'],
+    ['MS・4WD・7人', 'TA-MNH15W・1960kg・同じ2.994Lと燃料・5速AT・8.6km/L'],
+    ['車庫の条件', '4仕様とも4865×1830×1935mm、ホイールベース2900mm、回転半径5.8m。用品や積載を含む重量上限は個体と駐車施設で確認'],
+    ['2002年との識別', '2002年5月のAS/MSエアロFF・8人は全長4845mm。2005年4月の全長4865mmを初代全車の共通値としない。MSは2002年の4速ATから2005年の5速ATへ変わる'],
+  ],
+  inspection: '車台番号と車検証で2005年4月以降のASまたはMS、7人定員、ANH10W/15WまたはMNH10W/15W、FF/4WDを照合します。外装のエアロだけで等級や駆動を判定せず、給油口と取扱書の燃料指定、タイヤ・駆動系、冷間始動、変速ショック、下回り、整備票と保証を候補車で確認。中古車広告の「4WD」「8人」は正式諸元とずれる場合があるため契約前に書面を揃えます。',
+  fieldCheck: '幅1830mm、高さ1935mmに対する入口・柱・天井、4865mmの全長とスライドドア・後部ゲートの余白を現車で測ります。FFと4WDは同じ公表回転半径5.8mでも車庫の進入経路を同一条件で試し、車重上限のある機械式車庫では4WDとMSの公表車重を別に確認。車両重量だけから乗員・荷物を積んだ総重量を確定しません。',
+  decision: '7人乗りの条件を満たし、4WDが必要な場面を先に整理。ASとMSの公表旧モード燃費は同じ駆動同士でも異なり、指定燃料もレギュラー/プレミアムで異なります。年間走行距離、利用者の実燃費の幅と各燃料単価を入力して試算し、旧10・15モード値を実費とみなさない。車両・用品総額、冬タイヤ、駆動系と変速機の整備、税金、保険、残存保証を同じ保有期間で比較します。',
+  checkSteps: ['2005年4月のAS/MS、7人定員、FF/4WD、型式、レギュラー/プレミアム指定を車検証と取扱書で固定する。', '幅1830mm・高さ1935mm・長さ4865mm、車庫の重量制限とスライドドア横余白を現車で確かめる。', '旧モード値から実費を断定せず、燃料単価と購入・整備・保証を同じ期間で見積もる。'],
+  sources: [
+    ['トヨタ：2005年4月AS FF・7人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027292/'],
+    ['トヨタ：2005年4月AS 4WD・7人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027309/'],
+    ['トヨタ：2005年4月MS FF・7人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027287/'],
+    ['トヨタ：2005年4月MS 4WD・7人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027301/'],
+    ['トヨタ：2002年5月AS FF・8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011177/'],
+    ['トヨタ：2002年5月MS FF・8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011165/'],
+  ],
+  related: '/alphard-10-2002-as-ms-ff-eight-fuel-garage.html', actionHref: '/choose-two-vehicles.html?left=alphard%3A0', actionLabel: '初代アルファードの仕様を比較する',
+}
