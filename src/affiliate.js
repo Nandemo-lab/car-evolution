@@ -132,20 +132,20 @@ export function isAuthenticA8Creative(creative) {
 function approvedLink(destination, linkText, key, pagePath) {
   if (destination?.status !== 'approved' || destination.enabled !== true ||
       !/^[a-z0-9_-]{1,40}$/.test(destination.partner ?? '')) return ''
+  const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
+  const slot = key === 'usedCarSearch' ? 'guide-decision' : pagePath?.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'
   // A8 requires its supplied creative code, including the 1px impression tag,
   // to remain unmodified. Attach analytics to the surrounding container only.
   if (destination.partner.startsWith('a8_')) {
     const creative = destination.creativeHtml
     if (!isAuthenticA8Creative(creative)) return ''
-    const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
-    const slot = key === 'usedCarSearch' ? 'guide-decision' : pagePath?.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'
     return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${creative}</div>`
   }
   let url
   try { url = new URL(destination.url) } catch { return '' }
   if (url.protocol !== 'https:' || url.username || url.password) return ''
   const href = url.href.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
-  return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><a href="${href}" target="_blank" rel="sponsored noopener noreferrer" data-referral="${key}" data-partner="${destination.partner}">${linkText} ↗</a>`
+  return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><a href="${href}" target="_blank" rel="sponsored noopener noreferrer" data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${linkText} ↗</a>`
 }
 
 export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath, publicationEnabled = affiliatePublication.enabled } = {}) {
