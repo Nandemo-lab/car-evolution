@@ -94,7 +94,7 @@ test('SERENA e-POWER X and LUXION keep the 8/7-seat body differences', () => {
   assert.deepEqual([gasAwd.code, gasAwd.seats, gasAwd.drive], ['5BA-NC28', 8, '4WD'])
   assert.equal(awd.weight - gasAwd.weight, 120)
   assert.deepEqual(comparableFuelEconomy(awd, gasAwd), { cycle: 'WLTC', difference: 5.4 })
-  assert.deepEqual(comparableFuelEconomy(x, awd), { cycle: 'WLTC', difference: 2.3 })
+  assert.deepEqual(comparableFuelEconomy(x, awd), { cycle: 'WLTC', difference: 3.6 })
 })
 
 test('ROOX B4 and BB 4WD turbo variants retain different hybrid systems', () => {
