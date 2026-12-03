@@ -21,6 +21,16 @@ export const phase19DistinctGuides = [
     checkSteps: ['車検証の定員と2019年5月改良前後を車台番号で突き合わせる。', '後席中央席とV2Hインレットの装着を別々に現車で確認する。', '家庭側の機器費用と電池保証を車両価格から分けて見積もる。'],
     sources: [['トヨタ2019年プリウスPHV改良・定員とV2H','https://global.toyota/jp/newsroom/toyota/27965888.html'], ['トヨタ2017年プリウスPHV発売・初期仕様','https://global.toyota/jp/newsroom/toyota/21821789.html']],
     related: '/prius-50-vs-60.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '中古個体の後席と装備を確認',
+    decisionTable: {
+      title: '定員で中古候補が変わる日を先に数える',
+      columns: ['利用予定', '2019年5月改良前・4人仕様', '改良後・5人仕様'],
+      rows: [
+        ['常に4人以下', '車検証で4人定員を確認し、状態・価格で比較可能', '5席目を使わなくても個体の状態と保証を比較'],
+        ['年に数回でも5人同乗', 'この一台に5人を乗せる案は除外', '車検証の5人定員と後席中央ベルトを実車で確認'],
+      ],
+      body: '2019年登録の個体を改良後と決めません。車台番号と注文書を使い定員を特定し、V2H装備・対応する外部機器と電池保証は座席とは別の欄で比較してください。',
+    },
+    relatedDecision: { href: '/prius-phv-zvw52-2017-s-vs-s-nav-package.html', label: '2017年SとSナビパッケージの急速充電' },
   },
   {
     slug: 'elgrand-e52-vip-four-vs-seven-seat-used', car: 'elgrand',
@@ -61,6 +71,16 @@ export const phase19DistinctGuides = [
     checkSteps: ['1.5L Gのペダル・シフトで6MTかCVTかを確認する。', 'MTならFF、4WDならCVTという発売時の設定と車検証を照合する。', 'クラッチまたはCVTの整備履歴を見積書の保証範囲と比べる。'],
     sources: [['トヨタ2020年ヤリス発売・駆動と価格表','https://global.toyota/jp/newsroom/toyota/30486400.html'], ['トヨタ認定中古車の2020年ヤリス型式・変速機一覧','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/']],
     related: '/yaris-2020-gas-vs-hybrid-choice.html', actionHref: '/choose-two-vehicles.html?leftCar=yaris', actionLabel: 'ヤリスの世代と寸法を比較',
+    decisionTable: {
+      title: 'G・1.5Lの三つの候補を混同しない',
+      columns: ['発売時の組み合わせ', '先に決める理由', '現車での確認'],
+      rows: [
+        ['6速MT・FF', 'MT操作を希望する場合の候補。4WDを同時に希望してもこの発売時設定にはない', 'ペダルとクラッチ、型式、整備記録'],
+        ['Direct Shift-CVT・FF', 'MTなしで2WDを選ぶ場合の候補', '変速状態と車検証の駆動方式'],
+        ['Direct Shift-CVT・4WD', '4WDが必須のときに発売時の対象として絞る', '2020年4月発売予定という当時の案内と、実際の車台番号・年次'],
+      ],
+      body: 'この表は2020年発売資料のG・1.5Lに限定します。後年改良車や別グレードの設定を推定せず、MTの操作性と4WDの必要性を先に分けてから、個体の支払総額・保証を比較してください。',
+    },
   },
   {
     slug: 'esquire-2016-vs-2019-black-tailored-name', car: 'esquire',
@@ -98,6 +118,16 @@ export const phase19DistinctGuides = [
     inspection: '販売店と車台番号から正式なウェルキャブ仕様票を取り、回転・前傾・昇降の全動作、スイッチ、リモコン、可動部の異音と整備歴を確認します。座面に人を乗せて規定の操作手順を試す際は取扱説明書に従い、介助者と使う人の安全を優先してください。後付け部品や旧仕様を特装車と取り違えないでください。',
     fieldCheck: '本人が使う駐車場でドアを開き、座面の移動範囲と歩行器、介助者の立ち位置を測ります。機械式駐車枠の幅と高さ、車いすを積む荷室、家族の残り席も同時に確認。機構の必要性と利用者の体格、介助動線は写真やカタログ寸法だけでは判断できません。',
     decision: '乗降介助が必要なら通常Xの価格だけで比較せず、専用タイプの実車作動、故障時の部品・保証、車庫での余裕を先に確認。介助が不要なら同年式の通常Xの整備状態と支払総額を基準にします。後年の90系S-G専用車へ80系の仕様を転用しないでください。',
+    decisionTable: {
+      title: '通常Xとの価格比較より先に機構を確かめる',
+      columns: ['2017年ノアXの候補', '発売資料の区分', '契約前の現車試験'],
+      rows: [
+        ['通常X', '2列目に回転・前傾チルト機構があるとは限らない', '利用者の足元と普段の乗降、家族の残りの席'],
+        ['従来のサイドリフトアップ仕様', '2017年のチルト機構と名称・動作を混ぜない', '正式ウェルキャブ仕様票と装置の動作・保証'],
+        ['10月設定のサイドリフトアップチルトシート', '回転・前傾を加えたXのパッケージオプション', '介助者と本人で着座・起立、ドア横余裕、リモコン・可動部整備'],
+      ],
+      body: '2017年改良発表と同年10月の専用個別諸元に固定。安全装備の脚注も通常Xから一律に転用せず、車台番号対応の正式仕様票と販売店立会いの操作で確定します。専用部品の点検・補修見積りを同じ保有期間の支払総額へ加えてください。',
+    },
     checkSteps: ['ノアXの2017年10月専用タイプを車台番号とウェルキャブ仕様票で照合する。', '車庫の側方余裕を確保し、介助者と回転・前傾・昇降を実車で試す。', '可動部の整備記録、部品保証と通常Xとの差額を見積もる。'],
     sources: [['トヨタ2017年ノア・ヴォクシー・エスクァイア改良とチルト機構','https://global.toyota/jp/newsroom/toyota/21823080.html'], ['トヨタ認定中古車2017年10月ノアXチルトシート個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201710/10110653/']],
     related: '/noah-60-vs-70.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '実車の装備と整備歴を確認',
@@ -144,6 +174,7 @@ export const phase19DistinctGuides = [
   },
   {
     slug: 'crosstrek-gu-2023-mild-vs-2024-strong-hev-cargo', car: 'crosstrek',
+    nextGuide: { href: '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html', label: '2026年改良S:HEVのナビ・EX差', reason: '2024年追加時のS:HEVと2026年9月改良後ではナビの選択条件が異なります。旧2.0Lと2.5Lの動力差を確認した後、改良後のPremium S:HEV非EXでナビを追加するか、EX標準ナビとハーマンカードン別オプションを選ぶか、同一年次の見積書で比べてください。' },
     title: 'クロストレックのマイルドとS:HEV｜荷室・燃費・EyeSight Xの条件',
     intro: '2022年発表のGU系2.0L e-BOXERと、2024年12月発表の2.5Lストロングハイブリッドを同じ「e-BOXER」として混同せず、駆動方式、荷室、長距離の使用条件を分けます。',
     answer: '初期の2.0L e-BOXERはモーターでエンジンを補助する構成。2024年のS:HEVはシリーズ・パラレル方式、2.5Lエンジンと大型バッテリーを採用しました。2024年発表はPremium S:HEV EXにEyeSight Xを設定しますが、S:HEV全車の同一装備とはしません。',

@@ -1,0 +1,31 @@
+// April 2004 Toyota U-Car individual records distinguish three/five doors,
+// 1.8/2.0L and standard/wide bodies; no cargo volume is inferred.
+export const phase63Rav4lShortWideGuide = {
+  slug: 'rav4l-2004-three-five-door-wide-parking', car: 'rav4',
+  title: '2004年RAV4 L｜3ドアと5ドア、ワイドスポーツの駐車寸法',
+  intro: '同じ2004年4月型のRAV4 Lでも、3ドアと5ドア、Xとワイドスポーツで全長・全幅・定員が異なります。中古車を車庫へ入れる前に条件を個別諸元で分けます。',
+  answer: 'トヨタのX・FFでは3ドア4人乗りが3760×1735×1670mm、5ドア5人乗りが4155×1735×1680mm。全長差395mmですが、公式の室内長は両方1735mmで、増加分をそのまま室内や荷室の長さとはみなしません。ワイドスポーツ4WDは3ドア3760×1785×1685mm、5ドア4155×1785×1705mmで、同じドア数の標準X・4WDより全幅50mm広い公表値です。型式だけで車幅を決めずグレードも照合してください。',
+  imageOmittedReason: '2004年型RAV4 Lの3/5ドアとワイドスポーツを正確に描き分けた照合済み制作画像はありません。トヨタの個別諸元と現車で照合してください。',
+  facts: [
+    ['X・3ドアFF', 'CBA-ZCA25W、4人、3760×1735×1670mm、1160kg、最小回転半径5.0m、10・15モード14.4km/L'],
+    ['X・5ドアFF', 'CBA-ZCA26W、5人、4155×1735×1680mm、1220kg、最小回転半径5.3m、10・15モード14.4km/L'],
+    ['X・3ドア4WD', 'CBA-ACA20W、4人、3760×1735×1680mm、1300kg、最小回転半径5.0m、同13.2km/L'],
+    ['ワイドスポーツ・3ドア4WD', '同じCBA-ACA20Wでも3760×1785×1685mm、1320kg。同じドア数のX・4WDより全幅50mm広い'],
+    ['ワイドスポーツ・5ドア4WD', 'CBA-ACA21W、5人、4155×1785×1705mm、1370kg、同13.2km/L。X・5ドア4WDは全幅1735mm・全高1690mm'],
+    ['室内長と駐車', 'Xの3/5ドアの公式室内長はともに1735mm。仮の車庫全長4000mmなら5ドアは車体だけで155mm超過。ミラー・ドア開閉余裕や装着用品は別に確認'],
+  ],
+  inspection: '中古広告のRAV4だけで4人／5人定員や標準幅を決めず、車検証でドア数、乗車定員、型式を照合します。同じCBA-ACA20WでもXとワイドスポーツで全幅と重量が異なります。後付けフェンダー、ルーフ装備、タイヤ、後席の乗降と荷物の積み方は現車で試してください。',
+  fieldCheck: '駐車設備の幅・長さ・高さ・重量制限を管理者へ確認し、用品やミラーを含む実車の通過・停止位置を確かめます。公表全幅1735mmで幅1750mmの設備に対して15mm下回るというだけでは、入出庫やドアを開ける安全な余裕は得られません。ワイドスポーツ1785mmは数値上35mm超過します。',
+  decision: '4人で足りるなら3ドアの短い車体は全長制限を検討する材料になります。5人乗車や後席への乗降が必要なら5ドアを現車で試し、車庫適合を先に確かめます。ワイドスポーツは同型式の標準幅Xをそのまま駐車判断に使わず、全幅1785mmの個別諸元と現車に合わせます。10・15モード値から現在の実燃費や荷室容量を推定しません。',
+  checkSteps: ['車庫管理者に全長・全幅・全高・重量とドアを開ける余地を確認する。', '2004年4月型RAV4 Lのドア数・定員・グレード・駆動を個別諸元と車検証で一致させる。', '後席への乗降と積載、装着用品を含む入庫、整備記録・支払総額を現車ごとに確かめる。'],
+  sources: [
+    ['トヨタ：2004年4月RAV4 L X・3ドアFF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018985/'],
+    ['トヨタ：同X・5ドアFF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018982/'],
+    ['トヨタ：同X・3ドア4WD個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018976/'],
+    ['トヨタ：同X・5ドア4WD個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018964/'],
+    ['トヨタ：同ワイドスポーツ・3ドア4WD個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018981/'],
+    ['トヨタ：同ワイドスポーツ・5ドア4WD個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4L/200404/10018971/'],
+  ],
+  related: '/rav4-2008-style-x-parking-drive.html',
+  actionHref: '/choose-two-vehicles.html?left=rav4%3A3', actionLabel: '2004年型の公式仕様を比較する',
+}

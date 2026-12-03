@@ -4,7 +4,7 @@ const generations = [
 ]
 
 export default {
-  eyebrow: 'CARVISTA', vehicleName: 'JIMNY FAMILY', cardName: 'JIMNY', brand: 'スズキ', maker: 'Suzuki', order: 22, aliases: ['ジムニー', 'ジムニーシエラ', 'ジムニーノマド', 'ノマド', 'SIERRA', 'NOMADE'], designRole: 'Three distinct Jimny body and registration categories.', designIdentity: ['Ladder frame', 'Part-time 4WD', 'Compact'], designAvoid: ['Treating Nomade as next generation', 'Mixing kei and small car specs', 'Aftermarket parts'], representativeGrade: '2025年 ジムニーノマドFC', representativeColor: 'Sizzling Red Metallic', heroScrim: '8, 10, 12', referenceLengthMm: 3890,
+  eyebrow: 'CARVISTA', vehicleName: 'JIMNY FAMILY', cardName: 'JIMNY', brand: 'スズキ', maker: 'Suzuki', order: 22, aliases: ['ジムニー', 'ジムニーシエラ', 'ジムニーノマド', 'ノマド', 'SIERRA', 'NOMADE'], variantAliasEvidence: { 'ジムニーシエラ': 'JIMNY SIERRA', SIERRA: 'JIMNY SIERRA', 'ジムニーノマド': 'JIMNY NOMADE', 'ノマド': 'JIMNY NOMADE', NOMADE: 'JIMNY NOMADE' }, designRole: 'Three distinct Jimny body and registration categories.', designIdentity: ['Ladder frame', 'Part-time 4WD', 'Compact'], designAvoid: ['Treating Nomade as next generation', 'Mixing kei and small car specs', 'Aftermarket parts'], representativeGrade: '2025年 ジムニーノマドFC', representativeColor: 'Sizzling Red Metallic', heroScrim: '8, 10, 12', referenceLengthMm: 3890,
   references: { checkedAt: '2026年10月29日', items: [
     { generations: '全系譜', label: 'スズキ ジムニー公式歴史', url: 'https://www.suzuki.co.jp/car/jimny/special/history/' },
     { generations: '軽ジムニー／シエラ', label: 'スズキ 2018年ジムニー・シエラ発売', url: 'https://www.suzuki.co.jp/release/a/2018/0705/' },
