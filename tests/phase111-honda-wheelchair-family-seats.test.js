@@ -11,6 +11,8 @@ test('N-BOX and FREED wheelchair family choice counts ordinary seats and launch 
   assert.match(guide.answer, /FF1,946,000円（7月）、FREEDガソリンFF3,361,000円（11月）/)
   assert.match(guide.answer, /希望価格差は1,415,000円/)
   assert.match(guide.decision, /通常席が3～5人必要な日に車いすで同乗するならN-BOXの人数上限では足りず/)
+  assert.match(guide.answer, /全幅上限がN-BOX 685mm、FREED 670mm/)
+  assert.match(guide.facts.find(([label]) => label === '後方突出・ゲート')?.[1] ?? '', /1,365mm.*1,265mm.*1,410mm.*995mm.*単純加算せず/)
   const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
   assert.match(html, /車いすに座ったまま乗る人と家族/)
   const prior = await readFile(new URL('../nbox-jf5-2026-slope-four-vs-three-wheelchair-family-seat-plan.html', import.meta.url), 'utf8')
