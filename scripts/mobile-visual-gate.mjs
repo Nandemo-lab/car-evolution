@@ -31,6 +31,11 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/roomy-2020-custom-gt-ff-vs-g-4wd-used.html',
   '/sienta-2025-z-efour-five-vs-seven-cargo.html',
   '/noah-voxy-2026-efour-sx-sg-seven-used.html',
+  // Representative refreshed buying guides cover power, seating and winter use.
+  '/forester-sl-2025-vs-2026-shev-ac-outlet.html',
+  '/elgrand-e52-vip-four-vs-seven-seat-used.html',
+  '/kicks-p15-2020-vs-2022-epower-motor-ff.html',
+  '/vellfire-20-2008-24x-lift-seven-vs-eight.html',
 ]
 if (!process.env.MOBILE_QA_PATHS && base !== 'https://carvista.jp') pages.push('/choose-two-vehicles.html')
 const widths = [375, 390, 430]
