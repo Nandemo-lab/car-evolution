@@ -103,7 +103,14 @@ const intentWords = new Map([
 ].map(([word, pattern]) => [normalizeModelQuery(word), pattern]))
 
 function queryTerms(query) {
-  return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
+  return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery)
+    .flatMap(term => {
+      // 車名と「年式」を続けた入力だけ分ける。型式の数字や
+      // 「2026年モデル」のような世代名は分割しない。
+      if (modelYearFromTerm(term) !== null) return [term]
+      const joined = /^(.+?)((?:西暦)?(?:19|20)\d{2}(?:年式|年)|(?:昭和|平成|令和)(?:元|\d{1,2})(?:年式|年))$/.exec(term)
+      return joined && modelYearFromTerm(joined[2]) !== null ? [joined[1], joined[2]] : [term]
+    }).filter(Boolean)
 }
 
 function modelYearFromTerm(term) {
@@ -209,34 +216,43 @@ export function findNamedVehiclePair(cars, query) {
 export function findModels(cars, query) {
   const terms = queryTerms(query).filter(term => !intentWords.has(term))
   if (!terms.length || terms.every(isModelYear)) return []
-  return cars.flatMap(car => car.generations.filter((g, index) => {
-    const specs = availableComparisonSpecs(car.slug, index)
-    const tokens = searchTokens(car, g, specs, index)
-    // Grade names are searchable only when an exact manufacturer catalog row
-    // belongs to this published generation. A trim name alone cannot identify
-    // a vehicle and never creates a guessed grade for another model year.
-    // A one-letter trim is meaningful only after a model identity term has
-    // matched; it must never establish the model by itself.
-    const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2 || /^[a-z]$/.test(token))
-    const identity = terms.some(term => !isModelYear(term) && tokenMatches(term, tokens))
-    if (!identity) return false
-    const year = terms.map(modelYearFromTerm).find(Boolean)
-    if (year) {
-      // A grade or individual catalog code added later in this same generation
-      // cannot identify a vehicle registered before its documented release.
-      const gradeTerms = terms.filter(term => gradeTokens.includes(term) && !tokenMatches(term, tokens))
-      if (gradeTerms.length && !specs.some(spec => Number(spec.grade.slice(0, 4)) === year &&
-        gradeTerms.every(term => gradeWords(spec.grade).includes(term)))) return false
-      const exactCodeTerms = terms.filter(term => /[a-z]/.test(term) && /\d/.test(term) &&
-        specs.some(spec => [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term)))
-      if (exactCodeTerms.some(term => !specs.some(spec =>
-        [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term) &&
-        Number(spec.grade.slice(0, 4)) <= year))) return false
-    }
-    return terms.every(term => isModelYear(term)
-      ? findGenerationsByYear(car, modelYearFromTerm(term)).includes(g)
-      : tokenMatches(term, tokens) || gradeTokens.includes(term))
-  }).map(g => ({car, generation:g})))
+  return cars.flatMap(car => {
+    // 掲載表示名の旧・新名称併記はこの車種の名前1つとして扱う。
+    // 旧名単独は従来どおり世代を限定する。
+    const displayed = String(car.vehicleName || '')
+    const carTerms = displayed.includes(' / ') && String(query).includes(displayed)
+      ? queryTerms(String(query).replace(displayed, car.searchName || displayed.split(' / ')[0]))
+        .filter(term => !intentWords.has(term))
+      : terms
+    return car.generations.filter((g, index) => {
+      const specs = availableComparisonSpecs(car.slug, index)
+      const tokens = searchTokens(car, g, specs, index)
+      // Grade names are searchable only when an exact manufacturer catalog row
+      // belongs to this published generation. A trim name alone cannot identify
+      // a vehicle and never creates a guessed grade for another model year.
+      // A one-letter trim is meaningful only after a model identity term has
+      // matched; it must never establish the model by itself.
+      const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2 || /^[a-z]$/.test(token))
+      const identity = carTerms.some(term => !isModelYear(term) && tokenMatches(term, tokens))
+      if (!identity) return false
+      const year = carTerms.map(modelYearFromTerm).find(Boolean)
+      if (year) {
+        // A grade or individual catalog code added later in this same generation
+        // cannot identify a vehicle registered before its documented release.
+        const gradeTerms = carTerms.filter(term => gradeTokens.includes(term) && !tokenMatches(term, tokens))
+        if (gradeTerms.length && !specs.some(spec => Number(spec.grade.slice(0, 4)) === year &&
+          gradeTerms.every(term => gradeWords(spec.grade).includes(term)))) return false
+        const exactCodeTerms = carTerms.filter(term => /[a-z]/.test(term) && /\d/.test(term) &&
+          specs.some(spec => [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term)))
+        if (exactCodeTerms.some(term => !specs.some(spec =>
+          [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term) &&
+          Number(spec.grade.slice(0, 4)) <= year))) return false
+      }
+      return carTerms.every(term => isModelYear(term)
+        ? findGenerationsByYear(car, modelYearFromTerm(term)).includes(g)
+        : tokenMatches(term, tokens) || gradeTokens.includes(term))
+    }).map(g => ({car, generation:g}))
+  })
 }
 
 // Fill a grade only when the user's year, code and trim words identify exactly
@@ -289,8 +305,7 @@ export function findModelDestinations(cars, query, limit = 8) {
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
   const pairYear = terms.some(isModelYear)
   const pair = findNamedVehiclePair(cars, pairYear
-    ? String(query).normalize('NFKC').trim().split(/[\s/／,、]+/)
-      .filter(term => !isModelYear(normalizeModelQuery(term))).join(' ')
+    ? terms.filter(term => !isModelYear(term)).join(' ')
     : query)
   if (pair) {
     const [left, right] = pair
@@ -311,8 +326,7 @@ export function findModelDestinations(cars, query, limit = 8) {
   const intentFilters = terms.map(term => intentWords.get(term)).filter(Boolean)
   // A model code or a numbered generation identifies a particular vehicle.
   // Do not fill the limited results with unrelated guides for that car.
-  const specificTerms = String(query).normalize('NFKC').trim().split(/[\s/／,、]+/)
-    .map(normalizeModelQuery)
+  const specificTerms = terms
     .filter(term => (/[a-z]/.test(term) && /\d/.test(term) && term.length >= 2) || /^\d{2,3}系$/.test(term))
   const codeTerms = String(query).normalize('NFKC').split(/\s+/).map(normalizeModelQuery)
     .filter(term => /\d/.test(term) && term.length >= 2)

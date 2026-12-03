@@ -511,7 +511,25 @@ export const gradeDecisionGuides = [
     inspection: '公式発売写真のZはオプション装着車であり、掲載の制作画像は2025年改良後。2021年のGとZを顔だけで判定しません。両手が塞がった状態の荷室開閉が必要なら、足元センサーとバックドアの動作を現車で確認。G“X”をGと同じ装備に含めないよう正式グレードを照合します。',
     fieldCheck: 'ベビーカーや買い物かごを実際の積み方で載せ、後席を使ったままの荷室床と開口高を測ります。487Lから実際の箱が必ず入るとは言えません。Zの電動バックドアが故障していないか、スペアタイヤ・ACコンセント・駆動方式とともに確認し、17/18インチのタイヤ交換費用を同じ保有年数で足します。',
     decision: '荷物を持つ日の開閉にZの電動バックドアが必要かを先に試し、Gの通常バックドアで足りれば走行距離、保証、タイヤを揃えた中古見積もりを比較します。2021年の400,000円差を今の中古相場や残価に流用しません。',
-    sources: [['トヨタ2021年カローラクロス発売・価格と荷室装備の脚注','https://global.toyota/jp/newsroom/toyota/35872053.html'], ['トヨタ2021年カローラクロス公式装備表','https://toyota.jp/pages/contents/carlineup/archive/corollacross/2021-09/pdf/corollacross_main_s_202109.pdf']], related: '/corolla-cross-2021-2023-safety.html', actionHref: '/choose-two-vehicles.html?leftCar=corolla-cross', actionLabel: 'カローラクロスの仕様を比較する',
+    decisionTable: {
+      title: '40万円差はバックドア一つの価格ではない',
+      columns: ['2021年発売期のハイブリッド', 'G', 'Z'],
+      rows: [
+        ['発売時本体', '2,590,000円', '2,990,000円。差400,000円は装備全体'],
+        ['荷物の出し入れ', '購入個体のバックドアを実際に操作', 'ハンズフリーパワーバックドアの作動を確認'],
+        ['交換タイヤ', '発売時17インチ', '発売時18インチ。現物と交換見積りを別に確認'],
+      ],
+      body: 'メーカーの荷室容量487Lは注記付きの代表値で、全駆動方式・用品装着車の実測値にはなりません。後席を同じ位置へ戻し、車庫でのバックドア開閉と保証込みの支払総額を比べてください。',
+    },
+    decisionNote: {
+      title: '2026年のZ系特別仕様を2021年Zと混同しない',
+      intro: '2021年発売期のHYBRID GとZを比べる場合、2026年7月のZ“Adventure”専用装備は後年の別仕様です。トヨタ公式発表のZ“Adventure”写真は2WD・特別限定色・オプション装着車で、専用グリル、黒いハイブリッドマーク、マットグレー17インチホイールを示します。2021年Zの価格やタイヤをこの写真へ遡及しません。',
+      body: '2021年の中古候補は車台番号、グレード、2WD/E-Four、タイヤサイズと装備表を確認し、2026年の特別仕様へ乗り換えるなら外装・内装の追加条件を別見積りで比較します。',
+      href: '/corollacross-2026-z-adventure-exterior-used.html',
+      label: 'Z“Adventure”の外装・内装条件',
+    },
+    relatedDecision: { title: '同じ車種の別の選択', reason: '2021年GのFF同士なら、エンジンの違いを揃えた35万円差と年式による変更を確認できます。', href: '/corolla-cross-2021-g-gas-vs-hybrid-ff.html', label: '同じGのガソリンとハイブリッド' },
+    sources: [['トヨタ2021年カローラクロス発売・価格と荷室装備の脚注','https://global.toyota/jp/newsroom/toyota/35872053.html'], ['トヨタ2021年カローラクロス公式装備表','https://toyota.jp/pages/contents/carlineup/archive/corollacross/2021-09/pdf/corollacross_main_s_202109.pdf'], ['トヨタ2026年Z“Adventure”発表・装備写真','https://global.toyota/jp/newsroom/toyota/44548254.html']], related: '/corolla-cross-2021-2023-safety.html', actionHref: '/choose-two-vehicles.html?leftCar=corolla-cross', actionLabel: 'カローラクロスの仕様を比較する',
   },
   {
     slug: 'hustler-mr92-2020-hybrid-g-vs-x', car: 'hustler',
