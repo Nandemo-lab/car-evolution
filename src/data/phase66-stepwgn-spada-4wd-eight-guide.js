@@ -1,0 +1,27 @@
+export const phase66StepwgnSpada4wdEightGuide = {
+  slug: 'stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option', car: 'stepwgn',
+  title: '2022年ステップワゴンSPADA 4WD｜7人と8人の座席オプション',
+  intro: '2022年発売時のガソリンSPADA・4WDに動力と駆動を揃え、2列目ベンチシートの選択、3列目への動線と発売時本体差を判断します。',
+  answer: 'Hondaの2022年発売価格はSPADAガソリン4WDの7人3,477,100円、8人3,499,100円で本体差22,000円です。8人には2列目6:4分割ベンチシートをメーカーオプション設定。キャプテンシートの前後・左右スライド機能を8人仕様にもあると決めないでください。両車の型式は5BA-RP7、外寸は4830×1750×1855mmですが、定員と座席の使い方は変わります。',
+  imageOmittedReason: '7人キャプテン席と8人ベンチ席の純正状態を同条件で照合した制作画像はありません。Honda発売資料と現車を確認してください。',
+  facts: [
+    ['対象', '2022年5月発売のSPADA・1.5Lガソリンターボ・4WD。e:HEVはFFのみで別の条件'],
+    ['7人', '5BA-RP7、2022年発売時3,477,100円。2列目の左右スライドはキャプテン席で確認'],
+    ['8人', '同じRP7の2列目6:4分割ベンチシート装着車。発売時本体3,499,100円'],
+    ['費用', '8人仕様は発売時本体22,000円増。中古の現車価格やメーカーオプション後付け費ではない'],
+    ['駐車', '双方4830×1750×1855mm。FFの車高1840mmで4WDの車庫適合を判定しない'],
+    ['3列目', '床下格納式。中央席を使う8人乗車時は3列目への出入りと荷物の残りを別に試す'],
+  ],
+  inspection: '車検証の8人定員、5BA-RP7、年次、販売書面のベンチシートの設定を照合します。外装だけでは定員を判定できません。中央席の3点式ベルトとヘッドレスト、シートの固定・スライド機構、3列目床下格納の作動を現車で確かめます。',
+  fieldCheck: '普段のチャイルドシートを2列目に据えた状態で、8人目の中央席への着座と3列目の出入りを家族で試します。後方ハッチを開けた状態の車庫余白、1855mmの車高に付く用品、4WDのタイヤ状態も確認してください。',
+  decision: '8人を実際に乗せる日が多ければベンチ仕様の現車を優先し、7人以下で2列目の左右移動が必要ならキャプテン席を試します。発売時22,000円差を中古相場へ流用せず、保証と整備、用品を含む支払総額で判断します。',
+  checkSteps: ['2022年SPADAガソリン・4WDと定員7/8を車検証で確認する。', '中央席ベルトと2列目操作、荷室・車庫を家族の条件で試す。', '同年次の保証、整備、用品込み支払総額を並べる。'],
+  sources: [
+    ['Honda 2022年STEP WGN発売・4WDの7/8人価格', 'https://global.honda/jp/news/2022/4220526-stepwgn.html'],
+    ['Honda 2022年主要諸元・RP7と寸法', 'https://www.honda.co.jp/factbook/auto/STEPWGN/220526/4220526-stepwgn.pdf#page=35'],
+    ['Honda 2025年4月終了モデル・2列目ベンチのメーカーオプション注記', 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2025/webcatalog/type/compare/'],
+  ],
+  related: '/stepwgn-2022-air-seven-vs-eight-seats.html',
+  actionHref: '/choose-two-vehicles.html?left=stepwgn%3A5&leftGrade=honda-202205-stepwgn-6&right=stepwgn%3A5&rightGrade=honda-202205-stepwgn-eight-gas-spada-4wd',
+  actionLabel: 'SPADA 4WDの7人・8人を比較する',
+}
