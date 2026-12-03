@@ -23,5 +23,6 @@ export const phase64ElgrandE52XgHighwayGuide = {
     ['日産：同350Highway STAR・4WD・8人個別諸元', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g09.html?gradeID=G09&model=ELGRAND'],
   ],
   related: '/elgrand-e52-2010-vs-2014-third-row-face.html',
+  nextGuide: { href: '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html', label: 'Highway STARの7・8人と2WD・4WDを照合', reason: '定員と駆動をさらに絞る場合は、同じ2010年版の個別グレード諸元で車両総重量と燃料指定を比べます。' },
   actionHref: '/choose-two-vehicles.html?left=elgrand%3A2', actionLabel: 'E52の公式諸元を比較する',
 }
