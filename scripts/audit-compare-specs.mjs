@@ -1790,6 +1790,30 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const minor2020 = {
+        'honda-202012-nbox-l-ff-phase87': ['N-BOX L', 'FF', '6BA-JF3', 1790, 900, 21.2, false],
+        'honda-202012-nbox-l-4wd-phase87': ['N-BOX L', '4WD', '6BA-JF4', 1815, 960, 19.8, false],
+        'honda-202012-nbox-l-turbo-ff-phase87': ['N-BOX L・ターボ', 'FF', '6BA-JF3', 1790, 910, 20.2, true],
+        'honda-202012-nbox-l-turbo-4wd-phase87': ['N-BOX L・ターボ', '4WD', '6BA-JF4', 1815, 980, 19.0, true],
+      }
+      const minorRows = candidates.filter(row => /^honda-202012-nbox-l(-turbo)?-(ff|4wd)-phase87$/.test(row.id))
+      if (minorRows.length !== 4) errors.push('n-box:1: Honda 2020 minor L natural/turbo FF/4WD quartet incomplete')
+      for (const row of minorRows) {
+        const [name, drive, code, height, weight, economy, turbo] = minor2020[row.id] ?? []
+        if (!name || row.grade !== `2020年12月 ${name}・${drive}・${turbo ? 'CVT＋パドルシフト' : 'CVT'}・4人乗り（ベンチシート、Honda SENSING標準）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== `S07B 0.658L ガソリン${turbo ? 'ターボ・CVT＋パドルシフト' : '・CVT'}` ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
+            row.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / bench / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: Honda 2020 minor L official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
