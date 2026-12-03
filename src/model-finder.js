@@ -29,7 +29,7 @@ const japaneseNames = {
   'delica-mini': 'デリカミニ DELICAMINI',
   jimny: 'ジムニー JIMNY',
   aqua: 'アクア AQUA',
-  yaris: 'ヤリス ヴィッツ ビッツ YARIS VITZ',
+  yaris: 'ヤリス YARIS',
   raize: 'ライズ RAIZE',
   'n-one': 'エヌワン えぬわん NONE N ONE',
   'wagon-r-smile': 'ワゴンRスマイル ワゴンアールスマイル わごんあーるすまいる WAGONRSMILE',
@@ -69,7 +69,7 @@ function searchTokens(car, generation, specs = []) {
     .filter(Boolean).map(normalizeModelQuery)
   return [
     car.maker,
-    car.vehicleName,
+    car.searchName || car.vehicleName,
     ...scopedVehicleAliases(car, [generation.title, ...specs.map(spec => spec.grade)]).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
       knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
     japaneseNames[car.slug],

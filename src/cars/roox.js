@@ -7,7 +7,7 @@ const generations = [
 ]
 
 export default {
-  eyebrow: 'CARVISTA', vehicleName: 'ROOX', brand: '日産', maker: 'Nissan', order: 20, aliases: ['ルークス', 'デイズ ルークス', 'ML21S', 'B21A', 'B44A', 'B45A', 'B47A', 'B48A', 'BB1A', 'BB2A', 'BB5A', 'BB6A'], designRole: 'Nissan’s family super-height kei.', designIdentity: ['Slide doors', 'Tall cabin', 'Urban'], designAvoid: ['AUTECH-only', 'DAYZ', 'Modified aero'], representativeGrade: '2025年 ハイウェイスターGターボ・2WD', representativeColor: 'Sorbet Blue', heroScrim: '9, 12, 16', referenceLengthMm: 3395,
+  eyebrow: 'CARVISTA', vehicleName: 'ROOX', brand: '日産', maker: 'Nissan', order: 20, aliases: ['ルークス', 'デイズ ルークス', 'ML21S', 'B21A', 'B44A', 'B45A', 'B47A', 'B48A', 'BB1A', 'BB2A', 'BB5A', 'BB6A'], variantAliasEvidence: { 'デイズ ルークス': 'DAYZ ROOX' }, designRole: 'Nissan’s family super-height kei.', designIdentity: ['Slide doors', 'Tall cabin', 'Urban'], designAvoid: ['AUTECH-only', 'DAYZ', 'Modified aero'], representativeGrade: '2025年 ハイウェイスターGターボ・2WD', representativeColor: 'Sorbet Blue', heroScrim: '9, 12, 16', referenceLengthMm: 3395,
   references: { checkedAt: '2026年10月29日', items: [
     { generations: '初代ML21S', label: '日産 2009年初代ルークス発売資料', url: 'https://global.nissannews.com/ja-JP/releases/091201-01-j' },
     { generations: '初代ML21S', label: '日産 ルークス2013年1月版主要諸元表', url: 'https://history.nissan.co.jp/ROOX/VA0/0912/PDF/roox_specification.pdf' },

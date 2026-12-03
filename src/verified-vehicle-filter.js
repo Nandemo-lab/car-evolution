@@ -46,7 +46,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
       const aliases = scopedVehicleAliases(car, [spec.grade, generation?.title]).filter(alias => !/\d/.test(alias) ||
         [generation?.title, spec.grade, spec.code].some(value =>
           value && normalizeModelQuery(value).includes(normalizeModelQuery(alias))))
-      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...aliases, car.brand || car.maker,
+      const labels = [car.searchName || car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...aliases, car.brand || car.maker,
         generation?.title,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
