@@ -1,0 +1,28 @@
+export const phase70HarrierV6GFuelGuide = {
+  slug: 'harrier-2000-v6-24-g-ff-four-premium-fuel-choice', car: 'harrier',
+  title: '初代ハリアー2000年型｜2.4 Gと3.0 V6の指定燃料・FF/FOUR比較',
+  intro: '2000年11月の初代ハリアーで、2.4L Gパッケージと3.0L V6 GパッケージをFFとFOURでそれぞれ比較します。型式のACUとMCU、指定燃料、同一測定モードの燃費を別々に確認します。',
+  answer: 'Gパッケージ4車は公表全長4575×全幅1815×全高1665mm、5人乗り、最小回転半径5.7mで共通です。FFでは2.4Lの1560kg・10・15モード10.6km/L・レギュラー指定に対し、V6 3.0Lは1630kg・9.5km/L・プレミアム指定。FOURでは2.4Lが1660kg・10.0km/L、V6が1730kg・9.0km/Lで指定燃料も異なります。燃料単価と実走行燃費を確認せずに支出差を金額に換算しません。',
+  imageOmittedReason: '初代ハリアーの2000年11月2.4Lと3.0L Gパッケージをエンジン・駆動別に照合した制作画像はありません。外観だけで型式や指定燃料は特定できません。',
+  facts: [
+    ['2.4 G FF', 'TA-ACU10W、2AZ-FE 2362cc、レギュラー、1560kg、10・15モード10.6km/L'],
+    ['3.0 G FF', 'TA-MCU10W、1MZ-FE 2994cc V6、プレミアム、1630kg、10・15モード9.5km/L'],
+    ['2.4 FOUR G', 'TA-ACU15W、2AZ-FE 2362cc、レギュラー、1660kg、10・15モード10.0km/L'],
+    ['3.0 FOUR G', 'TA-MCU15W、1MZ-FE 2994cc V6、プレミアム、1730kg、10・15モード9.0km/L'],
+    ['標準3.0との違い', '同月の標準V6はFF 1650kg、FOUR 1750kg。V6のGパッケージは同駆動の標準より20kg軽いが燃費の公表値は同じ'],
+    ['公表値の使い方', '2.4対3.0の重量差はFF/FOURとも70kg、全高・全幅・回転半径は同じ。10・15モード値は実走行燃費の保証値ではない'],
+  ],
+  inspection: '販売広告の「ハリアー G」だけでは排気量も駆動も決まりません。車検証のTA-ACU10W/15WとTA-MCU10W/15W、エンジン型式、車台番号に紐づく正式グレードを照合します。給油口の表示や整備記録も確認しますが、交換された部品の外観だけでプレミアム/レギュラーを判断せず公式個別諸元と取扱説明書を優先します。',
+  fieldCheck: '車庫の入りやすさは4つのGパッケージが同じ公表全幅1815mm、全高1665mm、回転半径5.7mです。エンジン排気量だけで狭い幅や高さの問題は解消しません。通路の柱、ドア開閉余白、実車に装着されたルーフ用品とタイヤを現場で確かめます。降雪路でFOURを選ぶ場合もタイヤ状態と駆動系の整備履歴を点検します。',
+  decision: '購入候補を同じ発売年次・Gパッケージで揃え、年間走行距離、現実の給油単価、現車の燃費履歴を使って燃料費を個別に試算します。3.0Lはプレミアム指定で10・15公表値も低いため、2.4Lとの購入価格差だけで判断しません。標準3.0からGへ絞るならHIDとフォグの標準欄、現車の灯火状態を確認し、保証・修理費を総支払額へ加えます。',
+  checkSteps: ['販売書面と車検証でACU/MCU、FF/FOUR、Gパッケージを固定する。', '取扱説明書と公式諸元で指定燃料を確かめ、現車の駆動系・灯火・整備履歴を確認する。', '実際の走行距離・燃料単価・見積総額で候補を比較し、車庫への出入りも試す。'],
+  sources: [
+    ['トヨタ：2000年11月 2.4 G FF', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008758/'],
+    ['トヨタ：2000年11月 3.0 G FF', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008752/'],
+    ['トヨタ：2000年11月 2.4 FOUR G', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008761/'],
+    ['トヨタ：2000年11月 3.0 FOUR G', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008755/'],
+    ['トヨタ：2000年11月 標準3.0 FF', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008750/'],
+    ['トヨタ：2000年11月 標準3.0 FOUR', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008753/'],
+  ],
+  related: '/harrier-2000-g-package-four-aero-ir-height-fuel.html', actionHref: '/choose-two-vehicles.html?left=harrier%3A0', actionLabel: '初代ハリアーの仕様を比較する',
+}

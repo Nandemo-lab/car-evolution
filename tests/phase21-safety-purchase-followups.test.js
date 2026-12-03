@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { safetyDecisionGuides } from '../src/data/safety-decision-guides.js'
 import { phase21SafetyPurchaseFollowups } from '../src/data/phase21-safety-purchase-followups.js'
 import { renderSafetyGuide } from '../scripts/render-safety-guides.mjs'
+import { assertSafetyGuideCore } from './safety-guide-core.js'
 
 test('sixteen previously untouched safety guides give distinct contract and cost decisions', () => {
   const entries = Object.entries(phase21SafetyPurchaseFollowups)
@@ -16,7 +17,7 @@ test('sixteen previously untouched safety guides give distinct contract and cost
     assert.match(source[1], /^https:\/\//)
     assert.ok(followup.text.length > 120, `${slug}: needs a substantive purchase condition`)
     const html = readFileSync(new URL(`../${slug}.html`, import.meta.url), 'utf8')
-    assert.equal(html, `${renderSafetyGuide(guide)}\n`, `${slug}: source and HTML differ`)
+    assertSafetyGuideCore(html, renderSafetyGuide(guide), slug, `data-phase21-safety-purchase="${slug}"`)
     assert.ok(html.includes(`data-phase21-safety-purchase="${slug}"`))
     assert.ok(html.includes(source[1]))
     assert.ok(html.includes('/used-car-estimate-compare.html'))
