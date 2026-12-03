@@ -41,8 +41,8 @@ test('Harrier E-Four and Alphard 4WD seven seat grades keep distinct type and ca
   assert.equal(v6.code, 'DBA-GSU35W')
   assert.deepEqual([eight.code, eight.seats, seven.code, seven.seats],
     ['DBA-GGH20W', 8, 'DBA-GGH25W', 7])
-  assert.equal(eight.fuelEconomy, undefined)
-  assert.equal(seven.fuelEconomy, undefined)
+  assert.deepEqual(eight.fuelEconomy, { cycle: '10・15', kmPerL: 9.5 })
+  assert.deepEqual(seven.fuelEconomy, { cycle: '10・15', kmPerL: 9.1 })
   assert.deepEqual([phase11ToyotaSpecs['alphard:0'][1].code, phase11ToyotaSpecs['alphard:0'][1].seats], ['TA-MNH10W', 7])
 })
 
