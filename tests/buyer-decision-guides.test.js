@@ -6,7 +6,7 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
 test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 13)
+  assert.equal(buyerDecisionGuides.length, 15)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
@@ -36,6 +36,10 @@ test('worked examples distinguish quoted cost from fuel calculation and parking 
   assert.ok(yaris.worked.includes('約4719円') && yaris.worked.includes('約6607円'))
   const parking = buyerDecisionGuides.find(item => item.slug === 'seven-seat-compact-vs-minivan-total-budget')
   assert.ok(parking.worked.includes('合計5mm') && parking.worked.includes('幅30mm超過') && parking.worked.includes('保証しません'))
+  const utility = buyerDecisionGuides.find(item => item.slug === 'noah-2026-multi-utility-five-vs-sg-seven-cargo-budget')
+  assert.ok(utility.worked.includes('約72034円') && utility.worked.includes('回収材料にはなりません'))
+  const seats = buyerDecisionGuides.find(item => item.slug === 'noah-2026-sx-seven-vs-eight-family-seat-budget')
+  assert.ok(seats.worked.includes('年2回') && seats.worked.includes('6万円') && seats.worked.includes('メーカー価格'))
 })
 
 test('the existing estimate hub links every buyer guide without producing orphans', async () => {

@@ -20,6 +20,7 @@ import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
 import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
+import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { chronologicalGenerationEntries } from '../src/generation-order.js'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
@@ -715,7 +716,11 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
   const xml=readFileSync(new URL('../dist/sitemap.xml',import.meta.url),'utf8')
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
   const trust=new Set(['/','/about.html','/contact.html','/privacy.html','/editorial-policy.html'])
-  const exactGradeTable=new Set([...seatDriveDecisions.filter(guide=>!guide.image).map(guide=>`/${guide.slug}.html`), ...phase19ParkingSeatPages])
+  const exactGradeTable=new Set([
+    ...seatDriveDecisions.filter(guide=>!guide.image).map(guide=>`/${guide.slug}.html`),
+    ...buyerDecisionGuides.filter(guide=>!guide.image&&guide.imageEvidence==='not-produced').map(guide=>`/${guide.slug}.html`),
+    ...phase19ParkingSeatPages,
+  ])
   const sourceOnlyCost=new Set(carCostRound3Guides.filter(guide=>!guide.image&&guide.imageEvidence==='not-produced').map(guide=>`/${guide.slug}.html`))
   const sourceOnlyFamily=new Set(familyFourWheelGuides.map(guide=>`/${guide.slug}.html`))
   for(const url of urls){

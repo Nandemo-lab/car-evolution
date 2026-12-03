@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase22BuyerDecisionMatrices } from '../src/data/phase22-buyer-decision-matrices.js'
 
-test('six buyer guides show distinct scenarios and contract evidence alongside official vehicle rows', () => {
+test('eight buyer guides show distinct scenarios and contract evidence alongside official vehicle rows', () => {
   const entries = Object.entries(phase22BuyerDecisionMatrices)
-  assert.equal(entries.length, 6)
-  assert.equal(new Set(entries.map(([, matrix]) => matrix.heading)).size, 6)
+  assert.equal(entries.length, 8)
+  assert.equal(new Set(entries.map(([, matrix]) => matrix.heading)).size, 8)
   for (const [slug, matrix] of entries) {
     const guide = buyerDecisionGuides.find(item => item.slug === slug)
     assert.ok(guide)
