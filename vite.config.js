@@ -33,6 +33,7 @@ import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
 import { verifiedVisualGuides } from './src/data/verified-visual-guides.js'
 import { phase29Pages } from './scripts/phase29-page-source.mjs'
 import { phase30Pages } from './scripts/phase30-page-source.mjs'
+import { phaseGUsedGradeGuides } from './src/data/phaseg-used-grade-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -587,6 +588,13 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(phaseGUsedGradeGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.description,
+    image: '/favicon.ico',
+    models: [...new Set([guide.left[0], guide.right[0]])].map(model => ({ name: model, url: `/cars/${model}.html` })),
+  }])),
   'noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html': { name: 'ノア90系S-G｜ガソリン4WD・8人とハイブリッドE-Four・7人の選び方', title: 'ノア90系S-G｜ガソリン4WD・8人とハイブリッドE-Four・7人の選び方 | CarVista', description: '2022年ノアS-Gの4WD系2台を、定員、型式、車高、WLTC燃費と現車で試す使い方で比較。', image: '/favicon.ico', models: [{ name: 'ノア90系', url: '/cars/noah.html' }] },
   'noah90-sienta10-efour-seven-garage-family.html': { name: 'ノア90系とシエンタ10系｜7人E-Fourの車庫・家族の荷物を比較', title: 'ノア90系とシエンタ10系｜7人E-Fourの車庫・家族の荷物を比較 | CarVista', description: '2022年型ノアS-GとシエンタGの7人ハイブリッドE-Fourを、車幅、高さ、旋回と荷室の使い方で比較。', image: '/favicon.ico', models: [{ name: 'ノア90系', url: '/cars/noah.html' }, { name: 'シエンタ10系', url: '/cars/sienta.html' }] },
   'e-sky-super-one-2026-ev-parking-charge-choice.html': { name: '2026年e SKYとSuper-ONEの車庫・充電', title: 'e SKYとSuper-ONE｜軽EV・小型EVの車庫幅と充電 | CarVista', description: '軽EV e SKYと小型EV Super-ONEの全幅100mm差、G/X別価格と充電環境を公式諸元で確認。', image: '/favicon.ico', models: [{ name: 'e SKY', url: '/cars/e-sky.html' }, { name: 'Super-ONE', url: '/cars/super-one.html' }] },

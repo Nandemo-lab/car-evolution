@@ -139,6 +139,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/sienta-2025-z-efour-five-vs-seven-cargo.html', label: '2025年Z E-Fourの5人・7人を選ぶ', description: '同じ外寸・WLTCの2仕様を、3列目と荷物の使い方で比較。' },
     { href: '/noah90-sienta10-efour-seven-garage-family.html', label: 'ノアと7人E-Fourで比較', description: '2022年型シエンタGとノアS-Gの寸法と3列目使用時の荷物を照合。' },
     { href: '/sienta10-nbox-jf5-four-or-seven-seats.html', label: 'シエンタとN-BOXの同乗人数', description: '軽4人、シエンタ5人／7人の座席と荷物を同時に確認。', image: '/images/cars/sienta/gen3-2022.webp' },
     { href: '/sienta-10-gas-vs-hybrid-choice.html', label: '10系Z・7人乗りの動力方式', description: '同じ2022年Z・2WDのガソリンとハイブリッドを比較。', image: '/images/cars/sienta/gen3-2022.webp' },
