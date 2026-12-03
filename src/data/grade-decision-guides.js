@@ -339,7 +339,19 @@ export const gradeDecisionGuides = [
     inspection: '中古広告で「RAV4 X 4WD」とあっても、G“Z package”と同じ4WD機構や駐車ブレーキを備えるわけではありません。車台番号と発売月を資料へ対応させ、駐車支援はスイッチ、センサー、オプション装着票で確認します。掲載の制作画像は別動力のハイブリッドGなので、公式発売資料の両グレードの写真を開いて外装を照合してください。',
     fieldCheck: '自宅車庫の幅と段差で実車のドア開閉、バックドアとデッキボード二段の使い方を試します。雪道用途なら19インチと17インチの冬タイヤ代を同じ期間で比較。駐車支援が必要ならXのオプション装着個体とG“Z package”の現車を選び、安全支援の作動試験を危険な環境で再現しません。',
     decision: 'X・4WDの車両価格を基準に、駐車支援の装着、冬タイヤ、保証、修理歴を加えた支払総額を比べます。G“Z package”のトルクベクタリングAWDや19インチに価値を置く場合も、同じ保有年数の維持費を別に記録し、駆動名だけで雪上性能を保証しません。',
-    sources: [['トヨタ2019年新型RAV4発売・価格と装備の脚注','https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2019年RAV4公式主要諸元・装備表','https://toyota.jp/pages/contents/carlineup/archive/rav4/2019-04/pdf/rav4_main_s_201904.pdf']], related: '/rav4-50-x-gas-ff-vs-4wd-used.html', actionHref: '/parking-clearance.html', actionLabel: '車庫と後部ドアの余白を調べる',
+    decisionTable: {
+      title: '駐車支援と駆動の追加費を分ける',
+      columns: ['2019年発売時のガソリン4WD', 'X', 'G“Z package”'],
+      rows: [['新車本体', '2,835,000円', '3,348,000円。差513,000円は装備全体'], ['パーキングサポートブレーキ', 'オプションの装着有無を現車で照合', '標準設定。作動と修理履歴を確認'], ['4WD方式とタイヤ', 'トルクコントロール4WD、17インチ', 'トルクベクタリングAWD、19インチ']],
+      body: 'Xに必要な駐車支援オプションを付けた実際の見積書と、G“Z package”の標準装備・タイヤ交換費を分けて比べてください。両車を同じ「4WD」だけの価格差と扱わず、冬の制動距離を駆動名から保証しません。',
+    },
+    decisionNote: {
+      title: '同じWLTC燃費でも車庫高と旋回は違う',
+      intro: 'トヨタ2019年4月の個別諸元で、ガソリンX・4WDは4600×1855×1685mm、1570kg、最小回転半径5.5m。G“Z package”は4600×1855×1690mm、1620kg、同5.7mです。WLTC総合燃費は両車15.2km/L、指定燃料はレギュラーガソリン。発売時の本体差513,000円を燃料費の節約分として数えません。燃料単価を用いる試算は仮定であり、実費や実燃費ではありません。',
+      body: '全高上限1685mmの駐車設備なら、Xは公表値と同値で余裕がなく、G“Z package”の1690mmは超えます。車幅は同じでも最小回転半径には0.2mの差があるため、入口と通路の旋回経路も実車で試してください。車重50kg差とタイヤ・用品を含む施設の重量判定、ミラー・屋根用品・勾配を管理者と確認します。数値上の一致は入庫保証ではありません。正式グレードと2019年4月発売時期を車検証、装備票、整備履歴と照合し、Xのパーキングサポートブレーキは装着個体か現車で確認。G“Z package”の標準設定をXへ流用しないでください。',
+      href: '/parking-clearance.html', label: '車庫条件を入力して確認する',
+    },
+    sources: [['トヨタ2019年新型RAV4発売・価格と装備の脚注','https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2019年RAV4公式主要諸元・装備表','https://toyota.jp/pages/contents/carlineup/archive/rav4/2019-04/pdf/rav4_main_s_201904.pdf'], ['トヨタ2019年4月X・4WD個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120927/'], ['トヨタ2019年4月G Z package個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120925/']], related: '/rav4-50-x-gas-ff-vs-4wd-used.html', actionHref: '/parking-clearance.html', actionLabel: '車庫と後部ドアの余白を調べる',
   },
   {
     slug: 'prius-50-2015-s-vs-a-safety', car: 'prius',
