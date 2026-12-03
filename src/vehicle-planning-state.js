@@ -20,7 +20,12 @@ export function cleanPlanningState(source) {
     const value = source[key]
     if (!suppliedNumber(value)) continue
     const number = Number(value)
-    if (Number.isFinite(number) && number >= min && number <= max) state[key] = number
+    // Restored session values must satisfy the same step as the visible
+    // number controls. A fractional width, km or budget otherwise renders in
+    // the form but blocks its native submit until the visitor edits it.
+    const validStep = key === 'yenPerLitre' ? Math.abs(number * 10 - Math.round(number * 10)) < 1e-6
+      : Number.isSafeInteger(number)
+    if (Number.isFinite(number) && number >= min && number <= max && validStep) state[key] = number
   }
   const prices = source.purchaseByGrade
   if (prices && typeof prices === 'object' && !Array.isArray(prices)) {
