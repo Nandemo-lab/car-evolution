@@ -42,6 +42,10 @@ jobs:
         env:
           MOBILE_QA_PATHS: /legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget.html,/legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget.html
         run: node scripts/mobile-visual-gate.mjs
+      - name: Check phase L Legacy purchase guides on three phone widths
+        env:
+          MOBILE_QA_PATHS: /legacy-2001-tsr-na-vs-gt-turbo-at-used-budget.html,/legacy-2001-brighton-vs-250s-fuel-type-used-budget.html
+        run: node scripts/mobile-visual-gate.mjs
       - uses: actions/upload-artifact@v5
         if: always()
         with:
