@@ -117,7 +117,7 @@ if (loanForm) {
   }
   syncLoanMode()
   loanForm.addEventListener('input', event => {
-    offerLoanLink.loanEdited(event.target.name)
+    if (offerLoanLink.loanEdited(event.target.name)) loanForm.elements.principalMan.value = ''
     terms.textContent = ''
     syncLoanMode()
   })

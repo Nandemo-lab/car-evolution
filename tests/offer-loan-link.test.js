@@ -16,9 +16,17 @@ test('an independently entered principal or purchase total is not erased by a la
   for (const name of ['principalMan', 'purchaseMan', 'downMan']) {
     const link = createOfferLoanLink()
     link.transferred()
-    link.loanEdited(name)
+    assert.equal(link.loanEdited(name), name !== 'principalMan', name)
     assert.equal(link.offerEdited(), false, name)
     link.transferred()
     assert.equal(link.offerEdited(), true, 'a fresh transfer restores the quote dependency')
   }
+})
+
+test('switching from transferred principal to purchase price clears the disabled draft before price can be emptied', () => {
+  const link = createOfferLoanLink()
+  link.transferred()
+  assert.equal(link.loanEdited('purchaseMan'), true, 'the old principal must be cleared before switching modes')
+  assert.equal(link.loanEdited('purchaseMan'), false, 'clearing the entered price cannot reactivate the transferred amount')
+  assert.equal(link.offerEdited(), false, 'the independent purchase amount no longer depends on the old quote')
 })

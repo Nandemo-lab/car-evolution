@@ -6,7 +6,14 @@ export function createOfferLoanLink() {
   return {
     transferred() { linked = true },
     loanEdited(name) {
-      if (['principalMan', 'purchaseMan', 'downMan'].includes(name)) linked = false
+      if (name === 'principalMan') { linked = false; return false }
+      if (['purchaseMan', 'downMan'].includes(name) && linked) {
+        // Switching to the purchase-price mode disables the old principal
+        // field. Remove it now so clearing the price cannot revive it later.
+        linked = false
+        return true
+      }
+      return false
     },
     offerEdited() {
       const wasLinked = linked
