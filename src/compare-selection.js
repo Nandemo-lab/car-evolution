@@ -56,6 +56,46 @@ import { phase20MazdaCx5KeLaunchSpecs } from './phase20-mazda-cx5-ke-launch-spec
 import { phase21Rav4LegacySpecs } from './phase21-rav4-legacy-specs.js'
 import { phase21MoveLegacySpecs } from './phase21-move-legacy-specs.js'
 import { phase21RooxHeritageSpecs } from './phase21-roox-heritage-specs.js'
+import { phase23MoveLaunchGrades } from './phase23-move-launch-grades.js'
+import { phase24TantoHeritageSpecs } from './phase24-tanto-heritage-specs.js'
+import { phase25Pajero1999Specs } from './phase25-pajero-1999-specs.js'
+import { phase25Move2006Specs } from './phase25-move-2006-specs.js'
+import { phase26MoveHeritageSpecs } from './phase26-move-heritage-specs.js'
+import { phase27PajeroFinalEditionSpecs } from './phase27-pajero-final-edition-specs.js'
+import { phase29DaihatsuContrastSpecs } from './phase29-daihatsu-contrast-specs.js'
+import { phase29Rav4GradeContrastSpecs } from './phase29-rav4-grade-contrast-specs.js'
+import { phase30HondaMazdaContrastSpecs } from './phase30-honda-mazda-contrast-specs.js'
+import { phase30NissanRooxEquipmentSpecs } from './phase30-nissan-roox-equipment-specs.js'
+import { phase34VerifiedContrastSpecs } from './phase34-verified-contrast-specs.js'
+import { phase35NissanRoox2025Specs } from './phase35-nissan-roox-2025-specs.js'
+import { phase36SubaruForesterHeritageSpecs } from './phase36-subaru-forester-heritage-specs.js'
+import { phase37NissanRoox2020Specs } from './phase37-nissan-roox-2020-specs.js'
+import { phase38NissanRoox2023Specs } from './phase38-nissan-roox-2023-specs.js'
+import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
+import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
+import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
+import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
+import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
+import { phase42HondaNboxJoySpecs } from './phase42-honda-nbox-joy-specs.js'
+import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
+import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
+import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
+import { phase46MazdaCx52019Specs } from './phase46-mazda-cx5-2019-specs.js'
+import { phase47HondaCrv20182020Specs } from './phase47-honda-crv-2018-2020-specs.js'
+import { phase48ToyotaVellfireHybridSpecs } from './phase48-toyota-vellfire-hybrid-specs.js'
+import { phase49Toyota2020MinivanHybridSpecs } from './phase49-toyota-2020-minivan-hybrid-specs.js'
+import { phase50ToyotaAlphard2018HybridSpecs } from './phase50-toyota-alphard-2018-hybrid-specs.js'
+import { phase51ToyotaHarrierHybridSpecs } from './phase51-toyota-harrier-hybrid-specs.js'
+import { phase52ToyotaHarrier2017Specs } from './phase52-toyota-harrier-2017-specs.js'
+import { phase53ToyotaPrius20182020Specs } from './phase53-toyota-prius-2018-2020-specs.js'
+import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-minivan-hybrid-specs.js'
+import { phase55Toyota2011MinivanGasSpecs } from './phase55-toyota-2011-minivan-gas-specs.js'
+import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-minivan-gas-4wd-specs.js'
+import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
+import { phase58ToyotaRav42008StyleSpecs } from './phase58-toyota-rav4-2008-style-specs.js'
+import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
+import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
+import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
 
@@ -94,7 +134,7 @@ export const exactSpecs = {
   'voxy:0': { grade: '2003年8月 X ガソリン 2WD・8人乗り', code: 'TA-AZR60G', length: 4560, width: 1695, height: 1850, wheelbase: 2825, turningRadius: 5.5, seats: 8, powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/200308/10011832/' },
   'alphard:0': { grade: '2005年4月 アルファードG AX Lエディション ガソリン 2WD・8人乗り', code: 'DBA-ANH10W', length: 4840, width: 1805, height: 1935, wheelbase: 2900, turningRadius: 5.6, seats: 8, powertrain: '2.4L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200504/10027294/' },
   'harrier:0': { grade: '2000年11月 ハリアー3.0 エアロツアラー ガソリン 2WD・5人乗り', code: 'TA-MCU10W', length: 4575, width: 1815, height: 1650, wheelbase: 2615, turningRadius: 5.7, seats: 5, powertrain: '3.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200011/1008766/' },
-  'harrier:1': { grade: '2003年2月 300G ガソリン 4WD・5人乗り', code: 'UA-MCU35W', length: 4730, width: 1845, height: 1680, wheelbase: 2715, turningRadius: 5.7, seats: 5, powertrain: '3.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200302/10003011/' },
+  'harrier:1': { grade: '2003年2月 300G ガソリン 4WD・5人乗り', code: 'UA-MCU35W', length: 4730, width: 1845, height: 1680, wheelbase: 2715, turningRadius: 5.7, seats: 5, weight: 1760, drive: '4WD', powertrain: '1MZ-FE 2.994L プレミアムガソリン・5 Super ECT 5AT', fuelEconomy: { cycle: '10・15', kmPerL: 9.4 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/200302/10003011/' },
   'prius:0': { grade: '1997年12月 プリウス ハイブリッド 2WD・5人乗り', code: 'HK-NHW10', length: 4275, width: 1695, height: 1490, wheelbase: 2550, turningRadius: 4.7, seats: 5, powertrain: '1.5L ハイブリッド', fuelEconomy: { cycle: '10・15', kmPerL: 28.0 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/199712/1003891/' },
   'prius:1': { grade: '2003年9月 G ハイブリッド 2WD・5人乗り', code: 'ZA-NHW20', length: 4445, width: 1725, height: 1490, wheelbase: 2700, turningRadius: 5.1, seats: 5, powertrain: '1.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/200309/10012143/' },
   'yaris:0': { grade: '1999年1月 ヴィッツ U ガソリン 2WD・5人乗り', code: 'GF-SCP10', length: 3610, width: 1660, height: 1500, wheelbase: 2370, turningRadius: 4.3, seats: 5, powertrain: '1.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VITZ/199901/1003963/' },
@@ -492,6 +532,46 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase21Rav4LegacySpecs[key] ?? []),
     ...(phase21MoveLegacySpecs[key] ?? []),
     ...(phase21RooxHeritageSpecs[key] ?? []),
+    ...(phase23MoveLaunchGrades[key] ?? []),
+    ...(phase24TantoHeritageSpecs[key] ?? []),
+    ...(phase25Pajero1999Specs[key] ?? []),
+    ...(phase25Move2006Specs[key] ?? []),
+    ...(phase26MoveHeritageSpecs[key] ?? []),
+    ...(phase27PajeroFinalEditionSpecs[key] ?? []),
+    ...(phase29DaihatsuContrastSpecs[key] ?? []),
+    ...(phase29Rav4GradeContrastSpecs[key] ?? []),
+    ...(phase30HondaMazdaContrastSpecs[key] ?? []),
+    ...(phase30NissanRooxEquipmentSpecs[key] ?? []),
+    ...(phase34VerifiedContrastSpecs[key] ?? []),
+    ...(phase35NissanRoox2025Specs[key] ?? []),
+    ...(phase36SubaruForesterHeritageSpecs[key] ?? []),
+    ...(phase37NissanRoox2020Specs[key] ?? []),
+    ...(phase38NissanRoox2023Specs[key] ?? []),
+    ...(phase38SubaruForesterSjSpecs[key] ?? []),
+    ...(phase62ToyotaNoahXlSpecs[key] ?? []),
+    ...(phase41MazdaCx5Specs[key] ?? []),
+    ...(phase41SubaruForesterSpecs[key] ?? []),
+    ...(phase42ToyotaRav42004Specs[key] ?? []),
+    ...(phase42HondaNboxJoySpecs[key] ?? []),
+    ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
+    ...(phase44Honda20122010Specs[key] ?? []),
+    ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
+    ...(phase46MazdaCx52019Specs[key] ?? []),
+    ...(phase47HondaCrv20182020Specs[key] ?? []),
+    ...(phase48ToyotaVellfireHybridSpecs[key] ?? []),
+    ...(phase49Toyota2020MinivanHybridSpecs[key] ?? []),
+    ...(phase50ToyotaAlphard2018HybridSpecs[key] ?? []),
+    ...(phase51ToyotaHarrierHybridSpecs[key] ?? []),
+    ...(phase52ToyotaHarrier2017Specs[key] ?? []),
+    ...(phase53ToyotaPrius20182020Specs[key] ?? []),
+    ...(phase54Toyota2011MinivanHybridSpecs[key] ?? []),
+    ...(phase55Toyota2011MinivanGasSpecs[key] ?? []),
+    ...(phase56Toyota2011MinivanGas4wdSpecs[key] ?? []),
+    ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
+    ...(phase58ToyotaRav42008StyleSpecs[key] ?? []),
+    ...(phase31NissanDayzRoox2016Specs[key] ?? []),
+    ...(phase32SubaruForester2024Specs[key] ?? []),
+    ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
   ]

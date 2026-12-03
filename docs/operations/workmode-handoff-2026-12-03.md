@@ -1,0 +1,10 @@
+# CarVista 開発再開点（2026-12-03 JST）
+
+- 既存ドラフト PR: #119 `codex/phase23-24-progress-20261202`。引き継ぎ時に GitHub 上で確認した head は `223967d76a9def3836dbbadb0634fb39deb47af3`。このブランチは別チャットが更新する可能性があるため、作業前に最新 head を再確認する。
+- 分離した今回の候補: #128 は前巡統合 head `71dfe964f7ea2c82590adbd4907053c60f968bb3`。機能 #129、Toyota #130、Nissan #131 を統合した今回のレビュー候補は `codex/workmode-carvista-phase38-integrated-20261203`。最新 PR 番号/SHA は GitHub でこの branch の head を確認する。親は #129 head `ea7015398adfa5cb3b23f752a05a256a045c15d8`、Toyota 最終 `205156049060d77c4720e20d77db8a303dc53b89`、Nissan 最終 `7c451c55a5a378391f4feaef7ad7fd11ced2f413`。前巡 #128 や固定候補 `c81046c2b1ef7aa30143bbf94f0a4aa7b8acfde8` を変更しない。継続 base に対するレビュー差分には #119 以降の既存成果も含む。本番公開には OWNER の承認が必要。
+- 開始時の GitHub #119 head `223967d76a9def3836dbbadb0634fb39deb47af3` は847 URL・公式仕様1,804件。前巡 #128 は851 URL・1,808件・138/140世代。今回の統合候補は854 URL・1,810件・138/140世代。#128からの実増分は新規3 URL/公式仕様2件、ローン機能1件、既存車種3ページの導線改善。PR #119 本文の838 URL/1,736件は古い固定候補に対応し、現在 head の値ではない。
+- 今回の実装: 途中売却月のローン残債・既払利息表示、2010年ノア X LセレクションのFF/4WD仕様2件、RAV4 L 3/5ドアと車庫幅、2013年ルークス E/ハイウェイスターターボの回転・燃料判断を追加。Toyota と Nissan の共有ガイド登録の競合は両方保持して解消した。画像、採用済み TOP、広告は変更していない。
+- 検査: 前巡 #128 head の TOP/モバイル CI は成功。今回の検査対象コード Tree は `d6f59f06b390770c2c596949d93c09016904d97b`、Cloudflare build・全品質ゲート・584テスト、サイトマップ854 URL/公式仕様1,810件/孤立0/エラー0。最終コミットにこの文書のみを加えた後、PR最新 head の Tree は `git rev-parse HEAD^{tree}` と GitHub commit の tree を照合する。TOP/モバイル CI はその最終 head で確認する。`npm test` 単独は dist が存在しない新規 clone では dist 前提のテストが失敗するため、ビルドを先に実行する。
+- 次の実装: PR #119 と本ドラフトの head を確認し、競合しない差分のみ順に統合。未確認の公式資料を数値に転記しない。画像は別工程で承認・照合する。新 URL を本番公開した場合にのみサイトマップ送信と正規のインデックス登録申請を同じ公開タスクで実施する。
+- 保全: 既存 357 画像・新規 7 車種画像・VOXY メイン画像、SERENA C26 HOLD、不一致画像の公開参照禁止、制作カード 18 車種 42 画像、採用済み TOP と 390/1440px CI、広告設定、カーネクスト既存 6 箇所、ガリバー正式コード取得まで無効、追加課金・DNS 変更・未承認公開・AdSense 再申請なし。秘密情報を記録しない。
+- 再開コマンド: `git fetch origin codex/phase23-24-progress-20261202 codex/workmode-carvista-phase38-integrated-20261203` で heads を比較し、`node scripts/check-report-increment.mjs <開始SHA40桁> <報告SHA40桁> --positive` で実増分を確認する。公開候補の Tree と GitHub Tree を照合する。
