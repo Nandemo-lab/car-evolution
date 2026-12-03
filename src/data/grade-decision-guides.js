@@ -17,7 +17,11 @@ import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
 import { phase61NoahGSiWidthGuide } from './phase61-noah-g-si-width-guide.js'
 import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.js'
 import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
+import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
+import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
+import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
+import { phase64FreedSeatDriveGuides } from './phase64-freed-seat-drive-guides.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -36,7 +40,11 @@ export const gradeDecisionGuides = [
   phase61NoahGSiWidthGuide,
   phase62NoahXlEquipmentGuide,
   phase63Rav4lShortWideGuide,
+  phase64NoahGsHeightGuide,
+  phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
+  phase64ElgrandE52XgHighwayGuide,
+  ...phase64FreedSeatDriveGuides,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -169,6 +177,7 @@ export const gradeDecisionGuides = [
     fieldCheck: '2014年改良で三列目を前へ240mm動かすと後部の荷室長を増やせますが、乗員の膝元も同時に最大にはなりません。250XGは新しい前面意匠の対象外なので、旧顔の2014年登録車を2010年車と決めつけず車台番号・グレードを照会。7人か8人の定員を車検証で確定し、三列目を使う日の実際の荷物と乗員でスライド位置を固定して試します。',
     decision: '前期の車両価格と後期の3列目荷室機能を同じ年式・走行距離・グレードで比べます。2014年の顔を優先するなら250XG例外に注意。2026年E53との比較記事は世代が変わる別判断です。',
     sources: [['日産2010年新型エルグランド発売', 'https://global.nissannews.com/ja-JP/releases/100804-01-j'], ['日産2014年E52ビッグマイナーチェンジ・250XG例外と3列目', 'https://global.nissannews.com/ja-JP/releases/140115-01-j']],
+    nextGuide: { href: '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html', label: '2010年型XGとHighway STARの高さ・小回り・燃料を照合', reason: '2010年型を選ぶ場合は、250XGとHighway STARの標準全高、最小回転半径、定員と燃料指定を公式個別諸元で確認します。' },
     related: '/elgrand-e53-alphard40-2026-minivan-choice.html', actionHref: '/choose-two-vehicles.html?leftCar=elgrand', actionLabel: 'E52の条件を車種比較で確認する',
   },
   {

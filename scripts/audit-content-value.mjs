@@ -36,10 +36,14 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/freed-gt-2024-air-ex-six-seven-seat-price.html',
+  '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
   '/noah-70-2010-si-seven-eight-4wd-parking.html',
   '/noah-70-2010-g-vs-si-4wd-garage-width.html',
   '/noah-70-2010-x-l-selection-hid-4wd-used.html',
   '/rav4l-2004-three-five-door-wide-parking.html',
+  '/noah-70-2010-si-gs-edge-height-tires.html',
+  '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
   '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
@@ -72,6 +76,7 @@ const officialPhotoFallbackGuides = new Set([
   '/move-la150-2021-x-turbo-vs-custom-rs-turning-used.html',
   '/delica-d5-2025-vs-2026-width-side-step-parking.html',
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
+  '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
   '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
   '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',
