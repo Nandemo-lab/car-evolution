@@ -23,4 +23,5 @@ export const phase75VellfireXEngineFuelGuide = {
     ['トヨタ：2008年5月3.5X 4WD 8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047839/'],
   ],
   related: '/vellfire-20-2008-24x-vs-24z-eight-garage.html', actionHref: '/choose-two-vehicles.html?left=vellfire%3A0', actionLabel: '20系ヴェルファイアの仕様を比較する',
+  nextGuide: { reason: '3.5LのZとVは同じ燃料でも車幅・回転半径と運転席装備が違います。', href: '/vellfire-20-2008-35z-vs-35v-ff-eight.html', label: '3.5Zと3.5VのFF・8人を比較する' },
 }
