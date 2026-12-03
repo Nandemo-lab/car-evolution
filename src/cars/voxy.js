@@ -205,16 +205,15 @@ export default {
     items: [
       { title: '60／70系', text: 'AZR60系は一体型大灯体、ZRR70系は上下に分かれて見える顔が手掛かりです。' },
       { title: '80系', text: '縦方向に存在感のある顔。2017年7月前後はZS同士で比較。中古車では型式・定員を資料で確認し、2列目、左右ドア、電源、修復歴と保証を実車で比べます。' },
-      { title: '90系', text: '上下に分かれたランプとワイドな開口が手掛かり。制作画像の灯体内部は実車の装備を示さないため、候補車の装備表と車検証で確認します。' },
-      { title: '90系の7人・8人乗り', text: '2022年発売時のトヨタ仕様表ではS-Zはガソリン・ハイブリッドとも7人、S-Gはガソリンの2WD／4WDで7人・8人、ハイブリッドの2WDで7人・8人、E-Fourで7人の設定です。グレード名だけで定員を決めず、年次別仕様表と車検証で確定。家族全員が座る状態で2列目の通路、3列目と荷室を試してください。' },
+      { title: '90系', text: '上下に分かれたランプとワイドな開口が手掛かり。制作画像の灯体内部は実車の装備を示さないため、候補車の装備表と車検証で確認します。2022年発売時の定員はS-Zが7人、S-Gはガソリン2WD／4WDとハイブリッド2WDに7人・8人、ハイブリッドE-Fourに7人を設定。現車の型式・定員と後席通路を確認します。' },
     ],
     links: [
       { href: '/voxy-80-zenki-kouki.html', label: '80系の前期・後期を見る' },
       { href: '/voxy-80-used-check.html', label: '80系中古車の確認順へ' },
-      { href: '/voxy-90-grade-seats-check.html', label: '90系の座席・グレードを照合' },
     ],
   },
   guides: [
+    { href: '/voxy-90-grade-seats-check.html', label: '90系の7人・8人乗りを選ぶ', description: '2022年S-Z／S-Gの定員と動力・駆動の条件を照合し、後席と荷室を現車で確認。' },
     { href: '/voxy-90-sg-vs-sz-grade.html', label: '90系S-GとS-Zの装備条件', description: 'オットマン、ステップ、バックドアを発売時オプション条件で確認。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy-90-gas-vs-hybrid-choice.html', label: '90系 S-Zのガソリンとハイブリッド', description: '2022年S-Z・2WD・7人で型式、車重、見積条件を揃える。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy80-serena-c27-family-compare.html', label: 'ヴォクシー80系とセレナC27を家族で比較', description: '後席の動線、ガソリンとハイブリッド／e-POWER、支払総額を同条件で比べる。' },
