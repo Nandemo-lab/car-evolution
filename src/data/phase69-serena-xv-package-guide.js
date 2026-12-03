@@ -23,4 +23,9 @@ export const phase69SerenaXvPackageGuide = {
     ['日産：2022年発表時C28主要諸元表・XとXVの別列', 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3'],
   ],
   related: '/serena-c28-epower-x-2023-vs-2026-fuel-equipment.html', actionHref: '/choose-two-vehicles.html?left=serena%3A5', actionLabel: 'C28の公式仕様を比較する',
+  nextGuide: {
+    href: '/choose-two-vehicles.html?left=serena%3A5&leftGrade=nissan-202602-serena-c28-x-gas-awd-eight&right=serena%3A5&rightGrade=nissan-202602-serena-c28-xv-gas-4wd',
+    label: '2026年ガソリン4WDのXとXVパッケージを比較画面で開く',
+    reason: '8人・4WD・同じNC28のXは1780kg、X XVパッケージは1790kgで、公表WLTCはいずれも11.6km/L。型式と燃費が同じでも装備と車両価格は同じではないため、必要な後席装備と用品を正式な注文書で揃えます。',
+  },
 }
