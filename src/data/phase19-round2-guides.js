@@ -20,6 +20,16 @@ export const phase19Round2Guides = [
     checkSteps: ['2016年のパワースライドと2020年改良のウェルカム機能を分ける。', '左右のドア、鍵、USBと後席乗降を現車で試す。', '電動ドアの補修保証と支払総額を比べる。'],
     sources: [['トヨタ2016年ルーミー発売・乗降装備','https://global.toyota/jp/newsroom/toyota/21819934.html'], ['トヨタ2020年ルーミー改良・ウェルカムドアとUSB','https://global.toyota/jp/newsroom/toyota/33670235.html']],
     related: '/roomy-2016-vs-2020-face.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '電動ドアと保証を確認',
+    decisionTable: {
+      title: '同じ「電動スライド」でも使い方を分ける',
+      columns: ['送迎で使う機能', '2016年発売期', '2020年9月改良期'],
+      rows: [
+        ['ドアの電動開閉', '当時のタイプ・オプション設定を照合', '改良後の年次別装備を照合'],
+        ['ウェルカムパワースライド', '2020年の名称だけで装着済みとしない', '予約開閉の操作を販売車の鍵で試す'],
+        ['USB端子', '購入個体の装着と位置を確認', '発表時の標準化対象、現車で位置を確認'],
+      ],
+      body: '子どもを抱える送迎地点で左右どちらのドアを使えるか実車で試し、修理保証と支払総額を分けて比較してください。初度登録2020年の個体は改良前の可能性もあります。',
+    },
   },
   {
     slug: 'roox-b4-2020-vs-2023-comfort-pack-rear', car: 'roox',
