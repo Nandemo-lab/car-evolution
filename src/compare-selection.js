@@ -82,6 +82,7 @@ import { phase70ToyotaHarrierV62000Specs } from './phase70-toyota-harrier-v6-200
 import { phase71ToyotaVitzRs2000Specs } from './phase71-toyota-vitz-rs-2000-specs.js'
 import { phase72ToyotaVellfire2008XSpecs } from './phase72-toyota-vellfire-2008-x-specs.js'
 import { phase73ToyotaVellfire2008LiftSpecs } from './phase73-toyota-vellfire-2008-lift-specs.js'
+import { phase74ToyotaVellfire2008VSpecs } from './phase74-toyota-vellfire-2008-v-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -567,6 +568,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase71ToyotaVitzRs2000Specs[key] ?? []),
     ...(phase72ToyotaVellfire2008XSpecs[key] ?? []),
     ...(phase73ToyotaVellfire2008LiftSpecs[key] ?? []),
+    ...(phase74ToyotaVellfire2008VSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
