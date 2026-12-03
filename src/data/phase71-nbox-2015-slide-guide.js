@@ -1,0 +1,28 @@
+export const phase71Nbox2015SlideGuide = {
+  slug: 'nbox-jf1-2015-turbo-slide-rear-seat-used', car: 'n-box',
+  nextGuide: { href: '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html', label: '2015年自然吸気G・Lの後席スライド', reason: '後席を動かしたい家族は自然吸気G・Lの標準車とCustomも候補です。ターボLの重量差を移さず同じ年次と駆動で照合します。' },
+  title: '2015年N-BOXターボの後席スライド｜Customと4WDの車重条件',
+  intro: '初代N-BOXの2015年2月改良型で、G・ターボLとCustom G・ターボLの後席スライド装着車を区別します。2015年11月以降の改良車や2017年2代目JF3系へ車重を転用しません。',
+  answer: 'Hondaの当時の諸元表は後席スライド装着車の車重を山括弧で記載。標準N-BOXのターボLはFFが960→970kg、4WDが1010→1020kg、CustomターボLはFFが980→1000kg、4WDが1030→1050kgです。外寸と4人定員、各グレードのJC08値は同じ表の条件ですが、後席の可動と荷室・足元の使い分けは現車で確かめます。',
+  imageOmittedReason: '2015年型の後席スライド装着・非装着のシート機構とCustom外観を一枚で照合した制作画像はありません。Honda公式装備表と現車の操作を確認してください。',
+  facts: [
+    ['対象', '2015年2月一部改良の初代N-BOX／Custom。ターボL FFはDBA-JF1、4WDはDBA-JF2で両タイプとも4人定員'],
+    ['標準ターボL', '後席スライド非装着FF 960kg／4WD 1010kg。装着すると970／1020kgで各10kg増'],
+    ['CustomターボL', '後席スライド非装着FF 980kg／4WD 1030kg。装着すると1000／1050kgで各20kg増'],
+    ['座席機構', '2015年改良でチップアップ＆ダイブダウン機構付スライドリアシートをメーカーオプション設定。5:5分割、4段リクライニング'],
+    ['駐車', 'FF全高1780mm、4WD1800mm、全長3395mm・全幅1475mm。後席オプションで全高が下がるわけではない'],
+    ['燃費・取り回し', '標準ターボLのJC08はFF23.8／4WD21.4、CustomターボLは22.0／20.8km/L。最小回転半径は標準FF4.5m、その他4.7m'],
+  ],
+  inspection: '広告の「ターボL」やJF1/JF2だけで後席スライド装着とは判断しません。車検証の年式・型式、正式グレード、オプション票を確認し、左右後席の前後スライド、チップアップ、ダイブダウンと4段リクライニングを実車で操作します。シートレールや固定部の汚れ・がた、シートバックテーブル、左右スライドドアの作動も確認してください。',
+  fieldCheck: 'チャイルドシートを装着した状態で後席を動かせるか、ベビーカーや荷物を積む際に残る足元と荷室を家族で試します。駐車設備が1800mm制限なら4WDの公表全高は制限値と同じため、余白と用品を含む実車計測で判断。中古のタイヤや保証も候補ごとに照会します。',
+  decision: '後席を動かす用途が明確なら、同年・同グレード・同駆動の装着車と非装着車で整備、保証、支払総額を比較します。装着車重をCustom以外の車両に一律で10kg足さず、Customには20kgの個別欄を使います。JC08公表値は実燃費や後年のWLTC値と直接差し引きません。',
+  checkSteps: ['2015年2月改良型とターボL／CustomターボL、FF／4WDを固定する。', 'オプション票と実車で左右後席の前後移動・格納・ドアを試す。', '同グレード同駆動の整備と保証、支払総額を並べる。'],
+  sources: [
+    ['Honda 2015年N-BOX改良・後席スライドの追加', 'https://global.honda/jp/news/2015/4150205-n-box.html'],
+    ['Honda 2015年10月終了型・スライド装着別重量諸元', 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1'],
+    ['Honda 2015年終了型・後席オプション装備表', 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/equipment/list/'],
+  ],
+  related: '/nbox-jf1-2015-modulox-vs-regular-parking-height.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201510-nbox-turbo-l-awd-four&right=n-box%3A0&rightGrade=honda-201502-nbox-turbo-l-4wd-slide-phase71',
+  actionLabel: 'ターボL 4WDの後席装備を比較する',
+}

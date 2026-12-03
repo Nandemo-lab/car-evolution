@@ -7,6 +7,42 @@ import { vehicleCostGuides } from './data/vehicle-cost-guides.js'
 import { seatDriveDecisions } from './data/seat-drive-decisions.js'
 import { visualChangeGuides } from './data/visual-change-guides.js'
 
+// These eight new purchase questions need a direct route from their model.
+// A link is added only for the exact car page; related brands are not merged.
+const phase29Featured = [
+  ['n-one', 'n-one-jg3-2025-original-craft-style-cost', '2025年N-ONE CRAFT STYLEの11万3300円差', '共通センサーと専用外装を分けて同一駆動で見積もる。'],
+  ['vezel', 'vezel-rv-2026-z-vs-play-color-equipment', '2026年ヴェゼルZとPLaYの外装・価格', '共通外装とPLaYの18インチ・色を分ける。'],
+  ['levorg', 'levorg-vn-2026-hardware-upgrade-cost', 'VNレヴォーグ後付け足回りと静粛性', '現行施工価格と中古車の適合を確認する。'],
+  ['roomy', 'roomy-thor-2024-vs-2026-smart-assist-cyclist', '2026年トールの交差点安全装備', '姉妹車と装備を混同せず改良前後を照合。'],
+  ['yaris', 'yaris-210-2026-parking-brake-hold-used', '2026年ヤリスの停車保持と中古車', 'ハイブリッド標準の対象を年次別に確認。'],
+  ['elgrand', 'elgrand-e53-2026-x-vs-g-e4orce-family', '新型エルグランドXとGの運転支援', '同じ4WDで本体差とオプションを見積もる。'],
+  ['e-sky', 'e-sky-2026-charge-home-apartment', 'e SKYを自宅充電なしで選ぶ', 'AとGの急速充電差、別売ケーブルと設置を確認。'],
+  ['super-one', 'super-one-2026-6kw-charge-daily', 'Super-ONEの自宅充電時間', '16Aと30A、追加充電器と工事を分ける。'],
+]
+
+const phase32Featured = [
+  ['e-sky', 'e-sky-super-one-2026-ev-parking-charge-choice', 'e SKYとSuper-ONEの車庫・充電', '軽EVと小型EVの幅100mm差と購入費を確認。'],
+  ['super-one', 'e-sky-super-one-2026-ev-parking-charge-choice', 'e SKYとSuper-ONEの車庫・充電', '軽EVと小型EVの幅100mm差と購入費を確認。'],
+  ['e-sky', 'e-sky-2026-g-vs-x-acc-power-outlet', 'e SKY GとXのACC・給電', '急速充電は共通、車内1500WとACCの差を判断。'],
+  ['super-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '車庫の高さと充電・給油の成立条件を確認。'],
+  ['n-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '軽と小型EVの駐車・総額を確認。'],
+]
+
+const phase31Featured = [
+  ['cr-v', 'crv-rs-2026-ff-vs-4wd-winter-fuel', '2026年CR-V RSのFFと4WD', '冬の装備、燃料費と本体差を同条件で判断。'],
+]
+
+const phase30Featured = [
+  ['n-box', 'nbox-jf5-2026-fashion-vs-standard-white-roof', 'N-BOXファッションスタイルの白い屋根', '同じ駆動の標準車と9万9000円差、共通装備を区別。'],
+  ['elgrand', 'elgrand-e53-2026-autech-line-x-g-spec', '新型エルグランド AUTECH LINEのXとG-spec', '専用加飾とベース車装備を分ける。'],
+  ['elgrand', 'elgrand-e53-2026-vip-vs-g-rear-seat', '新型エルグランドVIPとGの後席', '標準BOSEと後席画面の費用を検討。'],
+  ['elgrand', 'elgrand-e53-2026-step-type-vs-standard-boarding', '新型エルグランドのロングステップ', '前後ドア連動の乗降と車庫の余白を確認。'],
+  ['cr-v', 'crv-rs-2026-black-edition-sensing360', 'CR-V RS BLACK EDITIONのSENSING 360', '同じ4WDで交差点・車線変更支援を比較。'],
+  ['noah', 'noah-90-2026-welcab-type1-type2-seating', 'ノアの車いす仕様タイプⅠとⅡ', '2列目・3列目の乗車位置と家族の席を確認。'],
+  ['sienta', 'sienta-10-2026-welcab-type1-type2-child', 'シエンタ車いす仕様と子どもの介助', '2列目と1.5列目の位置を分ける。'],
+  ['vezel', 'vezel-rv-2025-rs-ff-4wd-1550-parking', 'ヴェゼルRSの全高1545mmと駐車場', 'FFと4WDの本体差、実際の入庫条件を確認。'],
+]
+
 // The early-generation stories and this grade tranche have no other natural
 // entry point from the model catalogue. Keep this list explicit: a newly
 // drafted guide should not become public just because it was added to data.
@@ -133,6 +169,18 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...phase32Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
+    ...phase31Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
+    ...phase30Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
+    ...phase29Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
     ...visualChangeGuides.filter(item => item.car === slug).map(item => ({
       href: `/${item.slug}.html`,
       label: item.title,
