@@ -1,6 +1,7 @@
 import { comparableFuelEconomy } from './compare-selection.js'
 import { phase21CostDecisionMatrices } from './data/phase21-cost-decision-matrices.js'
 import { phase22BuyerDecisionMatrices } from './data/phase22-buyer-decision-matrices.js'
+import { familyPurchaseFollowup } from './data/family-purchase-followup.js'
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 const specKey = ([slug, generation, id]) => `${slug}:${generation}:${id}`
@@ -31,6 +32,8 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
   if (rows.some(([, a, b]) => [a, b].some(value => /(?:undefined|null)/.test(String(value))))) throw new Error(`${guide.slug}: official fields missing`)
   const matrix = phase21CostDecisionMatrices[guide.slug] || phase22BuyerDecisionMatrices[guide.slug]
   const decisionMatrix = matrix ? `<section data-phase21-cost-matrix="${esc(guide.slug)}"><h2>${esc(matrix.heading)}</h2><div class="table-scroll"><table><thead><tr><th scope="col">案</th><th scope="col">この仮定での計算</th><th scope="col">実際に確認する書類</th></tr></thead><tbody>${matrix.rows.map(([option, calculation, evidence]) => `<tr><th scope="row">${esc(option)}</th><td>${esc(calculation)}</td><td>${esc(evidence)}</td></tr>`).join('')}</tbody></table></div><p>表の金額・期間は購入判断の仮定でありメーカー公表値ではありません。上の公式諸元は対象仕様の識別に使い、査定・保証・保険・借入の実額は契約書で置き換えてください。</p></section>\n` : ''
+  const followup = familyPurchaseFollowup[guide.slug]
+  const familySection = followup ? `<section data-family-followup="${esc(guide.slug)}"><h2>${esc(followup.heading)}</h2><p>${esc(followup.body)}</p><p><a href="${esc(followup.href)}">${esc(followup.label)}</a></p></section>\n` : ''
   const periodsText = guide.includeSevenYear === true ? '3・5・7・10年' : '3・5・10年'
   const loanMonthsText = guide.includeSevenYear === true ? '36・60・84・120か月' : '36・60・120か月'
   return `<!doctype html>
@@ -47,6 +50,6 @@ ${rows.map(([label, a, b]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(a
 <section><h2>見積りを自分の条件へ置き換える例</h2><p>${esc(guide.worked)}</p><p>ここで示す購入額、税・保険、金利、売却額はメーカー公表値ではありません。実際の見積書と契約条件に置き換え、候補の装備と現車状態を確認してください。</p></section>
 ${decisionMatrix}<section><h2>同じ仕様を選んで${periodsText}を試算</h2><p>${esc(guide.decision)}</p><div class="guide-actions"><a href="${esc(comparison)}">この2仕様の総費用を比較</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(specKey(guide.left))}">見積差額とローン返済</a><a href="/parking-clearance.html?spec=${encodeURIComponent(specKey(guide.left))}">駐車枠との差</a><a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(specKey(guide.left))}">現車チェック</a></div><p>価格、税金、保険、整備、頭金、固定年利、売却額はメーカー諸元ではありません。利用者の見積値を全候補・各期間に入力します。未入力額は0円と推定せず、計算結果を表示しません。購入総額は借入元金と重複計上しません。ローンは保有期間と同じ${loanMonthsText}、全期間固定金利・元利均等の仮定です。手数料、駐車場代、電気代、将来の実燃費は含みません。</p></section>
 <section><h2>関連する判断と公式資料</h2><p><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a> ／ ${generationLinks}</p><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のメーカー個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のメーカー個別諸元</a></li></ul><p>掲載した方法は購入判断のための編集上の提案です。実際の見積額、契約条件、売却額や運用費を保証しません。</p></section>
-<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${familySection}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
 }
