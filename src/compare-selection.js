@@ -173,6 +173,7 @@ import { phase95HondaNbox2023CustomSlopeSpecs } from './phase95-honda-nbox-2023-
 import { phase96HondaNbox2023ExTurboSpecs } from './phase96-honda-nbox-2023-ex-turbo-specs.js'
 import { phase97HondaNbox2023CustomL4wdSpecs } from './phase97-honda-nbox-2023-custom-l-4wd-specs.js'
 import { phase112HondaNbox2026SlopeSpecs } from './phase112-honda-nbox-2026-slope-specs.js'
+import { phase114HondaStepwgnModuloEhevSpec } from './phase114-honda-stepwgn-modulox-ehev-spec.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -282,7 +283,7 @@ export const additionalExactSpecs = {
     { id: '2018-hybrid-funbase-g-ff', grade: '2018年9月 ハイブリッド FUNBASE G 2WD・5人乗り', code: '6AA-NHP170G', length: 4260, width: 1695, height: 1675, wheelbase: 2750, turningRadius: 5.2, seats: 5, weight: 1380, drive: 'FF', powertrain: '1.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/201809/10117742/' },
   ],
   'sienta:0': [
-    { id: '2003-gas-x-4wd', grade: '2003年9月 X ガソリン 4WD・7人乗り', code: 'UA-NCP85G', length: 4100, width: 1695, height: 1680, wheelbase: 2700, turningRadius: 5.5, seats: 7, weight: 1310, drive: '4WD', powertrain: '1.5L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012629/' },
+    { id: '2003-gas-x-4wd', grade: '2003年9月 X ガソリン 4WD・7人乗り', code: 'UA-NCP85G', length: 4100, width: 1695, height: 1680, wheelbase: 2700, turningRadius: 5.5, seats: 7, weight: 1310, drive: '4WD', powertrain: '1.5L ガソリン', fuelEconomy: { cycle: '10・15', kmPerL: 14 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012629/' },
   ],
   'alphard:3': [
     { id: '2023-hybrid-executive-ff', grade: '2023年6月 ハイブリッド Executive Lounge 2WD・7人乗り', code: '6AA-AAHH40W', length: 4995, width: 1850, height: 1935, wheelbase: 3000, turningRadius: 5.9, seats: 7, weight: 2230, drive: 'FF', powertrain: '2.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/202306/10149469/' },
@@ -535,7 +536,7 @@ export const representativeSpecDetails = {
   'noah:3': { weight: 1600, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 15 } },
   'voxy:1': { weight: 1590, drive: 'FF' },
   'voxy:2': { weight: 1570, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 16 } },
-  'sienta:0': { weight: 1210, drive: 'FF' },
+  'sienta:0': { weight: 1210, drive: 'FF', fuelEconomy: { cycle: '10・15', kmPerL: 19 } },
   'sienta:1': { weight: 1320, drive: 'FF', fuelEconomy: { cycle: 'JC08', kmPerL: 20.2 } },
   'alphard:3': { weight: 2060, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.6 } },
   'vellfire:2': { weight: 2180, drive: 'FF', fuelEconomy: { cycle: 'WLTC', kmPerL: 10.3 } },
@@ -745,6 +746,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase96HondaNbox2023ExTurboSpecs[key] ?? []),
     ...(phase97HondaNbox2023CustomL4wdSpecs[key] ?? []),
     ...(phase112HondaNbox2026SlopeSpecs[key] ?? []),
+    ...(phase114HondaStepwgnModuloEhevSpec[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),

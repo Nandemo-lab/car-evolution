@@ -1,9 +1,9 @@
 # CarVista 開発再開点（2026-12-03 JST）
 
-- 旧開発 PR #119 head `223967d76a9def3836dbbadb0634fb39deb47af3` は当時847 URL/公式仕様1,804件。固定公開候補 `c81046c2b1ef7aa30143bbf94f0a4aa7b8acfde8`、旧 PR は変更しない。GitHub 上の最新 head は再開時に確認する。
-- 前巡統合ドラフト PR #354 head `9a88d7a668e091ffca17771b110feb624680334f` は961 URL/2,109件/比較可能138・140世代、774テスト。今回の統合候補は `codex/workmode-carvista-phase93-integrated-20261203`。Nissan #340→#344→#346→#350→#355 の親順5増分、Toyota #353、Honda #356 を #354 に統合。最終 PR 番号/head は GitHub branch から動的に取得する。継続 base に対する PR 差分には #119 以降の旧成果も含む。
-- 今回の実装: Nissan3記事とHonda6記事の再生成で一次根拠・購入判断が消える不具合を生成元と回帰テストで修正。既存Harrier Zレザーの写真なし仕様に写真ありと示唆する文言も修正。#354 比で新規0 URL→961/公式比較仕様0件→2,109。C26画像HOLDと高さ制限0判定修正を継続する。
-- 検査: 統合コード Tree `3fb9ee87e503ecceb28ee02c1a93299d63e03e89`。`NODE_DISABLE_COMPILE_CACHE=1 NODE_OPTIONS=--max-old-space-size=1024 npm run build:cloudflare` で777/777テスト、サイトマップ961 URL/孤立0、公式仕様2,109件/エラー0、サイト監査失敗0/警告0。Nissan3生成器の対象`--check` とHonda6記事の二度生成回帰を通過し、git差分なし。文書追加後の PR 最新 Tree は `git rev-parse HEAD^{tree}` と GitHub commit の tree を照合。#354と今回候補の最終head CIはGitHubで確認する。
-- 次の作業: PR #119、#354、今回の PR の最新 head と CI を確認し、Honda/Nissan/Toyotaの後続独立増分を競合なく統合する。検索・比較・駐車・購入費の再現可能な機能不具合も監査する。パジェロ初代/二代目は公式比較項目が未確認のため比較可能138/140を維持。本番公開は OWNER 承認後に限定する。
-- 保全: 既存画像・新規車種画像・VOXY メイン画像、SERENA C26 HOLD、不一致画像の公開参照禁止、制作カード、採用済み TOP と 390/1440px CI、既存広告設定とカーネクスト6箇所、ガリバー正式コード取得まで無効。追加課金、DNS変更、未承認公開、新広告、AdSense再申請、画像/TOP変更は禁止。秘密情報を記録しない。
-- 再開: `git fetch origin codex/phase23-24-progress-20261202 codex/workmode-carvista-phase93-integrated-20261203`、`node scripts/check-report-increment.mjs <開始SHA40桁> <報告SHA40桁> --positive` で実増分を監査し、GitHub/ローカル Tree 一致を確認する。ローカル全QAは `NODE_DISABLE_COMPILE_CACHE=1` を標準指定。`/tmp` tmpfsが満杯なら再生成可能な `/tmp/node-compile-cache` のみ整理する。共有20GB領域が満杯なら完了済み作業ツリーの `node_modules`・`.next`・`dist` 等の生成物のみを整理し、ソースを保全する。
+- 旧開発 PR #119 head `223967d76a9def3836dbbadb0634fb39deb47af3` と公開固定候補 `c81046c2b1ef7aa30143bbf94f0a4aa7b8acfde8` は変更しない。GitHub 最新 head を再開時に確認する。
+- 前巡統合ドラフト PR #359 head `9c069c2b0e829ad07da17799a1cc09cae6c959d1`。今回の統合候補 branch `codex/workmode-carvista-phase94-integrated-20261203` は Nissan #360、Toyota #357、Honda #358 の増分を親順に取り込む。最終 PR 番号/head は GitHub branch から動的取得。継続 base との差分には #119 以降の成果も含む。
+- 現規模: 961 URL、メーカー公式比較仕様2,110件、比較可能138/140世代。#359比 URL+0、仕様+1。Honda 2020 STEP WGN e:HEV Modulo Xの設計参考諸元を追加し、Nissan5記事とSientaの再生成で消える既存購入判断を生成元で修正。KICKS記事の生成結果との空行差も解消。
+- 検査: 統合コード Tree `ee5bf81a6df765d37d1e4c6ea8ed3f4c730d347d`。`NODE_DISABLE_COMPILE_CACHE=1 NODE_OPTIONS=--max-old-space-size=1024 npm run build:cloudflare` で780/780テスト、サイトマップ961 URL/孤立0、比較仕様2,110件/エラー0、監査失敗0/警告0。対象別の生成 `--check` 通過。文書追加後のPR最新Treeはローカル/GitHub commitのtreeを動的照合する。
+- 次の作業: 今回のPRと旧統合PRのCIを確認し、検索年フィルタが公式登録1989年車を1990年下限で除外する実不具合を失敗回帰から独立修正。後続 Nissan #363、Toyota #361、Honda #362 などの生成元修正を親順に統合し、再生成一致を確認する。パジェロ初代/二代目は公式比較項目が未確認のため138/140を維持。
+- 保全: 既存画像・VOXY主画像、SERENA C26 HOLD、不一致画像公開参照禁止、採用済みTOPと390/1440px CI、既存広告設定/カーネクスト6箇所、ガリバー正式コード取得まで無効。追加課金、DNS変更、未承認公開、新広告、AdSense再申請、画像/TOP変更は禁止。秘密情報は記録しない。
+- 再開: GitHub最新PR/branchを確認し、GitHub/ローカルTree一致を照合。ローカル全QAは `NODE_DISABLE_COMPILE_CACHE=1` を標準指定。`/tmp`満杯なら再生成可能な`/tmp/node-compile-cache`のみ整理。共有領域が満杯なら完了済み作業ツリーの生成物のみ整理し、ソースを保全する。
