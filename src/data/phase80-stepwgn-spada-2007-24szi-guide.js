@@ -1,0 +1,27 @@
+export const phase80StepwgnSpada2007Guide = {
+  slug: 'stepwgn-rg-2007-spada-24sz-vs-24szi-cmbs-cvt', car: 'stepwgn',
+  title: '2007年RG系スパーダ24SZと24SZi｜追突軽減・変速機を現車で選ぶ',
+  intro: '2007年11月改良で追加されたRG系スパーダの2.4L車。24SZと24SZiを同じ駆動で比較し、同じスパーダ外観の2.0L S/SZiや2011年RK系とは区別します。',
+  answer: 'Honda公式諸元では24SZはFF1590kg／4WD1650kg、24SZiはFF1600kg／4WD1660kg。FFはK24A 2.4L・パドルシフト付きCVT、4WDは5ATで、10・15モードは順に12.2／11.2km/Lです。24SZiの公式装備表はACCと追突軽減ブレーキ〈CMBS〉を標準とします。発売時本体差535,500円をそのまま中古価値へ移さず、機能作動と整備条件を確認します。',
+  imageOmittedReason: '2007年改良型RG系スパーダ24SZ/24SZiのグレード差を厳密に示せる制作画像がないため掲載しません。別世代や2.0L仕様の画像を転用しません。',
+  facts: [
+    ['車種と年式', '2007年11月追加のRG系スパーダ。24SZ/24SZiはK24A 2.354Lガソリン・8人、2009年9月終了型公式諸元で照合'],
+    ['駆動・変速機', 'FF DBA-RG3はCVT＋パドルシフト、4WD DBA-RG4は5AT。外観のスパーダ表示だけで同じ変速機と推定しない'],
+    ['車重と燃費', '24SZ FF1590kg・10・15 12.2、4WD1650kg・11.2。24SZi FF1600kg・12.2、4WD1660kg・11.2。メーカーオプション最大重量は標準値でない'],
+    ['寸法と車庫', '全長4660・全幅1695mm、FF全高1770／4WD1785mm、標準205/60R16。車高1800mmの設備は4WD公表値との差15mmのみ'],
+    ['安全・運転支援', 'Honda装備表の24SZiはACC、CMBS＋Eプリテンショナー、VSA、サイド＆カーテンエアバッグを標準設定。24SZへiの標準装備を転用しない'],
+    ['発売時本体', '24SZ FF2,614,500／4WD2,877,000円、24SZi FF3,150,000／4WD3,412,500円。同じ駆動の差535,500円。登録費・税・修理は別'],
+  ],
+  inspection: '車検証のRG3/RG4と正式グレードを確認。iのエンブレムだけで装備を断定せず、当時の装備表と車台番号に対応する販売記録、スイッチ表示を合わせます。販売店の安全な試乗手順でACC表示・警告灯を確認し、CMBSやエアバッグの故障歴・修理記録を点検してください。衝突回避の実地試験は行わず、点検記録と診断を依頼します。パドルシフトはFFで作動を確かめ、4WDの5ATへ当てはめないでください。',
+  fieldCheck: '普段使う立体車庫で設備規約と用品込みの実車高を測り、全長4660mmに加え入口の旋回とスライドドア側の間隔を実地確認します。4WDは全高1785mmで1800mm制限まで公表値で15mm。16インチタイヤの摩耗・交換費を見積もり、スパーダ専用エアロの縁石傷や補修も同じ駆動の候補で比べます。',
+  decision: '追従運転・追突軽減支援を重視するなら24SZiの対象装備と現車状態を優先し、整備記録と保証範囲を総額に含めます。これらを必要とせず2.4Lとパドル操作が目的ならFFの24SZを同条件で比較し、4WDなら5ATとして使い方を試します。発売時差535,500円は現在の中古価格差や修理費の保証ではありません。',
+  checkSteps: ['2007年RG3/RG4と24SZ/24SZiの正式グレードを照合。', 'FFのCVTと4WDの5AT、支援装備の点検記録と車庫実寸を確認。', '同じ駆動で整備・タイヤ・保証費を含む購入総額を比べる。'],
+  sources: [
+    ['Honda 2007年11月スパーダ追加・価格', 'https://global.honda/jp/news/2007/4071101-stepwgn.html'],
+    ['Honda 2009年9月終了型スパーダ主要諸元', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2009/webcatalogue/grade-data/spec-spada.html'],
+    ['Honda 2009年9月終了型スパーダ装備一覧', 'https://www.honda.co.jp/auto-archive/stepwgn/spada/2009/webcatalogue/equipment/equipmentlist-spada.html'],
+  ],
+  related: '/stepwgn-rg-2005-vs-2007-spada.html',
+  actionHref: '/choose-two-vehicles.html?left=stepwgn%3A2&leftGrade=honda-200711-stepwgn-spada-24sz-ff-phase80&right=stepwgn%3A2&rightGrade=honda-200711-stepwgn-spada-24szi-ff-phase80',
+  actionLabel: 'RG系24SZと24SZiのFF仕様を比較する',
+}
