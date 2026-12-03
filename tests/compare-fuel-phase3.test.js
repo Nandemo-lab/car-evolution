@@ -40,7 +40,7 @@ test('historical and current manufacturer catalog source records are individuall
 
 test('existing representative catalog grades gain verified weight and drivetrain without increasing the record count', () => {
   assert.deepEqual(Object.keys(representativeSpecDetails).sort(), Object.keys(exactSpecs).sort())
-  assert.equal(Object.values(representativeSpecDetails).filter(extra => extra.fuelEconomy).length, 25)
+  assert.equal(Object.values(representativeSpecDetails).filter(extra => extra.fuelEconomy).length, 27)
   for (const key of Object.keys(exactSpecs)) {
     const [slug, index] = key.split(':')
     const representative = availableComparisonSpecs(slug, Number(index))[0]
