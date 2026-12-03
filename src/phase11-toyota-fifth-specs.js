@@ -24,6 +24,7 @@ export const phase11ToyotaFifthSpecs = {
       code: 'DBA-GGH25W', length: 4850, width: 1830, height: 1905,
       wheelbase: 2950, turningRadius: 5.7, seats: 7, weight: 2030,
       drive: '4WD', powertrain: '2GR-FE 3.5L ガソリン・6AT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.1 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047826/',
     },
     {
@@ -32,6 +33,7 @@ export const phase11ToyotaFifthSpecs = {
       code: 'DBA-ANH25W', length: 4865, width: 1840, height: 1915,
       wheelbase: 2950, turningRadius: 5.9, seats: 7, weight: 1960,
       drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 11.4 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200808/10047799/',
     },
   ],

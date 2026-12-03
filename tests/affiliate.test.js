@@ -29,7 +29,16 @@ test('only configured HTTPS partners render a labeled sponsored link', () => {
   assert.match(html, /個人情報/)
   assert.match(html, /https:\/\/example\.test\/search\?q=1&amp;sort=2/)
   assert.match(html, /rel="sponsored noopener noreferrer"/)
+  assert.match(html, /data-placement="purchase-decision" data-slot="guide-decision"/)
   assert.equal((html.match(/href=/g) ?? []).length, 1)
+  const anchor = { href: 'https://example.test/search?q=1&sort=2', dataset: { referral: 'usedCarSearch', partner: 'approved-partner',
+    placement: 'purchase-decision', slot: 'guide-decision' } }
+  anchor.closest = () => anchor
+  anchor.contains = item => item === anchor
+  assert.deepEqual(referralClickDetails(anchor, anchor, '/noah-80-used-check.html'), {
+    name: 'click_used_car_search', parameters: { partner: 'approved-partner', page_path: '/noah-80-used-check.html',
+      placement: 'purchase-decision', placement_slot: 'guide-decision' },
+  })
 })
 
 test('IDOM stock inquiry remains invisible without exact A8 creative and publication approval', () => {

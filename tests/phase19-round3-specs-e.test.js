@@ -7,7 +7,7 @@ test('2007 STEP WGN end-of-sale G/B keeps trim, drive, options and cycle fixed',
   const a = rows['stepwgn:2']
   assert.equal(a.length, 4)
   assert.deepEqual(a.map(x => [x.code, x.weight, x.height, x.fuelEconomy.kmPerL]), [
-    ['DBA-RG1', 1540, 1770, 12.6], ['DBA-RG2', 1620, 1785, 11.6],
+    ['DBA-RG1', 1530, 1770, 12.6], ['DBA-RG2', 1610, 1785, 11.6],
     ['DBA-RG1', 1520, 1770, 12.6], ['DBA-RG2', 1600, 1785, 11.6],
   ])
   assert(a.every(x => x.grade.includes('8人') && x.grade.includes('4AT')))

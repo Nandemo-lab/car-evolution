@@ -34,7 +34,7 @@ export const phase13GenerationDecisions = {
   'VELLFIRE:20-vs-30': {
     left: ['vellfire', 0, 'toyota-200805-vellfire-24v-ff-seven'], right: ['vellfire', 1, 'representative'],
     title: '7人乗りを維持しても車幅と全長が増す',
-    decision: '2008年2.4V・FFの7人から2015年2.5Z Aエディション・2WDの7人へ移る場合、全幅は1830mmから1850mm、全長は4850mmから4935mmです。車庫の壁とスライドドアの乗降余裕、三列目に人が座る日の荷室を現車で確認。異なるグレードの装備と整備状態は別の見積項目です。',
+    decision: '2008年2.4V・FFの7人から2015年2.5Z Aエディション・2WDの7人へ移る場合、全幅は1830mmから1850mm、全長は4850mmから4935mmです。車庫の壁とスライドドアの乗降余裕、三列目に人が座る日の荷室を現車で確認。燃費は旧10・15とJC08の測定方式が異なるため直接比較しません。異なるグレードの装備と整備状態は別の見積項目です。',
   },
   'VELLFIRE:30-vs-40': {
     left: ['vellfire', 1, 'representative'], right: ['vellfire', 2, 'representative'],

@@ -1,0 +1,26 @@
+export const phase80Elgrand350Premium2020Guide = {
+  slug: 'elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage', car: 'elgrand',
+  title: '2020年エルグランド350プレミアムと350ハイウェイスター｜7席・車庫・価格',
+  intro: '同じ2020年10月改良後のVQ35DE 3.5L、同じ駆動を前提に、350 Highway STAR Premiumと通常350 Highway STARを比較します。Urban CHROMEの外形、7人と8人の選択、重量上限を混同しないための確認です。',
+  answer: '350 Premiumは7人乗りのみで、通常外装の2WDは車両重量2020kg、4WDは2080kg。通常350は同じ駆動でそれぞれ2000kg、2060kgで、7人と8人を選べます。Premiumは20kg重い一方、両車の公表WLTCは2WD8.7、4WD8.4km/Lで同じです。通常外装は全長4965mm、Premium Urban CHROMEは4975mm。2020年発売時の通常350との本体価格差は同じ駆動で576,400円でした。',
+  imageOmittedReason: '2020年の350 Premiumと通常350、各Urban CHROMEの年次・外装を照合した制作画像はありません。メーカー写真と個体のグレードを対応させてください。',
+  facts: [
+    ['350 Premium通常外装', '2WD 5BA-PE52・2020kg・総重量2405kg、4WD 5BA-PNE52・2080kg・総重量2465kg。7人のみ、全長4965×全幅1850×全高1815mm'],
+    ['350 Highway STAR通常外装', '同じ駆動で2WD2000kg／4WD2060kg。7人の総重量2385／2445kg、8人の総重量2440／2500kg。8人が必須なら通常350を確認'],
+    ['公表燃費と指定燃料', '両グレード同じVQ35DE・無鉛プレミアム指定。2WDはWLTC8.7km/L、4WDは8.4km/L。重量20kg差を燃費差と決めつけない'],
+    ['Urban CHROMEの外形', 'Premium Urban CHROMEは同じ駆動・重量・WLTC・7人で全長4975mm。通常Premiumの4965mmより10mm長い。高さ1815mm、幅1850mm、最小回転半径5.7mは同じ'],
+    ['通常350のUrban CHROME', '7人／8人とも2WD2000kg、4WD2060kg、全長4975mm。7人と8人では車両総重量が55kg異なる。発売時本体は2WD4,687,100円／4WD4,984,100円で、通常350より209,000円高い'],
+    ['発売時本体価格', 'Premium 2WD5,054,500円／4WD5,351,500円。通常350 2WD4,478,100円／4WD4,775,100円。差576,400円。Premium Urban CHROMEは5,263,500／5,560,500円で通常Premiumより209,000円高い'],
+  ],
+  inspection: '車検証の5BA-PE52／PNE52で駆動とVQ35DEを確かめ、正式グレードと乗車定員は別に照合します。同じ型式は通常350、Premium、Urban CHROMEの区別になりません。2列目シートの中央席・ベルト・通路、シート材とパワーシート、専用グリルや後部ランプ、修理交換歴を注文書と現車で確認。ツインサンルーフなどメーカーオプション装着による重量差は車検証を優先します。',
+  fieldCheck: '車庫全長の上限が4975mm付近ならUrban CHROMEの外装、バンパーや用品を含む現車実寸、ゲートの開閉余裕を別に測ります。機械式駐車場の重量制限が車両重量か車両総重量かを管理者に確認。たとえば4WD Premiumの標準車両重量2080kg、総重量2465kgは同じ駆動の通常350・7人よりどちらも20kg増です。後席とスライドドアの乗降、バックドアの開閉空間も現地で試します。',
+  decision: '7人乗りで本革シート、前席パワーシートなどPremiumの装備を使うなら、同じ駆動・整備状態の通常350の7人と支払総額を比較。8人が必要なら通常350の8人個体と車検証の定員を確認します。2020年発売時の576,400円差は中古の現在価格差ではありません。燃料は同じプレミアム指定、同じWLTCの公表値ですが、年間走行距離と購入個体の状態、税、保険、タイヤ、保証・修理費は個別に見積もってください。',
+  checkSteps: ['2020年10月改良後のVQ35DE、通常／Premium、Urban CHROME、2WD／4WDと7／8人の組合せを確定する。', '車庫の長さと重量規約、実際のオプション重量、2列目とドアの使い勝手を確認する。', '発売時本体価格と今の中古支払総額を分け、保証と維持費を同じ期間で比較する。'],
+  sources: [
+    ['日産：2020年エルグランド改良・グレード別希望小売価格', 'https://global.nissannews.com/ja-JP/releases/201012-01-j'],
+    ['日産：2020年エルグランド主要諸元表3ページ', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3'],
+  ],
+  related: '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html',
+  nextGuide: { href: '/elgrand-e52-2018-350-premium-urban-seven-eight-garage.html', label: '2018年の350も同じ年次内で比較', reason: '2018年の通常350は全長4945mm、Premiumとの標準車重差40kg。2020年の通常全長4965mm・Premiumとの差20kgとは境界が異なり、旧JC08と新WLTCも直接引き算しません。' },
+  actionHref: '/used-car-estimate-compare.html', actionLabel: '中古の支払総額を比較する',
+}
