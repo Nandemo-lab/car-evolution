@@ -20,6 +20,7 @@ import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
 import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
+import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { chronologicalGenerationEntries } from '../src/generation-order.js'
 
@@ -748,7 +749,12 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
       const row=availableComparisonSpecs(model,generation).find(spec=>spec.id===id)
       return row?.source&&body.includes(`href="${row.source}"`)
     })&&(body.match(/メーカー個別諸元/g)||[]).length>=2
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || phaseGSourceFallback,`${pathname}: no image or manufacturer fallback`)
+    const phase134Guide=phase134SubaruLegacy2006Guides.find(guide=>pathname===`/${guide.slug}.html`)
+    const phase134SourceFallback=phase134Guide&&body.includes('照合済み制作画像はありません')&&body.includes('メーカー公式発表の写真を確認')&&[phase134Guide.left,phase134Guide.right].every(id=>{
+      const row=availableComparisonSpecs('legacy',3).find(spec=>spec.id===id)
+      return row?.source&&body.includes(`href="${row.source}"`)
+    })
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || phaseGSourceFallback || phase134SourceFallback,`${pathname}: no image or manufacturer fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)
