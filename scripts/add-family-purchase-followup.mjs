@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { familyPurchaseFollowup } from '../src/data/family-purchase-followup.js'
+import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 for (const [slug, item] of Object.entries(familyPurchaseFollowup)) {
@@ -8,9 +9,14 @@ for (const [slug, item] of Object.entries(familyPurchaseFollowup)) {
   const marker = `data-family-followup="${esc(slug)}"`
   if (html.includes(marker)) continue
   const section = `<section ${marker}><h2>${esc(item.heading)}</h2><p>${esc(item.body)}</p><p><a href="${esc(item.href)}">${esc(item.label)}</a></p></section>`
-  const anchor = '<footer class="guide-footer">'
+  const isGradeGuide = gradeDecisionGuides.some(guide => guide.slug === slug)
+  // The grade renderer places saved follow-ups before its own navigation
+  // section. Match that order so a subsequent source regeneration is stable.
+  const anchor = isGradeGuide && html.includes('<section data-phase38-navigation="buyer-intent">')
+    ? '<section data-phase38-navigation="buyer-intent">'
+    : '<footer class="guide-footer">'
   if (!html.includes(anchor)) throw new Error(`Missing footer: ${slug}`)
-  html = html.replace(anchor, `${section}\n${anchor}`)
+  html = html.replace(anchor, `${section}${isGradeGuide ? '' : '\n'}${anchor}`)
   writeFileSync(target, html)
 }
 console.log(`${Object.keys(familyPurchaseFollowup).length} existing family comparisons checked`)
