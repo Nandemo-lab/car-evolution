@@ -85,6 +85,7 @@ const officialPhotoFallbackGuides = new Set([
   '/elgrand-e52-2020-250-premium-vs-s-seven-seat-cost.html',
   '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html',
   '/elgrand-e52-2018-250xg-vs-highwaystar-garage-cruise.html',
+  '/elgrand-e52-2018-350-premium-urban-seven-eight-garage.html',
   '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
   '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
