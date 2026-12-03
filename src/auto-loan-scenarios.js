@@ -1,4 +1,4 @@
-import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
+import { estimateAutoLoan, estimateAutoLoanYen, loanPositionAtMonth } from './auto-loan-estimate.js'
 
 const termsFor = (principalYen, annualRatePercent) => {
   if (annualRatePercent === '' || annualRatePercent == null || !Number.isFinite(Number(annualRatePercent)) ||
@@ -39,4 +39,16 @@ export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent 
   estimateAutoLoan({ principalMan, annualRatePercent, months: 1 })
   const principalYen = Math.round(Number(principalMan) * 10000)
   return { principalMan: Number(principalMan), principalYen, ...termsFor(principalYen, annualRatePercent) }
+}
+
+// The loan tool can show what is actually outstanding on a sale date without
+// pretending that the whole scheduled interest is owed after early payoff.
+// A sale price is deliberately absent: this is the loan side of the decision.
+export function loanSaleSnapshot({ principalYen, annualRatePercent, months, saleAfterMonths }) {
+  if (saleAfterMonths == null || saleAfterMonths === '') return null
+  const elapsedMonths = Number(saleAfterMonths)
+  if (!Number.isInteger(elapsedMonths) || elapsedMonths < 1 || elapsedMonths > 180) {
+    throw new RangeError('売却時点は1〜180か月の整数で入力してください')
+  }
+  return { elapsedMonths, ...loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths }) }
 }
