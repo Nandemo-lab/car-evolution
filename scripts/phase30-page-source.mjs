@@ -1304,13 +1304,14 @@ export const phase30Pages = [
     slug: 'rav4-50-2019-hybrid-x-ff-vs-efour', model: 'rav4', title: '2019年RAV4 HYBRID X｜FFとE-Fourの24万8400円差',
     description: '初期HYBRID X同士の価格と駆動を比較。ガソリン4WDや2020年安全装備改良を切り分ける。',
     lead: '初期RAV4のHYBRID XはFFとE-Fourが選べます。AdventureやGの4WDとは駆動構造も価格も異なるため、2019年発売時のHYBRID X同士に限定して選びます。',
-    answer: 'トヨタの2019年発売価格でHYBRID X・FFは3,202,200円、E-Fourは3,450,600円で248,400円差。両方とも2.5L A25A-FXSを使うTHSⅡですが、後者は電気式4WDです。ガソリンXの4WDは別のダイナミックトルクコントロール4WDで、G“Z package”やAdventureのトルクベクタリングAWDとも違います。',
+    answer: 'トヨタの2019年発売価格でHYBRID X・FFは3,202,200円、E-Fourは3,450,600円で248,400円差。両方とも2.5L A25A-FXSを使うTHSⅡですが、後者は電気式4WDです。個別諸元の車両重量はFF1620kg・E-Four1670kg、WLTC燃費は21.4/20.6km/L。両車の外寸4600×1855×1685mmと最小回転半径5.5mは同じです。ガソリンXの4WDは別のダイナミックトルクコントロール4WDで、G“Z package”やAdventureのトルクベクタリングAWDとも違います。',
     sections: [
       ['積雪の経路で24万8400円を評価', '自宅から幹線道までの未除雪坂、週末の山道、駐車場の雪や泥など、年間に何回4WDが必要になるかを記録します。E-Fourは後輪を電気で駆動する方式で、四輪の制動性能まで保証する装備ではありません。FFもE-Fourも適切な冬用タイヤの見積りと保管費が必要です。雪が稀な地域では普段のFF候補の状態と価格を優先し、毎週の積雪路通勤ならE-Fourの試乗を同じ条件に近い場所で行います。'],
+      ['車庫・重量と燃料費の前提を分ける', '全幅1855mm・全高1685mm・最小回転半径5.5mは同じ公表値なので、車庫の寸法だけでFFとE-Fourの入庫可否を分ける根拠にはなりません。機械式駐車場の重量上限には1620/1670kgと個体ごとの用品・車検証を照合します。WLTCの21.4/20.6km/Lは同じ2019年発売時の総合試験値で、実際の燃料費は年間距離÷各燃費×仮のレギュラー単価として前提を明示して並べます。JC08の25.2/25.0km/Lや後年改良車、実燃費を同じ計算に混ぜないでください。燃費差を発売時248,400円の回収確約としません。'],
       ['三つの4WDを取り違えない', '発売資料ではガソリンXの4WDはダイナミックトルクコントロール、G“Z package”とAdventureはダイナミックトルクベクタリング、HYBRID X/GはE-Fourと区分されています。広告に「4WD」とだけ記載されていると駆動機構は分かりません。グレード、動力、駆動を車検証と販売書面で確定し、車体下部やエンブレムも現車で照合します。オフロードの期待を機構名だけで決めず、タイヤ、最低地上高、路面状態と運転者の経験も考慮してください。'],
       ['2020年以降の安全装備と別に比較', '2020年の改良ではディスプレイオーディオやパーキングサポートブレーキ等が追加・標準化され、HYBRID Xの価格はFFが3,343,000円、E-Fourが3,596,000円になりました。2019年の248,400円を別年式の価格差へ当てはめません。候補の製造時期、正式グレード、装備、修復・整備歴、タイヤ、車検残、保証を同じ表に記入。車両の状態で中古価格差が変わるため、発売時の本体差と実際の総支払差を並べて判断します。'],
     ], links: [['RAV4三種の4WDの違い', '/rav4-50-2019-three-awd-systems-used-choice.html'], ['RAV4歴代', '/cars/rav4.html']],
-    sources: [['トヨタ 2019年RAV4発売・駆動別価格', 'https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ 2020年RAV4装備改良・価格', 'https://global.toyota/jp/newsroom/toyota/33118328.html']],
+    sources: [['トヨタ 2019年RAV4発売・駆動別価格', 'https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ 2019年4月HYBRID X FF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120932/'], ['トヨタ 2019年4月HYBRID X E-Four個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120931/'], ['トヨタ 2020年RAV4装備改良・価格', 'https://global.toyota/jp/newsroom/toyota/33118328.html']],
   },
   {
     slug: 'freed-gb5-2016-g-vs-g-sensing-six-ff', model: 'freed', title: '2016年フリードGとG・Honda SENSING｜FF6人の12万円差',
