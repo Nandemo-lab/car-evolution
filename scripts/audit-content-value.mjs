@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { phase29Pages } from './phase29-page-source.mjs'
+import { phase30Pages } from './phase30-page-source.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -34,6 +36,38 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
+  '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
+  '/freed-gt-2024-air-ex-six-seven-seat-price.html',
+  '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
+  '/noah-70-2010-si-seven-eight-4wd-parking.html',
+  '/noah-70-2010-g-vs-si-4wd-garage-width.html',
+  '/noah-70-2010-x-l-selection-hid-4wd-used.html',
+  '/rav4l-2004-three-five-door-wide-parking.html',
+  '/noah-70-2010-si-gs-edge-height-tires.html',
+  '/voxy-70-2010-z-zs-gs-edge-seats-hid-wheel.html',
+  '/rav4j-first-1994-three-five-door-gear-seats-garage.html',
+  '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
+  '/e-sky-super-one-2026-ev-parking-charge-choice.html',
+  '/e-sky-2026-g-vs-x-acc-power-outlet.html',
+  '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
+  '/crv-rs-2026-ff-vs-4wd-winter-fuel.html',
+  ...phase30Pages.map((page) => `/${page.slug}.html`),
+  ...phase29Pages.map((page) => `/${page.slug}.html`),
+  '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html',
+  '/move-la850-2025-x-vs-g-parking-hold.html',
+  '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',
+  '/tanto-la650-2025-x-limited-dual-power-door.html',
+  '/nbox-jf5-2026-joy-black-style-equipment.html',
+  '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
+  '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
+  '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
+  '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
+  '/kicks-p16-2026-x-simple-vs-x-audio.html',
+  // The 2026 grade and accessory decisions have no individually matched art.
+  '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
+  '/roox-bb-2026-x-vs-x-turbo-uphill.html',
+  '/roox-bb-2026-rock-creek-turbo-price.html',
   '/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html',
   '/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html',
   '/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html',
@@ -46,6 +80,9 @@ const officialPhotoFallbackGuides = new Set([
   '/move-la150-2021-x-turbo-vs-custom-rs-turning-used.html',
   '/delica-d5-2025-vs-2026-width-side-step-parking.html',
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
+  '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
+  '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
+  '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
   '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
   '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
   '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',
@@ -181,6 +218,12 @@ const officialPhotoFallbackGuides = new Set([
   '/spacia-gear-2024-xz-vs-turbo-fuel-cost.html',
   '/cx5-kf-2023-retro-sports-vs-black-tone.html',
   '/serena-c28-2026-camera-parking-check.html',
+  // 2008 Style/X do not share a manufacturer-matched illustration; exact
+  // individual Toyota grade pages provide the source and photo handoff.
+  '/rav4-2008-style-x-parking-drive.html',
+  '/roox-ml21s-2013-e-highwaystar-turbo-turning-fuel.html',
+  // No illustration accurately identifies both 2003 Harrier base engines.
+  '/harrier-30-2003-240g-vs-300g-fuel-maintenance.html',
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
@@ -210,7 +253,7 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
