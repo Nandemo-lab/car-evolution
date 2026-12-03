@@ -11,9 +11,9 @@ import { saveCandidateList, restoreCandidateList } from '../src/vehicle-selectio
 const car = { ...move, slug: 'move' }
 
 test('Daihatsu 2006/2010 Move configurations compare without images or renumbering', () => {
-  assert.deepEqual(car.generations.map(g => g.era), ['6代目', '7代目・現行', '4代目', '5代目'])
+  assert.deepEqual(car.generations.map(g => g.era), ['6代目', '7代目・現行', '4代目', '5代目', '初代', '2代目', '3代目'])
   assert.deepEqual(chronologicalGenerationEntries(car.generations).map(({ generation }) => generation.era),
-    ['4代目', '5代目', '6代目', '7代目・現行'])
+    ['初代', '2代目', '3代目', '4代目', '5代目', '6代目', '7代目・現行'])
   for (const index of [2, 3]) {
     assert.equal(car.generations[index].image, undefined)
     for (const row of phase21MoveLegacySpecs[`move:${index}`]) {

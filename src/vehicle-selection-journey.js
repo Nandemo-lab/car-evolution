@@ -40,6 +40,15 @@ export function selectCandidateKeys(raw, rows) {
   return keys.every(key => published.has(key)) ? keys : []
 }
 
+// A return link has no private search word. Restore the tab's filters only
+// when its exact shortlist is the one the visitor just took to another tool.
+// A copied return URL for different cars behaves as a fresh shared URL.
+export function sameTabJourneyReturn(raw, rows, sessionKeys, marker) {
+  const shared = selectCandidateKeys(raw, rows)
+  return marker === 'return' && shared.length > 0 && Array.isArray(sessionKeys) &&
+    shared.length === sessionKeys.length && shared.every((key, index) => key === sessionKeys[index])
+}
+
 // A previously published grade can later be withheld. Recover the other
 // still-published choices from this device, while keeping shared URL parsing
 // strict and refusing duplicated or overlong saved lists.
@@ -106,7 +115,11 @@ export function resolvedComparisonKeys(selection, compared, rows) {
 export function routeCandidatesForSpec(key, keys, rows) {
   if (!rows.some(row => row.key === key)) return []
   const accepted = selectCandidateKeys((keys || []).join(','), rows)
-  return accepted.includes(key) ? accepted : [key, ...accepted.filter(item => item !== key)].slice(0, MAX_CANDIDATES)
+  const index = accepted.indexOf(key)
+  // Returning from the third candidate's checklist, parking or loan page
+  // must make that exact grade part of the first two cars to compare.
+  if (index >= 2) return [accepted[0], key, ...accepted.slice(1).filter(item => item !== key)]
+  return index >= 0 ? accepted : [key, ...accepted].slice(0, MAX_CANDIDATES)
 }
 
 export function candidateShareQuery(keys, rows, filters = {}, comparison = '') {
@@ -159,12 +172,18 @@ export function saveCandidateList(keys, rows, storage) {
   } catch { return false }
 }
 
-export function restoreCandidateList(rows, storage) {
+export function restoreCandidateListStatus(rows, storage) {
   try {
     const saved = JSON.parse(storage.getItem(SAVED_CANDIDATES_KEY) || 'null')
-    if (saved?.version !== 1) return []
-    return recoverSavedCandidateKeys(saved.keys, rows) ?? []
-  } catch { return [] }
+    if (saved?.version !== 1) return { keys: [], removed: 0 }
+    const keys = recoverSavedCandidateKeys(saved.keys, rows)
+    if (!keys) return { keys: [], removed: 0 }
+    return { keys, removed: saved.keys.length - keys.length }
+  } catch { return { keys: [], removed: 0 } }
+}
+
+export function restoreCandidateList(rows, storage) {
+  return restoreCandidateListStatus(rows, storage).keys
 }
 
 export function clearSavedCandidates(storage) {

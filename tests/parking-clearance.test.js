@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parkingClearance } from '../src/parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from '../src/parking-clearance.js'
 
 const dimensions = { carLength: 4695, carWidth: 1730, carHeight: 1895, spaceLength: 5000, spaceWidth: 2000, limitHeight: 2000, sideMargin: 130 }
 test('mm単位で前後左右、高さの差を分けて計算する', () => {
@@ -21,4 +21,20 @@ test('高さ制限の省略、寸法超過、無効入力を区別する', () =>
   for (const invalid of [{ ...dimensions, carWidth: Number.NaN }, { ...dimensions, carLength: -1 }, { ...dimensions, spaceWidth: 1_000_000 }, { ...dimensions, carHeight: 1895.5 }]) {
     assert.throws(() => parkingClearance(invalid), RangeError)
   }
+})
+
+test('公式の全長・全幅だけが既知でも平面寸法を比較し、高さの差を作らない', () => {
+  assert.equal(hasVerifiedFootprint({ length: 4695, width: 1730, height: undefined }), true)
+  assert.equal(hasVerifiedFootprint({ length: 4695, width: undefined, height: 1895 }), false)
+  for (const invalid of [{ length: 0, width: 1730 }, { length: 4695, width: 0 },
+    { length: 4695, width: 2601 }, { length: 7001, width: 1730 }]) {
+    assert.equal(hasVerifiedFootprint(invalid), false, 'an invalid catalog dimension must not populate the verified picker')
+  }
+  const { carHeight, ...footprintInputs } = dimensions
+  assert.deepEqual(parkingFootprintClearance(footprintInputs), {
+    lengthLeft: 305, widthLeft: 270, eachSideIfCentered: 135,
+    exceedsFootprint: false, meetsEnteredSideMarginIfCentered: true,
+  })
+  assert.equal(parkingFootprintClearance({ ...footprintInputs, spaceLength: 4600 }).exceedsFootprint, true)
+  assert.throws(() => parkingFootprintClearance({ ...footprintInputs, limitHeight: 900 }), RangeError)
 })

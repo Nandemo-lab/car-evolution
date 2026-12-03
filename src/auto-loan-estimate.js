@@ -6,7 +6,7 @@ export function estimateAutoLoan({ principalMan, annualRatePercent, months }) {
   const count = Number(months)
   if (![principalMan, annualRatePercent, months].every(value => String(value).trim() !== '') ||
       !Number.isFinite(principal) || principal <= 0 || principal > 10000 ||
-      Math.abs(principal * 10 - Math.round(principal * 10)) > 1e-8 ||
+      Math.abs(principal * 10000 - Math.round(principal * 10000)) > 1e-6 ||
       !Number.isFinite(rate) || rate < 0 || rate > 30 ||
       !Number.isInteger(count) || count < 1 || count > 180) {
     throw new RangeError('借入額、年利、回数を指定範囲で入力してください')
@@ -35,9 +35,35 @@ export function estimateAutoLoanYen({ principalYen, annualRatePercent, months })
   for (let month = 1; month <= count; month++) {
     const interest = Math.round(balance * monthlyRate)
     const payment = month === count ? balance + interest : Math.min(balance + interest, regularPayment)
+    // At tiny principals or unusually long terms, yen rounding can make a
+    // nominal fixed instalment repay no principal, or finish before the
+    // requested final month. Neither is the stated equal-payment schedule.
+    if (month < count && (payment <= interest || payment >= balance + interest)) {
+      throw new RangeError('円単位では指定期間の元利均等返済になりません。借入額・返済回数を見直してください')
+    }
     balance += interest - payment
     total += payment
     if (month === count) finalPayment = payment
   }
   return { regularPayment, finalPayment, total, interest: total - yen, months: count }
+}
+
+// Position when the car is sold before the entered loan has matured. The
+// outstanding principal is settled at sale, so neither unpaid principal nor
+// interest on payments that never happen is counted as a holding-period cost.
+export function loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths }) {
+  const estimate = estimateAutoLoanYen({ principalYen, annualRatePercent, months })
+  const elapsed = Number(elapsedMonths)
+  if (!Number.isInteger(elapsed) || elapsed < 0 || elapsed > 180) throw new RangeError('保有月数を確認してください')
+  const rate = Number(annualRatePercent) / 1200
+  let balanceYen = Number(principalYen)
+  let paidYen = 0
+  for (let month = 1; month <= Math.min(elapsed, estimate.months); month++) {
+    const interest = Math.round(balanceYen * rate)
+    const payment = month === estimate.months ? balanceYen + interest : Math.min(balanceYen + interest, estimate.regularPayment)
+    balanceYen += interest - payment
+    paidYen += payment
+  }
+  return { paidYen, balanceYen, interestYen: paidYen + balanceYen - Number(principalYen),
+    regularPayment: estimate.regularPayment }
 }

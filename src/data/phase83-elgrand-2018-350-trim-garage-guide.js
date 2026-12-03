@@ -1,0 +1,26 @@
+export const phase83Elgrand2018350TrimGarageGuide = {
+  slug: 'elgrand-e52-2018-350-premium-urban-seven-eight-garage', car: 'elgrand',
+  title: '2018年エルグランド350｜Premium・Urban・7/8人の車庫条件',
+  intro: '2018年12月安全仕様向上後のVQ35DE 350 Highway STARを、通常外装、Premium、Urban CHROME、駆動と席数で分けます。2020年改良後と全長・重量・燃費サイクルを混同しないための判断です。',
+  answer: '2018年の通常350は7人と8人を選べ、標準車重は2WD2000kg／4WD2060kg。Premiumは7人のみで2WD2040kg／4WD2100kgと同じ駆動の通常350より40kg増です。Urban CHROMEは通常外装の4945mmより30mm長い4975mm。全高1815mm、全幅1850mm、回転半径5.7m、同じ駆動のJC08 9.4／9.2km/Lは共通ですが、オプション装着時の重量と燃費注記を確認してください。',
+  imageOmittedReason: '2018年の350通常外装、Premium、Urban CHROMEを駆動・座席まで個別照合した制作画像はありません。公式発表写真と販売個体の外装・修復歴を照合します。',
+  facts: [
+    ['通常350・2WD／4WD', 'DBA-PE52／PNE52、7・8人、全長4945mm、2000／2060kg、JC08 9.4／9.2km/L。7人の総重量2385／2445kg、8人は2440／2500kg'],
+    ['350 Premium通常外装', '7人のみ、全長4945mm、2WD2040kg・総重量2425kg、4WD2100kg・総重量2485kg。同じ駆動の通常350より標準重量40kg増'],
+    ['通常350 Urban CHROME', '7人／8人を選べ、同じ駆動・席数の通常350と重量・JC08は同じ。全長4975mmで通常外装より30mm長い'],
+    ['Premium Urban CHROME', '7人のみで2WD2040kg／4WD2100kg、全長4975mm。Premium通常外装と標準重量・JC08は同じでも駐車全長が30mm違う'],
+    ['2018年の燃料とオプション', 'VQ35DEは無鉛プレミアム指定。4WD標準のJC08 9.2km/Lは、メーカーオプションで車重2110kg以上となる場合9.0km/Lの注記'],
+    ['2020年改良後との境界', '2020年の通常350は全長4965mm、標準2000／2060kg、Premiumは2020／2080kgで差20kg。2018年JC08と2020年WLTCをそのまま差し引かない'],
+  ],
+  inspection: '車検証のDBA-PE52／PNE52だけで通常350とPremium、Urban CHROMEは確定できません。2018年12月仕様向上後の注文書、7／8人の定員、2列目のキャプテン／ベンチとベルト、内装素材、ダーククロムグリル、後部ランプとエンブレムを現車で照合。オプション装着や修復歴で標準車重・外装と違う場合は車検証と現車の実測を優先します。',
+  fieldCheck: '契約車庫の長さ4945／4975mmと高さ1815mm、車両重量／車両総重量のどちらが制限対象かを管理者に確認します。特に4WD Premiumは標準2100kg・総重量2485kgで、オプション車重が2110kg以上なら燃費表示の注記も変わります。全長30mm差だけでなく、前後の通路、ミラー、スライドドアとバックドアの開閉、後席への乗降を駐車位置で試します。',
+  decision: '8人が必要ならPremiumを外し、通常350の7／8人で2列目を確認。7人でPremium装備に価値があれば、同年式・同じ駆動と整備状態で比較します。Urban CHROMEは全長4975mmの車庫制限が境界になり得ます。燃料はプレミアム指定、JC08は測定値で実燃費ではありません。中古支払総額、保険、整備・タイヤ・保証を同じ期間で見積もり、2020年WLTCとの数値差を節約額に換算しないでください。',
+  checkSteps: ['2018年12月のDBA-PE52／PNE52、通常／Premium／Urban、7／8人とオプションを固定する。', '全長4945／4975mm、車重・総重量、後席とドアの動線を車庫で照合する。', 'JC08とWLTCを混ぜず、燃料指定、整備・保証と支払総額を比較する。'],
+  sources: [
+    ['日産：2018年12月の安全仕様向上・公式写真', 'https://global.nissannews.com/ja-JP/releases/181213-01-j'],
+    ['日産：2018年350の駆動・座席・重量・JC08諸元表3ページ', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20181213/elgrand_2001_specsheet.pdf#page=3'],
+    ['日産：2020年の通常外装・Premium諸元表3ページ', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3'],
+  ],
+  related: '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html',
+  actionHref: '/parking-clearance.html', actionLabel: '駐車枠とゲートを確認する',
+}
