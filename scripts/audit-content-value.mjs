@@ -39,6 +39,7 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  '/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html',
   '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
   '/stepwgn-2025-air-ex-seven-eight-seat-tailgate.html',
   '/stepwgn-2025-premium-vs-2026-spada-black-edition.html',
