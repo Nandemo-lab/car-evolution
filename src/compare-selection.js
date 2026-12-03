@@ -81,6 +81,7 @@ import { phase70NissanElgrandE53GVipSpecs } from './phase70-nissan-elgrand-e53-g
 import { phase71NissanKicksRockCreekSpecs } from './phase71-nissan-kicks-rock-creek-specs.js'
 import { phase72NissanSerenaC27XvAeroSpecs } from './phase72-nissan-serena-c27-xv-aero-specs.js'
 import { phase73NissanElgrand2020SeatDriveSpecs } from './phase73-nissan-elgrand-2020-seat-drive-specs.js'
+import { phase74NissanRooxRockCreekSpecs } from './phase74-nissan-roox-rock-creek-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
@@ -567,6 +568,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase71NissanKicksRockCreekSpecs[key] ?? []),
     ...(phase72NissanSerenaC27XvAeroSpecs[key] ?? []),
     ...(phase73NissanElgrand2020SeatDriveSpecs[key] ?? []),
+    ...(phase74NissanRooxRockCreekSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),

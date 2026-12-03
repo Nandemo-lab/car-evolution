@@ -78,6 +78,7 @@ const officialPhotoFallbackGuides = new Set([
   '/delica-d5-2025-vs-2026-width-side-step-parking.html',
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
   '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html',
+  '/roox-bb-2026-rock-creek-4wd-height-turning-garage.html',
   '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
   '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
