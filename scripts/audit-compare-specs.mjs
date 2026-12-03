@@ -1740,6 +1740,26 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`rav4:3:${spec.id}: duplicated measured grade configuration`)
       }
     }
+    if (selection.car.slug === 'cr-v' && selection.index === 3) {
+      const rows = {
+        'honda-201210-crv-20g-leather-ff-phase69': ['20G', 'FF', 'DBA-RM1', '2.0L', 'CVT', 'R20A 1.997L ガソリン・CVT', 14.4],
+        'honda-201210-crv-24g-leather-4wd-phase69': ['24G', '4WD', 'DBA-RM4', '2.4L', '5AT', 'K24A 2.354L ガソリン・5AT＋パドルシフト', 11.6],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase69') && spec.id?.includes('crv-'))
+      if (additions.length !== 2) errors.push('cr-v:3: Honda 2012 leather-package matrix incomplete')
+      for (const spec of additions) {
+        const [trim, drive, code, size, gearbox, powertrain, economy] = rows[spec.id] ?? []
+        if (!trim || spec.grade !== `2012年10月 ${trim}・レザーパッケージ・${size}・${drive}・${gearbox}・5人乗り（2012年改良型）` ||
+            spec.code !== code || spec.length !== 4535 || spec.width !== 1820 || spec.height !== 1685 ||
+            spec.wheelbase !== 2620 || spec.turningRadius !== 5.5 || spec.seats !== 5 ||
+            spec.weight !== undefined || spec.drive !== drive || spec.powertrain !== powertrain ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2016/webcatalog/driving/pdf/cr_v_spec.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2012/4121011-cr-v.html' ||
+            spec.sourceTableColumn !== `${trim}・レザーパッケージ / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 5 / JC08 ${economy.toFixed(1)} / weight omitted`)
+          errors.push(`cr-v:3:${spec.id}: Honda 2012 leather catalog differs`)
+      }
+    }
     if (selection.car.slug === 'freed' && selection.index === 1) {
       const rows = {
         'honda-202206-freed-crosstar-gas-4wd-six-phase68': ['CROSSTAR', '4WD', '5BA-GB6', 1735, 15.6, 'L15B 1.496L ガソリン・CVT'],
