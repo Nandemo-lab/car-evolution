@@ -70,8 +70,8 @@ export default {
     intro: '国内の標準タントを対象に、初代L350系から現行LA650系までを同一条件の画像で比較します。カスタム固有のグリルやエアロは混ぜず、フロントマスク、キャビン、スライドドアの進化を整理しました。',
     items: [
       { title: 'L350系', description: '丸みのある上下2段ランプ、短いノーズ、通常のヒンジ式後席ドアが初代の目印です。', meta: '2003年〜2007年 · L350S / L360S' },
-      { title: 'L375系', description: '助手席側のセンターピラーをドアへ内蔵した「ミラクルオープンドア」を初採用。横長ランプの穏やかな顔つきです。', meta: '2007年〜2013年 · L375S / L385S' },
-      { title: 'LA600系', description: '両側スライドドアへ進化し、ランプと下部開口を角張らせた力強い標準車フェイスが特徴です。', meta: '2013年〜2019年 · LA600S / LA610S' },
+      { title: 'L375系', description: '助手席側にセンターピラーレスのミラクルオープンドアを初採用。2007年12月X・FFの4ATは最小回転半径4.3m、10・15モード18.2km/L。同月Xリミテッド・FFのCVTは4.2m、20.5km/Lです。2010年9月カスタムRS・4WDは4.7m、18.2km/Lで、Xスペシャル・4WDの4.5m、21.0km/Lとも異なります。型式だけで駐車や燃料費を決めず、グレードと発売月を確認します。', meta: '2007年〜2013年 · L375S / L385S' },
+      { title: 'LA600系', description: '両側スライドドアへ進化。2013年10月G・4WDは最小回転半径4.4m、JC08モード25.8km/L、カスタムRS・4WDはターボと15インチタイヤを備え4.7m、24.6km/L。車庫幅と切り返しは購入候補の個別グレードで確かめます。標準車とカスタムの外観も区別します。', meta: '2013年〜2019年 · LA600S / LA610S' },
       { title: 'LA650系', description: 'DNGA第1弾。黒い水平ガーニッシュとスクエアな面構成で、視界と乗降性をさらに磨きました。', meta: '2019年〜現在 · LA650S / LA660S' },
     ],
   },
@@ -113,7 +113,12 @@ export default {
     { label: 'ダイハツ タント デザイン', href: 'https://www.daihatsu.com/jp/design/vehicle/tanto.html' },
     { label: '初代X・2003年11月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10014483/' },
     { label: '2代目X・2007年12月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10044860/' },
+    { label: '2代目Xリミテッド・2007年12月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10044866/' },
+    { label: '2代目Xスペシャル・2010年9月4WDの個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10065228/' },
+    { label: '2代目カスタムRS・2010年9月4WDの個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10065233/' },
     { label: '3代目X SA・2013年10月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10085041/' },
+    { label: '3代目G・2013年10月4WDの個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10085046/' },
+    { label: '3代目カスタムRS・2013年10月4WDの個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10085056/' },
     { label: '4代目X・2019年7月の個別諸元', href: 'https://u-catch.daihatsu.co.jp/catalog/TANTO/GRADE__10122383/' },
   ],
 }
