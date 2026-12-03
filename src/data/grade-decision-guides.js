@@ -49,6 +49,7 @@ import { phase91Nbox2020SlopeGuide } from './phase91-nbox-2020-slope-guide.js'
 import { phase92Nbox2020SlopeTurboGuide } from './phase92-nbox-2020-slope-turbo-guide.js'
 import { phase93Nbox2020CustomSlopeGuide } from './phase93-nbox-2020-custom-slope-guide.js'
 import { phase94NboxCustomEx4wdYearGuide } from './phase94-nbox-custom-ex-4wd-year-guide.js'
+import { phase95NboxCustomSlopeBrakeHoldGuide } from './phase95-nbox-custom-slope-brake-hold-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -99,6 +100,7 @@ export const gradeDecisionGuides = [
   phase92Nbox2020SlopeTurboGuide,
   phase93Nbox2020CustomSlopeGuide,
   phase94NboxCustomEx4wdYearGuide,
+  phase95NboxCustomSlopeBrakeHoldGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
