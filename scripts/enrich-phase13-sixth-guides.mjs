@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 const sections = {
   'serena-c28-luxion-vs-highwaystar-v.html': {
     title: '標準e-POWER Xまで候補に入れる場合',
-    body: '2023年4月のe-POWER・FFで標準Xは8人・4690×1695×1870mm・WLTC 19.3km/L、LUXIONは7人・4765×1715×1885mm・18.4km/L。ハイウェイスターVとLUXIONの上級グレード比較だけでは、狭い車庫に入る標準Xの幅や8人定員は分かりません。家族の最大乗員を決め、幅1715mmの車庫のドア開放余裕を実車で測り、LUXIONの運転支援サービス契約と本体・用品を同じ見積書で別々に確認してください。',
+    body: '2023年4月のe-POWER・FFで標準Xは8人・4690×1695×1870mm・WLTC 20.6km/L、LUXIONは7人・4765×1715×1885mm・18.4km/L。ハイウェイスターVとLUXIONの上級グレード比較だけでは、狭い車庫に入る標準Xの幅や8人定員は分かりません。家族の最大乗員を決め、幅1715mmの車庫のドア開放余裕を実車で測り、LUXIONの運転支援サービス契約と本体・用品を同じ見積書で別々に確認してください。',
     source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3', link: '/serena-c28-2023-epower-x-vs-luxion-eight-seven.html',
   },
   'noah-voxy-80-used-compare.html': {
