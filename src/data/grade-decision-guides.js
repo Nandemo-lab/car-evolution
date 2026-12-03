@@ -749,7 +749,13 @@ export const gradeDecisionGuides = [
     facts: [['発売起点', '2023年6月21日。2025年のPHEVや追加グレードはこの比較の範囲外'],['代表写真', 'Zはハイブリッド・2WD、Executive Loungeはハイブリッド・E-Fourなど、公式の写真条件が異なる'],['後席', 'Executive Loungeの公式写真にはスーパーロングオーバーヘッドコンソールや後席装備を掲載。装備の条件を現車で確認'],['乗降', 'ユニバーサルステップは装着車の公式写真で説明される。全車標準の証拠ではない'],['比較の軸', '動力・駆動・メーカーオプション、後席の利用頻度、諸費用込みの支払総額']],
     inspection: '公式写真のZとExecutive Loungeは2WDとE-Four、内装や装着オプションの条件が異なる例があります。前面だけを並べて同条件の外装差や価格差と解釈せず、写真ごとのキャプションを確認します。中古車のグレード表示は型式と注文書、実車の2列目装備と対応づけてください。',
     decision: '送迎や日常の家族利用ならZの装備で足りるかを実車で試します。後席で長時間過ごす用途ならExecutive Loungeの2列目操作と乗降を同じ家族で確認。どちらも全幅と駐車場の余裕、7人乗車時の荷室、保証と支払総額を記録します。',
-    sources: [['トヨタ 2023年新型アルファード発売資料・装備とグレード','https://global.toyota/jp/newsroom/toyota/39287263.html'],['トヨタ 2023年アルファード／ヴェルファイア公式写真集','https://global.toyota/jp/album/images/39287263/']], related: '/alphard-30-vs-40.html',
+    decisionNote: {
+      title: '2025年のHEV同士に固定して後席の価値を比べる',
+      intro: '2025年1月のHEV Z・FF・7人とHEV Executive Lounge・FF・7人を選べば、動力と駆動、年次をそろえられます。両方とも公表外寸4995×1850×1935mm・最小回転半径5.9m。一方、車重はZ 2160kgとExecutive Lounge 2230kg、公表WLTCは17.7km/Lと17.5km/Lです。WLTCは試験値で、実燃費や中古車の状態ではありません。異なるグレードの価格や装備差を、この燃費差だけで評価しないでください。',
+      body: '同じ家族で2列目に座り、乗降時の動線と操作、3列目を使う日の荷物、欲しい用品の有無を現車で確かめます。中古見積りは納車整備と保証、タイヤ状態をそろえ、別の駆動方式や2023年型へ数値を転用しません。2025年の個別諸元は下記メーカー公式資料でそれぞれ確認してください。',
+      href: '/choose-two-vehicles.html?left=alphard%3A3&leftGrade=toyota-202501-alphard-z-hev-ff&right=alphard%3A3&rightGrade=toyota-202501-alphard-executive-hev-ff', label: '同年HEV・FFを比較',
+    },
+    sources: [['トヨタ 2023年新型アルファード発売資料・装備とグレード','https://global.toyota/jp/newsroom/toyota/39287263.html'],['トヨタ 2023年アルファード／ヴェルファイア公式写真集','https://global.toyota/jp/album/images/39287263/'], ['トヨタ2025年1月HEV Z・FF個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/202501/10155739/'], ['トヨタ2025年1月HEV Executive Lounge・FF個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_HYBRID/202501/10155737/']], related: '/alphard-30-vs-40.html',
   },
   {
     slug: 'voxy-90-sg-vs-sz-grade', car: 'voxy',
