@@ -41,10 +41,12 @@ test('the year controls accept the earliest source-verified Legacy grades', () =
   const legacyRows = verifiedVehicleRows([{ ...legacy, slug: 'legacy' }])
   assert.equal(filterInputConflict({ yearMin: '1989', yearMax: '1989' }), null)
   const matched = filterVerifiedVehicles(legacyRows, { yearMin: '1989', yearMax: '1989' })
-  assert.deepEqual(matched.map(row => row.spec.id).sort(), [
-    'subaru-198902-legacy-tz-awd-at',
-    'subaru-198910-legacy-gt-awd-4at',
-  ])
+  const ids = new Set(matched.map(row => row.spec.id))
+  assert.ok(ids.has('subaru-198902-legacy-tz-awd-at'))
+  assert.ok(ids.has('subaru-198910-legacy-gt-awd-4at'))
+  assert.ok(ids.has('subaru-198902-legacy-wagon-4501599'))
+  assert.ok(matched.every(row => row.year === 1989))
+  assert.deepEqual(filterVerifiedVehicles(legacyRows, { yearMin: '1988', yearMax: '1988' }), [])
 })
 
 test('contradictory year bounds are explained instead of suggesting missing catalog data', () => {

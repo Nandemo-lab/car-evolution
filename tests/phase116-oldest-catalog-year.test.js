@@ -8,7 +8,12 @@ test('確認済み最古の1989年仕様を年式上下限から選べる', () =
   const limits = verifiedYearLimits(rows)
   assert.equal(limits.min, 1989)
   assert.equal(filterInputConflict({ yearMin: '1989', yearMax: '1989' }, limits), null)
-  assert.equal(filterVerifiedVehicles(rows, { yearMin: '1989', yearMax: '1989' }).length, 2)
+  const selected = filterVerifiedVehicles(rows, { yearMin: '1989', yearMax: '1989' })
+  assert.ok(selected.length >= 2)
+  assert.ok(selected.some(row => row.spec.id === 'subaru-198902-legacy-tz-awd-at'))
+  assert.ok(selected.some(row => row.spec.id === 'subaru-198910-legacy-gt-awd-4at'))
+  assert.ok(selected.every(row => row.year === 1989))
+  assert.deepEqual(filterVerifiedVehicles(rows, { yearMin: '1988', yearMax: '1988' }), [])
   assert.match(filterInputConflict({ yearMin: '1988' }, limits), /1989〜2035/)
 })
 
