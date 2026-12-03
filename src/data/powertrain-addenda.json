@@ -15,5 +15,8 @@
   },
   "rav4-50-hybrid-vs-phv-choice": {
     "afterSources": "<section><h2>安全装備をモデル年で確認</h2><p>RAV4の動力方式を比較した後は、2019年発売車と2020年8月改良車でインテリジェントクリアランスソナーの装着条件が異なることを確認。PHVの装備をガソリン・ハイブリッドへ転用しません。</p><p><a href=\"/rav4-2019-2020-parking-safety.html\">公式資料に沿った装備の確認表</a></p></section>"
+  },
+  "solio-2020-mild-vs-2022-hybrid": {
+    "afterSources": "<section data-phase13-seat=\"solio-ma36-2015-g-awd-vs-hybrid-mz-awd\"><h2>2015年の同じ4WDで方式と費用を分ける</h2><p>後年の方式差を読む前に、2015年MA36系の4WDを固定します。Gガソリンは970kg・JC08 22.0km/L、マイルド方式HYBRID MZは990kg・23.8km/L。パラレル方式SZの燃費や装備をこの二車へ転用しません。</p><p><a href=\"/solio-ma36-2015-g-awd-vs-hybrid-mz-awd.html\">年式とグレードを固定した2仕様の比較へ</a></p></section>"
   }
 }

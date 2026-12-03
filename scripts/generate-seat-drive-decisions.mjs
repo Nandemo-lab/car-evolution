@@ -1,12 +1,25 @@
 import { writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
+import { phase126SuzukiSeatDriveSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
+const args = process.argv.slice(2)
+const selectedSlug = args.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+const outputDir = args.find(arg => arg.startsWith('--output-dir='))?.slice('--output-dir='.length)
+const checkOnly = args.includes('--check')
+if (args.some(arg => arg !== '--check' && !arg.startsWith('--slug=') && !arg.startsWith('--output-dir=')) ||
+    args.filter(arg => arg.startsWith('--slug=')).length > 1 || args.filter(arg => arg.startsWith('--output-dir=')).length > 1 ||
+    args.includes('--slug=') || args.includes('--output-dir=') || ((checkOnly || outputDir) && !selectedSlug) ||
+    (selectedSlug && !seatDriveDecisions.some(item => item.slug === selectedSlug))) {
+  throw Error('Use --slug=<existing-decision-slug> [--check] [--output-dir=<directory>] for targeted rendering or checking')
+}
 if (new Set(seatDriveDecisions.map(item => item.slug)).size !== seatDriveDecisions.length) throw new Error('Duplicate decision URL')
 for (const item of seatDriveDecisions) {
+  if (selectedSlug && item.slug !== selectedSlug) continue
   const car = (await import(`../src/cars/${item.car}.js`)).default
   const specs = availableComparisonSpecs(item.car, item.generation)
   const [left, right] = [item.left, item.right].map(id => specs.find(spec => spec.id === id))
@@ -18,7 +31,7 @@ for (const item of seatDriveDecisions) {
   const sameCycle = left.fuelEconomy?.cycle && left.fuelEconomy.cycle === right.fuelEconomy?.cycle
   const economy = spec => Number.isFinite(spec.fuelEconomy?.kmPerL) && spec.fuelEconomy?.cycle
     ? `${spec.fuelEconomy.cycle} ${spec.fuelEconomy.kmPerL.toFixed(1)} km/L` : '未確認'
-  const target = new URL(`${item.slug}.html`, `file://${root}`)
+  const target = outputDir ? resolve(outputDir, `${item.slug}.html`) : new URL(`${item.slug}.html`, `file://${root}`)
   const previous = existsSync(target) ? readFileSync(target, 'utf8') : ''
   // Several existing buyer pages contain individually edited fuel, safety and
   // inspection sections after the generated source section. Regeneration must
@@ -28,6 +41,10 @@ for (const item of seatDriveDecisions) {
   const beforeFooter = previous.indexOf('<footer class="guide-footer">')
   const addenda = afterSource >= 0 && beforeFooter > afterSource
     ? previous.slice(afterSource + sourceEnd.length, beforeFooter).trim() : ''
+  const durableEvidence = phase126SuzukiSeatDriveSupplements[item.slug] || ''
+  const remainingAddenda = durableEvidence
+    ? addenda.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
+    : addenda
   const html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${esc(item.slug)}"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a> <a href="/choose-two-vehicles.html">仕様を比較</a></nav>
@@ -42,10 +59,10 @@ ${row('型式', s => s.code)}${row('定員', s => Number.isInteger(s.seats) ? `$
 <section><h2>次に確認するページ</h2><div class="guide-actions"><a href="${esc(compare)}">この2仕様を比較画面で開く</a><a href="/cars/${esc(item.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="/parking-clearance.html">駐車枠を確認</a><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="${esc(item.related)}">${esc(item.relatedLabel)}</a></div></section>
 ${item.nextGuide ? `<section><h2>同じX系の装備条件</h2><p>${esc(item.nextGuide.reason)} <a href="${esc(item.nextGuide.href)}">${esc(item.nextGuide.label)}</a></p></section>` : ''}
 <section><h2>公式出典と対象範囲</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元：${esc(left.grade)}</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元：${esc(right.grade)}</a></li></ul><p>現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。</p></section>
-${addenda ? `${addenda}\n` : ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${durableEvidence}${remainingAddenda ? `${remainingAddenda}\n` : ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
-  if (process.argv.includes('--check')) {
+  if (checkOnly) {
     if (readFileSync(target, 'utf8') !== html) throw new Error(`Outdated: ${item.slug}`)
   } else writeFileSync(target, html)
 }
-console.log(`${seatDriveDecisions.length} seat/drive decisions ${process.argv.includes('--check') ? 'checked' : 'generated'}`)
+console.log(`${selectedSlug ? 1 : seatDriveDecisions.length} seat/drive decisions ${checkOnly ? 'checked' : 'generated'}`)
