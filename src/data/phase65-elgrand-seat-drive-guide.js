@@ -25,5 +25,6 @@ export const phase65ElgrandSeatDriveGuide = {
     ['日産：2010年版エルグランド主要諸元表', 'https://history.nissan.co.jp/ELGRAND/E52/1008/PDF/elgrand_specification.pdf#page=1'],
   ],
   related: '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
+  nextGuide: { href: '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html', label: 'Urban CHROMEの全長30mm差を確認', reason: '2011年追加のUrban CHROMEが候補なら、通常Highway STARと同じ定員・駆動で公表全長を比べます。' },
   actionHref: '/choose-two-vehicles.html?left=elgrand%3A2', actionLabel: 'E52の席数と駆動を比較する',
 }

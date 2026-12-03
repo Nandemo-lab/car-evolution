@@ -74,6 +74,7 @@ const officialPhotoFallbackGuides = new Set([
   '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
   '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
+  '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
   '/vezel-ru-2013-hybrid-x-vs-gas-x-ff-dct.html',
   '/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html',
   '/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html',
