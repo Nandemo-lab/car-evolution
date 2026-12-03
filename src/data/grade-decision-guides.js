@@ -34,6 +34,7 @@ import { phase78AlphardMxFfFourEightParkingGuide } from './phase78-alphard-mx-ff
 import { phase79AlphardSideLiftFfEngineGuide } from './phase79-alphard-side-lift-ff-engine-guide.js'
 import { phase81Alphard2005MzGRoofSafetyGuide } from './phase81-alphard-2005-mz-g-roof-safety-guide.js'
 import { phase83Alphard2005MxLLiftAccessGuide } from './phase83-alphard-2005-mx-l-lift-access-guide.js'
+import { phase84Alphard2005AsMsSevenFourFuelGuide } from './phase84-alphard-2005-as-ms-seven-four-fuel-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -72,6 +73,8 @@ import { phase80Elgrand350Premium2020Guide } from './phase80-elgrand-350-premium
 import { phase81Nbox2019SensingGuide } from './phase81-nbox-2019-sensing-guide.js'
 import { phase81Elgrand2018250XgHighwayGarageGuide } from './phase81-elgrand-2018-250xg-highway-garage-guide.js'
 import { phase82Nbox2019SlopeGuide } from './phase82-nbox-2019-slope-guide.js'
+import { phase83Nbox2019CustomSlopeGuide } from './phase83-nbox-2019-custom-slope-guide.js'
+import { phase83Elgrand2018350TrimGarageGuide } from './phase83-elgrand-2018-350-trim-garage-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -107,6 +110,7 @@ export const gradeDecisionGuides = [
   phase79AlphardSideLiftFfEngineGuide,
   phase81Alphard2005MzGRoofSafetyGuide,
   phase83Alphard2005MxLLiftAccessGuide,
+  phase84Alphard2005AsMsSevenFourFuelGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -145,6 +149,8 @@ export const gradeDecisionGuides = [
   phase81Nbox2019SensingGuide,
   phase81Elgrand2018250XgHighwayGarageGuide,
   phase82Nbox2019SlopeGuide,
+  phase83Nbox2019CustomSlopeGuide,
+  phase83Elgrand2018350TrimGarageGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

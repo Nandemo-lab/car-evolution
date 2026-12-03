@@ -90,6 +90,7 @@ import { phase79NissanElgrand2020250PremiumSpecs } from './phase79-nissan-elgran
 import { phase80NissanElgrand2020350RemainingSpecs } from './phase80-nissan-elgrand-2020-350-remaining-specs.js'
 import { phase81NissanElgrand2018250XgHighwaySpecs } from './phase81-nissan-elgrand-2018-250xg-highway-specs.js'
 import { phase82NissanElgrand2018250UrbanPremiumSpecs } from './phase82-nissan-elgrand-2018-250-urban-premium-specs.js'
+import { phase83NissanElgrand2018350TrimSpecs } from './phase83-nissan-elgrand-2018-350-trim-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -114,6 +115,7 @@ import { phase80ToyotaAlphard2002MxSideLiftFourSpec } from './phase80-toyota-alp
 import { phase81ToyotaAlphard2005MzGSpecs } from './phase81-toyota-alphard-2005-mz-g-specs.js'
 import { phase82ToyotaAlphard2005MzGFourSpecs } from './phase82-toyota-alphard-2005-mz-g-four-specs.js'
 import { phase83ToyotaAlphard2005MxLLiftSpecs } from './phase83-toyota-alphard-2005-mx-l-lift-specs.js'
+import { phase84ToyotaAlphard2005AsMsFourSpecs } from './phase84-toyota-alphard-2005-as-ms-four-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -134,6 +136,7 @@ import { phase79HondaStepwgn2007RgHddSpecs } from './phase79-honda-stepwgn-2007-
 import { phase80HondaStepwgn2007Spada24Specs } from './phase80-honda-stepwgn-2007-spada24-specs.js'
 import { phase81HondaNbox2019SensingSpecs } from './phase81-honda-nbox-2019-sensing-specs.js'
 import { phase82HondaNbox2019SlopeSpecs } from './phase82-honda-nbox-2019-slope-specs.js'
+import { phase83HondaNbox2019CustomSlopeSpecs } from './phase83-honda-nbox-2019-custom-slope-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -623,6 +626,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase80NissanElgrand2020350RemainingSpecs[key] ?? []),
     ...(phase81NissanElgrand2018250XgHighwaySpecs[key] ?? []),
     ...(phase82NissanElgrand2018250UrbanPremiumSpecs[key] ?? []),
+    ...(phase83NissanElgrand2018350TrimSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -647,6 +651,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase81ToyotaAlphard2005MzGSpecs[key] ?? []),
     ...(phase82ToyotaAlphard2005MzGFourSpecs[key] ?? []),
     ...(phase83ToyotaAlphard2005MxLLiftSpecs[key] ?? []),
+    ...(phase84ToyotaAlphard2005AsMsFourSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
@@ -667,6 +672,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase80HondaStepwgn2007Spada24Specs[key] ?? []),
     ...(phase81HondaNbox2019SensingSpecs[key] ?? []),
     ...(phase82HondaNbox2019SlopeSpecs[key] ?? []),
+    ...(phase83HondaNbox2019CustomSlopeSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
