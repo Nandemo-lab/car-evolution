@@ -144,6 +144,7 @@ export const phase19DistinctGuides = [
   },
   {
     slug: 'crosstrek-gu-2023-mild-vs-2024-strong-hev-cargo', car: 'crosstrek',
+    nextGuide: { href: '/crosstrek-gu-2026-premium-shev-ex-navigation-audio.html', label: '2026年改良S:HEVのナビ・EX差', reason: '2024年追加時のS:HEVと2026年9月改良後ではナビの選択条件が異なります。旧2.0Lと2.5Lの動力差を確認した後、改良後のPremium S:HEV非EXでナビを追加するか、EX標準ナビとハーマンカードン別オプションを選ぶか、同一年次の見積書で比べてください。' },
     title: 'クロストレックのマイルドとS:HEV｜荷室・燃費・EyeSight Xの条件',
     intro: '2022年発表のGU系2.0L e-BOXERと、2024年12月発表の2.5Lストロングハイブリッドを同じ「e-BOXER」として混同せず、駆動方式、荷室、長距離の使用条件を分けます。',
     answer: '初期の2.0L e-BOXERはモーターでエンジンを補助する構成。2024年のS:HEVはシリーズ・パラレル方式、2.5Lエンジンと大型バッテリーを採用しました。2024年発表はPremium S:HEV EXにEyeSight Xを設定しますが、S:HEV全車の同一装備とはしません。',

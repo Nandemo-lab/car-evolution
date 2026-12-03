@@ -21,7 +21,9 @@ const titleFor = url => {
   return title
 }
 
-for (const item of practicalGuides) {
+const requestedSlug = process.argv[2] === '--slug' ? process.argv[3] : null
+if (requestedSlug && !practicalGuides.some(item => item.slug === requestedSlug)) throw new Error(`Unknown practical guide: ${requestedSlug}`)
+for (const item of practicalGuides.filter(item => !requestedSlug || item.slug === requestedSlug)) {
   const [first, second] = item.cars.map(id => cars[id])
   if (!first || !second || first === second) throw new Error(`Invalid vehicle pair: ${item.slug}`)
   if (!item.visual) throw new Error(`Missing image comparison: ${item.slug}`)
@@ -46,4 +48,4 @@ ${addenda[item.slug] || ''}
 `
   writeFileSync(new URL(`${item.slug}.html`, `file://${root}`), html)
 }
-console.log(`Generated ${practicalGuides.length} practical decision guides`)
+console.log(`Generated ${requestedSlug ? 1 : practicalGuides.length} practical decision guides`)
