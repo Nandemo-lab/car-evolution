@@ -25,6 +25,7 @@ import { phase67ElgrandBlackLeatherGuide } from './phase67-elgrand-black-leather
 import { phase68KicksXplusGTireGuide } from './phase68-kicks-xplus-g-tire-guide.js'
 import { phase69SerenaXvPackageGuide } from './phase69-serena-xv-package-guide.js'
 import { phase70ElgrandGVipParkingGuide } from './phase70-elgrand-g-vip-parking-guide.js'
+import { phase71KicksRockCreekParkingGuide } from './phase71-kicks-rock-creek-parking-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -51,6 +52,7 @@ export const gradeDecisionGuides = [
   phase68KicksXplusGTireGuide,
   phase69SerenaXvPackageGuide,
   phase70ElgrandGVipParkingGuide,
+  phase71KicksRockCreekParkingGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
