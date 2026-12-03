@@ -20,5 +20,6 @@ export const phase73Elgrand2020SeatUrbanGuide = {
     ['日産：2020年10月主要諸元表（3ページ）', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3'],
   ],
   related: '/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html',
+  nextGuide: { href: '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html', label: '同年次の250Sと350で指定燃料・7/8席を比較', reason: '3.5Lの350も候補なら、2020年の同じ駆動と席数でWLTC、プレミアム燃料と発売時本体差を固定して比較します。' },
   actionHref: '/choose-two-vehicles.html?left=elgrand%3A2', actionLabel: 'E52の定員・駆動を比べる',
 }
