@@ -2,6 +2,17 @@
 // No illustration is used until its grade and exterior have been checked.
 export const phase13SeatDriveThird = [
   {
+    slug: 'serena-c28-launch-xv-gas-vs-epower-eight', car: 'serena', generation: 5, image: '',
+    title: 'セレナC28 XVのガソリンとe-POWER｜8人のまま費用と車重を比べる',
+    description: '2022年12月ガソリンXVと2023年4月e-POWER XVのFF・8人。日産発表時の同じXV列で型式、車重、WLTCと購入判断を照合。',
+    left: 'nissan-202212-serena-xv-gas-ff-eight', right: 'nissan-202304-serena-epower-xv-ff-eight',
+    lead: '同じXV・FF・8人乗りを探す家族には、2022年12月発売のガソリン車と2023年4月発売のe-POWER車があります。後年のXVパッケージや7人LUXION、4WDを混ぜず、発表時の列で日常の送迎と長距離移動を考えます。',
+    answer: '日産の発表時諸元ではどちらも4690×1695×1870mm、最小回転半径5.7m、8人乗り。ガソリンXVは5BA-C28・1680kg・WLTC 13.0km/L、e-POWER XVは6AA-GC28・1810kg・19.3km/Lです。公表車重は130kg異なり、Xの20.6km/LをXVへ移すと誤ります。',
+    situation: '同じ装備と付属品にできるか見積書で確認し、年間距離と燃料単価を同じにして燃料費の参考値を計算します。価格差、保証、電池関連費用は別欄です。8人で三列目を使う日はベビーカーと旅行荷物が残るか、両車の後部ゲートと2列目の動線を現車で試します。',
+    check: '車検証に加えXVの正式名称と発売年を販売書面で確認します。両車とも外形と席数は同じなので、写真やGC28/C28の型式だけで装着オプションと機関の状態を決めないでください。機械式駐車場の重量上限に近い場合は1810kgの公表値、乗員・用品・設備規約を管理者へ伝えて適合を確認します。',
+    related: '/serena-c28-2023-x-epower-eight-vs-2022-gas.html', relatedLabel: '標準Xの燃費は別列で確認',
+  },
+  {
     slug: 'serena-c28-2024-x-awd-gas-vs-e4orce-seats', car: 'serena', generation: 5, image: '',
     title: 'セレナC28の4WD X｜ガソリン8人とe-4ORCE 7人の判断',
     description: '2024年秋のX・4WDでガソリン8人とシリーズ式e-POWERのe-4ORCE 7人を比較。全高、車重、WLTC、定員を固定。',
@@ -17,9 +28,9 @@ export const phase13SeatDriveThird = [
     title: 'セレナC28 Xの8人乗り｜e-POWERとガソリンの型式確認',
     description: '2022年11月のガソリンXと2023年4月のe-POWER X、いずれもFF・8人。外寸共通でも動力と型式を分ける。',
     left: 'nissan-c28-202211-x-ff', right: 'nissan-202304-serena-epower-x-ff-eight',
-    lead: 'C28の8人乗りを保ちたい家庭には、ガソリンXとe-POWER Xのどちらも候補になります。ただし2022年11月と2023年4月の別発売列であり、内外装が同じに見えても動力は異なります。',
-    answer: '日産の個別諸元では両車4690×1695×1870mm、FF、8人。ガソリンXは5BA-C28の2.0L、e-POWER Xは6AA-GC28の1.4L発電用エンジン＋駆動モーターです。e-POWER側はWLTC 19.3km/L、ガソリンX側の本登録資料には測定条件を固定した燃費と車重がなく未確認です。19.3と推測値を引き算しません。',
-    situation: '三列目に人を乗せる日の乗り降りと荷物を両車で試します。燃料費はガソリンXの対象年次の正式諸元を販売店で確認してから同じ走行距離で算出し、車両価格・保証・電池関連費用を別に書きます。',
+    lead: 'C28の8人乗りを保ちたい家庭には、ガソリンXとe-POWER Xのどちらも候補になります。ただし2022年11月発表・12月発売と2023年4月発売の別の販売期であり、内外装が同じに見えても動力は異なります。',
+    answer: '日産の個別諸元では両車4690×1695×1870mm、FF、8人。ガソリンXは5BA-C28の2.0L、e-POWER Xは6AA-GC28の1.4L発電用エンジン＋駆動モーターです。同じ公表WLTCでガソリンXは13.4km/L・1670kg、e-POWER Xは20.6km/L・1790kgです。試験値の差を実燃費や購入費の差へそのまま換算しません。',
+    situation: '三列目に人を乗せる日の乗り降りと荷物を両車で試します。燃料費は双方の対象年次と同じ走行距離・燃料単価を固定して試算し、車両価格・保証・電池関連費用を別に書きます。',
     check: 'C28/GC28の型式、正式グレード、8人定員を車検証で確認。シリーズ式の駆動用電池とガソリン車の整備記録は別の項目で照合し、同じ「X」の広告だけで動力を決めません。',
     related: '/serena-c28-2024-x-awd-gas-vs-e4orce-seats.html', relatedLabel: '4WD側の座席差も確認',
   },
@@ -36,6 +47,7 @@ export const phase13SeatDriveThird = [
   },
   {
     slug: 'kicks-p16-2026-x-simple-vs-g-ff-fuel', car: 'kicks', generation: 1, image: '',
+    nextGuide: { href: '/kicks-p16-2026-x-simple-vs-x-audio.html', label: '同じX系の音響・価格を確認', reason: '燃費の比較相手GはXと装備・車重が異なります。オーディオレスが必要十分なら、Xシンプルパッケージと標準Xの2026年本体差259,600円を先に見積もり、画面や通信機能は注文する個体のオプション欄で確認します。' },
     title: '新型キックスXシンプルとG｜FF同士の燃費差を読む',
     description: '2026年6月P16、e-POWER FF・5人のXシンプルパッケージとG。WLTC 25.7/23.4km/Lと車重差をグレード条件とともに確認。',
     left: 'nissan-202606-kicks-x-simple-ff', right: 'nissan-202606-kicks-g-ff',

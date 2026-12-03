@@ -90,7 +90,7 @@ const generations = [
     era: '4代目',
     title: 'C26型',
     code: 'C26',
-    comparisonCodes: ['HC26', 'HFC26', 'NC26', 'FNC26'],
+    comparisonCodes: ['HC26', 'HFC26', 'NC26', 'FNC26', 'FPC26', 'FNPC26'],
     startYear: '2010',
     yearRange: '2010–2016',
     period: '2010年〜2016年',
