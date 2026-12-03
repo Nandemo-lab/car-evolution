@@ -134,6 +134,7 @@ import { phase94ToyotaVellfire2008VFourZSevenSpecs } from './phase94-toyota-vell
 import { phase95ToyotaVellfire2008ZFourSevenSpec } from './phase95-toyota-vellfire-2008-z-four-seven-spec.js'
 import { phase96ToyotaAlphard2008SFfFourEightSpecs } from './phase96-toyota-alphard-2008-s-ff-four-eight-specs.js'
 import { phase97ToyotaAlphard2008SCFfSevenSpecs } from './phase97-toyota-alphard-2008-s-c-ff-seven-specs.js'
+import { phase98ToyotaAlphard2008350XSpecs } from './phase98-toyota-alphard-2008-350x-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -168,6 +169,7 @@ import { phase93HondaNbox2020CustomSlopeSpecs } from './phase93-honda-nbox-2020-
 import { phase94HondaNbox2020CustomEx4wdSpecs } from './phase94-honda-nbox-2020-custom-ex-4wd-specs.js'
 import { phase95HondaNbox2023CustomSlopeSpecs } from './phase95-honda-nbox-2023-custom-slope-specs.js'
 import { phase96HondaNbox2023ExTurboSpecs } from './phase96-honda-nbox-2023-ex-turbo-specs.js'
+import { phase97HondaNbox2023CustomL4wdSpecs } from './phase97-honda-nbox-2023-custom-l-4wd-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -701,6 +703,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase95ToyotaVellfire2008ZFourSevenSpec[key] ?? []),
     ...(phase96ToyotaAlphard2008SFfFourEightSpecs[key] ?? []),
     ...(phase97ToyotaAlphard2008SCFfSevenSpecs[key] ?? []),
+    ...(phase98ToyotaAlphard2008350XSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
@@ -735,6 +738,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase94HondaNbox2020CustomEx4wdSpecs[key] ?? []),
     ...(phase95HondaNbox2023CustomSlopeSpecs[key] ?? []),
     ...(phase96HondaNbox2023ExTurboSpecs[key] ?? []),
+    ...(phase97HondaNbox2023CustomL4wdSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
