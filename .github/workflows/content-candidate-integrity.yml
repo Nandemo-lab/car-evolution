@@ -5,6 +5,7 @@ on:
       - main
       - 'codex/phase*-integrated-*'
       - 'codex/phase*-release-*'
+      - 'codex/phase*-continuation-*'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +24,7 @@ jobs:
       - name: Compare candidate URLs with current published sitemap
         run: |
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
-          node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence
+          node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence docs/operations/production-baseline.json "${{ github.event.pull_request.head.sha || github.sha }}"
       - name: Preserve publication and indexing review files
         if: always()
         uses: actions/upload-artifact@v5
