@@ -1094,7 +1094,7 @@ export function validateExactSpec(spec, generation, label) {
             spec.turningRadius !== 5.3 || spec.seats !== 5 || !spec.powertrain.endsWith(gearbox)) {
           report('Honda CR-V 1998 facelift FF/fullmark and 4WD/performa differ from source')
         }
-      } else if (slug === 'cr-v' && /^honda-200510-crv-/.test(spec.id)) {
+      } else if (slug === 'cr-v' && /^honda-200510-crv-/.test(spec.id) && !spec.id.endsWith('-phase70')) {
         const columns = [
           ['iL', '4WD', 'CBA-RD7', 4540, 1500, 11.6, 5.3],
           ['iL-D', '4WD', 'CBA-RD7', 4420, 1520, 11.0, 5.5],
@@ -1738,6 +1738,29 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
           errors.push(`rav4:3:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'cr-v' && selection.index === 1) {
+      const rows = {
+        'honda-200510-crv-il-d-ff-sunroof-phase70': ['FF', 'CBA-RD6', 1470, 12.0],
+        'honda-200510-crv-il-d-4wd-sunroof-phase70': ['4WD', 'CBA-RD7', 1540, 11.0],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase70') && spec.id?.includes('crv-'))
+      if (additions.length !== 2) errors.push('cr-v:1: Honda 2005 sunroof matrix incomplete')
+      for (const spec of additions) {
+        const [drive, code, weight, economy] = rows[spec.id] ?? []
+        if (!drive || spec.grade !== `2005年10月 iL-D・${drive}・5AT・5人乗り（電動サンルーフ装着・背面スペアタイヤなし）` ||
+            spec.code !== code || spec.length !== 4420 || spec.width !== 1785 || spec.height !== 1710 ||
+            spec.wheelbase !== 2620 || spec.turningRadius !== 5.5 || spec.seats !== 5 ||
+            spec.weight !== weight || spec.drive !== drive || spec.powertrain !== 'K24A 2.354L ガソリン・5AT' ||
+            spec.fuelEconomy?.cycle !== '10・15' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/cr-v/2006/grade-data/' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2005/4051028-cr-v.html' ||
+            spec.sourceCondition !== '2005年10月 iL-D電動サンルーフ装着、背面スペアタイヤ非装着。装着車重量と室内高の別欄を採用。' ||
+            spec.sourceColumn !== `iL-D / ${drive} / ${code} / 5 / sunroof ${weight}kg / no rear spare / cabin 1210mm`)
+          errors.push(`cr-v:1:${spec.id}: Honda 2005 sunroof catalog differs`)
+        const same = candidates.filter(other => other.id !== spec.id && other.code === spec.code && other.weight === spec.weight && other.length === spec.length && other.drive === spec.drive)
+        if (same.length) errors.push(`cr-v:1:${spec.id}: duplicate measured configuration`)
       }
     }
     if (selection.car.slug === 'cr-v' && selection.index === 3) {
