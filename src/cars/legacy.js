@@ -11,6 +11,7 @@ const generations = [
 export default {
   eyebrow:'CARVISTA',vehicleName:'LEGACY',brand:'スバル',maker:'SUBARU',order:36,
   aliases:['レガシィ','れがしぃ','LEGACY','レガシー','B4','ツーリングワゴン','TOURING WAGON','アウトバック','OUTBACK','BC5','BF5','BD5','BG5','BG9','BE5','BH5','BH9','BHE','BL5','BP5','BP9','BPE','BLE','BM9','BMM','BR9','BRM','BRG','BRF','BN9','BS9','BT5'],
+  variantAliasEvidence: { B4: 'B4', 'ツーリングワゴン': 'Touring Wagon', 'TOURING WAGON': 'Touring Wagon', 'アウトバック': 'Outback', OUTBACK: 'Outback' },
   designRole:'セダン、Touring Wagon、Outbackへ枝分かれしたSUBARUのグランドツーリング系譜。',
   designIdentity:['Grand Touring','Symmetrical AWD','Three body lineages'],designAvoid:['body-type mixing','US-only generation mixing','grade-generalization'],
   representativeGrade:'4代目 Touring Wagon 2.0GT（2006年改良後）',representativeColor:'Newport Blue Pearl',heroScrim:'8, 10, 13',
