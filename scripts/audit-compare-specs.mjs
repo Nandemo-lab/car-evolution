@@ -1718,6 +1718,30 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const benchTurbo = {
+        'honda-201910-nbox-bench-turbo-normal-ff-phase84': ['N-BOX G・Lターボ Honda SENSING', 'FF', '6BA-JF3', 1790, 910, 20.4, '14インチ'],
+        'honda-201910-nbox-bench-turbo-normal-4wd-phase84': ['N-BOX G・Lターボ Honda SENSING', '4WD', '6BA-JF4', 1815, 980, 19.4, '14インチ'],
+        'honda-201910-nbox-bench-turbo-custom-ff-phase84': ['N-BOX Custom G・Lターボ Honda SENSING', 'FF', '6BA-JF3', 1790, 930, 20.2, '15インチ'],
+        'honda-201910-nbox-bench-turbo-custom-4wd-phase84': ['N-BOX Custom G・Lターボ Honda SENSING', '4WD', '6BA-JF4', 1815, 990, 19.0, '15インチ'],
+      }
+      const benchRows = candidates.filter(row => /^honda-201910-nbox-bench-turbo-.*-phase84$/.test(row.id))
+      if (benchRows.length !== 4) errors.push('n-box:1: 2019 bench turbo normal/Custom FF/4WD quartet incomplete')
+      for (const row of benchRows) {
+        const [name, drive, code, height, weight, economy, wheel] = benchTurbo[row.id] ?? []
+        if (!name || row.grade !== `2019年10月 ${name}・${drive}・CVT＋パドルシフト・4人乗り（ベンチシート、SENSING装着車）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== 'S07B 0.658L ガソリンターボ・CVT＋パドルシフト' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2019/4191003-n-box.html' ||
+            row.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / bench ${wheel} / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: 2019 bench turbo official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
