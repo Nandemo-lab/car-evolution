@@ -1966,6 +1966,31 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`n-box:0:${spec.id}: duplicate measured configuration`)
       }
     }
+    if (selection.car.slug === 'n-box' && selection.index === 1) {
+      const rows = {
+        'honda-201708-custom-gl-sensing-ff-phase77': ['FF', 'DBA-JF3', 1790, 900, 27.0, 4.5],
+        'honda-201708-custom-gl-sensing-4wd-phase77': ['4WD', 'DBA-JF4', 1815, 970, 25.4, 4.7],
+      }
+      const additions = candidates.filter(spec => /^honda-201708-custom-gl-sensing-(?:ff|4wd)-phase77$/.test(spec.id))
+      if (additions.length !== 2) errors.push('n-box:1: Honda 2017 Custom G L SENSING matrix incomplete')
+      for (const spec of additions) {
+        const [drive, code, height, weight, economy, radius] = rows[spec.id] ?? []
+        if (!drive || spec.grade !== `2017年8月 N-BOX Custom G・L Honda SENSING・${drive}・CVT・4人乗り（装着車標準諸元・ベンチシート）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2520 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== 'S07B 0.658L 自然吸気ガソリン・CVT' ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/201708/P26.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2017/4170831-n-box.html' ||
+            spec.sourceTableColumn !== `N-BOX Custom G・L Honda SENSING / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / bench / ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${spec.id}: Honda 2017 Custom G L catalog differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.powertrain, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:1:${spec.id}: duplicate measured configuration`)
+      }
+    }
     if (selection.car.slug === 'n-box' && selection.index === 2) {
       const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
       if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')

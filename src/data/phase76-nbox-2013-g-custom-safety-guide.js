@@ -22,4 +22,5 @@ export const phase76Nbox2013GCustomSafetyGuide = {
   related: '/nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking.html',
   actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201312-nbox-g-ff-phase76&right=n-box%3A0&rightGrade=honda-201312-custom-g-ff-phase76',
   actionLabel: '2013年の通常GとCustom Gを比較する',
+  nextGuide: { href: '/nbox-jf3-2017-custom-gl-vs-ex-front-seat-family.html', label: '2代目Customの助手席構成', reason: '2017年の2代目では助手席スーパースライドと後席の標準スライドを分け、Custom G・LとG・EXを現車で比べます。' },
 }
