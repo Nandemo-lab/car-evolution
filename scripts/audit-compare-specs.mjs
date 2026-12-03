@@ -1939,6 +1939,33 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`n-box:0:${spec.id}: duplicate measured configuration`)
       }
     }
+    if (selection.car.slug === 'n-box' && selection.index === 0) {
+      const rows = {
+        'honda-201312-nbox-g-ff-phase76': ['N-BOX G', 'FF', 'DBA-JF1', 1780, 950, 25.2, 4.5],
+        'honda-201312-nbox-g-4wd-phase76': ['N-BOX G', '4WD', 'DBA-JF2', 1800, 990, 23.2, 4.7],
+        'honda-201312-custom-g-ff-phase76': ['N-BOX Custom G', 'FF', 'DBA-JF1', 1780, 960, 25.2, 4.5],
+        'honda-201312-custom-g-4wd-phase76': ['N-BOX Custom G', '4WD', 'DBA-JF2', 1800, 1010, 23.2, 4.7],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase76') && spec.id?.startsWith('honda-201312-'))
+      if (additions.length !== 4) errors.push('n-box:0: Honda 2013 naturally aspirated G matrix incomplete')
+      for (const spec of additions) {
+        const [trim, drive, code, height, weight, economy, radius] = rows[spec.id] ?? []
+        if (!trim || spec.grade !== `2013年12月 ${trim}・自然吸気・${drive}・CVT・4人乗り（2015年1月終売時標準仕様）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2520 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== 'S07A 0.658L 自然吸気ガソリン・CVT' ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/nbox/2015/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2013/4131225-n-box.html' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`n-box:0:${spec.id}: Honda 2013 naturally aspirated catalog differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.powertrain, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:0:${spec.id}: duplicate measured configuration`)
+      }
+    }
     if (selection.car.slug === 'n-box' && selection.index === 2) {
       const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
       if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')

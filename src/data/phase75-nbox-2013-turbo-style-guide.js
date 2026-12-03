@@ -23,4 +23,5 @@ export const phase75Nbox2013TurboStyleGuide = {
   related: '/nbox-jf1-2011-custom-g-vs-turbo-driving-cost.html',
   actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201312-nbox-turbo-l-ff-phase75&right=n-box%3A0&rightGrade=honda-201312-custom-turbo-a-ff-phase75',
   actionLabel: '2013年通常とCustomターボFFを比較する',
+  nextGuide: { href: '/nbox-jf1-2013-g-vs-custom-g-safety-options.html', label: '2013年自然吸気Gの安全装備', reason: 'ターボ以外を選ぶ場合はGとCustom Gの安全オプションと発売時本体差を同じ駆動で確認します。' },
 }
