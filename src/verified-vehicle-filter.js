@@ -1,5 +1,9 @@
 import { availableComparisonSpecs } from './compare-selection.js'
 import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
+import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
+
+// Keep the controls aligned with the earliest published source-backed grade.
+export const VERIFIED_YEAR_BOUNDS = Object.freeze({ min: 1989, max: 2035 })
 
 // A row represents one year/grade/drive combination backed by its own source.
 // Missing facts remain unknown; a model name or body shape never fills a gap.
@@ -17,11 +21,11 @@ export function verifiedVehicleRows(cars) {
 // hybrids also contain a gasoline engine, while a BEV has no fuel economy.
 export function powertrainCategory(value) {
   const text = String(value || '')
-  if (/プラグインハイブリッド|PHEV|PHV/i.test(text)) return 'プラグインハイブリッド'
+  if (/プラグインハイブリッド|plug[\s-]*in|PHEV|PHV/i.test(text)) return 'プラグインハイブリッド'
   if (/BEV|電気自動車/.test(text)) return '電気自動車'
-  if (/ハイブリッド|e:HEV|e-POWER|e-BOXER|ガソリン.*モーター/i.test(text)) return 'ハイブリッド'
-  if (/ディーゼル/.test(text)) return 'ディーゼル'
-  if (/ガソリン/.test(text)) return 'ガソリン'
+  if (/ハイブリッド|HYBRID|e:HEV|e-POWER|e-BOXER|ガソリン.*モーター/i.test(text)) return 'ハイブリッド'
+  if (/ディーゼル|軽油/.test(text)) return 'ディーゼル'
+  if (/ガソリン|レギュラー|ハイオク|無鉛プレミアム/.test(text)) return 'ガソリン'
   return null
 }
 
@@ -40,8 +44,13 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (filters.vehicleQuery) {
       const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
-      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...(car.aliases || []), car.brand || car.maker,
-        generation?.title, generation?.code,
+      // Model aliases may include chassis codes. A code has to belong to
+      // this exact grade row; a generation's code list can contain other drives.
+      const aliases = scopedVehicleAliases(car, [spec.grade, generation?.title]).filter(alias => !/\d/.test(alias) ||
+        [generation?.title, spec.grade, spec.code].some(value =>
+          value && normalizeModelQuery(value).includes(normalizeModelQuery(alias))))
+      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...aliases, car.brand || car.maker,
+        generation?.title,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
       if (terms.some(term => !matchesVehicleTerm(term, labels, spec.grade))) return false
@@ -65,6 +74,23 @@ export function filterVerifiedVehicles(rows, filters = {}) {
 }
 
 export function filterInputConflict(filters = {}) {
+  // Invalid numeric controls must not look like an absence of documented
+  // grades. Browser form validation does not run when filters update on input.
+  const numeric = {
+    yearMin: ['発売年以降', VERIFIED_YEAR_BOUNDS.min, VERIFIED_YEAR_BOUNDS.max, 1],
+    yearMax: ['発売年以前', VERIFIED_YEAR_BOUNDS.min, VERIFIED_YEAR_BOUNDS.max, 1],
+    lengthMax: ['全長の上限', 2000, 7000, 1], widthMax: ['全幅の上限', 1200, 2600, 1],
+    heightMax: ['全高の上限', 1100, 3500, 1], turningRadiusMax: ['最小回転半径の上限', 3, 9, 0.1],
+  }
+  for (const [name, [label, min, max, step]] of Object.entries(numeric)) {
+    const raw = filters[name]
+    if (raw === '' || raw == null) continue
+    const value = Number(raw)
+    if (!Number.isFinite(value) || value < min || value > max ||
+        Math.abs(value / step - Math.round(value / step)) > 1e-8) {
+      return `${label}は${min}〜${max}の範囲で${step === 1 ? '整数' : '0.1刻み'}を入力してください。`
+    }
+  }
   const min = Number(filters.yearMin)
   const max = Number(filters.yearMax)
   if (filters.yearMin && filters.yearMax && Number.isFinite(min) && Number.isFinite(max) && min > max) {
