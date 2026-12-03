@@ -17,7 +17,7 @@ const japaneseNames = {
   stepwgn: 'ステップワゴン ステップワゴン',
   'n-box': 'エヌボックス エヌボクス NBOX',
   freed: 'フリード',
-  'delica-d5': 'デリカ デリカD5',
+  'delica-d5': 'デリカ デリカD5 DELICA D5',
   solio: 'ソリオ',
   spacia: 'スペーシア',
   tanto: 'タント',
@@ -70,6 +70,7 @@ function searchTokens(car, generation, specs = []) {
   return [
     car.maker,
     car.searchName || car.vehicleName,
+    car.slug,
     ...scopedVehicleAliases(car, [generation.title, ...specs.map(spec => spec.grade)]).filter(alias => !/\d/.test(alias) || normalizeModelQuery(alias).length <= 2 ||
       knownCodes.some(code => code.includes(normalizeModelQuery(alias)))),
     japaneseNames[car.slug],
