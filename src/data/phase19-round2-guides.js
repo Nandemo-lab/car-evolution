@@ -368,6 +368,16 @@ export const phase19Round2Guides = [
     checkSteps: ['80系HEVのFFと90系HEVのE-Fourを駆動表で分ける。','タイヤ・駆動系・電池診断と7人定員を現車で確認する。','冬道用途と総支払を同じ条件で比較する。'],
     sources: [['トヨタ2014年ノア・ヴォクシー発売と駆動表','https://global.toyota/jp/newsroom/toyota/21775271.html'],['トヨタ2022年新型ノア・E-Fourと価格表','https://global.toyota/jp/newsroom/toyota/36614622.html']],
     related: '/noah-80-2014-si-ff-4wd-height.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '冬用タイヤを含む総額を比較',
+    decisionTable: {
+      title: '冬の駆動条件から候補を減らす',
+      columns: ['必要条件', '2014年80系ハイブリッド', '2022年90系ハイブリッド'],
+      rows: [
+        ['電気式4WDが必須', '発売時はFFのみ。候補から外す', 'E-Fourを候補に残す。発売時は7人仕様を照合'],
+        ['FFでも運用できる', 'FF個体の整備と価格を確認', 'FFも含めて同じ席数と荷物で比べる'],
+        ['燃料差を金額にしたい', '2014年のJC08だけをWLTCから引かない', '同じ測定方式・正確な型式の値を揃えてから試算'],
+      ],
+      body: '冬用タイヤを装着したときの車庫出入口と、三列目を使う日の荷室を両世代で試してください。E-Fourという名称は雪道での停止距離を保証しません。',
+    },
   },
   {
     slug: 'serena-c27-2018-vs-c28-2023-epower-engine', car: 'serena',
