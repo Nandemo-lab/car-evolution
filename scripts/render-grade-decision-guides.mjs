@@ -3,8 +3,11 @@ import { phase19ExistingSupplement } from '../src/data/phase19-existing-suppleme
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
+import { nissanGradeRegenerationSupplements } from '../src/data/nissan-grade-regeneration-supplements.js'
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-for (const item of gradeDecisionGuides) {
+const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+if (slug && !gradeDecisionGuides.some(item => item.slug === slug)) throw Error(`Unknown grade guide: ${slug}`)
+for (const item of gradeDecisionGuides.filter(item => !slug || item.slug === slug)) {
   if (item.facts.length < 4 || item.sources.length < 2 || !(item.imageOmittedReason || item.imageLabel?.includes('制作画像')) || !item.inspection) throw Error(`Insufficient grade guide ${item.slug}`)
   const rows = item.facts.map(([key, value]) => `<tr><th scope="row">${esc(key)}</th><td>${esc(value)}</td></tr>`).join('')
   const fieldCheck = item.fieldCheck || gradeVehicleChecks[item.slug]
@@ -19,7 +22,7 @@ for (const item of gradeDecisionGuides) {
   const stepHtml = steps.map(step => `<li>${esc(step)}</li>`).join('')
   const html = `<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head><body><main class="sibling-guide sienta-code-guide"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav><header class="guide-hero"><h1>${esc(item.title)}</h1><p>${esc(item.intro)}</p></header><section class="guide-answer"><h2>先に結論</h2><p>${esc(item.answer)}</p></section>${visual}<section><h2>同じ条件で照合する表</h2><div class="table-scroll"><table><tbody>${rows}</tbody></table></div><p>発売資料の説明は発表時点の仕様です。グレード、駆動方式、メーカーオプションと年次を購入候補ごとに固定してください。</p></section><section><h2>写真と見積書で食い違いやすい条件</h2><p>${esc(item.inspection)}</p></section>${fieldCheck ? `<section><h2>現車で確かめる項目</h2><p>${esc(fieldCheck)}</p></section>` : ''}${scenario ? `<section data-purchase-scenario="${esc(item.slug)}"><h2>${esc(scenario.heading)}</h2><p>${esc(scenario.body)}</p></section>` : ''}<section><h2>購入前に試すこと</h2><p>${esc(item.decision)}</p><ol class="steps">${stepHtml}</ol></section><section><h2>世代の違いと比較ツール</h2><div class="guide-actions"><a href="/cars/${esc(item.car)}.html">歴代モデルと公式資料</a><a href="${esc(item.related)}">関連する世代比較</a><a href="${esc(actionHref)}">${esc(actionLabel)}</a></div></section><section><h2>メーカー公式資料</h2><ul class="sources">${sources}</ul><p>画像の完全照合は未確認です。装備は現車と型式・年次別の公式資料で確定してください。</p></section>${item.nextGuide ? `<section><h2>同じグレードをさらに絞る</h2><p>${esc(item.nextGuide.reason)} <a href="${esc(item.nextGuide.href)}">${esc(item.nextGuide.label)}</a></p></section>` : ''}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>`
   const previous = await readFile(`${item.slug}.html`, 'utf8').catch(() => '')
-  const continuation = (previous.match(/<section class="cross-segment-next">[\s\S]*?<\/section>/)?.[0] || '') +
+  let continuation = (previous.match(/<section class="cross-segment-next">[\s\S]*?<\/section>/)?.[0] || '') +
     (previous.match(/<section><h2>安全装備をモデル年で確認<\/h2>[\s\S]*?<\/section>/)?.[0] || '') +
     (previous.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0] || '') +
     (previous.match(/<section><h2>1999年ZE1を同じハイブリッドとして扱わない<\/h2>[\s\S]*?<\/section>/)?.[0] || '') +
@@ -35,6 +38,21 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase79-premium>[\s\S]*?<\/section>/)?.[0] || '')
-  await writeFile(`${item.slug}.html`, continuation ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`) : html)
+  // Preserve the existing source-backed decision before the newer turbo follow-up.
+  if (item.slug === 'roox-bb-standard-vs-highwaystar') {
+    const family = continuation.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0]
+    if (family) continuation = continuation.replace(family, '') + family
+  }
+  const renderedWithExisting = continuation
+    ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`)
+    : html
+  let rendered = renderedWithExisting
+  for (const { before, html: supplement } of nissanGradeRegenerationSupplements[item.slug] || []) {
+    if (rendered.split(before).length !== 2) throw Error(`Missing or ambiguous supplement anchor: ${item.slug}`)
+    rendered = rendered.replace(before, `${supplement}${before}`)
+  }
+  if (process.argv.includes('--check')) {
+    if (previous !== rendered) throw Error(`Outdated: ${item.slug}`)
+  } else await writeFile(`${item.slug}.html`, rendered)
 }
 console.log(`Rendered ${gradeDecisionGuides.length} grade decision guides`)
