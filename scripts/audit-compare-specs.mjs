@@ -1647,6 +1647,32 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    if (selection.car.slug === 'n-box' && selection.index === 1) {
+      const expected = {
+        'honda-201910-nbox-g-ff-phase81': ['N-BOX G Honda SENSING', 'FF', '6BA-JF3', 1790, 890, 21.8, false, '自然吸気・ベンチシート'],
+        'honda-201910-nbox-g-4wd-phase81': ['N-BOX G Honda SENSING', '4WD', '6BA-JF4', 1815, 950, 20.4, false, '自然吸気・ベンチシート'],
+        'honda-201910-nbox-custom-ex-turbo-ff-phase81': ['N-BOX Custom G・EXターボ Honda SENSING', 'FF', '6BA-JF3', 1790, 960, 20.2, true, 'ターボ・助手席スーパースライド'],
+        'honda-201910-nbox-custom-ex-turbo-4wd-phase81': ['N-BOX Custom G・EXターボ Honda SENSING', '4WD', '6BA-JF4', 1815, 1020, 19.0, true, 'ターボ・助手席スーパースライド'],
+      }
+      const additions = candidates.filter(row => /^honda-201910-nbox-.*-phase81$/.test(row.id))
+      if (additions.length !== 4) errors.push('n-box:1: 2019 Honda SENSING quartet incomplete')
+      for (const row of additions) {
+        const [name, drive, code, height, weight, economy, turbo, seat] = expected[row.id] ?? []
+        if (!name || row.grade !== `2019年10月 ${name}・${drive}・CVT・4人乗り（${seat}、SENSING装着車）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== `S07B 0.658L ガソリン${turbo ? 'ターボ・CVT＋パドルシフト' : '・CVT'}` ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2019/4191003-n-box.html' ||
+            row.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / ${seat} / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: 2019 archive column differs`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
+    }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
         'honda-200711-stepwgn-g-ff': ['G', 'FF', 'DBA-RG1', 1530, 12.6],
