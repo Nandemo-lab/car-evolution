@@ -26,5 +26,6 @@ export const phase66ElgrandUrbanChromeGuide = {
     ['日産：Urban CHROME 350・4WD・8人G36', 'https://history.nissan.co.jp/ELGRAND/E52/1008/e521008g36.html?gradeID=G36&model=ELGRAND'],
   ],
   related: '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
+  nextGuide: { href: '/elgrand-e52-2012-black-leather-4wd-weight-fuel.html', label: '2012年Black Leatherの重量と燃費を確認', reason: '革内装の特別仕様は別の発売年と車両重量なので、4WD・7人乗りの公表燃費を個別に照合します。' },
   actionHref: '/parking-clearance.html', actionLabel: '車庫の長さと用品を確認する',
 }

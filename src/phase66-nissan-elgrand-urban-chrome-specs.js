@@ -24,6 +24,7 @@ export const phase66NissanElgrandUrbanChromeSpecs = {
     row({ gradeId: '38', engine: 250, drive: 'FF', seats: 8, weight: 1920, economy: 10.8, optionBoundary: '掲載値はJC08。' }),
     row({ gradeId: '39', engine: 250, drive: '4WD', seats: 7, weight: 1980, economy: 10.4, optionBoundary: 'オプションで2000kg以上はJC08 10.2km/L。' }),
     row({ gradeId: '33', engine: 350, drive: 'FF', seats: 7, weight: 2000, economy: 9.4, optionBoundary: 'プレミアムガソリン指定。' }),
+    row({ gradeId: '35', engine: 350, drive: '4WD', seats: 7, weight: 2060, economy: 9.2, optionBoundary: 'オプションで2110kg以上はJC08 9.0km/L。プレミアムガソリン指定。' }),
     row({ gradeId: '36', engine: 350, drive: '4WD', seats: 8, weight: 2060, economy: 9.2, optionBoundary: 'オプションで2110kg以上はJC08 9.0km/L。プレミアムガソリン指定。' }),
   ],
 }
