@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises'
 import { availableComparisonSpecs, parseComparisonQuery } from '../src/compare-selection.js'
 import { phase20UsedPurchaseFollowups } from '../src/data/phase20-used-purchase-followups.js'
 
-test('ten existing used-car pages retain a distinct source-backed inspection and estimate handoff', async () => {
+test('thirteen existing used-car pages retain a distinct source-backed purchase and replacement handoff', async () => {
   const headings = new Set()
-  assert.equal(Object.keys(phase20UsedPurchaseFollowups).length, 10)
+  assert.equal(Object.keys(phase20UsedPurchaseFollowups).length, 13)
   for (const [slug, item] of Object.entries(phase20UsedPurchaseFollowups)) {
     assert.ok(item.heading.length > 20 && !headings.has(item.heading))
     headings.add(item.heading)
-    assert.ok(item.inspection.length >= 65 && item.budget.length >= 65)
+    assert.ok(item.inspection.length >= 65 && item.budget.length >= 65 && item.ownership.length >= 80)
     const specs = [item.left, item.right].map(([car, generation, id]) => availableComparisonSpecs(car, generation).find(spec => spec.id === id))
     for (const spec of specs) {
       assert.ok(spec?.grade && spec.code && spec.source, `${slug}: official dated grade`)
@@ -26,9 +26,10 @@ test('ten existing used-car pages retain a distinct source-backed inspection and
     assert.deepEqual(parseComparisonQuery(query, cars)?.map(selection => selection.specId), [item.left[2], item.right[2]])
     const html = await readFile(new URL(`../${slug}.html`, import.meta.url), 'utf8')
     assert.ok(html.includes(`data-phase20-used-followup="${slug}"`))
-    assert.ok(html.includes(item.inspection) && html.includes(item.budget))
+    assert.ok(html.includes(item.inspection) && html.includes(item.budget) && html.includes(item.ownership))
     assert.ok(html.indexOf(item.heading) < html.indexOf('<footer'))
     assert.ok(html.includes('/used-car-estimate-compare.html?spec='))
+    assert.ok(html.includes('/trade-in-vs-separate-sale.html'))
     for (const spec of specs) assert.ok(html.includes(spec.source), `${slug}: official source linked`)
   }
 })
