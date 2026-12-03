@@ -6,6 +6,7 @@ import { phase19ParkingSeatGuides } from '../src/data/phase19-parking-seat-guide
 import { phase21ParkingPurchaseFollowups } from '../src/data/phase21-parking-purchase-followups.js'
 import { phase121ParkingSeatSupplements } from '../src/data/phase121-parking-seat-supplements.js'
 import { phase126SuzukiParkingSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
+import { phase132HondaParkingSupplements } from '../src/data/phase132-honda-nongrade-supplements.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -60,7 +61,7 @@ for (const item of phase19ParkingSeatGuides) {
 <section><h2>購入総額と現車確認</h2><p>${esc(item.budget)}</p><ol class="steps">${steps}</ol><p>支援機能やドアの作動を危険な走行で試さず、販売店の案内と取扱説明書に従います。諸元値だけで車庫適合を保証しません。</p></section>
 ${additionalHtml}<section><h2>この条件を比較画面へ渡す</h2><div class="guide-actions"><a href="${compare}">この2仕様を比較</a><a href="/parking-clearance.html">駐車枠を確認</a><a href="/used-car-estimate-compare.html">諸費用込みで比較</a><a href="${esc(item.related)}">${esc(item.relatedLabel)}</a></div></section>
 <section><h2>メーカー公式の対象諸元</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">左：${esc(left.grade)}</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">右：${esc(right.grade)}</a></li></ul><p>資料の発売時点、型式、グレード、駆動方式と定員を固定しました。現車確認の順番と費用の仮定は編集部の判断です。</p></section>
-${(phase121ParkingSeatSupplements[item.slug] || '') + (phase126SuzukiParkingSupplements[item.slug] || '')}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>\n`
+${(phase121ParkingSeatSupplements[item.slug] || '') + (phase126SuzukiParkingSupplements[item.slug] || '') + (phase132HondaParkingSupplements[item.slug] || '')}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>\n`
   const target = resolve(outputDir || root, `${item.slug}.html`)
   if (checkOnly) {
     if (!existsSync(target) || readFileSync(target, 'utf8') !== html) throw Error(`Outdated: ${item.slug}`)

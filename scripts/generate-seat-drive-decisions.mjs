@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase126SuzukiSeatDriveSupplements } from '../src/data/phase126-suzuki-guide-supplements.js'
 import { phase129MitsubishiSeatSupplements } from '../src/data/phase129-mitsubishi-seat-supplements.js'
+import { phase132HondaSeatSupplements, phase132HondaSeatSectionOverrides } from '../src/data/phase132-honda-nongrade-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -42,7 +43,7 @@ for (const item of seatDriveDecisions) {
   const beforeFooter = previous.indexOf('<footer class="guide-footer">')
   const addenda = afterSource >= 0 && beforeFooter > afterSource
     ? previous.slice(afterSource + sourceEnd.length, beforeFooter).trim() : ''
-  const durableEvidence = (phase126SuzukiSeatDriveSupplements[item.slug] || '') + (phase129MitsubishiSeatSupplements[item.slug] || '')
+  const durableEvidence = (phase126SuzukiSeatDriveSupplements[item.slug] || '') + (phase129MitsubishiSeatSupplements[item.slug] || '') + (phase132HondaSeatSupplements[item.slug] || '')
   const remainingAddenda = durableEvidence
     ? addenda.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
     : addenda
@@ -62,8 +63,11 @@ ${item.nextGuide ? `<section><h2>同じX系の装備条件</h2><p>${esc(item.nex
 <section><h2>公式出典と対象範囲</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元：${esc(left.grade)}</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元：${esc(right.grade)}</a></li></ul><p>現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。</p></section>
 ${durableEvidence}${remainingAddenda ? `${remainingAddenda}\n` : ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
+  const rendered = phase132HondaSeatSectionOverrides[item.slug]
+    ? html.replace(/<section><h2>次に確認するページ<\/h2>[\s\S]*?<\/section>/, phase132HondaSeatSectionOverrides[item.slug])
+    : html
   if (checkOnly) {
-    if (readFileSync(target, 'utf8') !== html) throw new Error(`Outdated: ${item.slug}`)
-  } else writeFileSync(target, html)
+    if (readFileSync(target, 'utf8') !== rendered) throw new Error(`Outdated: ${item.slug}`)
+  } else writeFileSync(target, rendered)
 }
 console.log(`${selectedSlug ? 1 : seatDriveDecisions.length} seat/drive decisions ${checkOnly ? 'checked' : 'generated'}`)
