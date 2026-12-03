@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase22BuyerDecisionMatrices } from '../src/data/phase22-buyer-decision-matrices.js'
 
-test('ten buyer guides show distinct scenarios and contract evidence alongside official vehicle rows', () => {
+test('twelve buyer guides show distinct scenarios and contract evidence alongside official vehicle rows', () => {
   const entries = Object.entries(phase22BuyerDecisionMatrices)
-  assert.equal(entries.length, 10)
-  assert.equal(new Set(entries.map(([, matrix]) => matrix.heading)).size, 10)
+  assert.equal(entries.length, 12)
+  assert.equal(new Set(entries.map(([, matrix]) => matrix.heading)).size, 12)
   for (const [slug, matrix] of entries) {
     const guide = buyerDecisionGuides.find(item => item.slug === slug)
     assert.ok(guide)
@@ -26,4 +26,6 @@ test('ten buyer guides show distinct scenarios and contract evidence alongside o
   assert.ok(phase22BuyerDecisionMatrices['used-car-estimate-repair-warranty-total'].rows[1][1].includes('235万円＋別途整備20万円＝納車時255万円'))
   assert.ok(phase22BuyerDecisionMatrices['legacy-1997-rs-mt-vs-at-twin-turbo-used-budget'].rows[2][1].includes('推測額'))
   assert.ok(phase22BuyerDecisionMatrices['legacy-1997-lx-ff-vs-4wd-winter-used-budget'].rows[2][1].includes('70kg差'))
+  assert.ok(phase22BuyerDecisionMatrices['legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget'].rows[2][1].includes('50kg差'))
+  assert.ok(phase22BuyerDecisionMatrices['legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget'].rows[2][1].includes('20mm/0.1m差'))
 })

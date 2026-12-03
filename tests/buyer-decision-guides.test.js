@@ -6,7 +6,7 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
 test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 17)
+  assert.equal(buyerDecisionGuides.length, 19)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
@@ -44,6 +44,10 @@ test('worked examples distinguish quoted cost from fuel calculation and parking 
   assert.ok(rs.worked.includes('220万円') && rs.worked.includes('230万円') && rs.worked.includes('30kg差'))
   const lx = buyerDecisionGuides.find(item => item.slug === 'legacy-1997-lx-ff-vs-4wd-winter-used-budget')
   assert.ok(lx.worked.includes('162万円') && lx.worked.includes('165万円') && lx.worked.includes('70kg差'))
+  const body = buyerDecisionGuides.find(item => item.slug === 'legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget')
+  assert.ok(body.worked.includes('201万円') && body.worked.includes('16万円差') && body.worked.includes('50kg差'))
+  const suspension = buyerDecisionGuides.find(item => item.slug === 'legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget')
+  assert.ok(suspension.worked.includes('183万円') && suspension.worked.includes('167万円') && suspension.worked.includes('0.1m'))
 })
 
 test('the existing estimate hub links every buyer guide without producing orphans', async () => {
