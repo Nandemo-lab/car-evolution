@@ -5,6 +5,7 @@ import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
+import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
 
@@ -305,7 +306,7 @@ const officialPhotoFallbackGuides = new Set([
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
-const sourceOnlyFamilyGuides = new Set(familyFourWheelGuides.map(item => `/${item.slug}.html`))
+const sourceOnlyFamilyGuides = new Set([...familyFourWheelGuides, ...phaseGUsedGradeGuides].map(item => `/${item.slug}.html`))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
 const strip = (html) => html

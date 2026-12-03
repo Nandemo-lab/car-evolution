@@ -213,6 +213,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/noah-voxy-2026-efour-sx-sg-seven-used.html', label: '2026年ヴォクシーS-GとノアS-X E-Four', description: '同年次の7人仕様を車庫、装備と見積条件で比較。' },
     { href: '/voxy-90-grade-seats-check.html', label: '90系の7人・8人乗りを選ぶ', description: '2022年S-Z／S-Gの定員と動力・駆動の条件を照合し、後席と荷室を現車で確認。' },
     { href: '/voxy-90-sg-vs-sz-grade.html', label: '90系S-GとS-Zの装備条件', description: 'オットマン、ステップ、バックドアを発売時オプション条件で確認。', image: '/images/cars/voxy/gen4-2022.webp' },
     { href: '/voxy-90-gas-vs-hybrid-choice.html', label: '90系 S-Zのガソリンとハイブリッド', description: '2022年S-Z・2WD・7人で型式、車重、見積条件を揃える。', image: '/images/cars/voxy/gen4-2022.webp' },

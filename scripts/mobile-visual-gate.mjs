@@ -25,6 +25,12 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/noah-60-vs-70.html',
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
+  // New family purchase decisions are checked on all three mobile widths.
+  '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html',
+  '/noah90-sienta10-efour-seven-garage-family.html',
+  '/roomy-2020-custom-gt-ff-vs-g-4wd-used.html',
+  '/sienta-2025-z-efour-five-vs-seven-cargo.html',
+  '/noah-voxy-2026-efour-sx-sg-seven-used.html',
 ]
 if (!process.env.MOBILE_QA_PATHS && base !== 'https://carvista.jp') pages.push('/choose-two-vehicles.html')
 const widths = [375, 390, 430]
