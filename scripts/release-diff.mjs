@@ -38,14 +38,69 @@ export function compareSitemaps(before, candidate) {
   }
 }
 
+export function approvalEvidence(report, baseline, candidateSha) {
+  if (!/^[0-9a-f]{40}$/.test(candidateSha)) throw new Error('candidate SHA must be a full commit SHA')
+  if (baseline.site !== site || !/^[0-9a-f]{40}$/.test(baseline.lastOwnerConfirmedProduction?.sourceSha || '')) {
+    throw new Error('invalid production baseline')
+  }
+  if (baseline.lastOwnerConfirmedProduction.urlCount !== report.previousUrlCount) {
+    throw new Error(`live URL count ${report.previousUrlCount} differs from confirmed baseline ${baseline.lastOwnerConfirmedProduction.urlCount}; refresh production evidence before approval`)
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    site,
+    production: baseline.lastOwnerConfirmedProduction,
+    candidate: {
+      sha: candidateSha,
+      urlCount: report.candidateUrlCount,
+      newUrlCount: report.newUrlCount,
+      removedUrlCount: report.removed.length,
+    },
+    protectedInvariants: baseline.protectedInvariants,
+    forbiddenWithoutOwnerApproval: baseline.forbiddenWithoutOwnerApproval,
+    approvalState: 'OWNER_APPROVAL_REQUIRED',
+    publicationPerformed: false,
+    indexingPerformed: false,
+    postApprovalSequence: [
+      'run the protected production workflow with this exact full SHA',
+      'verify every live sitemap URL, self-canonical, robots, images and existing advertising state',
+      'run TOP and mobile browser gates against production',
+      'submit the sitemap and only the newly live important URLs through normal Search Console methods',
+      'record submission separately from confirmed indexing',
+    ],
+  }
+}
+
+export function approvalMarkdown(evidence) {
+  const p = evidence.production
+  const c = evidence.candidate
+  return `# CarVista release approval evidence\n\n` +
+    `- Approval state: **${evidence.approvalState}**\n` +
+    `- Last OWNER-confirmed production: \`${p.sourceSha}\` / Worker \`${p.workerVersion}\` / ${p.urlCount} URLs\n` +
+    `- Candidate: \`${c.sha}\` / ${c.urlCount} URLs\n` +
+    `- Live difference: +${c.newUrlCount} / -${c.removedUrlCount} URLs\n` +
+    `- Production deployment: not performed\n` +
+    `- Indexing request: not performed\n\n` +
+    `## Protected invariants\n\n${evidence.protectedInvariants.map(value => `- ${value}`).join('\n')}\n\n` +
+    `## After one OWNER approval\n\n${evidence.postApprovalSequence.map((value, index) => `${index + 1}. ${value}`).join('\n')}\n`
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const beforeFile = process.argv[2]
   const candidateFile = process.argv[3]
   const outputDir = process.argv[4]
-  if (!beforeFile || !candidateFile || !outputDir) throw new Error('usage: node scripts/release-diff.mjs BEFORE_SITEMAP CANDIDATE_SITEMAP OUTPUT_DIR')
+  const baselineFile = process.argv[5]
+  const candidateSha = process.argv[6]
+  if (!beforeFile || !candidateFile || !outputDir) throw new Error('usage: node scripts/release-diff.mjs BEFORE_SITEMAP CANDIDATE_SITEMAP OUTPUT_DIR [BASELINE_JSON CANDIDATE_SHA]')
   const report = compareSitemaps(await readFile(beforeFile, 'utf8'), await readFile(candidateFile, 'utf8'))
   await mkdir(outputDir, { recursive: true })
   await writeFile(resolve(outputDir, 'release-diff.json'), JSON.stringify(report, null, 2) + '\n')
   await writeFile(resolve(outputDir, 'new-indexing-urls.txt'), report.indexingQueue.join('\n') + (report.indexingQueue.length ? '\n' : ''))
+  if (baselineFile || candidateSha) {
+    if (!baselineFile || !candidateSha) throw new Error('baseline JSON and candidate SHA must be supplied together')
+    const evidence = approvalEvidence(report, JSON.parse(await readFile(baselineFile, 'utf8')), candidateSha)
+    await writeFile(resolve(outputDir, 'owner-approval.json'), JSON.stringify(evidence, null, 2) + '\n')
+    await writeFile(resolve(outputDir, 'owner-approval.md'), approvalMarkdown(evidence))
+  }
   console.log(JSON.stringify({ previousUrlCount: report.previousUrlCount, candidateUrlCount: report.candidateUrlCount, newUrlCount: report.newUrlCount, removed: report.removed }))
 }
