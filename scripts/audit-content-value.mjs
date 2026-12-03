@@ -6,6 +6,7 @@ import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
 import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
 import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
+import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
 
@@ -304,7 +305,11 @@ const officialPhotoFallbackGuides = new Set([
   // No illustration accurately identifies both 2003 Harrier base engines.
   '/harrier-30-2003-240g-vs-300g-fuel-maintenance.html',
 ])
-const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
+const exactGradeTableGuides = new Set([
+  ...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`),
+  ...buyerDecisionGuides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`),
+  ...phase19ParkingSeatPages,
+])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
 const sourceOnlyFamilyGuides = new Set([...familyFourWheelGuides, ...phaseGUsedGradeGuides].map(item => `/${item.slug}.html`))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
