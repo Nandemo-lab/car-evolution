@@ -98,6 +98,7 @@ import { phase81HondaNbox2019SensingSpecs } from './phase81-honda-nbox-2019-sens
 import { phase82HondaNbox2019SlopeSpecs } from './phase82-honda-nbox-2019-slope-specs.js'
 import { phase83HondaNbox2019CustomSlopeSpecs } from './phase83-honda-nbox-2019-custom-slope-specs.js'
 import { phase84HondaNbox2019BenchTurboSpecs } from './phase84-honda-nbox-2019-bench-turbo-specs.js'
+import { phase85HondaNbox2019ExSeatPowerSpecs } from './phase85-honda-nbox-2019-ex-seat-power-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -595,6 +596,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase82HondaNbox2019SlopeSpecs[key] ?? []),
     ...(phase83HondaNbox2019CustomSlopeSpecs[key] ?? []),
     ...(phase84HondaNbox2019BenchTurboSpecs[key] ?? []),
+    ...(phase85HondaNbox2019ExSeatPowerSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
