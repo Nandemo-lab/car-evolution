@@ -3,6 +3,7 @@ import { phase19ExistingSupplement } from '../src/data/phase19-existing-suppleme
 import { phase113HondaGuideSupplements } from '../src/data/phase113-honda-guide-supplements.js'
 import { phase118HondaGuideSupplements } from '../src/data/phase118-honda-guide-supplements.js'
 import { phase119HondaGuideSupplements } from '../src/data/phase119-honda-guide-supplements.js'
+import { phase120SubaruGuideSupplements } from '../src/data/phase120-subaru-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -55,16 +56,16 @@ for (const item of gradeDecisionGuides) {
     const family = continuation.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0]
     if (family) continuation = continuation.replace(family, '') + family
   }
-  const durableHondaEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '')
-  const withHondaEvidence = durableHondaEvidence
-    ? html.replace('<footer class="guide-footer">', `${durableHondaEvidence}<footer class="guide-footer">`)
+  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '')
+  const withGuideEvidence = durableGuideEvidence
+    ? html.replace('<footer class="guide-footer">', `${durableGuideEvidence}<footer class="guide-footer">`)
     : html
-  const remainingContinuation = durableHondaEvidence
-    ? continuation.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableHondaEvidence.includes(section) ? '' : section)
+  const remainingContinuation = durableGuideEvidence
+    ? continuation.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableGuideEvidence.includes(section) ? '' : section)
     : continuation
   let rendered = remainingContinuation
-    ? withHondaEvidence.replace('<footer class="guide-footer">', `${remainingContinuation}<footer class="guide-footer">`)
-    : withHondaEvidence
+    ? withGuideEvidence.replace('<footer class="guide-footer">', `${remainingContinuation}<footer class="guide-footer">`)
+    : withGuideEvidence
   for (const { before, html: supplement } of nissanGradeRegenerationSupplements[item.slug] || []) {
     // Some addenda follow a published continuation retained from the previous
     // page. A fresh temporary render has no such continuation to anchor to.
