@@ -57,6 +57,7 @@ const officialPhotoFallbackGuides = new Set([
   '/forester-sl-xbreak-shev-vs-ex-eyesightx.html',
   '/kicks-p16-2026-x-simple-vs-x-audio.html',
   '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html',
+  '/serena-c28-2026-x-xv-package-weight-seat-fuel.html',
   // The 2026 grade and accessory decisions have no individually matched art.
   '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
   '/roox-bb-2026-x-vs-x-turbo-uphill.html',
