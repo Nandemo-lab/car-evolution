@@ -23,9 +23,11 @@ test('six Honda evidence sections and onward links survive clean and repeated gu
   const folder = await mkdtemp(join(tmpdir(), 'carvista-honda-render-'))
   try {
     const render = () => {
-      const result = spawnSync(process.execPath, [script], { cwd: folder, encoding: 'utf8', timeout: 20000,
-        env: { ...process.env, NODE_DISABLE_COMPILE_CACHE: '1' } })
-      assert.equal(result.status, 0, result.stderr)
+      for (const slug of hondaSlugs) {
+        const result = spawnSync(process.execPath, [script, `--slug=${slug}`], { cwd: folder, encoding: 'utf8', timeout: 20000,
+          env: { ...process.env, NODE_DISABLE_COMPILE_CACHE: '1' } })
+        assert.equal(result.status, 0, `${slug}: ${result.stderr}`)
+      }
     }
     render()
     const first = await Promise.all(hondaSlugs.map(slug => readFile(join(folder, `${slug}.html`), 'utf8')))

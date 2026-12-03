@@ -30,6 +30,7 @@ for (const item of seatDriveDecisions.filter(item => !slug || item.slug === slug
   const beforeFooter = previous.indexOf('<footer class="guide-footer">')
   const addenda = afterSource >= 0 && beforeFooter > afterSource
     ? previous.slice(afterSource + sourceEnd.length, beforeFooter).trim() : ''
+  const supplement = item.supplement ? `<section><h2>${esc(item.supplement.title)}</h2>${item.supplement.columns ? `<div class="table-scroll"><table><thead><tr>${item.supplement.columns.map(column => `<th scope="col">${esc(column)}</th>`).join('')}</tr></thead><tbody>${item.supplement.rows.map(([label, left, right]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(left)}</td><td>${esc(right)}</td></tr>`).join('')}</tbody></table></div>` : ''}<p>${esc(item.supplement.body)}</p>${item.supplement.sources ? `<p>${item.supplement.sources.map(([label, url]) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a>`).join('／')}</p>` : ''}</section>` : ''
   const html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide" data-guide-id="${esc(item.slug)}"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a> <a href="/choose-two-vehicles.html">仕様を比較</a></nav>
@@ -43,7 +44,7 @@ ${row('型式', s => s.code)}${row('定員', s => Number.isInteger(s.seats) ? `$
 <section><h2>中古車と現車の確認</h2><p>${esc(item.check)}</p><p>外形寸法だけで駐車可否は保証できません。ミラー、ドア開閉、車高を変える用品、機械式駐車場の重量などを管理者と確認してください。購入総額は車両価格に諸費用、保証、整備を加えた同じ条件で比べます。</p></section>
 <section><h2>次に確認するページ</h2><div class="guide-actions"><a href="${esc(compare)}">この2仕様を比較画面で開く</a><a href="/cars/${esc(item.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="/parking-clearance.html">駐車枠を確認</a><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="${esc(item.related)}">${esc(item.relatedLabel)}</a></div></section>
 ${item.nextGuide ? `<section><h2>同じX系の装備条件</h2><p>${esc(item.nextGuide.reason)} <a href="${esc(item.nextGuide.href)}">${esc(item.nextGuide.label)}</a></p></section>` : ''}
-${item.supplement ? `<section><h2>${esc(item.supplement.title)}</h2><p>${esc(item.supplement.body)}</p><p>${item.supplement.sources.map(([label, url]) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a>`).join('／')}</p></section>` : ''}
+${supplement}
 <section><h2>公式出典と対象範囲</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元：${esc(left.grade)}</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元：${esc(right.grade)}</a></li></ul><p>現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。</p></section>
 ${addenda ? `${addenda}\n` : ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
