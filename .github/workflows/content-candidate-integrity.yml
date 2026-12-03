@@ -25,6 +25,9 @@ jobs:
         run: |
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
           node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence docs/operations/production-baseline.json "${{ github.event.pull_request.head.sha || github.sha }}"
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged docs/operations/phase-n-staged-urls.json "${{ github.event.pull_request.head.sha || github.sha }}"
+          cp /tmp/carvista-phase-n-staged/phase-n-release-manifest.json release-evidence/
+          cp /tmp/carvista-phase-n-staged/sitemap.xml release-evidence/phase-n-staged-sitemap.xml
       - name: Preserve publication and indexing review files
         if: always()
         uses: actions/upload-artifact@v5

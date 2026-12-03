@@ -1,0 +1,1783 @@
+{
+  "version": 1,
+  "sourceCandidateSha": "c4850333c90a2dd36ef48572ed2ba8ca8083a5c1",
+  "policy": "source-backed purchase and comparison pages; fixed before OWNER approval",
+  "targetCount": 150,
+  "selected": [
+    {
+      "path": "/choose-two-vehicles.html",
+      "score": 1000,
+      "signals": {
+        "essentialDecisionHub": 1
+      }
+    },
+    {
+      "path": "/parking-clearance.html",
+      "score": 1000,
+      "signals": {
+        "essentialDecisionHub": 1
+      }
+    },
+    {
+      "path": "/trade-in-vs-separate-sale.html",
+      "score": 1000,
+      "signals": {
+        "essentialDecisionHub": 1
+      }
+    },
+    {
+      "path": "/used-car-condition-checklist.html",
+      "score": 1000,
+      "signals": {
+        "essentialDecisionHub": 1
+      }
+    },
+    {
+      "path": "/used-car-estimate-compare.html",
+      "score": 1000,
+      "signals": {
+        "essentialDecisionHub": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2005-mx-l-side-lift-drive-access.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2005-mz-g-roof-safety-parking.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-40-z-vs-executive-lounge.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/corolla-cross-2021-hybrid-g-vs-z.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/corolla-cross-2025-z-vs-gr-sport.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/elgrand-e52-2012-black-leather-4wd-weight-fuel.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/forester-sj-2012-2015-height-1700-garage.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/forester-sl-premium-vs-sport-powertrain.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/harrier-2000-v6-24-g-ff-four-premium-fuel-choice.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/hustler-mr92-2020-hybrid-g-vs-x.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/hybrid-wltc-reading-guide.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/insight-ze2-ze4-hybrid-body-choice.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/jimny-sierra-jb74-hustler-mr92-use.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/kicks-p15-2022-2wd-four-cargo-fuel.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-bp5-levorg-vn-wagon-replacement.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/levorg-vn-2021-gth-vs-sti-sport-r.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/n-box-jf1-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-70-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-80-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-voxy-80-used-compare.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-voxy-90-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius-30-50-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2024-e4orce-x-vs-xv-weight-fuel.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/sienta-10-seats-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/spacia-mk94-hybrid-g-vs-x-2023.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-24v-seven-eight-x-equipment.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/voxy-80-used-check.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/voxy90-alphard40-family-budget.html",
+      "score": 98,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2005-as-ms-seven-four-fuel-parking.html",
+      "score": 96,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/aqua-2021-ff-vs-efour-choice.html",
+      "score": 96,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius60-sienta10-commute-family.html",
+      "score": 96,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2005-ax-vs-ax-l-roof-wheel-used.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/aqua-mxpk-corollacross-family-hybrid.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/delica-d5-serena-c28-family-trip.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/kicks-p15-vezel-rv-compact-suv.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4-50-adventure-vs-gz-face.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4-50-forester-sl-awd.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/roox-bb-standard-vs-highwaystar.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/serena-c27-powertrain-used-check.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/serena-c28-luxion-vs-highwaystar-v.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/sienta-170-funbase-used-check.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/third-row-everyday-or-occasional.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vellfire-40-z-premier-vs-executive-lounge.html",
+      "score": 94,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2002-side-lift-ff-ax-mx-access.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-20-2011-hybrid-g-vs-350s-4wd-running.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/aqua-mxpk-yaris-210-city-use.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/corollacross-2021-vs-2023-gas-engine-hybrid-update.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/delica-d5-2019-adblue-used-running-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/elgrand-e52-2018-vs-2020-250-highwaystar-garage.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/freed-gb3-2008-ff-4wd-height-1730-garage.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/freed-gb5-used-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/harrier-2000-g-package-four-aero-ir-height-fuel.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/harrier-30-2003-240g-vs-300g-fuel-maintenance.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/hustler-mr92-2024-vs-2026-parking-safety.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/hustler-mr92-raize-a202-kei-suv.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-1997-lx-ff-vs-4wd-winter-used-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-1997-rs-mt-vs-at-twin-turbo-used-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-2001-brighton-vs-250s-fuel-type-used-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/legacy-2001-tsr-na-vs-gt-turbo-at-used-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/levorg-vn-2024-vs-2026-si-drive-connect.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/n-box-jf3-used-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/n-box-jf5-used-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf1-2011-navigation-package-height-custom-gl.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf3-2019-custom-gl-vs-ex-front-seat-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf3-2019-custom-slope-l-vs-standard-l-equipment.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf3-2019-gl-turbo-normal-vs-custom-wheel-cost.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-vs-freed-2026-wheelchair-family-seats-garage-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 3,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-2026-multi-utility-five-vs-sg-seven-cargo-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-2026-sx-seven-vs-eight-family-seat-budget.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/noah-70-2010-x-l-selection-hid-4wd-used.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius-60-z-g-fuel-cost.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius60-corolla-cross-family-choice.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius60-harrier80-commute-space.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/raize-a202-corollacross-family-parking.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4-50-2019-three-awd-systems-used-choice.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4-60-2025-z-vs-adventure-grade.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4j-first-1994-three-five-door-gear-seats-garage.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/repair-before-selling-car-as-is-replacement-cost.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2026-x-xv-package-weight-seat-fuel.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/serena-c28-gas-vs-epower-choice.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/solio-family-used-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rg-2007-g-side-lift-seven-vs-eight.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rp-family-used-check.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-24x-lift-seven-vs-eight.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-24x-vs-24z-eight-garage.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-x-24-vs-35-gas-fuel.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vezel-rv-corolla-cross-family-suv.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 3,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/voxy-90-hybrid-sg-ff-efour-parking-height.html",
+      "score": 92,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2002-as-ms-ff-eight-fuel-garage.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/camping-family-luggage-seats.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/compact-minivan-turning-radius-narrow-road.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/family-car-bicycle-loading.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/forester-sg9-2004-vs-2005-sti-used-dimensions.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 0
+      }
+    },
+    {
+      "path": "/forester-sj-2012-2015-eyesight-ver3.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/four-adults-kei-roadtrip-cargo.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/freed-2024-noah90-three-row.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/harrier80-rav4-50-use-compare.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/insight-ze2-2009-ima-vs-ze4-2018-immd-used.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/kicks-p15-crosstrek-gu-suv-drive.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/levorg-vm-2014-2017-eyesight-touring.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/n-one-jg1-jg3-honda-sensing-mt.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf5-2026-slope-normal-vs-custom-wheelchair-door-budget.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 0
+      }
+    },
+    {
+      "path": "/prius-20-vs-30-exterior.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius-50-2015-2018-2020-safety.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4-2008-style-x-parking-drive.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/sienta-10-gas-vs-hybrid-choice.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/sienta10-voxy90-size-seats.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 2,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/spacia-mk94s-family-used-check.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vezel-ru-2019-touring-turbo-vs-hybrid-rs.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 5,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html",
+      "score": 90,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 5,
+        "ownershipCost": 6,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/alphard-40-hev-vs-phev-seats.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/aqua-mxpk-roomy-m900-door.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/compact-slide-vs-hinged-door.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/delica-d5-2019-noah90-family.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/eight-passenger-minivan-seat-plan.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/family-car-middle-rear-seat.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/family-two-car-roles-kei-minivan.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/forester-sj-2012-vs-2015-face.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/forester-sl-crosstrek-gu-garage-choice.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/freed-2024-seats-used-check.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/high-roof-kei-parking-height.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/hustler-mr92s-n-one-jg3-use.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/insight-ze1-ze2-seats-hybrid-used.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/kei-car-or-compact-family-five.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/levorg-vn-forester-sl-family-cargo.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/minivan-back-gate-parking-space.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/nbox-jf3-2019-sensing-camera-g-vs-custom-ex-turbo.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/parking-ramp-ground-clearance-hybrid.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius-2024-phev-g-vs-z.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/prius-60-hev-vs-phev-choice.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/raize-a202-kicks-p15-city-suv.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/rav4l-2004-three-five-door-wide-parking.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/sienta-10-z-vs-g-grade.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/solio-ma37-2020-2025-safety.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 5,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 4,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rg-2005-vs-2007-spada.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rk-2009-vs-2012-face.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/suv-child-seat-loading-height.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/twins-double-stroller-family-car.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/two-child-seats-family-car.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/used-car-model-code-grade-verification.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    },
+    {
+      "path": "/used-power-sliding-door-check.html",
+      "score": 88,
+      "signals": {
+        "officialSources": 6,
+        "purchaseDecision": 8,
+        "exactIdentity": 6,
+        "ownershipCost": 1,
+        "practicalFit": 6,
+        "decisionTool": 1
+      }
+    }
+  ]
+}

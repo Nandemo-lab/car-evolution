@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
 const origin = process.env.RELEASE_ORIGIN || 'https://carvista.jp'
-const expected = [...(await readFile('dist/sitemap.xml', 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)]
+const releaseDist = process.env.RELEASE_DIST || 'dist'
+const expected = [...(await readFile(`${releaseDist}/sitemap.xml`, 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname)
 const errors = []
 
@@ -51,7 +52,7 @@ for (const path of [
     if (response.status !== 200) errors.push(`${path}: HTTP ${response.status}`)
     else {
       const live = Buffer.from(await response.arrayBuffer())
-      const built = await readFile(`dist${path}`)
+      const built = await readFile(`${releaseDist}${path}`)
       if (!live.equals(built)) errors.push(`${path}: font bytes differ`)
     }
   } catch (error) { errors.push(`${path}: ${error.message}`) }
@@ -80,5 +81,5 @@ if (process.env.VERIFY_LIVE_IMAGES === '1') {
   }
 }
 
-console.log(JSON.stringify({ origin, urls: expected.length, fontFiles: 3, checkedImages, errors }))
+console.log(JSON.stringify({ origin, releaseDist, urls: expected.length, fontFiles: 3, checkedImages, errors }))
 if (errors.length) process.exitCode = 1

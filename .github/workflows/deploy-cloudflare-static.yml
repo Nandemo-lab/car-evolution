@@ -7,6 +7,14 @@ on:
         description: Full commit SHA reviewed for release
         required: true
         type: string
+      release_scope:
+        description: Publish the fixed Phase N stage or the complete reviewed candidate
+        required: true
+        default: phase-n-staged
+        type: choice
+        options:
+          - phase-n-staged
+          - full-candidate
 
 permissions:
   contents: read
@@ -62,11 +70,25 @@ jobs:
           ! grep -qi 'noindex' dist/index.html || { echo 'Review noindex leaked into production'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Capture production URL difference before deployment
+        shell: bash
         run: |
           curl -fsS --max-time 20 --retry 3 --retry-delay 2 https://carvista.jp/sitemap.xml -o /tmp/carvista-before-sitemap.xml
-          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml dist/sitemap.xml release-evidence
+          if [ "${{ inputs.release_scope }}" = 'phase-n-staged' ]; then
+            node scripts/staged-release-candidate.mjs package /tmp/carvista-before-sitemap.xml dist/sitemap.xml dist release-staged docs/operations/phase-n-staged-urls.json "$GITHUB_SHA"
+            release_dist=release-staged
+            release_config=wrangler.staged.deploy.jsonc
+          else
+            release_dist=dist
+            release_config=wrangler.deploy.jsonc
+          fi
+          echo "RELEASE_DIST=$release_dist" >> "$GITHUB_ENV"
+          echo "RELEASE_CONFIG=$release_config" >> "$GITHUB_ENV"
+          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml "$release_dist/sitemap.xml" release-evidence
+          if [ -f "$release_dist/phase-n-release-manifest.json" ]; then
+            cp "$release_dist/phase-n-release-manifest.json" release-evidence/
+          fi
       - name: Deploy reviewed build to existing Worker
-        run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
+        run: npx --yes wrangler@4.169.0 deploy --config "$RELEASE_CONFIG"
       - name: Verify every production URL, canonical and font
         run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
       - name: Keep new-URL indexing queue for post-release submission
