@@ -76,6 +76,7 @@ import { phase65NissanElgrandE52SeatDriveSpecs } from './phase65-nissan-elgrand-
 import { phase66NissanElgrandUrbanChromeSpecs } from './phase66-nissan-elgrand-urban-chrome-specs.js'
 import { phase67NissanElgrandBlackLeather4wdSpecs } from './phase67-nissan-elgrand-black-leather-4wd-specs.js'
 import { phase68NissanKicksP16XplusSpecs } from './phase68-nissan-kicks-p16-xplus-specs.js'
+import { phase69NissanSerenaC28XvSpecs } from './phase69-nissan-serena-c28-xv-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
@@ -557,6 +558,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase66NissanElgrandUrbanChromeSpecs[key] ?? []),
     ...(phase67NissanElgrandBlackLeather4wdSpecs[key] ?? []),
     ...(phase68NissanKicksP16XplusSpecs[key] ?? []),
+    ...(phase69NissanSerenaC28XvSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),

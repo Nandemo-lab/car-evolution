@@ -23,6 +23,7 @@ import { phase65ElgrandSeatDriveGuide } from './phase65-elgrand-seat-drive-guide
 import { phase66ElgrandUrbanChromeGuide } from './phase66-elgrand-urban-chrome-guide.js'
 import { phase67ElgrandBlackLeatherGuide } from './phase67-elgrand-black-leather-guide.js'
 import { phase68KicksXplusGTireGuide } from './phase68-kicks-xplus-g-tire-guide.js'
+import { phase69SerenaXvPackageGuide } from './phase69-serena-xv-package-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -47,6 +48,7 @@ export const gradeDecisionGuides = [
   phase66ElgrandUrbanChromeGuide,
   phase67ElgrandBlackLeatherGuide,
   phase68KicksXplusGTireGuide,
+  phase69SerenaXvPackageGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -651,6 +653,7 @@ export const gradeDecisionGuides = [
     decision: '標準XとハイウェイスターVでは動力、駆動、座席数、オプションをそろえた見積もりを取得。後席のスライド、3列目と荷室、バックドアを実車で試します。中古車なら型式・車台番号と修復歴、電動ドアの状態を別々に確認します。',
     inspection: '日産のC28発売資料には標準X・XV、ハイウェイスターVのほか、e-POWERとガソリン、福祉仕様やAUTECHを別表で掲載しています。二つの中古候補を比べるなら、同じ8人乗りという表示だけで決めず、動力・車検証の定員・3列目の構成を記録します。写真で似た前面でも外装交換歴を確認してください。',
     sources: [['日産 2022年新型セレナ発表・グレードと派生仕様','https://global.nissannews.com/ja-JP/releases/221128-01-j'],['日産 2022年セレナ公式写真・装備案内','https://www3.nissan.co.jp/vehicles/new/serena.html']], related: '/serena-c27-vs-c28.html',
+    nextGuide: { href: '/serena-c28-2026-x-xv-package-weight-seat-fuel.html', label: '2026年改良後のX/XVを確認', reason: '2022年発売時から改良後へ候補を広げる場合は、同じ動力・駆動で重量、定員と公表WLTCを改めて照合します。' },
   },
 
   {
