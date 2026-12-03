@@ -270,6 +270,7 @@ export const phase19Round2SpecsB = {
     // 2WD e-POWER and 4WD e-4ORCE, with different seats and certified WLTC.
     ...[
       ['ハイウェイスターV', '5BA-FC28', '2WD', 8, 4765, 1715, 1870, 1690, 13.0, 'MR20DD 1.997L ガソリン・CVT', 'gas-highway-star-v', '日産オリジナルナビ取付パッケージ装着車'],
+      ['ハイウェイスターV', '5BA-FNC28', '4WD', 8, 4765, 1715, 1895, 1790, 11.6, 'MR20DD 1.997L ガソリン・CVT（オートコントロール4WD）', 'gas-highway-star-v', '4WD主要諸元列・ナビ装着は個体別確認'],
       ['e-POWER X', '6AA-GC28', '2WD', 8, 4690, 1695, 1870, 1790, 20.3, 'HR14DDe 1.433L 発電用ガソリン＋EM57前輪モーター・シリーズ式e-POWER', 'epower-x', '標準仕様'],
       ['e-POWER ハイウェイスターV', '6AA-GFC28', '2WD', 8, 4765, 1715, 1870, 1810, 19.0, 'HR14DDe 1.433L 発電用ガソリン＋EM57前輪モーター・シリーズ式e-POWER', 'epower-highway-star-v', '日産オリジナルナビ取付パッケージ装着車'],
       ['e-POWER LUXION', '6AA-GFC28', '2WD', 7, 4765, 1715, 1885, 1850, 18.1, 'HR14DDe 1.433L 発電用ガソリン＋EM57前輪モーター・シリーズ式e-POWER', 'epower-luxion', 'NissanConnectインフォテインメントシステム装着車'],
