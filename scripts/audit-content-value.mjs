@@ -37,6 +37,7 @@ const withheldImageGuides = new Set([
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
   '/stepwgn-rp7-2022-spada-4wd-seven-eight-seat-option.html',
+  '/stepwgn-2025-air-ex-seven-eight-seat-tailgate.html',
   '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
   '/freed-gt-2024-air-ex-six-seven-seat-price.html',
   '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
