@@ -40,6 +40,7 @@ const officialPhotoFallbackGuides = new Set([
   '/stepwgn-2025-air-ex-seven-eight-seat-tailgate.html',
   '/stepwgn-2025-premium-vs-2026-spada-black-edition.html',
   '/stepwgn-2025-air-ex-vs-spada-30th-safety-seats.html',
+  '/stepwgn-2015-wakuwaku-vs-2025-air-ex-power-gate-parking.html',
   '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
   '/freed-gt-2024-air-ex-six-seven-seat-price.html',
   '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
