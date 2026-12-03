@@ -1,5 +1,6 @@
 export const phase69Crv2012LeatherGuide = {
   slug: 'crv-rm-2012-20g-24g-leather-package-used', car: 'cr-v',
+  nextGuide: { href: '/crv-rd-2005-ild-sunroof-ff-4wd-headroom.html', label: '2005年CR-Vの電動サンルーフと室内高', reason: '2005年2代目iL-Dの屋根オプションは室内高と重量の公式差があり、2012年4代目のレザー装備とは別に中古車を確認します。' },
   title: '2012年CR-Vレザーパッケージ｜20G・24Gの装備と中古確認',
   intro: '4代目RM系の2012年10月改良で追加された20G／24Gレザーパッケージを、同年の通常グレードと比較します。2011年発売時の通常車や2018年RW系の装備と混ぜません。',
   answer: 'Hondaは2012年に20G・レザーパッケージを2.0L FF・CVTで300万円、24G・レザーパッケージを2.4L 4WD・5ATで327万円として追加。各通常20G／24Gとの発売時本体差は50万円です。本革シートと前席ヒーター、運転席8ウェイパワーシート、HondaインターナビとETCが標準。一方、4WDは24G系だけで、レザー選択によってFFが4WDになるわけではありません。',
