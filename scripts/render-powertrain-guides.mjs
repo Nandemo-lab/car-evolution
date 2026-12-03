@@ -1,4 +1,5 @@
 import { writeFileSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { powertrainGuides } from '../src/data/powertrain-guides.js'
 import { powertrainUseCases } from '../src/data/powertrain-use-cases.js'
 import { retainNissanPublishedEvidence } from '../src/data/nissan-other-regeneration-supplements.js'
@@ -7,10 +8,19 @@ const htmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<
 const link = ({ url, label }) => `<a href="${htmlEscape(url)}">${htmlEscape(label)}</a>`
 // Older editorial worked examples and follow-up links must survive rendering.
 const addenda = JSON.parse(readFileSync(new URL('../src/data/powertrain-addenda.json', import.meta.url), 'utf8'))
+const args = process.argv.slice(2)
+const selectedSlug = args.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+const outputDir = args.find(arg => arg.startsWith('--output-dir='))?.slice('--output-dir='.length)
+const checkOnly = args.includes('--check')
+if (args.some(arg => arg !== '--check' && !arg.startsWith('--slug=') && !arg.startsWith('--output-dir=')) ||
+    args.filter(arg => arg.startsWith('--slug=')).length > 1 || args.filter(arg => arg.startsWith('--output-dir=')).length > 1 ||
+    args.includes('--slug=') || args.includes('--output-dir=') || ((outputDir || checkOnly) && !selectedSlug) ||
+    (selectedSlug && !powertrainGuides.some(guide => guide.slug === selectedSlug))) {
+  throw Error('Use --slug=<existing-guide-slug> [--check] [--output-dir=<directory>] for targeted rendering or checking')
+}
 
-const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
-if (slug && !powertrainGuides.some(guide => guide.slug === slug)) throw Error(`Unknown powertrain guide: ${slug}`)
-for (const guide of powertrainGuides.filter(guide => !slug || guide.slug === slug)) {
+for (const guide of powertrainGuides) {
+  if (selectedSlug && guide.slug !== selectedSlug) continue
   if (!/^[a-z0-9-]+$/.test(guide.slug) || guide.rows.length < 4 || guide.sources.length < 1) throw new Error(`Invalid article: ${guide.slug}`)
   const table = guide.rows.map(([label, left, right]) => `<tr><th scope="row">${htmlEscape(label)}</th><td>${htmlEscape(left)}</td><td>${htmlEscape(right)}</td></tr>`).join('')
   const html = `<!doctype html>
@@ -26,10 +36,10 @@ ${powertrainUseCases[guide.slug] ? `<section><h2>${htmlEscape(powertrainUseCases
 <section><h2>メーカー公式資料</h2><ul class="sources">${guide.sources.map((source, index) => `${index === guide.sources.length - 1 ? addenda[guide.slug]?.sourcesBeforeLast || '' : ''}<li>${link(source)}</li>`).join('')}${addenda[guide.slug]?.sourcesExtra || ''}</ul><p>発売資料と個別諸元は掲載時点を示す資料です。中古車や後年の改良車は車検証と対象年次のメーカー資料で確認してください。</p></section>
 ${addenda[guide.slug]?.afterSources ? `${addenda[guide.slug].afterSources}\n` : ''}<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer>${addenda[guide.slug]?.afterFooter || ''}</main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
-  const target = new URL(`../${guide.slug}.html`, import.meta.url)
+  const target = outputDir ? resolve(outputDir, `${guide.slug}.html`) : new URL(`../${guide.slug}.html`, import.meta.url)
   const rendered = retainNissanPublishedEvidence(guide.slug, html)
-  if (process.argv.includes('--check')) {
+  if (checkOnly) {
     if (readFileSync(target, 'utf8') !== rendered) throw Error(`Outdated: ${guide.slug}`)
   } else writeFileSync(target, rendered)
 }
-console.log(`Rendered ${powertrainGuides.length} grade-specific powertrain guides`)
+console.log(`${checkOnly ? 'Checked' : 'Rendered'} ${selectedSlug ? 1 : powertrainGuides.length} grade-specific powertrain guides`)

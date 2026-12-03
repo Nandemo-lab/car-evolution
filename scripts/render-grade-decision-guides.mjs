@@ -75,7 +75,8 @@ for (const item of gradeDecisionGuides) {
     rendered = rendered.replace(before, `${supplement}${before}`)
   }
   const relatedDecision = item.relatedDecision ? `<section data-phase38-navigation="buyer-intent"><h2>同じ年式と仕様で選ぶ</h2><p>グレードと装備をそろえ、次の条件を詳しく確かめます。</p><ul><li><a href="${esc(item.relatedDecision.href)}">${esc(item.relatedDecision.label)}</a></li></ul></section>` : ''
-  if (relatedDecision) rendered = rendered.replace('<footer class="guide-footer">', `${relatedDecision}<footer class="guide-footer">`)
+  const decisionNote = item.decisionNote ? `<section><h2>${esc(item.decisionNote.title)}</h2><p>${esc(item.decisionNote.intro)}</p><p>${esc(item.decisionNote.body)} <a href="${esc(item.decisionNote.href)}">${esc(item.decisionNote.label)}</a></p></section>` : ''
+  if (decisionNote || relatedDecision) rendered = rendered.replace('<footer class="guide-footer">', `${decisionNote}${relatedDecision}<footer class="guide-footer">`)
   if (checkOnly) {
     if (previous !== rendered) throw Error(`Generated guide differs from published HTML: ${item.slug}`)
   } else {
