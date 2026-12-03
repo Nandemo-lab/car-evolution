@@ -6,7 +6,7 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
 test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 15)
+  assert.equal(buyerDecisionGuides.length, 17)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
@@ -40,6 +40,10 @@ test('worked examples distinguish quoted cost from fuel calculation and parking 
   assert.ok(utility.worked.includes('約72034円') && utility.worked.includes('回収材料にはなりません'))
   const seats = buyerDecisionGuides.find(item => item.slug === 'noah-2026-sx-seven-vs-eight-family-seat-budget')
   assert.ok(seats.worked.includes('年2回') && seats.worked.includes('6万円') && seats.worked.includes('メーカー価格'))
+  const rs = buyerDecisionGuides.find(item => item.slug === 'legacy-1997-rs-mt-vs-at-twin-turbo-used-budget')
+  assert.ok(rs.worked.includes('220万円') && rs.worked.includes('230万円') && rs.worked.includes('30kg差'))
+  const lx = buyerDecisionGuides.find(item => item.slug === 'legacy-1997-lx-ff-vs-4wd-winter-used-budget')
+  assert.ok(lx.worked.includes('162万円') && lx.worked.includes('165万円') && lx.worked.includes('70kg差'))
 })
 
 test('the existing estimate hub links every buyer guide without producing orphans', async () => {

@@ -10,10 +10,11 @@ const carName = (car, spec) => `${car.vehicleName} ${spec.grade}`
 export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) {
   if (!left || !right || !left.source || !right.source || !left.grade || !right.grade || !left.code || !right.code ||
     specKey(guide.left) === specKey(guide.right) ||
-    !/^https:\/\/(?:toyota\.jp|global\.toyota)\//.test(left.source) ||
-    !/^https:\/\/(?:toyota\.jp|global\.toyota)\//.test(right.source)) throw new Error(`${guide.slug}: exact manufacturer rows required`)
+    !/^https:\/\/(?:toyota\.jp|global\.toyota|ucar\.subaru\.jp)\//.test(left.source) ||
+    !/^https:\/\/(?:toyota\.jp|global\.toyota|ucar\.subaru\.jp)\//.test(right.source)) throw new Error(`${guide.slug}: exact manufacturer rows required`)
   const commonEconomy = comparableFuelEconomy(left, right)
-  if (!commonEconomy) throw new Error(`${guide.slug}: same-cycle official economy required`)
+  const bothEconomiesUnavailable = !left.fuelEconomy && !right.fuelEconomy
+  if (!commonEconomy && !bothEconomiesUnavailable) throw new Error(`${guide.slug}: same-cycle official economy or two explicit unknowns required`)
   if (!guide.worked || !guide.worked.includes('仮定')) throw new Error(`${guide.slug}: worked buyer example and assumption required`)
   const params = new URLSearchParams({ left: `${guide.left[0]}:${guide.left[1]}`, leftGrade: left.id,
     right: `${guide.right[0]}:${guide.right[1]}`, rightGrade: right.id,
@@ -27,7 +28,9 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
     ['動力', left.powertrain, right.powertrain], ['定員', `${left.seats}人`, `${right.seats}人`],
     ['全長', `${left.length} mm`, `${right.length} mm`], ['全幅', `${left.width} mm`, `${right.width} mm`],
     ['全高', `${left.height} mm`, `${right.height} mm`],
-    [`${commonEconomy.cycle}公表燃費`, `${left.fuelEconomy.kmPerL.toFixed(1)} km/L`, `${right.fuelEconomy.kmPerL.toFixed(1)} km/L`],
+    commonEconomy
+      ? [`${commonEconomy.cycle}公表燃費`, `${left.fuelEconomy.kmPerL.toFixed(1)} km/L`, `${right.fuelEconomy.kmPerL.toFixed(1)} km/L`]
+      : ['公表燃費', 'この個別資料では比較不可', 'この個別資料では比較不可'],
   ]
   if (rows.some(([, a, b]) => [a, b].some(value => /(?:undefined|null)/.test(String(value))))) throw new Error(`${guide.slug}: official fields missing`)
   const matrix = phase21CostDecisionMatrices[guide.slug] || phase22BuyerDecisionMatrices[guide.slug]
@@ -43,7 +46,7 @@ export function renderBuyerDecisionGuide(guide, leftCar, rightCar, left, right) 
 <section class="guide-answer"><h2>判断の要点</h2><p>${esc(guide.answer)}</p></section>
 <section><h2>この例で固定する車両仕様</h2>${guide.image ? `<figure class="guide-visual"><img src="${esc(guide.image)}" width="1600" height="900" loading="lazy" decoding="async" alt="${esc(leftCar.vehicleName)}を題材にした既存の比較用制作画像。対象グレードの実車仕様の証明ではない"><figcaption>既存の比較用制作画像です。対象年次・グレード、装備、外寸比や個体状態の証明ではありません。下の諸元は各行のメーカー資料で確認します。</figcaption></figure>` : guide.imageEvidence === 'not-produced' ? `<p>この対象仕様に掲載可能な照合済み制作画像はありません。下表は年式とグレードを固定した公表値です。<a href="${esc(left.source)}" rel="noopener noreferrer">メーカー公式発表の写真を確認</a>し、対象年次・グレードと現車を照合してください。</p>` : '<p>制作画像は公式カタログとの外観照合で不一致が確認されたため掲載を停止しました。対象車の外観はメーカー資料と現車で確認してください。</p>'}<div class="table-scroll"><table><thead><tr><th scope="col">確認する項目</th><th scope="col">${esc(carName(leftCar, left))}</th><th scope="col">${esc(carName(rightCar, right))}</th></tr></thead><tbody>
 ${rows.map(([label, a, b]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n')}
-</tbody></table></div><p>同じ車名でも年次、グレード、駆動方式、定員が異なる仕様へ数値を転用しません。<a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元</a> ／ <a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元</a>。燃費は${esc(commonEconomy.cycle)}の試験値であり、実費ではありません。</p></section>
+</tbody></table></div><p>同じ車名でも年次、グレード、駆動方式、定員が異なる仕様へ数値を転用しません。<a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元</a> ／ <a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元</a>。${commonEconomy ? `燃費は${esc(commonEconomy.cycle)}の試験値であり、実費ではありません。` : 'この二つの個別資料では、同一条件で直接比較できる公表燃費を確認できません。未確認値を0または推測値へ置き換えません。'}</p></section>
 <section><h2>${esc(guide.methodTitle)}</h2><p>${esc(guide.method)}</p></section>
 <section><h2>${esc(guide.scenarioTitle)}</h2><p>${esc(guide.scenario)}</p></section>
 <section><h2>${esc(guide.checkTitle)}</h2><p>${esc(guide.check)}</p></section>
