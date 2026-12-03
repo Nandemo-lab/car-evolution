@@ -1749,12 +1749,34 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (spec.grade !== `2024年9月 N-BOX JOY・${drive}・CVT・4人乗り（発売時標準仕様）` ||
             spec.code !== code || spec.length !== 3395 || spec.width !== 1475 ||
             spec.height !== (ff ? 1790 : 1815) || spec.wheelbase !== 2520 ||
-            spec.turningRadius !== 4.5 || spec.seats !== 4 || spec.weight !== weight ||
+            spec.turningRadius !== (ff ? 4.5 : 4.8) || spec.seats !== 4 || spec.weight !== weight ||
             spec.drive !== drive || spec.powertrain !== 'S07B 0.658L ガソリン・CVT' ||
             spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
             spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/202409/4240926-n-box.pdf#page=12' ||
             spec.sourceTableColumn !== `N-BOX JOY / ${ff ? '2WD' : '4WD'} / ${code} / 4 / ${weight}kg / WLTC ${economy.toFixed(1)}`)
           errors.push(`n-box:2:${spec.id}: Honda launch matrix differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:2:${spec.id}: duplicated measured grade configuration`)
+      }
+    }
+    if (selection.car.slug === 'n-box' && selection.index === 2) {
+      const additions = candidates.filter(spec => /^honda-202409-nbox-joy-turbo-(?:ff|4wd)-phase67$/.test(spec.id))
+      if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY turbo matrix incomplete')
+      for (const spec of additions) {
+        const ff = spec.id.includes('-ff-'), drive = ff ? 'FF' : '4WD',
+          weight = ff ? 930 : 990, economy = ff ? 20.2 : 18.4,
+          code = ff ? '6BA-JF5' : '6BA-JF6'
+        if (spec.grade !== `2024年9月 N-BOX JOY ターボ・${drive}・CVT・4人乗り（発売時標準仕様）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 ||
+            spec.height !== (ff ? 1790 : 1815) || spec.wheelbase !== 2520 ||
+            spec.turningRadius !== (ff ? 4.7 : 4.8) || spec.seats !== 4 || spec.weight !== weight ||
+            spec.drive !== drive || spec.powertrain !== 'S07B 0.658L ガソリンターボ・CVT＋パドルシフト' ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/factbook/auto/nbox/202409/4240926-n-box.pdf#page=12' ||
+            spec.sourceTableColumn !== `N-BOX JOY ターボ / ${ff ? '2WD' : '4WD'} / ${code} / 4 / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:2:${spec.id}: Honda turbo launch matrix differs`)
         const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
           row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))

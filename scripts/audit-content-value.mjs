@@ -55,6 +55,7 @@ const officialPhotoFallbackGuides = new Set([
   '/spacia-mk94-2026-hybrid-x-safety-plus-66k.html',
   '/tanto-la650-2025-x-limited-dual-power-door.html',
   '/nbox-jf5-2026-joy-black-style-equipment.html',
+  '/nbox-joy-2024-na-vs-turbo-ff-4wd.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
