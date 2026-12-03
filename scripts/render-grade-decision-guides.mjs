@@ -32,6 +32,7 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
+    + (previous.match(/<section data-phase79-premium>[\s\S]*?<\/section>/)?.[0] || '')
   await writeFile(`${item.slug}.html`, continuation ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`) : html)
 }
 console.log(`Rendered ${gradeDecisionGuides.length} grade decision guides`)
