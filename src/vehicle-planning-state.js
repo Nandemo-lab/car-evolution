@@ -9,30 +9,48 @@ const limits = {
   distanceKm: [1, 100000], yenPerLitre: [1, 1000], purchaseBudgetMan: [0, 10000],
 }
 const gradeKey = /^[a-z0-9-]+:\d+:[a-z0-9-]+$/
-const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'resale3Yen', 'resale5Yen', 'resale10Yen']
+const costFields = ['downPaymentYen', 'taxYen', 'insuranceYen', 'maintenanceYen', 'parkingYen', 'resale3Yen', 'resale5Yen', 'resale7Yen', 'resale10Yen']
+const suppliedNumber = value => (typeof value === 'string' || typeof value === 'number') &&
+  String(value).trim() !== '' && Number.isFinite(Number(value))
 
 export function cleanPlanningState(source) {
   if (!source || typeof source !== 'object' || Array.isArray(source)) return {}
   const state = {}
   for (const [key, [min, max]] of Object.entries(limits)) {
     const value = source[key]
-    if (value === '' || value == null || typeof value === 'boolean') continue
+    if (!suppliedNumber(value)) continue
     const number = Number(value)
-    if (Number.isFinite(number) && number >= min && number <= max) state[key] = number
+    // Restored session values must satisfy the same step as the visible
+    // number controls. A fractional width, km or budget otherwise renders in
+    // the form but blocks its native submit until the visitor edits it.
+    const validStep = key === 'yenPerLitre' ? Math.abs(number * 10 - Math.round(number * 10)) < 1e-6
+      : Number.isSafeInteger(number)
+    if (Number.isFinite(number) && number >= min && number <= max && validStep) state[key] = number
   }
   const prices = source.purchaseByGrade
   if (prices && typeof prices === 'object' && !Array.isArray(prices)) {
-    const valid = Object.entries(prices).filter(([key, value]) => gradeKey.test(key) &&
+    const valid = Object.entries(prices).filter(([key, value]) => gradeKey.test(key) && suppliedNumber(value) &&
       Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 100000000).slice(0, 3)
     if (valid.length) state.purchaseByGrade = Object.fromEntries(valid.map(([key, value]) => [key, Number(value)]))
   }
   if (source.costByGrade && typeof source.costByGrade === 'object' && !Array.isArray(source.costByGrade)) {
     const costs = Object.entries(source.costByGrade).filter(([key]) => gradeKey.test(key)).slice(0, 3).map(([key, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [key, {}]
-      const accepted = Object.fromEntries(costFields.filter(field => value[field] !== '' && value[field] != null &&
+      const accepted = Object.fromEntries(costFields.filter(field => suppliedNumber(value[field]) &&
         Number.isInteger(Number(value[field])) && Number(value[field]) >= 0 && Number(value[field]) <= 100000000)
         .map(field => [field, Number(value[field])]))
-      if (value.annualRatePercent !== '' && value.annualRatePercent != null &&
+      // Principal-only loans accept exact yen; a saved amount must fit
+      // the same controls and never be silently rounded on restoration.
+      if (suppliedNumber(value.loanPrincipalYen) &&
+          Number.isInteger(Number(value.loanPrincipalYen)) && Number(value.loanPrincipalYen) >= 1 &&
+          Number(value.loanPrincipalYen) <= 100000000) {
+        accepted.loanPrincipalYen = Number(value.loanPrincipalYen)
+      }
+      if (suppliedNumber(value.loanMonths) &&
+          Number.isInteger(Number(value.loanMonths)) && Number(value.loanMonths) >= 1 && Number(value.loanMonths) <= 180) {
+        accepted.loanMonths = Number(value.loanMonths)
+      }
+      if (suppliedNumber(value.annualRatePercent) &&
           Number.isFinite(Number(value.annualRatePercent)) && Number(value.annualRatePercent) >= 0 && Number(value.annualRatePercent) <= 30) {
         accepted.annualRatePercent = Number(value.annualRatePercent)
       }
@@ -67,9 +85,12 @@ function mergeRecentGrades(before, patch, nested = false) {
 
 export function updatePlanningState(patch, storage) {
   const before = readPlanningState(storage)
-  const next = cleanPlanningState({ ...before, ...patch,
-    purchaseByGrade: mergeRecentGrades(before.purchaseByGrade, patch.purchaseByGrade),
-    costByGrade: mergeRecentGrades(before.costByGrade, patch.costByGrade, true) })
+  // Validate before bounding the most recent three grades. An invalid fourth
+  // price must not evict a genuine quote and then disappear during cleaning.
+  const validPatch = cleanPlanningState(patch)
+  const next = cleanPlanningState({ ...before, ...validPatch,
+    purchaseByGrade: mergeRecentGrades(before.purchaseByGrade, validPatch.purchaseByGrade),
+    costByGrade: mergeRecentGrades(before.costByGrade, validPatch.costByGrade, true) })
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: next })); return true } catch { return false }
 }
 
@@ -82,9 +103,23 @@ export function removePlanningValue(name, storage, key = null) {
   if (key == null && Object.hasOwn(limits, name)) delete state[name]
   else if (gradeKey.test(key || '') && name === 'purchaseYen') {
     if (state.purchaseByGrade) delete state.purchaseByGrade[key]
-  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent'].includes(name)) {
+  } else if (gradeKey.test(key || '') && [...costFields, 'annualRatePercent', 'loanPrincipalYen', 'loanMonths'].includes(name)) {
     if (state.costByGrade?.[key]) delete state.costByGrade[key][name]
   } else return false
+  try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
+}
+
+// The generic offer form's A/B labels have no verified-grade assignment.
+// A transferred amount is an on-screen draft, not a new price or principal
+// for the grade identified by the separate loan page URL.
+export function clearGradeFinanceForUnboundOffer(key, storage) {
+  if (!gradeKey.test(key || '')) return false
+  const state = readPlanningState(storage)
+  if (state.purchaseByGrade) delete state.purchaseByGrade[key]
+  if (state.costByGrade?.[key]) {
+    delete state.costByGrade[key].downPaymentYen
+    delete state.costByGrade[key].loanPrincipalYen
+  }
   try { storage.setItem(KEY, JSON.stringify({ version: 1, values: cleanPlanningState(state) })); return true } catch { return false }
 }
 

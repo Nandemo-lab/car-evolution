@@ -133,7 +133,7 @@ export const phase19Round2SpecsA = {
   }],
   'cr-v:4': [
     ...[
-      [5, 1590],
+      [5, 1570],
       [7, 1640],
     ].map(([seats, weight]) => ({
       id: `honda-201808-crv-ex-gas-4wd-${seats}`,
