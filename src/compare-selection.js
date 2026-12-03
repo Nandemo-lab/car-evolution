@@ -289,7 +289,7 @@ export const additionalExactSpecs = {
     { id: '2015-hybrid-x-8', grade: '2015年1月 ハイブリッド X E-Four・8人乗り', code: 'DAA-AYH30W', length: 4930, width: 1850, height: 1895, wheelbase: 3000, seats: 8, weight: 2090, drive: 'E-Four', powertrain: '2.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201501/10095368/' },
   ],
   'vellfire:0': [
-    { id: '2008-gas-35z-8', grade: '2008年5月 3.5Z ガソリン 2WD・8人乗り', code: 'DBA-GGH20W', length: 4865, width: 1840, height: 1900, wheelbase: 2950, seats: 8, weight: 1940, drive: 'FF', powertrain: '3.5L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047819/' },
+    { id: '2008-gas-35z-8', grade: '2008年5月 3.5Z ガソリン 2WD・8人乗り', code: 'DBA-GGH20W', length: 4865, width: 1840, height: 1900, wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1940, drive: 'FF', powertrain: '2GR-FE 3.456L プレミアムガソリン・6 Super ECT', fuelEconomy: { cycle: '10・15', kmPerL: 9.5 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047819/' },
     { id: '2011-hybrid-x-4wd', grade: '2011年11月 ハイブリッド X 4WD・7人乗り', code: 'DAA-ATH20W', length: 4870, width: 1830, height: 1905, wheelbase: 2950, seats: 7, weight: 2080, drive: '4WD', powertrain: '2.4L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201111/10072095/' },
   ],
   'vellfire:2': [
