@@ -93,7 +93,13 @@ export const gradeDecisionGuides = [
     inspection: '中古広告の「オフロード仕様」という表現だけで純正特別仕様車とは判断しません。車台番号と正式グレードを照会し、ブリッジ型レール、専用ホイール、赤ステッチの内装、サスペンション部品を公式写真と現車で照合。後付けタイヤやクロスバー、外装交換の可能性を整備票で確認します。',
     fieldCheck: 'いつもの立体駐車場に入れる場合、ベース比10mmの最低地上高差をそのまま全高差として扱わず、現車を装着用品込みで測ります。ブリッジ型レール上のバーは販売店用品なので契約書で有無を確認し、冬用タイヤに交換した中古車は元の18インチタイヤの有無と費用も見積もります。',
     decision: '未舗装路や外装の専用性が必要なら特別仕様車を候補にし、舗装路中心なら通常Adventureの同年次・同じ整備状態の個体と購入総額・タイヤ交換費を並べます。燃費や安全装備は別グレードのHYBRID G画像や2019年型の数値を流用せず、正式型式と駆動方式で比較してください。',
-    sources: [['トヨタ2019年新型RAV4・Adventure設定', 'https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2020年OFFROAD package・10mmとクロスバー脚注', 'https://global.toyota/jp/newsroom/toyota/33760024.html']],
+    decisionNote: {
+      title: '2022年のOFFROAD package Ⅱを候補に追加する場合',
+      intro: 'トヨタ2022年10月の発表はAdventure“OFFROAD package Ⅱ”に、専用ツートーン2色とフロントバンパー・ドアミラー等の凹凸あるGORI GORI BLACK塗装を記載しています。同日にプリクラッシュセーフティの交差点検知範囲などRAV4全体も改良。2020年特別仕様の専用タイヤとサスペンションによる最低地上高のベース比10mm増を、2022年Ⅱの全高値へ機械的に転用しません。',
+      body: '中古広告が単に「オフロード」と記載するなら、正式なⅠ／Ⅱの年次、塗装補修、ルーフクロスバーの販売店装着オプション、タイヤ交換履歴を別に確認します。2020年と2022年の特別装備と安全改良を先に分け、車庫には現車の用品込み寸法を使ってください。',
+      href: '/rav4-50-offroad-package-2020-vs-2022.html', label: '2020年と2022年を詳しく比べる',
+    },
+    sources: [['トヨタ2019年新型RAV4・Adventure設定', 'https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2020年OFFROAD package・10mmとクロスバー脚注', 'https://global.toyota/jp/newsroom/toyota/33760024.html'], ['トヨタ2022年OFFROAD package Ⅱと安全改良', 'https://global.toyota/jp/newsroom/toyota/38084550.html']],
     related: '/rav4-50-adventure-vs-gz-face.html', actionHref: '/parking-clearance.html', actionLabel: '用品込みの車庫条件を確認する',
   },
   {
