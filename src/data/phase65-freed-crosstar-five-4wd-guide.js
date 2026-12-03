@@ -1,0 +1,26 @@
+export const phase65FreedCrosstarFive4wdGuide = {
+  slug: 'freed-gt-2024-crosstar-five-4wd-gas-ehev', car: 'freed',
+  title: '2024年フリードCROSSTAR 5人・4WD｜ガソリンとe:HEVの購入差',
+  intro: '2024年発売時CROSSTARの2列5人・4WDに条件を揃えます。3列6人の価格やAIRの狭い全幅を混ぜず、購入費用と荷室の用途を確認します。',
+  answer: 'Hondaの発売表でCROSSTAR 5人・4WDの本体はガソリン3,043,700円、e:HEV3,393,500円。発売時の本体差は349,800円です。両車とも全長4310mm・全幅1720mm・全高1780mm、定員5人、最小回転半径5.2m。型式はガソリン5BA-GT4、e:HEV 6AA-GT8です。同じ車体寸法でも中古の保証と整備条件、燃費の年次別欄は個体に合わせて比較します。',
+  imageOmittedReason: '5人4WDの両動力を照合した制作画像はありません。Honda公式の発売写真と現車で外装・荷室を確認してください。',
+  facts: [
+    ['ガソリン・5人4WD', '5BA-GT4、発売時本体3,043,700円。2列仕様の荷室を現車で操作'],
+    ['e:HEV・5人4WD', '6AA-GT8、発売時本体3,393,500円。同じ定員・全幅・全高'],
+    ['本体差', '349,800円は2024年6月発売時。中古車の支払総額差や燃料費差ではない'],
+    ['駐車', '両車4310×1720×1780mm、最小回転半径5.2m。用品・ミラー・ドア開閉は実車で確認'],
+    ['席数の境界', 'CROSSTAR 6人・4WDも設定。3列目が必要なら5人仕様の荷室・価格と同列に扱わない'],
+    ['燃費と維持費', 'この比較には後年のWLTC値を流用しない。対象個体の年次別公式諸元、年間走行距離と燃料単価を用いる'],
+  ],
+  inspection: '販売広告の「クロスター4WD」だけで5人と決めません。車検証の定員とGT4/GT8、座席配置、荷室床を確認し、同じタイヤ条件で両動力の試乗をします。e:HEVは電動系保証と点検記録、ガソリンは整備歴を各見積書で照会してください。',
+  fieldCheck: '荷室に普段の大きい荷物を載せ、後席を起こした状態と倒した状態で床の使いやすさを確認します。冬の駐車環境では1780mmの車高にルーフ用品を加えた実寸、スライドドアと後部ゲートの余白を試します。',
+  decision: '2列5人4WDの用途で揃えたうえで、両車の諸費用、保証、交換予定部品を含む購入総額を比べます。年間燃料費を試算する場合は同じWLTC測定方式の該当年次値と同じ燃料単価を使い、349,800円を必ず燃料で回収できるとは決めないでください。',
+  checkSteps: ['車検証で5人・4WD、GT4/GT8と発売時期を確認する。', '荷室と車庫、両車の整備・保証を実車と書面で確認する。', '同年次の燃費欄と支払総額を揃え、購入車の条件で比較する。'],
+  sources: [
+    ['Honda 2024年新型FREED発売・CROSSTAR 5人4WDの価格', 'https://global.honda/jp/news/2024/4240627-freed.html'],
+    ['Honda 2024年主要諸元・車体と駆動別型式', 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf#page=46'],
+  ],
+  related: '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
+  actionHref: '/choose-two-vehicles.html?left=freed%3A2&leftGrade=honda-202406-freed-gas-crosstar-4wd-five&right=freed%3A2&rightGrade=honda-202406-freed-ehev-crosstar-4wd-five',
+  actionLabel: '5人4WDの公式寸法と型式を比較する',
+}
