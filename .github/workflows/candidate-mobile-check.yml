@@ -34,6 +34,10 @@ jobs:
         env:
           MOBILE_QA_PATHS: /noah-2026-multi-utility-five-vs-sg-seven-cargo-budget.html,/noah-2026-sx-seven-vs-eight-family-seat-budget.html
         run: node scripts/mobile-visual-gate.mjs
+      - name: Check phase J Legacy purchase guides on three phone widths
+        env:
+          MOBILE_QA_PATHS: /legacy-1997-rs-mt-vs-at-twin-turbo-used-budget.html,/legacy-1997-lx-ff-vs-4wd-winter-used-budget.html
+        run: node scripts/mobile-visual-gate.mjs
       - uses: actions/upload-artifact@v5
         if: always()
         with:
