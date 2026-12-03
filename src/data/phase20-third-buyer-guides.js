@@ -62,5 +62,15 @@ export const phase20ThirdBuyerGuides = [
     checkSteps: ['2011年煌IIと2013年煌Zを注文書と写真で区別する。', '7人FFと座席・駆動の例外を仕様表で固定する。', '左右電動ドア、灯火、内装の状態と総額を比較する。'],
     sources: [['トヨタ2011年煌II発売・写真と装備', 'https://global.toyota/jp/newsroom/toyota/21783409.html'], ['トヨタ2013年煌Z発売・写真と装備', 'https://global.toyota/jp/newsroom/toyota/21788925.html'], ['トヨタ2011年煌II 7人FF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201110/10072261/'], ['トヨタ2013年煌Z 7人FF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201305/10082826/']],
     related: '/voxy-70-2007-vs-2010-face.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '特別仕様と電動ドアを現車で確認する',
+    decisionTable: {
+      title: '「煌」の販売票を二つの年次へ分ける',
+      columns: ['2011／2013年のZS・FF・7人', '煌II', '煌Z'],
+      rows: [
+        ['灯火・内装', 'めっきプロジェクター式ディスチャージ、シルバーアクセント', 'シャンパンゴールドリング、合成皮革組み合わせシート'],
+        ['操作系', '当該年次の装備表を確認', 'パドルシフト付きステアリングの装着・作動を確認'],
+        ['全幅と公表JC08', '1720mm・13.6km/L', '同じ公表値。燃料差を計上しない'],
+      ],
+      body: '外装の交換品や内装の張り替えがあれば写真だけでは特別仕様を識別できません。車台番号・正式グレード、左右電動ドアの作動と保証を販売書面で確かめてください。',
+    },
   },
 ]
