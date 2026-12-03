@@ -184,6 +184,7 @@ export default {
       { generations: '80系・2014年発売時', label: 'Toyota公式 ヴォクシー／ノア 2014年画像アルバム', url: 'https://global.toyota/jp/album/images/21775271/' },
       { generations: '80系・2017年改良', label: 'Toyota公式 ヴォクシー／ノア 2017年改良発表', url: 'https://global.toyota/jp/newsroom/toyota/21823080.html' },
       { generations: '90系・2022年発売時', label: 'Toyota公式 ヴォクシー／ノア 2022年画像アルバム', url: 'https://global.toyota/jp/album/images/36614622/' },
+      { generations: '90系・2022年発売時の定員', label: 'Toyota公式 ヴォクシー 2022年仕様表', url: 'https://toyota.jp/pages/contents/carlineup/archive/voxy/2022-01/pdf/voxy_main_s_202201_202504.pdf' },
     ],
   },
   tagline: 'かたちは、時代を語る。',
@@ -205,10 +206,12 @@ export default {
       { title: '60／70系', text: 'AZR60系は一体型大灯体、ZRR70系は上下に分かれて見える顔が手掛かりです。' },
       { title: '80系', text: '縦方向に存在感のある顔。2017年7月前後はZS同士で比較。中古車では型式・定員を資料で確認し、2列目、左右ドア、電源、修復歴と保証を実車で比べます。' },
       { title: '90系', text: '上下に分かれたランプとワイドな開口が手掛かり。制作画像の灯体内部は実車の装備を示さないため、候補車の装備表と車検証で確認します。' },
+      { title: '90系の7人・8人乗り', text: '2022年発売時のトヨタ仕様表ではS-Zはガソリン・ハイブリッドとも7人、S-Gはガソリンの2WD／4WDで7人・8人、ハイブリッドの2WDで7人・8人、E-Fourで7人の設定です。グレード名だけで定員を決めず、年次別仕様表と車検証で確定。家族全員が座る状態で2列目の通路、3列目と荷室を試してください。' },
     ],
     links: [
       { href: '/voxy-80-zenki-kouki.html', label: '80系の前期・後期を見る' },
       { href: '/voxy-80-used-check.html', label: '80系中古車の確認順へ' },
+      { href: '/voxy-90-grade-seats-check.html', label: '90系の座席・グレードを照合' },
     ],
   },
   guides: [
