@@ -41,6 +41,8 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (filters.vehicleQuery) {
       const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
+      const modelLabels = [car.searchName || car.vehicleName, car.slug, ...japaneseModelAliases(car.slug)]
+        .filter(Boolean).map(normalizeModelQuery)
       // Model aliases may include chassis codes. A code has to belong to
       // this exact grade row; a generation's code list can contain other drives.
       const aliases = scopedVehicleAliases(car, [spec.grade, generation?.title]).filter(alias => !/\d/.test(alias) ||
@@ -50,7 +52,14 @@ export function filterVerifiedVehicles(rows, filters = {}) {
         generation?.title,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
-      if (terms.some(term => !matchesVehicleTerm(term, labels, spec.grade))) return false
+      if (terms.some(term => {
+        // A generation title may list several sibling type codes. A query for
+        // one code must use this grade's own printed code, not that list.
+        if (/[a-z]\d/.test(term) && !modelLabels.some(label => label.includes(term))) {
+          return ![spec.code, spec.grade].some(value => value && normalizeModelQuery(value).includes(term))
+        }
+        return !matchesVehicleTerm(term, labels, spec.grade)
+      })) return false
     }
     if (filters.maker && (car.brand || car.maker) !== filters.maker) return false
     if (filters.seats && spec.seats !== Number(filters.seats)) return false
