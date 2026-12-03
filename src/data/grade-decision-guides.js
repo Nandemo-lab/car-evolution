@@ -325,6 +325,7 @@ export const gradeDecisionGuides = [
     decision: 'BPの寸法感と整備履歴を優先するか、BRの後席空間を優先するか現車で決めます。BPからレヴォーグVNへ直接乗り換える場合の記事と分け、2009年BRを中古候補へ追加して修理費・保証を含む見積もりで判断してください。',
     sources: [['SUBARU2003年4代目レガシィ発表', 'https://www.subaru.co.jp/news/archives/03_04_06/03_05_23.htm/'], ['SUBARU2006年BP改良とSI-DRIVEの対象', 'https://www.subaru.co.jp/news/archives/06_04_06/06_05_24.html'], ['SUBARU2009年5代目レガシィ発表・変速機設定', 'https://www.subaru.co.jp/news/archives/09_04_06/09_05_20.html']],
     related: '/legacy-bp5-levorg-vn-wagon-replacement.html', actionHref: '/choose-two-vehicles.html?leftCar=legacy', actionLabel: '確認済み世代の寸法を比較する',
+    nextGuide: { href: '/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html', label: '2006年2.0i・2.0GT・spec.Bの費用条件を分ける', reason: 'BP/BLを候補に残す場合は、2006年改良後のボディ・変速機と整備予定を正式グレードで固定します。' },
   },
   {
     slug: 'elgrand-e52-2010-vs-2014-third-row-face', car: 'elgrand',
@@ -1291,5 +1292,25 @@ export const gradeDecisionGuides = [
     fieldCheck: 'スキー靴や泥の付いた道具を普段使う量で載せ、後席を起こしたままの荷室、着替え・清掃の動線を現車で試します。用品の追加や洗浄・修理費を同年式の2.0i-L EyeSight見積りへ別に記載。',
     decision: '撥水素材とルーフレールを実際に使うならX-BREAKを残し、用途に不要なら同年のベース車の状態・価格を優先します。悪路走破性や冬道の制動をX-BREAKの外観だけで保証しないでください。',
     sources: [['SUBARU 2013年X-BREAK特別仕様', 'https://www.subaru.co.jp/news/archives/13_10_12/13_12_24_97060.html'], ['SUBARU 2012年SJフォレスター発売', 'https://www.subaru.co.jp/news/archives/12_10_12/12_11_13_1_85711.html']], related: '/forester-sj-2012-vs-2015-face.html', actionHref: '/choose-two-vehicles.html?leftCar=forester', actionLabel: 'SJの候補仕様を比較',
+  },
+  {
+    slug: 'legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost', car: 'legacy',
+    title: 'レガシィBP・BL 2006年2.0iと2.0GT spec.B｜燃料・変速機・整備費を分ける',
+    intro: '2006年5月改良の4代目レガシィで、2.0i・2.0GT・2.0GT spec.Bを正式ボディと変速機ごとに固定。中古車の支払総額と整備予定を分けます。',
+    answer: '日常の燃料と整備負担を抑えたい場合はレギュラー仕様の2.0i、過給機の出力を求める場合は2.0GT系が候補です。ただし、2006年5月の公式個別グレードでは2.0GTの5MTとspec.Bの6MT、B4とTouring Wagonで重量・全高が異なります。外観や「GT」の文字だけで費用を決めず、型式、ボディ、変速機、燃料、タイヤと整備履歴を同じ見積期間で確定してください。',
+    imageOmittedReason: '照合済み制作画像はありません。2006年2.0i・2.0GT・2.0GT spec.Bの純正ホイール、車高、ボディ差を一枚の制作画像で証明できません。',
+    facts: [
+      ['改良境界', '2006年5月24日の同世代改良。六角形グリル、前後灯火、内装を変更し、全面改良の2009年BR/BMとは分ける'],
+      ['2.0i', 'EJ20 1.994L SOHC 140ps、レギュラーガソリン。公式個別例はB4・Touring Wagonとも5MT・フルタイム4WD'],
+      ['2.0GT', 'EJ20 1.994L DOHCターボ280psの5MT個別例。B4は全高1425mm・1430kg、Touring Wagonは1470mm・1450kg'],
+      ['2.0GT spec.B', '同280psの6MT個別例。B4は1435mm・1480kg、Touring Wagonは1475mm・1500kg。18インチ標準の公式個別例'],
+      ['燃費と費用', '公式中古車ページの旧試験表示を現在の実燃費や将来燃料費へ直結させない。指定燃料、タイヤ、過給機、クラッチの整備予定を別欄にする'],
+    ],
+    inspection: '車検証でCBA-BL5（B4）かCBA-BP5（Touring Wagon）かを確定し、シフトノブだけでなく車台番号と公式個別グレードを照合します。ターボ個体は過給機・吸排気・冷却系、MTはクラッチとシンクロ、spec.Bは18インチタイヤ四本の銘柄・残量・製造年を確認。改造品がある場合は純正復帰費と保証対象を販売店の見積書へ分けてください。',
+    fieldCheck: '家族の荷物があるならB4とTouring Wagonの荷室を同じ荷物で試し、立体駐車場は用品とアンテナを含む実高を測ります。年間走行距離をDkm、レギュラー単価をR円/L、プレミアムをP円/L、現車で採用する想定実燃費をそれぞれA・Bkm/Lと置き、燃料費をD÷A×RとD÷B×Pで別計算します。公式旧試験値をA・Bへ自動採用しません。',
+    decision: '購入時の支払総額に、最初の車検までのタイヤ・クラッチ・過給機診断・油脂類と保証を加えます。2.0iの低い初期整備リスクを優先するか、2.0GT系の動力とspec.Bの6MTを使う頻度が費用差に見合うかで選び、発売時価格や出力だけで中古個体の価値を決めないでください。',
+    checkSteps: ['候補車の車検証でBL5/BP5、初度登録、正式グレードと変速機を控える。', '冷間始動、過給・クラッチ、タイヤ四本と改造・修復歴を販売店立会いで確認する。', '同じ保有期間の支払総額、燃料仮定、初回整備と保証を二台の見積書へ分けて比べる。'],
+    sources: [['SUBARU 2006年5月レガシィ改良・SI-DRIVE対象', 'https://www.subaru.co.jp/news/archives/06_04_06/06_05_24.html'], ['SUBARU公式U-Car 2006年B4 2.0GT spec.B 6MT', 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10033916'], ['SUBARU公式U-Car 2006年Touring Wagon 2.0GT spec.B 6MT', 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10033928']],
+    related: '/legacy-bp-2003-vs-br-2009-wagon.html', actionHref: '/choose-two-vehicles.html?leftCar=legacy', actionLabel: '2006年の公式確認済み仕様を比較する',
   },
 ]
