@@ -24,4 +24,5 @@ export const phase72Nbox2015NaSlideGuide = {
   related: '/nbox-jf1-2015-turbo-slide-rear-seat-used.html',
   actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201502-nbox-gl-ff-slide-phase72&right=n-box%3A0&rightGrade=honda-201502-custom-gl-ff-slide-phase72',
   actionLabel: '標準とCustomの自然吸気FFを比較する',
+  nextGuide: { href: '/nbox-jf1-2011-navigation-package-height-custom-gl.html', label: '初期型N BOXのナビ準備車とCustom', reason: '同じJF1/JF2でも2011年型のナビ準備オプションは後席スライドとは別の装備です。車高・車重と現車機能を年次ごとに確かめます。' },
 }

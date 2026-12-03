@@ -86,6 +86,7 @@ import { phase69HondaCrv2012LeatherSpecs } from './phase69-honda-crv-2012-leathe
 import { phase70HondaCrv2005SunroofSpecs } from './phase70-honda-crv-2005-sunroof-specs.js'
 import { phase71HondaNbox2015SlideSpecs } from './phase71-honda-nbox-2015-slide-specs.js'
 import { phase72HondaNbox2015NaSlideSpecs } from './phase72-honda-nbox-2015-na-slide-specs.js'
+import { phase73HondaNbox2011NavCustomSpecs } from './phase73-honda-nbox-2011-nav-custom-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -571,6 +572,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase70HondaCrv2005SunroofSpecs[key] ?? []),
     ...(phase71HondaNbox2015SlideSpecs[key] ?? []),
     ...(phase72HondaNbox2015NaSlideSpecs[key] ?? []),
+    ...(phase73HondaNbox2011NavCustomSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
