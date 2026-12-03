@@ -7,6 +7,7 @@ import { phase120SubaruGuideSupplements } from '../src/data/phase120-subaru-guid
 import { phase122MazdaGuideSupplements } from '../src/data/phase122-mazda-guide-supplements.js'
 import { phase125SuzukiGuideSupplements } from '../src/data/phase125-suzuki-guide-supplements.js'
 import { phase127DaihatsuGradeSupplements } from '../src/data/phase127-daihatsu-guide-supplements.js'
+import { phase128MitsubishiGuideSupplements } from '../src/data/phase128-mitsubishi-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -49,7 +50,7 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
-  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '') + (phase122MazdaGuideSupplements[item.slug] || '') + (phase125SuzukiGuideSupplements[item.slug] || '') + (phase127DaihatsuGradeSupplements[item.slug] || '')
+  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '') + (phase122MazdaGuideSupplements[item.slug] || '') + (phase125SuzukiGuideSupplements[item.slug] || '') + (phase127DaihatsuGradeSupplements[item.slug] || '') + (phase128MitsubishiGuideSupplements[item.slug] || '')
   const withGuideEvidence = durableGuideEvidence
     ? html.replace('<footer class="guide-footer">', `${durableGuideEvidence}<footer class="guide-footer">`)
     : html
