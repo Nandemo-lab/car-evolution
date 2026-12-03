@@ -35,6 +35,7 @@ import { phase79AlphardSideLiftFfEngineGuide } from './phase79-alphard-side-lift
 import { phase81Alphard2005MzGRoofSafetyGuide } from './phase81-alphard-2005-mz-g-roof-safety-guide.js'
 import { phase83Alphard2005MxLLiftAccessGuide } from './phase83-alphard-2005-mx-l-lift-access-guide.js'
 import { phase84Alphard2005AsMsSevenFourFuelGuide } from './phase84-alphard-2005-as-ms-seven-four-fuel-guide.js'
+import { phase87Alphard2005AxLOptionsGuide } from './phase87-alphard-2005-ax-l-options-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 export const gradeDecisionGuides = [
@@ -73,6 +74,7 @@ export const gradeDecisionGuides = [
   phase81Alphard2005MzGRoofSafetyGuide,
   phase83Alphard2005MxLLiftAccessGuide,
   phase84Alphard2005AsMsSevenFourFuelGuide,
+  phase87Alphard2005AxLOptionsGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   {

@@ -478,7 +478,7 @@ export const representativeSpecDetails = {
   'raize:0': { weight: 1050, drive: '4WD', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 } },
   'noah:0': { weight: 1480, drive: 'FF' },
   'voxy:0': { weight: 1480, drive: 'FF' },
-  'alphard:0': { weight: 1780, drive: 'FF' },
+  'alphard:0': { weight: 1780, drive: 'FF', powertrain: '2AZ-FE 2.362L レギュラーガソリン・4AT', fuelEconomy: { cycle: '10・15', kmPerL: 9.7 } },
   'harrier:0': { weight: 1650, drive: 'FF' },
   'harrier:1': { weight: 1760, drive: '4WD' },
   'prius:0': { weight: 1240, drive: 'FF' },
