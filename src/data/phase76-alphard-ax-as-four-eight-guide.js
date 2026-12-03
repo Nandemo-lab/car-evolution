@@ -11,6 +11,7 @@ export const phase76AlphardAxAsFourEightGuide = {
     ['装備', 'AS個別表ではHIDとフロントスポイラーが標準、AX個別表では非標準。後付け・交換歴は現車で確認'],
     ['燃費と燃料', '同じ旧10・15モード9.4km/L、どちらもレギュラー。等級だけで燃料費差を作らない'],
     ['AXのFF', '同年FF AX 8人はUA-ANH10W・1770kg・10・15モード9.7km/L。4WDのAXとは型式・重量・燃費を分ける'],
+    ['AX Lサイドリフトは7人', '同年のAX Lエディション・サイドリフト装着4WDはUA-ANH15W・7人・1920kg・旧10・15モード9.4km/L。通常AX 4WD・8人1870kgとは用途と定員を分ける'],
   ],
   inspection: 'AX/ASは同じUA-ANH15Wで、型式やエアロ外観だけでは正式等級を確定できません。車台番号に紐づく仕様票、車検証の8人定員、HID・スポイラー・タイヤ・バンパーの純正/交換履歴を販売店に照会します。過去の修理や後付け用品の寸法、整備記録と保証対象を確認します。',
   fieldCheck: '車庫の入口と柱の間、切り返し、スライドドアと後部ゲートの余白を現車で試します。AXの1805mm/5.6mとASの1830mm/5.8mの公表差は入庫保証ではありません。両方全高1935mmなので高さ制限とルーフ用品を測り、機械式なら車重上限も管理者に確認します。',
@@ -20,6 +21,7 @@ export const phase76AlphardAxAsFourEightGuide = {
     ['トヨタ：2002年5月アルファードG AX 4WD 8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011213/'],
     ['トヨタ：2002年5月アルファードG AS 4WD 8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011206/'],
     ['トヨタ：2002年5月アルファードG AX FF 8人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011182/'],
+    ['トヨタ：2002年5月アルファードG AX Lサイドリフト 4WD 7人', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011210/'],
   ],
   related: '/alphard-10-2002-mz-ff-4wd-weight-height.html', actionHref: '/choose-two-vehicles.html?left=alphard%3A0', actionLabel: '初代アルファードの仕様を比較する',
 }
