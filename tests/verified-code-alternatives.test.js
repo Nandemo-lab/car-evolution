@@ -14,10 +14,13 @@ test('slash-separated type codes find either verified grade without borrowing th
   assert.ok(matched.every(row => row.year === 2014 && row.index === 2))
   assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー ZRR80W / ZRR85W', yearMin: '2014', yearMax: '2014' })
     .map(row => row.key), matched.map(row => row.key))
+  assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー DBA-ZRR80W/DBA-ZRR85W', yearMin: '2014', yearMax: '2014' })
+    .map(row => row.key), matched.filter(row => row.spec.code.startsWith('DBA-')).map(row => row.key))
 })
 
 test('a nonexistent slash alternative cannot broaden type-code search', () => {
   assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー ZRR80W/ZZZ999W' }), [])
+  assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー DBA-ZRR80W/DBA-ZZZ999W' }), [])
   assert.deepEqual(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー ZRR80W/ZRR85W', yearMin: '2022' }), [])
   assert.ok(filterVerifiedVehicles(rows, { vehicleQuery: 'ヴォクシー ZRR80W', yearMin: '2014' }).length > 0)
   const unrelated = [...rows, ...verifiedVehicleRows([{ ...sienta, slug: 'sienta' }])]
