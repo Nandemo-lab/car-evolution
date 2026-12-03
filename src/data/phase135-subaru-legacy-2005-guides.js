@@ -1,0 +1,67 @@
+const common = {
+  car: 'legacy',
+  generation: 3,
+  steps: [
+    '車検証の型式・初度登録年月、販売書面の正式グレードと変速機を公式個別諸元へ対応づける。',
+    '指定燃料、タイヤ四本、クラッチまたはAT、エンジン周辺の整備履歴を現車で確認する。',
+    '支払総額、購入直後の整備、燃料・消耗品、保証を同じ保有期間で見積もる。',
+  ],
+  related: ['/legacy-bp-2003-vs-2006-face.html', '/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html'],
+}
+
+export const phase135SubaruLegacy2005Guides = [
+  {
+    slug: 'legacy-bp-2005-20i-at-vs-mt-running-cost',
+    title: 'レガシィBP 2005年2.0i｜4ATと5MTの購入後費用を分ける',
+    intro: '2005年5月Touring Wagon 2.0iの4ATと5MTを、同じ型式・燃料・タイヤの公式個別グレードで固定します。',
+    left: 'subaru-200505-legacy-10027966', right: 'subaru-200505-legacy-10027967', labels: ['2.0i 4AT', '2.0i 5MT'],
+    answer: '両車ともCBA-BP5、レギュラー、205/55R16ですが、4ATは1360kg、5MTは1340kgです。燃料条件を変えず、AT作動とMTクラッチ・シンクロの初回整備を別見積りにします。',
+    contrast: '変速機以外の公式条件が近い比較なので、広告価格差ではなく購入個体の整備記録、保証範囲、クラッチまたはATの点検結果を判断軸にできます。',
+    inspection: '冷間時からの変速、5MTの各段とクラッチ、4ATの変速ショック、205/55R16四本の製造年を同じ試乗経路で確認します。',
+  },
+  {
+    slug: 'legacy-bp-2005-20r-at-vs-mt-maintenance',
+    title: 'レガシィBP 2005年2.0R｜4AT・5MTと180/190psの整備判断',
+    intro: '自然吸気2.0Rを4AT 180psと5MT 190psに分け、同じ名称から変速機と出力を誤認しないための比較です。',
+    left: 'subaru-200505-legacy-10027963', right: 'subaru-200505-legacy-10027964', labels: ['2.0R 4AT', '2.0R 5MT'],
+    answer: 'どちらもTA-BP5、プレミアム、215/45R17ですが、公式値は4AT 180ps・1390kg、5MT 190ps・1370kgです。5MTの出力値を4ATへ流用せず、購入見積りも変速機別に作ります。',
+    contrast: '同じボディ寸法とタイヤでも、AT油脂とMTクラッチ・シンクロの確認項目は異なります。旧燃費試験値を現在のWLTCや実燃費へ換算しません。',
+    inspection: '型式だけで変速機を決めず、シフト、車検証、正式グレードを照合し、点火・冷却・油脂と足回りの記録を確認します。',
+  },
+  {
+    slug: 'legacy-bp-2005-20gt-at-vs-mt-ownership',
+    title: 'レガシィBP 2005年2.0GT｜5AT 260psと5MT 280psの保有費',
+    intro: '2005年5月2.0GTを、17インチ共通の5AT・5MTで固定し、ターボ整備と変速機費用を分けます。',
+    left: 'subaru-200505-legacy-10027953', right: 'subaru-200505-legacy-10027954', labels: ['2.0GT 5AT', '2.0GT 5MT'],
+    answer: '5ATは260ps・1460kg、5MTは280ps・1430kgです。同じ2.0GTでも出力と重量が異なるため、5MTの数値を5ATへ当てず、ターボ・冷却系と変速機の整備を別々に見積もります。',
+    contrast: '両車とも215/45R17・プレミアムですが、共通タイヤだけで維持費が同じとは判断できません。改造・純正復帰費と保証対象も分けます。',
+    inspection: '過給の異常、冷却水・油脂、5ATの変速、5MTのクラッチと各段、タイヤ・ブレーキを販売店立会いで確認します。',
+  },
+  {
+    slug: 'legacy-bp-2005-30r-vs-specb-sixmt',
+    title: 'レガシィBP 2005年3.0Rとspec.B｜5AT・6MTと17/18インチ',
+    intro: 'EZ30 250psの3.0R標準5ATとspec.B 6MTを、タイヤと車高まで公式値で分けます。',
+    left: 'subaru-200505-legacy-10027929', right: 'subaru-200505-legacy-10027949', labels: ['3.0R 5AT', '3.0R spec.B 6MT'],
+    answer: '標準3.0Rは215/45R17・全高1470mm・1480kg、spec.B 6MTは215/45R18・1475mm・1490kgです。希少性だけで決めず、18インチ、クラッチ、水平対向6気筒の整備を支払総額へ加えます。',
+    contrast: 'spec.Bには5ATも存在するため、名称だけから6MTと断定できません。シフトと個別グレードを照合してから費用計算を選びます。',
+    inspection: '6MT各段、クラッチ、デフ、冷却・排気系、18インチ四本と車高変更歴を確認し、標準車は5AT作動も確認します。',
+  },
+  {
+    slug: 'legacy-bl-2005-20i-vs-20r-at-cost',
+    title: 'レガシィB4 2005年2.0iと2.0R｜4AT・燃料・タイヤ費用',
+    intro: 'B4の4AT同士で、レギュラー2.0iとプレミアム2.0Rを燃料・タイヤ・出力から分けます。',
+    left: 'subaru-200505-legacy-10027961', right: 'subaru-200505-legacy-10027957', labels: ['B4 2.0i 4AT', 'B4 2.0R 4AT'],
+    answer: '2.0iは140ps・205/55R16・1340kg、2.0Rは180ps・215/45R17・1370kgです。燃料単価とタイヤ四本を別条件にし、出力差だけで中古個体の整備状態を評価しません。',
+    contrast: '全長4635mm・全幅1730mm・全高1425mmは共通ですが、指定燃料と消耗品条件は共通ではありません。Touring Wagonの荷室判断もB4へ転用しません。',
+    inspection: 'CBA-BL5／TA-BL5、指定燃料、タイヤ、AT、足回りと点火・冷却系を確認し、同じ保有月数で費用を並べます。',
+  },
+  {
+    slug: 'legacy-bl-2005-20gt-vs-specb-at-tire',
+    title: 'レガシィB4 2005年2.0GTとspec.B｜5AT・17/18インチを比較',
+    intro: '260ps・5AT同士の標準2.0GTとspec.Bを、タイヤ、車高、重量から購入判断します。',
+    left: 'subaru-200505-legacy-10027937', right: 'subaru-200505-legacy-10027952', labels: ['B4 2.0GT 5AT', 'B4 2.0GT spec.B 5AT'],
+    answer: '標準車は215/45R17・全高1425mm・1440kg、spec.Bは215/45R18・1435mm・1460kgです。出力と5ATが同じでも18インチと足回り、車高変更歴を別に確認します。',
+    contrast: 'spec.Bの名称は良好な整備状態を保証しません。18インチ四本、ブレーキ、足回りと純正復帰費を購入前見積りへ入れます。',
+    inspection: 'ターボ・冷却、5AT、ブレーキ、ホイール、車高変更、タイヤ銘柄の統一を現車と記録簿で照合します。',
+  },
+].map(guide => ({ ...common, ...guide }))

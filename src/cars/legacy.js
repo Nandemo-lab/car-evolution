@@ -33,6 +33,12 @@ export default {
     {title:'Outback',text:'ワゴンを基礎に車高とSUV機能を高めたクロスオーバー。国内では最後までLEGACY名を継承しました。',meta:'クロスオーバー'},
   ],
   guides:[
+    {href:'/legacy-bp-2005-20i-at-vs-mt-running-cost.html',label:'BP 2.0iの4ATと5MT',description:'同じ燃料・16インチで変速機別の初回整備を分ける。'},
+    {href:'/legacy-bp-2005-20r-at-vs-mt-maintenance.html',label:'BP 2.0Rの4ATと5MT',description:'180/190psと変速機別の整備条件を確認。'},
+    {href:'/legacy-bp-2005-20gt-at-vs-mt-ownership.html',label:'BP 2.0GTの5ATと5MT',description:'260/280psとターボ・変速機の保有費を分ける。'},
+    {href:'/legacy-bp-2005-30r-vs-specb-sixmt.html',label:'BP 3.0Rとspec.B',description:'5AT・6MTと17/18インチの初回整備を比較。'},
+    {href:'/legacy-bl-2005-20i-vs-20r-at-cost.html',label:'B4 2.0iと2.0R',description:'4ATの指定燃料、16/17インチと費用を分ける。'},
+    {href:'/legacy-bl-2005-20gt-vs-specb-at-tire.html',label:'B4 2.0GTとspec.B',description:'260ps・5AT同士の17/18インチを比較。'},
     {href:'/legacy-bp-2006-20i-vs-20r-at-fuel-tire.html',label:'BP 2.0iと2.0Rを選ぶ',description:'同年次4ATの指定燃料、16/17インチと初回整備を分ける。'},
     {href:'/legacy-bp-2006-20r-bsport-vs-20gt-mt-cost.html',label:'BP 2.0R B-SPORTと2.0GT',description:'5MT同士の自然吸気・ターボと整備条件を比較。'},
     {href:'/legacy-bp-2006-20gt-vs-specb-5at-tire.html',label:'BP 2.0GTとspec.B',description:'5AT同士の17/18インチと足回りを確認。'},
