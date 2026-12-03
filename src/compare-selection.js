@@ -158,6 +158,7 @@ import { phase88HondaNbox2020CustomLSpecs } from './phase88-honda-nbox-2020-cust
 import { phase89HondaNbox2020ExSeatSpecs } from './phase89-honda-nbox-2020-ex-seat-specs.js'
 import { phase90HondaNbox2020ExTurboSpecs } from './phase90-honda-nbox-2020-ex-turbo-specs.js'
 import { phase91HondaNbox2020SlopeSpecs } from './phase91-honda-nbox-2020-slope-specs.js'
+import { phase92HondaNbox2020SlopeTurboSpecs } from './phase92-honda-nbox-2020-slope-turbo-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -345,7 +346,7 @@ export const additionalExactSpecs = {
     { id: '2015-hybrid-x-8', grade: '2015年1月 ハイブリッド X E-Four・8人乗り', code: 'DAA-AYH30W', length: 4930, width: 1850, height: 1895, wheelbase: 3000, seats: 8, weight: 2090, drive: 'E-Four', powertrain: '2.5L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201501/10095368/' },
   ],
   'vellfire:0': [
-    { id: '2008-gas-35z-8', grade: '2008年5月 3.5Z ガソリン 2WD・8人乗り', code: 'DBA-GGH20W', length: 4865, width: 1840, height: 1900, wheelbase: 2950, seats: 8, weight: 1940, drive: 'FF', powertrain: '3.5L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047819/' },
+    { id: '2008-gas-35z-8', grade: '2008年5月 3.5Z ガソリン 2WD・8人乗り', code: 'DBA-GGH20W', length: 4865, width: 1840, height: 1900, wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1940, drive: 'FF', powertrain: '2GR-FE 3.456L プレミアムガソリン・6 Super ECT', fuelEconomy: { cycle: '10・15', kmPerL: 9.5 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047819/' },
     { id: '2011-hybrid-x-4wd', grade: '2011年11月 ハイブリッド X 4WD・7人乗り', code: 'DAA-ATH20W', length: 4870, width: 1830, height: 1905, wheelbase: 2950, seats: 7, weight: 2080, drive: '4WD', powertrain: '2.4L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/201111/10072095/' },
   ],
   'vellfire:2': [
@@ -715,6 +716,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase89HondaNbox2020ExSeatSpecs[key] ?? []),
     ...(phase90HondaNbox2020ExTurboSpecs[key] ?? []),
     ...(phase91HondaNbox2020SlopeSpecs[key] ?? []),
+    ...(phase92HondaNbox2020SlopeTurboSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
