@@ -75,6 +75,7 @@ import { phase64NissanElgrandE52LaunchSpecs } from './phase64-nissan-elgrand-e52
 import { phase65NissanElgrandE52SeatDriveSpecs } from './phase65-nissan-elgrand-e52-seat-drive-specs.js'
 import { phase66NissanElgrandUrbanChromeSpecs } from './phase66-nissan-elgrand-urban-chrome-specs.js'
 import { phase67NissanElgrandBlackLeather4wdSpecs } from './phase67-nissan-elgrand-black-leather-4wd-specs.js'
+import { phase68NissanKicksP16XplusSpecs } from './phase68-nissan-kicks-p16-xplus-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -84,11 +85,13 @@ import { phase65HondaFreed2024CompletionSpecs } from './phase65-honda-freed-2024
 import { phase67ToyotaRav4jSpecs } from './phase67-toyota-rav4j-1994-1995-specs.js'
 import { phase66HondaStepwgn2022EightSeatSpecs } from './phase66-honda-stepwgn-2022-eight-seat-specs.js'
 import { phase68ToyotaAquaSientaSpecs } from './phase68-toyota-aqua-sienta-specs.js'
+import { phase69ToyotaHarrier2000Specs } from './phase69-toyota-harrier-2000-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
 import { phase42HondaNboxJoySpecs } from './phase42-honda-nbox-joy-specs.js'
 import { phase67HondaNboxJoyTurboSpecs } from './phase67-honda-nbox-joy-turbo-specs.js'
+import { phase68HondaFreed2022CrosstarSpecs } from './phase68-honda-freed-2022-crosstar-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -563,6 +566,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase65NissanElgrandE52SeatDriveSpecs[key] ?? []),
     ...(phase66NissanElgrandUrbanChromeSpecs[key] ?? []),
     ...(phase67NissanElgrandBlackLeather4wdSpecs[key] ?? []),
+    ...(phase68NissanKicksP16XplusSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -572,11 +576,13 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase67ToyotaRav4jSpecs[key] ?? []),
     ...(phase66HondaStepwgn2022EightSeatSpecs[key] ?? []),
     ...(phase68ToyotaAquaSientaSpecs[key] ?? []),
+    ...(phase69ToyotaHarrier2000Specs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
     ...(phase42HondaNboxJoySpecs[key] ?? []),
     ...(phase67HondaNboxJoyTurboSpecs[key] ?? []),
+    ...(phase68HondaFreed2022CrosstarSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),

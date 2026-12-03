@@ -21,6 +21,7 @@ import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
 import { phase66VoxyGsSeatsEquipmentGuide } from './phase66-voxy-gs-seats-equipment-guide.js'
 import { phase67Rav4jDoorGearGuide } from './phase67-rav4j-door-gear-guide.js'
 import { phase68AquaGsTurningGuide } from './phase68-aqua-gs-turning-guide.js'
+import { phase69HarrierFirstGAeroGuide } from './phase69-harrier-first-g-aero-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -31,6 +32,8 @@ import { phase66ElgrandUrbanChromeGuide } from './phase66-elgrand-urban-chrome-g
 import { phase66StepwgnSpada4wdEightGuide } from './phase66-stepwgn-spada-4wd-eight-guide.js'
 import { phase67ElgrandBlackLeatherGuide } from './phase67-elgrand-black-leather-guide.js'
 import { phase67NboxJoyTurboGuide } from './phase67-nbox-joy-turbo-guide.js'
+import { phase68KicksXplusGTireGuide } from './phase68-kicks-xplus-g-tire-guide.js'
+import { phase68FreedCrosstar2022Guide } from './phase68-freed-crosstar-2022-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -53,6 +56,7 @@ export const gradeDecisionGuides = [
   phase66VoxyGsSeatsEquipmentGuide,
   phase67Rav4jDoorGearGuide,
   phase68AquaGsTurningGuide,
+  phase69HarrierFirstGAeroGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -63,6 +67,8 @@ export const gradeDecisionGuides = [
   phase66StepwgnSpada4wdEightGuide,
   phase67ElgrandBlackLeatherGuide,
   phase67NboxJoyTurboGuide,
+  phase68KicksXplusGTireGuide,
+  phase68FreedCrosstar2022Guide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -589,6 +595,7 @@ export const gradeDecisionGuides = [
     decision: 'まず必要な駆動方式を決め、X・X+・Gで同じ駆動・メーカーオプションを揃えた見積もりを取ります。外装は日産の公式グレード写真で照合。試乗時には後席の乗降、荷室と自宅の駐車条件を確認します。発売時価格は契約時の支払総額を保証しません。',
     inspection: '同じXでもシンプルパッケージ、X、X+は注文書の名称が違います。Gと比較するなら、グロス塗装の範囲に加えてディスプレイや運転支援などのメーカーオプションを一項目ずつ見積もりで揃えます。公式写真にROCK CREEKやディーラー用品車が混ざっていないかも確認してください。',
     sources: [['日産 2026年新型キックス発表・X/G外装と全グレード','https://global.nissannews.com/ja-JP/releases/260617-01-j'],['日産 公式キックスWebカタログ・グレード写真','https://www3.nissan.co.jp/vehicles/new/kicks.html']], related: '/kicks-p15-vs-p16-exterior.html',
+    nextGuide: { href: '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html', label: 'X＋とGのタイヤ・公表燃費を比較', reason: '外装の次は同じ駆動で17/19インチ、重量とWLTCを揃え、購入後のタイヤ費を見積もります。' },
   },
   {
     slug: 'freed-2024-air-vs-crosstar', car: 'freed',
