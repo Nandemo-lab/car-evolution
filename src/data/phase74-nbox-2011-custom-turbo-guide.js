@@ -1,0 +1,26 @@
+export const phase74Nbox2011CustomTurboGuide = {
+  slug: 'nbox-jf1-2011-custom-g-vs-turbo-driving-cost', car: 'n-box',
+  title: '初代N BOX Custom Gとターボ｜坂道・駐車・維持費の選び方',
+  intro: '2011年11月発表、2012年11月終了の初期Custom GとG・ターボパッケージ。FFと4WDを別条件で照合し、2015年のG・ターボLや後席スライド装着車は含めません。',
+  answer: 'Hondaの初期型主要諸元では自然吸気Custom GはFF950kg／4WD1000kg、ターボはFF980kg／4WD1030kgです。どちらの駆動でもターボが30kg重く、JC08はFF22.0対18.8、4WD20.6対18.2km/L。車高はFF1780／4WD1800mmで共通です。発売時の本体差は同駆動で22万円ですが、現在の走行費や中古差額をそのまま表すものではありません。',
+  imageOmittedReason: '2011年Custom GとG・ターボパッケージの純正外装を厳密照合できる画像がないため、公式表と現車の型式・部品を確認してください。',
+  facts: [
+    ['年式・型式', '2011年11月発表の初期JF1/JF2、2012年11月終了型の掲載諸元。FF DBA-JF1、4WD DBA-JF2。後期G・ターボLと分ける'],
+    ['重量と燃費', 'Custom GはFF950kg・JC08 22.0、4WD1000kg・20.6。ターボはFF980kg・18.8、4WD1030kg・18.2。JC08は審査値で実測燃費ではない'],
+    ['高さと定員', '双方3395×1475mm、全高FF1780／4WD1800mm、定員4人。純正値は用品や積載物を含む現車高ではない'],
+    ['走りと装備', '発売資料はターボを低回転2600rpmからの最大トルク104N・mと説明。自然吸気は65N・m／3500rpm。ターボはCVTパドルシフト、Gとはタイヤサイズやアイドリングストップ条件も異なる'],
+    ['発売時本体', 'Custom GはFF144万円／4WD156万円、G・ターボパッケージはFF166万円／4WD178万円。同駆動で22万円差。用品、登録、税、現在の中古価格は別'],
+  ],
+  inspection: '「ターボ」エンブレムだけで年式・正式グレードを決めず、車検証のJF1/JF2と車台番号、整備記録、ターボ本体・配管、変速機のパドルを照合します。交換タイヤのサイズと摩耗、オイル管理履歴、加速時の異音・白煙を確認。後付けナビとナビ準備パッケージ、後席のスライド有無はそれぞれ独立に確認します。',
+  fieldCheck: '家族を乗せて坂道や高速合流の加速と音、低速の扱いやすさを同じ経路で比較します。駐車設備が1800mm制限なら4WDは公表値で余裕がないため、アンテナと用品を付けた現車を測定。タイヤ交換・油脂・保証範囲の見積りを中古候補ごとに取り、燃料費計算へJC08を実燃費として入力しません。',
+  decision: '坂道・高速の負荷が多ければターボ候補の整備履歴と実車の加速を優先し、街乗り中心なら自然吸気Gの状態と購入総額を比較します。発売時22万円差とJC08差を判断の起点にとどめ、個体ごとの中古価格・保証・予想する走行距離を用いて総支払を再計算してください。2015年G・ターボLの20kg後席オプション値を初期ターボへ移しません。',
+  checkSteps: ['2011年初期Custom G／G・ターボとFF／4WDを固定する。', 'ターボ部品・整備履歴・タイヤと駐車高さを現車で確かめる。', '同条件の支払総額と保証、燃料・整備費を見積もる。'],
+  sources: [
+    ['Honda 2011年N BOX発売・Customグレード価格とターボ', 'https://global.honda/jp/news/2011/4111130-nbox.html'],
+    ['Honda 2012年11月終了型Custom主要諸元', 'https://www.honda.co.jp/auto-archive/nbox/2012/webcatalog/spec/pdf/PDF_Nbox_spec.pdf#page=1'],
+    ['Honda 2011年Custom装備表・CVTとパドル', 'https://www.honda.co.jp/factbook/auto/nbox/201111/P21.pdf#page=1'],
+  ],
+  related: '/nbox-jf1-2011-navigation-package-height-custom-gl.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201111-custom-g-ff-phase74&right=n-box%3A0&rightGrade=honda-201111-custom-turbo-ff-phase74',
+  actionLabel: '初期Customの自然吸気とターボを比較する',
+}
