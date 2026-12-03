@@ -66,6 +66,9 @@ export function filterVerifiedVehicles(rows, filters = {}) {
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
       if (terms.some(term => {
+        // A catalog grade may mention an earlier announcement year. A year
+        // query selects the row's stated grade year, never a year in its note.
+        if (/^(?:19|20)\d{2}(?:年式|年)?$/.test(term)) return year !== Number(term.slice(0, 4))
         // A generation title may list several sibling type codes. A query for
         // one code must use this grade's own printed code, not that list.
         if (/[a-z]\d/.test(term) && !modelLabels.some(label => label.includes(term))) {
