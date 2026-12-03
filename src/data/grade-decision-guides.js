@@ -23,6 +23,7 @@ import { phase67Rav4jDoorGearGuide } from './phase67-rav4j-door-gear-guide.js'
 import { phase68AquaGsTurningGuide } from './phase68-aqua-gs-turning-guide.js'
 import { phase69HarrierFirstGAeroGuide } from './phase69-harrier-first-g-aero-guide.js'
 import { phase70HarrierV6GFuelGuide } from './phase70-harrier-v6-g-fuel-guide.js'
+import { phase71VitzRsThreeDoorUsedGuide } from './phase71-vitz-rs-three-door-used-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -37,6 +38,8 @@ import { phase68KicksXplusGTireGuide } from './phase68-kicks-xplus-g-tire-guide.
 import { phase68FreedCrosstar2022Guide } from './phase68-freed-crosstar-2022-guide.js'
 import { phase69SerenaXvPackageGuide } from './phase69-serena-xv-package-guide.js'
 import { phase69Crv2012LeatherGuide } from './phase69-crv-2012-leather-guide.js'
+import { phase70Crv2005SunroofGuide } from './phase70-crv-2005-sunroof-guide.js'
+import { phase70ElgrandGVipParkingGuide } from './phase70-elgrand-g-vip-parking-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -61,6 +64,7 @@ export const gradeDecisionGuides = [
   phase68AquaGsTurningGuide,
   phase69HarrierFirstGAeroGuide,
   phase70HarrierV6GFuelGuide,
+  phase71VitzRsThreeDoorUsedGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -75,6 +79,8 @@ export const gradeDecisionGuides = [
   phase68FreedCrosstar2022Guide,
   phase69SerenaXvPackageGuide,
   phase69Crv2012LeatherGuide,
+  phase70Crv2005SunroofGuide,
+  phase70ElgrandGVipParkingGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

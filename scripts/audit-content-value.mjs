@@ -50,6 +50,7 @@ const officialPhotoFallbackGuides = new Set([
   '/aqua-2013-gs-2014-height-turning-fuel-unknown.html',
   '/harrier-2000-g-package-four-aero-ir-height-fuel.html',
   '/harrier-2000-v6-24-g-ff-four-premium-fuel-choice.html',
+  '/vitz-rs-2000-three-door-13-15-mt-at-parking.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
@@ -65,6 +66,7 @@ const officialPhotoFallbackGuides = new Set([
   '/nbox-joy-2024-na-vs-turbo-ff-4wd.html',
   '/freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six.html',
   '/crv-rm-2012-20g-24g-leather-package-used.html',
+  '/crv-rd-2005-ild-sunroof-ff-4wd-headroom.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
@@ -72,6 +74,7 @@ const officialPhotoFallbackGuides = new Set([
   '/kicks-p16-2026-x-simple-vs-x-audio.html',
   '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html',
   '/serena-c28-2026-x-xv-package-weight-seat-fuel.html',
+  '/elgrand-e53-2026-g-vip-weight-height-garage.html',
   // The 2026 grade and accessory decisions have no individually matched art.
   '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
   '/roox-bb-2026-x-vs-x-turbo-uphill.html',
