@@ -101,6 +101,7 @@ export const phase13AltGradeGuides = [
   },
   {
     slug: 'nbox-joy-2026-black-style-vs-2024-joy', car: 'n-box',
+    nextGuide: { href: '/nbox-joy-2024-na-vs-turbo-ff-4wd.html', label: '2024年JOYのNAとターボを同駆動で比べる', reason: '2024年発売時に限定してNAとターボの公表値、シート素材と発売時本体価格を照合し、2026年BLACK STYLEの装備を含めずに判断します。' },
     title: 'N-BOX JOY BLACK STYLEは2024年JOYと何が違うか',
     intro: '2024年9月発売のN-BOX JOYと2026年7月のJOY特別仕様車BLACK STYLEを比べます。CUSTOMの2026年フェイス変更や用品のブラック加飾と混同しません。',
     answer: '2026年改良のJOYにはラウンド型フォグライトを標準装備し、BLACK STYLEは灯火ガーニッシュ、HONDAレターロゴ、リアエンブレム、ハーフホイールキャップ、バンパーガーニッシュを黒くした特別仕様です。内装もブラックのチェック柄とアンバーのイルミネーションへ変更。装備と色の好みを同じFF/4WD・NA/ターボで比べます。',
