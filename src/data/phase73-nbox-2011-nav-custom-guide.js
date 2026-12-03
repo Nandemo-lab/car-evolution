@@ -25,4 +25,5 @@ export const phase73Nbox2011NavCustomGuide = {
   related: '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html',
   actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201111-nbox-gl-nav-ff-phase73&right=n-box%3A0&rightGrade=honda-201111-custom-gl-ff-phase73',
   actionLabel: '初期型G・LとCustomのFFを比較する',
+  nextGuide: { href: '/nbox-jf1-2011-custom-g-vs-turbo-driving-cost.html', label: '初期Customの自然吸気とターボ', reason: 'Customの走行条件を重視するなら初期型GとG・ターボを同じ駆動で比較し、年式と装備を分けます。' },
 }
