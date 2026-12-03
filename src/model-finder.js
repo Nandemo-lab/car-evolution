@@ -119,7 +119,7 @@ export function modelQueryTerms(query) {
     }).filter(Boolean)
 }
 
-function modelYearFromTerm(term) {
+export function modelYearFromTerm(term) {
   const western = /^(?:西暦)?((?:19|20)\d{2})(?:年式|年)?$/.exec(term)
   if (western) return Number(western[1])
   const japanese = /^(昭和|平成|令和)(元|\d{1,2})(?:年式|年)?$/.exec(term)
