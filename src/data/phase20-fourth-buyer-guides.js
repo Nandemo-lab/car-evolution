@@ -53,7 +53,7 @@ export const phase20FourthBuyerGuides = [
       ['車庫寸法', '全長4945mmから4965mmへ20mm差。幅1850mm・高さ1815mm・ホイールベース3000mmは同じ'],
       ['重量', '2018年、2020年とも当該無装着列は1930kg。外装変更だけで全車重量が変わるとは断定しない'],
       ['燃費サイクル', '2018年はJC08 10.8km/L、2020年はWLTC 10.0km/L。サイクルの違う数値を直接比較しない'],
-      ['安全改良', '2018年12月の仕様向上と2020年10月の改良を別の境界とし、運転支援の具体的な装着はグレード票で確認'],
+      ['安全改良', '2018年12月の仕様向上と2020年10月の改良を別の境界とし、運転支援の具体的な装着はグレード票で確認。2018年のインテリジェントクルーズコントロールは250XGだけ標準装備から除外'],
       ['外装', '2020年のフロント意匠と前後の擦り傷、再塗装は発売写真・現車・修復履歴を合わせて見る'],
     ],
     inspection: '登録月だけでなく車台番号と型式DBA-TE52／5BA-TE52を照合。バンパーとライトの交換、スライドドアの異音、駐車カメラ・センサーの作動を確認します。中古広告の燃費欄が同じ測定サイクルかを確認し、別グレードの350やAUTECHの装備を転記しないでください。',
@@ -61,7 +61,7 @@ export const phase20FourthBuyerGuides = [
     decision: '外装と2020年改良装備に価値を感じるなら、新しい個体の車庫適合と整備保証を優先します。2018年車でも状態と価格が良ければ候補に残し、測定サイクル違いの燃費差を購入判断の節約額へ転用せず、価格、タイヤ、車検、ドアの整備を同期間で比較してください。',
     checkSteps: ['2018年DBA-TE52と2020年5BA-TE52の8人2WDを固定する。', '4945／4965mmの全長とゲート開閉の前後余裕を測る。', 'JC08とWLTCを混ぜず、車両状態と整備保証で総額を比べる。'],
     sources: [['日産2018年エルグランド一部仕様向上', 'https://global.nissannews.com/ja-JP/releases/181213-01-j'], ['日産2020年エルグランド改良・写真', 'https://global.nissannews.com/ja-JP/releases/201012-01-j'], ['日産2018年250 Highway STAR S公式諸元表', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20181213/elgrand_2001_specsheet.pdf#page=3'], ['日産2020年250 Highway STAR S公式諸元表', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3']],
-    related: '/elgrand-e52-2010-vs-2014-third-row-face.html', actionHref: '/parking-clearance.html', actionLabel: 'ゲートと車庫の余裕を確認する',
+    related: '/elgrand-e52-2018-250xg-vs-highwaystar-garage-cruise.html', actionHref: '/parking-clearance.html', actionLabel: 'ゲートと車庫の余裕を確認する',
     nextGuide: { href: '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html', label: '2020年の7・8人とUrban CHROMEの重量・全長を比較', reason: '改良後の2020年型を候補に残すなら、同年次の250Sで定員と駆動を分け、Urban CHROMEの全長10mm差を車庫で確かめます。' },
   },
 ]
