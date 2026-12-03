@@ -5,7 +5,17 @@ import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const args = process.argv.slice(2)
+const selectedSlug = args.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+const checkOnly = args.includes('--check')
+if (args.some(arg => arg !== '--check' && !arg.startsWith('--slug=')) || args.filter(arg => arg.startsWith('--slug=')).length > 1 ||
+    args.some(arg => arg === '--slug=') ||
+    (checkOnly && !selectedSlug) || (selectedSlug && !gradeDecisionGuides.some(item => item.slug === selectedSlug))) {
+  throw Error('Use --slug=<existing-guide-slug> [--check] for targeted rendering or checking')
+}
+let renderedCount = 0
 for (const item of gradeDecisionGuides) {
+  if (selectedSlug && item.slug !== selectedSlug) continue
   if (item.facts.length < 4 || item.sources.length < 2 || !(item.imageOmittedReason || item.imageLabel?.includes('制作画像')) || !item.inspection) throw Error(`Insufficient grade guide ${item.slug}`)
   const rows = item.facts.map(([key, value]) => `<tr><th scope="row">${esc(key)}</th><td>${esc(value)}</td></tr>`).join('')
   const fieldCheck = item.fieldCheck || gradeVehicleChecks[item.slug]
@@ -33,6 +43,12 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
-  await writeFile(`${item.slug}.html`, continuation ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`) : html)
+  const rendered = continuation ? html.replace('<footer class="guide-footer">', `${continuation}<footer class="guide-footer">`) : html
+  if (checkOnly) {
+    if (previous !== rendered) throw Error(`Generated guide differs from published HTML: ${item.slug}`)
+  } else {
+    await writeFile(`${item.slug}.html`, rendered)
+  }
+  renderedCount++
 }
-console.log(`Rendered ${gradeDecisionGuides.length} grade decision guides`)
+console.log(`${checkOnly ? 'Checked' : 'Rendered'} ${renderedCount} grade decision guides`)
