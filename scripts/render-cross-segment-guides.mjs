@@ -1,4 +1,4 @@
-import { writeFile, access } from 'node:fs/promises'
+import { writeFile, readFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { crossSegmentGuides } from '../src/data/cross-segment-guides.js'
 import { crossSegmentPurchaseExamples } from '../src/data/cross-segment-purchase-examples.js'
@@ -62,9 +62,14 @@ ${altFollowup}<footer class="guide-footer"><a href="/about.html">運営情報</a
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
-  for (const guide of crossSegmentGuides) {
+  const requestedSlug = process.argv.includes('--slug') ? process.argv[process.argv.indexOf('--slug') + 1] : null
+  if (requestedSlug && !crossSegmentGuides.some(guide => guide.slug === requestedSlug)) throw new Error(`Unknown cross-segment guide: ${requestedSlug}`)
+  for (const guide of crossSegmentGuides.filter(item => !requestedSlug || item.slug === requestedSlug)) {
     const html = await renderCrossGuide(guide)
-    await writeFile(new URL(`../${guide.slug}.html`, import.meta.url), html)
+    const target = new URL(`../${guide.slug}.html`, import.meta.url)
+    if (process.argv.includes('--check')) {
+      if (await readFile(target, 'utf8') !== html) throw new Error(`Outdated cross-segment guide: ${guide.slug}`)
+    } else await writeFile(target, html)
     console.log(guide.slug)
   }
 }
