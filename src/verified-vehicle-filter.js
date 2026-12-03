@@ -95,11 +95,16 @@ export function filterVerifiedVehicles(rows, filters = {}) {
   })
 }
 
-export function filterInputConflict(filters = {}) {
+export function verifiedYearLimits(rows) {
+  const years = rows.map(row => row.year).filter(Number.isInteger)
+  return { min: years.length ? Math.min(...years) : 1990, max: 2035 }
+}
+
+export function filterInputConflict(filters = {}, yearLimits = verifiedYearLimits([])) {
   // Invalid numeric controls must not look like an absence of documented
   // grades. Browser form validation does not run when filters update on input.
   const numeric = {
-    yearMin: ['発売年以降', 1990, 2035, 1], yearMax: ['発売年以前', 1990, 2035, 1],
+    yearMin: ['発売年以降', yearLimits.min, yearLimits.max, 1], yearMax: ['発売年以前', yearLimits.min, yearLimits.max, 1],
     lengthMax: ['全長の上限', 2000, 7000, 1], widthMax: ['全幅の上限', 1200, 2600, 1],
     heightMax: ['全高の上限', 1100, 3500, 1], turningRadiusMax: ['最小回転半径の上限', 3, 9, 0.1],
   }
