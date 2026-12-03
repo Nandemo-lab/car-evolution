@@ -6,7 +6,9 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 if (new Set(seatDriveDecisions.map(item => item.slug)).size !== seatDriveDecisions.length) throw new Error('Duplicate decision URL')
-for (const item of seatDriveDecisions) {
+const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+if (slug && !seatDriveDecisions.some(item => item.slug === slug)) throw new Error(`Unknown seat/drive slug: ${slug}`)
+for (const item of seatDriveDecisions.filter(item => !slug || item.slug === slug)) {
   const car = (await import(`../src/cars/${item.car}.js`)).default
   const specs = availableComparisonSpecs(item.car, item.generation)
   const [left, right] = [item.left, item.right].map(id => specs.find(spec => spec.id === id))
@@ -37,9 +39,11 @@ for (const item of seatDriveDecisions) {
 <section><h2>年式とグレードを固定した公表値</h2><div class="table-scroll"><table><thead><tr><th scope="col">項目</th><th scope="col">左：${esc(left.grade)}</th><th scope="col">右：${esc(right.grade)}</th></tr></thead><tbody>
 ${row('型式', s => s.code)}${row('定員', s => Number.isInteger(s.seats) ? `${s.seats}人` : '未確認')}${row('駆動方式', s => s.drive || '未確認')}${row('動力', s => s.powertrain || '未確認')}${row('全長', s => measured(s.length, 'mm'))}${row('全幅', s => measured(s.width, 'mm'))}${row('全高', s => measured(s.height, 'mm'))}${row('ホイールベース', s => measured(s.wheelbase, 'mm'))}${row('最小回転半径', s => measured(s.turningRadius, 'm'))}${row('車両重量', s => measured(s.weight, 'kg'))}${row('燃費', economy)}
 </tbody></table></div><p>${sameCycle ? `両仕様の燃費は${esc(left.fuelEconomy.cycle)}公表値です。` : '燃費の測定方式または公表値が揃わないため数値を直接比較しません。'} JC08・WLTC・旧10・15を混ぜません。数値に室内長、荷室、ドア開口や用品の寸法は含まれません。</p></section>
-<section><h2>家庭で使う条件に置き換える</h2><p>${esc(item.situation)}</p></section>
+<section><h2>家庭で使う条件に置き換える</h2><p>${esc(item.situation)}</p>${item.situationSupplementHtml || ''}</section>
 <section><h2>中古車と現車の確認</h2><p>${esc(item.check)}</p><p>外形寸法だけで駐車可否は保証できません。ミラー、ドア開閉、車高を変える用品、機械式駐車場の重量などを管理者と確認してください。購入総額は車両価格に諸費用、保証、整備を加えた同じ条件で比べます。</p></section>
 <section><h2>次に確認するページ</h2><div class="guide-actions"><a href="${esc(compare)}">この2仕様を比較画面で開く</a><a href="/cars/${esc(item.car)}.html">${esc(car.vehicleName)}の歴代モデル</a><a href="/parking-clearance.html">駐車枠を確認</a><a href="/used-car-condition-checklist.html">現車のチェックリスト</a><a href="${esc(item.related)}">${esc(item.relatedLabel)}</a></div></section>
+${item.nextGuide ? `<section><h2>同じX系の装備条件</h2><p>${esc(item.nextGuide.reason)} <a href="${esc(item.nextGuide.href)}">${esc(item.nextGuide.label)}</a></p></section>` : ''}
+${item.supplement ? `<section><h2>${esc(item.supplement.title)}</h2><p>${esc(item.supplement.body)}</p><p>${item.supplement.sources.map(([label, url]) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(label)}</a>`).join('／')}</p></section>` : ''}
 <section><h2>公式出典と対象範囲</h2><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">左のメーカー個別諸元：${esc(left.grade)}</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">右のメーカー個別諸元：${esc(right.grade)}</a></li></ul><p>現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。</p></section>
 ${addenda ? `${addenda}\n` : ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
