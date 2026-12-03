@@ -48,6 +48,7 @@ const officialPhotoFallbackGuides = new Set([
   '/harrier-2000-v6-24-g-ff-four-premium-fuel-choice.html',
   '/vitz-rs-2000-three-door-13-15-mt-at-parking.html',
   '/vellfire-20-2008-24x-vs-24z-eight-garage.html',
+  '/vellfire-20-2008-24x-lift-seven-vs-eight.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
