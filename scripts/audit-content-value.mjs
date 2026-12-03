@@ -60,6 +60,7 @@ const officialPhotoFallbackGuides = new Set([
   '/crv-rm-2012-20g-24g-leather-package-used.html',
   '/crv-rd-2005-ild-sunroof-ff-4wd-headroom.html',
   '/nbox-jf1-2015-turbo-slide-rear-seat-used.html',
+  '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
