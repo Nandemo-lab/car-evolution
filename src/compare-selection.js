@@ -75,6 +75,7 @@ import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64HondaFreed2024SeatDriveSpecs } from './phase64-honda-freed-2024-seat-drive-specs.js'
 import { phase65HondaFreed2024CompletionSpecs } from './phase65-honda-freed-2024-completion-specs.js'
+import { phase66HondaStepwgn2022EightSeatSpecs } from './phase66-honda-stepwgn-2022-eight-seat-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -553,6 +554,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64HondaFreed2024SeatDriveSpecs[key] ?? []),
     ...(phase65HondaFreed2024CompletionSpecs[key] ?? []),
+    ...(phase66HondaStepwgn2022EightSeatSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
