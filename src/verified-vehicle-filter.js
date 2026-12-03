@@ -40,8 +40,13 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (filters.vehicleQuery) {
       const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
-      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...(car.aliases || []), car.brand || car.maker,
-        generation?.title, generation?.code,
+      // Model aliases may include chassis codes. A code has to belong to
+      // this exact grade row; a generation's code list can contain other drives.
+      const aliases = (car.aliases || []).filter(alias => !/\d/.test(alias) ||
+        [generation?.title, spec.grade, spec.code].some(value =>
+          value && normalizeModelQuery(value).includes(normalizeModelQuery(alias))))
+      const labels = [car.vehicleName, car.slug, ...japaneseModelAliases(car.slug), ...aliases, car.brand || car.maker,
+        generation?.title,
         spec.grade, spec.code, spec.code?.split('-').at(-1)]
         .filter(Boolean).map(normalizeModelQuery)
       if (terms.some(term => !matchesVehicleTerm(term, labels, spec.grade))) return false
