@@ -78,6 +78,7 @@ import { phase66ToyotaVoxyGsSpecs } from './phase66-toyota-voxy-gs-specs.js'
 import { phase67ToyotaRav4jSpecs } from './phase67-toyota-rav4j-1994-1995-specs.js'
 import { phase68ToyotaAquaSientaSpecs } from './phase68-toyota-aqua-sienta-specs.js'
 import { phase69ToyotaHarrier2000Specs } from './phase69-toyota-harrier-2000-specs.js'
+import { phase70ToyotaHarrierV62000Specs } from './phase70-toyota-harrier-v6-2000-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -559,6 +560,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase67ToyotaRav4jSpecs[key] ?? []),
     ...(phase68ToyotaAquaSientaSpecs[key] ?? []),
     ...(phase69ToyotaHarrier2000Specs[key] ?? []),
+    ...(phase70ToyotaHarrierV62000Specs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
