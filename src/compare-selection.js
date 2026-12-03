@@ -91,6 +91,7 @@ import { phase79ToyotaAlphard2002SideLiftFfSpecs } from './phase79-toyota-alphar
 import { phase80ToyotaAlphard2002MxSideLiftFourSpec } from './phase80-toyota-alphard-2002-mx-side-lift-four-spec.js'
 import { phase81ToyotaAlphard2005MzGSpecs } from './phase81-toyota-alphard-2005-mz-g-specs.js'
 import { phase82ToyotaAlphard2005MzGFourSpecs } from './phase82-toyota-alphard-2005-mz-g-four-specs.js'
+import { phase83ToyotaAlphard2005MxLLiftSpecs } from './phase83-toyota-alphard-2005-mx-l-lift-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -585,6 +586,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase80ToyotaAlphard2002MxSideLiftFourSpec[key] ?? []),
     ...(phase81ToyotaAlphard2005MzGSpecs[key] ?? []),
     ...(phase82ToyotaAlphard2005MzGFourSpecs[key] ?? []),
+    ...(phase83ToyotaAlphard2005MxLLiftSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
