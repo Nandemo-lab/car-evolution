@@ -321,7 +321,13 @@ export const gradeDecisionGuides = [
     inspection: '広告の「580L」を見て上段の平らな床と同時に使える数値と解釈しません。床板が上下に正しく固定できるか、裏面と床下に破損・水濡れがないかを確認。ハンズフリーパワーバックドアはグレード別条件のため、荷室画像だけで装着を推定しません。',
     fieldCheck: '実際のベビーカーやアウトドア用品を後席を起こしたまま載せ、床を上下に移した二つの状態で開口の高さ、後方からの持ち上げ量、箱の配置を記録します。車庫の壁や梁へバックドアが当たらないか試す際は周囲の安全を確保し、候補個体の用品を外したカタログ値を実測値として扱いません。',
     decision: '重い荷物を頻繁に運ぶなら上段で出し入れしやすいか、背の高い荷物なら下段で収まるかを実車で確かめます。床板の状態とバックドアの作動、タイヤ・保証・修復歴も中古見積書に反映してください。',
-    sources: [['トヨタ2019年新型RAV4発売・2段デッキボードの容量注記','https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2019年RAV4公式写真・上下のデッキボード','https://global.toyota/jp/album/images/27546080/']], related: '/rav4-2019-2020-parking-safety.html', actionHref: '/parking-clearance.html', actionLabel: '車庫と後部ドアの余白を確かめる',
+    decisionNote: {
+      title: '2022年Adventure特別仕様も候補にする場合',
+      intro: '2022年のRAV4 Adventure“OFFROAD package Ⅱ”は凹凸ある黒い塗装と専用ツートーンが主な特別装備です。2019年発売車のデッキボード下段580L／上段542LというVDA社内測定値を、年次と仕様を確認せず2022年Ⅱの荷室容量として使いません。全席使用時に実際のベビーカーを上下の床位置へ載せ、床板・固定部の欠品と後部ゲートの壁までの距離を現車で確認します。',
+      body: 'ルーフレールやクロスバーを付けた中古車なら車庫の梁・入口高も用品込みで測り、車両本体のカタログ全高から荷室の開口や駐車可否を推測しません。2020年と2022年の専用外装・安全改良を区別し、用品交換費・保証を支払総額に加えてください。',
+      href: '/rav4-50-offroad-package-2020-vs-2022.html', label: '2020年と2022年の仕様を分けて確認',
+    },
+    sources: [['トヨタ2019年新型RAV4発売・2段デッキボードの容量注記','https://global.toyota/jp/newsroom/toyota/27546080.html'], ['トヨタ2019年RAV4公式写真・上下のデッキボード','https://global.toyota/jp/album/images/27546080/'], ['トヨタ2022年Adventure OFFROAD package Ⅱ発売・特別装備', 'https://global.toyota/jp/newsroom/toyota/38084550.html']], related: '/rav4-2019-2020-parking-safety.html', actionHref: '/parking-clearance.html', actionLabel: '車庫と後部ドアの余白を確かめる',
   },
   {
     slug: 'jimny-jb64-2018-xl-vs-xc-safety', car: 'jimny',
