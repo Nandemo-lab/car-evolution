@@ -21,5 +21,6 @@ export const phase80Elgrand350Premium2020Guide = {
     ['日産：2020年エルグランド主要諸元表3ページ', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3'],
   ],
   related: '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html',
+  nextGuide: { href: '/elgrand-e52-2018-350-premium-urban-seven-eight-garage.html', label: '2018年の350も同じ年次内で比較', reason: '2018年の通常350は全長4945mm、Premiumとの標準車重差40kg。2020年の通常全長4965mm・Premiumとの差20kgとは境界が異なり、旧JC08と新WLTCも直接引き算しません。' },
   actionHref: '/used-car-estimate-compare.html', actionLabel: '中古の支払総額を比較する',
 }
