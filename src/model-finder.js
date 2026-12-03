@@ -245,7 +245,7 @@ export function findModels(cars, query) {
         const gradeTerms = carTerms.filter(term => gradeTokens.includes(term) && !tokenMatches(term, tokens))
         if (gradeTerms.length && !specs.some(spec => Number(spec.grade.slice(0, 4)) === year &&
           gradeTerms.every(term => gradeWords(spec.grade).includes(term)))) return false
-        const exactCodeTerms = carTerms.filter(term => /[a-z]/.test(term) && /\d/.test(term) &&
+        const exactCodeTerms = carTerms.filter(term => /[a-z]/.test(term) &&
           specs.some(spec => [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term)))
         if (exactCodeTerms.some(term => !specs.some(spec =>
           [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term) &&
@@ -265,7 +265,7 @@ export function exactGradeFromModelQuery(car, index, query) {
   const specs = availableComparisonSpecs(car.slug, index).filter(spec => spec.source && spec.grade && spec.code)
   const terms = queryTerms(query)
   const years = terms.map(modelYearFromTerm).filter(year => year !== null)
-  const codeTerms = terms.filter(term => /\d/.test(term) && /[a-z]/.test(term) && specs.some(spec =>
+  const codeTerms = terms.filter(term => /[a-z]/.test(term) && specs.some(spec =>
     [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)))
   const gradeTerms = terms.filter(term => term.length >= 2 && specs.some(spec => gradeWords(spec.grade).includes(term)) &&
     !years.some(year => term.startsWith(String(year))) && !codeTerms.includes(term))
