@@ -1,6 +1,17 @@
 // Distinct exterior, drivetrain and charging questions using exact catalog rows.
 export const phase13SeatDriveFifth = [
   {
+    slug: 'serena-c28-highwaystar-v-2023-vs-2026-fuel-option', car: 'serena', generation: 5, image: '',
+    title: 'セレナC28 e-POWERハイウェイスターV｜2023年と2026年の燃費・ナビ条件',
+    description: '同じGFC28・8人・2WDの発売時と2026年3月版を比較。外寸と1810kgは同じでもWLTC19.3/19.0、ナビ装着条件と前面改良の年次を分ける。',
+    left: 'nissan-202304-serena-epower-highwaystar-v-ff-eight', right: 'nissan-202602-serena-c28-epower-highway-star-v-2wd',
+    lead: 'e-POWERハイウェイスターVの中古車と改良後を探すと、同じGFC28の型式だけでは年次やナビ仕様を識別できません。2023年4月発売時と2026年3月の公式諸元の列を固定し、外装写真に頼らず対象個体の装備書面へ戻ります。',
+    answer: '日産個別諸元では両方6AA-GFC28・FF/2WD・8人、4765×1715×1870mm、1810kg、最小回転半径5.7mです。発売時WLTC19.3km/Lに対し2026年3月版の「日産オリジナルナビ取付パッケージ装着車」は19.0km/L。公表値0.3km/Lの差が改良やナビのどの要素によるかは、この表から特定できません。',
+    situation: '8人の定員と車高1870mmが両方の選択条件です。現車のルーフ用品とゲート開放、機械式駐車場の上限を確認します。中古車と改良後の支払総額、保証残、電池系統、タイヤを同じ保有期間で見積もり、公表燃費差をそのまま節約額に変換しません。',
+    check: '車検証の6AA-GFC28だけで販売年や正式グレードを断定せず、初度登録・車台番号・注文書・8人定員を突き合わせます。2026年の19.0km/Lは記載のナビ取付パッケージ条件に限り、別のNissanConnect装着車や2026年11月の追加仕様へ無断転用しません。運転支援や前面外装は年次別装備表と現車で確かめます。',
+    related: '/serena-c28-luxion-2023-vs-2026-type-fuel.html', relatedLabel: '7人LUXIONの型式変更は別に確認',
+  },
+  {
     slug: 'aqua-2014-xurban-vs-2014-g-gs-body-turn', car: 'aqua', generation: 0, image: '',
     title: '初代アクアX-URBANとG G’s｜2014年の車高・小回り',
     description: '2014年12月X-URBANとG G’sをFF・5人で比較。車高1490/1430mm、旋回5.4/5.8m、外観と車庫条件を分ける。',

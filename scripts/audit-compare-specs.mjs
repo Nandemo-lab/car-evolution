@@ -2023,6 +2023,28 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const exTurbo2023 = {
+        'honda-202112-nbox-ex-turbo-ff-phase96': ['FF', '6BA-JF3', 1790, 950, 20.2],
+        'honda-202112-nbox-ex-turbo-4wd-phase96': ['4WD', '6BA-JF4', 1815, 1010, 19.0],
+      }
+      const exTurbo2023Rows = candidates.filter(row => /^honda-202112-nbox-ex-turbo-(ff|4wd)-phase96$/.test(row.id))
+      if (exTurbo2023Rows.length !== 2) errors.push('n-box:1: Honda 2023 ending-model EX Turbo FF/4WD incomplete')
+      for (const row of exTurbo2023Rows) {
+        const [drive, code, height, weight, economy] = exTurbo2023[row.id] ?? []
+        if (!drive || row.grade !== `2021年12月 N-BOX EX・ターボ・${drive}・CVT＋パドルシフト・4人乗り（改良系の2023年9月終了モデル諸元、助手席スーパースライド）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== 'S07B 0.658L ガソリンターボ・CVT＋パドルシフト' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2023/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2021/4211216-n-box.html' ||
+            row.sourceTableColumn !== `N-BOX EX・ターボ / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / super-slide / standard ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: Honda 2023 ending-model EX Turbo official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
