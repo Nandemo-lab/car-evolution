@@ -45,10 +45,10 @@ export const phase6CatalogSpecs = {
   // Nissan's 2021 C27 and 2022 C28 specification sheets distinguish the
   // drivetrain and seating layout. Variant-dependent values stay absent.
   'serena:4': [
-    { id: 'nissan-c27-202111-epower-xv', grade: '2021年11月 e-POWER XV FF・7人乗り', code: '6AA-HC27', length: 4685, width: 1695, height: 1865, wheelbase: 2860, seats: 7, weight: 1760, drive: 'FF', powertrain: 'e-POWER', source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C27/20211124/serena_specsheet.pdf' },
+    { id: 'nissan-c27-202111-epower-xv', grade: '2021年11月 e-POWER XV FF・7人乗り', code: '6AA-HC27', length: 4685, width: 1695, height: 1865, wheelbase: 2860, turningRadius: 5.5, seats: 7, weight: 1760, drive: 'FF', powertrain: 'e-POWER', fuelEconomy: { cycle: 'WLTC', kmPerL: 18.0 }, source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C27/20211124/serena_specsheet.pdf#page=3', sourceTableColumn: 'e-POWER XV / 2WD / 6AA-HC27 / 7 / November 2021 standard 15-inch', sourceCondition: 'メーカーオプション非装着の195/65R15、1760kg・総重量2145kg。16インチ装着時は回転半径5.7m、WLTC17.2km/Lとなるため現車で確認。' },
   ],
   'serena:5': [
-    { id: 'nissan-c28-202211-x-ff', grade: '2022年11月 X ガソリン FF・8人乗り', code: '5BA-C28', length: 4690, width: 1695, height: 1870, wheelbase: 2870, seats: 8, drive: 'FF', powertrain: '2.0L ガソリン', source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf' },
+    { id: 'nissan-c28-202211-x-ff', grade: '2022年11月 X ガソリン FF・8人乗り（発表時の標準列）', code: '5BA-C28', length: 4690, width: 1695, height: 1870, wheelbase: 2870, turningRadius: 5.7, seats: 8, weight: 1670, drive: 'FF', powertrain: 'MR20DD 1.997L ガソリン・CVT', fuelEconomy: { cycle: 'WLTC', kmPerL: 13.4 }, source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3', sourceTableColumn: 'X / 2WD / 5BA-C28 / 8 / standard 205/65R16' },
   ],
   'rav4:1': [
     { id: 'catalog-202512-10161352', grade: '2025年12月 Z ハイブリッド 4WD・5人乗り', code: '6AA-AXAN64', length: 4600, width: 1855, height: 1680, wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1720, drive: '4WD', powertrain: '2.5L ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22.5 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161352/' },
