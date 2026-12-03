@@ -38,6 +38,8 @@ const withheldImageGuides = new Set([
 const officialPhotoFallbackGuides = new Set([
   '/noah-70-2010-si-seven-eight-4wd-parking.html',
   '/noah-70-2010-g-vs-si-4wd-garage-width.html',
+  '/noah-70-2010-x-l-selection-hid-4wd-used.html',
+  '/rav4l-2004-three-five-door-wide-parking.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
   '/super-one-2026-vs-n-one-original-2025-ev-gas-garage.html',
