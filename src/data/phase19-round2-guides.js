@@ -160,6 +160,15 @@ export const phase19Round2Guides = [
     checkSteps: ['2015年2GR-FE／6ATと2018年2GR-FKS／8ATを型式で分ける。','同じ同乗人数で変速と加速を試乗し、整備記録を照合する。','税・保険・車検・タイヤを同じ年数の見積りで比べる。'],
     sources: [['トヨタ2015年30系発売・V6と6 Super ECT','https://global.toyota/jp/newsroom/toyota/21800077.html'],['トヨタ2018年改良・V6 2GR-FKSと8AT','https://global.toyota/jp/newsroom/toyota/20433735.html']],
     related: '/alphard-30-zenki-kouki.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '3.5Lの購入総額を比較',
+    decisionTable: {
+      title: 'V6の二候補を見積書に書き分ける',
+      columns: ['候補', 'メーカーが発売時に示した構成', '中古車で確認する書面・状態'],
+      rows: [
+        ['2015年発売期3.5L', '2GR-FEと6 Super ECT', '車台番号・エンジン型式、変速の作動と整備記録'],
+        ['2018年1月改良期3.5L', '2GR-FKSとDirect Shift-8AT', '改良時点と実車の型式、8速ATの整備記録'],
+      ],
+      body: '初度登録が2018年の車をすべて改良後と扱わず、部品交換費と保証を個体ごとに見積もります。安全装備や外観の差は動力変更とは別の項目で照合してください。',
+    },
   },
   {
     slug: 'harrier-60-2017-turbo-vs-hybrid-ff-awd', car: 'harrier',
