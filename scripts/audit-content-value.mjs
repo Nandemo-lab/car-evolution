@@ -58,6 +58,7 @@ const officialPhotoFallbackGuides = new Set([
   '/alphard-10-2005-mz-g-roof-safety-parking.html',
   '/alphard-10-2005-mx-l-side-lift-drive-access.html',
   '/alphard-10-2005-as-ms-seven-four-fuel-parking.html',
+  '/alphard-10-2005-ax-vs-ax-l-roof-wheel-used.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
