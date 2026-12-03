@@ -6,6 +6,7 @@ import { historyGuides } from '../src/data/history-guide-data.js'
 import { historyVerificationSteps } from '../src/data/history-verification-steps.js'
 import { historyVehicleChecks } from '../src/data/history-vehicle-checks.js'
 import { phase133HondaHistorySupplements } from '../src/data/phase133-honda-history-supplements.js'
+import { phase134HistorySupplements } from '../src/data/phase134-history-supplements.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const clean = value => String(value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
@@ -42,14 +43,12 @@ for (const item of selectedSlug ? historyGuides.filter(item => item.slug === sel
   const sourceEnd = '資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>'
   const afterSource = prior.indexOf(sourceEnd)
   const beforeFooter = prior.indexOf('<footer class="guide-footer">')
-  const specContinuation = item.slug === 'tanto-l350s-vs-l375s-exterior'
-    ? prior.match(/<section><h2>同じX・2WDで増えた高さとドアを分ける<\/h2>[\s\S]*?<\/section>/)?.[0] || '' : ''
   const legacyAfter = afterSource >= 0 && beforeFooter > afterSource
     ? prior.slice(afterSource + sourceEnd.length, beforeFooter)
       .replace(/<section data-phase19-(?:detail|second|r2)[^>]*>[\s\S]*?<\/section>\s*/g, '')
       .replace(/<section><h2>同じX・2WDで増えた高さとドアを分ける<\/h2>[\s\S]*?<\/section>/g, '').trim()
     : ''
-  const durableEvidence = phase133HondaHistorySupplements[item.slug] || ''
+  const durableEvidence = (phase133HondaHistorySupplements[item.slug] || '') + (phase134HistorySupplements[item.slug] || '')
   const remainingLegacy = durableEvidence
     ? legacyAfter.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
     : legacyAfter
@@ -80,7 +79,7 @@ ${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + 
     const original = prior.match(section)?.[0]
     if (original) html = html.replace(section, original)
   }
-  html = html.replace('<footer class="guide-footer">', `${specContinuation}${durableEvidence}${remainingLegacy}<footer class="guide-footer">`)
+  html = html.replace('<footer class="guide-footer">', `${durableEvidence}${remainingLegacy}<footer class="guide-footer">`)
   // Some existing guides have a hand-edited continuation into a later
   // cross-segment story. Preserve it when regenerating source-backed copy.
   const previous = prior
