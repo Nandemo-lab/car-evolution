@@ -307,6 +307,7 @@ export const phase19Round2Guides = [
   },
   {
     slug: 'freed-gb7-2016-idcd-vs-gt-2024-ehev-used', car: 'freed',
+    nextGuide: { href: '/freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six.html', label: '2代目末期の2022年CROSSTARを比べる', reason: '2022年の2代目末期でガソリンとi-DCDを同じ席数・駆動で比較し、2024年の2モーターe:HEVの寸法と分けてください。' },
     title: 'フリードの2016年i-DCDと2024年e:HEV｜中古ハイブリッドの世代差',
     intro: 'フリードのハイブリッドを世代横断で選ぶ場合、ガソリン車との差ではなく、旧型の1モーター7速DCTと新型の2モーター電気式無段変速機を区別します。同じハイブリッド名で整備や試乗の注意点が変わります。',
     answer: 'Hondaの2016年発売資料は1.5Lアトキンソンエンジンと1モーター内蔵7速DCTのSPORT HYBRID i-DCDを説明し、2024年はフリード初の2モーターe:HEVと電気式無段変速機を設定。どちらもFFと4WDの設定があります。年式や「ハイブリッド」の表示だけで同じ変速機と決めないでください。',
