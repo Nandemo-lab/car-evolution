@@ -1,6 +1,17 @@
 // Distinct exterior, drivetrain and charging questions using exact catalog rows.
 export const phase13SeatDriveFifth = [
   {
+    slug: 'serena-c28-2026-highwaystar-v-gas-4wd-vs-e4orce-seats-height', car: 'serena', generation: 5, image: '',
+    title: '2026年セレナ ハイウェイスターV 4WD｜ガソリン8人とe-4ORCE 7人',
+    description: '同年改良後・同グレード・4WDでもガソリンとe-4ORCEで8/7人、全高1895/1885mm、車重1790/1930kg。公式列と現車を照合。',
+    left: 'nissan-202602-serena-c28-gas-highway-star-v-4wd', right: 'nissan-202602-serena-c28-e4orce-highway-star-v-4wd',
+    lead: 'ハイウェイスターVという外装名と4WDが共通でも、ガソリンとe-4ORCEでは乗れる人数と駐車寸法が違います。2026年3月版の日産公式諸元から、同じ4WD・同じグレードの二列を固定します。',
+    answer: 'ガソリン4WDは5BA-FNC28・8人・4765×1715×1895mm・1790kg・WLTC11.6km/L。e-4ORCEは6AA-SFNC28・7人・4765×1715×1885mm・1930kg・WLTC16.0km/L。全高は10mm、重量は140kg異なり、最小回転半径はともに5.7mです。8人乗る日はe-4ORCEを同人数の候補としません。',
+    situation: '7人以下ならe-4ORCEの後輪モーターとシリーズ式発電、ガソリンのオートコントロール4WDとCVTを別の整備・保証項目で比べます。車庫の高さが1895mmに近い場合は、10mmの差だけで適合を保証せず、タイヤ、ルーフ用品、後部ゲート、重量上限を管理者と実車で確認してください。雪上の停止距離は駆動方式の名称だけで判断しません。',
+    check: '車検証の5BA-FNC28／6AA-SFNC28、8／7人の定員、正式ハイウェイスターV、初度登録と駆動方式を注文書に対応させます。右は日産オリジナルナビ取付パッケージ装着列、左は4WD主要諸元列です。選ぶ個体のナビ・冬用用品が異なれば重量や装備を一律に移さず、支払総額と保証を現車ごとに確かめます。',
+    related: '/serena-c28-2024-x-awd-gas-vs-e4orce-seats.html', relatedLabel: '旧年次の標準Xでは席数を別に確認',
+  },
+  {
     slug: 'serena-c28-highwaystar-v-2023-vs-2026-fuel-option', car: 'serena', generation: 5, image: '',
     title: 'セレナC28 e-POWERハイウェイスターV｜2023年と2026年の燃費・ナビ条件',
     description: '同じGFC28・8人・2WDの発売時と2026年3月版を比較。外寸と1810kgは同じでもWLTC19.3/19.0、ナビ装着条件と前面改良の年次を分ける。',
