@@ -4,7 +4,7 @@ import './verified-vehicle-filter.css'
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, verifiedYearLimits, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
 import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -60,6 +60,7 @@ if (form) {
   }
 
   const verifiedRows = verifiedVehicleRows(cars)
+  const yearLimits = verifiedYearLimits(verifiedRows)
   const powertrainOptions = ['ガソリン', 'ハイブリッド', 'プラグインハイブリッド', 'ディーゼル', '電気自動車']
     .filter(category => verifiedRows.some(row => powertrainCategory(row.spec.powertrain) === category))
   const initial = parseComparisonQuery(location.search, cars)
@@ -82,8 +83,8 @@ if (form) {
       <label>乗車定員 <select name="seats"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.seats).filter(Number.isInteger))].sort((a, b) => a - b).map(value => `<option value="${value}">${value}人</option>`).join('')}</select></label>
       <label>駆動方式 <select name="drive"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.drive).filter(Boolean))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
       <label>動力方式 <select name="powertrain"><option value="">指定なし</option>${powertrainOptions.map(category => `<option>${category}</option>`).join('')}</select></label>
-      <label>発売年以降 <input name="yearMin" type="number" min="1990" max="2035" inputmode="numeric" placeholder="例：2020"></label>
-      <label>発売年以前 <input name="yearMax" type="number" min="1990" max="2035" inputmode="numeric" placeholder="例：2024"></label>
+      <label>発売年以降 <input name="yearMin" type="number" min="${yearLimits.min}" max="${yearLimits.max}" inputmode="numeric" placeholder="例：2020"></label>
+      <label>発売年以前 <input name="yearMax" type="number" min="${yearLimits.min}" max="${yearLimits.max}" inputmode="numeric" placeholder="例：2024"></label>
       <label>全長の上限（mm） <input name="lengthMax" type="number" min="2000" max="7000" inputmode="numeric" placeholder="例：4700"></label>
       <label>全幅の上限（mm） <input name="widthMax" type="number" min="1200" max="2600" inputmode="numeric" placeholder="例：1800"></label>
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>
@@ -146,7 +147,7 @@ if (form) {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
     const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
     const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, filteredRows)
-    activeFilterWarning = filterInputConflict(selectedFilters()) || (filterStatus.outside.length
+    activeFilterWarning = filterInputConflict(selectedFilters(), yearLimits) || (filterStatus.outside.length
       ? '検索条件から外れた候補があります。条件を見直すか候補を入れ替えてから保有費を比較してください。' : null)
     const filterNote = filterStatus.outside.length
       ? `<p role="status">現在の絞り込みと一致する候補は${filterStatus.matching}/${filterStatus.total}台です。一致しない候補は保存されていますが、条件を見直してから比較してください。</p>` : ''
@@ -172,7 +173,7 @@ if (form) {
   }
   function renderCandidates() {
     const filters = selectedFilters()
-    const conflict = filterInputConflict(filters)
+    const conflict = filterInputConflict(filters, yearLimits)
     const candidates = conflict ? [] : filterVerifiedVehicles(verifiedRows, filters)
     const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
     candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, VERIFIED_RESULT_PAGE_SIZE)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
