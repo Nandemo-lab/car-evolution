@@ -1,5 +1,5 @@
 import { availableComparisonSpecs } from './compare-selection.js'
-import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
+import { normalizeModelQuery, japaneseModelAliases, modelQueryTerms } from './model-finder.js'
 import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
 
 // Keep the controls aligned with the earliest published source-backed grade.
@@ -79,8 +79,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
     if (alternativeCodes.some(group => !group.some(code =>
       [spec.code, spec.code?.split('-').at(-1)].filter(Boolean).map(normalizeModelQuery).includes(code)))) return false
     if (ungroupedQuery.trim()) {
-      const terms = scopedVehicleQuery(ungroupedQuery, car).split(/[\s,、／/]+/)
-        .map(normalizeModelQuery).filter(Boolean)
+      const terms = modelQueryTerms(scopedVehicleQuery(ungroupedQuery, car))
       const modelLabels = [car.searchName || car.vehicleName, car.slug, ...japaneseModelAliases(car.slug)]
         .filter(Boolean).map(normalizeModelQuery)
       // Model aliases may include chassis codes. A code has to belong to
