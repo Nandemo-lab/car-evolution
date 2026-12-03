@@ -1647,6 +1647,34 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    if (selection.car.slug === 'stepwgn' && selection.index === 2) {
+      const expected = {
+        'honda-200711-stepwgn-g-ff': ['G', 'FF', 'DBA-RG1', 1530, 12.6],
+        'honda-200711-stepwgn-g-4wd': ['G', '4WD', 'DBA-RG2', 1610, 11.6],
+        'honda-200711-stepwgn-g-l-hdd-ff-phase79': ['G・L HDDナビ パッケージ', 'FF', 'DBA-RG1', 1540, 12.6],
+        'honda-200711-stepwgn-g-l-hdd-4wd-phase79': ['G・L HDDナビ パッケージ', '4WD', 'DBA-RG2', 1620, 11.6],
+      }
+      for (const [id, [trim, drive, code, weight, economy]] of Object.entries(expected)) {
+        const matches = candidates.filter(row => row.id === id)
+        const row = matches[0]
+        if (matches.length !== 1 || row.code !== code || row.weight !== weight || row.drive !== drive ||
+            row.height !== (drive === 'FF' ? 1770 : 1785) || row.length !== 4640 || row.width !== 1695 ||
+            row.wheelbase !== 2855 || row.turningRadius !== 5.3 || row.seats !== 8 ||
+            row.powertrain !== 'K20A 1.998L ガソリン・4AT' || row.fuelEconomy?.cycle !== '10・15' ||
+            row.fuelEconomy.kmPerL !== economy || !row.grade.includes(trim) ||
+            row.source !== `https://www.honda.co.jp/auto-archive/stepwgn/spada/2009/webcatalogue/grade-data/${id.endsWith('phase79') ? 'index.html' : ''}` ||
+            !row.sourceColumn.includes(`${trim} / ${drive} / ${code} / 8 /`) ||
+            !row.sourceColumn.includes(`${weight}kg`))
+          errors.push(`stepwgn:2:${id}: Honda 2007 RG table column and grade mismatch`)
+      }
+      const fingerprint = row => [row.code, row.length, row.width, row.height, row.seats,
+        row.weight, row.drive, row.powertrain, row.fuelEconomy?.kmPerL].join('|')
+      for (const id of Object.keys(expected)) {
+        const row = candidates.find(item => item.id === id)
+        if (row && candidates.some(item => item.id !== id && fingerprint(item) === fingerprint(row)))
+          errors.push(`stepwgn:2:${id}: duplicate physical configuration`)
+      }
+    }
     if (selection.car.slug === 'stepwgn' && selection.index === 3) {
       const rows = {
         'honda-201108-stepwgn-hdd-smart-ff-phase78': ['FF', 'DBA-RK1', 1815, 1610, 13.4, 'CVT'],

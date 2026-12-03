@@ -92,6 +92,7 @@ import { phase75HondaNbox2013TurboStyleSpecs } from './phase75-honda-nbox-2013-t
 import { phase76HondaNbox2013NaGSpecs } from './phase76-honda-nbox-2013-na-g-specs.js'
 import { phase77HondaNbox2017CustomGlSpecs } from './phase77-honda-nbox-2017-custom-gl-specs.js'
 import { phase78HondaStepwgn2011HddSmartSpecs } from './phase78-honda-stepwgn-2011-hdd-smart-specs.js'
+import { phase79HondaStepwgn2007RgHddSpecs } from './phase79-honda-stepwgn-2007-rg-hdd-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -583,6 +584,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase76HondaNbox2013NaGSpecs[key] ?? []),
     ...(phase77HondaNbox2017CustomGlSpecs[key] ?? []),
     ...(phase78HondaStepwgn2011HddSmartSpecs[key] ?? []),
+    ...(phase79HondaStepwgn2007RgHddSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
