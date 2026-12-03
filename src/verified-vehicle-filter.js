@@ -59,7 +59,7 @@ export function filterVerifiedVehicles(rows, filters = {}) {
   // code has no published exact-grade row; a typo must not broaden the search.
   const query = String(filters.vehicleQuery || '').normalize('NFKC')
   const alternativeCodes = []
-  const ungroupedQuery = query.replace(/\b([A-Za-z]{2,}\d+[A-Za-z0-9]*)\s*[/／]\s*([A-Za-z]{2,}\d+[A-Za-z0-9]*)\b/g,
+  const ungroupedQuery = query.replace(/\b((?:[A-Za-z0-9]+-)?[A-Za-z]{2,}\d+[A-Za-z0-9]*)\s*[/／]\s*((?:[A-Za-z0-9]+-)?[A-Za-z]{2,}\d+[A-Za-z0-9]*)\b/g,
     (_, first, second) => {
       alternativeCodes.push([normalizeModelQuery(first), normalizeModelQuery(second)])
       return ' '
