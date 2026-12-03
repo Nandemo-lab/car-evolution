@@ -1,5 +1,5 @@
 import { availableComparisonSpecs } from './compare-selection.js'
-import { normalizeModelQuery, japaneseModelAliases, modelQueryTerms } from './model-finder.js'
+import { normalizeModelQuery, japaneseModelAliases, modelQueryTerms, modelYearFromTerm } from './model-finder.js'
 import { scopedVehicleAliases } from './scoped-vehicle-aliases.js'
 
 // Keep the controls aligned with the earliest published source-backed grade.
@@ -94,7 +94,10 @@ export function filterVerifiedVehicles(rows, filters = {}) {
       if (terms.some(term => {
         // A catalog grade may mention an earlier announcement year. A year
         // query selects the row's stated grade year, never a year in its note.
-        if (/^(?:19|20)\d{2}(?:年式|年)?$/.test(term)) return year !== Number(term.slice(0, 4))
+        // Reuse the public model search's 西暦・元号 conversion so the same
+        // exact catalog row does not disappear after entering this filter.
+        const queryYear = modelYearFromTerm(term)
+        if (queryYear !== null) return year !== queryYear
         // A generation title may list several sibling type codes. A query for
         // one code must use this grade's own printed code, not that list.
         if (/[a-z]\d/.test(term) && !modelLabels.some(label => label.includes(term))) {
