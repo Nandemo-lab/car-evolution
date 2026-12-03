@@ -7,6 +7,7 @@ import { readPlanningState, updatePlanningState, removePlanningValue } from './v
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { bindResultFreshness } from './calculation-freshness.js'
+import { setSelectedVehicleDimensions } from './parking-vehicle-selection.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -58,8 +59,8 @@ if (form && result) {
     invalidateResult()
     chosen = verified.find(row => row.key === picker.value) || null
     journeyChoice = chosen
+    setSelectedVehicleDimensions(form.elements, chosen?.spec)
     if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }
-    for (const [input, key] of [['carLength', 'length'], ['carWidth', 'width'], ['carHeight', 'height']]) form.elements[input].value = chosen.spec[key] ?? ''
     source.replaceChildren()
     source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車高：${Number.isSafeInteger(chosen.spec.height) ? `${chosen.spec.height.toLocaleString('ja-JP')} mm` : '未確認・高さ判定は保留'}。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
     const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
