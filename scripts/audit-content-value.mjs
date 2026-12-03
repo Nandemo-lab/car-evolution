@@ -81,6 +81,7 @@ const officialPhotoFallbackGuides = new Set([
   '/roox-bb-2026-rock-creek-4wd-height-turning-garage.html',
   '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html',
   '/serena-c26-2015-highwaystar-s-edition-vs-20s-width-safety.html',
+  '/serena-c27-2021-urban-chrome-epower-seven-vs-gas-eight.html',
   '/elgrand-e52-2010-250xg-vs-highwaystar-turning-height.html',
   '/elgrand-e52-2010-highwaystar-seven-eight-ff-4wd.html',
   '/elgrand-e52-2011-urban-chrome-vs-highwaystar-length.html',
