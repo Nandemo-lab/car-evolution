@@ -26,6 +26,7 @@ import { phase70HarrierV6GFuelGuide } from './phase70-harrier-v6-g-fuel-guide.js
 import { phase71VitzRsThreeDoorUsedGuide } from './phase71-vitz-rs-three-door-used-guide.js'
 import { phase72Vellfire24XZEightGuide } from './phase72-vellfire-24x-z-eight-guide.js'
 import { phase73Vellfire24XLiftSeatsGuide } from './phase73-vellfire-24x-lift-seats-guide.js'
+import { phase74VellfireVSeatsEquipmentGuide } from './phase74-vellfire-v-seats-equipment-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 export const gradeDecisionGuides = [
@@ -55,6 +56,7 @@ export const gradeDecisionGuides = [
   phase71VitzRsThreeDoorUsedGuide,
   phase72Vellfire24XZEightGuide,
   phase73Vellfire24XLiftSeatsGuide,
+  phase74VellfireVSeatsEquipmentGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   {
