@@ -29,6 +29,7 @@ import { phase73Vellfire24XLiftSeatsGuide } from './phase73-vellfire-24x-lift-se
 import { phase74VellfireVSeatsEquipmentGuide } from './phase74-vellfire-v-seats-equipment-guide.js'
 import { phase75VellfireXEngineFuelGuide } from './phase75-vellfire-x-engine-fuel-guide.js'
 import { phase76AlphardAxAsFourEightGuide } from './phase76-alphard-ax-as-four-eight-guide.js'
+import { phase77AlphardAsMsFfEightFuelGuide } from './phase77-alphard-as-ms-ff-eight-fuel-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -55,6 +56,8 @@ import { phase74Nbox2011CustomTurboGuide } from './phase74-nbox-2011-custom-turb
 import { phase74RooxRockCreekGarageGuide } from './phase74-roox-rock-creek-garage-guide.js'
 import { phase75Nbox2013TurboStyleGuide } from './phase75-nbox-2013-turbo-style-guide.js'
 import { phase75Elgrand2020250350FuelGuide } from './phase75-elgrand-2020-250-350-fuel-guide.js'
+import { phase76Nbox2013GCustomSafetyGuide } from './phase76-nbox-2013-g-custom-safety-guide.js'
+import { phase76SerenaC26SEditionGuide } from './phase76-serena-c26-s-edition-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -85,6 +88,7 @@ export const gradeDecisionGuides = [
   phase74VellfireVSeatsEquipmentGuide,
   phase75VellfireXEngineFuelGuide,
   phase76AlphardAxAsFourEightGuide,
+  phase77AlphardAsMsFfEightFuelGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -111,6 +115,8 @@ export const gradeDecisionGuides = [
   phase74RooxRockCreekGarageGuide,
   phase75Nbox2013TurboStyleGuide,
   phase75Elgrand2020250350FuelGuide,
+  phase76Nbox2013GCustomSafetyGuide,
+  phase76SerenaC26SEditionGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
