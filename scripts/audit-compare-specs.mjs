@@ -46,6 +46,18 @@ export function validateExactSpec(spec, generation, label) {
   if (spec.source) {
     const catalog = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/?$/.exec(spec.source)
     const slug = label.split(':')[0]
+    if (slug === 'serena' && spec.id === 'nissan-202602-serena-c28-x-gas-awd-eight') {
+      if (spec.grade !== '2026年2月 X MR20DDガソリン・4WD・8人乗り（改良後標準仕様）' ||
+          spec.code !== '5BA-NC28' || spec.drive !== '4WD' || spec.seats !== 8 ||
+          spec.length !== 4690 || spec.width !== 1695 || spec.height !== 1895 ||
+          spec.wheelbase !== 2870 || spec.turningRadius !== 5.7 || spec.weight !== 1780 ||
+          spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 11.6 ||
+          spec.source !== 'https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/2603/pdf/serena_2603_specsheet.pdf#page=3' ||
+          spec.sourceTableColumn !== 'X / 4WD / 5BA-NC28 / 8 / 2026年3月版 4WD 1列目（オートコントロール4WD）' ||
+          spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/251218-01-j') {
+        report('Nissan SERENA 2026 X gasoline 4WD PDF column differs')
+      }
+    }
     if (slug === 'forester' && /^subaru-phase33-\d{6}-forester-.*-(?:4at|5mt)$/.test(spec.id)) {
       const rows = {
         'subaru-phase33-199702-forester-c-tb-4at': ['1997年2月 C/tb・2.0Lターボ・4AT・4WD・5人乗り', 'E-SF5', 4450, 1735, 1580, 2525, 5.4, 1370, 'EJ20 1.994L ガソリンICターボ・4AT', 4501797],

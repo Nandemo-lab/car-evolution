@@ -99,6 +99,7 @@ import { phase88NissanSerenaC272020FinalSpecs } from './phase88-nissan-serena-c2
 import { phase89NissanSerenaC272021StandardSpecs } from './phase89-nissan-serena-c27-2021-standard-specs.js'
 import { phase90NissanSerenaC28LaunchXvSpecs } from './phase90-nissan-serena-c28-launch-xv-specs.js'
 import { phase91NissanSerenaC2820244wdSpecs } from './phase91-nissan-serena-c28-2024-4wd-specs.js'
+import { phase93NissanSerenaC282026XGasAwd } from './phase93-nissan-serena-c28-2026-x-gas-awd.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
@@ -603,6 +604,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase89NissanSerenaC272021StandardSpecs[key] ?? []),
     ...(phase90NissanSerenaC28LaunchXvSpecs[key] ?? []),
     ...(phase91NissanSerenaC2820244wdSpecs[key] ?? []),
+    ...(phase93NissanSerenaC282026XGasAwd[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
