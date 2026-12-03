@@ -6,6 +6,7 @@ import noah from '../src/cars/noah.js'
 import crv from '../src/cars/cr-v.js'
 import superOne from '../src/cars/super-one.js'
 import cx5 from '../src/cars/cx-5.js'
+import legacy from '../src/cars/legacy.js'
 import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, checkedVehicleQuestions, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from '../src/verified-vehicle-filter.js'
 
 const rows = verifiedVehicleRows([{ ...voxy, slug: 'voxy' }, { ...sienta, slug: 'sienta' }])
@@ -36,11 +37,21 @@ test('older 10・15 catalog grades remain searchable only under their stated cyc
   assert.deepEqual(filterVerifiedVehicles(matched, { fuelCycle: 'WLTC' }), [])
 })
 
+test('the year controls accept the earliest source-verified Legacy grades', () => {
+  const legacyRows = verifiedVehicleRows([{ ...legacy, slug: 'legacy' }])
+  assert.equal(filterInputConflict({ yearMin: '1989', yearMax: '1989' }), null)
+  const matched = filterVerifiedVehicles(legacyRows, { yearMin: '1989', yearMax: '1989' })
+  assert.deepEqual(matched.map(row => row.spec.id).sort(), [
+    'subaru-198902-legacy-tz-awd-at',
+    'subaru-198910-legacy-gt-awd-4at',
+  ])
+})
+
 test('contradictory year bounds are explained instead of suggesting missing catalog data', () => {
   assert.match(filterInputConflict({ yearMin: '2026', yearMax: '2019' }), /下限が上限より後/)
   assert.equal(filterInputConflict({ yearMin: '2019', yearMax: '2026' }), null)
   assert.equal(filterInputConflict({ yearMin: '2026' }), null)
-  assert.match(filterInputConflict({ yearMin: '1800' }), /発売年以降は1990〜2035/)
+  assert.match(filterInputConflict({ yearMin: '1800' }), /発売年以降は1989〜2035/)
   assert.match(filterInputConflict({ yearMax: '2020.5' }), /整数/)
   assert.match(filterInputConflict({ widthMax: '900' }), /全幅の上限/)
   assert.match(filterInputConflict({ turningRadiusMax: '5.55' }), /0.1刻み/)

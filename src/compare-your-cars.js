@@ -4,7 +4,7 @@ import './verified-vehicle-filter.css'
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
-import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts } from './verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, validGenerationPrefill, powertrainCategory, candidateComparisonFacts, VERIFIED_YEAR_BOUNDS } from './verified-vehicle-filter.js'
 import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -82,8 +82,8 @@ if (form) {
       <label>乗車定員 <select name="seats"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.seats).filter(Number.isInteger))].sort((a, b) => a - b).map(value => `<option value="${value}">${value}人</option>`).join('')}</select></label>
       <label>駆動方式 <select name="drive"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.drive).filter(Boolean))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
       <label>動力方式 <select name="powertrain"><option value="">指定なし</option>${powertrainOptions.map(category => `<option>${category}</option>`).join('')}</select></label>
-      <label>発売年以降 <input name="yearMin" type="number" min="1990" max="2035" inputmode="numeric" placeholder="例：2020"></label>
-      <label>発売年以前 <input name="yearMax" type="number" min="1990" max="2035" inputmode="numeric" placeholder="例：2024"></label>
+      <label>発売年以降 <input name="yearMin" type="number" min="${VERIFIED_YEAR_BOUNDS.min}" max="${VERIFIED_YEAR_BOUNDS.max}" inputmode="numeric" placeholder="例：2020"></label>
+      <label>発売年以前 <input name="yearMax" type="number" min="${VERIFIED_YEAR_BOUNDS.min}" max="${VERIFIED_YEAR_BOUNDS.max}" inputmode="numeric" placeholder="例：2024"></label>
       <label>全長の上限（mm） <input name="lengthMax" type="number" min="2000" max="7000" inputmode="numeric" placeholder="例：4700"></label>
       <label>全幅の上限（mm） <input name="widthMax" type="number" min="1200" max="2600" inputmode="numeric" placeholder="例：1800"></label>
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>

@@ -1,6 +1,9 @@
 import { availableComparisonSpecs } from './compare-selection.js'
 import { normalizeModelQuery, japaneseModelAliases } from './model-finder.js'
 
+// Keep the controls aligned with the earliest published source-backed grade.
+export const VERIFIED_YEAR_BOUNDS = Object.freeze({ min: 1989, max: 2035 })
+
 // A row represents one year/grade/drive combination backed by its own source.
 // Missing facts remain unknown; a model name or body shape never fills a gap.
 export function verifiedVehicleRows(cars) {
@@ -68,7 +71,8 @@ export function filterInputConflict(filters = {}) {
   // Invalid numeric controls must not look like an absence of documented
   // grades. Browser form validation does not run when filters update on input.
   const numeric = {
-    yearMin: ['発売年以降', 1990, 2035, 1], yearMax: ['発売年以前', 1990, 2035, 1],
+    yearMin: ['発売年以降', VERIFIED_YEAR_BOUNDS.min, VERIFIED_YEAR_BOUNDS.max, 1],
+    yearMax: ['発売年以前', VERIFIED_YEAR_BOUNDS.min, VERIFIED_YEAR_BOUNDS.max, 1],
     lengthMax: ['全長の上限', 2000, 7000, 1], widthMax: ['全幅の上限', 1200, 2600, 1],
     heightMax: ['全高の上限', 1100, 3500, 1], turningRadiusMax: ['最小回転半径の上限', 3, 9, 0.1],
   }
