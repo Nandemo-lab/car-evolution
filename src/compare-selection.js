@@ -97,6 +97,7 @@ import { phase86NissanSerenaC272019FaceliftSpecs } from './phase86-nissan-serena
 import { phase87NissanSerenaC272019RemainingSpecs } from './phase87-nissan-serena-c27-2019-remaining-specs.js'
 import { phase88NissanSerenaC272020FinalSpecs } from './phase88-nissan-serena-c27-2020-final-specs.js'
 import { phase89NissanSerenaC272021StandardSpecs } from './phase89-nissan-serena-c27-2021-standard-specs.js'
+import { phase90NissanSerenaC28LaunchXvSpecs } from './phase90-nissan-serena-c28-launch-xv-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -154,6 +155,7 @@ import { phase86HondaNbox2019CustomSeatSpecs } from './phase86-honda-nbox-2019-c
 import { phase87HondaNbox2020BenchLSpecs } from './phase87-honda-nbox-2020-bench-l-specs.js'
 import { phase88HondaNbox2020CustomLSpecs } from './phase88-honda-nbox-2020-custom-l-specs.js'
 import { phase89HondaNbox2020ExSeatSpecs } from './phase89-honda-nbox-2020-ex-seat-specs.js'
+import { phase90HondaNbox2020ExTurboSpecs } from './phase90-honda-nbox-2020-ex-turbo-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -650,6 +652,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase87NissanSerenaC272019RemainingSpecs[key] ?? []),
     ...(phase88NissanSerenaC272020FinalSpecs[key] ?? []),
     ...(phase89NissanSerenaC272021StandardSpecs[key] ?? []),
+    ...(phase90NissanSerenaC28LaunchXvSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -707,6 +710,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase87HondaNbox2020BenchLSpecs[key] ?? []),
     ...(phase88HondaNbox2020CustomLSpecs[key] ?? []),
     ...(phase89HondaNbox2020ExSeatSpecs[key] ?? []),
+    ...(phase90HondaNbox2020ExTurboSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),

@@ -238,7 +238,7 @@ export const phase11CatalogSpecs = {
       code: '6AA-GC28', length: 4690, width: 1695, height: 1870,
       wheelbase: 2870, turningRadius: 5.7, seats: 8, weight: 1790,
       drive: 'FF', powertrain: 'HR14DDe 1.433L 発電用ガソリン＋EM57駆動モーター・シリーズ式e-POWER',
-      fuelEconomy: { cycle: 'WLTC', kmPerL: 19.3 },
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 20.6 },
       releaseSource: 'https://global.nissannews.com/ja-JP/releases/230413-01-j',
       source: 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3',
       sourceColumn: 'e-POWER X / 2WD / 6AA-GC28 / 8',

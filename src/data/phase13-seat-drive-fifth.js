@@ -39,7 +39,7 @@ export const phase13SeatDriveFifth = [
     description: '2023年4月e-POWER・FFのX 8人とLUXION 7人。車幅1695/1715mm、全高1870/1885mmとWLTCを固定。',
     left: 'nissan-202304-serena-epower-x-ff-eight', right: 'nissan-202304-serena-epower-luxion-ff-seven',
     lead: 'e-POWERセレナの最上級LUXIONを検討する家族は、標準Xと装備だけでなく座席数と駐車枠を比較します。2023年4月、同じシリーズ式・FFに固定した二列です。',
-    answer: '日産個別諸元でXは8人・4690×1695×1870mm・1790kg・WLTC 19.3km/L、LUXIONは7人・4765×1715×1885mm・1850kg・18.4km/L。両方6AA-GC28でも型式だけでは定員と外装を確定できません。LUXIONの運転支援の利用条件は別途公式装備表で確認します。',
+    answer: '日産個別諸元でXは8人・4690×1695×1870mm・1790kg・WLTC 20.6km/L、LUXIONは7人・4765×1715×1885mm・1850kg・18.4km/L。両方6AA-GC28でも型式だけでは定員と外装を確定できません。LUXIONの運転支援の利用条件は別途公式装備表で確認します。',
     situation: '親族を含め8人乗る日があるならLUXION 7人を同人数の候補にしません。7人以下なら幅20mm・長さ75mm・高さ15mm増した車体が車庫と乗降に収まるか実車で試し、後席と荷物の配置を確認します。',
     check: '正式グレード、定員、オプション、装着した運転支援の利用契約を販売書面で照合。燃料費は同じ走行距離・単価で試算し、購入価格・保証・電池系統とタイヤを別に見積もります。',
     related: '/serena-c28-luxion-vs-highwaystar-v.html', relatedLabel: 'LUXIONとハイウェイスターも分ける',

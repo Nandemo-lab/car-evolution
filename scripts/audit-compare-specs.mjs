@@ -597,9 +597,26 @@ export function validateExactSpec(spec, generation, label) {
           report('Nissan SERENA C28 4WD grade or release differs')
         }
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3') {
+        const launchColumns = new Map([
+          ['X / 2WD / 5BA-C28 / 8 / standard 205/65R16', ['5BA-C28', 8, 1670, 13.4, '2022年11月 X ', null]],
+          ['XV / 2WD / 5BA-C28 / 8', ['5BA-C28', 8, 1680, 13.0, '2022年12月 XV ', 'https://global.nissannews.com/ja-JP/releases/221221-00-j']],
+          ['e-POWER X / 2WD / 6AA-GC28 / 8', ['6AA-GC28', 8, 1790, 20.6, '2023年4月 e-POWER X ', 'https://global.nissannews.com/ja-JP/releases/230413-01-j']],
+          ['e-POWER XV / 2WD / 6AA-GC28 / 8', ['6AA-GC28', 8, 1810, 19.3, '2023年4月 e-POWER XV ', 'https://global.nissannews.com/ja-JP/releases/230413-01-j']],
+        ])
+        const launch = launchColumns.get(spec.sourceColumn ?? spec.sourceTableColumn)
+        if (launch && (spec.code !== launch[0] || spec.seats !== launch[1] ||
+            spec.weight !== launch[2] || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== launch[3] || !spec.grade.startsWith(launch[4]) ||
+            (launch[5] && spec.releaseSource !== launch[5]) || spec.drive !== 'FF' ||
+            spec.length !== 4690 || spec.width !== 1695 || spec.height !== 1870 ||
+            spec.turningRadius !== 5.7)) {
+          report('Nissan SERENA 2022 launch XV/X grade column measurements differ')
+        }
         const gas = spec.sourceColumn === 'ハイウェイスターV / 2WD / 5BA-FC28 / 8'
         const match = /^(e-POWER X|e-POWER LUXION|e-POWER ハイウェイスターV) \/ 2WD \/ (6AA-GC28|6AA-GFC28) \/ ([78])$/.exec(spec.sourceColumn)
-        if (gas) {
+        if (launch) {
+          // Launch X and XV rows have exact column checks above.
+        } else if (gas) {
           if (!spec.grade.startsWith('2022年12月 ハイウェイスターV ') || spec.drive !== 'FF' ||
               spec.code !== '5BA-FC28' || spec.seats !== 8 ||
               spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/221221-00-j') {
@@ -1853,6 +1870,28 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
             row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
             row.sourceTableColumn !== `N-BOX EX / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / super-slide / ${weight}kg / WLTC ${economy.toFixed(1)}`)
           errors.push(`n-box:1:${row.id}: Honda 2020 EX official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
+      const exTurbo2020 = {
+        'honda-202012-nbox-ex-turbo-ff-phase90': ['FF', '6BA-JF3', 1790, 940, 20.2],
+        'honda-202012-nbox-ex-turbo-4wd-phase90': ['4WD', '6BA-JF4', 1815, 1000, 19.0],
+      }
+      const exTurboRows = candidates.filter(row => /^honda-202012-nbox-ex-turbo-(ff|4wd)-phase90$/.test(row.id))
+      if (exTurboRows.length !== 2) errors.push('n-box:1: Honda 2020 EX turbo FF/4WD pair incomplete')
+      for (const row of exTurboRows) {
+        const [drive, code, height, weight, economy] = exTurbo2020[row.id] ?? []
+        if (!drive || row.grade !== `2020年12月 N-BOX EX・ターボ・${drive}・CVT＋パドルシフト・4人乗り（助手席スーパースライド、Honda SENSING標準）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== 'S07B 0.658L ガソリンターボ・CVT＋パドルシフト' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
+            row.sourceTableColumn !== `N-BOX EX・ターボ / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / super-slide / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: Honda 2020 EX turbo official column mismatch`)
         const measured = item => [item.code, item.length, item.width, item.height, item.weight,
           item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
