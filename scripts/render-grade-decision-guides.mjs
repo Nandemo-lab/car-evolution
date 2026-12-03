@@ -2,6 +2,7 @@ import { writeFile, readFile } from 'node:fs/promises'
 import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { phase113HondaGuideSupplements } from '../src/data/phase113-honda-guide-supplements.js'
 import { phase118HondaGuideSupplements } from '../src/data/phase118-honda-guide-supplements.js'
+import { phase119HondaGuideSupplements } from '../src/data/phase119-honda-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -44,7 +45,7 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
-  const durableHondaEvidence = phase118HondaGuideSupplements[item.slug] || ''
+  const durableHondaEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '')
   const withHondaEvidence = durableHondaEvidence
     ? html.replace('<footer class="guide-footer">', `${durableHondaEvidence}<footer class="guide-footer">`)
     : html
