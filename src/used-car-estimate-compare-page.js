@@ -8,11 +8,13 @@ import { readPlanningState, updatePlanningState, removePlanningValue, clearGrade
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { trackEvent } from './analytics.js'
+import { createOfferLoanLink } from './offer-loan-link.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
 const rows = verifiedVehicleRows(cars)
 const session = () => { try { return sessionStorage } catch { return null } }
+const offerLoanLink = createOfferLoanLink()
 
 const form = document.getElementById('standalone-offer-form')
 const result = document.getElementById('standalone-offer-result')
@@ -20,7 +22,16 @@ const offerToLoan = document.createElement('p')
 offerToLoan.setAttribute('data-offer-to-loan', '')
 offerToLoan.hidden = true
 result?.after(offerToLoan)
-form?.addEventListener('input', () => { result.textContent = ''; offerToLoan.hidden = true; offerToLoan.replaceChildren() })
+form?.addEventListener('input', () => {
+  result.textContent = ''
+  offerToLoan.hidden = true
+  offerToLoan.replaceChildren()
+  if (offerLoanLink.offerEdited()) {
+    loanForm.elements.principalMan.value = ''
+    loanForm.dispatchEvent(new Event('input', { bubbles: true }))
+    loanResult.textContent = '元の見積額が変わったため、転記した借入額と返済試算を消去しました。見積を比較し直してください。'
+  }
+})
 form?.addEventListener('submit', event => {
   event.preventDefault()
   try {
@@ -44,6 +55,7 @@ form?.addEventListener('submit', event => {
         if (selectedRow) {
           clearGradeFinanceForUnboundOffer(selectedRow.key, session())
         }
+        offerLoanLink.transferred()
         loanForm.dispatchEvent(new Event('input', { bubbles: true }))
         loanResult.textContent = '下取り額は差額から控除済みです。さらに使う現金の頭金や借入対象外の費用を差し引き、実際の借入額に直してください。'
       })
@@ -104,7 +116,11 @@ if (loanForm) {
     loanForm.elements.downMan.disabled = !purchase
   }
   syncLoanMode()
-  loanForm.addEventListener('input', () => { terms.textContent = ''; syncLoanMode() })
+  loanForm.addEventListener('input', event => {
+    offerLoanLink.loanEdited(event.target.name)
+    terms.textContent = ''
+    syncLoanMode()
+  })
   loanForm.addEventListener('input', event => {
     if (!selected) return
     const field = event.target
