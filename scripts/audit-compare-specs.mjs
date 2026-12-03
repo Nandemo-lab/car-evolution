@@ -588,12 +588,20 @@ export function validateExactSpec(spec, generation, label) {
           report('Nissan SERENA C27 X grade table column differs')
         }
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20241003/serena_specsheet.pdf#page=3') {
-        const gasoline = spec.code === '5BA-NC28'
-        const column = gasoline ? 'X / 4WD（オートコントロール4WD） / 5BA-NC28 / 8' : 'e-4ORCE X / 4WD / 6AA-SNC28 / 7'
-        if (spec.sourceColumn !== column ||
-            !spec.grade.startsWith(gasoline ? '2024年10月 X 2.0L ガソリン・4WD・8人乗り' : '2024年11月 e-4ORCE X ') ||
-            spec.drive !== '4WD' || spec.seats !== (gasoline ? 8 : 7) ||
-            (!gasoline && spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/241101-01-j')) {
+        const cols = new Map([
+          ['X / 4WD（オートコントロール4WD） / 5BA-NC28 / 8', ['5BA-NC28', 8, 4690, 1695, 1895, 1780, 11.6, '2024年10月 X ', false]],
+          ['XV / 4WD（オートコントロール4WD） / 5BA-NC28 / 8', ['5BA-NC28', 8, 4690, 1695, 1895, 1790, 11.6, '2024年10月 XV ', false]],
+          ['e-4ORCE X / 4WD / 6AA-SNC28 / 7', ['6AA-SNC28', 7, 4690, 1695, 1885, 1900, 17.0, '2024年11月 e-4ORCE X ', true]],
+          ['e-4ORCE XV / 4WD / 6AA-SNC28 / 7', ['6AA-SNC28', 7, 4690, 1695, 1885, 1920, 16.2, '2024年11月 e-4ORCE XV ', true]],
+        ])
+        const expected = cols.get(spec.sourceColumn)
+        if (!expected || !spec.grade.startsWith(expected[7]) ||
+            spec.code !== expected[0] || spec.seats !== expected[1] ||
+            spec.length !== expected[2] || spec.width !== expected[3] || spec.height !== expected[4] ||
+            spec.weight !== expected[5] || spec.fuelEconomy?.cycle !== 'WLTC' ||
+            spec.fuelEconomy.kmPerL !== expected[6] || spec.drive !== '4WD' ||
+            spec.turningRadius !== 5.7 || spec.wheelbase !== 2870 ||
+            (expected[8] && spec.releaseSource !== 'https://global.nissannews.com/ja-JP/releases/241101-01-j')) {
           report('Nissan SERENA C28 4WD grade or release differs')
         }
       } else if (slug === 'serena' && spec.source === 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3') {
@@ -1892,6 +1900,29 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
             row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
             row.sourceTableColumn !== `N-BOX EX・ターボ / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / super-slide / ${weight}kg / WLTC ${economy.toFixed(1)}`)
           errors.push(`n-box:1:${row.id}: Honda 2020 EX turbo official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
+      const slope2020 = {
+        'honda-202012-nbox-slope-g-ff-phase91': ['N-BOX G・スロープ', 'FF', '6BA-JF3', 1790, 940, 21.2],
+        'honda-202012-nbox-slope-g-4wd-phase91': ['N-BOX G・スロープ', '4WD', '6BA-JF4', 1815, 1010, 19.8],
+        'honda-202012-nbox-slope-l-ff-phase91': ['N-BOX L・スロープ', 'FF', '6BA-JF3', 1790, 950, 21.2],
+      }
+      const slope2020Rows = candidates.filter(row => /^honda-202012-nbox-slope-(g|l)-(ff|4wd)-phase91$/.test(row.id))
+      if (slope2020Rows.length !== 3) errors.push('n-box:1: Honda 2020 slope G/L three unique physical conditions incomplete')
+      for (const row of slope2020Rows) {
+        const [name, drive, code, height, weight, economy] = slope2020[row.id] ?? []
+        if (!name || row.grade !== `2020年12月 ${name}・${drive}・CVT・4人乗り（スロープ仕様、Honda SENSING標準）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== 'S07B 0.658L ガソリン・CVT' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
+            row.sourceTableColumn !== `${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / slope 2060mm / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: Honda 2020 slope official column mismatch`)
         const measured = item => [item.code, item.length, item.width, item.height, item.weight,
           item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
