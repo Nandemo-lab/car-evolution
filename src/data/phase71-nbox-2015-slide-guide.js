@@ -1,5 +1,6 @@
 export const phase71Nbox2015SlideGuide = {
   slug: 'nbox-jf1-2015-turbo-slide-rear-seat-used', car: 'n-box',
+  nextGuide: { href: '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html', label: '2015年自然吸気G・Lの後席スライド', reason: '後席を動かしたい家族は自然吸気G・Lの標準車とCustomも候補です。ターボLの重量差を移さず同じ年次と駆動で照合します。' },
   title: '2015年N-BOXターボの後席スライド｜Customと4WDの車重条件',
   intro: '初代N-BOXの2015年2月改良型で、G・ターボLとCustom G・ターボLの後席スライド装着車を区別します。2015年11月以降の改良車や2017年2代目JF3系へ車重を転用しません。',
   answer: 'Hondaの当時の諸元表は後席スライド装着車の車重を山括弧で記載。標準N-BOXのターボLはFFが960→970kg、4WDが1010→1020kg、CustomターボLはFFが980→1000kg、4WDが1030→1050kgです。外寸と4人定員、各グレードのJC08値は同じ表の条件ですが、後席の可動と荷室・足元の使い分けは現車で確かめます。',

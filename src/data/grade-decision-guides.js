@@ -26,6 +26,7 @@ import { phase68FreedCrosstar2022Guide } from './phase68-freed-crosstar-2022-gui
 import { phase69Crv2012LeatherGuide } from './phase69-crv-2012-leather-guide.js'
 import { phase70Crv2005SunroofGuide } from './phase70-crv-2005-sunroof-guide.js'
 import { phase71Nbox2015SlideGuide } from './phase71-nbox-2015-slide-guide.js'
+import { phase72Nbox2015NaSlideGuide } from './phase72-nbox-2015-na-slide-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -53,6 +54,7 @@ export const gradeDecisionGuides = [
   phase69Crv2012LeatherGuide,
   phase70Crv2005SunroofGuide,
   phase71Nbox2015SlideGuide,
+  phase72Nbox2015NaSlideGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
