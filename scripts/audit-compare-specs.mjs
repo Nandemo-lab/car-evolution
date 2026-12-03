@@ -1858,6 +1858,33 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
           errors.push(`n-box:0:${spec.id}: duplicated measured configuration`)
       }
     }
+    if (selection.car.slug === 'n-box' && selection.index === 0) {
+      const rows = {
+        'honda-201111-nbox-gl-nav-ff-phase73': ['N BOX G・Lパッケージ', 'FF', 'DBA-JF1', 1780, 940, 22.2, 4.5, 'ナビ装着用スペシャルパッケージ装着'],
+        'honda-201111-nbox-gl-nav-4wd-phase73': ['N BOX G・Lパッケージ', '4WD', 'DBA-JF2', 1800, 1000, 20.8, 4.7, 'ナビ装着用スペシャルパッケージ装着'],
+        'honda-201111-custom-gl-ff-phase73': ['N BOX Custom G・Lパッケージ', 'FF', 'DBA-JF1', 1780, 960, 22.0, 4.5, '主要諸元の標準値'],
+        'honda-201111-custom-gl-4wd-phase73': ['N BOX Custom G・Lパッケージ', '4WD', 'DBA-JF2', 1800, 1010, 20.6, 4.7, '主要諸元の標準値'],
+      }
+      const additions = candidates.filter(spec => spec.id?.endsWith('-phase73') && spec.id?.startsWith('honda-201111-'))
+      if (additions.length !== 4) errors.push('n-box:0: Honda 2011 navigation/Custom matrix incomplete')
+      for (const spec of additions) {
+        const [trim, drive, code, height, weight, economy, radius, condition] = rows[spec.id] ?? []
+        if (!trim || spec.grade !== `2011年11月 ${trim}・${drive}・CVT・4人乗り（2012年11月終売時・${condition}）` ||
+            spec.code !== code || spec.length !== 3395 || spec.width !== 1475 || spec.height !== height ||
+            spec.wheelbase !== 2520 || spec.turningRadius !== radius || spec.seats !== 4 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== 'S07A 0.658L 自然吸気ガソリン・CVT' ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/nbox/2012/webcatalog/spec/pdf/PDF_Nbox_spec.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2011/4111130-nbox.html' ||
+            spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / ${condition} / ${height}mm / ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`n-box:0:${spec.id}: Honda 2011 archive differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`n-box:0:${spec.id}: duplicate measured configuration`)
+      }
+    }
     if (selection.car.slug === 'n-box' && selection.index === 2) {
       const additions = candidates.filter(spec => /^honda-202409-nbox-joy-(?:ff|4wd)-phase42$/.test(spec.id))
       if (additions.length !== 2) errors.push('n-box:2: Honda 2024 JOY matrix incomplete')
