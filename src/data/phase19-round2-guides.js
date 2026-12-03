@@ -500,8 +500,26 @@ export const phase19Round2Guides = [
     inspection: '車検証と2019年の正式グレード票を確認し、X/G/G“Z package”/Adventure/HYBRID X/Gの駆動を区別します。後輪駆動系や電装警告、四輪の同銘柄・摩耗、下回りの補修履歴を現車で確認。年式・特別仕様で装備が変わり得るためグレード名だけで後年車の制御方式を決定しません。',
     fieldCheck: '使う路面が冬の発進、林道、濡れた舗装路のどれかを明記し、必要なタイヤと車高、下回りの状態を先に評価します。三方式を同じAWD値で比較せず、各個体の公式燃費測定条件、タイヤ交換、保険と購入額を並べます。試乗は安全な舗装路で行い、機能の限界は取扱説明書を参照してください。',
     decision: '後輪左右の配分制御を必要とするなら発売時のG“Z package”/Adventureを確認。電動駆動と燃費を評価するならE-Fourの正式仕様、価格を抑えるなら通常ガソリン4WDも比較します。方式名だけで雪上の停止性能を保証せず、タイヤと保守費で判断してください。',
+    decisionTable: {
+      title: '2019年発売期の4WDを走る道と整備で選ぶ',
+      columns: ['発売時の候補', '公式価格表の駆動方式', '購入個体で追加確認'],
+      rows: [
+        ['ガソリンX／G', 'ダイナミックトルクコントロール4WD', '四輪タイヤ、下回り、駆動系の点検・保証'],
+        ['ガソリンG“Z package”／Adventure', '後輪左右独立制御を持つダイナミックトルクベクタリングAWD', '後輪駆動部の修理歴とタイヤ費。Xの4WDと同一機構として見積もらない'],
+        ['HYBRID X／G', '電動のE-Four。HYBRID XにはFF設定もある', '4WDの個体か型式・装備票で確定し、電装診断と保証を確認'],
+      ],
+      body: '2019年発売・受注資料の区分です。冬道の発進や未舗装路に使う頻度とタイヤを先に決め、TRAILモードとガソリンのマルチテレインセレクトを同機能とみなしません。どの方式も雪上の停止性能を保証しません。',
+    },
+    decisionNote: {
+      title: '同じベクタリングAWDのAdventureとG Z packageを車庫で分ける',
+      intro: '2019年4月のトヨタ個別諸元では、Adventureは3,137,400円、4610×1865×1690mm、1630kg、最小回転半径5.7m。G“Z package”は3,348,000円、4600×1855×1690mm、1620kg、同5.7mです。どちらも2.0Lガソリン・4WD・5人でWLTC15.2km/L、発売時標準ホイールは19インチ。発売時の価格差210,600円を今の中古相場へ転用しません。',
+      body: '幅上限1860mmの設備ではAdventureの公表全幅1865mmが上限を超え、G“Z package”の1855mmは数値上5mmの余裕しかありません。ミラー、パレット、側面障害物、入口幅を含め、どちらも入庫保証とは見なさず管理者と現車で照合します。同じベクタリング方式とWLTC値を片方だけの燃料節約と数えず、標準装備、タイヤ・下回り整備、保証を総額で比較。個別諸元は2019年4月発売時の値で、後年の改良車へ流用しません。',
+      href: '/parking-clearance.html',
+      label: '用品込みの実車高と車庫条件を確認する',
+    },
+    relatedDecision: { title: 'HYBRID Xの駆動を選ぶ', reason: '三つの4WD方式を整理したあとは、同じHYBRID XのFFとE-Fourを発売時の24万8400円差と利用路面で比較します。', href: '/rav4-50-2019-hybrid-x-ff-vs-efour.html', label: 'HYBRID XのFF・E-Four比較' },
     checkSteps: ['2019年ガソリン二方式とHYBRID E-Fourをグレード票で識別する。','四輪タイヤと下回り、駆動系・電装の整備履歴を確認する。','路面用途、燃料・タイヤと購入総額を比較する。'],
-    sources: [['トヨタ2019年新型RAV4発売・三方式と価格表','https://global.toyota/jp/newsroom/toyota/27546080.html'],['トヨタ2019年RAV4受注状況・三方式の区別','https://global.toyota/jp/newsroom/toyota/28133228.html']],
+    sources: [['トヨタ2019年新型RAV4発売・三方式と価格表','https://global.toyota/jp/newsroom/toyota/27546080.html'],['トヨタ2019年RAV4受注状況・三方式の区別','https://global.toyota/jp/newsroom/toyota/28133228.html'],['トヨタ2019年Adventure個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120921/'],['トヨタ2019年G Z package個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120925/'],['トヨタ2019年RAV4主要装備表・19インチの設定','https://toyota.jp/pages/contents/carlineup/archive/rav4/2019-04/pdf/rav4_main_s_201904.pdf']],
     related: '/rav4-50-hybrid-vs-phv-choice.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '4WD別の総費用を比較',
   },
 ]

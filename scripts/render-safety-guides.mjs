@@ -8,6 +8,7 @@ import { phase20SafetyYearEvidence } from '../src/data/phase20-safety-year-evide
 import { phase21SafetyPurchaseFollowups } from '../src/data/phase21-safety-purchase-followups.js'
 import { phase130SubaruSafetySupplements } from '../src/data/phase130-subaru-safety-supplements.js'
 import { phase131HondaSafetySupplements } from '../src/data/phase131-honda-safety-supplements.js'
+import { phase135SuzukiSafetySupplements } from '../src/data/phase135-suzuki-safety-supplements.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { retainNissanPublishedEvidence } from '../src/data/nissan-other-regeneration-supplements.js'
 
@@ -58,7 +59,7 @@ ${specContext}${safetyYearExample}${purchaseFollowup}<section><h2>現車確認�
 <section><h2>比較・関連記事</h2><p>${compare}｜<a href="/parking-clearance.html">駐車スペースも確かめる</a></p><ul>${related}</ul></section>
 ${phase131HondaSafetySupplements[item.slug] ? `${phase131HondaSafetySupplements[item.slug]}\n` : ''}<section><h2>公式資料</h2><ul class="sources">${sources}</ul></section>
 ${altFollowup}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + "\n" : ""}${phase130SubaruSafetySupplements[item.slug] || ''}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer>
-</main><script type="module" src="/src/safety-guide.js"></script></body></html>`
+${phase135SuzukiSafetySupplements[item.slug] || ''}</main><script type="module" src="/src/safety-guide.js"></script></body></html>`
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
