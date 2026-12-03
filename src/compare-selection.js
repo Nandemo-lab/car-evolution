@@ -78,6 +78,7 @@ import { phase67NissanElgrandBlackLeather4wdSpecs } from './phase67-nissan-elgra
 import { phase68NissanKicksP16XplusSpecs } from './phase68-nissan-kicks-p16-xplus-specs.js'
 import { phase69NissanSerenaC28XvSpecs } from './phase69-nissan-serena-c28-xv-specs.js'
 import { phase70NissanElgrandE53GVipSpecs } from './phase70-nissan-elgrand-e53-g-vip-specs.js'
+import { phase71NissanKicksRockCreekSpecs } from './phase71-nissan-kicks-rock-creek-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -90,6 +91,7 @@ import { phase68ToyotaAquaSientaSpecs } from './phase68-toyota-aqua-sienta-specs
 import { phase69ToyotaHarrier2000Specs } from './phase69-toyota-harrier-2000-specs.js'
 import { phase70ToyotaHarrierV62000Specs } from './phase70-toyota-harrier-v6-2000-specs.js'
 import { phase71ToyotaVitzRs2000Specs } from './phase71-toyota-vitz-rs-2000-specs.js'
+import { phase72ToyotaVellfire2008XSpecs } from './phase72-toyota-vellfire-2008-x-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -98,6 +100,7 @@ import { phase67HondaNboxJoyTurboSpecs } from './phase67-honda-nbox-joy-turbo-sp
 import { phase68HondaFreed2022CrosstarSpecs } from './phase68-honda-freed-2022-crosstar-specs.js'
 import { phase69HondaCrv2012LeatherSpecs } from './phase69-honda-crv-2012-leather-specs.js'
 import { phase70HondaCrv2005SunroofSpecs } from './phase70-honda-crv-2005-sunroof-specs.js'
+import { phase71HondaNbox2015SlideSpecs } from './phase71-honda-nbox-2015-slide-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -575,6 +578,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase68NissanKicksP16XplusSpecs[key] ?? []),
     ...(phase69NissanSerenaC28XvSpecs[key] ?? []),
     ...(phase70NissanElgrandE53GVipSpecs[key] ?? []),
+    ...(phase71NissanKicksRockCreekSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -587,6 +591,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase69ToyotaHarrier2000Specs[key] ?? []),
     ...(phase70ToyotaHarrierV62000Specs[key] ?? []),
     ...(phase71ToyotaVitzRs2000Specs[key] ?? []),
+    ...(phase72ToyotaVellfire2008XSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
@@ -595,6 +600,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase68HondaFreed2022CrosstarSpecs[key] ?? []),
     ...(phase69HondaCrv2012LeatherSpecs[key] ?? []),
     ...(phase70HondaCrv2005SunroofSpecs[key] ?? []),
+    ...(phase71HondaNbox2015SlideSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
