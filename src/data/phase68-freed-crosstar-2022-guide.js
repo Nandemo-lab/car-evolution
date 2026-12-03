@@ -1,0 +1,27 @@
+export const phase68FreedCrosstar2022Guide = {
+  slug: 'freed-gb-2022-crosstar-gas-hybrid-ff-4wd-six', car: 'freed',
+  title: '2022年フリードCROSSTAR｜6人乗りのガソリンとi-DCD、FFと4WD',
+  intro: '2代目末期の2022年改良型CROSSTAR 6人乗りを、ガソリン／i-DCDとFF／4WDの四通りで固定します。FREED＋の2列5人、2024年GT系e:HEVの寸法と混ぜません。',
+  answer: 'Hondaの2022年発売価格ではCROSSTARガソリンFFが2,572,900円、4WDが2,737,900円、HYBRID CROSSTAR FFが2,902,900円、4WDが3,067,900円です。発売時の同駆動ハイブリッド差は各330,000円、同動力の4WD差は各165,000円。終売時諸元では4WDの全高1735mm、FFは1710mm。WLTCはガソリンFF/4WDが17.0/15.6、i-DCD FF/4WDが20.9/19.8km/Lです。',
+  imageOmittedReason: '2代目CROSSTARの四通りの動力・駆動とシートを照合した制作画像はありません。Hondaの年次別表と候補車の書類を確認してください。',
+  facts: [
+    ['対象年次', '2022年6月改良型のFREED CROSSTAR 3列・6人。終売時の2024年5月アーカイブ諸元を使用'],
+    ['ガソリン', 'FF 5BA-GB5、4WD 5BA-GB6。1.5L直噴エンジンとCVT。2022年の発売時本体2,572,900／2,737,900円'],
+    ['ハイブリッド', 'FF 6AA-GB7、4WD 6AA-GB8。1モーターi-DCDと7速DCT。発売時本体2,902,900／3,067,900円'],
+    ['車庫と席数', '全車4265×1695mm・6人定員・最小回転半径5.2m。FF全高1710mm、4WD1735mm。用品込み実測と設備条件は別途確認'],
+    ['WLTC', 'ガソリンFF17.0／4WD15.6km/L、i-DCD FF20.9／4WD19.8km/L。実燃費や2024年e:HEVの走行条件は含まない'],
+    ['装備の年次', '2022年改良ではFABTECTシート表皮を標準と説明。ただしModulo Xには例外。BLACK STYLEの黒い外装部品を通常CROSSTARへ含めない'],
+  ],
+  inspection: 'GB5/GB6とGB7/GB8、販売時の正式タイプ名、車検証の6人定員を確認します。2022年改良で採用した表皮とヒーターは車両の製造年・装備票で確定し、別年式の中古車へ広げません。DCTやCVTの発進・変速、後席・スライドドア、駆動用電池の保証範囲と整備履歴を試乗・書面で確認してください。',
+  fieldCheck: '自宅の車庫に1735mmの4WDが入るかをルーフ用品まで測り、狭い道路では実車の転回を試します。6人を乗せた日に3列目と荷物がどう収まるか、2列目中央通路と後部ゲートを普段の荷物で試します。冬道に必要な駆動性能はタイヤの銘柄と状態も併せて判断します。',
+  decision: '同じFF同士、または4WD同士でガソリンとi-DCDの支払総額、電池・変速機の保証、年走行距離に合う燃料費を比較します。4WDが必要なら先に車庫の25mm高い条件と冬用タイヤ費を確定。330,000円や165,000円は2022年のメーカー希望本体差であり、中古の差額や回収保証ではありません。',
+  checkSteps: ['2022年CROSSTAR・3列6人とFF/4WD、ガソリン/i-DCDを注文書と型式で固定する。', '車庫・座席・変速機・電池・スライドドアを実車で確認する。', '同年次・同駆動の支払総額と保証、年間距離を揃えて選ぶ。'],
+  sources: [
+    ['Honda 2022年FREED改良・CROSSTAR 6人価格と装備', 'https://global.honda/jp/news/2022/4220623-freed.html'],
+    ['Honda 2022年改良型・2024年5月終売時主要諸元', 'https://www.honda.co.jp/auto-archive/freed/2024/common/pdf/freed_spec_list.pdf#page=1'],
+    ['Honda アーカイブの対象年次とタイプ', 'https://www.honda.co.jp/auto-archive/freed/2024/webcatalog/type/list/'],
+  ],
+  related: '/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html',
+  actionHref: '/choose-two-vehicles.html?left=freed%3A1&leftGrade=honda-202206-freed-archive-5&right=freed%3A1&rightGrade=honda-202206-freed-hybrid-crosstar-ff-six-phase68',
+  actionLabel: '2022年CROSSTARのFF二仕様を比較する',
+}

@@ -15,8 +15,8 @@ export const phase19Round3SpecsE = {
   'stepwgn:2': [
     // 2007 November announcement, 2009 September ending archive; standard
     // 15-inch wheel, no manufacturer's option. B and G differ in equipment.
-    ['G', 'FF', 'DBA-RG1', 1770, 1540, 12.6],
-    ['G', '4WD', 'DBA-RG2', 1785, 1620, 11.6],
+    ['G', 'FF', 'DBA-RG1', 1770, 1530, 12.6],
+    ['G', '4WD', 'DBA-RG2', 1785, 1610, 11.6],
     ['B', 'FF', 'DBA-RG1', 1770, 1520, 12.6],
     ['B', '4WD', 'DBA-RG2', 1785, 1600, 11.6],
   ].map(([trim, drive, code, height, weight, economy]) => ({
@@ -26,7 +26,7 @@ export const phase19Round3SpecsE = {
     turningRadius: 5.3, seats: 8, weight, drive,
     powertrain: 'K20A 1.998L ガソリン・4AT',
     fuelEconomy: { cycle: '10・15', kmPerL: economy },
-    source: step2009, sourceColumn: `${trim} / ${drive} / ${code} / 8 / standard 15-inch wheels`,
+    source: step2009, sourceColumn: `${trim} / ${drive} / ${code} / 8 / standard 15-inch wheels / ${weight}kg`,
     sourceCondition: '2007年11月発表・2009年9月終売時。16インチホイール・2列目キャプテンシート・その他メーカーオプション非装着',
   })),
   'stepwgn:3': [

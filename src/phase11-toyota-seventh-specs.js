@@ -52,6 +52,7 @@ export const phase11ToyotaSeventhSpecs = {
       code: 'DBA-ANH20W', length: 4865, width: 1840, height: 1900,
       wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1880,
       drive: 'FF', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 11.6 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/200805/10047785/',
     },
     {
@@ -59,7 +60,8 @@ export const phase11ToyotaSeventhSpecs = {
       grade: '2008年5月 350G 3.5L ガソリン・FF・7人乗り',
       code: 'DBA-GGH20W', length: 4850, width: 1830, height: 1890,
       wheelbase: 2950, turningRadius: 5.7, seats: 7, weight: 1960,
-      drive: 'FF', powertrain: '2GR-FE 3.5L ガソリン・6AT',
+      drive: 'FF', powertrain: '2GR-FE 3.456L プレミアムガソリン・6 Super ECT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.5 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/200805/10047804/',
     },
   ],
@@ -69,6 +71,7 @@ export const phase11ToyotaSeventhSpecs = {
     code: 'DBA-ANH20W', length: 4865, width: 1840, height: 1900,
     wheelbase: 2950, turningRadius: 5.9, seats: 8, weight: 1880,
     drive: 'FF', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.6 },
     source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047788/',
   }],
 }

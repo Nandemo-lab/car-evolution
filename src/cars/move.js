@@ -2,21 +2,37 @@ const generations = [
   { numeral: 'VI', era: '6代目', title: 'LA150S / LA160S', code: 'LA150S / LA160S', startYear: '2014', yearRange: '2014–2023', period: '2014年12月〜2023年', image: '/images/cars/move/la150s-2014-x-sa-ff-v1.webp', annotations: [{ x: 31, y: 43, label: '横長ランプと<wbr>細いグリル', dir: 'top', labelX: 29 }, { x: 69, y: 56, label: 'ヒンジ式の<wbr>後席ドア', dir: 'top', labelX: 70 }], facelift: { fromYear: '2014', toYear: '2023', note: '掲載画像はX“SA”・2WD代表。カスタム専用外装とは分けます。', points: ['2014年12月：6代目発売', 'LA150Sは2WD、LA160Sは4WD', '標準車とカスタムで顔が異なる'] } },
   { numeral: 'VII', era: '7代目・現行', title: 'LA850S / LA860S', code: 'LA850S / LA860S', startYear: '2025', yearRange: '2025–現在', period: '2025年6月〜現在', image: '/images/cars/move/la850s-2025-x-ff-v1.webp', annotations: [{ x: 31, y: 42, label: '細長いランプと<wbr>黒いグリル', dir: 'top', labelX: 29 }, { x: 70, y: 54, label: '初採用の<wbr>後席スライドドア', dir: 'top', labelX: 71 }], facelift: { fromYear: '2025', toYear: '現在', note: '掲載画像はX・2WD代表。RSはターボや専用装備が異なります。', points: ['2025年6月：7代目発売', '後席スライドドアを初採用', 'LA850Sは2WD、LA860Sは4WD'] } },
   // Append legacy generations to retain existing saved/linked generation indices.
-  { numeral: 'IV', era: '4代目', title: 'L175S / L185S', code: 'L175S / L185S', startYear: '2006', yearRange: '2006–2010', period: '2006年10月〜2010年12月', facelift: { fromYear: '2006', toYear: '2010', note: '2006年10月の標準車Lの個別諸元を比較に掲載。画像資料はないため外観画像での判定は行いません。', points: ['2006年10月：4代目発売', 'L175Sは2WD、L185Sは4WD', 'Lの5MTと4ATでも燃費・小回りが異なる'] } },
-  { numeral: 'V', era: '5代目', title: 'LA100S / LA110S', code: 'LA100S / LA110S', startYear: '2010', yearRange: '2010–2014', period: '2010年12月〜2014年12月', facelift: { fromYear: '2010', toYear: '2014', note: '2010年12月の標準車L・Xの個別諸元を掲載。後年の改良車やカスタムの燃費・装備とは混同しません。', points: ['2010年12月：5代目発売', 'LA100Sは2WD、LA110Sは4WD', '後席はヒンジ式ドア'] } },
+  { numeral: 'IV', era: '4代目', title: 'L175S / L185S', code: 'L175S / L185S', startYear: '2006', yearRange: '2006–2010', period: '2006年10月〜2010年12月', facelift: { fromYear: '2006', toYear: '2010', note: '2006年10月の標準車L・XとカスタムR・RS等を、4AT/CVT、駆動、過給の個別諸元で比較。画像資料がないグレードは外観画像で判定しません。', points: ['2006年10月：4代目発売', 'L175Sは2WD、L185Sは4WD', '同じ型式でも5MT・4AT・CVTとターボを確認'] } },
+  { numeral: 'V', era: '5代目', title: 'LA100S / LA110S', code: 'LA100S / LA110S', startYear: '2010', yearRange: '2010–2014', period: '2010年12月〜2014年12月', facelift: { fromYear: '2010', toYear: '2014', note: '2010年12月のL、Xリミテッド、カスタムRS等をグレード・駆動別の個別諸元で比較。後年の改良車へ発売時の10・15モード値を転用しません。', points: ['2010年12月：5代目発売', 'LA100Sは2WD、LA110Sは4WD', '同じ型式でも標準車・カスタムと過給の有無を確認'] } },
+  { numeral: 'I', era: '初代', title: 'L600S / L602S / L610S', code: 'L600S / L602S / L610S', startYear: '1995', yearRange: '1995–1998', period: '1995年8月〜1998年', facelift: { fromYear: '1995', toYear: '1998', note: '1995年8月のCA、CG、CL、CS、Z4、SRを個別諸元で比較。4WDの方式やターボ、5MT・3AT・4ATを同一仕様として扱いません。', points: ['1995年8月：初代発売', '旧軽規格の全幅1395mm・全長3295mm', 'SRは4気筒ターボのL602S'] } },
+  { numeral: 'II', era: '2代目', title: 'L900S / L902S / L910S', code: 'L900S / L902S / L910S', startYear: '1998', yearRange: '1998–2002', period: '1998年10月〜2002年', facelift: { fromYear: '1998', toYear: '2002', note: '1998年10月のCG、CL、CX、Z4、SR-XX、カスタムを発売時の個別諸元で比較。SR-XXの4気筒ターボとエアロダウンカスタムの3気筒ターボを区別します。', points: ['1998年10月：新軽規格の2代目', '全幅1475mm・全長3395mm', '5MT・3AT・4ATと駆動方式で仕様が異なる'] } },
+  { numeral: 'III', era: '3代目', title: 'L150S / L152S / L160S', code: 'L150S / L152S / L160S', startYear: '2002', yearRange: '2002–2006', period: '2002年10月〜2006年10月', facelift: { fromYear: '2002', toYear: '2006', note: '2002年10月のLとカスタムX・R・RSをグレード別に比較。カスタムRSはFFのL152Sと4WDのL160Sで搭載エンジンが異なります。', points: ['2002年10月：3代目発売', 'ホイールベース2390mm', '5MT・4AT・CVTと3気筒・4気筒ターボを照合'] } },
 ]
 
 export default {
   eyebrow: 'CARVISTA', vehicleName: 'MOVE', brand: 'ダイハツ', maker: 'Daihatsu', order: 26,
-  aliases: ['ムーヴ', 'ムーブ', 'むーぶ', 'MOVE', 'L175S', 'L185S', 'LA100S', 'LA110S', 'LA150S', 'LA160S', 'LA850S', 'LA860S'],
+  aliases: ['ムーヴ', 'ムーブ', 'むーぶ', 'MOVE', 'L600S', 'L602S', 'L610S', 'L900S', 'L902S', 'L910S', 'L150S', 'L152S', 'L160S', 'L175S', 'L185S', 'LA100S', 'LA110S', 'LA150S', 'LA160S', 'LA850S', 'LA860S'],
   designRole: '日常の扱いやすさを重視した軽乗用車。', designIdentity: ['Kei wagon', 'Compact', 'Everyday use'], designAvoid: ['Move Canbus', 'Custom-only face', 'Aftermarket parts'],
   representativeGrade: '2025年6月発売 X・2WD', representativeColor: 'Sky Blue Metallic', heroScrim: '9, 12, 14', referenceLengthMm: 3395,
-  references: { checkedAt: '2026年10月30日', items: [
+  references: { checkedAt: '2026年12月2日', items: [
     { generations: '歴代', label: 'ダイハツ 車種の歩み（ムーヴ）', url: 'https://www.daihatsu.com/jp/company/car_model/car_jp.html' },
+    { generations: '初代', label: 'ダイハツ認定中古車 1995年8月ムーヴ・初代グレード別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/MODEL__199508/' },
+    { generations: '初代・SR', label: 'ダイハツ認定中古車 1995年8月SR・4AT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__5001979/' },
+    { generations: '2代目', label: 'ダイハツ認定中古車 1998年10月ムーヴ・2代目グレード別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/MODEL__199810/' },
+    { generations: '2代目・SR-XX', label: 'ダイハツ認定中古車 1998年10月SR-XX・5MT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__5001330/' },
+    { generations: '3代目', label: 'ダイハツ認定中古車 2002年10月ムーヴ・3代目グレード別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/MODEL__200210/' },
+    { generations: '3代目・カスタムRS', label: 'ダイハツ認定中古車 2002年10月カスタムRS・FF個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__5003656/' },
     { generations: '4代目', label: 'ダイハツ 2006年4代目ムーヴ発売資料', url: 'https://www.daihatsu.com/jp/news/2006/20061005-01.html' },
     { generations: '4代目・L', label: 'ダイハツ認定中古車 2006年10月ムーヴL・5MT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10036481/' },
+    { generations: '4代目・X', label: 'ダイハツ認定中古車 2006年10月ムーヴX・FF・4AT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10036495/' },
+    { generations: '4代目・Xリミテッド', label: 'ダイハツ認定中古車 2006年10月ムーヴXリミテッド・FF・CVT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10036490/' },
+    { generations: '4代目・カスタムR', label: 'ダイハツ認定中古車 2006年10月カスタムR・4WD・4AT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10036493/' },
+    { generations: '4代目・カスタムRS', label: 'ダイハツ認定中古車 2006年10月カスタムRS・4WD・CVT個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10036492/' },
     { generations: '5代目', label: 'ダイハツ 2010年5代目ムーヴ発売資料', url: 'https://www.daihatsu.com/jp/news/2010/20101213-03.html' },
     { generations: '5代目・L/X', label: 'ダイハツ認定中古車 2010年12月ムーヴL・X個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10066862/' },
+    { generations: '5代目・Xリミテッド', label: 'ダイハツ認定中古車 2010年12月Xリミテッド・FF個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10066860/' },
+    { generations: '5代目・カスタムXリミテッド', label: 'ダイハツ認定中古車 2010年12月カスタムXリミテッド・4WD個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10066874/' },
+    { generations: '5代目・カスタムRS', label: 'ダイハツ認定中古車 2010年12月カスタムRS・4WD個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10066872/' },
     { generations: '6代目', label: 'ダイハツ 2014年6代目ムーヴ発売資料', url: 'https://www.daihatsu.com/jp/news/2014/20141212-1.html' },
     { generations: '6代目諸元', label: 'ダイハツ認定中古車 2014年ムーヴX“SA”・2WD', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10094780/' },
     { generations: '7代目', label: 'ダイハツ 2025年7代目ムーヴ発売資料', url: 'https://www.daihatsu.com/jp/news/2025/20250605-1.html' },
@@ -27,8 +43,10 @@ export default {
     { generations: '7代目・RS', label: '2025年6月RS・2WD個別諸元', url: 'https://u-catch.daihatsu.co.jp/catalog/MOVE/GRADE__10158396/' },
   ] },
   tagline: '2025年、ヒンジドアの軽ワゴンからスライドドア車へ。', heroImage: '/images/cars/move/la850s-2025-x-ff-v1.webp', homeCardImage: '/images/cars/move/top-card-front-right-v2.png',
-  generationGuide: { title: 'ムーヴは7世代。中古車では型式と後席ドアを確認', intro: 'ムーヴは1995年に登場し、2025年6月に7代目へ移行しました。4代目L175S／L185S、5代目LA100S／LA110Sの2006年・2010年発売グレードは公式個別諸元で比較できます。外観画像のある6代目と7代目は後席ドアの変化も整理します。', layout: 'chronology', items: [
-    { title: '2006年4代目と2010年5代目：型式を確認', description: '4代目L175S／L185Sと5代目LA100S／LA110Sを区別します。2006年L・2WDの5MTと2010年L・2WDのCVTは燃費測定方式こそ同じ10・15モードですが、変速機が異なります。年式だけで型式・グレードを断定せず車検証と装備を確認します。', meta: '2006年4代目 → 2010年5代目' },
+  generationGuide: { title: 'ムーヴは7世代。中古車では型式と後席ドアを確認', intro: 'ムーヴは1995年に登場し、2025年6月に7代目へ移行しました。初代から5代目の発売時グレードも公式個別諸元で比較できます。初代は全幅1395mm・全長3295mm、2代目からは全幅1475mm・全長3395mm。車庫では年式と型式、選んだグレードの寸法を確かめます。外観画像のある6代目と7代目は後席ドアの変化も整理します。', layout: 'chronology', items: [
+    { title: '1995年初代と1998年2代目：軽規格の寸法差', description: '1995年8月のCA・FF・5MTは3295×1395×1620mm、最小回転半径4.5m。1998年10月のCG・FF・5MTは3395×1475×1630mm、最小回転半径4.3m。初代SR・FFの4気筒ターボはL602S、2代目SR-XX・FFの4気筒ターボはL902Sです。同じムーヴでも旧軽規格車と新軽規格車の車幅や全長を一括りにせず、車庫の入口と実車の余裕を測ります。', meta: '旧軽規格1395mm → 新軽規格1475mm' },
+    { title: '2002年3代目：CVTとターボの組み合わせ', description: '2002年10月のL・FF・5MTは最小回転半径4.2m、カスタムX・FF・CVTは4.4m、カスタムRS・FF・4ATは4.6m。同じカスタムRSでもFFのL152Sは4気筒JB-DETターボ、4WDのL160Sは3気筒EF-DETターボです。名称だけで整備や燃料費を判断せず、型式・駆動・変速機を固定して比べます。', meta: 'L150S／L152S／L160S' },
+    { title: '2006年4代目と2010年5代目：型式を確認', description: '4代目L175S／L185Sと5代目LA100S／LA110Sを区別します。2006年10月X・FF・4ATは最小回転半径4.3m、10・15モード21.0km/L、同月Xリミテッド・FF・CVTは4.5m、23.0km/L。カスタムRS・4WD・CVTは車高1615mm、4.7mで、標準車の代表寸法を車庫へ転用できません。5代目の2010年L・2WDはCVTで、同じ10・15モードでも条件が異なります。車検証、グレード、タイヤと年次を確認します。', meta: '2006年4代目 → 2010年5代目' },
     { title: '2014年12月：6代目LA150S／LA160S', description: '標準車X“SA”は横長ランプと細いグリルを採用し、後席はヒンジ式ドアです。カスタムは専用フロントを持つため、標準車の顔を世代共通とは扱いません。', meta: 'LA150S＝2WD／LA160S＝4WD' },
     { title: '2025年6月：7代目LA850S／LA860S', description: 'ムーヴで初めて後席スライドドアを採用。Xは自然吸気、RSはターボで装備も異なるため、掲載画像のX・2WDとRSの仕様を混ぜません。', meta: 'LA850S＝2WD／LA860S＝4WD' },
     { title: '購入前はドア、型式、動力を順に確認', description: '2014年X SA・2WDは全高1,630mm、2025年L・2WDは1,655mm。最小回転半径は両者4.4mですが、2025年RS・2WDの15インチ車は4.7m。車庫では購入するグレードを固定し、後席ドアの開き方は実車で試します。', meta: '車庫高さ → 後席ドア → グレード' },
@@ -39,6 +57,6 @@ export default {
     { href: '/cars/tanto.html', label: 'TANTOの歴代を見る', title: 'TANTO 歴代・型式', description: 'より背の高いスライドドア軽を比較する。', image: '/images/cars/tanto/top-card-front-right-v2.png' },
     { href: '/cars/n-box.html', label: 'N-BOXの歴代を見る', title: 'N-BOX 歴代・型式', description: 'スーパーハイト軽の世代と型式を比較する。', image: '/images/cars/n-box/top-card-front-right-v2.png' },
   ],
-  seo: { title: 'ムーヴ 歴代・型式 L175S/LA100S/LA150S/LA850Sの違い | CarVista', description: 'ダイハツ ムーヴ4〜7代目の型式、2006年・2010年の公式個別諸元、ヒンジドア／スライドドア、中古車確認順を整理します。' },
+  seo: { title: 'ムーヴ歴代7世代・型式 L600S/L900S/L150SからLA850Sまで | CarVista', description: 'ダイハツ ムーヴ初代〜7代目の型式と公式個別諸元。1995年と1998年の軽規格寸法、2002年のターボ・CVT、ヒンジ／スライドドア、中古車確認順を整理。' },
   defaultIndex: 1, generations,
 }
