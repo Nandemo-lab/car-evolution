@@ -465,6 +465,12 @@ export const gradeDecisionGuides = [
     inspection: 'ホイールを交換した中古車で18／19インチだけからグレードを断定しません。2020年型の装備比較表ではZとGで灯火、後端、計器盤も異なります。一方でナビや安全支援はオプション・年次で変わるため、「Zなら必ず搭載」と写真から結論づけず注文書と動作を確認します。',
     fieldCheck: 'よく使う駐車場の進入角度と旋回スペースを測り、両候補でバックから前進への切り返し回数を試します。最小回転半径0.2m差は同じ幅の車両にも生じます。19インチのZを選ぶ場合、現車のタイヤ状態・交換費用・代替サイズを点検し、Gも純正18インチかを確認。Leather Packageの革内装だけでは両者の違いが消えないため、灯火、画面、後席と荷室の使用を同じ日に試してください。',
     decision: 'Zの外装・表示装備とGの取り回し・総額のどちらを重視するか、狭路と車庫で実車を試して決めます。同年次、FF、事故歴、走行距離、タイヤ、保証と諸費用を揃えた中古見積もりを比較し、2020年の価格差を現在の値引き額として扱いません。',
+    decisionTable: {
+      title: '同じ外形で選択が変わる三条件',
+      columns: ['2020年ガソリンFF', 'G Leather Package', 'Z Leather Package'],
+      rows: [['全幅と公表WLTC', '1855mm・15.4km/L', '同じ値。燃料差で装備価格を回収しない'], ['狭い車庫入口', '最小回転半径5.5m', '5.7m。差0.2mを現車で確認'], ['タイヤ交換費', '発売時18インチ。購入個体を照合', '発売時19インチ。見積額を別に取る']],
+      body: '両車とも指定燃料はレギュラーガソリンで、15.4km/LはWLTC総合の試験値です。燃料単価を置く試算は仮定であり実費や実燃費ではありません。回転半径はそのまま駐車枠の必要幅になりません。同じ進入角度で切り返しを試し、Zの装備差とGのタイヤ費を保証込み支払総額で比較してください。',
+    },
     sources: [['トヨタ認定中古車・2020年G Leather PackageガソリンFFの個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130076/'], ['トヨタ認定中古車・2020年Z Leather PackageガソリンFFの個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-HARRIER/202006/10130073/'], ['トヨタ 2020年ハリアー公式カタログ・グレード別標準装備','https://toyota.jp/pages/contents/carlineup/archive/harrier/2020-06/pdf/harrier_main_s_202006.pdf']], related: '/harrier-60-vs-80.html', actionHref: '/parking-clearance.html', actionLabel: '駐車条件を確認する',
   },
   {
