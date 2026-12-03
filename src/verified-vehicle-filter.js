@@ -39,10 +39,23 @@ function matchesVehicleTerm(term, labels, grade) {
     .some(token => normalizeModelQuery(token) === term)
 }
 
+function scopedVehicleQuery(query, car) {
+  const text = String(query).normalize('NFKC').replace(/\s+/g, ' ').trim()
+  for (const value of [car.searchName, car.vehicleName]) {
+    const name = String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim()
+    if (!name.includes(' ')) continue
+    const at = text.toLowerCase().indexOf(name.toLowerCase())
+    if (at < 0 || at > 0 && !/[\s,、／/]/.test(text[at - 1]) ||
+      at + name.length < text.length && !/[\s,、／/]/.test(text[at + name.length])) continue
+    return `${text.slice(0, at)} ${car.slug} ${text.slice(at + name.length)}`
+  }
+  return text
+}
+
 export function filterVerifiedVehicles(rows, filters = {}) {
   return rows.filter(({ car, generation, spec, year }) => {
     if (filters.vehicleQuery) {
-      const terms = String(filters.vehicleQuery).normalize('NFKC').trim().split(/[\s,、／/]+/)
+      const terms = scopedVehicleQuery(filters.vehicleQuery, car).split(/[\s,、／/]+/)
         .map(normalizeModelQuery).filter(Boolean)
       const modelLabels = [car.searchName || car.vehicleName, car.slug, ...japaneseModelAliases(car.slug)]
         .filter(Boolean).map(normalizeModelQuery)
