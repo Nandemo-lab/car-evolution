@@ -19,6 +19,7 @@ import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.j
 import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
 import { phase64NoahGsHeightGuide } from './phase64-noah-gs-height-guide.js'
 import { phase66VoxyGsSeatsEquipmentGuide } from './phase66-voxy-gs-seats-equipment-guide.js'
+import { phase67Rav4jDoorGearGuide } from './phase67-rav4j-door-gear-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 export const gradeDecisionGuides = [
@@ -41,6 +42,7 @@ export const gradeDecisionGuides = [
   phase63Rav4lShortWideGuide,
   phase64NoahGsHeightGuide,
   phase66VoxyGsSeatsEquipmentGuide,
+  phase67Rav4jDoorGearGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   {

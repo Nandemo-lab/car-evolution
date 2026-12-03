@@ -42,6 +42,7 @@ const officialPhotoFallbackGuides = new Set([
   '/rav4l-2004-three-five-door-wide-parking.html',
   '/noah-70-2010-si-gs-edge-height-tires.html',
   '/voxy-70-2010-z-zs-gs-edge-seats-hid-wheel.html',
+  '/rav4j-first-1994-three-five-door-gear-seats-garage.html',
   '/harrier-hybrid-2005-base-l-premiums-garage-weight.html',
   '/e-sky-super-one-2026-ev-parking-charge-choice.html',
   '/e-sky-2026-g-vs-x-acc-power-outlet.html',
