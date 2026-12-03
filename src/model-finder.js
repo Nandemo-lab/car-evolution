@@ -270,7 +270,11 @@ export function exactGradeFromModelQuery(car, index, query) {
   const years = terms.map(modelYearFromTerm).filter(year => year !== null)
   const codeTerms = terms.filter(term => /[a-z]/.test(term) && specs.some(spec =>
     [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)))
-  const gradeTerms = terms.filter(term => term.length >= 2 && specs.some(spec => gradeWords(spec.grade).includes(term)) &&
+  // Catalogs commonly use one-letter trims (G, X, Z). Treat one as an exact
+  // grade word only after both the model year and chassis code have already
+  // scoped the candidate set; the letter alone must never guess a row.
+  const gradeTerms = terms.filter(term => (term.length >= 2 || /^[a-z]$/.test(term) && years.length && codeTerms.length) &&
+    specs.some(spec => gradeWords(spec.grade).includes(term)) &&
     !years.some(year => term.startsWith(String(year))) && !codeTerms.includes(term))
   if (!codeTerms.length && !gradeTerms.length) return null
   const matched = specs.filter(spec => years.every(year => Number(spec.grade.slice(0, 4)) === year) &&
