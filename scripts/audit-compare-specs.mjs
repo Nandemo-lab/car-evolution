@@ -1647,6 +1647,31 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
   const sourceUrls = new Set()
   for (const selection of generations) {
     const candidates = availableComparisonSpecs(selection.car.slug, selection.index)
+    if (selection.car.slug === 'stepwgn' && selection.index === 3) {
+      const rows = {
+        'honda-201108-stepwgn-hdd-smart-ff-phase78': ['FF', 'DBA-RK1', 1815, 1610, 13.4, 'CVT'],
+        'honda-201108-stepwgn-hdd-smart-4wd-phase78': ['4WD', 'DBA-RK2', 1830, 1680, 11.6, '5AT'],
+      }
+      const additions = candidates.filter(spec => /^honda-201108-stepwgn-hdd-smart-(?:ff|4wd)-phase78$/.test(spec.id))
+      if (additions.length !== 2) errors.push('stepwgn:3: Honda 2011 HDD Smart Style matrix incomplete')
+      for (const spec of additions) {
+        const [drive, code, height, weight, economy, gearbox] = rows[spec.id] ?? []
+        if (!drive || spec.grade !== `2011年8月 G・HDDナビ スマートスタイル エディション・${drive}・${gearbox}・8人乗り（2012年3月終了時、メーカーオプション非装着）` ||
+            spec.code !== code || spec.length !== 4690 || spec.width !== 1695 || spec.height !== height ||
+            spec.wheelbase !== 2855 || spec.turningRadius !== 5.3 || spec.seats !== 8 ||
+            spec.weight !== weight || spec.drive !== drive ||
+            spec.powertrain !== `R20A 1.997L ガソリン・${gearbox}` ||
+            spec.fuelEconomy?.cycle !== 'JC08' || spec.fuelEconomy.kmPerL !== economy ||
+            spec.source !== 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2012/webcatalog/spec/pdf/stepwgn_spec0401.pdf#page=1' ||
+            spec.releaseSource !== 'https://global.honda/jp/news/2011/4110801-stepwgn.html' ||
+            spec.sourceTableColumn !== `G・HDDナビ スマートスタイル エディション / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 8 / 15-inch / ${weight}kg / JC08 ${economy.toFixed(1)}`)
+          errors.push(`stepwgn:3:${spec.id}: Honda RK 2011 HDD archive differs`)
+        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+          row.powertrain, row.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
+          errors.push(`stepwgn:3:${spec.id}: duplicate measured configuration`)
+      }
+    }
     if (selection.car.slug === 'forester' && selection.index === 3) {
       const measured = spec => [spec.code, spec.length, spec.width, spec.height, spec.weight,
         spec.drive, spec.powertrain].join('|')
