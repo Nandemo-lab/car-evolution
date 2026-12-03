@@ -82,6 +82,7 @@ const officialPhotoFallbackGuides = new Set([
   '/elgrand-e52-2020-250-vs-350-highway-fuel-seats.html',
   '/serena-c26-2015-highwaystar-s-edition-vs-20s-width-safety.html',
   '/serena-c27-2021-urban-chrome-epower-seven-vs-gas-eight.html',
+  '/serena-c27-2020-epower-xv-highwaystar-v-width-propilot.html',
   '/elgrand-e52-2020-250-premium-vs-s-seven-seat-cost.html',
   '/elgrand-e52-2020-350-premium-vs-highway-seven-seat-garage.html',
   '/elgrand-e52-2018-250xg-vs-highwaystar-garage-cruise.html',
