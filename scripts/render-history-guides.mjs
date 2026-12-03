@@ -5,14 +5,26 @@ import { resolve } from 'node:path'
 import { historyGuides } from '../src/data/history-guide-data.js'
 import { historyVerificationSteps } from '../src/data/history-verification-steps.js'
 import { historyVehicleChecks } from '../src/data/history-vehicle-checks.js'
+import { phase133HondaHistorySupplements } from '../src/data/phase133-honda-history-supplements.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const clean = value => String(value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-const limit = Number(process.argv[2] || historyGuides.length)
-if (!Number.isInteger(limit) || limit < 1 || limit > historyGuides.length) throw Error('Invalid history guide limit')
+const root = resolve(import.meta.dirname, '..')
+const args = process.argv.slice(2)
+const selectedSlug = args.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+const outputDir = args.find(arg => arg.startsWith('--output-dir='))?.slice('--output-dir='.length)
+const checkOnly = args.includes('--check')
+const positional = args.filter(arg => arg !== '--check' && !arg.startsWith('--slug=') && !arg.startsWith('--output-dir='))
+const limit = Number(positional[0] || historyGuides.length)
+if (positional.length > 1 || !Number.isInteger(limit) || limit < 1 || limit > historyGuides.length ||
+    args.filter(arg => arg.startsWith('--slug=')).length > 1 || args.filter(arg => arg.startsWith('--output-dir=')).length > 1 ||
+    args.includes('--slug=') || args.includes('--output-dir=') || ((checkOnly || outputDir) && !selectedSlug) ||
+    (selectedSlug && (positional.length || !historyGuides.some(item => item.slug === selectedSlug)))) {
+  throw Error('Use [limit] or --slug=<existing-history-slug> [--check] [--output-dir=<directory>]')
+}
 
-for (const item of historyGuides.slice(0, limit)) {
-  const { default: car } = await import(pathToFileURL(resolve(`src/cars/${item.car}.js`)).href)
+for (const item of selectedSlug ? historyGuides.filter(item => item.slug === selectedSlug) : historyGuides.slice(0, limit)) {
+  const { default: car } = await import(pathToFileURL(resolve(root, `src/cars/${item.car}.js`)).href)
   const [left, right] = item.pair.map(index => car.generations[index])
   if (!left?.image || !right?.image || left.image === right.image || item.sources.length < 2) throw Error(`Incomplete evidence for ${item.slug}`)
   if (!historyVerificationSteps[item.slug]) throw Error(`Missing source-specific verification for ${item.slug}`)
@@ -25,7 +37,8 @@ for (const item of historyGuides.slice(0, limit)) {
   const neighborLinks = adjacent.length
     ? `<section><h2>前後の世代も確認する</h2><p>この比較に登場した世代から続けて確認できます。型式が連続していても、改良と全面改良は別の時期です。</p><div class="guide-actions">${adjacent.map(other => `<a href="/${escape(other.slug)}.html">${escape(other.title)}</a>`).join('')}</div></section>`
     : ''
-  const prior = await readFile(`${item.slug}.html`, 'utf8').catch(() => '')
+  const target = resolve(outputDir || root, `${item.slug}.html`)
+  const prior = await readFile(target, 'utf8').catch(() => '')
   const sourceEnd = '資料の発売・改良時点を明記しました。制作画像と公式写真が完全に一致することは確認されていません。画像を型式・年式・グレード・装備の証明として扱わず、対象車の車検証と現車で確定してください。</p></section>'
   const afterSource = prior.indexOf(sourceEnd)
   const beforeFooter = prior.indexOf('<footer class="guide-footer">')
@@ -36,6 +49,10 @@ for (const item of historyGuides.slice(0, limit)) {
       .replace(/<section data-phase19-(?:detail|second|r2)[^>]*>[\s\S]*?<\/section>\s*/g, '')
       .replace(/<section><h2>同じX・2WDで増えた高さとドアを分ける<\/h2>[\s\S]*?<\/section>/g, '').trim()
     : ''
+  const durableEvidence = phase133HondaHistorySupplements[item.slug] || ''
+  const remainingLegacy = durableEvidence
+    ? legacyAfter.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, section => durableEvidence.includes(section) ? '' : section).trim()
+    : legacyAfter
   let html = `<!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
 <body><main class="sibling-guide sienta-code-guide"><nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/">車種を探す</a></nav>
@@ -63,11 +80,14 @@ ${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement(item.slug) + 
     const original = prior.match(section)?.[0]
     if (original) html = html.replace(section, original)
   }
-  html = html.replace('<footer class="guide-footer">', `${specContinuation}${legacyAfter}<footer class="guide-footer">`)
+  html = html.replace('<footer class="guide-footer">', `${specContinuation}${durableEvidence}${remainingLegacy}<footer class="guide-footer">`)
   // Some existing guides have a hand-edited continuation into a later
   // cross-segment story. Preserve it when regenerating source-backed copy.
-  const previous = await readFile(`${item.slug}.html`, 'utf8').catch(() => '')
+  const previous = prior
   const continuation = previous.match(/<section class="cross-segment-next">[\s\S]*?<\/section>/)?.[0] || ''
-  await writeFile(`${item.slug}.html`, continuation ? html.replace('</main>', `${continuation}</main>`) : html)
+  const rendered = continuation ? html.replace('</main>', `${continuation}</main>`) : html
+  if (checkOnly) {
+    if (prior !== rendered) throw Error(`Outdated history guide: ${item.slug}`)
+  } else await writeFile(target, rendered)
 }
-console.log(`Rendered ${limit} source-linked history guides`)
+console.log(`${checkOnly ? 'Checked' : 'Rendered'} ${selectedSlug ? 1 : limit} source-linked history guides`)
