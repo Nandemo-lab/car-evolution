@@ -63,6 +63,7 @@ const officialPhotoFallbackGuides = new Set([
   '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html',
   '/nbox-jf1-2011-navigation-package-height-custom-gl.html',
   '/nbox-jf1-2011-custom-g-vs-turbo-driving-cost.html',
+  '/nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',
