@@ -60,6 +60,7 @@ const officialPhotoFallbackGuides = new Set([
   '/serena-c28-2026-x-xv-package-weight-seat-fuel.html',
   '/elgrand-e53-2026-g-vip-weight-height-garage.html',
   '/kicks-p16-2026-rock-creek-garage-approach-roof.html',
+  '/serena-c27-2021-xv-aero-width-tire-parking.html',
   // The 2026 grade and accessory decisions have no individually matched art.
   '/hustler-mr92-2026-g-vs-x-safety-cabin.html',
   '/roox-bb-2026-x-vs-x-turbo-uphill.html',
