@@ -9,6 +9,10 @@ const generations = [
 export default {
   eyebrow:'CARVISTA', vehicleName:'PAJERO', brand:'三菱', maker:'Mitsubishi', order:32,
   aliases:['パジェロ','ぱじぇろ','PAJERO','L044G','V24W','V46W','V73W','V93W','V98W'],
+  // The maker's recycling list confirms these historic codes; exact grades
+  // are not registered. https://www.mitsubishi-motors.com/jp/sustainability/environment/recyclelow/customer_list_05.html
+  // Route to the existing generation only.
+  codeAliasGenerations: { V24W: 1, V46W: 1, V73W: 2, V93W: 3 },
   designRole:'本格4WDとして続いた歴史と、2026年の国内復活予定を分けて確認。', designIdentity:['Rugged','Authentic 4WD','Seven seats'], designAvoid:['Pajero Mini','Pajero iO','Pajero Sport'],
   representativeGrade:'2026年 SUPER EXCEED（発売予定）', representativeColor:'Moonstone Brown Metallic', heroScrim:'11, 9, 7',
   references:{checkedAt:'2026年12月2日',items:[

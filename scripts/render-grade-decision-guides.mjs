@@ -4,6 +4,7 @@ import { phase113HondaGuideSupplements } from '../src/data/phase113-honda-guide-
 import { phase118HondaGuideSupplements } from '../src/data/phase118-honda-guide-supplements.js'
 import { phase119HondaGuideSupplements } from '../src/data/phase119-honda-guide-supplements.js'
 import { phase120SubaruGuideSupplements } from '../src/data/phase120-subaru-guide-supplements.js'
+import { phase122MazdaGuideSupplements } from '../src/data/phase122-mazda-guide-supplements.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { gradeVehicleChecks } from '../src/data/grade-vehicle-checks.js'
 import { phase12PurchaseScenarios } from '../src/data/phase12-purchase-scenarios.js'
@@ -56,7 +57,7 @@ for (const item of gradeDecisionGuides) {
     const family = continuation.match(/<section data-family-followup="[^"]+">[\s\S]*?<\/section>/)?.[0]
     if (family) continuation = continuation.replace(family, '') + family
   }
-  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '')
+  const durableGuideEvidence = (phase118HondaGuideSupplements[item.slug] || '') + (phase119HondaGuideSupplements[item.slug] || '') + (phase120SubaruGuideSupplements[item.slug] || '') + (phase122MazdaGuideSupplements[item.slug] || '')
   const withGuideEvidence = durableGuideEvidence
     ? html.replace('<footer class="guide-footer">', `${durableGuideEvidence}<footer class="guide-footer">`)
     : html
