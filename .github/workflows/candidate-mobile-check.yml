@@ -38,6 +38,10 @@ jobs:
         env:
           MOBILE_QA_PATHS: /legacy-1997-rs-mt-vs-at-twin-turbo-used-budget.html,/legacy-1997-lx-ff-vs-4wd-winter-used-budget.html
         run: node scripts/mobile-visual-gate.mjs
+      - name: Check phase K Legacy purchase guides on three phone widths
+        env:
+          MOBILE_QA_PATHS: /legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget.html,/legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget.html
+        run: node scripts/mobile-visual-gate.mjs
       - uses: actions/upload-artifact@v5
         if: always()
         with:
