@@ -27,6 +27,7 @@ import { phase71VitzRsThreeDoorUsedGuide } from './phase71-vitz-rs-three-door-us
 import { phase72Vellfire24XZEightGuide } from './phase72-vellfire-24x-z-eight-guide.js'
 import { phase73Vellfire24XLiftSeatsGuide } from './phase73-vellfire-24x-lift-seats-guide.js'
 import { phase74VellfireVSeatsEquipmentGuide } from './phase74-vellfire-v-seats-equipment-guide.js'
+import { phase75VellfireXEngineFuelGuide } from './phase75-vellfire-x-engine-fuel-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -49,6 +50,8 @@ import { phase72Nbox2015NaSlideGuide } from './phase72-nbox-2015-na-slide-guide.
 import { phase72SerenaXvAeroGuide } from './phase72-serena-xv-aero-guide.js'
 import { phase73Nbox2011NavCustomGuide } from './phase73-nbox-2011-nav-custom-guide.js'
 import { phase73Elgrand2020SeatUrbanGuide } from './phase73-elgrand-2020-seat-urban-guide.js'
+import { phase74Nbox2011CustomTurboGuide } from './phase74-nbox-2011-custom-turbo-guide.js'
+import { phase74RooxRockCreekGarageGuide } from './phase74-roox-rock-creek-garage-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -77,6 +80,7 @@ export const gradeDecisionGuides = [
   phase72Vellfire24XZEightGuide,
   phase73Vellfire24XLiftSeatsGuide,
   phase74VellfireVSeatsEquipmentGuide,
+  phase75VellfireXEngineFuelGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -99,6 +103,8 @@ export const gradeDecisionGuides = [
   phase72SerenaXvAeroGuide,
   phase73Nbox2011NavCustomGuide,
   phase73Elgrand2020SeatUrbanGuide,
+  phase74Nbox2011CustomTurboGuide,
+  phase74RooxRockCreekGarageGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

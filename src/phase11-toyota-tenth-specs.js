@@ -44,6 +44,7 @@ export const phase11ToyotaTenthSpecs = {
       code: 'DBA-GGH20W', length: 4850, width: 1830, height: 1890,
       wheelbase: 2950, turningRadius: 5.7, seats: 7, weight: 1960,
       drive: 'FF', powertrain: '2GR-FE 3.5L ガソリン・6AT',
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.5 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/200805/10047809/',
     },
     {
