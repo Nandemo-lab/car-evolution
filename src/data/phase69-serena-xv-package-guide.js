@@ -17,8 +17,8 @@ export const phase69SerenaXvPackageGuide = {
   decision: '必要な乗車定員8人か7人、雪道での駆動方式を先に決め、同じ動力・駆動のXとXVを比較します。ガソリンの公表燃費は同値でも装備と重量、価格は異なります。e-POWERの公表差は2WDで1.3km/L、e-4ORCEで0.8km/Lなので、実走費は走行距離と燃料単価を置き、追加装備・用品、整備と保証を含む支払総額で判断してください。',
   checkSteps: ['2026年改良後の年次、型式、定員、X/XVと動力・駆動を公式表に照合する。', '家族で後席を試し、車庫の幅・高さ・重量を用品込みの現車と規約で確認する。', '同じ駆動のX/XVで燃料仮定、用品、整備と保証を含む総額を比較する。'],
   sources: [
-    ['日産：2026年3月版セレナ主要諸元表・ガソリン/e-POWER/e-4ORCE', 'https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/2603/pdf/serena_2603_specsheet.pdf#page=3'],
     ['日産：2025年12月セレナマイナーチェンジ発表', 'https://global.nissannews.com/ja-JP/releases/251218-01-j'],
+    ['日産：2026年3月版セレナ主要諸元表・ガソリン/e-POWER/e-4ORCE', 'https://www3.nissan.co.jp/content/dam/Nissan/jp/vehicles/serena/2603/pdf/serena_2603_specsheet.pdf#page=3'],
   ],
   related: '/serena-c28-x-vs-highwaystar.html', actionHref: '/choose-two-vehicles.html?left=serena%3A5', actionLabel: 'C28の公式仕様を比較する',
 }
