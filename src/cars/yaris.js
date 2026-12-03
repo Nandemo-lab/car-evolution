@@ -8,6 +8,7 @@ const generations = [
 export default {
   eyebrow: 'CARVISTA', vehicleName: 'YARIS / VITZ', brand: 'トヨタ', maker: 'Toyota', order: 20,
   aliases: ['ヤリス', 'やりす', 'YARIS', 'ヴィッツ', 'ビッツ', 'VITZ', 'SCP10', 'KSP90', 'KSP130', 'KSP210', 'MXPA10', 'MXPH10'],
+  searchName: 'YARIS', variantAliasEvidence: { 'ヴィッツ': ['10系', '90系', '130系'], 'ビッツ': ['10系', '90系', '130系'], VITZ: ['10系', '90系', '130系'] },
   designRole: '国内名ヴィッツからヤリスへ続くToyotaコンパクト。', designIdentity: ['Compact hatch', 'Vitz to Yaris', 'Four generations'], designAvoid: ['Yaris Cross', 'GR Yaris', 'Overseas sedan'],
   representativeGrade: '2020年発売 HYBRID G・2WD', representativeColor: 'Coral Crystal Shine', heroScrim: '10, 11, 13', referenceLengthMm: 3940,
   references: { checkedAt: '2026年10月30日', items: [
