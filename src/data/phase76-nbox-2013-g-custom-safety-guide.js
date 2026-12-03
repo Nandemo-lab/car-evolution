@@ -1,0 +1,25 @@
+export const phase76Nbox2013GCustomSafetyGuide = {
+  slug: 'nbox-jf1-2013-g-vs-custom-g-safety-options', car: 'n-box',
+  title: '2013年N-BOX GとCustom G｜安全装備と購入総額の確認',
+  intro: '2013年12月改良の自然吸気G同士をFF／4WDで比べます。Custom G・AやG・ターボA、2015年の後席スライド装着車は仕様と安全装備条件が別です。',
+  answer: 'Honda公式諸元では通常GがFF950kg／4WD990kg、Custom GがFF960kg／4WD1010kgです。同じ駆動なら全長3395mm・全幅1475mm、全高FF1780／4WD1800mmとJC08 FF25.2／4WD23.2km/Lは同じ。安全装備の「あんしんパッケージ」はベースGでもCustom Gでも装着を実車・注文履歴で確かめます。Custom G・Aの標準設定をGへ広げません。',
+  imageOmittedReason: '2013年改良型の通常GとCustom Gを同年・同装備で照合できる制作画像がないため掲載しません。外観写真だけで安全装備を決めないでください。',
+  facts: [
+    ['対象', '2013年12月改良、2015年1月終了の自然吸気G。FF DBA-JF1／4WD DBA-JF2。ターボやCustom G・Aと混ぜない'],
+    ['通常G', 'FF 950kg・JC08 25.2km/L、4WD 990kg・23.2km/L。回転半径FF4.5／4WD4.7m'],
+    ['Custom G', 'FF 960kg・JC08 25.2km/L、4WD 1010kg・23.2km/L。外形・回転半径は同駆動の通常Gと同じ'],
+    ['安全装備条件', '2013年改良時の「あんしんパッケージ」はベース車全グレードにメーカーオプション設定。Custom G・A／同2トーンには標準設定。Custom GもG・Aとは別名で、装着断定しない'],
+    ['発売時本体', '通常G FF123万9900円／4WD135万9900円、Custom G FF145万9900円／4WD157万9900円。同駆動の本体差22万円。安全オプション、色、諸費用と中古差額は別'],
+  ],
+  inspection: '車台番号と車検証で年式・JF1/JF2・正式グレードを固定し、メーカーオプションの注文履歴と車内の安全装備表示・実物を照合します。「Custom」外装やA風のエンブレム、販売店の曖昧な「安全装備付き」表記だけであんしんパッケージを断定しません。衝突歴と修理履歴、カメラやセンサーの作動確認は販売店へ依頼し、現車の説明書と一致させてください。',
+  fieldCheck: '駐車場で実際の切り返しと用品を含む全高を測り、1800mm制限では4WD公表値に余裕がない点を確認します。子どもを乗せるときはチャイルドシートとシートベルトの取り回し、両側ドアの開閉と荷室使用を実車で確認。安全機能は安全な場所で販売店の説明に沿って表示・設定と警告灯を確認します。',
+  decision: '同じ駆動・年次のGとCustom Gは外寸・JC08の公表差がなく、Customの意匠や装備に当時22万円の本体差を払う意味があるかを候補車の現在価格で決めます。安全機能が必要なら装着が確認できたG/Custom Gまたは標準設定のCustom G・Aを別候補として見積もり、装備・整備・保証と総支払を並べてください。',
+  checkSteps: ['2013年12月のG／Custom G、FF／4WDを固定する。', 'あんしんパッケージ装着と車体修理・警告灯を履歴と現車で照合する。', '同駆動の総支払・保証・車庫条件を比較する。'],
+  sources: [
+    ['Honda 2013年12月改良・あんしんパッケージとG価格', 'https://global.honda/jp/news/2013/4131225-n-box.html'],
+    ['Honda 2015年1月終了型G・Custom G主要諸元', 'https://www.honda.co.jp/auto-archive/nbox/2015/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1'],
+  ],
+  related: '/nbox-jf1-2013-turbo-l-vs-custom-turbo-a-parking.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A0&leftGrade=honda-201312-nbox-g-ff-phase76&right=n-box%3A0&rightGrade=honda-201312-custom-g-ff-phase76',
+  actionLabel: '2013年の通常GとCustom Gを比較する',
+}
