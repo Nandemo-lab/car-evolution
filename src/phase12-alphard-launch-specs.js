@@ -17,6 +17,7 @@ export const phase12AlphardLaunchSpecs = {
       weight: 1840,
       drive: "FF",
       powertrain: "1MZ-FE 3.0L ガソリン",
+      fuelEconomy: { cycle: '10・15', kmPerL: 8.9 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011159/",
     },
     {
@@ -77,6 +78,7 @@ export const phase12AlphardLaunchSpecs = {
       weight: 1770,
       drive: "FF",
       powertrain: "2AZ-FE 2.4L ガソリン",
+      fuelEconomy: { cycle: '10・15', kmPerL: 9.7 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011182/",
     },
     {
@@ -92,6 +94,7 @@ export const phase12AlphardLaunchSpecs = {
       weight: 1940,
       drive: "4WD",
       powertrain: "1MZ-FE 3.0L ガソリン",
+      fuelEconomy: { cycle: '10・15', kmPerL: 8.6 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_G/200205/1011189/",
     },
     {
