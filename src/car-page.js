@@ -5,7 +5,7 @@ import { discoveryCardVisualHtml, getDiscoveryImage, getSlugFromPath, relatedCar
 import { trackEvent } from './analytics.js'
 import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { vehicleDecisionHtml } from './affiliate.js'
-import { referralClickDetails } from './referral-events.js'
+import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
 import { availableComparisonSpecs } from './compare-selection.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
@@ -189,6 +189,12 @@ function renderVehicleDecision(config) {
   section.querySelectorAll('[data-referral]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const click = referralClickDetails(link, event.target, window.location.pathname)
+      if (click) trackEvent(click.name, { ...click.parameters, vehicle: config.vehicleName })
+    })
+  })
+  section.querySelectorAll('[data-commerce-step]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const click = commerceJourneyClickDetails(link, window.location.pathname)
       if (click) trackEvent(click.name, { ...click.parameters, vehicle: config.vehicleName })
     })
   })

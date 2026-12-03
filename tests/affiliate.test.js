@@ -12,7 +12,7 @@ test('one publication switch suppresses all six approved placements without chan
   }
   assert.equal(affiliateDestinations.valuation.creativeHtml, creative)
 })
-import { referralClickDetails } from '../src/referral-events.js'
+import { commerceJourneyClickDetails, referralClickDetails } from '../src/referral-events.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {
   assert.equal(vehicleDecisionHtml(), '')
@@ -30,13 +30,14 @@ test('only configured HTTPS partners render a labeled sponsored link', () => {
   assert.match(html, /https:\/\/example\.test\/search\?q=1&amp;sort=2/)
   assert.match(html, /rel="sponsored noopener noreferrer"/)
   assert.match(html, /data-placement="purchase-decision" data-slot="guide-decision"/)
+  assert.match(html, /data-offer="used-car-stock-inquiry"/)
   assert.equal((html.match(/href=/g) ?? []).length, 1)
-  const anchor = { href: 'https://example.test/search?q=1&sort=2', dataset: { referral: 'usedCarSearch', partner: 'approved-partner',
+  const anchor = { href: 'https://example.test/search?q=1&sort=2', dataset: { referral: 'usedCarSearch', offer: 'used-car-stock-inquiry', partner: 'approved-partner',
     placement: 'purchase-decision', slot: 'guide-decision' } }
   anchor.closest = () => anchor
   anchor.contains = item => item === anchor
   assert.deepEqual(referralClickDetails(anchor, anchor, '/noah-80-used-check.html'), {
-    name: 'click_used_car_search', parameters: { partner: 'approved-partner', page_path: '/noah-80-used-check.html',
+    name: 'click_used_car_search', parameters: { offer: 'used-car-stock-inquiry', partner: 'approved-partner', page_path: '/noah-80-used-check.html',
       placement: 'purchase-decision', placement_slot: 'guide-decision' },
   })
 })
@@ -58,6 +59,7 @@ test('an approved A8 creative is shown once only on a purchase-intent page, with
     const html = vehicleDecisionHtml({ usedCarSearch: candidate }, { pagePath })
     assert.equal((html.match(/px\.a8\.net/g) || []).length, 1)
     assert.match(html, /data-referral="usedCarSearch"/)
+    assert.match(html, /data-offer="used-car-stock-inquiry"/)
     assert.match(html, /data-partner="a8_idom_stock_inquiry_04_0916"/)
     assert.match(html, /data-placement="purchase-decision"/)
     assert.match(html, /data-slot="guide-decision"/)
@@ -76,6 +78,7 @@ test('A8 creatives stay byte-for-byte intact and cannot use synthetic text links
   const html = vehicleDecisionHtml({ valuation: enabled }, { pagePath: '/cars/noah.html' })
   assert.ok(html.includes(creative))
   assert.match(html, /data-referral="valuation"/)
+  assert.match(html, /data-offer="vehicle-valuation"/)
   assert.match(html, /data-placement="replacement-decision"/)
   assert.match(html, /data-slot="car-before-back-home"/)
   assert.equal(vehicleDecisionHtml({ valuation: { ...enabled, creativeHtml: undefined, url: 'https://px.a8.net/' } }, { pagePath: '/cars/noah.html' }), '')
@@ -125,10 +128,10 @@ test('A8 creative must keep its supplied link and impression pixel together', ()
 test('referral event only measures a clicked ad anchor and keeps approved dimensions', () => {
   const anchor = { href: 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', closest: () => anchor }
   const pixel = { src: 'https://www19.a8.net/0.gif?a8mat=4BGVY4+36WOJ6+32YG+HYFLU' }
-  const wrapper = { dataset: { referral: 'valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision', slot: 'car-before-back-home' },
+  const wrapper = { dataset: { referral: 'valuation', offer: 'vehicle-valuation', partner: 'a8_s00000014380003', placement: 'replacement-decision', slot: 'car-before-back-home' },
     contains: item => item === anchor, querySelector: () => pixel }
   assert.deepEqual(referralClickDetails(wrapper, anchor, '/cars/noah.html'), {
-    name: 'click_vehicle_valuation', parameters: { partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision', placement_slot: 'car-before-back-home' },
+    name: 'click_vehicle_valuation', parameters: { offer: 'vehicle-valuation', partner: 'a8_s00000014380003', page_path: '/cars/noah.html', placement: 'replacement-decision', placement_slot: 'car-before-back-home' },
   })
   assert.equal(referralClickDetails(wrapper, { closest: () => null }, '/cars/noah.html'), null)
   assert.equal(referralClickDetails(wrapper, { closest: () => ({}) }, '/cars/noah.html'), null)
@@ -138,6 +141,27 @@ test('referral event only measures a clicked ad anchor and keeps approved dimens
   assert.equal(referralClickDetails({ ...wrapper, contains: () => true }, unrelated, '/cars/noah.html'), null)
   assert.equal(referralClickDetails({ ...wrapper, querySelector: () => ({ src: 'https://www19.a8.net/0.gif?a8mat=OTHER' }) }, anchor, '/cars/noah.html'), null)
   assert.equal(referralClickDetails({ ...wrapper, dataset: { ...wrapper.dataset, slot: 'invented' } }, anchor, '/cars/noah.html'), null)
-  const stock = { ...wrapper, dataset: { referral: 'usedCarSearch', partner: 'a8_idom_stock_inquiry_04_0916', placement: 'purchase-decision' } }
+  const stock = { ...wrapper, dataset: { referral: 'usedCarSearch', offer: 'used-car-stock-inquiry', partner: 'a8_idom_stock_inquiry_04_0916', placement: 'purchase-decision' } }
   assert.equal(referralClickDetails({ ...stock, contains: () => true }, unrelated, '/voxy-80-used-check.html'), null)
+})
+
+test('pre-ad cost-tool journey records only fixed internal routes and no user input', () => {
+  const html = vehicleDecisionHtml(undefined, { pagePath: '/cars/noah.html' })
+  assert.match(html, /data-commerce-step="valuation-precheck"/)
+  assert.match(html, /data-slot="car-before-back-home"/)
+  const link = {
+    dataset: { commerceStep: 'valuation-precheck', placement: 'replacement-decision', slot: 'car-before-back-home' },
+    getAttribute: name => name === 'href' ? '/trade-in-vs-separate-sale.html' : null,
+  }
+  assert.deepEqual(commerceJourneyClickDetails(link, '/cars/noah.html'), {
+    name: 'open_valuation_precheck',
+    parameters: {
+      page_path: '/cars/noah.html',
+      placement: 'replacement-decision',
+      placement_slot: 'car-before-back-home',
+      destination: '/trade-in-vs-separate-sale.html',
+    },
+  })
+  assert.equal(commerceJourneyClickDetails({ ...link, getAttribute: () => '/trade-in-vs-separate-sale.html?email=x' }, '/cars/noah.html'), null)
+  assert.equal(commerceJourneyClickDetails(link, '/cars/noah.html?query=x'), null)
 })

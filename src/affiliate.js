@@ -134,18 +134,19 @@ function approvedLink(destination, linkText, key, pagePath) {
       !/^[a-z0-9_-]{1,40}$/.test(destination.partner ?? '')) return ''
   const placement = key === 'usedCarSearch' ? 'purchase-decision' : pagePath ? 'replacement-decision' : 'guide'
   const slot = key === 'usedCarSearch' ? 'guide-decision' : pagePath?.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'
+  const offer = key === 'usedCarSearch' ? 'used-car-stock-inquiry' : 'vehicle-valuation'
   // A8 requires its supplied creative code, including the 1px impression tag,
   // to remain unmodified. Attach analytics to the surrounding container only.
   if (destination.partner.startsWith('a8_')) {
     const creative = destination.creativeHtml
     if (!isAuthenticA8Creative(creative)) return ''
-    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${creative}</div>`
+    return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-referral="${key}" data-offer="${offer}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${creative}</div>`
   }
   let url
   try { url = new URL(destination.url) } catch { return '' }
   if (url.protocol !== 'https:' || url.username || url.password) return ''
   const href = url.href.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
-  return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><a href="${href}" target="_blank" rel="sponsored noopener noreferrer" data-referral="${key}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${linkText} ↗</a>`
+  return `<p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><a href="${href}" target="_blank" rel="sponsored noopener noreferrer" data-referral="${key}" data-offer="${offer}" data-partner="${destination.partner}" data-placement="${placement}" data-slot="${slot}">${linkText} ↗</a>`
 }
 
 export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath, publicationEnabled = affiliatePublication.enabled } = {}) {
@@ -157,7 +158,7 @@ export function vehicleDecisionHtml(destinations = affiliateDestinations, { page
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
     const worksheet = key === 'valuation' && comparisonWorksheet[pagePath]
-      ? `<p><a href="${comparisonWorksheet[pagePath].href}">${comparisonWorksheet[pagePath].label}</a></p>` : ''
+      ? `<p><a href="${comparisonWorksheet[pagePath].href}" data-commerce-step="valuation-precheck" data-placement="replacement-decision" data-slot="${pagePath.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'}">${comparisonWorksheet[pagePath].label}</a></p>` : ''
     const contextualAdvice = key === 'valuation' ? replacementAdvice[pagePath] ?? advice : purchaseAdvice[pagePath] ?? advice
     return link ? `<details open data-vehicle-intent="${key}"><summary>${title}</summary><p>${contextualAdvice}</p>${worksheet}${link}</details>` : ''
   }).join('')
