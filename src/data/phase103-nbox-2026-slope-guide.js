@@ -22,5 +22,6 @@ export const phase103Nbox2026SlopeGuide = {
     ['Honda 2026年取扱説明書・車いす固定装置の点検周期', 'https://www.honda.co.jp/ownersmanual/webom/jpn/n-box/2026/details/136238090-63959.html'],
   ],
   related: '/nbox-jf3-2019-custom-slope-l-vs-standard-l-equipment.html',
+  nextGuide: { href: '/nbox-jf5-2026-slope-four-vs-three-wheelchair-family-seat-plan.html', label: '通常4人と車いす乗車時3人の配置を確認する', reason: '通常とCUSTOMで装備を選んでも、Honda福祉諸元の定員は両タイプとも通常時4名／車いす乗車時3名です。家族の誰が乗るか、後席格納と荷物を本人の車いすで試します。' },
   actionHref: '/used-car-condition-checklist.html', actionLabel: 'スロープ車の固定具と装備を点検する',
 }
