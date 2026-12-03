@@ -1,13 +1,34 @@
 const valid = (value, minimum, maximum) => Number.isFinite(Number(value)) && Number(value) >= minimum && Number(value) <= maximum
 const supplied = value => value != null && String(value).trim() !== ''
 
+// An engine code, displacement or transmission alone does not establish the
+// fuel that should be priced. Require an explicit fuel or hybrid designation.
+export const hasConfirmedPricedFuel = powertrain =>
+  /ガソリン|レギュラー|ハイオク|無鉛プレミアム|ハイブリッド|HYBRID|e:HEV|e-POWER|e-BOXER/i.test(powertrain || '')
+
+// A premium-fuel grade cannot share one visitor-entered price per litre with
+// a grade that does not carry that same confirmed requirement.
+export function mixedPremiumFuel(specs) {
+  const premium = specs.map(spec => /無鉛プレミアム|ハイオク/i.test(spec?.powertrain || ''))
+  return premium.some(Boolean) && premium.some(value => !value)
+}
+
 // The pairwise fuel calculator and the shortlist cost planner must agree on
 // the same usable official fuel figures. Historic 10・15 figures can still be
 // shown as catalog facts, but are not converted into a purchase cost here.
 export function fuelCostEligibility(specs) {
   if (!Array.isArray(specs) || specs.length < 2) return '対象仕様を2台以上選んでください。'
-  if (specs.some(spec => /プラグイン|PHEV|PHV|ディーゼル|電気自動車|BEV/i.test(spec?.powertrain || ''))) {
+  if (specs.some(spec => /プラグイン|plug[\s-]*in|PHEV|PHV|ディーゼル|軽油|電気自動車|BEV/i.test(spec?.powertrain || ''))) {
     return 'プラグイン車・ディーゼル車・電気自動車は、この共通燃料単価による試算の対象外です。'
+  }
+  if (specs.some(spec => typeof spec?.powertrain !== 'string' || !spec.powertrain.trim())) {
+    return '対象仕様の動力方式が確認できません。燃料種を推測して共通の燃料単価を使いません。'
+  }
+  if (specs.some(spec => !hasConfirmedPricedFuel(spec.powertrain))) {
+    return '対象仕様の燃料種が明示されていません。エンジン型式や排気量から推測して共通の燃料単価を使いません。'
+  }
+  if (mixedPremiumFuel(specs)) {
+    return 'プレミアムガソリン指定と他の燃料指定が混在します。共通の燃料単価では費用を比較できません。'
   }
   if (specs.some(spec => !['WLTC', 'JC08'].includes(spec?.fuelEconomy?.cycle) ||
       !Number.isFinite(spec?.fuelEconomy?.kmPerL) || spec.fuelEconomy.kmPerL < 1 || spec.fuelEconomy.kmPerL > 100)) {
@@ -28,7 +49,7 @@ export function annualFuelComparison({ distanceKm, yenPerLitre, leftEconomy, rig
   }
   const annualYen = economy => Math.round(Number(distanceKm) / economy.kmPerL * Number(yenPerLitre))
   const left = annualYen(leftEconomy), right = annualYen(rightEconomy)
-  let recoveryYears = null
+  let recoveryYears = null, recoverySide = null
   const hasPrices = supplied(leftPriceYen) && supplied(rightPriceYen)
   if (supplied(leftPriceYen) !== supplied(rightPriceYen)) throw new RangeError('購入総額は左右両方を入力してください')
   if (hasPrices) {
@@ -36,9 +57,10 @@ export function annualFuelComparison({ distanceKm, yenPerLitre, leftEconomy, rig
         !Number.isInteger(Number(leftPriceYen)) || !Number.isInteger(Number(rightPriceYen))) throw new RangeError('購入総額を確認してください')
     const premium = Number(leftPriceYen) - Number(rightPriceYen)
     const saving = right - left
-    if (premium > 0 && saving > 0) recoveryYears = premium / saving
-    else if (premium < 0 && saving < 0) recoveryYears = -premium / -saving
+    if (premium > 0 && saving > 0) { recoveryYears = premium / saving; recoverySide = 'left' }
+    else if (premium < 0 && saving < 0) { recoveryYears = -premium / -saving; recoverySide = 'right' }
   }
   return { cycle: leftEconomy.cycle, leftAnnualYen: left, rightAnnualYen: right,
-    differenceYen: Math.abs(left - right), lowerFuelSide: left === right ? null : left < right ? 'left' : 'right', recoveryYears }
+    differenceYen: Math.abs(left - right), lowerFuelSide: left === right ? null : left < right ? 'left' : 'right',
+    recoveryYears, recoverySide }
 }
