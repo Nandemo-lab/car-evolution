@@ -22,5 +22,6 @@ export const phase106Stepwgn2025WheelchairPositionsGuide = {
     ['Honda車いす仕様の装備・オットマン非装着と耐荷重', 'https://www.honda.co.jp/welfare/stepwgn/wheelchair/price.html'],
   ],
   related: '/stepwgn-rp6-spada-vs-premium-line.html',
+  nextGuide: { href: '/stepwgn-2025-spada-slope-vs-side-lift-transfer-parking.html', label: '2列目リフトとの乗降と駐車条件を比較する', reason: '車いすのまま乗る必要がない場合は、左側のリフトシートへ移乗できるか、座席の回転と車いす収納、左側の駐車余白を本人と試します。' },
   actionHref: '/used-car-condition-checklist.html', actionLabel: '車いすと固定具の配置を点検する',
 }
