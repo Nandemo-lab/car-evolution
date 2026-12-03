@@ -18,9 +18,9 @@ test('phase134 registers 25 new official Legacy 2006 grade rows', () => {
   }
 })
 
-test('phase134 rows appear once without replacing the earlier 25 Legacy rows', () => {
+test('phase134 rows remain once when later verified Legacy rows are appended', () => {
   const all = availableComparisonSpecs('legacy', 3)
-  assert.equal(all.length, 50)
+  assert.ok(all.length >= 50)
   for (const expected of rows) assert.equal(all.filter(row => row.id === expected.id).length, 1)
 })
 
