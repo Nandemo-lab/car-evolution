@@ -75,6 +75,7 @@ import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
 import { phase66ToyotaVoxyGsSpecs } from './phase66-toyota-voxy-gs-specs.js'
+import { phase67ToyotaRav4jSpecs } from './phase67-toyota-rav4j-1994-1995-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -553,6 +554,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
     ...(phase66ToyotaVoxyGsSpecs[key] ?? []),
+    ...(phase67ToyotaRav4jSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
