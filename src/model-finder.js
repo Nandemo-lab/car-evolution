@@ -102,7 +102,7 @@ const intentWords = new Map([
   ['駐車', /駐車|parking|サイズ|size/i], ['安全装備', /安全|装備|safety/i],
 ].map(([word, pattern]) => [normalizeModelQuery(word), pattern]))
 
-function queryTerms(query) {
+export function modelQueryTerms(query) {
   return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery)
     .flatMap(term => {
       // 車名と「年式」を続けた入力だけ分ける。型式の数字や
@@ -111,7 +111,10 @@ function queryTerms(query) {
       const joined = /^(.+?)((?:西暦)?(?:19|20)\d{2}(?:年式|年)|(?:昭和|平成|令和)(?:元|\d{1,2})(?:年式|年))(.*)$/.exec(term)
       const code = joined?.[3] || ''
       return joined && modelYearFromTerm(joined[2]) !== null &&
-        (!code || (/^[a-z0-9]+$/.test(code) && /[a-z]/.test(code) && (code.length >= 3 || /\d/.test(code))))
+        // A model identity and a valid year already remain separate terms.
+        // Preserve short catalog trims such as Z and S-Z as exact grade words;
+        // downstream matching still refuses an unknown trim or a trim alone.
+        (!code || /^[a-z][a-z0-9]*$/.test(code))
         ? [joined[1], joined[2], code].filter(Boolean) : [term]
     }).filter(Boolean)
 }
@@ -217,14 +220,14 @@ export function findNamedVehiclePair(cars, query) {
 }
 
 export function findModels(cars, query) {
-  const terms = queryTerms(query).filter(term => !intentWords.has(term))
+  const terms = modelQueryTerms(query).filter(term => !intentWords.has(term))
   if (!terms.length || terms.every(isModelYear)) return []
   return cars.flatMap(car => {
     // 掲載表示名の旧・新名称併記はこの車種の名前1つとして扱う。
     // 旧名単独は従来どおり世代を限定する。
     const displayed = String(car.vehicleName || '')
     const carTerms = displayed.includes(' / ') && String(query).includes(displayed)
-      ? queryTerms(String(query).replace(displayed, car.searchName || displayed.split(' / ')[0]))
+      ? modelQueryTerms(String(query).replace(displayed, car.searchName || displayed.split(' / ')[0]))
         .filter(term => !intentWords.has(term))
       : terms
     return car.generations.filter((g, index) => {
@@ -263,7 +266,7 @@ export function findModels(cars, query) {
 // not identify a purchase candidate.
 export function exactGradeFromModelQuery(car, index, query) {
   const specs = availableComparisonSpecs(car.slug, index).filter(spec => spec.source && spec.grade && spec.code)
-  const terms = queryTerms(query)
+  const terms = modelQueryTerms(query)
   const years = terms.map(modelYearFromTerm).filter(year => year !== null)
   const codeTerms = terms.filter(term => /[a-z]/.test(term) && specs.some(spec =>
     [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)))
@@ -302,7 +305,7 @@ export function findModelDestinations(cars, query, limit = 8) {
     // choices rather than treating an older or mixed query as a 90-series car.
     return [generic].slice(0, limit)
   }
-  const terms = queryTerms(query)
+  const terms = modelQueryTerms(query)
   const sameCarComparison = sameCarGenerationComparison(cars, comparisonTerms(query))
   if (sameCarComparison) return [sameCarComparison]
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
