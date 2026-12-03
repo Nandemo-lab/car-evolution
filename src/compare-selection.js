@@ -96,6 +96,7 @@ import { phase85NissanSerenaC272020GradeSpecs } from './phase85-nissan-serena-c2
 import { phase86NissanSerenaC272019FaceliftSpecs } from './phase86-nissan-serena-c27-2019-facelift-specs.js'
 import { phase87NissanSerenaC272019RemainingSpecs } from './phase87-nissan-serena-c27-2019-remaining-specs.js'
 import { phase88NissanSerenaC272020FinalSpecs } from './phase88-nissan-serena-c27-2020-final-specs.js'
+import { phase89NissanSerenaC272021StandardSpecs } from './phase89-nissan-serena-c27-2021-standard-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -125,6 +126,7 @@ import { phase85ToyotaAlphard2005AxLLiftSpecs } from './phase85-toyota-alphard-2
 import { phase86ToyotaAlphard2005MxLEightSpecs } from './phase86-toyota-alphard-2005-mx-l-eight-specs.js'
 import { phase88ToyotaAlphard2008XGFfEightSpecs } from './phase88-toyota-alphard-2008-240x-g-ff-eight-specs.js'
 import { phase89ToyotaAlphard2008XFourGSevenSpecs } from './phase89-toyota-alphard-2008-x-four-g-seven-specs.js'
+import { phase90ToyotaAlphard2008GSevenSEightFourSpecs } from './phase90-toyota-alphard-2008-g-seven-s-eight-four-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -151,6 +153,7 @@ import { phase85HondaNbox2019ExSeatPowerSpecs } from './phase85-honda-nbox-2019-
 import { phase86HondaNbox2019CustomSeatSpecs } from './phase86-honda-nbox-2019-custom-seat-specs.js'
 import { phase87HondaNbox2020BenchLSpecs } from './phase87-honda-nbox-2020-bench-l-specs.js'
 import { phase88HondaNbox2020CustomLSpecs } from './phase88-honda-nbox-2020-custom-l-specs.js'
+import { phase89HondaNbox2020ExSeatSpecs } from './phase89-honda-nbox-2020-ex-seat-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -646,6 +649,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase86NissanSerenaC272019FaceliftSpecs[key] ?? []),
     ...(phase87NissanSerenaC272019RemainingSpecs[key] ?? []),
     ...(phase88NissanSerenaC272020FinalSpecs[key] ?? []),
+    ...(phase89NissanSerenaC272021StandardSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -675,6 +679,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase86ToyotaAlphard2005MxLEightSpecs[key] ?? []),
     ...(phase88ToyotaAlphard2008XGFfEightSpecs[key] ?? []),
     ...(phase89ToyotaAlphard2008XFourGSevenSpecs[key] ?? []),
+    ...(phase90ToyotaAlphard2008GSevenSEightFourSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
@@ -701,6 +706,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase86HondaNbox2019CustomSeatSpecs[key] ?? []),
     ...(phase87HondaNbox2020BenchLSpecs[key] ?? []),
     ...(phase88HondaNbox2020CustomLSpecs[key] ?? []),
+    ...(phase89HondaNbox2020ExSeatSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),

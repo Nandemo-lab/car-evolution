@@ -33,6 +33,7 @@ export const phase11ToyotaSixthSpecs = {
     code: 'DBA-ANH25W', length: 4850, width: 1830, height: 1905,
     wheelbase: 2950, turningRadius: 5.7, seats: 8, weight: 1950,
     drive: '4WD', powertrain: '2AZ-FE 2.4L ガソリン・CVT',
+    fuelEconomy: { cycle: '10・15', kmPerL: 11.4 },
     source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/200808/10047793/',
   }],
   'alphard:2': [{

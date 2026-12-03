@@ -1836,6 +1836,28 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const ex2020 = {
+        'honda-202012-nbox-ex-ff-phase89': ['FF', '6BA-JF3', 1790, 930, 21.2],
+        'honda-202012-nbox-ex-4wd-phase89': ['4WD', '6BA-JF4', 1815, 990, 19.8],
+      }
+      const ex2020Rows = candidates.filter(row => /^honda-202012-nbox-ex-(ff|4wd)-phase89$/.test(row.id))
+      if (ex2020Rows.length !== 2) errors.push('n-box:1: Honda 2020 EX super-slide FF/4WD pair incomplete')
+      for (const row of ex2020Rows) {
+        const [drive, code, height, weight, economy] = ex2020[row.id] ?? []
+        if (!drive || row.grade !== `2020年12月 N-BOX EX・${drive}・CVT・4人乗り（助手席スーパースライド、Honda SENSING標準）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== 'S07B 0.658L ガソリン・CVT' ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2020/4201224-n-box.html' ||
+            row.sourceTableColumn !== `N-BOX EX / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / super-slide / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: Honda 2020 EX official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
