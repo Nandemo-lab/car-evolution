@@ -32,6 +32,7 @@ import { phase76AlphardAxAsFourEightGuide } from './phase76-alphard-ax-as-four-e
 import { phase77AlphardAsMsFfEightFuelGuide } from './phase77-alphard-as-ms-ff-eight-fuel-guide.js'
 import { phase78AlphardMxFfFourEightParkingGuide } from './phase78-alphard-mx-ff-four-eight-parking-guide.js'
 import { phase79AlphardSideLiftFfEngineGuide } from './phase79-alphard-side-lift-ff-engine-guide.js'
+import { phase81Alphard2005MzGRoofSafetyGuide } from './phase81-alphard-2005-mz-g-roof-safety-guide.js'
 import { phase65HarrierHybridWeightGuide } from './phase65-harrier-hybrid-weight-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64ElgrandE52XgHighwayGuide } from './phase64-elgrand-e52-xg-highway-guide.js'
@@ -65,6 +66,8 @@ import { phase77SerenaC27UrbanChromeSeatsGuide } from './phase77-serena-c27-urba
 import { phase78Stepwgn2011HddSmartGuide } from './phase78-stepwgn-2011-hdd-smart-guide.js'
 import { phase79Stepwgn2007RgHddGuide } from './phase79-stepwgn-2007-rg-hdd-guide.js'
 import { phase79Elgrand250Premium2020Guide } from './phase79-elgrand-250-premium-2020-guide.js'
+import { phase80StepwgnSpada2007Guide } from './phase80-stepwgn-spada-2007-24szi-guide.js'
+import { phase80Elgrand350Premium2020Guide } from './phase80-elgrand-350-premium-2020-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -98,6 +101,7 @@ export const gradeDecisionGuides = [
   phase77AlphardAsMsFfEightFuelGuide,
   phase78AlphardMxFfFourEightParkingGuide,
   phase79AlphardSideLiftFfEngineGuide,
+  phase81Alphard2005MzGRoofSafetyGuide,
   phase65HarrierHybridWeightGuide,
   phase62RooxHighwaystarGuide,
   phase64ElgrandE52XgHighwayGuide,
@@ -131,6 +135,8 @@ export const gradeDecisionGuides = [
   phase78Stepwgn2011HddSmartGuide,
   phase79Stepwgn2007RgHddGuide,
   phase79Elgrand250Premium2020Guide,
+  phase80StepwgnSpada2007Guide,
+  phase80Elgrand350Premium2020Guide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
