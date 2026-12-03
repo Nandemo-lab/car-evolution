@@ -37,13 +37,21 @@ export const phase13SeatDriveFourth = [
   {
     slug: 'sienta-2003-x-ff-4wd-small-turn', car: 'sienta', generation: 0, image: '',
     title: '初代シエンタXのFFと4WD｜2003年の旋回・車高を選ぶ',
-    description: '2003年9月X・ガソリン・7人のFF/4WD。最小回転半径5.2/5.5m、全高1670/1680mm、燃費未確認を固定。',
+    description: '2003年9月X・ガソリン・7人のFF/4WD。最小回転半径5.2/5.5m、全高1670/1680mmと公式10・15モード燃費19.0/14.0km/Lを固定。',
     left: 'representative', right: '2003-gas-x-4wd',
     lead: '初代シエンタXの中古車を狭い道と冬季の送迎に使うなら、FFと4WDの同年グレードを固定します。2003年9月・ガソリン・7人の二仕様です。',
-    answer: 'トヨタ公式諸元はFFが4100×1695×1670mm・1210kg・最小回転半径5.2m、4WDが4100×1695×1680mm・1310kg・5.5m。双方7人ですが小回りが0.3m変わります。燃費の測定方式付き値は本登録資料で未確認として扱います。',
+    answer: 'トヨタ2003年9月の個別諸元はFFが4100×1695×1670mm・1210kg・最小回転半径5.2m、4WDが4100×1695×1680mm・1310kg・5.5m。双方7人ですが小回りが0.3m変わり、10・15モード燃費はFF19.0km/L、4WD14.0km/Lです。旧試験値を実燃費やWLTC値として使いません。',
     situation: '家の前の切り返しとスライドドアの開閉を現車で確かめ、雪道ならタイヤ・除雪・坂の頻度を別々に検討。3列目を起こしたときの荷物と全員の乗降を一度に試し、公表外寸から荷室容量を推定しません。',
-    check: '型式NCP81G/NCP85Gと駆動、正式X、定員を車検証で照合します。古い車両の下回り・スライドドア・タイヤ・整備保証を同じ見積項目にし、未確認燃費へ別年式の値を代入しないでください。',
+    check: '型式NCP81G/NCP85Gと駆動、正式X、定員を車検証で照合します。古い車両の下回り・スライドドア・タイヤ・整備保証を同じ見積項目にし、2003年の10・15値を別年式やWLTCへ転用しないでください。',
     related: '/sienta-gen1-vs-gen2.html', relatedLabel: '2代目へのサイズ差',
+    supplement: {
+      title: '同年Gへ選択を広げるとき',
+      body: 'トヨタ2003年9月のG個別諸元ではFFはUA-NCP81G・1220kg、4WDはUA-NCP85G・1320kgで、対応するXよりそれぞれ10kg重い仕様です。GもFFは全高1670mm・Super CVT・10・15モード19.0km/L、4WDは1680mm・Super ECT 4AT・同14.0km/L。型式と駆動だけでX/Gを断定せず、正式グレード・車検証・現車装備と現在の支払総額を照合してください。',
+      sources: [
+        ['トヨタ：2003年G FF個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012625/'],
+        ['トヨタ：2003年G 4WD個別諸元', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012626/'],
+      ],
+    },
   },
   {
     slug: 'spacia-mk32-2013-custom-gs-ff-4wd-height', car: 'spacia', generation: 0, image: '',
