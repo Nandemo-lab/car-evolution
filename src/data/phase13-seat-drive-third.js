@@ -2,6 +2,17 @@
 // No illustration is used until its grade and exterior have been checked.
 export const phase13SeatDriveThird = [
   {
+    slug: 'serena-c28-2026-x-ff-vs-4wd-parking-1900', car: 'serena', generation: 5, image: '',
+    title: '2026年セレナXの2WDと4WD｜全高1870/1895mmと車庫の上限',
+    description: '2026年改良後のガソリンX・8人乗りを2WDと4WDで固定。全高25mm、重量110kg、WLTC13.0/11.6を機械式駐車場と冬の移動で確認。',
+    left: 'nissan-202602-serena-c28-xv-gas-x-ff', right: 'nissan-202602-serena-c28-x-gas-awd-eight',
+    lead: '同じ2026年改良後のセレナX・ガソリン・8人乗りでも、2WDから4WDへ変えると車庫の高さと重量条件が変わります。XVパッケージやe-4ORCEの7人乗りを混ぜず、標準X同士で確かめます。',
+    answer: '日産の2026年3月版主要諸元でX・2WDは5BA-C28、全高1870mm、1670kg、WLTC13.0km/L。X・4WDは5BA-NC28、1895mm、1780kg、11.6km/L。いずれも4690×1695mm、8人、最小回転半径5.7mです。全高が25mm、車重が110kg変わり、同じXの写真や車幅だけでは車庫への適合を決められません。',
+    situation: '高さ1900mmの機械式駐車場という仮定なら、公表車高との差は2WD 30mm、4WD 5mmです。この差は適合の許可ではありません。管理者へ高さ、車幅、車両重量、タイヤとルーフ用品の基準を伝え、出入口の傾斜、ドアと後部ゲートを現車で確認します。雪道が必要なら四輪のタイヤと除雪状況を別に判断し、年間走行距離・燃料単価・購入総額を同じ期間で比べます。',
+    check: '車検証のC28/NC28、2026年改良後の正式X、ガソリン、8人定員と駆動を注文書で照合します。公表重量は積載時の設備条件ではないため、乗員・荷物の扱いを管理者に確認。4WDの名称から停止距離や冬の実燃費を推定せず、点検履歴と保証、必要な運転支援装備も対象個体で確かめてください。',
+    related: '/serena-c28-epower-x-2023-vs-2026-fuel-equipment.html', relatedLabel: 'e-POWER Xの年次差は別に確認',
+  },
+  {
     slug: 'serena-c28-epower-x-2023-vs-2026-fuel-equipment', car: 'serena', generation: 5, image: '',
     title: 'セレナC28 e-POWER Xの2023年と2026年｜同じ型式でも燃費と装備を照合',
     description: '2023年発売時と2026年改良後のe-POWER X・2WD・8人を比較。GC28、1790kgと車体寸法は共通、WLTC 20.6/20.3km/Lを年次別に確認。',
