@@ -2,6 +2,17 @@
 // No illustration is used until its grade and exterior have been checked.
 export const phase13SeatDriveThird = [
   {
+    slug: 'serena-c28-epower-x-2023-vs-2026-fuel-equipment', car: 'serena', generation: 5, image: '',
+    title: 'セレナC28 e-POWER Xの2023年と2026年｜同じ型式でも燃費と装備を照合',
+    description: '2023年発売時と2026年改良後のe-POWER X・2WD・8人を比較。GC28、1790kgと車体寸法は共通、WLTC 20.6/20.3km/Lを年次別に確認。',
+    left: 'nissan-202304-serena-epower-x-ff-eight', right: 'nissan-202602-serena-c28-epower-x-2wd',
+    lead: 'C28の中古e-POWER Xを探す際、2023年発売時と2026年改良後のXはともにGC28の8人乗りです。車検証の型式と世代が同じでも、諸元表と装備表の適用年次は別です。',
+    answer: '日産公式表で両年のX・2WDは6AA-GC28、4690×1695×1870mm、最小回転半径5.7m、1790kg、8人乗りです。2023年発売時のWLTCは20.6km/L、2026年3月版では20.3km/L。公表値0.3km/Lの変化を特定部品の効果、実燃費、購入後の節約額へ換算できません。',
+    situation: '同じ型式でも2026年改良後の装備・ナビの条件を2023年の中古車へ足さず、運転支援、後席用品、スライドドアを対象個体の年次資料と注文書で確かめます。2023年車と2026年車の支払総額、保証残、電池系統と整備記録を揃えて比べ、必要な8席と三列目使用時の荷物を現車で試してください。',
+    check: '初度登録、車台番号、正式e-POWER X、2WDと8人定員を販売書面に記録します。同じ幅1695mm、高さ1870mmでもルーフ用品やタイヤと機械式設備の条件を照合。年次差による燃費値の原因は資料から断定せず、同じ距離と燃料単価を仮定した試算だけに用いてください。',
+    related: '/serena-c28-2026-x-xv-package-weight-seat-fuel.html', relatedLabel: '2026年XとXVパッケージを分ける',
+  },
+  {
     slug: 'serena-c28-launch-xv-gas-vs-epower-eight', car: 'serena', generation: 5, image: '',
     title: 'セレナC28 XVのガソリンとe-POWER｜8人のまま費用と車重を比べる',
     description: '2022年12月ガソリンXVと2023年4月e-POWER XVのFF・8人。日産発表時の同じXV列で型式、車重、WLTCと購入判断を照合。',
