@@ -73,6 +73,7 @@ import { phase37NissanRoox2020Specs } from './phase37-nissan-roox-2020-specs.js'
 import { phase38NissanRoox2023Specs } from './phase38-nissan-roox-2023-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
+import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
 import { phase41MazdaCx5Specs } from './phase41-mazda-cx5-2023-specs.js'
 import { phase41SubaruForesterSpecs } from './phase41-subaru-forester-sj-specs.js'
 import { phase42ToyotaRav42004Specs } from './phase42-toyota-rav4-2004-specs.js'
@@ -549,6 +550,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase38NissanRoox2023Specs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
+    ...(phase64ToyotaNoahGsSpecs[key] ?? []),
     ...(phase41MazdaCx5Specs[key] ?? []),
     ...(phase41SubaruForesterSpecs[key] ?? []),
     ...(phase42ToyotaRav42004Specs[key] ?? []),
