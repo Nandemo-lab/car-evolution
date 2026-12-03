@@ -29,6 +29,7 @@ for (const item of gradeDecisionGuides) {
     + (previous.match(/<section><h2>(?:2009年BRと2010年EyeSight ver\.2を分ける|後席の使い方とPremium装備を分ける|旧SJの2017年2\.0i-L例外を確認する|旧SHのエアバッグ設定も確認する|B3とBAの駐車支援を分ける|旧SJのエアバッグとゲート条件|S:HEVのEX・非EX装備を確かめる|ZE2とZE4の安全支援を確認する)<\/h2>[\s\S]*?<\/section>/g)?.join('') || '')
     + (previous.match(/<section data-phase12-grade-link="[^"]+">[\s\S]*?<\/section>/g)?.join('') || '')
     + (previous.match(/<section data-phase13-alt-link="[^"]+">[\s\S]*?<\/section>/g)?.join('') || '')
+    + (previous.match(/<section data-phase13-sixth="[^"]+">[\s\S]*?<\/section>/g)?.join('') || '')
     + (previous.match(/<section data-2021-black-edition-grade>[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase20-grade-pair="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')
     + (previous.match(/<section data-phase21-grade-decision="[^"]+">[\s\S]*?<\/section>/)?.[0] || '')

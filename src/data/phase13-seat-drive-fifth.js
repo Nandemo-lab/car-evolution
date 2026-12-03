@@ -34,6 +34,17 @@ export const phase13SeatDriveFifth = [
     related: '/alphard-10-2002-mz-vs-ms-seven-parking-width.html', relatedLabel: '同年MZとMSの車幅差',
   },
   {
+    slug: 'serena-c28-luxion-2023-vs-2026-type-fuel', car: 'serena', generation: 5, image: '',
+    title: 'セレナC28 LUXIONの2023年と2026年｜GC28/GFC28型式と燃費',
+    description: '2023年発売時と2026年改良後のe-POWER LUXION・2WD・7人。外寸と1850kgは同じでもGC28/GFC28型式とWLTC18.4/18.1が異なる。',
+    left: 'nissan-202304-serena-epower-luxion-ff-seven', right: 'nissan-202602-serena-c28-epower-luxion-2wd',
+    lead: '同じC28のe-POWER LUXION・7人乗りを中古車と改良後で探すと、車名と外形だけでは年次を識別できません。2023年4月発売時の列と2026年3月版の列を分け、装備写真と公表値を実車の年次に合わせます。',
+    answer: '日産の個別諸元では両年とも4765×1715×1885mm、最小回転半径5.7m、1850kg、7人です。発売時LUXIONは6AA-GC28・WLTC18.4km/L、改良後のLUXIONは6AA-GFC28・18.1km/L。2023年のGFC28は別のe-POWER ハイウェイスターVに使われるため、型式と年次を外装名なしで読み替えません。',
+    situation: '親族8人が乗る日があればLUXIONは両年とも定員不足です。7人以下なら車庫の幅1715mm・高さ1885mmとドア、後部ゲートを対象個体で試し、改良後のフロント写真と装備表を発売時画像に当てはめないでください。購入価格、保証残、運転支援サービスの利用条件、消耗品を同じ保有期間で見積もります。',
+    check: '車検証のGC28/GFC28、初度登録と車台番号、正式e-POWER LUXION・2WD・7人を販売書面に対応させます。型式変更とWLTC0.3km/Lの差がどの部品に由来するかは表だけでは特定できません。公表試験値を実燃費や支払差としないで、電装系統・運転支援装備の状態を現車確認します。',
+    related: '/serena-c28-2022-vs-2025-face.html', relatedLabel: '同じLUXIONの前面改良を確認',
+  },
+  {
     slug: 'serena-c28-2023-epower-x-vs-luxion-eight-seven', car: 'serena', generation: 5, image: '',
     title: 'C28セレナe-POWER XとLUXION｜8人か7人かを先に決める',
     description: '2023年4月e-POWER・FFのX 8人とLUXION 7人。車幅1695/1715mm、全高1870/1885mmとWLTCを固定。',

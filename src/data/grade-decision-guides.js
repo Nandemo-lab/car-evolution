@@ -88,6 +88,7 @@ import { phase91Nbox2020SlopeGuide } from './phase91-nbox-2020-slope-guide.js'
 import { phase92Nbox2020SlopeTurboGuide } from './phase92-nbox-2020-slope-turbo-guide.js'
 import { phase93Nbox2020CustomSlopeGuide } from './phase93-nbox-2020-custom-slope-guide.js'
 import { phase94NboxCustomEx4wdYearGuide } from './phase94-nbox-custom-ex-4wd-year-guide.js'
+import { phase95NboxCustomSlopeBrakeHoldGuide } from './phase95-nbox-custom-slope-brake-hold-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -177,6 +178,7 @@ export const gradeDecisionGuides = [
   phase92Nbox2020SlopeTurboGuide,
   phase93Nbox2020CustomSlopeGuide,
   phase94NboxCustomEx4wdYearGuide,
+  phase95NboxCustomSlopeBrakeHoldGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
@@ -889,6 +891,7 @@ export const gradeDecisionGuides = [
     inspection: '中古広告のLUXIONとハイウェイスターVで価格だけを比べず、発売時のe-POWER・2WDを先にそろえます。プロパイロット2.0は利用可能な道路や作動条件がある支援機能です。車両の装着状態、更新履歴、保証と運転者の使う道路条件を販売店で確かめます。',
     decision: '2022年発表価格表ではe-POWER・2WDのハイウェイスターVは8人・3,686,100円、LUXIONは7人・4,798,200円です。発売時の本体差1,112,100円を運転支援だけの価格とは解釈しません。8人乗る必要がある家族はLUXIONを候補から外す。7人以下で長距離移動が多いなら、ProPILOT 2.0に必要なNissanConnectサービス契約、対象道路と実際の利用頻度を確認し、同じ2WDの支払総額で比べます。後席と3列目の荷室も実車で試します。',
     sources: [['日産 2022年新型セレナ発表・グレードとLUXION','https://global.nissannews.com/ja-JP/releases/221128-01-j'],['日産 2025年セレナ改良・年次境界','https://global.nissannews.com/ja-JP/releases/251218-01-j']], related: '/serena-c28-x-vs-highwaystar.html',
+    nextGuide: { href: '/serena-c28-luxion-2023-vs-2026-type-fuel.html', label: 'LUXIONの2023年型と改良後の型式を比べる', reason: '発売時の7人乗りLUXIONはGC28・WLTC18.4km/L、2026年版ではGFC28・18.1km/Lです。LUXIONとハイウェイスターVのグレード差に加え、購入個体の年次別型式と装備を独立して照合してください。' },
   },
   {
     slug: 'serena-c28-2022-vs-2025-face', car: 'serena',
