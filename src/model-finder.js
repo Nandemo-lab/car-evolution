@@ -106,6 +106,8 @@ function queryTerms(query) {
   return String(query).normalize('NFKC').trim().split(/[\s/／,、]+/).map(normalizeModelQuery).filter(Boolean)
 }
 
+const isModelYear = term => /^(?:19|20)\d{2}(?:年式|年)?$/.test(term)
+
 // Catalog labels sometimes join a Japanese powertrain and a short trim code,
 // e.g. ハイブリッドS-G. Accept the normal spaced query as the same exact tokens.
 function gradeWords(grade) {
@@ -196,7 +198,7 @@ export function findNamedVehiclePair(cars, query) {
 
 export function findModels(cars, query) {
   const terms = queryTerms(query).filter(term => !intentWords.has(term))
-  if (!terms.length || terms.every(term => /^(?:19|20)\d{2}年?$/.test(term))) return []
+  if (!terms.length || terms.every(isModelYear)) return []
   return cars.flatMap(car => car.generations.filter((g, index) => {
     const specs = availableComparisonSpecs(car.slug, index)
     const tokens = searchTokens(car, g, specs, index)
@@ -206,9 +208,9 @@ export function findModels(cars, query) {
     // A one-letter trim is meaningful only after a model identity term has
     // matched; it must never establish the model by itself.
     const gradeTokens = specs.flatMap(spec => gradeWords(spec.grade)).filter(token => token.length >= 2 || /^[a-z]$/.test(token))
-    const identity = terms.some(term => !/^(?:19|20)\d{2}年?$/.test(term) && tokenMatches(term, tokens))
+    const identity = terms.some(term => !isModelYear(term) && tokenMatches(term, tokens))
     if (!identity) return false
-    const year = terms.map(term => /^(?:19|20)\d{2}年?$/.test(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
+    const year = terms.map(term => isModelYear(term) ? Number(term.slice(0, 4)) : null).find(Boolean)
     if (year) {
       // A grade or individual catalog code added later in this same generation
       // cannot identify a vehicle registered before its documented release.
@@ -221,7 +223,7 @@ export function findModels(cars, query) {
         [normalizeModelQuery(spec.code), normalizeModelQuery(spec.code.split('-').at(-1))].includes(term) &&
         Number(spec.grade.slice(0, 4)) <= year))) return false
     }
-    return terms.every(term => /^(?:19|20)\d{2}年?$/.test(term)
+    return terms.every(term => isModelYear(term)
       ? findGenerationsByYear(car, Number(term.slice(0, 4))).includes(g)
       : tokenMatches(term, tokens) || gradeTokens.includes(term))
   }).map(g => ({car, generation:g})))
@@ -233,7 +235,7 @@ export function findModels(cars, query) {
 export function exactGradeFromModelQuery(car, index, query) {
   const specs = availableComparisonSpecs(car.slug, index).filter(spec => spec.source && spec.grade && spec.code)
   const terms = queryTerms(query)
-  const years = terms.filter(term => /^(?:19|20)\d{2}年?$/.test(term)).map(term => Number(term.slice(0, 4)))
+  const years = terms.filter(isModelYear).map(term => Number(term.slice(0, 4)))
   const codeTerms = terms.filter(term => /\d/.test(term) && /[a-z]/.test(term) && specs.some(spec =>
     [spec.code, spec.code.split('-').at(-1)].map(normalizeModelQuery).includes(term)))
   const gradeTerms = terms.filter(term => term.length >= 2 && specs.some(spec => gradeWords(spec.grade).includes(term)) &&
@@ -275,9 +277,9 @@ export function findModelDestinations(cars, query, limit = 8) {
   const sameCarComparison = sameCarGenerationComparison(cars, comparisonTerms(query))
   if (sameCarComparison) return [sameCarComparison]
   if (terms.length === 3 && terms[1] === terms[2] && /^\d{2,3}系$/.test(terms[1])) return []
-  const pairYear = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+  const pairYear = terms.some(isModelYear)
   const pair = findNamedVehiclePair(cars, pairYear
-    ? String(query).replace(/(?:19|20)\d{2}年?/g, ' ')
+    ? String(query).replace(/(?:19|20)\d{2}(?:年式|年)?/g, ' ')
     : query)
   if (pair) {
     const [left, right] = pair
@@ -340,7 +342,7 @@ export function findModelDestinations(cars, query, limit = 8) {
       })
     }
     const carMatches = matches.filter(item => item.car.slug === car.slug)
-    const yearSpecified = terms.some(term => /^(?:19|20)\d{2}年?$/.test(term))
+    const yearSpecified = terms.some(isModelYear)
     if ((specificTerms.length || yearSpecified) && carMatches.length === 1) {
       const index = car.generations.indexOf(generation)
       const gradeId = exactGradeFromModelQuery(car, index, query)
