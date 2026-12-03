@@ -43,12 +43,30 @@ export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent 
 
 // The loan tool can show what is actually outstanding on a sale date without
 // pretending that the whole scheduled interest is owed after early payoff.
-// A sale price is deliberately absent: this is the loan side of the decision.
-export function loanSaleSnapshot({ principalYen, annualRatePercent, months, saleAfterMonths }) {
-  if (saleAfterMonths == null || saleAfterMonths === '') return null
+// An optional visitor quote makes the payoff shortage or remainder explicit;
+// no future sale price is inferred.
+export function loanSaleSnapshot({ principalYen, annualRatePercent, months, saleAfterMonths, salePriceMan }) {
+  const hasSalePrice = salePriceMan != null && String(salePriceMan).trim() !== ''
+  if (saleAfterMonths == null || saleAfterMonths === '') {
+    if (hasSalePrice) throw new RangeError('売却想定額を使う場合は売却時点も入力してください')
+    return null
+  }
   const elapsedMonths = Number(saleAfterMonths)
   if (!Number.isInteger(elapsedMonths) || elapsedMonths < 1 || elapsedMonths > 180) {
     throw new RangeError('売却時点は1〜180か月の整数で入力してください')
   }
-  return { elapsedMonths, ...loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths }) }
+  const position = loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths })
+  if (!hasSalePrice) return { elapsedMonths, ...position }
+  if (typeof salePriceMan !== 'string' && typeof salePriceMan !== 'number') {
+    throw new RangeError('売却想定額は0〜10000万円を1円単位で入力してください')
+  }
+  const salePrice = Number(salePriceMan)
+  const salePriceYen = Math.round(salePrice * 10000)
+  if (!Number.isFinite(salePrice) || salePrice < 0 || salePrice > 10000 ||
+      Math.abs(salePrice * 10000 - salePriceYen) > 1e-6) {
+    throw new RangeError('売却想定額は0〜10000万円を1円単位で入力してください')
+  }
+  return { elapsedMonths, ...position, salePriceYen,
+    settlementShortfallYen: Math.max(0, position.balanceYen - salePriceYen),
+    saleProceedsAfterLoanYen: Math.max(0, salePriceYen - position.balanceYen) }
 }
