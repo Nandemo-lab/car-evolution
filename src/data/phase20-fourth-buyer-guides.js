@@ -62,5 +62,6 @@ export const phase20FourthBuyerGuides = [
     checkSteps: ['2018年DBA-TE52と2020年5BA-TE52の8人2WDを固定する。', '4945／4965mmの全長とゲート開閉の前後余裕を測る。', 'JC08とWLTCを混ぜず、車両状態と整備保証で総額を比べる。'],
     sources: [['日産2018年エルグランド一部仕様向上', 'https://global.nissannews.com/ja-JP/releases/181213-01-j'], ['日産2020年エルグランド改良・写真', 'https://global.nissannews.com/ja-JP/releases/201012-01-j'], ['日産2018年250 Highway STAR S公式諸元表', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20181213/elgrand_2001_specsheet.pdf#page=3'], ['日産2020年250 Highway STAR S公式諸元表', 'https://history.nissan.co.jp/ARCHIVES/PDF/ELGRAND/E52/20201012/elgrand_specsheet.pdf#page=3']],
     related: '/elgrand-e52-2010-vs-2014-third-row-face.html', actionHref: '/parking-clearance.html', actionLabel: 'ゲートと車庫の余裕を確認する',
+    nextGuide: { href: '/elgrand-e52-2020-seven-eight-urban-chrome-garage.html', label: '2020年の7・8人とUrban CHROMEの重量・全長を比較', reason: '改良後の2020年型を候補に残すなら、同年次の250Sで定員と駆動を分け、Urban CHROMEの全長10mm差を車庫で確かめます。' },
   },
 ]
