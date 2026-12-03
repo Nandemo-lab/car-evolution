@@ -5,6 +5,7 @@ import './used-car-condition-checklist.css'
 import { verifiedVehicleRows, checkedVehicleQuestions } from './verified-vehicle-filter.js'
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
+import { hasVerifiedFootprint } from './parking-clearance.js'
 
 const form = document.querySelector('.purchase-checklist form')
 if (form) {
@@ -51,7 +52,7 @@ if (form) {
     next.setAttribute('data-checklist-next', '')
     const targets = [
       [`/choose-two-vehicles.html?${new URLSearchParams({ candidates: keys.join(','), journey: 'return' })}`, '同じ候補の総費用へ'],
-      ...(['length', 'width', 'height'].every(name => Number.isInteger(row.spec[name]))
+      ...(hasVerifiedFootprint(row.spec)
         ? [[`/parking-clearance.html?${new URLSearchParams({ spec: row.key })}`, '同じ仕様で駐車枠を確認']] : []),
       [`/used-car-estimate-compare.html?${new URLSearchParams({ spec: row.key })}`, '見積・ローンを確認'],
     ]
