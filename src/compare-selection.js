@@ -93,6 +93,7 @@ import { phase82NissanElgrand2018250UrbanPremiumSpecs } from './phase82-nissan-e
 import { phase83NissanElgrand2018350TrimSpecs } from './phase83-nissan-elgrand-2018-350-trim-specs.js'
 import { phase84NissanElgrandUrbanSeatCompletionSpecs } from './phase84-nissan-elgrand-urban-seat-completion-specs.js'
 import { phase85NissanSerenaC272020GradeSpecs } from './phase85-nissan-serena-c27-2020-grade-specs.js'
+import { phase86NissanSerenaC272019FaceliftSpecs } from './phase86-nissan-serena-c27-2019-facelift-specs.js'
 import { phase38SubaruForesterSjSpecs } from './phase38-subaru-forester-sj-specs.js'
 import { phase62ToyotaNoahXlSpecs } from './phase62-toyota-noah-xl-specs.js'
 import { phase64ToyotaNoahGsSpecs } from './phase64-toyota-noah-gs-specs.js'
@@ -143,6 +144,7 @@ import { phase82HondaNbox2019SlopeSpecs } from './phase82-honda-nbox-2019-slope-
 import { phase83HondaNbox2019CustomSlopeSpecs } from './phase83-honda-nbox-2019-custom-slope-specs.js'
 import { phase84HondaNbox2019BenchTurboSpecs } from './phase84-honda-nbox-2019-bench-turbo-specs.js'
 import { phase85HondaNbox2019ExSeatPowerSpecs } from './phase85-honda-nbox-2019-ex-seat-power-specs.js'
+import { phase86HondaNbox2019CustomSeatSpecs } from './phase86-honda-nbox-2019-custom-seat-specs.js'
 import { phase43MitsubishiSubaruHeritageSpecs } from './phase43-mitsubishi-subaru-heritage-specs.js'
 import { phase44Honda20122010Specs } from './phase44-honda-2012-2010-specs.js'
 import { phase45ToyotaHybridHeritageSpecs } from './phase45-toyota-hybrid-heritage-specs.js'
@@ -522,7 +524,7 @@ export const representativeSpecDetails = {
   'raize:0': { weight: 1050, drive: '4WD', fuelEconomy: { cycle: 'WLTC', kmPerL: 17.4 } },
   'noah:0': { weight: 1480, drive: 'FF' },
   'voxy:0': { weight: 1480, drive: 'FF' },
-  'alphard:0': { weight: 1780, drive: 'FF' },
+  'alphard:0': { weight: 1780, drive: 'FF', powertrain: '2AZ-FE 2.362L レギュラーガソリン・4AT', fuelEconomy: { cycle: '10・15', kmPerL: 9.7 } },
   'harrier:0': { weight: 1650, drive: 'FF' },
   'harrier:1': { weight: 1760, drive: '4WD' },
   'prius:0': { weight: 1240, drive: 'FF' },
@@ -635,6 +637,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase83NissanElgrand2018350TrimSpecs[key] ?? []),
     ...(phase84NissanElgrandUrbanSeatCompletionSpecs[key] ?? []),
     ...(phase85NissanSerenaC272020GradeSpecs[key] ?? []),
+    ...(phase86NissanSerenaC272019FaceliftSpecs[key] ?? []),
     ...(phase38SubaruForesterSjSpecs[key] ?? []),
     ...(phase62ToyotaNoahXlSpecs[key] ?? []),
     ...(phase64ToyotaNoahGsSpecs[key] ?? []),
@@ -685,6 +688,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase83HondaNbox2019CustomSlopeSpecs[key] ?? []),
     ...(phase84HondaNbox2019BenchTurboSpecs[key] ?? []),
     ...(phase85HondaNbox2019ExSeatPowerSpecs[key] ?? []),
+    ...(phase86HondaNbox2019CustomSeatSpecs[key] ?? []),
     ...(phase43MitsubishiSubaruHeritageSpecs[key] ?? []),
     ...(phase44Honda20122010Specs[key] ?? []),
     ...(phase45ToyotaHybridHeritageSpecs[key] ?? []),
