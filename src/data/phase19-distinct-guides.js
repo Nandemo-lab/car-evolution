@@ -21,6 +21,16 @@ export const phase19DistinctGuides = [
     checkSteps: ['車検証の定員と2019年5月改良前後を車台番号で突き合わせる。', '後席中央席とV2Hインレットの装着を別々に現車で確認する。', '家庭側の機器費用と電池保証を車両価格から分けて見積もる。'],
     sources: [['トヨタ2019年プリウスPHV改良・定員とV2H','https://global.toyota/jp/newsroom/toyota/27965888.html'], ['トヨタ2017年プリウスPHV発売・初期仕様','https://global.toyota/jp/newsroom/toyota/21821789.html']],
     related: '/prius-50-vs-60.html', actionHref: '/used-car-condition-checklist.html', actionLabel: '中古個体の後席と装備を確認',
+    decisionTable: {
+      title: '定員で中古候補が変わる日を先に数える',
+      columns: ['利用予定', '2019年5月改良前・4人仕様', '改良後・5人仕様'],
+      rows: [
+        ['常に4人以下', '車検証で4人定員を確認し、状態・価格で比較可能', '5席目を使わなくても個体の状態と保証を比較'],
+        ['年に数回でも5人同乗', 'この一台に5人を乗せる案は除外', '車検証の5人定員と後席中央ベルトを実車で確認'],
+      ],
+      body: '2019年登録の個体を改良後と決めません。車台番号と注文書を使い定員を特定し、V2H装備・対応する外部機器と電池保証は座席とは別の欄で比較してください。',
+    },
+    relatedDecision: { href: '/prius-phv-zvw52-2017-s-vs-s-nav-package.html', label: '2017年SとSナビパッケージの急速充電' },
   },
   {
     slug: 'elgrand-e52-vip-four-vs-seven-seat-used', car: 'elgrand',
