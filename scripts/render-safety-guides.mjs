@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises'
+import { writeFile, readFile } from 'node:fs/promises'
 import { phase19ExistingSupplement } from '../src/data/phase19-existing-supplements.js'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
@@ -7,6 +7,7 @@ import { phase13AltRenderedFollowups } from '../src/data/phase13-alt-rendered-fo
 import { phase20SafetyYearEvidence } from '../src/data/phase20-safety-year-evidence.js'
 import { phase21SafetyPurchaseFollowups } from '../src/data/phase21-safety-purchase-followups.js'
 import { availableComparisonSpecs } from '../src/compare-selection.js'
+import { retainNissanPublishedEvidence } from '../src/data/nissan-other-regeneration-supplements.js'
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -59,8 +60,14 @@ ${altFollowup}${phase19ExistingSupplement(item.slug) ? phase19ExistingSupplement
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const item of safetyDecisionGuides) {
-    await writeFile(new URL(`../${item.slug}.html`, import.meta.url), renderSafetyGuide(item) + '\n')
+  const slug = process.argv.find(arg => arg.startsWith('--slug='))?.slice('--slug='.length)
+  if (slug && !safetyDecisionGuides.some(item => item.slug === slug)) throw Error(`Unknown safety guide: ${slug}`)
+  for (const item of safetyDecisionGuides.filter(item => !slug || item.slug === slug)) {
+    const target = new URL(`../${item.slug}.html`, import.meta.url)
+    const rendered = retainNissanPublishedEvidence(item.slug, renderSafetyGuide(item) + '\n')
+    if (process.argv.includes('--check')) {
+      if (await readFile(target, 'utf8') !== rendered) throw Error(`Outdated: ${item.slug}`)
+    } else await writeFile(target, rendered)
   }
   console.log(`Rendered ${safetyDecisionGuides.length} evidence-scoped safety guides`)
 }

@@ -1,0 +1,28 @@
+export const phase94NboxCustomEx4wdYearGuide = {
+  slug: 'nbox-jf4-custom-ex-2019-vs-2020-sensor-seat', car: 'n-box',
+  title: 'N-BOX Custom EX 4WD｜2019年と2020年の後方センサー・助手席判断',
+  intro: '助手席スーパースライドが必要な家庭向けに、2019年10月改良と2020年12月改良のCustom EX自然吸気・4WDを年次固定で比較します。後方センサーを2020年式の安全支援と分け、狭い車庫の入出庫、装備履歴、総額を確かめます。',
+  answer: '両年のHonda公表標準車重は1000kg・4人乗りで、WLTCは2019年20.4km/L、2020年19.8km/Lです。2019年型はHonda SENSING装着車の列を対象とし、2020年改良型は全タイプ標準。2020年12月の発表は後方ソナーを4個に増やしたパーキングセンサーシステムを案内します。発売時本体価格差78,100円をセンサー単品の価格や中古総額差とはみなしません。',
+  imageOmittedReason: 'JF4 Custom EXの2019／2020年の後方ソナー位置と前席機構を個別検証した制作画像がないため掲載しません。',
+  facts: [
+    ['候補の固定', '2019年10月改良Custom G・EX Honda SENSING装着車と2020年12月改良Custom EX。いずれも4WD・6BA-JF4・自然吸気S07B・CVT・助手席スーパースライド・4人'],
+    ['諸元と燃費', '全長3395・全幅1475・全高1815mm、ホイールベース2520mm。両年の標準車重1000kg。WLTCは2019年20.4／2020年19.8km/Lで、実燃費の推定値として引き算しない'],
+    ['安全装備の年次', '2019年型はSENSING装着車を対象とし、非装着の選択肢があった時期と分ける。2020年12月改良は全タイプSENSING標準化、後方障害物の接近を知らせるソナー4個のパーキングセンサーシステム追加をHondaが発表'],
+    ['前席と車庫', '両年とも助手席スーパースライドを現車で操作。家族の乗降時にレール・ロック・シートベルトとチャイルドシートの干渉を確認。全高1815mmは1800mm制限設備を公表値で超える'],
+    ['発売時本体の範囲', '2019年Custom G・EX Honda SENSING 4WD1,934,900円、2020年Custom EX 4WD2,013,000円。差78,100円は年次改良と本体価格改定を含む参考差で、センサーやSENSINGだけの値段ではない'],
+    ['同測定値の除外', '2020年Custom EX・FFの標準車重930kg／WLTC21.2km/Lは同年通常EX・FFの既登録物理条件と同じため、比較仕様を重ねて登録しない。4WDでは1000kgのCustomを別条件として採用'],
+  ],
+  inspection: '中古広告の「EX 4WD」だけで年次とSENSINGを決めず、車検証6BA-JF4、正式タイプ、製造年次に対応した装備記録を揃えます。2019年型はSENSING装着の書類・スイッチ・警告表示を、2020年型は後方ソナー4個と警告画面、バンパーの交換・塗装履歴を現車で確認。助手席のレールと固定、パワードアの作動も停止中に試します。',
+  fieldCheck: '普段の車庫で後退と切り返しを販売店立会いの安全な環境で試し、ソナーの警告距離を過信せずミラーと目視を併用します。助手席を後席側まで動かしたときの乗員・荷物の置き場を確かめ、4WD車高1815mmに用品の突出を加味して設備規約を照合します。',
+  decision: '後方の壁や低い障害物への接近警告が必要なら、2020年改良型のソナー実装・整備履歴を確認して候補に残します。2019年型はSENSING装着条件、後付け部品を含む後退支援の状態を個別確認。現在の中古支払総額とシート・センサー修理保証を比較し、年次間の新車価格差78,100円を装備代として差し引きません。',
+  checkSteps: ['4WD・JF4・自然吸気Custom EXと年次、2019年のSENSING装着を固定。', '後方ソナーと助手席スライドを車庫・乗員配置で試し、修理履歴を確認。', '中古総額、保証、センサー・シート整備費を同条件で比較。'],
+  sources: [
+    ['Honda 2019年型N-BOX Customの主要諸元', 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1'],
+    ['Honda 2020年改良型Custom EXの主要諸元', 'https://www.honda.co.jp/auto-archive/nbox/2021/common/pdf/nbox_spec_list.pdf#page=1'],
+    ['Honda 2019年10月改良と発売時価格', 'https://global.honda/jp/news/2019/4191003-n-box.html'],
+    ['Honda 2020年12月改良の後方センサーと価格', 'https://global.honda/jp/news/2020/4201224-n-box.html'],
+  ],
+  related: '/nbox-jf3-2019-custom-gl-vs-ex-front-seat-budget.html',
+  actionHref: '/choose-two-vehicles.html?left=n-box%3A1&leftGrade=honda-201910-nbox-custom-ex-4wd-phase86&right=n-box%3A1&rightGrade=honda-202012-nbox-custom-ex-4wd-phase94',
+  actionLabel: 'JF4の2019年と2020年Custom EXを比較する',
+}
