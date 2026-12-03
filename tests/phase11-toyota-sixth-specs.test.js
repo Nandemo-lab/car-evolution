@@ -34,7 +34,7 @@ test('Alphard 2.4 AWD and early hybrid eight-seat columns stay tied to each gene
   assert.deepEqual([first.code, second.code, third.code], ['DBA-ANH15W', 'DBA-ANH25W', 'DAA-AYH30W'])
   assert.deepEqual([first.seats, second.seats, third.seats], [8, 8, 8])
   assert.deepEqual(first.fuelEconomy, { cycle: '10・15', kmPerL: 9.4 })
-  assert.equal(second.fuelEconomy, undefined)
+  assert.deepEqual(second.fuelEconomy, { cycle: '10・15', kmPerL: 11.4 })
   assert.deepEqual(third.fuelEconomy, { cycle: 'JC08', kmPerL: 19.4 })
 })
 
