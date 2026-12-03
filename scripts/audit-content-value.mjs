@@ -42,6 +42,7 @@ const officialPhotoFallbackGuides = new Set([
   '/stepwgn-2025-air-ex-vs-spada-30th-safety-seats.html',
   '/stepwgn-2015-wakuwaku-vs-2025-air-ex-power-gate-parking.html',
   '/nbox-jf5-2026-joy-black-style-na-vs-turbo-nav-camera.html',
+  '/nbox-jf5-2026-slope-normal-vs-custom-wheelchair-door-budget.html',
   '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html',
   '/freed-gt-2024-air-ex-six-seven-seat-price.html',
   '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html',
