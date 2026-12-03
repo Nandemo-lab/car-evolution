@@ -36,6 +36,7 @@ import { phase78Stepwgn2011HddSmartGuide } from './phase78-stepwgn-2011-hdd-smar
 import { phase79Stepwgn2007RgHddGuide } from './phase79-stepwgn-2007-rg-hdd-guide.js'
 import { phase80StepwgnSpada2007Guide } from './phase80-stepwgn-spada-2007-24szi-guide.js'
 import { phase81Nbox2019SensingGuide } from './phase81-nbox-2019-sensing-guide.js'
+import { phase82Nbox2019SlopeGuide } from './phase82-nbox-2019-slope-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -73,6 +74,7 @@ export const gradeDecisionGuides = [
   phase79Stepwgn2007RgHddGuide,
   phase80StepwgnSpada2007Guide,
   phase81Nbox2019SensingGuide,
+  phase82Nbox2019SlopeGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',

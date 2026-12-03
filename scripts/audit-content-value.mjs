@@ -70,6 +70,7 @@ const officialPhotoFallbackGuides = new Set([
   '/stepwgn-rg-2007-g-l-hdd-navigation-seat-parking.html',
   '/stepwgn-rg-2007-spada-24sz-vs-24szi-cmbs-cvt.html',
   '/nbox-jf3-2019-sensing-camera-g-vs-custom-ex-turbo.html',
+  '/nbox-jf3-2019-slope-g-vs-l-turbo-wheelchair-fit.html',
   '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html',
   '/roox-bb-2026-s-vs-x-comfort-pack-family.html',
   '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html',

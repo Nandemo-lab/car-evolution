@@ -1672,6 +1672,30 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
         if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
           errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
       }
+      const slope = {
+        'honda-201910-nbox-slope-g-ff-phase82': ['G・スロープ Honda SENSING', 'FF', '6BA-JF3', 1790, 940, 21.8, false],
+        'honda-201910-nbox-slope-g-4wd-phase82': ['G・スロープ Honda SENSING', '4WD', '6BA-JF4', 1815, 1010, 20.4, false],
+        'honda-201910-nbox-slope-l-turbo-ff-phase82': ['G・スロープL ターボ Honda SENSING', 'FF', '6BA-JF3', 1790, 970, 20.4, true],
+        'honda-201910-nbox-slope-l-turbo-4wd-phase82': ['G・スロープL ターボ Honda SENSING', '4WD', '6BA-JF4', 1815, 1030, 19.4, true],
+      }
+      const slopes = candidates.filter(row => /^honda-201910-nbox-slope-.*-phase82$/.test(row.id))
+      if (slopes.length !== 4) errors.push('n-box:1: 2019 slope FF/4WD natural/turbo matrix incomplete')
+      for (const row of slopes) {
+        const [name, drive, code, height, weight, economy, turbo] = slope[row.id] ?? []
+        if (!name || row.grade !== `2019年10月 N-BOX ${name}・${drive}・CVT・4人乗り（スロープ仕様、SENSING装着車）` ||
+            row.code !== code || row.length !== 3395 || row.width !== 1475 || row.height !== height ||
+            row.wheelbase !== 2520 || row.seats !== 4 || row.weight !== weight || row.drive !== drive ||
+            row.powertrain !== `S07B 0.658L ガソリン${turbo ? 'ターボ・CVT＋パドルシフト' : '・CVT'}` ||
+            row.fuelEconomy?.cycle !== 'WLTC' || row.fuelEconomy.kmPerL !== economy ||
+            row.source !== 'https://www.honda.co.jp/auto-archive/nbox/2020/common/pdf/nbox_spec_list.pdf#page=1' ||
+            row.releaseSource !== 'https://global.honda/jp/news/2019/4191003-n-box.html' ||
+            row.sourceTableColumn !== `N-BOX ${name} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 4 / slope 2060mm / ${weight}kg / WLTC ${economy.toFixed(1)}`)
+          errors.push(`n-box:1:${row.id}: 2019 Honda slope official column mismatch`)
+        const measured = item => [item.code, item.length, item.width, item.height, item.weight,
+          item.drive, item.powertrain, item.fuelEconomy?.cycle, item.fuelEconomy?.kmPerL].join('|')
+        if (candidates.some(item => item.id !== row.id && measured(item) === measured(row)))
+          errors.push(`n-box:1:${row.id}: duplicate measured configuration`)
+      }
     }
     if (selection.car.slug === 'stepwgn' && selection.index === 2) {
       const expected = {
