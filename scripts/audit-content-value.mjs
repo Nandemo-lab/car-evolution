@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { seatDriveDecisions } from '../src/data/seat-drive-decisions.js'
 import { phase19ParkingSeatPages } from '../src/data/phase19-parking-seat-guides.js'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { familyFourWheelGuides } from '../src/data/phase-new-family-4wd-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
 
@@ -304,6 +305,7 @@ const officialPhotoFallbackGuides = new Set([
 ])
 const exactGradeTableGuides = new Set([...seatDriveDecisions.filter(item => !item.image).map(item => `/${item.slug}.html`), ...phase19ParkingSeatPages])
 const sourceOnlyCostGuides = new Set(carCostRound3Guides.filter(item => !item.image && item.imageEvidence === 'not-produced').map(item => `/${item.slug}.html`))
+const sourceOnlyFamilyGuides = new Set(familyFourWheelGuides.map(item => `/${item.slug}.html`))
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const published = new Set([...sitemap.matchAll(/<loc>https:\/\/carvista\.jp\/(.*?)<\/loc>/g)].map((match) => match[1] || 'index.html').map((name) => name || 'index.html'))
 const strip = (html) => html
@@ -352,6 +354,6 @@ for (const page of pages) {
 }
 const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
 const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
-const failures = pages.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2) && !(sourceOnlyCostGuides.has(page.url) && page.text.includes('掲載可能な照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/メーカー個別諸元/g) || []).length >= 2)) || page.sources === 0 || page.nearest.score > .82).map(({ text, grams, answer, ...page }) => page)
+const failures = pages.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2) && !(sourceOnlyCostGuides.has(page.url) && page.text.includes('掲載可能な照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/メーカー個別諸元/g) || []).length >= 2) && !(sourceOnlyFamilyGuides.has(page.url) && page.text.includes('照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/年式とグレードを固定した公表値/g) || []).length >= 1)) || page.sources === 0 || page.nearest.score > .82).map(({ text, grams, answer, ...page }) => page)
 console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
 if (failures.length || duplicateAnswers.length) process.exitCode = 1
