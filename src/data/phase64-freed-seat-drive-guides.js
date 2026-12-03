@@ -41,5 +41,6 @@ export const phase64FreedSeatDriveGuides = [
     checkSteps: ['2024年発売時のe:HEV・4WDと定員を販売書面で固定する。', '1695/1720mmの幅と1780mmの高さを用品・ドア開閉込みで確認する。', '同乗人数を揃えて支払総額と整備・保証を比較する。'],
     sources: [['Honda 2024年新型FREED発売・各席数の本体価格', launch], ['Honda 2024年発売時主要諸元・外寸と型式', factbook]],
     related: '/freed-gt-2024-air-ex-six-seven-seat-price.html', actionHref: '/parking-clearance.html', actionLabel: '4WDの車庫寸法を確認する',
+    nextGuide: { href: '/freed-gt-2024-crosstar-five-4wd-gas-ehev.html', label: '5人4WDのガソリンとe:HEVの本体差', reason: 'CROSSTARの2列5人・4WDに決めた後は、動力別に発売時の本体価格と購入個体の保証を比べます。' },
   },
 ]

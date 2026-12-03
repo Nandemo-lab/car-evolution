@@ -19,6 +19,7 @@ import { phase62NoahXlEquipmentGuide } from './phase62-noah-xl-equipment-guide.j
 import { phase63Rav4lShortWideGuide } from './phase63-rav4l-short-wide-guide.js'
 import { phase62RooxHighwaystarGuide } from './phase62-roox-highwaystar-guide.js'
 import { phase64FreedSeatDriveGuides } from './phase64-freed-seat-drive-guides.js'
+import { phase65FreedCrosstarFive4wdGuide } from './phase65-freed-crosstar-five-4wd-guide.js'
 export const gradeDecisionGuides = [
   ...phase13AltGradeGuides,
   ...phase19DistinctGuides,
@@ -39,6 +40,7 @@ export const gradeDecisionGuides = [
   phase63Rav4lShortWideGuide,
   phase62RooxHighwaystarGuide,
   ...phase64FreedSeatDriveGuides,
+  phase65FreedCrosstarFive4wdGuide,
   {
     slug: 'rav4-50-2020-adventure-offroad-package', car: 'rav4',
     title: 'RAV4 AdventureとOFFROAD package｜2020年型の車高・用品差',
