@@ -108,8 +108,11 @@ function queryTerms(query) {
       // 車名と「年式」を続けた入力だけ分ける。型式の数字や
       // 「2026年モデル」のような世代名は分割しない。
       if (modelYearFromTerm(term) !== null) return [term]
-      const joined = /^(.+?)((?:西暦)?(?:19|20)\d{2}(?:年式|年)|(?:昭和|平成|令和)(?:元|\d{1,2})(?:年式|年))$/.exec(term)
-      return joined && modelYearFromTerm(joined[2]) !== null ? [joined[1], joined[2]] : [term]
+      const joined = /^(.+?)((?:西暦)?(?:19|20)\d{2}(?:年式|年)|(?:昭和|平成|令和)(?:元|\d{1,2})(?:年式|年))(.*)$/.exec(term)
+      const code = joined?.[3] || ''
+      return joined && modelYearFromTerm(joined[2]) !== null &&
+        (!code || (/^[a-z0-9]+$/.test(code) && /[a-z]/.test(code) && (code.length >= 3 || /\d/.test(code))))
+        ? [joined[1], joined[2], code].filter(Boolean) : [term]
     }).filter(Boolean)
 }
 
