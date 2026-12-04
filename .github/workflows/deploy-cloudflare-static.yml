@@ -7,14 +7,6 @@ on:
         description: Full commit SHA reviewed for release
         required: true
         type: string
-      release_scope:
-        description: Publish the fixed Phase N stage or the complete reviewed candidate
-        required: true
-        default: phase-n-staged
-        type: choice
-        options:
-          - phase-n-staged
-          - full-candidate
 
 permissions:
   contents: read
@@ -29,19 +21,16 @@ jobs:
     environment: carvista-production
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Confirm reviewed source and scoped credentials
+      - name: Confirm reviewed source
         shell: bash
         run: |
           test "$GITHUB_REF" = 'refs/heads/main' || { echo 'Main branch only'; exit 1; }
+          [[ '${{ inputs.expected_sha }}' =~ ^[0-9a-f]{40}$ ]] || { echo 'Full reviewed SHA required'; exit 1; }
           test "$GITHUB_SHA" = "${{ inputs.expected_sha }}" || { echo 'Reviewed SHA mismatch'; exit 1; }
-          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'Deploy credentials are not configured'; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -73,23 +62,21 @@ jobs:
         shell: bash
         run: |
           curl -fsS --max-time 20 --retry 3 --retry-delay 2 https://carvista.jp/sitemap.xml -o /tmp/carvista-before-sitemap.xml
-          if [ "${{ inputs.release_scope }}" = 'phase-n-staged' ]; then
-            node scripts/staged-release-candidate.mjs package /tmp/carvista-before-sitemap.xml dist/sitemap.xml dist release-staged docs/operations/phase-n-staged-urls.json "$GITHUB_SHA"
-            release_dist=release-staged
-            release_config=wrangler.staged.deploy.jsonc
-          else
-            release_dist=dist
-            release_config=wrangler.deploy.jsonc
-          fi
-          echo "RELEASE_DIST=$release_dist" >> "$GITHUB_ENV"
-          echo "RELEASE_CONFIG=$release_config" >> "$GITHUB_ENV"
-          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml "$release_dist/sitemap.xml" release-evidence
-          if [ -f "$release_dist/phase-n-release-manifest.json" ]; then
-            cp "$release_dist/phase-n-release-manifest.json" release-evidence/
-          fi
+          test "$(grep -c '<loc>' /tmp/carvista-before-sitemap.xml)" -eq 111 || { echo 'Production baseline moved'; exit 1; }
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-before-sitemap.xml dist/sitemap.xml dist release-staged docs/operations/phase-n-staged-urls.json "$GITHUB_SHA"
+          test "$(grep -c '<loc>' release-staged/sitemap.xml)" -eq 261 || { echo 'Staged URL count changed'; exit 1; }
+          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml release-staged/sitemap.xml release-evidence
+          cp release-staged/phase-n-release-manifest.json release-evidence/
+          node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('release-evidence/release-diff.json'));const m=JSON.parse(readFileSync('release-evidence/phase-n-release-manifest.json'));if(r.previousUrlCount!==111||r.newUrlCount!==150||r.candidateUrlCount!==261||r.removed.length||m.deferredUrlCount!==728)process.exit(1)"
+          rm release-staged/phase-n-release-manifest.json
+          test ! -e release-staged/phase-n-release-manifest.json
       - name: Capture active Worker version for recovery
         id: baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'Deploy credentials missing'; exit 1; }
           node --input-type=module <<'NODE'
           import { appendFileSync } from 'node:fs'
           const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
@@ -105,11 +92,17 @@ jobs:
           NODE
       - name: Deploy reviewed build to existing Worker
         id: deploy
-        run: npx --yes wrangler@4.169.0 deploy --config "$RELEASE_CONFIG"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc
       - name: Verify every production URL, canonical and font
-        run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
       - name: Restore previous Worker version if live verification fails
         if: ${{ failure() && steps.deploy.outcome == 'success' && steps.baseline.outputs.version != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         run: npx --yes wrangler@4.169.0 rollback "${{ steps.baseline.outputs.version }}" --name carvista-static --message "Restore prior CarVista Worker after failed Phase N live verification"
       - name: Keep new-URL indexing queue for post-release submission
         if: always()

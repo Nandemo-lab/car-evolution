@@ -162,7 +162,9 @@ try {
           const rect = input.getBoundingClientRect()
           return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.top < innerHeight
         })
-        await page.locator('.home-shortcuts [data-open-year]').click()
+        if (!await page.locator('[data-year-car]').isVisible()) {
+          await page.getByRole('link', { name: '年式から探す' }).click()
+        }
         await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
         await page.locator('[data-year-value]').selectOption('2012')
         await page.locator('[data-year-finder-form] button[type="submit"]').click()

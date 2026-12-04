@@ -28,3 +28,11 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 **追加状態（同日、認証経路変更）：** PR #12とPR #14をmainに統合し121 URLの公開候補。PR #13の全面デザインは別ブランチ。クラウドブラウザでGoogleとメール方式が403となり再試行しない。`docs/operations/local-codex-bootstrap-2026-11-29.md` の一経路を推奨。Workflowに357画像の固定SHA256台帳、現行デザインCSSのblob固定、3新記事の存在、公開後の全URL・3フォント・357画像の実配信バイト照合を追加。変更済み検証スクリプトは同一121 URLの隔離サーバーで `errors: []`、画像357件を確認。本番公開、トークン、環境Secretの実確認は依然未完了。
 
 **2026-11-30 候補検査追記：** 新しい候補では `npm run build:cloudflare` が画像357件の元・生成物ハッシュ一致に加え、`audit-image-evidence-history.mjs` で画像状態の履歴、`staged-model-readiness.mjs` で未公開18車種と制作待ち42件、`audit-static-capacity.mjs` で静的ファイル数と最大ファイルを検査する。現時点の隔離ビルドは760ファイル、最大2,315,482バイト、総量291,335,512バイト。公式の[Workers Free制限](https://developers.cloudflare.com/workers/platform/limits/)は静的アセット20,000ファイル／個別25 MiB、[静的配信の料金条件](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)は静的アセットのリクエスト無料・無制限。これは現在の候補サイズの適合判定であり、アカウントの契約・DNS・Workerルート・環境Secretの確認ではない。公開時の本番サイトマップはWorkflowが直前に取得し、`release-diff.mjs` で削除0・追加URLの索引準備ファイルを作成する。画像未完成18車種は完成済みURLの公開停止条件としない。Cloudflareのクラウドブラウザ認証再試行、無承認の本番公開は行わない。
+
+## 2026-12-04: OWNER承認済み261 URL段階公開
+
+- 2026-12-02のTOP先行公開では固定ソース `8573baf161e99f1cd02734d5acd06cdafa38d997` を配信し、Worker version `0369868e-637d-4241-a02b-156312e4f098`、本番111 URL、既存357画像と新規7画像を照合した。配信ジョブは `46839101114`。
+- OWNERは現行111 URLを維持し、固定された追加150 URL、計261 URLの段階公開を承認。保留728 URLはサイトマップ・公開ページの内部リンクへ含めず、検索意図が一致する場合だけ一時転送する。これらの境界の検査完了前にGitHub本番ジョブを始めない。
+- `deploy-cloudflare-static.yml` はmainの完全SHA、111→261 URL、追加150・削除0、画像台帳・TOP CSSを公開前に検査し、`carvista-production` のRequired reviewerによる実行ごとの承認後にだけ既存Workerへ配信する。Cloudflare Secretは版取得、配信、復旧の各ステップに限定する。
+- 配信直前に実際のWorker versionを取得し、公開後の261 URL、canonical、フォント、画像、VOXY主画像の実HTTP照合に失敗した場合は直前versionへ自動復旧する。索引申請の成功は配信成功とは別に記録する。
+- Cloudflareブラウザの再ログイン、DNS変更、広告の有効化、課金を行わない。GitHub環境Secret `CARVISTA_CF_DEPLOY_TOKEN` と `CARVISTA_CF_ACCOUNT_ID` は設定済みとの過去確認を前提とし、値をログやチャットに出さない。

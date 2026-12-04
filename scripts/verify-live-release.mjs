@@ -81,5 +81,20 @@ if (process.env.VERIFY_LIVE_IMAGES === '1') {
   }
 }
 
+if (process.env.VERIFY_LIVE_IMAGES === '1' && checkedImages === 364) {
+  const builtHome = await readFile(`${releaseDist}/index.html`, 'utf8')
+  const liveHome = (await fetchText('/')).body
+  const heroAssets = [...new Set([...builtHome.matchAll(/(?:src|srcset|href)="(\/assets\/voxy-90-forest-20261202-[^"]+)"/g)].map(([, path]) => path))]
+  if (heroAssets.length !== 3) errors.push(`Unexpected approved VOXY hero asset count: ${heroAssets.length}`)
+  for (const path of heroAssets) {
+    try {
+      if (!liveHome.includes(path)) errors.push(`Missing live VOXY hero reference: ${path}`)
+      const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(30000) })
+      if (response.status !== 200) errors.push(`${path}: HTTP ${response.status}`)
+      else if (!Buffer.from(await response.arrayBuffer()).equals(await readFile(`${releaseDist}${path}`))) errors.push(`${path}: hero bytes differ`)
+    } catch (error) { errors.push(`${path}: ${error.message}`) }
+  }
+}
+
 console.log(JSON.stringify({ origin, releaseDist, urls: expected.length, fontFiles: 3, checkedImages, errors }))
 if (errors.length) process.exitCode = 1
