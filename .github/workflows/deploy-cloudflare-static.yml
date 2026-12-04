@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6814d36aa305922287650ba93aba36d00204e897
+          ref: 46c3849dde0dbe1be5d07c5798c0f9fe91d70f79
           persist-credentials: false
       - name: Confirm reviewed source
         shell: bash
@@ -32,7 +32,7 @@ jobs:
           test "$GITHUB_REF" = 'refs/heads/main' || { echo 'Main branch only'; exit 1; }
           [[ '${{ inputs.expected_sha }}' =~ ^[0-9a-f]{40}$ ]] || { echo 'Full reviewed SHA required'; exit 1; }
           test "$GITHUB_SHA" = "${{ inputs.expected_sha }}" || { echo 'Reviewed SHA mismatch'; exit 1; }
-          test "$(git rev-parse HEAD)" = '6814d36aa305922287650ba93aba36d00204e897' || { echo 'Staged source SHA mismatch'; exit 1; }
+          test "$(git rev-parse HEAD)" = '46c3849dde0dbe1be5d07c5798c0f9fe91d70f79' || { echo 'Staged source SHA mismatch'; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
