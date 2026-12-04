@@ -1,7 +1,7 @@
 name: Phase N staged browser gate
 on:
   pull_request:
-    branches: [main, 'codex/phase*-integrated-*', 'codex/phase*-release-*', 'codex/phase*-continuation-*']
+    branches: [main, 'codex/phase*-integrated-*', 'codex/workmode-carvista-phase*-integrated-*', 'codex/phase*-release-*', 'codex/phase*-continuation-*']
   workflow_dispatch:
 permissions:
   contents: read
