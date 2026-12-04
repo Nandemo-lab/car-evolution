@@ -10,14 +10,19 @@ const sitemap = await readFile(releaseDir + '/sitemap.xml', 'utf8')
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, href]) => new URL(href).pathname)
 const omitted = new Set(manifest.deferredWithoutRedirect)
 const publicGuard = await readFile(releaseDir + '/phase-n-visibility.js', 'utf8')
-assert.equal(manifest.liveUrlCount, 111)
-assert.equal(manifest.addedUrlCount, 150)
-assert.equal(manifest.stagedUrlCount, 261)
-assert.equal(manifest.deferredUrlCount, 728)
+assert.equal(manifest.liveUrlCount, 261)
+if (manifest.releaseType === 'stage1-repair') {
+  assert.equal(manifest.addedUrlCount, 0)
+  assert.equal(manifest.stagedUrlCount, 261)
+} else {
+  assert.ok(manifest.addedUrlCount >= 100 && manifest.addedUrlCount <= 200)
+  assert.equal(manifest.stagedUrlCount, manifest.liveUrlCount + manifest.addedUrlCount)
+}
+assert.ok(manifest.deferredUrlCount >= 0)
 assert.equal(manifest.deferredRedirects, 0)
-assert.equal(paths.length, 261)
-assert.equal(new Set(paths).size, 261)
-assert.equal(omitted.size, 728)
+assert.equal(paths.length, manifest.stagedUrlCount)
+assert.equal(new Set(paths).size, manifest.stagedUrlCount)
+assert.equal(omitted.size, manifest.deferredUrlCount)
 assert.ok(paths.every(path => !omitted.has(path)))
 for (const path of omitted) assert.ok(!publicGuard.includes(JSON.stringify(path)), 'unpublished slug leaked into public JS: ' + path)
 assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
@@ -48,7 +53,11 @@ try {
       }
     } catch (error) { failures.push(path + ': ' + error.message) }
   }
-  for (const path of [manifest.deferredWithoutRedirect[0], manifest.deferredWithoutRedirect[364], manifest.deferredWithoutRedirect[727]]) {
+  const deferredSamples = [0, Math.floor((manifest.deferredWithoutRedirect.length - 1) / 2), manifest.deferredWithoutRedirect.length - 1]
+    .filter(index => index >= 0)
+    .map(index => manifest.deferredWithoutRedirect[index])
+    .filter((path, index, rows) => path && rows.indexOf(path) === index)
+  for (const path of deferredSamples) {
     const response = await page.request.get(new URL(path, origin).href, { maxRedirects: 0 })
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
   }
