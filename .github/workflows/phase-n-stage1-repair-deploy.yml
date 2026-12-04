@@ -43,8 +43,8 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = '1f795bbf12c075c01cd0f43736434388edd2df2b'
           npm ci
-          npm test
           npm run build:cloudflare
+          npm test
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
