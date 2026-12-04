@@ -2,6 +2,11 @@
 // value projected onto every model year. The adjoining question is unique to
 // the use case on that existing guide.
 export const phase20CrossSegmentEvidence = {
+  'voxy90-stepwgn-rp6-2022-purchase-choice': {
+    ids: ['representative', 'honda-202205-stepwgn-air-gas-ff-seven'],
+    question: '2022年発売時のガソリン・FF・7人乗り同士に固定しても、車幅は20mm、全長は105mm異なります。車庫の開口と後方の荷物を持つ人の位置を両車の現車で測ってください。',
+    fuelScenario: { distanceKm: 10000, yenPerLitre: 170 },
+  },
   'sienta10-nbox-jf5-four-or-seven-seats': {
     ids: ['2022-hybrid-z-7-ff', 'honda-202310-nbox-standard-ff'],
     question: '週末に5人以上が同乗する頻度を記録し、シエンタの3列目を使う日のベビーカーを実車に積む。N-BOXの4人定員は荷室の広さでは補えません。',

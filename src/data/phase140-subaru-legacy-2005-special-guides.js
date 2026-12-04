@@ -6,6 +6,7 @@ const common = {
     '支払総額、初回整備、タイヤ・ブレーキ、保証を同じ保有月数で比較する。',
   ],
   related: ['/legacy-bp-2005-20gt-at-vs-mt-ownership.html', '/legacy-bp-2003-vs-2006-face.html'],
+  relatedLabels: ['2005年2.0GTの5ATと5MTを比較', '2003年と2006年の外観条件'],
 }
 
 export const phase140SubaruLegacy2005SpecialGuides = [

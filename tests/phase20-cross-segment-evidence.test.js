@@ -8,8 +8,8 @@ import { renderCrossGuide } from '../scripts/render-cross-segment-guides.mjs'
 const selected = Object.entries(phase20CrossSegmentEvidence)
 const guides = new Map(crossSegmentGuides.map(guide => [guide.slug, guide]))
 
-test('ten preexisting cross-model decisions use two distinct official grade rows and preserve their own next question', async () => {
-  assert.equal(selected.length, 10)
+test('eleven preexisting cross-model decisions use two distinct official grade rows and preserve their own next question', async () => {
+  assert.equal(selected.length, 11)
   const questions = new Set()
   for (const [slug, { ids, question }] of selected) {
     const guide = guides.get(slug)
@@ -39,4 +39,18 @@ test('ten preexisting cross-model decisions use two distinct official grade rows
     for (const row of rows) assert.ok(html.includes(row.source), `${slug}: manufacturer row linked`)
     assert.ok(html.includes(question), `${slug}: decision belongs to this page`)
   }
+})
+
+test('2022 Voxy and Step WGN gasoline FF grades keep fuel example conditional on official WLTC values', async () => {
+  const slug = 'voxy90-stepwgn-rp6-2022-purchase-choice'
+  const { ids, fuelScenario } = phase20CrossSegmentEvidence[slug]
+  assert.deepEqual(ids, ['representative', 'honda-202205-stepwgn-air-gas-ff-seven'])
+  assert.deepEqual(fuelScenario, { distanceKm: 10000, yenPerLitre: 170 })
+  const html = await renderCrossGuide(guides.get(slug))
+  assert.match(html, /2022年1月 S-G ガソリン 2WD・7人乗り/)
+  assert.match(html, /2022年5月 STEP WGN AIR 1\.5L ガソリン・FF・7人乗り/)
+  assert.match(html, /15\.0 km\/L（WLTC）/)
+  assert.match(html, /13\.9 km\/L（WLTC）/)
+  assert.match(html, /約113,333円、右が約122,302円、差は約8,969円/)
+  assert.match(html, /実際の購入総額を入力/)
 })

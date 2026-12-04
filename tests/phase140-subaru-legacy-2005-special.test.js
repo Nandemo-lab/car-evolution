@@ -41,6 +41,8 @@ test('two special-grade purchase guides cite each exact grade and both launch do
       assert.ok(html.includes(`href="${row.source}"`))
       assert.ok(html.includes(`href="${row.releaseSource}"`))
     }
+    assert.ok(html.includes('<a href="/legacy-bp-2005-20gt-at-vs-mt-ownership.html">2005年2.0GTの5ATと5MTを比較</a>'))
+    assert.ok(html.includes('<a href="/legacy-bp-2003-vs-2006-face.html">2003年と2006年の外観条件</a>'))
     assert.ok(!html.includes('<img'))
     assert.ok(html.includes('/used-car-estimate-compare.html'))
   }

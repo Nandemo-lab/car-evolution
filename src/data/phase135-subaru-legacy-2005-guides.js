@@ -7,6 +7,7 @@ const common = {
     '支払総額、購入直後の整備、燃料・消耗品、保証を同じ保有期間で見積もる。',
   ],
   related: ['/legacy-bp-2003-vs-2006-face.html', '/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html'],
+  relatedLabels: ['2003年と2006年の外観条件', '2006年2.0iとGT spec.Bの購入判断'],
 }
 
 export const phase135SubaruLegacy2005Guides = [
