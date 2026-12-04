@@ -16,12 +16,15 @@ test('production deployment remains a one-shot, reviewed main-branch operation',
   assert.match(triggers, /^  workflow_dispatch:/m)
   assert.doesNotMatch(triggers, /^  (?:push|pull_request|schedule|repository_dispatch):/m)
   assert.match(workflow, /expected_sha:[\s\S]*?required: true/)
-  assert.match(workflow, /release_scope:[\s\S]*?default: phase-n-staged[\s\S]*?phase-n-staged[\s\S]*?full-candidate/)
+  assert.doesNotMatch(workflow, /full-candidate|inputs\.release_scope/)
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/)
   assert.match(workflow, /environment: carvista-production/)
   assert.match(workflow, /test "\$GITHUB_SHA" = "\$\{\{ inputs\.expected_sha \}\}"/)
   assert.match(workflow, /group: carvista-static-production[\s\S]*?cancel-in-progress: false/)
-  assert.match(workflow, /staged-release-candidate\.mjs package[\s\S]*?release-diff\.mjs[\s\S]*?wrangler@[^\s]+ deploy --config "\$RELEASE_CONFIG"/)
+  assert.match(workflow, /staged-release-candidate\.mjs package[\s\S]*?release-diff\.mjs[\s\S]*?wrangler@[^\s]+ deploy --config wrangler\.staged\.deploy\.jsonc/)
+  assert.match(workflow, /previousUrlCount!==111\|\|r\.newUrlCount!==150\|\|r\.candidateUrlCount!==261/)
+  assert.match(workflow, /rm release-staged\/phase-n-release-manifest\.json/)
+  assert.match(workflow, /steps\.deploy\.outcome == 'success'[\s\S]*?wrangler@[^\s]+ rollback/)
   assert.equal((workflow.match(/\bwrangler@[^\s]+ deploy\b/g) ?? []).length, 1)
 })
 
@@ -46,7 +49,12 @@ test('no scheduled or source-change workflow can deploy the production worker', 
     assert.match(triggers, /^  workflow_dispatch:/m, file)
     assert.doesNotMatch(triggers, /^  (?:push|pull_request|schedule|repository_dispatch):/m, file)
     assert.match(workflow, /environment: carvista-production/, file)
-    assert.match(workflow, /inputs\.expected_sha/, file)
-    assert.match(workflow, /inputs\.release_scope/, file)
+    if (file === 'deploy-approved-top-only.yml') {
+      assert.match(workflow, /APPROVED_SHA: 8573baf161e99f1cd02734d5acd06cdafa38d997/, file)
+      assert.match(workflow, /git rev-parse HEAD/, file)
+    } else {
+      assert.match(workflow, /inputs\.expected_sha/, file)
+      assert.match(workflow, /wrangler\.staged\.deploy\.jsonc/, file)
+    }
   }
 })
