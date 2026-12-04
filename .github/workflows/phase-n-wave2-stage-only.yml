@@ -35,6 +35,10 @@ jobs:
           test "$(git rev-parse HEAD)" = '7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4'
           npm ci
           npm run build:cloudflare
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
       - name: Verify exact 261 production baseline and reproduce 200-page selection
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
