@@ -45,6 +45,7 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
     await mkdir(join(file, '..'), { recursive: true })
     const body = path === '/' ? '<a href="/cars/deferred-a/">Future car</a>' :
       path === '/cars/selected-0/' ? '<a href="https://carvista.jp/cars/deferred-b/?from=stage">More details</a><a href="/cars/live.html">live car</a>' :
+      path === '/cars/selected-1/' ? '<div class="vehicle-guides-grid"><a href="/cars/deferred-a/"><img src="/card.png" alt="deferred">Future card</a></div>' :
       '<a href="/cars/live.html">live car</a>'
     await writeFile(file, page(path, body))
   }
@@ -54,6 +55,7 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   await writeFile(join(root, '_redirects'), '/legacy / 301\n')
   await writeFile(join(root, '404.html'), page('/404.html'))
   await writeFile(join(root, 'app.js'), 'console.log("asset")\n')
+  await writeFile(join(root, 'card.png'), 'image bytes')
   livePaths.push(liveCar)
   const selection = { targetCount: 100, selected: selectedPaths.map(path => ({ path })) }
   const report = await auditAndPackageStage({
@@ -69,23 +71,26 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   assert.doesNotMatch(redirects, /deferred-a|deferred-b/)
   assert.equal(report.deferredRedirects, 0)
   assert.equal(report.deferredWithoutRedirect.length, 2)
-  assert.equal(report.removedDeferredLinks, 2)
+  assert.equal(report.removedDeferredLinks, 3)
   const home = await readFile(join(output, 'index.html'), 'utf8')
   const selected = await readFile(join(output, 'cars/selected-0/index.html'), 'utf8')
+  const card = await readFile(join(output, 'cars/selected-1/index.html'), 'utf8')
   assert.match(home, /Future car/)
   assert.doesNotMatch(home, /href="\/cars\/deferred-a\//)
   assert.match(selected, /More details/)
   assert.doesNotMatch(selected, /href="https:\/\/carvista.jp\/cars\/deferred-b\//)
   assert.match(selected, /href="\/cars\/live.html"/)
   assert.match(selected, /phase-n-visibility.js/)
+  assert.doesNotMatch(card, /<img|Future card|deferred-a/)
   const guard = await readFile(join(output, 'phase-n-visibility.js'), 'utf8')
   assert.ok(guard.includes('/cars/selected-0/'))
   assert.ok(!guard.includes('/cars/deferred-a/'))
   assert.ok(!guard.includes('/cars/deferred-b/'))
   let onMutation
-  const makeLink = href => ({
+  const makeLink = (href, card = false) => ({
     nodeType: 1, baseURI: origin + '/', href, removed: false, childNodes: ['visible text'],
-    matches: () => true, querySelectorAll: () => [],
+    matches: () => true, querySelectorAll: () => [], querySelector: () => card ? {} : null,
+    closest: () => card ? {} : null, remove() { this.removed = true },
     getAttribute: () => href, replaceWith(...nodes) { this.removed = nodes.join('') === 'visible text' },
   })
   const initial = makeLink('/cars/deferred-a/')
@@ -105,7 +110,32 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   const injected = makeLink('https://carvista.jp/cars/deferred-b/?dynamic=1')
   onMutation([{ type: 'childList', addedNodes: [injected] }])
   assert.equal(injected.removed, true)
+  const injectedCard = makeLink('/cars/deferred-a/', true)
+  onMutation([{ type: 'childList', addedNodes: [injectedCard] }])
+  assert.equal(injectedCard.removed, true)
   assert.equal(await readFile(join(output, 'app.js'), 'utf8'), 'console.log("asset")\n')
+})
+
+test('repair mode preserves the exact 261-URL sitemap and excludes unpublished guide images', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-stage-repair-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-stage-repair-output-'))
+  const live = ['/', ...Array.from({ length: 260 }, (_, i) => `/page-${i}.html`)]
+  const deferred = '/future.html'
+  for (const path of [...live, deferred]) {
+    await writeFile(join(root, path === '/' ? 'index.html' : path.slice(1)), page(path,
+      path === '/' ? '<div class="vehicle-guides-grid"><a href="/future.html"><img src="/card.png" alt="future">Future guide</a></div>' : ''))
+  }
+  await writeFile(join(root, '404.html'), page('/404.html'))
+  await writeFile(join(root, 'card.png'), 'image bytes')
+  const liveXml = sitemap(live)
+  const report = await auditAndPackageStage({ dist: root, output, liveXml,
+    candidateXml: sitemap([...live, deferred]), selection: { releaseType: 'stage1-repair', targetCount: 0, selected: [] }, candidateSha: 'c'.repeat(40) })
+  assert.equal(report.releaseType, 'stage1-repair')
+  assert.equal(report.stagedUrlCount, 261)
+  assert.equal(report.addedUrlCount, 0)
+  assert.equal(report.deferredUrlCount, 1)
+  assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
+  assert.doesNotMatch(await readFile(join(output, 'index.html'), 'utf8'), /<img|Future guide|future\.html/)
 })
 
 test('staged package fails closed when a non-anchor href exposes a deferred URL', async () => {

@@ -77,6 +77,9 @@ const stripDeferredAnchors = (html, pathname, deferred) => html.replace(/<a\b[^>
     path = url.origin === origin ? url.pathname : null
   } catch { return anchor }
   if (!deferred.has(path)) return anchor
+  // Guide cards often contain full-resolution images. Unwrapping the anchor
+  // leaves a bare image outside the `a > img` sizing rule and overflows mobile.
+  if (/<img\b|class\s*=\s*["'][^"']*vehicle-guide/i.test(anchor)) return ''
   return anchor.replace(/^<a\b[^>]*>/i, '').replace(/<\/a>$/i, '')
 })
 
@@ -89,7 +92,10 @@ const visibilityGuard = includedPaths => `;(() => {
       const url = new URL(anchor.getAttribute('href'), anchor.baseURI)
       const sameSite = url.origin === location.origin || url.origin === 'https://carvista.jp' || url.origin === 'https://www.carvista.jp' || url.origin === 'http://carvista.jp' || url.origin === 'http://www.carvista.jp'
       const pagePath = url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')
-      if (sameSite && pagePath && !included.has(url.pathname)) anchor.replaceWith(...anchor.childNodes)
+      if (sameSite && pagePath && !included.has(url.pathname)) {
+        if (anchor.querySelector('img') || anchor.closest('.vehicle-guides-grid')) anchor.remove()
+        else anchor.replaceWith(...anchor.childNodes)
+      }
     } catch { /* invalid URLs cannot resolve to a published page */ }
   }
   const clean = node => {
@@ -134,7 +140,10 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   const missingLive = livePaths.filter(path => !candidate.has(path))
   if (missingLive.length) throw new Error(`candidate does not preserve ${missingLive.length} live URLs: ${missingLive.slice(0, 5).join(', ')}`)
   const selectedRows = selection.selected
-  if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
+  const repair = selection.releaseType === 'stage1-repair'
+  if (repair) {
+    if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
+  } else if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
   const selectedPaths = selectedRows.map(row => row.path)
   if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
   if (selectedPaths.some(path => live.has(path) || !candidate.has(path))) throw new Error('staged URL must be new and present in candidate')
@@ -187,14 +196,14 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   }
   if (errors.length) throw new Error(errors.join('\n'))
   const stagedPaths = candidatePaths.filter(path => included.has(path))
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
+  const sitemap = repair ? liveXml : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
   const baseRedirects = await readFile(join(dist, '_redirects'), 'utf8').catch(() => '')
   await writeFile(join(output, 'sitemap.xml'), sitemap)
   const unsafeRules = baseRedirects.split('\n').filter(line => deferred.has(line.trim().split(/\s+/)[0]))
   if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
   await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
   const report = {
-    generatedAt: new Date().toISOString(), candidateSha, approvalState: 'OWNER_APPROVAL_REQUIRED',
+    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
     publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
     selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,
@@ -207,7 +216,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
 
 async function cli() {
   const [command, liveFile, candidateFile, dist, output, fifth, sixth] = process.argv.slice(2)
-  if (!['select', 'package'].includes(command)) throw new Error('usage: select LIVE CANDIDATE DIST OUTPUT TARGET SOURCE_SHA | package LIVE CANDIDATE DIST OUTPUT SELECTION SHA')
+  if (!['select', 'package', 'repair'].includes(command)) throw new Error('usage: select LIVE CANDIDATE DIST OUTPUT TARGET SOURCE_SHA | package LIVE CANDIDATE DIST OUTPUT SELECTION SHA | repair LIVE CANDIDATE DIST OUTPUT SOURCE_SHA')
   const liveXml = await readFile(liveFile, 'utf8')
   const candidateXml = await readFile(candidateFile, 'utf8')
   if (command === 'select') {
@@ -218,8 +227,8 @@ async function cli() {
     await writeFile(output, JSON.stringify({ version: 1, sourceCandidateSha, policy: 'source-backed purchase and comparison pages; fixed before OWNER approval', targetCount, selected }, null, 2) + '\n')
     console.log(JSON.stringify({ targetCount, selected: selected.length, first: selected.slice(0, 5).map(row => row.path) }))
   } else {
-    const selection = JSON.parse(await readFile(fifth, 'utf8'))
-    const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: sixth })
+    const selection = command === 'repair' ? { releaseType: 'stage1-repair', targetCount: 0, selected: [] } : JSON.parse(await readFile(fifth, 'utf8'))
+    const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: command === 'repair' ? fifth : sixth })
     console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects, removedDeferredLinks: report.removedDeferredLinks }))
   }
 }
