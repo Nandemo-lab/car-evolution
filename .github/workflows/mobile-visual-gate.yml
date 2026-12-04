@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 040725f5c414d750c63bf66598247ce849ef5b36
+          ref: 46c3849dde0dbe1be5d07c5798c0f9fe91d70f79
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -30,7 +30,7 @@ jobs:
           test "$status" = 403
           curl -sSI https://carvista-static-preview.nandemomail24.workers.dev/cars/noah.html | grep -qi 'x-robots-tag: noindex, nofollow'
       - name: Check approved production routes and ad placement
-        run: MOBILE_QA_ORIGIN=https://carvista.jp MOBILE_QA_PATHS=/,/cars/noah.html,/noah-80-vs-90.html,/cars/prius.html,/cars/freed.html,/cars/spacia.html,/cars/n-box.html,/cars/vezel.html,/cars/sienta.html,/cars/esquire.html,/cars/solio.html,/prius-30-vs-50.html,/prius-50-vs-60.html MOBILE_QA_OUTPUT_DIR=mobile-production-evidence node scripts/mobile-visual-gate.mjs
+        run: MOBILE_QA_OLD_LIVE_REFERRAL=1 MOBILE_QA_ORIGIN=https://carvista.jp MOBILE_QA_PATHS=/,/cars/noah.html,/noah-80-vs-90.html,/cars/prius.html,/cars/freed.html,/cars/spacia.html,/cars/n-box.html,/cars/vezel.html,/cars/sienta.html,/cars/esquire.html,/cars/solio.html,/prius-30-vs-50.html,/prius-50-vs-60.html MOBILE_QA_OUTPUT_DIR=mobile-production-evidence node scripts/mobile-visual-gate.mjs
       - name: Check approved production TOP at 1440px
         run: |
           node --input-type=module <<'NODE'
