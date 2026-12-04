@@ -12,7 +12,7 @@ test('one publication switch suppresses all six approved placements without chan
   }
   assert.equal(affiliateDestinations.valuation.creativeHtml, creative)
 })
-import { commerceJourneyClickDetails, referralClickDetails } from '../src/referral-events.js'
+import { commerceJourneyClickDetails, purchaseToolClickDetails, referralClickDetails } from '../src/referral-events.js'
 
 test('no advertising block appears without an approved and enabled partner', () => {
   assert.equal(vehicleDecisionHtml(), '')
@@ -164,4 +164,21 @@ test('pre-ad cost-tool journey records only fixed internal routes and no user in
   })
   assert.equal(commerceJourneyClickDetails({ ...link, getAttribute: () => '/trade-in-vs-separate-sale.html?email=x' }, '/cars/noah.html'), null)
   assert.equal(commerceJourneyClickDetails(link, '/cars/noah.html?query=x'), null)
+})
+
+test('editorial purchase-tool journey measures page and position without selected vehicles or form data', () => {
+  const link = {
+    getAttribute: name => name === 'href' ? '/used-car-estimate-compare.html?spec=voxy%3A3%3Asecret' : null,
+    hasAttribute: () => false,
+    closest: selector => selector === '.guide-actions' ? {} : null,
+  }
+  assert.deepEqual(purchaseToolClickDetails(link, '/voxy-80-used-check.html', 'https://carvista.jp'), {
+    name: 'open_purchase_tool',
+    parameters: { page_path: '/voxy-80-used-check.html', destination: '/used-car-estimate-compare.html',
+      placement: 'editorial', placement_slot: 'guide-actions' },
+  })
+  assert.equal(purchaseToolClickDetails({ ...link, hasAttribute: name => name === 'data-commerce-step' }, '/cars/voxy.html', 'https://carvista.jp'), null)
+  assert.equal(purchaseToolClickDetails({ ...link, getAttribute: () => 'https://px.a8.net/svt/ejp?a8mat=x' }, '/cars/voxy.html', 'https://carvista.jp'), null)
+  assert.equal(purchaseToolClickDetails({ ...link, getAttribute: () => '/unapproved-destination.html' }, '/cars/voxy.html', 'https://carvista.jp'), null)
+  assert.equal(purchaseToolClickDetails(link, '/voxy-80-used-check.html?query=private', 'https://carvista.jp'), null)
 })
