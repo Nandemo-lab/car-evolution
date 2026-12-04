@@ -23,7 +23,7 @@ jobs:
       - name: Checkout fixed development source without deploying it
         uses: actions/checkout@v4
         with:
-          ref: 763561c680205da111b4de837ebdb263fecff344
+          ref: 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -32,27 +32,27 @@ jobs:
       - name: Build and audit full source in isolation
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '763561c680205da111b4de837ebdb263fecff344'
+          test "$(git rev-parse HEAD)" = '7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4'
           npm ci
           npm run build:cloudflare
       - name: Verify exact 261 production baseline and reproduce 200-page selection
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
           cp gate/scripts/phase-n-wave2-select.mjs candidate/scripts/
-          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 763561c680205da111b4de837ebdb263fecff344 200
+          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4 200
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-n-wave2-urls.json'))
           const recomputed = JSON.parse(readFileSync('/tmp/carvista-wave2-reselected.json'))
           const paths = x => x.selected.map(row => row.path)
           if (JSON.stringify(paths(fixed)) !== JSON.stringify(paths(recomputed)) ||
-              fixed.deferredCount !== 530 || fixed.baselineUrlCount !== 261 || fixed.sourceCandidateSha !== '763561c680205da111b4de837ebdb263fecff344')
+              fixed.deferredCount !== 530 || fixed.baselineUrlCount !== 261 || fixed.sourceCandidateSha !== '7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4')
             throw new Error('Second-wave selection differs from reviewed list or 261 baseline')
           NODE
       - name: Package only 261 existing and 200 approved-candidate URLs
         working-directory: candidate
         run: |
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 763561c680205da111b4de837ebdb263fecff344
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m = JSON.parse(readFileSync('/tmp/carvista-wave2-stage/phase-n-release-manifest.json'))
