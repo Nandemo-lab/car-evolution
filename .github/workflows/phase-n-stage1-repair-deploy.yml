@@ -1,0 +1,118 @@
+name: Repair CarVista 261 URL mobile overflow (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main workflow commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout protected workflow and review files
+        uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - name: Confirm exact reviewed main workflow
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/main'
+          [[ '${{ inputs.expected_sha }}' =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = '${{ inputs.expected_sha }}'
+          test "$(git -C gate rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Checkout fixed repair source
+        uses: actions/checkout@v4
+        with:
+          ref: 1f795bbf12c075c01cd0f43736434388edd2df2b
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and audit unchanged content, images and advertising
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '1f795bbf12c075c01cd0f43736434388edd2df2b'
+          npm ci
+          npm run build:cloudflare
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+      - name: Require current 261 sitemap and package zero-addition repair
+        working-directory: candidate
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-stage1-live.xml
+          test "$(grep -c '<loc>' /tmp/carvista-stage1-live.xml)" -eq 261
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-stage1-live.xml dist/sitemap.xml dist release-staged 1f795bbf12c075c01cd0f43736434388edd2df2b
+          cmp /tmp/carvista-stage1-live.xml release-staged/sitemap.xml
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('release-staged/phase-n-release-manifest.json'))
+          if (m.releaseType !== 'stage1-repair' || m.liveUrlCount !== 261 || m.addedUrlCount !== 0 ||
+              m.stagedUrlCount !== 261 || m.deferredUrlCount !== 728 || m.deferredRedirects !== 0 ||
+              m.publicationPerformed || m.indexingPerformed) throw new Error('Repair scope changed')
+          NODE
+          rm release-staged/phase-n-release-manifest.json
+          test ! -e release-staged/phase-n-release-manifest.json
+      - name: Capture approved 261 URL Worker for automatic recovery
+        id: baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const d = await r.json()
+          const v = d.result?.deployments?.[0]?.versions
+          if (!r.ok || !d.success || v?.length !== 1 || v[0].percentage !== 100 ||
+              v[0].version_id !== '69214fa6-fb9a-4ff2-ac3b-cd56a64e5ea5')
+            throw new Error('Current 261 URL Worker moved; new OWNER review required')
+          appendFileSync(process.env.GITHUB_OUTPUT, `version=${v[0].version_id}\n`)
+          console.log(`Recovery Worker version: ${v[0].version_id}`)
+          NODE
+      - name: Deploy zero-addition repair to existing Worker
+        id: deploy
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc
+      - name: Verify every live URL, canonical and approved image
+        working-directory: candidate
+        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+      - name: Verify affected production mobile widths
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          cp gate/scripts/phase-n-stage1-repair-mobile.mjs candidate/scripts/
+          for i in 1 2 3 4; do
+            if node candidate/scripts/phase-n-stage1-repair-mobile.mjs https://carvista.jp; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Restore captured 261 URL Worker if postlive checks fail
+        id: rollback
+        if: ${{ failure() && steps.deploy.outcome == 'success' && steps.baseline.outputs.version != '' }}
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 rollback '${{ steps.baseline.outputs.version }}' --name carvista-static --message 'Restore approved 261 URL Worker after repair verification failure'
+      - name: Verify restored 261 URL baseline
+        if: ${{ always() && steps.rollback.outcome == 'success' }}
+        working-directory: candidate
+        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
