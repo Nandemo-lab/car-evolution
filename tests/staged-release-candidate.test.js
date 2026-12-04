@@ -95,7 +95,9 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
     constructor(fn) { onMutation = fn }
     observe() {}
   }
-  runInNewContext(guard, { URL, location: { origin }, document, MutationObserver })
+  const window = {}
+  runInNewContext(guard, { URL, location: { origin }, document, MutationObserver, window })
+  assert.equal(window.__carvistaStageGuardReady, true)
   assert.equal(initial.removed, true)
   assert.equal(safe.removed, false)
   const injected = makeLink('https://carvista.jp/cars/deferred-b/?dynamic=1')
