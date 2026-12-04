@@ -54,22 +54,31 @@ export async function selectReleasePages({ dist, livePaths, candidatePaths, targ
   return [...essentials, ...sourceBacked.slice(0, targetCount - essentials.length)]
 }
 
-const localTargets = html => [...html.matchAll(/href=["'](\/[^"'#?]*)(?:[?#][^"']*)?["']/g)].map(([, path]) => path)
 const localImages = html => [...html.matchAll(/(?:src|content)=["'](\/[^"']+\.(?:png|webp|jpe?g|svg|ico))["']/gi)].map(([, path]) => path)
-const normalized = value => value.toLowerCase().replace(/[^a-z0-9]/g, '')
-const fallbackFor = (pathname, html, live, included) => {
-  const linkedCar = localTargets(html).find(path => path.startsWith('/cars/') && live.has(path))
-  if (linkedCar) return linkedCar
-  const key = normalized(pathname)
-  const namedCar = [...live].filter(path => path.startsWith('/cars/'))
-    .find(path => key.includes(normalized(path.slice('/cars/'.length, -'.html'.length))))
-  if (namedCar) return namedCar
-  if (/parking|garage|駐車/i.test(pathname) && included.has('/parking-clearance.html')) return '/parking-clearance.html'
-  if (/estimate|trade-in|sale|selling|replacement-cost/i.test(pathname) && included.has('/used-car-estimate-compare.html')) return '/used-car-estimate-compare.html'
-  if (/used|condition|registration-year/i.test(pathname) && included.has('/used-car-condition-checklist.html')) return '/used-car-condition-checklist.html'
-  if (/compare|family/i.test(pathname) && included.has('/choose-two-vehicles.html')) return '/choose-two-vehicles.html'
-  return null
-}
+
+// Parse root-relative, relative, and same-origin absolute links against the actual page.
+// Only href attributes are navigation links; canonical and other link tags are audited too.
+const hrefPaths = (html, pathname) => [...html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)]
+  .map(([, , href]) => {
+    try {
+      const url = new URL(href, new URL(pathname, origin))
+      return url.origin === origin ? url.pathname : null
+    } catch { return null }
+  }).filter(Boolean)
+
+// A deferred URL must never appear in a published page. Keep the anchor's text
+// for context, but remove the navigation itself; no automatic broad hub redirect.
+const stripDeferredAnchors = (html, pathname, deferred) => html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+  const href = /\bhref\s*=\s*(["'])(.*?)\1/i.exec(anchor)
+  if (!href) return anchor
+  let path
+  try {
+    const url = new URL(href[2], new URL(pathname, origin))
+    path = url.origin === origin ? url.pathname : null
+  } catch { return anchor }
+  if (!deferred.has(path)) return anchor
+  return anchor.replace(/^<a\b[^>]*>/i, '').replace(/<\/a>$/i, '')
+})
 
 async function copyNonHtml(source, destination, prefix = '') {
   for (const entry of await readdir(source, { withFileTypes: true })) {
@@ -100,8 +109,8 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
 
   const included = new Set([...livePaths, ...selectedPaths])
   const omitted = candidatePaths.filter(path => !included.has(path))
-  const redirects = []
-  const deferredWithoutRedirect = []
+  const deferredWithoutRedirect = [...omitted]
+  const deferred = new Set(omitted)
   const errors = []
   const evidence = []
   for (const pathname of included) {
@@ -114,19 +123,11 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
     for (const image of localImages(html)) {
       try { if (!(await stat(join(dist, image.slice(1)))).isFile()) errors.push(`${pathname}: image missing ${image}`) } catch { errors.push(`${pathname}: image missing ${image}`) }
     }
-    const unresolved = localTargets(html).filter(target => candidate.has(target) && !included.has(target))
+    const unresolved = hrefPaths(html, pathname).filter(target => deferred.has(target))
     evidence.push({ path: pathname, deferredLinks: [...new Set(unresolved)] })
   }
-  const requiredDeferred = new Set(evidence.flatMap(row => row.deferredLinks))
-  for (const pathname of omitted) {
-    const html = await readFile(htmlFile(dist, pathname), 'utf8')
-    const fallback = fallbackFor(pathname, html, live, included)
-    if (fallback) redirects.push(`${pathname} ${fallback} 302`)
-    else deferredWithoutRedirect.push(pathname)
-  }
-  const redirectedPaths = new Set(redirects.map(line => line.split(' ')[0]))
-  const brokenDependencies = [...requiredDeferred].filter(path => !redirectedPaths.has(path))
-  if (brokenDependencies.length) errors.push(`included pages link to ${brokenDependencies.length} deferred URLs without a relevant fallback: ${brokenDependencies.slice(0, 5).join(', ')}`)
+  // The omitted URLs have never been published. A generic model or topic hub is
+  // not equivalent to a specific grade and year decision; serve a real 404.
   if (errors.length) throw new Error(errors.join('\n'))
 
   await rm(output, { recursive: true, force: true })
@@ -136,22 +137,35 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
     const source = htmlFile(dist, pathname)
     const target = htmlFile(output, pathname)
     await mkdir(dirname(target), { recursive: true })
-    await cp(source, target)
+    const original = await readFile(source, 'utf8')
+    const safeHtml = stripDeferredAnchors(original, pathname, deferred)
+    const remaining = hrefPaths(safeHtml, pathname).filter(path => deferred.has(path))
+    if (remaining.length) throw new Error(`${pathname}: deferred URL remains in published HTML: ${remaining.slice(0, 5).join(', ')}`)
+    await writeFile(target, safeHtml)
   }
   for (const support of ['404.html']) {
-    try { await cp(join(dist, support), join(output, support)) } catch { errors.push(`support HTML missing: ${support}`) }
+    try {
+      const original = await readFile(join(dist, support), 'utf8')
+      const safeHtml = stripDeferredAnchors(original, '/' + support, deferred)
+      const remaining = hrefPaths(safeHtml, '/' + support).filter(path => deferred.has(path))
+      if (remaining.length) throw new Error(`${support}: deferred URL remains: ${remaining.join(', ')}`)
+      await writeFile(join(output, support), safeHtml)
+    } catch (error) { errors.push(`support HTML invalid: ${support}: ${error.message}`) }
   }
   if (errors.length) throw new Error(errors.join('\n'))
   const stagedPaths = candidatePaths.filter(path => included.has(path))
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
   const baseRedirects = await readFile(join(dist, '_redirects'), 'utf8').catch(() => '')
   await writeFile(join(output, 'sitemap.xml'), sitemap)
-  await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n${redirects.join('\n')}\n`)
+  const unsafeRules = baseRedirects.split('\n').filter(line => deferred.has(line.trim().split(/\s+/)[0]))
+  if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
+  await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
   const report = {
     generatedAt: new Date().toISOString(), candidateSha, approvalState: 'OWNER_APPROVAL_REQUIRED',
     publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
-    selectedPaths, deferredRedirects: redirects.length, deferredWithoutRedirect, evidence,
+    selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,
+    removedDeferredLinks: evidence.reduce((sum, row) => sum + row.deferredLinks.length, 0), evidence,
     checks: { liveUrlsPreserved: true, selfCanonical: true, noNoindex: true, localImagesPresent: true },
   }
   await writeFile(join(output, 'phase-n-release-manifest.json'), JSON.stringify(report, null, 2) + '\n')
@@ -173,7 +187,7 @@ async function cli() {
   } else {
     const selection = JSON.parse(await readFile(fifth, 'utf8'))
     const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: sixth })
-    console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects }))
+    console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects, removedDeferredLinks: report.removedDeferredLinks }))
   }
 }
 
