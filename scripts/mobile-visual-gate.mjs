@@ -119,7 +119,10 @@ try {
       })() : null
       // A disposable internal link inside the wrapper must never be counted
       // as an A8 click. Never click the real creative or send a test event.
-      const analyticsProbe = production && path === '/cars/noah.html' ? await page.evaluate(() => {
+      // Test the candidate's referral handler before release. The existing
+      // live Worker still has the old handler until the approved cutover.
+      const analyticsProbe = path === '/cars/noah.html' &&
+        !(production && process.env.MOBILE_QA_OLD_LIVE_REFERRAL === '1') ? await page.evaluate(() => {
         const wrapper = document.querySelector('details[data-vehicle-intent="valuation"] [data-referral="valuation"]')
         if (!wrapper) return { passed: false, reason: 'approved placement missing' }
         const mock = document.createElement('a')
@@ -591,6 +594,6 @@ try {
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
 if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.withheldCompareProbe?.passed === false || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
-  (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
+  result.analyticsProbe?.passed === false || (production && (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
-    : result.affiliate.visible))))) process.exitCode = 1
+    : result.affiliate.visible)))) process.exitCode = 1
