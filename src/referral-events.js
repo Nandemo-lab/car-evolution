@@ -53,3 +53,34 @@ export function commerceJourneyClickDetails(link, pagePath) {
     },
   }
 }
+
+const purchaseTools = new Set([
+  '/choose-two-vehicles.html',
+  '/parking-clearance.html',
+  '/trade-in-vs-separate-sale.html',
+  '/used-car-condition-checklist.html',
+  '/used-car-estimate-compare.html',
+])
+
+// Measure the editorial step before a purchase or sale decision. The URL's
+// query (which can contain a selected vehicle) and all form values stay local.
+// Valuation precheck links have their own event and must not be counted twice.
+export function purchaseToolClickDetails(link, pagePath, pageOrigin) {
+  if (!link?.getAttribute || link.hasAttribute?.('data-commerce-step') ||
+      !/^\/(?:[a-z0-9/-]*\.html)?$/.test(pagePath ?? '')) return null
+  const href = link.getAttribute('href')
+  if (!href) return null
+  try {
+    const origin = new URL(pageOrigin)
+    const destination = new URL(href, origin)
+    if (destination.origin !== origin.origin || !purchaseTools.has(destination.pathname) ||
+        destination.pathname === pagePath) return null
+    const placementSlot = link.closest?.('.guide-actions') ? 'guide-actions' :
+      link.closest?.('.comparison-cta') ? 'comparison-cta' : 'article-link'
+    return {
+      name: 'open_purchase_tool',
+      parameters: { page_path: pagePath, destination: destination.pathname,
+        placement: 'editorial', placement_slot: placementSlot },
+    }
+  } catch { return null }
+}

@@ -1,6 +1,7 @@
 // Analytics stays dormant until VITE_GA_MEASUREMENT_ID is configured in the
 // deployment environment. This lets the site ship event definitions before
 // any visitor data is collected.
+import { purchaseToolClickDetails } from './referral-events.js'
 const measurementId = import.meta.env?.VITE_GA_MEASUREMENT_ID
 const browserWindow = typeof window === 'undefined' ? null : window
 // Isolated Cloudflare previews retain the production build's measurement ID.
@@ -37,3 +38,12 @@ export function trackEvent(name, parameters = {}) {
   browserWindow.dispatchEvent(new CustomEvent('carvista:analytics', { detail: { name, parameters: payload } }))
   if (analyticsEnabled && typeof browserWindow.gtag === 'function') browserWindow.gtag('event', name, payload)
 }
+
+// One delegated listener covers static guides and links inserted after load.
+// It does not follow a link, click a creative, or transmit a selected grade.
+if (browserWindow) document.addEventListener('click', event => {
+  const link = event.target?.closest?.('a[href]')
+  const details = purchaseToolClickDetails(link, browserWindow.location.pathname,
+    browserWindow.location.origin)
+  if (details) trackEvent(details.name, details.parameters)
+})
