@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import { auditAndPackageStage, scoreReleasePage, selectReleasePages } from '../scripts/staged-release-candidate.mjs'
 
@@ -76,6 +77,30 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   assert.match(selected, /More details/)
   assert.doesNotMatch(selected, /href="https:\/\/carvista.jp\/cars\/deferred-b\//)
   assert.match(selected, /href="\/cars\/live.html"/)
+  assert.match(selected, /phase-n-visibility.js/)
+  const guard = await readFile(join(output, 'phase-n-visibility.js'), 'utf8')
+  assert.ok(guard.includes('/cars/deferred-a/'))
+  let onMutation
+  const makeLink = href => ({
+    nodeType: 1, baseURI: origin + '/', href, removed: false, childNodes: ['visible text'],
+    matches: () => true, querySelectorAll: () => [],
+    getAttribute: () => href, replaceWith(...nodes) { this.removed = nodes.join('') === 'visible text' },
+  })
+  const initial = makeLink('/cars/deferred-a/')
+  const safe = makeLink('/cars/live.html')
+  const document = {
+    nodeType: 9, readyState: 'complete', querySelectorAll: () => [initial, safe],
+  }
+  class MutationObserver {
+    constructor(fn) { onMutation = fn }
+    observe() {}
+  }
+  runInNewContext(guard, { URL, location: { origin }, document, MutationObserver })
+  assert.equal(initial.removed, true)
+  assert.equal(safe.removed, false)
+  const injected = makeLink('https://carvista.jp/cars/deferred-b/?dynamic=1')
+  onMutation([{ type: 'childList', addedNodes: [injected] }])
+  assert.equal(injected.removed, true)
   assert.equal(await readFile(join(output, 'app.js'), 'utf8'), 'console.log("asset")\n')
 })
 
