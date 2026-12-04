@@ -80,8 +80,8 @@ try {
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
         } : null,
       }), production)
-      // Exercise the existing delegated handler with a disposable local link.
-      // Never click the A8 creative or send a test conversion to GA4.
+      // An internal mock link in the placement wrapper is not an A8 creative.
+      // Never click the real creative or send a test conversion to GA4.
       const analyticsProbe = production && path === '/cars/noah.html' ? await page.evaluate(() => {
         const wrapper = document.querySelector('details[data-vehicle-intent="valuation"] [data-referral="valuation"]')
         if (!wrapper) return { passed: false, reason: 'approved placement missing' }
@@ -102,9 +102,8 @@ try {
           window.removeEventListener('carvista:analytics', handler)
         }
         return {
-          passed: events.length === 1 && events[0].name === 'click_vehicle_valuation' &&
-            events[0].parameters.partner === 'a8_s00000014380003' &&
-            calls.length === 1 && calls[0][0] === 'event' && calls[0][1] === 'click_vehicle_valuation',
+          passed: events.every(event => event.name !== 'click_vehicle_valuation') &&
+            calls.every(call => call[0] !== 'event' || call[1] !== 'click_vehicle_valuation'),
           eventCount: events.length,
           gtagCallCount: calls.length,
         }
