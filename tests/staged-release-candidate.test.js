@@ -32,7 +32,7 @@ test('selection fixes the requested number of unique, source-backed new URLs', a
   assert.ok(selected.every(row => row.signals.officialSources > 0))
 })
 
-test('staged package preserves live URLs, limits its sitemap and redirects deferred pages', async () => {
+test('staged package keeps 404s for deferred pages and removes every deferred internal anchor', async () => {
   const root = await mkdtemp(join(tmpdir(), 'carvista-stage-package-'))
   const output = await mkdtemp(join(tmpdir(), 'carvista-stage-output-'))
   const livePaths = ['/']
@@ -42,7 +42,10 @@ test('staged package preserves live URLs, limits its sitemap and redirects defer
   for (const path of candidatePaths) {
     const file = path === '/' ? join(root, 'index.html') : join(root, path.slice(1), 'index.html')
     await mkdir(join(file, '..'), { recursive: true })
-    await writeFile(file, page(path, path === '/' ? '' : '<a href="/cars/live.html">live car</a>'))
+    const body = path === '/' ? '<a href="/cars/deferred-a/">Future car</a>' :
+      path === '/cars/selected-0/' ? '<a href="https://carvista.jp/cars/deferred-b/?from=stage">More details</a><a href="/cars/live.html">live car</a>' :
+      '<a href="/cars/live.html">live car</a>'
+    await writeFile(file, page(path, body))
   }
   const liveCar = '/cars/live.html'
   candidatePaths.splice(1, 0, liveCar)
@@ -62,6 +65,34 @@ test('staged package preserves live URLs, limits its sitemap and redirects defer
   assert.match(stagedSitemap, /selected-99/)
   assert.doesNotMatch(stagedSitemap, /deferred-a/)
   const redirects = await readFile(join(output, '_redirects'), 'utf8')
-  assert.match(redirects, /\/cars\/deferred-a\/ \/cars\/live\.html 302/)
+  assert.doesNotMatch(redirects, /deferred-a|deferred-b/)
+  assert.equal(report.deferredRedirects, 0)
+  assert.equal(report.deferredWithoutRedirect.length, 2)
+  assert.equal(report.removedDeferredLinks, 2)
+  const home = await readFile(join(output, 'index.html'), 'utf8')
+  const selected = await readFile(join(output, 'cars/selected-0/index.html'), 'utf8')
+  assert.match(home, /Future car/)
+  assert.doesNotMatch(home, /href="\/cars\/deferred-a\//)
+  assert.match(selected, /More details/)
+  assert.doesNotMatch(selected, /href="https:\/\/carvista.jp\/cars\/deferred-b\//)
+  assert.match(selected, /href="\/cars\/live.html"/)
   assert.equal(await readFile(join(output, 'app.js'), 'utf8'), 'console.log("asset")\n')
+})
+
+test('staged package fails closed when a non-anchor href exposes a deferred URL', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-stage-unsafe-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-stage-unsafe-output-'))
+  const live = ['/']
+  const selected = Array.from({ length: 100 }, (_, i) => `/selected-${i}.html`)
+  const deferred = '/future.html'
+  for (const path of [...live, ...selected, deferred]) {
+    await writeFile(join(root, path === '/' ? 'index.html' : path.slice(1)),
+      page(path, path === selected[0] ? '<link rel="next" href="/future.html">' : ''))
+  }
+  await writeFile(join(root, '404.html'), page('/404.html'))
+  await assert.rejects(
+    auditAndPackageStage({ dist: root, output, liveXml: sitemap(live), candidateXml: sitemap([...live, ...selected, deferred]),
+      selection: { targetCount: 100, selected: selected.map(path => ({ path })) }, candidateSha: 'b'.repeat(40) }),
+    /deferred URL remains in published HTML/
+  )
 })
