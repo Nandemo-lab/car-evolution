@@ -28,7 +28,8 @@ assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CARVISTA_BROWSER_BIN || undefined })
 const failures = []
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+  const page = await context.newPage()
   for (const path of paths) {
     try {
       const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded', timeout: 20000 })
@@ -40,10 +41,18 @@ try {
         canonical: document.querySelector('link[rel="canonical"]')?.href,
         noindex: [...document.querySelectorAll('meta[name="robots"]')].some(meta => /noindex/i.test(meta.content)),
         hrefs: [...document.querySelectorAll('[href]')].map(node => node.getAttribute('href')),
+        viewport: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        overflowingElements: document.documentElement.scrollWidth > innerWidth + 1 ?
+          [...document.querySelectorAll('body *')].filter(node => node.getBoundingClientRect().right > innerWidth + 1)
+            .slice(0, 5).map(node => ({ tag: node.tagName, className: String(node.className).slice(0, 100),
+              right: Math.round(node.getBoundingClientRect().right), width: Math.round(node.getBoundingClientRect().width) })) : [],
       }))
       const expectedCanonical = new URL(path, 'https://carvista.jp').href
       if (state.canonical !== expectedCanonical) throw new Error('canonical: ' + state.canonical)
       if (state.noindex) throw new Error('noindex')
+      if (state.viewport !== 390 || state.documentWidth > state.viewport + 1)
+        throw new Error(`mobile viewport ${state.viewport}, document ${state.documentWidth}, offenders ${JSON.stringify(state.overflowingElements)}`)
       for (const href of state.hrefs) {
         const url = new URL(href, new URL(path, origin))
         if ((url.origin === origin || url.origin === 'https://carvista.jp') && omitted.has(url.pathname))
