@@ -36,6 +36,7 @@ import { phase30Pages } from './scripts/phase30-page-source.mjs'
 import { phaseGUsedGradeGuides } from './src/data/phaseg-used-grade-guides.js'
 import { phase134SubaruLegacy2006Guides } from './src/data/phase134-subaru-legacy-2006-guides.js'
 import { phase135SubaruLegacy2005Guides } from './src/data/phase135-subaru-legacy-2005-guides.js'
+import { phase140SubaruLegacy2005SpecialGuides } from './src/data/phase140-subaru-legacy-2005-special-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -598,6 +599,13 @@ const EDITORIAL_GUIDES = {
     models: [{ name: 'SUBARU LEGACY 4代目', url: '/cars/legacy.html' }],
   }])),
   ...Object.fromEntries(phase135SubaruLegacy2005Guides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.intro,
+    image: '/favicon.ico',
+    models: [{ name: 'SUBARU LEGACY 4代目', url: '/cars/legacy.html' }],
+  }])),
+  ...Object.fromEntries(phase140SubaruLegacy2005SpecialGuides.map(guide => [`${guide.slug}.html`, {
     name: guide.title,
     title: `${guide.title} | CarVista`,
     description: guide.intro,

@@ -24,7 +24,7 @@ test('phase135 registers 30 distinct official Legacy 2005 grade rows', () => {
 
 test('phase135 rows are appended once without overwriting earlier Legacy evidence', () => {
   const all = availableComparisonSpecs('legacy', 3)
-  assert.equal(all.length, 80)
+  assert.equal(all.length, 84)
   for (const expected of rows) assert.equal(all.filter(row => row.id === expected.id).length, 1)
   const earlier = all.filter(row => !rows.some(expected => expected.id === row.id))
   const earlierSources = new Set(earlier.map(row => row.source))

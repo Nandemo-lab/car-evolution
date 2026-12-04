@@ -33,6 +33,8 @@ export default {
     {title:'Outback',text:'ワゴンを基礎に車高とSUV機能を高めたクロスオーバー。国内では最後までLEGACY名を継承しました。',meta:'クロスオーバー'},
   ],
   guides:[
+    {href:'/legacy-bp-2005-20gt-vs-wr-limited-equipment.html',label:'2005年GTとWR-LIMITED',description:'同じ型式・出力で限定装備の真正性と初回整備を分ける。'},
+    {href:'/legacy-bp-2005-20gt-vs-gt-limited-brakes.html',label:'2005年GTとGT-LIMITED',description:'足回り・ブレーキの仕様変更を現車費用に反映。'},
     {href:'/legacy-bp-2005-20i-at-vs-mt-running-cost.html',label:'BP 2.0iの4ATと5MT',description:'同じ燃料・16インチで変速機別の初回整備を分ける。'},
     {href:'/legacy-bp-2005-20r-at-vs-mt-maintenance.html',label:'BP 2.0Rの4ATと5MT',description:'180/190psと変速機別の整備条件を確認。'},
     {href:'/legacy-bp-2005-20gt-at-vs-mt-ownership.html',label:'BP 2.0GTの5ATと5MT',description:'260/280psとターボ・変速機の保有費を分ける。'},
