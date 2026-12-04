@@ -1,0 +1,69 @@
+name: Phase N stage 1 mobile repair review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase-n-stage1-repair-verify.yml'
+      - 'docs/operations/phase-n-stage1-overflow-repair.md'
+      - 'scripts/phase-n-stage1-repair-mobile.mjs'
+      - 'scripts/staged-release-browser-gate.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout review-only gate
+        uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - name: Checkout fixed 261 URL repair source without deploying
+        uses: actions/checkout@v4
+        with:
+          ref: 1f795bbf12c075c01cd0f43736434388edd2df2b
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build source and run all quality gates
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '1f795bbf12c075c01cd0f43736434388edd2df2b'
+          npm ci
+          npm run build:cloudflare
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Package repair from exact current 261 sitemap
+        working-directory: candidate
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-stage1-live.xml
+          test "$(grep -c '<loc>' /tmp/carvista-stage1-live.xml)" -eq 261
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-stage1-live.xml dist/sitemap.xml dist /tmp/carvista-stage1-repair 1f795bbf12c075c01cd0f43736434388edd2df2b
+          cmp /tmp/carvista-stage1-live.xml /tmp/carvista-stage1-repair/sitemap.xml
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('/tmp/carvista-stage1-repair/phase-n-release-manifest.json'))
+          if (m.releaseType !== 'stage1-repair' || m.liveUrlCount !== 261 || m.addedUrlCount !== 0 ||
+              m.stagedUrlCount !== 261 || m.deferredUrlCount !== 728 || m.deferredRedirects !== 0 ||
+              m.publicationPerformed || m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED')
+            throw new Error('Repair scope changed')
+          NODE
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Audit 261 hydrated pages and the affected mobile widths
+        run: |
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          cp gate/scripts/phase-n-stage1-repair-mobile.mjs candidate/scripts/
+          python3 -m http.server 4177 --bind 127.0.0.1 --directory /tmp/carvista-stage1-repair > /tmp/carvista-stage1-repair-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4177/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-stage1-repair http://127.0.0.1:4177 261 0 728
+          node candidate/scripts/phase-n-stage1-repair-mobile.mjs http://127.0.0.1:4177
