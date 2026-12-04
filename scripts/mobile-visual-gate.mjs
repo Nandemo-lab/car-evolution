@@ -139,9 +139,13 @@ try {
           window.removeEventListener('carvista:analytics', handler)
         }
         return {
-          passed: events.length === 0 && calls.length === 0,
+          // A deferred <details> toggle can report an unrelated intent event
+          // while this probe runs. Only partner-click events are in scope.
+          passed: events.every(({ name }) => name !== 'click_vehicle_valuation') &&
+            calls.every(([kind, name]) => kind !== 'event' || name !== 'click_vehicle_valuation'),
           eventCount: events.length,
           gtagCallCount: calls.length,
+          eventNames: events.map(({ name }) => name),
         }
       }) : null
       const searchProbe = path === '/' ? await (async () => {
