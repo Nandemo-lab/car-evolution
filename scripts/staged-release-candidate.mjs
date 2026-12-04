@@ -102,6 +102,7 @@ const visibilityGuard = deferredPaths => `;(() => {
   }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] })
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => clean(document), { once: true })
   else clean(document)
+  window.__carvistaStageGuardReady = true
 })();\n`
 
 const installVisibilityGuard = html => {
