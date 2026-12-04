@@ -23,7 +23,7 @@ jobs:
       - name: Checkout fixed development source without deploying it
         uses: actions/checkout@v4
         with:
-          ref: 46c3849dde0dbe1be5d07c5798c0f9fe91d70f79
+          ref: dd39f1e98a40bb55913deacce53e344c27a0f914
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -32,32 +32,32 @@ jobs:
       - name: Build and audit full source in isolation
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '46c3849dde0dbe1be5d07c5798c0f9fe91d70f79'
+          test "$(git rev-parse HEAD)" = 'dd39f1e98a40bb55913deacce53e344c27a0f914'
           npm ci
           npm run build:cloudflare
       - name: Verify exact 261 production baseline and reproduce 200-page selection
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
           cp gate/scripts/phase-n-wave2-select.mjs candidate/scripts/
-          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 46c3849dde0dbe1be5d07c5798c0f9fe91d70f79 200
+          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json dd39f1e98a40bb55913deacce53e344c27a0f914 200
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-n-wave2-urls.json'))
           const recomputed = JSON.parse(readFileSync('/tmp/carvista-wave2-reselected.json'))
           const paths = x => x.selected.map(row => row.path)
           if (JSON.stringify(paths(fixed)) !== JSON.stringify(paths(recomputed)) ||
-              fixed.deferredCount !== 528 || fixed.baselineUrlCount !== 261 || fixed.sourceCandidateSha !== '46c3849dde0dbe1be5d07c5798c0f9fe91d70f79')
+              fixed.deferredCount !== 530 || fixed.baselineUrlCount !== 261 || fixed.sourceCandidateSha !== 'dd39f1e98a40bb55913deacce53e344c27a0f914')
             throw new Error('Second-wave selection differs from reviewed list or 261 baseline')
           NODE
       - name: Package only 261 existing and 200 approved-candidate URLs
         working-directory: candidate
         run: |
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 46c3849dde0dbe1be5d07c5798c0f9fe91d70f79
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json dd39f1e98a40bb55913deacce53e344c27a0f914
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m = JSON.parse(readFileSync('/tmp/carvista-wave2-stage/phase-n-release-manifest.json'))
           if (m.liveUrlCount !== 261 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 461 ||
-              m.deferredUrlCount !== 528 || m.deferredRedirects !== 0 || m.publicationPerformed || m.indexingPerformed ||
+              m.deferredUrlCount !== 530 || m.deferredRedirects !== 0 || m.publicationPerformed || m.indexingPerformed ||
               m.approvalState !== 'OWNER_APPROVAL_REQUIRED') throw new Error('Unsafe candidate manifest')
           NODE
       - name: Install isolated Chromium for hydrated-page audit
@@ -70,4 +70,4 @@ jobs:
           cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
           python3 -m http.server 4176 --bind 127.0.0.1 --directory /tmp/carvista-wave2-stage > /tmp/carvista-wave2-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4176/ >/dev/null && break; sleep 1; done
-          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave2-stage http://127.0.0.1:4176 261 200 528
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave2-stage http://127.0.0.1:4176 261 200 530

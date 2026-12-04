@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "sourceCandidateSha": "46c3849dde0dbe1be5d07c5798c0f9fe91d70f79",
+  "sourceCandidateSha": "dd39f1e98a40bb55913deacce53e344c27a0f914",
   "baselineUrlCount": 261,
   "targetCount": 200,
   "policy": "Official sources and substantive purchase decisions, existing-page links, image evidence, and per-model diversity. Search intent is a proxy, not measured volume.",
-  "candidateCount": 989,
-  "eligibleCount": 616,
-  "deferredCount": 528,
+  "candidateCount": 991,
+  "eligibleCount": 618,
+  "deferredCount": 530,
   "familyCounts": {
     "alphard": 7,
     "alphard30": 1,
@@ -34,11 +34,11 @@
     "hybrid": 1,
     "inspection": 1,
     "kicks": 4,
-    "legacy": 4,
+    "legacy": 5,
     "move": 1,
     "n-one": 2,
     "nbox": 19,
-    "noah": 12,
+    "noah": 11,
     "none": 1,
     "pajero": 1,
     "parking": 3,
@@ -2261,6 +2261,22 @@
       }
     },
     {
+      "path": "/legacy-bp-2005-20gt-vs-gt-limited-brakes.html",
+      "score": 109.57,
+      "signals": {
+        "officialSources": 4,
+        "substantiveCharacters": 1173,
+        "tableRows": 8,
+        "exactFacts": 12,
+        "purchaseTerms": 17,
+        "relatedLivePages": 7,
+        "decisionLinks": 2,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
       "path": "/nbox-jf3-2019-ex-vs-ex-turbo-super-slide-cost.html",
       "score": 109.44,
       "signals": {
@@ -2450,6 +2466,22 @@
         "image": "local-image-asset",
         "actionable": true,
         "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/legacy-bp-2005-20gt-vs-wr-limited-equipment.html",
+      "score": 108.65,
+      "signals": {
+        "officialSources": 4,
+        "substantiveCharacters": 1158,
+        "tableRows": 8,
+        "exactFacts": 11,
+        "purchaseTerms": 17,
+        "relatedLivePages": 7,
+        "decisionLinks": 2,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
       }
     },
     {
@@ -3093,22 +3125,6 @@
       }
     },
     {
-      "path": "/legacy-bl-2005-20i-vs-20r-at-cost.html",
-      "score": 105.8,
-      "signals": {
-        "officialSources": 3,
-        "substantiveCharacters": 1080,
-        "tableRows": 8,
-        "exactFacts": 17,
-        "purchaseTerms": 19,
-        "relatedLivePages": 7,
-        "decisionLinks": 2,
-        "image": "official-photo-link",
-        "actionable": true,
-        "searchIntentProxy": 1
-      }
-    },
-    {
       "path": "/rav4-50-2020-adventure-offroad-package.html",
       "score": 105.78,
       "signals": {
@@ -3251,22 +3267,6 @@
         "actionable": false,
         "searchIntentProxy": 1
       }
-    },
-    {
-      "path": "/noah-70-2010-g-vs-si-4wd-garage-width.html",
-      "score": 105.1,
-      "signals": {
-        "officialSources": 3,
-        "substantiveCharacters": 1500,
-        "tableRows": 6,
-        "exactFacts": 46,
-        "purchaseTerms": 19,
-        "relatedLivePages": 6,
-        "decisionLinks": 1,
-        "image": "official-photo-link",
-        "actionable": true,
-        "searchIntentProxy": 1
-      }
     }
   ],
   "deferred": [
@@ -3280,6 +3280,7 @@
     "/legacy-bp-2005-20r-at-vs-mt-maintenance.html",
     "/legacy-bp-2005-20gt-at-vs-mt-ownership.html",
     "/legacy-bp-2005-30r-vs-specb-sixmt.html",
+    "/legacy-bl-2005-20i-vs-20r-at-cost.html",
     "/legacy-bl-2005-20gt-vs-specb-at-tire.html",
     "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html",
     "/sienta-2025-z-efour-five-vs-seven-cargo.html",
@@ -3648,6 +3649,7 @@
     "/cx5-ke-2012-xd-ff-vs-4wd-snow-budget.html",
     "/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html",
     "/noah-70-2010-si-seven-eight-4wd-parking.html",
+    "/noah-70-2010-g-vs-si-4wd-garage-width.html",
     "/noah-70-2010-si-gs-edge-height-tires.html",
     "/harrier-hybrid-2005-base-l-premiums-garage-weight.html",
     "/roox-ml21s-2013-e-highwaystar-turbo-turning-fuel.html",
