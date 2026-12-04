@@ -82,13 +82,15 @@ const stripDeferredAnchors = (html, pathname, deferred) => html.replace(/<a\b[^>
 
 // Install this blocking classic script before any page modules. It removes links
 // inserted after hydration, including related-guide cards and later DOM changes.
-const visibilityGuard = deferredPaths => `;(() => {
-  const deferred = new Set(${JSON.stringify(deferredPaths)})
+const visibilityGuard = includedPaths => `;(() => {
+  const included = new Set(${JSON.stringify(includedPaths)})
   const cleanLink = anchor => {
     try {
       const url = new URL(anchor.getAttribute('href'), anchor.baseURI)
-      if (url.origin === location.origin && deferred.has(url.pathname)) anchor.replaceWith(...anchor.childNodes)
-    } catch { /* invalid URLs cannot resolve to a deferred route */ }
+      const sameSite = url.origin === location.origin || url.origin === 'https://carvista.jp' || url.origin === 'https://www.carvista.jp' || url.origin === 'http://carvista.jp' || url.origin === 'http://www.carvista.jp'
+      const pagePath = url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')
+      if (sameSite && pagePath && !included.has(url.pathname)) anchor.replaceWith(...anchor.childNodes)
+    } catch { /* invalid URLs cannot resolve to a published page */ }
   }
   const clean = node => {
     if (node.nodeType === 1 && node.matches?.('a[href]')) cleanLink(node)
@@ -163,7 +165,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   await rm(output, { recursive: true, force: true })
   await mkdir(output, { recursive: true })
   await copyNonHtml(dist, output)
-  await writeFile(join(output, 'phase-n-visibility.js'), visibilityGuard(omitted))
+  await writeFile(join(output, 'phase-n-visibility.js'), visibilityGuard([...included]))
   for (const pathname of included) {
     const source = htmlFile(dist, pathname)
     const target = htmlFile(output, pathname)
