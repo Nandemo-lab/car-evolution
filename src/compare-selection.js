@@ -204,6 +204,7 @@ import { phase130SubaruLegacy2006Specs } from './phase130-subaru-legacy-2006-spe
 import { phase134SubaruLegacy2006MatrixSpecs } from './phase134-subaru-legacy-2006-matrix-specs.js'
 import { phase135SubaruLegacy2005Specs } from './phase135-subaru-legacy-2005-specs.js'
 import { phase140SubaruLegacy2005SpecialSpecs } from './phase140-subaru-legacy-2005-special-specs.js'
+import { phase141Toyota2014NoahVoxyXSeats } from './phase141-toyota-2014-noah-voxy-x-seats.js'
 import { phase55Toyota2011MinivanGasSpecs } from './phase55-toyota-2011-minivan-gas-specs.js'
 import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-minivan-gas-4wd-specs.js'
 import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
@@ -795,6 +796,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase134SubaruLegacy2006MatrixSpecs[key] ?? []),
     ...(phase135SubaruLegacy2005Specs[key] ?? []),
     ...(phase140SubaruLegacy2005SpecialSpecs[key] ?? []),
+    ...(phase141Toyota2014NoahVoxyXSeats[key] ?? []),
     ...(phase55Toyota2011MinivanGasSpecs[key] ?? []),
     ...(phase56Toyota2011MinivanGas4wdSpecs[key] ?? []),
     ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
