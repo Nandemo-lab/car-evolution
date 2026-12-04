@@ -146,6 +146,7 @@ try {
           eventCount: events.length,
           gtagCallCount: calls.length,
           eventNames: events.map(({ name }) => name),
+          gtagNames: calls.map(([, name]) => name),
         }
       }) : null
       const searchProbe = path === '/' ? await (async () => {
