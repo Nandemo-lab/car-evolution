@@ -79,7 +79,9 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   assert.match(selected, /href="\/cars\/live.html"/)
   assert.match(selected, /phase-n-visibility.js/)
   const guard = await readFile(join(output, 'phase-n-visibility.js'), 'utf8')
-  assert.ok(guard.includes('/cars/deferred-a/'))
+  assert.ok(guard.includes('/cars/selected-0/'))
+  assert.ok(!guard.includes('/cars/deferred-a/'))
+  assert.ok(!guard.includes('/cars/deferred-b/'))
   let onMutation
   const makeLink = href => ({
     nodeType: 1, baseURI: origin + '/', href, removed: false, childNodes: ['visible text'],
