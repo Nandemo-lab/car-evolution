@@ -61,6 +61,9 @@ test('phase135 defines six distinct, linked purchase decisions', async () => {
       assert.ok(html.includes(`href="${row.source}"`))
       assert.ok(html.includes(row.code))
     }
+    assert.ok(html.includes('<a href="/legacy-bp-2003-vs-2006-face.html">2003年と2006年の外観条件</a>'))
+    assert.ok(html.includes('<a href="/legacy-bp-bl-2006-20i-vs-20gt-specb-used-cost.html">2006年2.0iとGT spec.Bの購入判断</a>'))
+    assert.ok(html.includes('<h2>対象のメーカー公式個別諸元</h2>'))
     assert.ok(!html.includes('<img'))
   }
 })
