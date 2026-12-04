@@ -43,6 +43,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = '1f795bbf12c075c01cd0f43736434388edd2df2b'
           npm ci
+          npm test
           npm run build:cloudflare
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -106,7 +107,7 @@ jobs:
           exit 1
       - name: Restore captured 261 URL Worker if postlive checks fail
         id: rollback
-        if: ${{ failure() && steps.deploy.outcome == 'success' && steps.baseline.outputs.version != '' }}
+        if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
         working-directory: candidate
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
@@ -115,4 +116,18 @@ jobs:
       - name: Verify restored 261 URL baseline
         if: ${{ always() && steps.rollback.outcome == 'success' }}
         working-directory: candidate
-        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+          node --input-type=module <<'NODE'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const d = await r.json()
+          const v = d.result?.deployments?.[0]?.versions
+          if (!r.ok || !d.success || v?.length !== 1 || v[0].percentage !== 100 ||
+              v[0].version_id !== '${{ steps.baseline.outputs.version }}')
+            throw new Error('Restored Worker version does not match captured 261 URL baseline')
+          console.log(`Restored approved Worker version: ${v[0].version_id}`)
+          NODE
