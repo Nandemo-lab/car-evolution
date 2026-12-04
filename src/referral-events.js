@@ -4,6 +4,7 @@ export function referralClickDetails(wrapper, clickTarget, pagePath) {
   const anchor = clickTarget?.closest?.('a[href]')
   if (!anchor || !wrapper.contains(anchor) ||
       !['valuation', 'usedCarSearch'].includes(wrapper.dataset.referral) ||
+      wrapper.dataset.offer !== (wrapper.dataset.referral === 'valuation' ? 'vehicle-valuation' : 'used-car-stock-inquiry') ||
       !/^[a-z0-9_-]{1,40}$/.test(wrapper.dataset.partner ?? '') ||
       !/^(?:replacement-decision|purchase-decision|guide)$/.test(wrapper.dataset.placement ?? '') ||
       !/^(?:car-before-back-home|comparison-before-more|guide-decision)$/.test(wrapper.dataset.slot ?? '') ||
@@ -22,7 +23,33 @@ export function referralClickDetails(wrapper, clickTarget, pagePath) {
   }
   return {
     name: wrapper.dataset.referral === 'valuation' ? 'click_vehicle_valuation' : 'click_used_car_search',
-    parameters: { partner: wrapper.dataset.partner, page_path: pagePath, placement: wrapper.dataset.placement,
+    parameters: { offer: wrapper.dataset.offer, partner: wrapper.dataset.partner, page_path: pagePath, placement: wrapper.dataset.placement,
       placement_slot: wrapper.dataset.slot },
+  }
+}
+
+const precheckDestinations = new Set([
+  '/trade-in-vs-separate-sale.html',
+  '/voxy-80-used-check.html#replacement-cost-heading',
+])
+
+// Measure movement from an editorial decision into CarVista's own cost tools.
+// Only fixed internal routes are accepted; no form values or query strings are
+// included, and this never invokes or follows an affiliate link.
+export function commerceJourneyClickDetails(link, pagePath) {
+  if (link?.dataset?.commerceStep !== 'valuation-precheck' ||
+      link.dataset.placement !== 'replacement-decision' ||
+      !/^(?:car-before-back-home|comparison-before-more)$/.test(link.dataset.slot ?? '') ||
+      !/^\/[a-z0-9/-]*\.html$/.test(pagePath ?? '')) return null
+  const destination = link.getAttribute?.('href')
+  if (!precheckDestinations.has(destination)) return null
+  return {
+    name: 'open_valuation_precheck',
+    parameters: {
+      page_path: pagePath,
+      placement: link.dataset.placement,
+      placement_slot: link.dataset.slot,
+      destination,
+    },
   }
 }

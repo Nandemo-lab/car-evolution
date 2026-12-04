@@ -2,23 +2,56 @@ import { compareOwnershipCosts } from './ownership-cost.js'
 import { fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, clearPlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { buyerDecisionContext } from './buyer-decision-context.js'
+import { ownershipPaymentSummary, ownershipMonthlyAllowance } from './ownership-payment-summary.js'
+import { ownershipPeriodLeaders } from './ownership-cost-rankings.js'
 
 const yen = value => value.toLocaleString('ja-JP')
+export const ownershipNetLabel = totalYen => totalYen < 0
+  ? `差引受取${yen(-totalYen)}円` : `差引負担${yen(totalYen)}円`
 const storage = () => { try { return sessionStorage } catch { return null } }
 const read = () => readPlanningState(storage())
 const update = patch => updatePlanningState(patch, storage())
-const number = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+export const planningNumberInput = (name, label, min, max, value = '') => `<label>${label}<input name="${name}" type="number" inputmode="${name === 'yenPerLitre' ? 'decimal' : 'numeric'}" min="${min}" max="${max}" step="${name === 'yenPerLitre' ? '0.1' : '1'}" value="${value}" ${['distanceKm', 'yenPerLitre'].includes(name) ? 'required' : ''}></label>`
+export const planningRateInput = (name, value = '') => `<input name="${name}" type="number" min="0" max="30" step="any" inputmode="decimal" value="${value}" required>`
+
+export function loanRateRequired(purchaseYen, downPaymentYen) {
+  return purchaseYen === '' || downPaymentYen === '' || Number(purchaseYen) !== Number(downPaymentYen)
+}
+
+export function enteredOwnershipYears(resaleByCandidate) {
+  const supplied = value => value != null && String(value).trim() !== ''
+  const years = [3, 5, 7, 10].filter(year => resaleByCandidate.some(values => supplied(values?.[year])))
+  if (!years.length) throw new RangeError('比較する保有期間の売却想定額を1つ以上、全候補で入力してください。')
+  for (const year of years) {
+    if (resaleByCandidate.some(values => !supplied(values?.[year]))) {
+      throw new RangeError(`${year}年の費用比較には、全候補の${year}年後の売却想定額を入力してください。未入力を0円とはみなしません。`)
+    }
+  }
+  return years
+}
+
+// The nearby fuel calculator listens to input events from this section.
+// Clearing only DOM values leaves its copied assumptions and result stale.
+export function clearPlanningInputs(form) {
+  for (const field of form.querySelectorAll('input')) {
+    if (field.value === '') continue
+    field.value = ''
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+}
 
 // Explain unusable grade combinations before the visitor fills in the many
 // monetary assumptions. A catalog row without a verified fuel cycle remains
 // usable for parking, the checklist and estimates, but not this cost total.
-export function planningEligibility(selected) {
+export function planningEligibility(selected, filterWarning = null) {
   if (selected.length < 2) return '費用比較には確認済み仕様を2台以上、比較リストに追加してください。'
+  if (filterWarning) return filterWarning
   const reason = fuelCostEligibility(selected.map(item => item.spec))
   if (reason) {
     const unsupported = selected.find(item => fuelCostEligibility([item.spec, item.spec]))
+    const cycles = [...new Set(selected.map(item => item.spec.fuelEconomy?.cycle).filter(Boolean))]
     const detail = unsupported ? `${unsupported.car.vehicleName} ${unsupported.spec.grade}：${reason}`
-      : `選んだ仕様の燃費測定方式が${[...new Set(selected.map(item => item.spec.fuelEconomy.cycle))].join('と')}で異なります。${reason}`
+      : cycles.length > 1 ? `選んだ仕様の燃費測定方式が${cycles.join('と')}で異なります。${reason}` : reason
     return `${detail} 候補を変更するか、見積・ローンと現車チェックを個別に確認してください。`
   }
   return null
@@ -26,22 +59,22 @@ export function planningEligibility(selected) {
 
 // Mount next to the existing comparison flow; no independent copy of the
 // catalog registry, no default vehicle prices or operating costs.
-export function mountBuyerPlanning(finder, rows, getKeys) {
+export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () => null) {
   const section = document.createElement('details')
   section.className = 'comparison-notebook'
-  section.innerHTML = `<summary>候補の条件を引き継いで、3・5・10年の費用を比べる</summary>
+  section.innerHTML = `<summary>候補の条件を引き継いで、入力した保有期間の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
     <form data-planning-form><div class="vehicle-filter-controls">
-      ${number('spaceLength', '駐車枠の奥行き（mm）', 2000, 15000)}
-      ${number('spaceWidth', '駐車枠の幅（mm）', 1200, 10000)}
-      ${number('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
-      ${number('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
-      ${number('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
-      ${number('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
-      ${number('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
+      ${planningNumberInput('spaceLength', '駐車枠の奥行き（mm）', 2000, 15000)}
+      ${planningNumberInput('spaceWidth', '駐車枠の幅（mm）', 1200, 10000)}
+      ${planningNumberInput('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
+      ${planningNumberInput('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
+      ${planningNumberInput('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
+      ${planningNumberInput('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
+      ${planningNumberInput('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
     </div><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
-    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。返済期間は各保有期間と同じ36・60・120か月、元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、駐車場代、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
+    <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、借入がある候補の固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。全額を頭金で支払う現金購入なら年利は空欄で計算できます。年間駐車場代は任意ですが、計算に加える場合は全候補分を入力してください。空欄なら計算対象外です。3・5・7・10年のうち売却想定額を全候補に入力した期間だけ計算します。未確認の期間は推定しません。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
@@ -54,24 +87,33 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
   function renderInputs() {
     const selected = candidates()
     const state = read()
-    const eligibility = planningEligibility(selected)
+    const filterWarning = getFilterWarning()
+    const eligibility = planningEligibility(selected, filterWarning)
     inputs.innerHTML = selected.length >= 2 ? selected.map((item, i) => {
       const price = state.purchaseByGrade?.[item.key] ?? ''
       const costs = state.costByGrade?.[item.key] || {}
       const title = `${item.car.vehicleName} ${item.generation.title} ${item.spec.grade}`
-      const input = (name, label, value) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" required></label>`
+      const input = (name, label, value, required = true) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" ${required ? 'required' : ''}></label>`
       return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="vehicle-filter-controls">
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
-        <label>全期間固定と仮定する年利（%）<input name="annualRatePercent${i}" type="number" min="0" max="30" step="0.01" inputmode="decimal" value="${costs.annualRatePercent ?? ''}" required></label>
+        <label>全期間固定と仮定する年利（%）${planningRateInput(`annualRatePercent${i}`, costs.annualRatePercent ?? '')}</label>
+        <label>借入期間（か月・任意）<input name="loanMonths${i}" type="number" min="1" max="180" step="1" inputmode="numeric" value="${costs.loanMonths ?? ''}"></label>
         ${input('taxYen', '年間の税金（円）', costs.taxYen)}
         ${input('insuranceYen', '年間の保険（円）', costs.insuranceYen)}
         ${input('maintenanceYen', '年間の整備・車検（円）', costs.maintenanceYen)}
-        ${input('resale3Yen', '3年後の売却想定額（円）', costs.resale3Yen)}
-        ${input('resale5Yen', '5年後の売却想定額（円）', costs.resale5Yen)}
-        ${input('resale10Yen', '10年後の売却想定額（円）', costs.resale10Yen)}
+        ${input('parkingYen', '年間の駐車場代（円・任意）', costs.parkingYen, false)}
+        ${input('resale3Yen', '3年後の売却想定額（円・任意）', costs.resale3Yen, false)}
+        ${input('resale5Yen', '5年後の売却想定額（円・任意）', costs.resale5Yen, false)}
+        ${input('resale7Yen', '7年後の売却想定額（円・任意）', costs.resale7Yen, false)}
+        ${input('resale10Yen', '10年後の売却想定額（円・任意）', costs.resale10Yen, false)}
       </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
+    selected.forEach((_, index) => {
+      const rate = form.elements[`annualRatePercent${index}`]
+      if (rate) rate.required = loanRateRequired(form.elements[`purchaseYen${index}`].value, form.elements[`downPaymentYen${index}`].value)
+    })
+    form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)
     result.textContent = eligibility || ''
   }
   renderInputs()
@@ -79,7 +121,10 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     result.textContent = ''
     const field = event.target
     if (!field.name) return
-    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|taxYen|insuranceYen|maintenanceYen|resale3Yen|resale5Yen|resale10Yen)([0-2])$/)
+    const paymentInput = field.name.match(/^(purchaseYen|downPaymentYen)([0-2])$/)
+    if (paymentInput) form.elements[`annualRatePercent${paymentInput[2]}`].required =
+      loanRateRequired(form.elements[`purchaseYen${paymentInput[2]}`].value, form.elements[`downPaymentYen${paymentInput[2]}`].value)
+    const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|loanMonths|taxYen|insuranceYen|maintenanceYen|parkingYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
     const key = match ? candidates()[Number(match[2])]?.key : null
     if (field.value === '') {
       if (key) removePlanningValue(match[1], storage(), key)
@@ -104,18 +149,27 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
     event.preventDefault()
     try {
       const selected = candidates()
-      const eligibility = planningEligibility(selected)
+      const eligibility = planningEligibility(selected, getFilterWarning())
       if (eligibility) throw new RangeError(eligibility)
+      const periodYears = enteredOwnershipYears(selected.map((_, index) => Object.fromEntries(
+        [3, 5, 7, 10].map(year => [year, form.elements[`resale${year}Yen${index}`].value]))))
+      const parkingValues = selected.map((_, index) => form.elements[`parkingYen${index}`].value)
+      const includeParkingCost = parkingValues.some(value => value !== '')
+      if (includeParkingCost && parkingValues.some(value => value === '')) {
+        throw new RangeError('駐車場代を含める場合は、全候補の年間額を入力してください。該当しない候補だけ明示的に0円を入力できます。')
+      }
       const assumptions = selected.map((item, index) => ({ key: item.key, economy: item.spec.fuelEconomy, powertrain: item.spec.powertrain,
         purchaseYen: form.elements[`purchaseYen${index}`].value,
         downPaymentYen: form.elements[`downPaymentYen${index}`].value,
         annualRatePercent: form.elements[`annualRatePercent${index}`].value,
+        loanMonths: form.elements[`loanMonths${index}`].value,
         taxYen: form.elements[`taxYen${index}`].value,
         insuranceYen: form.elements[`insuranceYen${index}`].value,
         maintenanceYen: form.elements[`maintenanceYen${index}`].value,
-        resaleYen: Object.fromEntries([3, 5, 10].map(year => [year, form.elements[`resale${year}Yen${index}`].value])) }))
+        parkingYen: form.elements[`parkingYen${index}`].value,
+        resaleYen: Object.fromEntries(periodYears.map(year => [year, form.elements[`resale${year}Yen${index}`].value])) }))
       const estimate = compareOwnershipCosts({ candidates: assumptions, distanceKm: form.elements.distanceKm.value,
-        yenPerLitre: form.elements.yenPerLitre.value })
+        yenPerLitre: form.elements.yenPerLitre.value, periodYears, includeParkingCost })
       result.replaceChildren()
       const header = document.createElement('p')
       header.textContent = `公式${estimate.cycle}モードの燃費に基づく試算。年間走行距離${yen(Number(form.elements.distanceKm.value))} km、燃料単価${yen(Number(form.elements.yenPerLitre.value))}円/L。`
@@ -123,18 +177,39 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
       const table = document.createElement('table')
       const scroll = document.createElement('div'); scroll.className = 'table-scroll'
       const heading = document.createElement('thead'); const headerRow = document.createElement('tr')
-      for (const name of ['候補（対象仕様）', '年間燃料費', '年間費用計', '3年', '5年', '10年']) { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = name; headerRow.append(cell) }
+      for (const name of ['候補（対象仕様）', '年間燃料費', '年間費用計', ...periodYears.map(year => `${year}年`)]) { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = name; headerRow.append(cell) }
       heading.append(headerRow); table.append(heading)
       const body = document.createElement('tbody')
       for (const [index, row] of estimate.rows.entries()) {
         const tr = document.createElement('tr')
         const item = selected[index]
-        for (const text of [`${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${yen(period.totalYen)}円（うち借入利息${yen(period.loanInterestYen)}円）`)]) {
+        for (const text of [`候補${index + 1}：${item.car.vehicleName} ${item.spec.grade}（${item.spec.code}）`, `${yen(row.fuelYen)}円`, `${yen(row.annualYen)}円`, ...row.years.map(period => `${ownershipNetLabel(period.totalYen)}（借入利息${yen(period.loanInterestYen)}円${period.remainingLoanYen ? `・売却時残債${yen(period.remainingLoanYen)}円を精算` : ''}${period.saleCashGapYen ? `・売却額を全額充当しても${yen(period.saleCashGapYen)}円不足` : ''}）`)]) {
           const td = document.createElement('td'); td.textContent = text; tr.append(td)
         }
         body.append(tr)
       }
       table.append(body); scroll.append(table); result.append(scroll)
+      const rankingTitle = document.createElement('p')
+      rankingTitle.textContent = '入力した条件での期間別の最小負担です。車両状態・保証・使い勝手の優劣は含みません。'
+      result.append(rankingTitle)
+      for (const period of ownershipPeriodLeaders(estimate.rows)) {
+        const summary = document.createElement('p')
+        summary.textContent = period.leaders.length === selected.length
+          ? `${period.year}年：全候補が同額です。`
+          : `${period.year}年：候補${period.leaders.map(index => index + 1).join('・候補')}が${period.leaders.length > 1 ? '同額で' : ''}最小です。次の候補との差は${yen(period.nextDifferenceYen)}円です。`
+        result.append(summary)
+      }
+      for (const [index, row] of estimate.rows.entries()) {
+        const paragraph = document.createElement('p')
+        paragraph.textContent = `${selected[index].car.vehicleName} ${selected[index].spec.grade}の返済：${ownershipPaymentSummary(row.years, assumptions[index].loanMonths)}`
+        result.append(paragraph)
+        const allowance = document.createElement('p')
+        allowance.textContent = `${selected[index].car.vehicleName} ${selected[index].spec.grade}の月々の備え：${ownershipMonthlyAllowance(row, assumptions[index].loanMonths)}`
+        result.append(allowance)
+      }
+      const paymentNote = document.createElement('p')
+      paymentNote.textContent = '月々の備えは年額費用を12か月に均した家計上の目安です。税金・保険・整備・駐車場代の実際の支払月は異なります。頭金、売却時の残債精算・売却代金、返済の最終回差額は含みません。'
+      result.append(paymentNote)
       const decision = document.createElement('section')
       const title = document.createElement('h4'); title.textContent = '同じ候補の予算・駐車寸法も確認'; decision.append(title)
       for (const [index, item] of selected.entries()) {
@@ -149,12 +224,12 @@ export function mountBuyerPlanning(finder, rows, getKeys) {
         decision.append(paragraph)
       }
       result.append(decision)
-      const note = document.createElement('p'); note.textContent = '頭金＋返済総額＋保有年数分の燃料・税金・保険・整備費－その年数の売却想定額。借入元金と購入総額は重複して加算していません。将来の価格や実費を保証しません。'; result.append(note)
+      const note = document.createElement('p'); note.textContent = `頭金＋保有期間中の返済額＋売却時の残債精算＋保有年数分の燃料・税金・保険・整備費${includeParkingCost ? '・入力した駐車場代' : ''}－その年数の売却想定額。${includeParkingCost ? '駐車場代は全候補の入力額を含みます。' : '駐車場代は含めていません。'}不足額は総費用に含まれており、重ねて加算しません。借入元金と購入総額も重複して加算していません。将来の価格や実費を保証しません。`; result.append(note)
     } catch (error) { result.textContent = error instanceof Error ? error.message : '入力値を確認してください' }
   })
   section.querySelector('[data-clear-assumptions]').addEventListener('click', () => {
     clearPlanningState(storage())
-    for (const field of form.querySelectorAll('input')) field.value = ''
+    clearPlanningInputs(form)
     result.textContent = 'このタブの入力条件を消去しました。'
   })
   return { section, renderInputs }

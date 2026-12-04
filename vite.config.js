@@ -31,6 +31,11 @@ import { carCostRound3Guides } from './src/data/phase19-cost-round3-guides.js'
 import { crossSegmentGuides } from './src/data/cross-segment-guides.js'
 import { safetyDecisionGuides } from './src/data/safety-decision-guides.js'
 import { verifiedVisualGuides } from './src/data/verified-visual-guides.js'
+import { phase29Pages } from './scripts/phase29-page-source.mjs'
+import { phase30Pages } from './scripts/phase30-page-source.mjs'
+import { phaseGUsedGradeGuides } from './src/data/phaseg-used-grade-guides.js'
+import { phase134SubaruLegacy2006Guides } from './src/data/phase134-subaru-legacy-2006-guides.js'
+import { phase135SubaruLegacy2005Guides } from './src/data/phase135-subaru-legacy-2005-guides.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const redirects = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8')).redirects || []
@@ -585,6 +590,60 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  ...Object.fromEntries(phase134SubaruLegacy2006Guides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.intro,
+    image: '/favicon.ico',
+    models: [{ name: 'SUBARU LEGACY 4代目', url: '/cars/legacy.html' }],
+  }])),
+  ...Object.fromEntries(phase135SubaruLegacy2005Guides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.intro,
+    image: '/favicon.ico',
+    models: [{ name: 'SUBARU LEGACY 4代目', url: '/cars/legacy.html' }],
+  }])),
+  ...Object.fromEntries(phaseGUsedGradeGuides.map(guide => [`${guide.slug}.html`, {
+    name: guide.title,
+    title: `${guide.title} | CarVista`,
+    description: guide.description,
+    image: '/favicon.ico',
+    models: [...new Set([guide.left[0], guide.right[0]])].map(model => ({ name: model, url: `/cars/${model}.html` })),
+  }])),
+  'noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html': { name: 'ノア90系S-G｜ガソリン4WD・8人とハイブリッドE-Four・7人の選び方', title: 'ノア90系S-G｜ガソリン4WD・8人とハイブリッドE-Four・7人の選び方 | CarVista', description: '2022年ノアS-Gの4WD系2台を、定員、型式、車高、WLTC燃費と現車で試す使い方で比較。', image: '/favicon.ico', models: [{ name: 'ノア90系', url: '/cars/noah.html' }] },
+  'noah90-sienta10-efour-seven-garage-family.html': { name: 'ノア90系とシエンタ10系｜7人E-Fourの車庫・家族の荷物を比較', title: 'ノア90系とシエンタ10系｜7人E-Fourの車庫・家族の荷物を比較 | CarVista', description: '2022年型ノアS-GとシエンタGの7人ハイブリッドE-Fourを、車幅、高さ、旋回と荷室の使い方で比較。', image: '/favicon.ico', models: [{ name: 'ノア90系', url: '/cars/noah.html' }, { name: 'シエンタ10系', url: '/cars/sienta.html' }] },
+  'e-sky-super-one-2026-ev-parking-charge-choice.html': { name: '2026年e SKYとSuper-ONEの車庫・充電', title: 'e SKYとSuper-ONE｜軽EV・小型EVの車庫幅と充電 | CarVista', description: '軽EV e SKYと小型EV Super-ONEの全幅100mm差、G/X別価格と充電環境を公式諸元で確認。', image: '/favicon.ico', models: [{ name: 'e SKY', url: '/cars/e-sky.html' }, { name: 'Super-ONE', url: '/cars/super-one.html' }] },
+  'e-sky-2026-g-vs-x-acc-power-outlet.html': { name: '2026年e SKY GとXのACC・給電', title: 'e SKY GとX｜ACC・1500Wコンセントと40万円差 | CarVista', description: '同じ26kWh・2WDのG/X。急速充電は共通、XのACCと車内1500Wコンセント、画面用品を別条件で見積もる。', image: '/favicon.ico', models: [{ name: 'e SKY G', url: '/cars/e-sky.html' }, { name: 'e SKY X', url: '/cars/e-sky.html' }] },
+  'super-one-2026-vs-n-one-original-2025-ev-gas-garage.html': { name: 'Super-ONEとN-ONE Originalの車庫・費用', title: 'Super-ONEとN-ONE Original｜EVか軽ガソリンか | CarVista', description: '小型EVと軽ガソリンを全幅100mm・全高70mm差、購入本体、充電設置と給油から比較する。', image: '/favicon.ico', models: [{ name: 'Super-ONE', url: '/cars/super-one.html' }, { name: 'N-ONE Original', url: '/cars/n-one.html' }] },
+  'crv-rs-2026-ff-vs-4wd-winter-fuel.html': { name: '2026年CR-V RSのFFと4WD', title: '2026年CR-V RSのFFと4WD｜冬の装備と燃料費 | CarVista', description: '同じRSのFF/4WDで本体269,500円差、WLTC21.8/19.6km/L。前後席ヒーターと仮定燃料費を分けて判断。', image: '/favicon.ico', models: [{ name: 'CR-V 6代目', url: '/cars/cr-v.html' }] },
+  ...Object.fromEntries(phase30Pages.map((page) => [`${page.slug}.html`, {
+    name: page.title,
+    title: `${page.title} | CarVista`,
+    description: page.description,
+    image: '/favicon.ico',
+    models: [{ name: page.model, url: `/cars/${page.model}.html` }],
+  }])),
+  ...Object.fromEntries(phase29Pages.map((page) => [`${page.slug}.html`, {
+    name: page.title,
+    title: `${page.title} | CarVista`,
+    description: page.description,
+    image: '/favicon.ico',
+    models: [{ name: page.model, url: `/cars/${page.model}.html` }],
+  }])),
+  'crosstrek-gu-2026-premium-shev-ex-navigation-audio.html': { name: '2026年クロストレックS:HEVのナビ・音響', title: '2026年クロストレックS:HEVとEX｜ナビ・音響の条件 | CarVista', description: '同じストロングハイブリッドAWDで本体22万円差。非EXのナビ追加、EX標準ナビとEXの音響オプションを分けて見積もる。', image: '/favicon.ico', models: [{ name: 'クロストレック GU系', url: '/cars/crosstrek.html' }] },
+  'move-la850-2025-x-vs-g-parking-hold.html': { name: '2025年ムーヴXとGの停止保持', title: '2025年ムーヴXとG｜電動パーキングと価格 | CarVista', description: '同じ自然吸気2WDのX/Gで本体225,500円差。G標準の電動パーキング・ホールドと右側電動ドアの別条件を確認。', image: '/favicon.ico', models: [{ name: 'ムーヴ LA850系', url: '/cars/move.html' }] },
+  'spacia-mk94-2026-hybrid-x-safety-plus-66k.html': { name: '現行スペーシアXの安全パック', title: 'スペーシアXセーフティプラス｜6.6万円の判断 | CarVista', description: '同じHYBRID X 2WDの通常車と安全パック装着車。ACC・電動パーキングをグレード標準と混ぜず注文書で照合。', image: '/favicon.ico', models: [{ name: 'スペーシア MK94S', url: '/cars/spacia.html' }] },
+  'tanto-la650-2025-x-limited-dual-power-door.html': { name: '2025年タントX Limitedの両側電動', title: 'タントX Limited｜右側電動ドアと別売用品 | CarVista', description: '2025年7月の標準系X Limitedは右側電動ドア追加。車両価格と42,130円の別売用品を分けて見積もる。', image: '/favicon.ico', models: [{ name: 'タント LA650系', url: '/cars/tanto.html' }] },
+  'nbox-jf5-2026-joy-black-style-equipment.html': { name: '2026年N-BOX JOY BLACK STYLE', title: 'N-BOX JOY BLACK STYLE｜黒内装とナビの確認 | CarVista', description: '2026年JOY自然吸気BLACK STYLEのモノトーンと2トーンを駆動別に比較。黒内装・ナビ・ターボ固有装備を区別。', image: '/favicon.ico', models: [{ name: 'N-BOX JF5系', url: '/cars/n-box.html' }] },
+  'hustler-mr92-2026-x-na-vs-turbo-ff-cost.html': { name: '2026年ハスラーX自然吸気とターボ', title: 'ハスラーX自然吸気・ターボ｜2WD購入費と燃料 | CarVista', description: '2026年改良、Xの2WD同士で78,100円の車両差と公表燃費を固定。坂道試乗と仮定した年間燃料費を別に判断。', image: '/favicon.ico', models: [{ name: 'ハスラー MR92S', url: '/cars/hustler.html' }] },
+  'roox-bb-2026-s-vs-x-comfort-pack-family.html': { name: '2026年ルークスSとXの送迎装備', title: '2026年ルークスSとX｜快適パックと送迎 | CarVista', description: '2026年11月の2WD自然吸気S/Xで本体108,900円差。Sを除く標準快適パックと4WD設定を区別。', image: '/favicon.ico', models: [{ name: 'ルークス BB系', url: '/cars/roox.html' }] },
+  'corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html': { name: '2025年カローラクロスGとSの17インチ', title: '2025年カローラクロスG・S｜同じ17インチと22万円差 | CarVista', description: '2025年ハイブリッドFFのG/Sを型式ZVG13で固定。共通燃費・外寸、スチールとアルミの装備差を確認。', image: '/favicon.ico', models: [{ name: 'カローラ クロス', url: '/cars/corolla-cross.html' }] },
+  'forester-sl-xbreak-shev-vs-ex-eyesightx.html': { name: 'フォレスターX-BREAK S:HEVとEX', title: 'フォレスターX-BREAK S:HEVとEX｜EyeSight Xの条件 | CarVista', description: '同じX-BREAK S:HEVでEXの14.3万円差、EyeSight X、運転者監視と乗降装備を公式グレード表で判断。', image: '/favicon.ico', models: [{ name: 'フォレスター SL系', url: '/cars/forester.html' }] },
+  'kicks-p16-2026-x-simple-vs-x-audio.html': { name: '2026年キックスXシンプルとXの音響', title: '2026年キックスXシンプル・X｜オーディオレスと本体差 | CarVista', description: '2026年P16のXシンプルパッケージとX。2WD・e-4ORCE別の価格、オーディオレスと選択オプションを区別。', image: '/favicon.ico', models: [{ name: 'キックス P16', url: '/cars/kicks.html' }] },
+  'hustler-mr92-2026-g-vs-x-safety-cabin.html': { name: '2026年ハスラーG/Xの安全と室内', title: '2026年ハスラーGとX｜共通安全装備と室内の価格差 | CarVista', description: '2026年改良の自然吸気2WD・CVTでG/Xを固定。BSM・RCTAや電動パーキングは共通、発表時159,500円差とナビ込み予算を確認。', image: '/favicon.ico', models: [{ name: 'ハスラー MR92S', url: '/cars/hustler.html' }] },
+  'roox-bb-2026-x-vs-x-turbo-uphill.html': { name: '2026年ルークスXの自然吸気とターボ', title: '2026年ルークスXとXターボ｜坂道と本体価格差 | CarVista', description: '2026年11月の同じ標準外装Xで自然吸気とターボを2WD・4WD別に比較。本体201,300円差と共通の快適装備を分ける。', image: '/favicon.ico', models: [{ name: 'ルークス BB系', url: '/cars/roox.html' }] },
+  'roox-bb-2026-rock-creek-turbo-price.html': { name: '2026年ルークスROCK CREEKターボの防水装備', title: '2026年ルークスROCK CREEKターボ｜防水装備と価格 | CarVista', description: 'XターボとROCK CREEKターボを同じ駆動で比較。発表時の本体差、防水シート・防汚荷室と専用オプションの見積条件を確認。', image: '/favicon.ico', models: [{ name: 'ルークス BB系', url: '/cars/roox.html' }] },
   'hustler-toughwild-2024-spacia-gear-2024-school-run.html': { name: '2024年タフワイルドとギアの送迎', title: '2024年ハスラー タフワイルドとスペーシア ギア｜送迎 | CarVista', description: '同じ自然吸気2WD・CVTでも後席ドアと荷室の使い方が異なる。本体192,500円差、WLTC25.0/23.9km/Lを条件固定。', image: '/favicon.ico', models: [{ name: 'ハスラー MR92S', url: '/cars/hustler.html' }, { name: 'スペーシア ギア', url: '/cars/spacia.html' }] },
   'serena-c28-2026-black-epower-2wd-e4orce-snow.html': { name: '2026年セレナBlackの2WD/4WD', title: '2026年セレナBlack Edition｜e-POWERとe-4ORCE | CarVista', description: '同じ7人乗りBlack Editionの2WD 393.25万円と4WD 429.88万円。雪道での駆動、冬タイヤと総費用を分けて判断。', image: '/favicon.ico', models: [{ name: 'セレナ C28', url: '/cars/serena.html' }] },
 

@@ -1,0 +1,23 @@
+{
+  "site": "https://carvista.jp",
+  "lastOwnerConfirmedProduction": {
+    "sourceSha": "8573baf161e99f1cd02734d5acd06cdafa38d997",
+    "workerVersion": "0369868e-637d-4241-a02b-156312e4f098",
+    "urlCount": 111,
+    "confirmedAt": "2026-12-02",
+    "evidence": "OWNER-confirmed production release report; the release workflow re-fetches the live sitemap before every candidate comparison"
+  },
+  "protectedInvariants": [
+    "adopted TOP design and 390px/1440px regression gates",
+    "357 pre-existing images plus the approved seven vehicle images and VOXY hero",
+    "SERENA C26 HOLD and mismatched-image publication stop",
+    "six existing Carnext placements and the global advertising kill switch",
+    "Gulliver remains disabled until an approved official ad code is supplied"
+  ],
+  "forbiddenWithoutOwnerApproval": [
+    "production deployment",
+    "DNS, route or custom-domain changes",
+    "new advertising or AdSense application",
+    "indexing requests for URLs that are not live"
+  ]
+}

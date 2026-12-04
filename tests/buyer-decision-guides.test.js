@@ -6,7 +6,7 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 import { renderBuyerDecisionGuide } from '../src/buyer-decision-guide-html.js'
 
 test('buyer questions use exact published grade rows and generation-locked comparison links', async () => {
-  assert.equal(buyerDecisionGuides.length, 13)
+  assert.equal(buyerDecisionGuides.length, 21)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.slug)).size, buyerDecisionGuides.length)
   assert.equal(new Set(buyerDecisionGuides.map(item => item.title)).size, buyerDecisionGuides.length)
   for (const item of buyerDecisionGuides) {
@@ -36,6 +36,22 @@ test('worked examples distinguish quoted cost from fuel calculation and parking 
   assert.ok(yaris.worked.includes('約4719円') && yaris.worked.includes('約6607円'))
   const parking = buyerDecisionGuides.find(item => item.slug === 'seven-seat-compact-vs-minivan-total-budget')
   assert.ok(parking.worked.includes('合計5mm') && parking.worked.includes('幅30mm超過') && parking.worked.includes('保証しません'))
+  const utility = buyerDecisionGuides.find(item => item.slug === 'noah-2026-multi-utility-five-vs-sg-seven-cargo-budget')
+  assert.ok(utility.worked.includes('約72034円') && utility.worked.includes('回収材料にはなりません'))
+  const seats = buyerDecisionGuides.find(item => item.slug === 'noah-2026-sx-seven-vs-eight-family-seat-budget')
+  assert.ok(seats.worked.includes('年2回') && seats.worked.includes('6万円') && seats.worked.includes('メーカー価格'))
+  const rs = buyerDecisionGuides.find(item => item.slug === 'legacy-1997-rs-mt-vs-at-twin-turbo-used-budget')
+  assert.ok(rs.worked.includes('220万円') && rs.worked.includes('230万円') && rs.worked.includes('30kg差'))
+  const lx = buyerDecisionGuides.find(item => item.slug === 'legacy-1997-lx-ff-vs-4wd-winter-used-budget')
+  assert.ok(lx.worked.includes('162万円') && lx.worked.includes('165万円') && lx.worked.includes('70kg差'))
+  const body = buyerDecisionGuides.find(item => item.slug === 'legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget')
+  assert.ok(body.worked.includes('201万円') && body.worked.includes('16万円差') && body.worked.includes('50kg差'))
+  const suspension = buyerDecisionGuides.find(item => item.slug === 'legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget')
+  assert.ok(suspension.worked.includes('183万円') && suspension.worked.includes('167万円') && suspension.worked.includes('0.1m'))
+  const turbo = buyerDecisionGuides.find(item => item.slug === 'legacy-2001-tsr-na-vs-gt-turbo-at-used-budget')
+  assert.ok(turbo.worked.includes('176万円') && turbo.worked.includes('21万円差') && turbo.worked.includes('40kg差'))
+  const fuelType = buyerDecisionGuides.find(item => item.slug === 'legacy-2001-brighton-vs-250s-fuel-type-used-budget')
+  assert.ok(fuelType.worked.includes('153万円ずつ') && fuelType.worked.includes('170円/L') && fuelType.worked.includes('燃料差を計算しません'))
 })
 
 test('the existing estimate hub links every buyer guide without producing orphans', async () => {

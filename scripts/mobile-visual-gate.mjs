@@ -25,6 +25,17 @@ const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
   '/noah-60-vs-70.html',
   '/cars/esquire.html', '/cars/solio.html',
   '/prius-30-vs-50.html', '/prius-50-vs-60.html',
+  // New family purchase decisions are checked on all three mobile widths.
+  '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html',
+  '/noah90-sienta10-efour-seven-garage-family.html',
+  '/roomy-2020-custom-gt-ff-vs-g-4wd-used.html',
+  '/sienta-2025-z-efour-five-vs-seven-cargo.html',
+  '/noah-voxy-2026-efour-sx-sg-seven-used.html',
+  // Representative refreshed buying guides cover power, seating and winter use.
+  '/forester-sl-2025-vs-2026-shev-ac-outlet.html',
+  '/elgrand-e52-vip-four-vs-seven-seat-used.html',
+  '/kicks-p15-2020-vs-2022-epower-motor-ff.html',
+  '/vellfire-20-2008-24x-lift-seven-vs-eight.html',
 ]
 if (!process.env.MOBILE_QA_PATHS && base !== 'https://carvista.jp') pages.push('/choose-two-vehicles.html')
 const widths = [375, 390, 430]
@@ -151,6 +162,7 @@ try {
           const rect = input.getBoundingClientRect()
           return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.top < innerHeight
         })
+        await page.locator('.home-shortcuts [data-open-year]').click()
         await page.locator('[data-year-car]').selectOption({ label: 'N-BOX' })
         await page.locator('[data-year-value]').selectOption('2012')
         await page.locator('[data-year-finder-form] button[type="submit"]').click()
@@ -168,6 +180,11 @@ try {
         const route = new URL(page.url())
         const routeExact = route.searchParams.get('leftCar') === 'noah' &&
           route.searchParams.get('leftGeneration') === '2' && route.searchParams.get('vehicleQuery') === 'NOAH 80系'
+        if (await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').count() === 0) {
+          return { passed: false, route: page.url(), routeExact, errors: [...errors],
+            formCount: await page.locator('#custom-compare').count(),
+            scriptCount: await page.locator('script[src]').count() }
+        }
         const query = await page.locator('.vehicle-filter-controls [name="vehicleQuery"]').inputValue()
         const generationPrefilled = await page.locator('[name="leftCar"]').inputValue() === 'noah' &&
           await page.locator('[name="leftGeneration"]').inputValue() === '2'
@@ -273,11 +290,18 @@ try {
           candidates, selected, evFound, evExcludedFromGas }
       })() : null
       const serviceJourneyProbe = !production && path === '/choose-two-vehicles.html' ? await (async () => {
-        // The comparison probe above can leave two candidates in this tab.
-        // Start this separate journey from the UI's explicit empty shortlist.
+        // The comparison probe above can leave candidates in this tab.
+        // Clearing the saved snapshot does not remove the working shortlist.
         const finder = page.locator('details.comparison-notebook:has(> .vehicle-filter-controls)')
         if (!await finder.evaluate(details => details.open)) await finder.locator('summary').click()
+        const workingList = page.locator('[data-candidate-list] li')
+        const beforeSavedClear = await workingList.count()
         await page.locator('[data-clear-candidates]').click()
+        if (await workingList.count() !== beforeSavedClear) throw new Error('Clearing saved candidates changed the working shortlist')
+        for (let remaining = beforeSavedClear; remaining > 0; remaining--) {
+          await page.locator('[data-candidate-list] button[data-list-remove]').first().click()
+          if (await workingList.count() !== remaining - 1) throw new Error('Removing a working candidate did not update the shortlist')
+        }
         await page.locator('.vehicle-filter-controls select[name="seats"]').selectOption('7')
         const addable = page.locator('[data-verified-candidates] button[data-verified-add]:not([disabled])')
         if (await addable.count() < 2) throw new Error('Expected at least two verified seven-seat grades after clearing the shortlist')

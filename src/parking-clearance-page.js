@@ -1,12 +1,13 @@
 import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './parking-clearance.css'
-import { parkingClearance } from './parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from './parking-clearance.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { readPlanningState, updatePlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { bindResultFreshness } from './calculation-freshness.js'
+import { setSelectedVehicleDimensions } from './parking-vehicle-selection.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -32,7 +33,7 @@ if (form && result) {
   const picker = document.querySelector('#parking-verified-spec')
   const source = document.querySelector('#parking-spec-source')
   const rows = verifiedVehicleRows(cars)
-  const verified = rows.filter(row => ['length', 'width', 'height'].every(key => Number.isInteger(row.spec[key])))
+  const verified = rows.filter(row => hasVerifiedFootprint(row.spec))
   for (const row of verified) picker.add(new Option(`${row.car.vehicleName} ${row.spec.grade}`, row.key))
   let chosen = null
   let journeyChoice = null
@@ -58,10 +59,10 @@ if (form && result) {
     invalidateResult()
     chosen = verified.find(row => row.key === picker.value) || null
     journeyChoice = chosen
+    setSelectedVehicleDimensions(form.elements, chosen?.spec)
     if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }
-    for (const [input, key] of [['carLength', 'length'], ['carWidth', 'width'], ['carHeight', 'height']]) form.elements[input].value = chosen.spec[key]
     source.replaceChildren()
-    source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
+    source.append(`選択した仕様：${chosen.car.vehicleName} ${chosen.spec.grade}（${chosen.spec.code}）。車高：${Number.isSafeInteger(chosen.spec.height) ? `${chosen.spec.height.toLocaleString('ja-JP')} mm` : '未確認・高さ判定は保留'}。車両重量：${chosen.spec.weight == null ? '未確認' : `${chosen.spec.weight.toLocaleString('ja-JP')} kg`}。`)
     const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
     updateNext()
   })
@@ -80,18 +81,25 @@ if (form && result) {
   form.addEventListener('submit', event => {
     event.preventDefault()
     try {
-      const values = Object.fromEntries(['carLength', 'carWidth', 'carHeight', 'spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin']
+      const values = Object.fromEntries(['carLength', 'carWidth', 'spaceLength', 'spaceWidth', 'limitHeight', 'sideMargin']
         .map(name => [name, form.elements[name].value.trim() === '' && name === 'limitHeight' ? 0 : Number(form.elements[name].value)]))
-      if (Object.entries(values).some(([name]) => form.elements[name].value.trim() === '' && name !== 'limitHeight')) throw new RangeError('空欄があります')
-      const clearance = parkingClearance(values)
+      if (Object.keys(values).some(name => form.elements[name].value.trim() === '' && name !== 'limitHeight')) throw new RangeError('空欄があります')
+      const heightKnown = form.elements.carHeight.value.trim() !== ''
+      const clearance = heightKnown ? parkingClearance({ ...values, carHeight: Number(form.elements.carHeight.value) })
+        : parkingFootprintClearance(values)
       const fmt = number => Number.isInteger(number) ? `${number.toLocaleString('ja-JP')} mm` : `${number.toLocaleString('ja-JP', { maximumFractionDigits: 1 })} mm`
       result.replaceChildren()
       const heading = document.createElement('h2'); heading.textContent = '寸法の差'; result.append(heading)
-      for (const [label, value] of [['前後方向の差', clearance.lengthLeft], ['左右方向の差', clearance.widthLeft], ['中央に置いた場合の片側の差', clearance.eachSideIfCentered], ['高さ制限との差', clearance.heightLeft]]) {
-        const p = document.createElement('p'); p.textContent = `${label}：${value === null ? '高さ制限の入力なし' : fmt(value)}`; result.append(p)
+      for (const [label, value] of [['前後方向の差', clearance.lengthLeft], ['左右方向の差', clearance.widthLeft], ['中央に置いた場合の片側の差', clearance.eachSideIfCentered], ['高さ制限との差', heightKnown ? clearance.heightLeft : null]]) {
+        const p = document.createElement('p'); p.textContent = `${label}：${!heightKnown && label === '高さ制限との差' ? '車高未確認のため判定保留' : value === null ? '高さ制限の入力なし' : fmt(value)}`; result.append(p)
       }
       const note = document.createElement('p')
-      note.textContent = clearance.exceedsAnyLimit ? '入力した車両の外寸が、駐車枠または高さ制限を超えています。' :
+      note.textContent = !heightKnown ? clearance.exceedsFootprint
+        ? '確認済みの全長・全幅が駐車枠を超えています。車高は未確認です。'
+        : clearance.meetsEnteredSideMarginIfCentered
+          ? '確認済みの全長・全幅と余白は枠内です。車高は未確認のため、高さを含めた駐車可否は判定できません。'
+          : '確認済みの全長・全幅では、左右中央置きでも入力した片側余白を確保できません。車高は未確認です。' :
+        clearance.exceedsAnyLimit ? '入力した車両の外寸が、駐車枠または高さ制限を超えています。' :
         clearance.meetsEnteredSideMarginIfCentered ? '入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。' :
           '左右中央置きの仮定でも、入力した片側余白を確保できません。'
       result.append(note)

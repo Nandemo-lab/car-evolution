@@ -13,7 +13,7 @@ import nBox from './cars/n-box.js'
 import spacia from './cars/spacia.js'
 import { trackEvent } from './analytics.js'
 import { vehicleDecisionHtml } from './affiliate.js'
-import { referralClickDetails } from './referral-events.js'
+import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
 
 const pages = {
   'noah-serena-stepwgn': {
@@ -412,6 +412,12 @@ document.querySelectorAll('[data-vehicle-intent]').forEach((disclosure) => {
 document.querySelectorAll('[data-referral]').forEach((link) => {
   link.addEventListener('click', (clickEvent) => {
     const click = referralClickDetails(link, clickEvent.target, window.location.pathname)
+    if (click) trackEvent(click.name, { ...click.parameters, comparison: slug })
+  })
+})
+document.querySelectorAll('[data-commerce-step]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const click = commerceJourneyClickDetails(link, window.location.pathname)
     if (click) trackEvent(click.name, { ...click.parameters, comparison: slug })
   })
 })

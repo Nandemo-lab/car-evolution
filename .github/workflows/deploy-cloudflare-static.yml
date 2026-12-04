@@ -7,6 +7,14 @@ on:
         description: Full commit SHA reviewed for release
         required: true
         type: string
+      release_scope:
+        description: Publish the fixed Phase N stage or the complete reviewed candidate
+        required: true
+        default: phase-n-staged
+        type: choice
+        options:
+          - phase-n-staged
+          - full-candidate
 
 permissions:
   contents: read
@@ -62,13 +70,47 @@ jobs:
           ! grep -qi 'noindex' dist/index.html || { echo 'Review noindex leaked into production'; exit 1; }
           for image in "${images[@]}"; do cmp --silent "$image" "dist/${image#public/}" || { echo "Asset changed: $image"; exit 1; }; done
       - name: Capture production URL difference before deployment
+        shell: bash
         run: |
           curl -fsS --max-time 20 --retry 3 --retry-delay 2 https://carvista.jp/sitemap.xml -o /tmp/carvista-before-sitemap.xml
-          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml dist/sitemap.xml release-evidence
+          if [ "${{ inputs.release_scope }}" = 'phase-n-staged' ]; then
+            node scripts/staged-release-candidate.mjs package /tmp/carvista-before-sitemap.xml dist/sitemap.xml dist release-staged docs/operations/phase-n-staged-urls.json "$GITHUB_SHA"
+            release_dist=release-staged
+            release_config=wrangler.staged.deploy.jsonc
+          else
+            release_dist=dist
+            release_config=wrangler.deploy.jsonc
+          fi
+          echo "RELEASE_DIST=$release_dist" >> "$GITHUB_ENV"
+          echo "RELEASE_CONFIG=$release_config" >> "$GITHUB_ENV"
+          node scripts/release-diff.mjs /tmp/carvista-before-sitemap.xml "$release_dist/sitemap.xml" release-evidence
+          if [ -f "$release_dist/phase-n-release-manifest.json" ]; then
+            cp "$release_dist/phase-n-release-manifest.json" release-evidence/
+          fi
+      - name: Capture active Worker version for recovery
+        id: baseline
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` },
+            signal: AbortSignal.timeout(15000),
+          })
+          const data = await response.json()
+          const versions = data.result?.deployments?.[0]?.versions
+          if (!response.ok || !data.success || versions?.length !== 1 || versions[0].percentage !== 100 ||
+              !/^[a-f0-9-]{36}$/i.test(versions[0].version_id)) throw new Error('Cannot identify active Worker version')
+          appendFileSync(process.env.GITHUB_OUTPUT, `version=${versions[0].version_id}\n`)
+          console.log(`Recovery Worker version: ${versions[0].version_id}`)
+          NODE
       - name: Deploy reviewed build to existing Worker
-        run: npx --yes wrangler@4.169.0 deploy --config wrangler.deploy.jsonc
+        id: deploy
+        run: npx --yes wrangler@4.169.0 deploy --config "$RELEASE_CONFIG"
       - name: Verify every production URL, canonical and font
         run: VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
+      - name: Restore previous Worker version if live verification fails
+        if: ${{ failure() && steps.deploy.outcome == 'success' && steps.baseline.outputs.version != '' }}
+        run: npx --yes wrangler@4.169.0 rollback "${{ steps.baseline.outputs.version }}" --name carvista-static --message "Restore prior CarVista Worker after failed Phase N live verification"
       - name: Keep new-URL indexing queue for post-release submission
         if: always()
         uses: actions/upload-artifact@v4

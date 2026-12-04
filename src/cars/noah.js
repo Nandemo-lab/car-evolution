@@ -223,6 +223,9 @@ export default {
     },
   ],
   guides: [
+    { href: '/noah-voxy-2026-efour-sx-sg-seven-used.html', label: '2026年ノアS-XとヴォクシーS-Gの7人E-Four', description: '同じ型式・外寸の兄弟車をグレードと装備の現車確認で比較。' },
+    { href: '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html', label: '90系S-Gの4WD・8人とE-Four・7人', description: '2022年S-Gのガソリン4WDとハイブリッドE-Fourを定員・車庫・家族の荷物で比較。' },
+    { href: '/noah90-sienta10-efour-seven-garage-family.html', label: 'シエンタと7人E-Fourで比較', description: '2022年型ノア・シエンタの7人仕様を車庫と3列目の使い方で選ぶ。' },
     { href: '/noah-90-z-vs-sz-exterior.html', label: '90系ZとS-Zの外装・装備', description: '2022年発売時の標準ボディとエアロ、オプション装着条件を確認。', image: '/images/cars/noah/gen4-2022.webp' },
     { href: '/voxy80-serena-c27-family-compare.html', label: '同世代のヴォクシー・セレナも比べる', description: '兄弟車ノアだけでなく、C27の座席と動力を同じ家族条件で比較。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ヴォクシー80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/noah/gen3-2014.webp' },

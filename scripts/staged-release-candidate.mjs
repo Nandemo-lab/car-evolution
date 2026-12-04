@@ -1,0 +1,227 @@
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { sitemapPaths } from './release-diff.mjs'
+
+const origin = 'https://carvista.jp'
+const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|mitsubishi-motors\.(?:co\.jp|com))$/
+const essentialDecisionPaths = [
+  '/choose-two-vehicles.html', '/parking-clearance.html', '/trade-in-vs-separate-sale.html',
+  '/used-car-condition-checklist.html', '/used-car-estimate-compare.html',
+]
+const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const htmlFile = (dist, pathname) => join(dist, pathname === '/' ? 'index.html' : pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1))
+
+export function scoreReleasePage(pathname, html) {
+  const official = [...html.matchAll(/href=["'](https:\/\/[^"']+)["']/g)]
+    .map(([, raw]) => new URL(raw)).filter(url => officialHosts.test(url.hostname)).length
+  const text = `${pathname} ${html}`.toLowerCase()
+  const count = expression => (text.match(expression) ?? []).length
+  const signals = {
+    officialSources: Math.min(official, 6),
+    purchaseDecision: Math.min(count(/used|中古|購入|見積|乗り換え|売却|残債|現車/gi), 8),
+    exactIdentity: Math.min(count(/model-code|型式|グレード|grade|年式/gi), 6),
+    ownershipCost: Math.min(count(/fuel|燃費|維持費|費用|cost|budget|ローン/gi), 6),
+    practicalFit: Math.min(count(/parking|駐車|車庫|座席|荷室|family|seat|cargo/gi), 6),
+    decisionTool: /choose-two-vehicles|used-car-estimate-compare|auto-loan-estimate|parking-clearance/.test(html) ? 1 : 0,
+  }
+  const score = signals.officialSources * 6 + signals.purchaseDecision * 3 + signals.exactIdentity * 2 +
+    signals.ownershipCost * 2 + signals.practicalFit + signals.decisionTool * 8
+  return { score, signals }
+}
+
+export async function selectReleasePages({ dist, livePaths, candidatePaths, targetCount }) {
+  if (!Number.isInteger(targetCount) || targetCount < 100 || targetCount > 200) throw new Error('stage target must be 100-200 URLs')
+  const live = new Set(livePaths)
+  const candidate = new Set(candidatePaths)
+  const missingLive = livePaths.filter(path => !candidate.has(path))
+  if (missingLive.length) throw new Error(`candidate does not preserve ${missingLive.length} live URLs: ${missingLive.slice(0, 5).join(', ')}`)
+  const rows = []
+  for (const pathname of candidatePaths) {
+    if (live.has(pathname)) continue
+    const html = await readFile(htmlFile(dist, pathname), 'utf8')
+    if (/name=["']robots["'][^>]+noindex|content=["'][^"']*noindex/i.test(html)) continue
+    const scored = scoreReleasePage(pathname, html)
+    if (!scored.signals.officialSources) continue
+    rows.push({ path: pathname, ...scored })
+  }
+  rows.sort((a, b) => b.score - a.score || a.path.localeCompare(b.path))
+  const essentials = essentialDecisionPaths.filter(path => candidate.has(path) && !live.has(path))
+    .map(path => ({ path, score: 1000, signals: { essentialDecisionHub: 1 } }))
+  const essentialSet = new Set(essentials.map(row => row.path))
+  const sourceBacked = rows.filter(row => !essentialSet.has(row.path))
+  if (essentials.length + sourceBacked.length < targetCount) throw new Error(`only ${essentials.length + sourceBacked.length} eligible pages qualify for ${targetCount} slots`)
+  return [...essentials, ...sourceBacked.slice(0, targetCount - essentials.length)]
+}
+
+const localImages = html => [...html.matchAll(/(?:src|content)=["'](\/[^"']+\.(?:png|webp|jpe?g|svg|ico))["']/gi)].map(([, path]) => path)
+
+// Parse root-relative, relative, and same-origin absolute links against the actual page.
+// Only href attributes are navigation links; canonical and other link tags are audited too.
+const hrefPaths = (html, pathname) => [...html.matchAll(/\bhref\s*=\s*(["'])(.*?)\1/gi)]
+  .map(([, , href]) => {
+    try {
+      const url = new URL(href, new URL(pathname, origin))
+      return url.origin === origin ? url.pathname : null
+    } catch { return null }
+  }).filter(Boolean)
+
+// A deferred URL must never appear in a published page. Keep the anchor's text
+// for context, but remove the navigation itself; no automatic broad hub redirect.
+const stripDeferredAnchors = (html, pathname, deferred) => html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+  const href = /\bhref\s*=\s*(["'])(.*?)\1/i.exec(anchor)
+  if (!href) return anchor
+  let path
+  try {
+    const url = new URL(href[2], new URL(pathname, origin))
+    path = url.origin === origin ? url.pathname : null
+  } catch { return anchor }
+  if (!deferred.has(path)) return anchor
+  return anchor.replace(/^<a\b[^>]*>/i, '').replace(/<\/a>$/i, '')
+})
+
+// Install this blocking classic script before any page modules. It removes links
+// inserted after hydration, including related-guide cards and later DOM changes.
+const visibilityGuard = includedPaths => `;(() => {
+  const included = new Set(${JSON.stringify(includedPaths)})
+  const cleanLink = anchor => {
+    try {
+      const url = new URL(anchor.getAttribute('href'), anchor.baseURI)
+      const sameSite = url.origin === location.origin || url.origin === 'https://carvista.jp' || url.origin === 'https://www.carvista.jp' || url.origin === 'http://carvista.jp' || url.origin === 'http://www.carvista.jp'
+      const pagePath = url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')
+      if (sameSite && pagePath && !included.has(url.pathname)) anchor.replaceWith(...anchor.childNodes)
+    } catch { /* invalid URLs cannot resolve to a published page */ }
+  }
+  const clean = node => {
+    if (node.nodeType === 1 && node.matches?.('a[href]')) cleanLink(node)
+    node.querySelectorAll?.('a[href]').forEach(cleanLink)
+  }
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') clean(record.target)
+      else for (const node of record.addedNodes) clean(node)
+    }
+  }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] })
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => clean(document), { once: true })
+  else clean(document)
+  window.__carvistaStageGuardReady = true
+})();\n`
+
+const installVisibilityGuard = html => {
+  if (!/<\/head>/i.test(html)) throw new Error('Published HTML is missing a head for the pre-module visibility guard')
+  return html.replace(/<\/head>/i, '<script src="/phase-n-visibility.js"></script></head>')
+}
+
+async function copyNonHtml(source, destination, prefix = '') {
+  for (const entry of await readdir(source, { withFileTypes: true })) {
+    const sourcePath = join(source, entry.name)
+    const rel = join(prefix, entry.name)
+    if (entry.isDirectory()) await copyNonHtml(sourcePath, destination, rel)
+    else if (!rel.endsWith('.html') && rel !== 'sitemap.xml' && rel !== '_redirects') {
+      const target = join(destination, rel)
+      await mkdir(dirname(target), { recursive: true })
+      await cp(sourcePath, target)
+    }
+  }
+}
+
+export async function auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha }) {
+  if (!/^[0-9a-f]{40}$/.test(candidateSha)) throw new Error('candidate SHA must be full')
+  const livePaths = sitemapPaths(liveXml)
+  const candidatePaths = sitemapPaths(candidateXml)
+  const candidate = new Set(candidatePaths)
+  const live = new Set(livePaths)
+  const missingLive = livePaths.filter(path => !candidate.has(path))
+  if (missingLive.length) throw new Error(`candidate does not preserve ${missingLive.length} live URLs: ${missingLive.slice(0, 5).join(', ')}`)
+  const selectedRows = selection.selected
+  if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
+  const selectedPaths = selectedRows.map(row => row.path)
+  if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
+  if (selectedPaths.some(path => live.has(path) || !candidate.has(path))) throw new Error('staged URL must be new and present in candidate')
+
+  const included = new Set([...livePaths, ...selectedPaths])
+  const omitted = candidatePaths.filter(path => !included.has(path))
+  const deferredWithoutRedirect = [...omitted]
+  const deferred = new Set(omitted)
+  const errors = []
+  const evidence = []
+  for (const pathname of included) {
+    const file = htmlFile(dist, pathname)
+    let html
+    try { html = await readFile(file, 'utf8') } catch { errors.push(`${pathname}: built HTML missing`); continue }
+    const canonical = new URL(pathname, origin).href
+    if (!html.includes(`rel="canonical" href="${canonical}"`) && !html.includes(`href="${canonical}" rel="canonical"`)) errors.push(`${pathname}: self-canonical missing`)
+    if (/name=["']robots["'][^>]+noindex|content=["'][^"']*noindex/i.test(html)) errors.push(`${pathname}: noindex`)
+    for (const image of localImages(html)) {
+      try { if (!(await stat(join(dist, image.slice(1)))).isFile()) errors.push(`${pathname}: image missing ${image}`) } catch { errors.push(`${pathname}: image missing ${image}`) }
+    }
+    const unresolved = hrefPaths(html, pathname).filter(target => deferred.has(target))
+    evidence.push({ path: pathname, deferredLinks: [...new Set(unresolved)] })
+  }
+  // The omitted URLs have never been published. A generic model or topic hub is
+  // not equivalent to a specific grade and year decision; serve a real 404.
+  if (errors.length) throw new Error(errors.join('\n'))
+
+  await rm(output, { recursive: true, force: true })
+  await mkdir(output, { recursive: true })
+  await copyNonHtml(dist, output)
+  await writeFile(join(output, 'phase-n-visibility.js'), visibilityGuard([...included]))
+  for (const pathname of included) {
+    const source = htmlFile(dist, pathname)
+    const target = htmlFile(output, pathname)
+    await mkdir(dirname(target), { recursive: true })
+    const original = await readFile(source, 'utf8')
+    const safeHtml = installVisibilityGuard(stripDeferredAnchors(original, pathname, deferred))
+    const remaining = hrefPaths(safeHtml, pathname).filter(path => deferred.has(path))
+    if (remaining.length) throw new Error(`${pathname}: deferred URL remains in published HTML: ${remaining.slice(0, 5).join(', ')}`)
+    await writeFile(target, safeHtml)
+  }
+  for (const support of ['404.html']) {
+    try {
+      const original = await readFile(join(dist, support), 'utf8')
+      const safeHtml = installVisibilityGuard(stripDeferredAnchors(original, '/' + support, deferred))
+      const remaining = hrefPaths(safeHtml, '/' + support).filter(path => deferred.has(path))
+      if (remaining.length) throw new Error(`${support}: deferred URL remains: ${remaining.join(', ')}`)
+      await writeFile(join(output, support), safeHtml)
+    } catch (error) { errors.push(`support HTML invalid: ${support}: ${error.message}`) }
+  }
+  if (errors.length) throw new Error(errors.join('\n'))
+  const stagedPaths = candidatePaths.filter(path => included.has(path))
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
+  const baseRedirects = await readFile(join(dist, '_redirects'), 'utf8').catch(() => '')
+  await writeFile(join(output, 'sitemap.xml'), sitemap)
+  const unsafeRules = baseRedirects.split('\n').filter(line => deferred.has(line.trim().split(/\s+/)[0]))
+  if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
+  await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
+  const report = {
+    generatedAt: new Date().toISOString(), candidateSha, approvalState: 'OWNER_APPROVAL_REQUIRED',
+    publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
+    addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
+    selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,
+    removedDeferredLinks: evidence.reduce((sum, row) => sum + row.deferredLinks.length, 0), evidence,
+    checks: { liveUrlsPreserved: true, selfCanonical: true, noNoindex: true, localImagesPresent: true, runtimeDeferredLinksFiltered: true },
+  }
+  await writeFile(join(output, 'phase-n-release-manifest.json'), JSON.stringify(report, null, 2) + '\n')
+  return report
+}
+
+async function cli() {
+  const [command, liveFile, candidateFile, dist, output, fifth, sixth] = process.argv.slice(2)
+  if (!['select', 'package'].includes(command)) throw new Error('usage: select LIVE CANDIDATE DIST OUTPUT TARGET SOURCE_SHA | package LIVE CANDIDATE DIST OUTPUT SELECTION SHA')
+  const liveXml = await readFile(liveFile, 'utf8')
+  const candidateXml = await readFile(candidateFile, 'utf8')
+  if (command === 'select') {
+    const targetCount = Number(fifth)
+    const sourceCandidateSha = sixth
+    if (!/^[0-9a-f]{40}$/.test(sourceCandidateSha)) throw new Error('selection source SHA must be full')
+    const selected = await selectReleasePages({ dist, livePaths: sitemapPaths(liveXml), candidatePaths: sitemapPaths(candidateXml), targetCount })
+    await writeFile(output, JSON.stringify({ version: 1, sourceCandidateSha, policy: 'source-backed purchase and comparison pages; fixed before OWNER approval', targetCount, selected }, null, 2) + '\n')
+    console.log(JSON.stringify({ targetCount, selected: selected.length, first: selected.slice(0, 5).map(row => row.path) }))
+  } else {
+    const selection = JSON.parse(await readFile(fifth, 'utf8'))
+    const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: sixth })
+    console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects, removedDeferredLinks: report.removedDeferredLinks }))
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await cli()

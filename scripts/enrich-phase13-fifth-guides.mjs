@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 const additions = {
   'serena-c27-powertrain-used-check.html': {
     title: '2021年11月のXとe-POWER XVは人数も違う',
-    body: '日産の同月諸元表でX・S-HYBRID・FFは5AA-GC27、8人、1650kg、WLTC 13.2km/L。e-POWER XV・FFは6AA-HC27、7人、1760kgです。両車4685×1695×1865mmですが、後者の同条件で確認できる燃費は当比較台帳では未確認です。購入前に家族の最大乗員数を固定し、8人必要ならXVを同定員の代替と数えず、三列目使用時の荷物、電池保証、諸費用を現車で確かめます。2021年同士でも動力とグレードの双方が異なるため、試験燃費差を動力だけの効果にしません。',
+    body: '日産の同月諸元表でX・S-HYBRID・FFは5AA-GC27、8人、1650kg、WLTC 13.2km/L。e-POWER XV・FFは6AA-HC27、7人、1760kg、標準15インチでWLTC 18.0km/Lです。両車4685×1695×1865mmでも、最大乗員が8人ならXVを同定員の代替と数えません。e-POWER XVは16インチ装着時に回転半径5.7m、WLTC17.2km/Lへ変わるためタイヤを確認。2021年同士でも動力とグレード・定員の双方が異なり、燃費差を動力だけの効果と解釈しません。三列目使用時の荷物、電池保証、諸費用を現車で確かめます。',
     sources: [['日産2021年C27諸元・ガソリンXとe-POWER XV', 'https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C27/20211124/serena_specsheet.pdf#page=3']],
     link: '/choose-two-vehicles.html?left=serena%3A4&leftGrade=nissan-202111-serena-x-shybrid-ff-eight&right=serena%3A4&rightGrade=nissan-c27-202111-epower-xv',
   },
