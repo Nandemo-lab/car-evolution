@@ -80,6 +80,35 @@ const stripDeferredAnchors = (html, pathname, deferred) => html.replace(/<a\b[^>
   return anchor.replace(/^<a\b[^>]*>/i, '').replace(/<\/a>$/i, '')
 })
 
+// Install this blocking classic script before any page modules. It removes links
+// inserted after hydration, including related-guide cards and later DOM changes.
+const visibilityGuard = deferredPaths => `;(() => {
+  const deferred = new Set(${JSON.stringify(deferredPaths)})
+  const cleanLink = anchor => {
+    try {
+      const url = new URL(anchor.getAttribute('href'), anchor.baseURI)
+      if (url.origin === location.origin && deferred.has(url.pathname)) anchor.replaceWith(...anchor.childNodes)
+    } catch { /* invalid URLs cannot resolve to a deferred route */ }
+  }
+  const clean = node => {
+    if (node.nodeType === 1 && node.matches?.('a[href]')) cleanLink(node)
+    node.querySelectorAll?.('a[href]').forEach(cleanLink)
+  }
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') clean(record.target)
+      else for (const node of record.addedNodes) clean(node)
+    }
+  }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] })
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => clean(document), { once: true })
+  else clean(document)
+})();\n`
+
+const installVisibilityGuard = html => {
+  if (!/<\/head>/i.test(html)) throw new Error('Published HTML is missing a head for the pre-module visibility guard')
+  return html.replace(/<\/head>/i, '<script src="/phase-n-visibility.js"></script></head>')
+}
+
 async function copyNonHtml(source, destination, prefix = '') {
   for (const entry of await readdir(source, { withFileTypes: true })) {
     const sourcePath = join(source, entry.name)
@@ -133,12 +162,13 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   await rm(output, { recursive: true, force: true })
   await mkdir(output, { recursive: true })
   await copyNonHtml(dist, output)
+  await writeFile(join(output, 'phase-n-visibility.js'), visibilityGuard(omitted))
   for (const pathname of included) {
     const source = htmlFile(dist, pathname)
     const target = htmlFile(output, pathname)
     await mkdir(dirname(target), { recursive: true })
     const original = await readFile(source, 'utf8')
-    const safeHtml = stripDeferredAnchors(original, pathname, deferred)
+    const safeHtml = installVisibilityGuard(stripDeferredAnchors(original, pathname, deferred))
     const remaining = hrefPaths(safeHtml, pathname).filter(path => deferred.has(path))
     if (remaining.length) throw new Error(`${pathname}: deferred URL remains in published HTML: ${remaining.slice(0, 5).join(', ')}`)
     await writeFile(target, safeHtml)
@@ -146,7 +176,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   for (const support of ['404.html']) {
     try {
       const original = await readFile(join(dist, support), 'utf8')
-      const safeHtml = stripDeferredAnchors(original, '/' + support, deferred)
+      const safeHtml = installVisibilityGuard(stripDeferredAnchors(original, '/' + support, deferred))
       const remaining = hrefPaths(safeHtml, '/' + support).filter(path => deferred.has(path))
       if (remaining.length) throw new Error(`${support}: deferred URL remains: ${remaining.join(', ')}`)
       await writeFile(join(output, support), safeHtml)
@@ -166,7 +196,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
     selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,
     removedDeferredLinks: evidence.reduce((sum, row) => sum + row.deferredLinks.length, 0), evidence,
-    checks: { liveUrlsPreserved: true, selfCanonical: true, noNoindex: true, localImagesPresent: true },
+    checks: { liveUrlsPreserved: true, selfCanonical: true, noNoindex: true, localImagesPresent: true, runtimeDeferredLinksFiltered: true },
   }
   await writeFile(join(output, 'phase-n-release-manifest.json'), JSON.stringify(report, null, 2) + '\n')
   return report
