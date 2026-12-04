@@ -1,11 +1,11 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "8573baf161e99f1cd02734d5acd06cdafa38d997",
-    "workerVersion": "0369868e-637d-4241-a02b-156312e4f098",
-    "urlCount": 111,
-    "confirmedAt": "2026-12-02",
-    "evidence": "OWNER-confirmed production release report; the release workflow re-fetches the live sitemap before every candidate comparison"
+    "sourceSha": "46c3849dde0dbe1be5d07c5798c0f9fe91d70f79",
+    "workerVersion": "69214fa6-fb9a-4ff2-ac3b-cd56a64e5ea5",
+    "urlCount": 261,
+    "confirmedAt": "2026-12-04",
+    "evidence": "OWNER-approved protected release run 47252960541; exact source, live sitemap, canonical and image verification succeeded"
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",
