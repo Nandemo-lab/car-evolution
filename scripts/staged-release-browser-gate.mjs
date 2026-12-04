@@ -60,6 +60,20 @@ try {
       }
     } catch (error) { failures.push(path + ': ' + error.message) }
   }
+  for (const width of [375, 430]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const path of ['/cars/prius.html', '/cars/freed.html', '/cars/vezel.html']) {
+      try {
+        const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded', timeout: 20000 })
+        if (response?.status() !== 200) throw new Error('HTTP ' + response?.status())
+        await page.waitForFunction(() => window.__carvistaStageGuardReady === true, null, { timeout: 10000 })
+        await page.waitForLoadState('load', { timeout: 10000 }).catch(() => {})
+        const state = await page.evaluate(() => ({ viewport: innerWidth, documentWidth: document.documentElement.scrollWidth }))
+        if (state.viewport !== width || state.documentWidth > width + 1)
+          throw new Error(`viewport ${state.viewport}, document ${state.documentWidth}`)
+      } catch (error) { failures.push(path + ' at ' + width + 'px: ' + error.message) }
+    }
+  }
   for (const path of [manifest.deferredWithoutRedirect[0], manifest.deferredWithoutRedirect[Math.floor(expectedDeferred / 2)], manifest.deferredWithoutRedirect[expectedDeferred - 1]]) {
     const response = await page.request.get(new URL(path, origin).href, { maxRedirects: 0 })
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
