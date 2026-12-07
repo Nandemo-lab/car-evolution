@@ -8,7 +8,7 @@ function parseManYen(raw) {
   return yen
 }
 
-export function compareReplacementCosts({ purchaseWithTrade, purchaseWithoutTrade, tradeIn, separateSale, availableCash }) {
+export function compareReplacementCosts({ purchaseWithTrade, purchaseWithoutTrade, tradeIn, separateSale, availableCash, tradeBorrowing, separateBorrowing }) {
   const values = [purchaseWithTrade, purchaseWithoutTrade, tradeIn, separateSale].map(parseManYen)
   const [withTrade, withoutTrade, trade, sale] = values
   const tradeInDifference = (withTrade - trade) / 10000
@@ -25,7 +25,22 @@ export function compareReplacementCosts({ purchaseWithTrade, purchaseWithoutTrad
   // Cash on hand matters only when the separate sale settles after purchase.
   // Omission is unknown, never an assumed zero-yen balance.
   if (availableCash !== undefined && String(availableCash).trim() !== '') {
-    result.purchaseDayShortfallMan = Math.max(0, withoutTrade - parseManYen(availableCash)) / 10000
+    const cash = parseManYen(availableCash)
+    if ((tradeBorrowing !== undefined || separateBorrowing !== undefined) &&
+        (String(tradeBorrowing ?? '').trim() === '' || String(separateBorrowing ?? '').trim() === '')) {
+      throw new RangeError('購入日の借入実行額を両案で確認してください。借入がない案は0を入力します。')
+    }
+    const tradeLoan = tradeBorrowing === undefined || String(tradeBorrowing).trim() === '' ? 0 : parseManYen(tradeBorrowing)
+    const separateLoan = separateBorrowing === undefined || String(separateBorrowing).trim() === '' ? 0 : parseManYen(separateBorrowing)
+    if (tradeLoan > Math.max(0, withTrade - trade) || separateLoan > withoutTrade) {
+      throw new RangeError('借入実行額が購入日に支払う額を超えています。')
+    }
+    result.purchaseDayShortfallMan = Math.max(0, withoutTrade - separateLoan - cash) / 10000
+    result.tradePurchaseDayShortfallMan = Math.max(0, withTrade - trade - tradeLoan - cash) / 10000
+    result.tradePurchaseDayPaymentMan = Math.max(0, withTrade - trade - tradeLoan) / 10000
+    result.separatePurchaseDayPaymentMan = (withoutTrade - separateLoan) / 10000
+  } else if ([tradeBorrowing, separateBorrowing].some(value => value !== undefined && String(value).trim() !== '')) {
+    throw new RangeError('借入実行額を比較する場合は購入日の手元資金も入力してください。')
   }
   return result
 }

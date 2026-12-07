@@ -19,6 +19,11 @@ form?.addEventListener('submit', event => {
       ? '入力した査定と費用では、旧車から次の車へ回せる金額は同額です。'
       : `入力した条件では、${difference > 0 ? '修理して売る案' : '現状で売る案'}が${yen(difference)}多く次の車へ回せます。`
     result.append(conclusion)
+    if (comparison.repairOwnYen !== undefined) {
+      const warranty = document.createElement('p')
+      warranty.textContent = `保証会社が修理店へ直接支払う額を除き、自分で払う修理費は${yen(comparison.repairOwnYen)}です。後日払い戻しの保証なら、この額を当日の支払に流用できません。入金時期を別に確認してください。`
+      result.append(warranty)
+    }
     const table = document.createElement('table')
     const caption = document.createElement('caption')
     caption.textContent = '旧車の売却と次の車の支払総額を同じ条件で比較'

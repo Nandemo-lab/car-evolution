@@ -16,6 +16,10 @@ export function compareRepairBeforeSale(input) {
   const asIsOffer = quotedYen(input.asIsOfferYen, '現状の売却査定')
   const repairedOffer = quotedYen(input.repairedOfferYen, '修理後の条件付き査定')
   const repair = quotedYen(input.repairYen, '修理の支払総額')
+  const warranty = input.confirmedWarrantyYen === undefined || String(input.confirmedWarrantyYen).trim() === ''
+    ? 0 : quotedYen(input.confirmedWarrantyYen, '保証会社が修理店へ直接支払う額')
+  if (warranty > repair) throw new RangeError('保証会社の直接支払額が修理見積総額を超えています。')
+  const repairOwn = repair - warranty
   const asIsTravel = quotedYen(input.asIsTravelYen, '現状売却案の代替交通費')
   const repairTravel = quotedYen(input.repairTravelYen, '修理案の代替交通費')
   const loanSettlement = quotedYen(input.loanSettlementYen, '旧車の残債精算額')
@@ -23,13 +27,14 @@ export function compareRepairBeforeSale(input) {
   if (purchase === 0) throw new RangeError('次の車の支払総額を見積書で確認してください。')
 
   const asIsNetYen = asIsOffer - loanSettlement - asIsTravel
-  const repairedNetYen = repairedOffer - loanSettlement - repair - repairTravel
+  const repairedNetYen = repairedOffer - loanSettlement - repairOwn - repairTravel
   const cashFor = net => Math.max(0, purchase - net)
   return {
     asIsNetYen,
     repairedNetYen,
     differenceYen: repairedNetYen - asIsNetYen,
-    breakEvenRepairedOfferYen: asIsOffer + repair + repairTravel - asIsTravel,
+    breakEvenRepairedOfferYen: asIsOffer + repairOwn + repairTravel - asIsTravel,
+    ...(input.confirmedWarrantyYen === undefined || String(input.confirmedWarrantyYen).trim() === '' ? {} : { repairOwnYen: repairOwn }),
     asIsPurchaseCashYen: cashFor(asIsNetYen),
     repairedPurchaseCashYen: cashFor(repairedNetYen),
     asIsSurplusYen: Math.max(0, asIsNetYen - purchase),
