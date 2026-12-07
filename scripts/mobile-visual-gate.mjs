@@ -249,7 +249,14 @@ try {
         const rows = await page.locator('#first-year-car-cash-result tbody tr').count()
         await page.locator('#first-year-car-cash-form [name="proceedsMonth"]').selectOption('0')
         const cleared = (await page.locator('#first-year-car-cash-result').innerText()) === ''
-        return { passed: rows === 13 && message.includes('220,000円') && message.includes('2か月目') && cleared, rows, cleared }
+        await page.locator('#first-year-car-cash-form [name="proceedsMonth"]').selectOption('3')
+        await page.locator('#first-year-car-cash-form [name="alternativeProceedsMonth"]').selectOption('0')
+        await page.locator('#first-year-car-cash-form button').click()
+        const compared = await page.locator('#first-year-car-cash-result').innerText()
+        const columns = await page.locator('#first-year-car-cash-result tbody tr').first().locator('th,td').count()
+        return { passed: rows === 13 && message.includes('220,000円') && message.includes('2か月目') && cleared &&
+          compared.includes('20,000円') && compared.includes('200,000円減ります') && columns === 6,
+          rows, cleared, comparisonColumns: columns }
       })() : null
       const checklistProbe = !production && path === '/used-car-condition-checklist.html' ? await (async () => {
         const first = page.locator('.purchase-checklist input[type="checkbox"]').first()
