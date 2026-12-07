@@ -1,0 +1,30 @@
+name: Inspect existing Cloudflare account for Tsumitate (read only)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main workflow SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm reviewed workflow
+        run: |
+          [[ '${{ inputs.expected_sha }}' =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = '${{ inputs.expected_sha }}'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Read account and Workers metadata without changing resources
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: node scripts/inspect-tsumitate-cloudflare-account.mjs
