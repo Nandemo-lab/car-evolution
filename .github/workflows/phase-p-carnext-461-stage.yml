@@ -1,0 +1,90 @@
+name: Phase P Carnext 461 URL isolated repair
+on:
+  push:
+    branches: ['codex/phase-p-carnext-461-hotfix-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a0267e240bb81c75bdca82608933d23691ffc32a
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 69e44cffa95c347c8722ab8cf47745c3d01bc191
+          path: gate
+          persist-credentials: false
+      - name: Require the exact existing publication source plus scoped repair
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = a0267e240bb81c75bdca82608933d23691ffc32a
+          test "$(git -C candidate rev-parse HEAD^)" = 8aec0800be174c069050e08f37b9ab34279119e4
+          test "$(git -C gate rev-parse HEAD)" = 69e44cffa95c347c8722ab8cf47745c3d01bc191
+          diff -u <(printf '%s\n' scripts/affiliate-dom-gate.mjs src/tanto-la600s-vs-la650s.js src/voxy-80-zenki-kouki.js vite.config.js) <(git -C candidate diff-tree --no-commit-id --name-only -r HEAD)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild the frozen 995 source and run all quality gates
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run build:cloudflare
+          npm test
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+          test "$(grep -c '<loc>' dist/sitemap.xml)" -eq 995
+      - name: Package exactly the currently published 461 URLs
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-461.xml
+          test "$(grep -c '<loc>' /tmp/carvista-live-461.xml)" -eq 461
+          node gate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live-461.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-ad-repair a0267e240bb81c75bdca82608933d23691ffc32a
+          cmp /tmp/carvista-live-461.xml /tmp/carvista-ad-repair/sitemap.xml
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('/tmp/carvista-ad-repair/phase-n-release-manifest.json'))
+          if (m.releaseType !== 'production-repair' || m.liveUrlCount !== 461 || m.addedUrlCount !== 0 ||
+              m.stagedUrlCount !== 461 || m.deferredUrlCount !== 534 || m.deferredRedirects !== 0 ||
+              m.publicationPerformed || m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED')
+            throw new Error('Repair package changed the published URL scope')
+          NODE
+      - name: Install isolated Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+      - name: Browser-check 461 routes and all six approved hydrated ads
+        run: |
+          python3 -m http.server 4178 --bind 127.0.0.1 --directory /tmp/carvista-ad-repair > /tmp/carvista-ad-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4178/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-ad-repair http://127.0.0.1:4178
+          cd candidate
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4178
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const paths = JSON.parse(readFileSync('/tmp/carvista-ad-repair/phase-n-release-manifest.json')).deferredWithoutRedirect
+          if (paths.length !== 534) throw new Error('Deferred count changed')
+          const failed = []
+          for (let i = 0; i < paths.length; i += 10) {
+            await Promise.all(paths.slice(i, i + 10).map(async path => {
+              try {
+                const r = await fetch('http://127.0.0.1:4178' + path, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+                if (r.status !== 404) failed.push(`${path}: ${r.status}`)
+              } catch (error) { failed.push(`${path}: ${error.message}`) }
+            }))
+          }
+          if (failed.length) throw new Error(`Deferred routes leaked: ${failed.slice(0, 20).join(', ')}`)
+          console.log('All 534 deferred routes return 404')
+          NODE

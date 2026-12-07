@@ -1,0 +1,198 @@
+name: Restore six approved Carnext placements on 461 URLs (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main workflow commit SHA
+        required: true
+        type: string
+      expected_previous_worker_version:
+        description: Approved 461 URL Worker version before this repair
+        required: true
+        type: string
+        default: '424b34ef-ce77-452e-8ffa-47829793377d'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - name: Confirm protected main and fixed current Worker
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_WORKER: ${{ inputs.expected_previous_worker_version }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          test "$(git -C review rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$EXPECTED_WORKER" = '424b34ef-ce77-452e-8ffa-47829793377d'
+      - uses: actions/checkout@v4
+        with:
+          ref: a0267e240bb81c75bdca82608933d23691ffc32a
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 69e44cffa95c347c8722ab8cf47745c3d01bc191
+          path: gate
+          persist-credentials: false
+      - name: Require isolated browser review of the fixed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = a0267e240bb81c75bdca82608933d23691ffc32a
+          test "$(git -C candidate rev-parse HEAD^)" = 8aec0800be174c069050e08f37b9ab34279119e4
+          test "$(git -C gate rev-parse HEAD)" = 69e44cffa95c347c8722ab8cf47745c3d01bc191
+          diff -u <(printf '%s\n' scripts/affiliate-dom-gate.mjs src/tanto-la600s-vs-la650s.js src/voxy-80-zenki-kouki.js vite.config.js) <(git -C candidate diff-tree --no-commit-id --name-only -r HEAD)
+          node --input-type=module <<'NODE'
+          const r = await fetch('https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/47842893503', {
+            headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
+            signal: AbortSignal.timeout(15000) })
+          const run = await r.json()
+          if (!r.ok || run.head_sha !== 'add32714f2fdc6c6997a66af6ff69c2ee433283e' ||
+              run.conclusion !== 'success' || run.event !== 'push')
+            throw new Error('Reviewed 461 URL repair browser CI did not succeed')
+          NODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and audit the unchanged 995 URL source with scoped ad repair
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run build:cloudflare
+          npm test
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+          test "$(grep -c '<loc>' dist/sitemap.xml)" -eq 995
+      - name: Preserve the exact live 461 sitemap and stage a repair only
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-before-ad-repair.xml
+          test "$(grep -c '<loc>' /tmp/carvista-before-ad-repair.xml)" -eq 461
+          node gate/scripts/staged-release-candidate.mjs repair /tmp/carvista-before-ad-repair.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged a0267e240bb81c75bdca82608933d23691ffc32a
+          cmp /tmp/carvista-before-ad-repair.xml candidate/release-staged/sitemap.xml
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
+          if (m.releaseType !== 'production-repair' || m.liveUrlCount !== 461 || m.addedUrlCount !== 0 ||
+              m.stagedUrlCount !== 461 || m.deferredUrlCount !== 534 || m.deferredRedirects !== 0 ||
+              m.publicationPerformed || m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED')
+            throw new Error('Unsafe 461 URL repair package')
+          NODE
+          cp candidate/release-staged/phase-n-release-manifest.json /tmp/carvista-ad-repair-manifest.json
+          curl --fail --location --max-time 20 https://carvista.jp/voxy-80-zenki-kouki.html -o /tmp/carvista-old-voxy.html
+          curl --fail --location --max-time 20 https://carvista.jp/tanto-la600s-vs-la650s.html -o /tmp/carvista-old-tanto.html
+      - name: Install Chromium and check all 461 staged URLs and six hydrated ads
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          python3 -m http.server 4178 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-ad-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4178/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4178
+          cd candidate
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4178
+      - name: Capture actual immediate prior 461 Worker and reject any drift
+        id: baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const data = await r.json()
+          const versions = data.result?.deployments?.[0]?.versions
+          if (!r.ok || !data.success || versions?.length !== 1 || versions[0].percentage !== 100 ||
+              versions[0].version_id !== '424b34ef-ce77-452e-8ffa-47829793377d')
+            throw new Error('Approved 461 URL Worker changed before the ad repair')
+          appendFileSync(process.env.GITHUB_OUTPUT, `version=${versions[0].version_id}\n`)
+          NODE
+      - name: Keep the local audit manifest out of published assets
+        run: |
+          rm candidate/release-staged/phase-n-release-manifest.json
+          test ! -e candidate/release-staged/phase-n-release-manifest.json
+      - name: Deploy the existing Worker with the same 461 URLs
+        id: deploy
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc
+      - name: Verify all live URLs, canonicals, images, fonts and TOP assets
+        working-directory: candidate
+        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+      - name: Verify six live hydrated ads, exact sitemap and withheld 404s
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-after-ad-repair.xml
+          cmp /tmp/carvista-before-ad-repair.xml /tmp/carvista-after-ad-repair.xml
+          cp /tmp/carvista-ad-repair-manifest.json candidate/release-staged/phase-n-release-manifest.json
+          for i in 1 2 3 4; do
+            if node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp && (cd candidate && node scripts/affiliate-dom-gate.mjs https://carvista.jp); then break; fi
+            if test "$i" -eq 4; then exit 1; fi
+            sleep 3
+          done
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const paths = JSON.parse(readFileSync('/tmp/carvista-ad-repair-manifest.json')).deferredWithoutRedirect
+          if (paths.length !== 534) throw new Error('Deferred scope changed')
+          const failures = []
+          for (let i = 0; i < paths.length; i += 10) {
+            await Promise.all(paths.slice(i, i + 10).map(async path => {
+              try {
+                const r = await fetch('https://carvista.jp' + path, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+                if (r.status !== 404) failures.push(`${path}: ${r.status}`)
+              } catch (error) { failures.push(`${path}: ${error.message}`) }
+            }))
+          }
+          if (failures.length) throw new Error(`Deferred routes leaked: ${failures.slice(0, 20).join(', ')}`)
+          NODE
+      - name: Restore the captured 461 Worker if deployment or verification fails
+        id: rollback
+        if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 rollback '${{ steps.baseline.outputs.version }}' --name carvista-static --message 'Restore captured 461 URL Worker after Carnext repair failure'
+      - name: Verify restored 461 URLs, old HTML, approved assets and Worker
+        if: ${{ always() && steps.rollback.outcome == 'success' }}
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-restored-ad-repair.xml
+          cmp /tmp/carvista-before-ad-repair.xml /tmp/carvista-restored-ad-repair.xml
+          curl --fail --location --max-time 20 https://carvista.jp/voxy-80-zenki-kouki.html -o /tmp/carvista-restored-voxy.html
+          curl --fail --location --max-time 20 https://carvista.jp/tanto-la600s-vs-la650s.html -o /tmp/carvista-restored-tanto.html
+          cmp /tmp/carvista-old-voxy.html /tmp/carvista-restored-voxy.html
+          cmp /tmp/carvista-old-tanto.html /tmp/carvista-restored-tanto.html
+          node --input-type=module <<'NODE'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const data = await r.json()
+          const versions = data.result?.deployments?.[0]?.versions
+          if (!r.ok || !data.success || versions?.length !== 1 || versions[0].percentage !== 100 ||
+              versions[0].version_id !== '${{ steps.baseline.outputs.version }}')
+            throw new Error('Rollback did not restore the captured Worker')
+          NODE
