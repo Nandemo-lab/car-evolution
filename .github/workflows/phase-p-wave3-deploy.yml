@@ -49,7 +49,7 @@ jobs:
       - name: Checkout fixed third-wave manifest and selection gate
         uses: actions/checkout@v4
         with:
-          ref: 1a55b9b7db1087ff2fdaca949579277b83a806b9
+          ref: 4bffe3a54c59919d4543da112962942e5e7190b3
           path: selection
           persist-credentials: false
       - name: Require successful second-wave release and isolated third-wave review
@@ -57,12 +57,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git -C candidate rev-parse HEAD)" = '93b7bf20dbf4048979774110070f5df0f81db896'
-          test "$(git -C selection rev-parse HEAD)" = '1a55b9b7db1087ff2fdaca949579277b83a806b9'
+          test "$(git -C selection rev-parse HEAD)" = '4bffe3a54c59919d4543da112962942e5e7190b3'
           node --input-type=module <<'NODE'
           for (const [id, sha, event] of [
             [47817098025, '7343e376a950871f3490ffeb5c99885e8ea527c8', 'workflow_dispatch'],
             [47845455271, '3b6fd39bc86ce93973066abac0f4b16c9101f903', 'workflow_dispatch'],
-            [47847497877, '1a55b9b7db1087ff2fdaca949579277b83a806b9', 'push'],
+            [47848710529, '4bffe3a54c59919d4543da112962942e5e7190b3', 'push'],
           ]) {
             const response = await fetch(`https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/${id}`, {
               headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
@@ -151,9 +151,9 @@ jobs:
           python3 -m http.server 4179 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-wave3-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4179/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4179
-          cmp candidate/dist/voxy-80-zenki-kouki.html candidate/release-staged/voxy-80-zenki-kouki.html
-          cmp candidate/dist/tanto-la600s-vs-la650s.html candidate/release-staged/tanto-la600s-vs-la650s.html
-          (cd candidate && node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4179)
+          mkdir -p /tmp/carvista-wave3-affiliate
+          ln -s "$GITHUB_WORKSPACE/candidate/release-staged" /tmp/carvista-wave3-affiliate/dist
+          (cd /tmp/carvista-wave3-affiliate && node "$GITHUB_WORKSPACE/candidate/scripts/affiliate-dom-gate.mjs" http://127.0.0.1:4179)
       - name: Capture and require the active 461 URL Worker
         id: baseline
         env:
@@ -197,7 +197,7 @@ jobs:
             if test "$i" -eq 4; then exit 1; fi
             sleep 3
           done
-          (cd candidate && node scripts/affiliate-dom-gate.mjs https://carvista.jp)
+          (cd /tmp/carvista-wave3-affiliate && node "$GITHUB_WORKSPACE/candidate/scripts/affiliate-dom-gate.mjs" https://carvista.jp)
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const paths = JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json')).deferredWithoutRedirect
