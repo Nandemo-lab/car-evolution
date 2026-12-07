@@ -74,4 +74,8 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4177/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave3-stage http://127.0.0.1:4177
       - name: Verify six existing affiliate placements after hydration
-        run: node candidate/scripts/affiliate-dom-gate.mjs http://127.0.0.1:4177
+        working-directory: candidate
+        run: |
+          cmp dist/voxy-80-zenki-kouki.html /tmp/carvista-wave3-stage/voxy-80-zenki-kouki.html
+          cmp dist/tanto-la600s-vs-la650s.html /tmp/carvista-wave3-stage/tanto-la600s-vs-la650s.html
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4177
