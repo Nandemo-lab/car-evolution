@@ -70,3 +70,16 @@ canonicals, approved image hashes, fonts, TOP assets and active Worker version.
 The upload artifact retains the sitemap difference and new-URL indexing queue.
 Submitting that queue through the normal Search Console procedure is a separate
 post-publication step; a request is not evidence of indexing.
+
+## Reducing future approval steps
+
+Keep the current `carvista-production` protected environment and its OWNER
+reviewer for this third wave. A future automation of repeated releases needs one
+explicit OWNER decision on the environment's reviewer/permission policy and
+the exact scope allowed to run without a per-release approval. Build and
+candidate CI may use read-only access; only the guarded production job may use
+the existing Cloudflare deployment credentials. That job must still reproduce
+the fixed manifest, pass content and browser gates, verify current live scope
+and Worker version, and capture a tested immediate-prior rollback target.
+No change to those protections or unattended production release is proposed
+by this PR.
