@@ -966,6 +966,12 @@ const EDITORIAL_GUIDES = {
     description: '売却見積額から一括精算額と確定費用を引き、買い替えに使える手取りと購入日の必要資金を1円単位で計算。入金時期と所有権解除も確認します。',
     image: '', models: [{ name: '下取りと別売却', url: '/trade-in-vs-separate-sale.html' }],
   },
+  'first-year-car-cash-calendar.html': {
+    name: '中古車購入後12か月の資金繰り',
+    title: `中古車購入後12か月の資金繰り｜車検・保険・売却入金を月別に計算 | ${SITE_NAME}`,
+    description: '中古車購入日と毎月の現金、売却手取りの入金月、車検・保険・タイヤなどの支払月から、購入後12か月で必要な追加現金を計算。実際の見積額だけを入力します。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
   'used-car-condition-checklist.html': {
     name: '中古車の現車確認チェックリスト',
     title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,
