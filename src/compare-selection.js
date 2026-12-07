@@ -224,6 +224,11 @@ import { phasePNissanSerenaC27Autech2020Specs } from './phase-p-nissan-serena-c2
 import { phasePNissanSerenaC28Autech2024Specs } from './phase-p-nissan-serena-c28-autech-2024-specs.js'
 import { phasePNissanSerenaC28Autech2024OctSpecs } from './phase-p-nissan-serena-c28-autech-2024-oct-specs.js'
 import { phasePNissanSerenaC28Multi2026Specs } from './phase-p-nissan-serena-c28-multi-2026-specs.js'
+import { phasePNissanKicksAutech2021Specs } from './phase-p-nissan-kicks-autech-2021-specs.js'
+import { phasePNissanRooxAutech2020to2022Specs } from './phase-p-nissan-roox-autech-2020-2022-specs.js'
+import { phasePNissanRooxAutechLine2025Specs } from './phase-p-nissan-roox-autech-line-2025-specs.js'
+import { phasePNissanElgrandE53Autech2026Specs } from './phase-p-nissan-elgrand-e53-autech-2026-specs.js'
+import { phasePNissanSerenaC28AutechLine2026Specs } from './phase-p-nissan-serena-c28-autech-line-2026-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -830,6 +835,11 @@ export function availableComparisonSpecs(slug, index) {
     ...(phasePNissanSerenaC28Autech2024Specs[key] ?? []),
     ...(phasePNissanSerenaC28Autech2024OctSpecs[key] ?? []),
     ...(phasePNissanSerenaC28Multi2026Specs[key] ?? []),
+    ...(phasePNissanKicksAutech2021Specs[key] ?? []),
+    ...(phasePNissanRooxAutech2020to2022Specs[key] ?? []),
+    ...(phasePNissanRooxAutechLine2025Specs[key] ?? []),
+    ...(phasePNissanElgrandE53Autech2026Specs[key] ?? []),
+    ...(phasePNissanSerenaC28AutechLine2026Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
