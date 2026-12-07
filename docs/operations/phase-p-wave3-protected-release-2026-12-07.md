@@ -108,3 +108,32 @@ deployment API to show that version at 100%, then repeats the **entire**
 Any persistent failure still restores and verifies the captured 461 Worker.
 No retry of the failed release is authorized merely by this code change;
 the revised workflow requires CI and a new protected job review.
+
+## Fourth and fifth wave lineage after the failed third-wave attempt
+
+As of the rollback verification above, production is **461 URLs**. The 661
+third wave is unpublished; the 856 fourth wave and 956 fifth wave are isolated
+development candidates, not production releases. The corrected third-wave
+workflow is on `main` at `137aa362b3bf6d0c206fa358abe99fc55c710a9d`,
+but a new protected production run has not yet succeeded.
+
+| Fixed candidate | Source and selection | Isolated CI | Dependency before release |
+| --- | --- | --- | --- |
+| [Wave 4](https://github.com/Nandemo-lab/car-evolution/pull/568) | Repaired source `40c45197353abae230e0759cb54047fff115a7e8`; refreshed selection `a1d5ce8b03e3fda1d01ab2b642785d43cb628451`: fixed 661 + 195 = 856, 143 withheld including five editorial holds | [Run 47871890840](https://github.com/Nandemo-lab/car-evolution/actions/runs/47871890840) succeeded | Wave 3 live 661, full HTTP/canonical/ad and stability review; capture that active 661 Worker for rollback. |
+| [Wave 5](https://github.com/Nandemo-lab/car-evolution/pull/565) | Same repaired source; selection `3bcea4ed079b36580fc89a74c0f03568ab58ee2a`: fixed 856 + 100 = 956, 43 withheld | [Run 47872137952](https://github.com/Nandemo-lab/car-evolution/actions/runs/47872137952) succeeded | Wave 4 live 856 and reviewed; capture that active 856 Worker for rollback. |
+
+The fixed path sets have zero overlap and zero omissions between wave 3's
+661 selected/baseline paths and wave 4's 661 baseline, and between wave 4's
+856 paths and wave 5's 856 baseline. This proves path continuity in the
+isolated manifests, not current production readiness or content identity.
+
+**The wave-5 JSON still records `wave4SourceSha` as
+`039a5739862a3b894d5c630d961fbe705caf1f5a`, the original fourth-wave
+source.** Its refreshed predecessor actually pins `40c45197353abae230e0759cb54047fff115a7e8`.
+The old field may describe selection history, but it cannot be treated as the
+source identity of a live repaired fourth wave. Before any fifth-wave job,
+re-freeze its lineage against the actual published fourth-wave source,
+manifest and Worker, and rerun the full isolated gate. Likewise, do not
+promote either candidate just because its earlier CI succeeded or because a
+newer development branch contains more pages. Each release requires its own
+fixed source, live predecessor comparison and protected OWNER approval.
