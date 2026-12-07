@@ -10,7 +10,7 @@ on:
         description: Fixed active 461 URL Worker version from the successful second wave
         required: true
         type: string
-        default: '424b34ef-ce77-452e-8ffa-47829793377d'
+        default: 'b11d79b3-ac18-466e-85e6-d66fcc258fa4'
 permissions:
   contents: read
   actions: read
@@ -39,7 +39,7 @@ jobs:
           test "$GITHUB_SHA" = "$EXPECTED_SHA"
           test "$(git -C review rev-parse HEAD)" = "$EXPECTED_SHA"
           [[ "$EXPECTED_WORKER" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]
-          test "$EXPECTED_WORKER" = '424b34ef-ce77-452e-8ffa-47829793377d'
+          test "$EXPECTED_WORKER" = 'b11d79b3-ac18-466e-85e6-d66fcc258fa4'
       - name: Checkout fixed 995 URL publication source
         uses: actions/checkout@v4
         with:

@@ -20,7 +20,7 @@ neither merging the PR nor dispatching a production job is authorized here.
   Cloudflare plan, route, or DNS changes are part of this release.
 - The completed second-wave 461-URL Worker was `424b34ef-ce77-452e-8ffa-47829793377d`.
   The 461-URL Carnext repair [run 47845455271](https://github.com/Nandemo-lab/car-evolution/actions/runs/47845455271)
-  is awaiting OWNER approval. Its successful new Worker version must replace that old pin in this workflow before any third-wave merge or dispatch. The workflow rejects any input override or currently active Worker that differs from its reviewed pin before release.
+  succeeded with active Worker `b11d79b3-ac18-466e-85e6-d66fcc258fa4`, which this workflow now pins for its exact dispatch input and before deployment. The workflow rejects any input override or currently active Worker that differs from this reviewed pin before release.
 
 ## Additional editorial check of the 200 selected pages
 
@@ -84,4 +84,4 @@ and Worker version, and capture a tested immediate-prior rollback target.
 No change to those protections or unattended production release is proposed
 by this PR.
 
-The repaired source changes only two existing page hydration handlers, the narrowly scoped prerender marker, and a DOM QA script. The isolated and protected jobs require all six approved Carnext placements after hydration, without duplicate creatives or Gulliver. The third wave remains blocked until the 461-URL repair succeeds and the actual new Worker ID is pinned and reviewed.
+The repaired source changes only two existing page hydration handlers, the narrowly scoped prerender marker, and a DOM QA script. The isolated and protected jobs require all six approved Carnext placements after hydration, without duplicate creatives or Gulliver. The third wave still requires its own OWNER publication decision and protected job approval; successful 461 repair and this Worker pin do not authorize deployment.
