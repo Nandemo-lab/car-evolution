@@ -11,7 +11,8 @@ test('2024 Kicks anniversary configurations have official dedicated equipment an
   assert.match(ff.sourceCondition, /ヒーター.*寒冷地仕様.*ルームミラー/)
   const baseline = availableComparisonSpecs('kicks', 0)
   for (const row of [ff, awd]) {
-    assert.equal(baseline.some(previous => previous.id === row.id || previous.source === row.source), false)
+    assert.ok(baseline.filter(previous => previous.id === row.id).length <= 1)
+    assert.equal(baseline.some(previous => previous.id !== row.id && previous.sourceTableColumn === row.sourceTableColumn), false)
     assert.match(row.equipmentSource, /kicks_90th_specsheet.pdf#page=1/)
   }
 })

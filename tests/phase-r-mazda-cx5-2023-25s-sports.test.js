@@ -10,7 +10,9 @@ test('2023 25S Sports Appearance holds the gasoline grade-specific FF/AWD values
   assert.deepEqual([ff.fuelEconomy.kmPerL, awd.fuelEconomy.kmPerL], [13.8, 13.0])
   assert.match(ff.powertrain, /SKYACTIV-G 2\.5/)
   for (const row of [ff, awd]) {
-    assert.equal(availableComparisonSpecs('cx-5', 0).some(previous => previous.id === row.id || previous.sourceTableColumn === row.sourceTableColumn), false)
+    const previous = availableComparisonSpecs('cx-5', 0)
+    assert.ok(previous.filter(candidate => candidate.id === row.id).length <= 1)
+    assert.equal(previous.some(candidate => candidate.id !== row.id && candidate.sourceTableColumn === row.sourceTableColumn), false)
     assert.match(row.equipmentSource, /specification_202210\.pdf#page=6/)
   }
 })

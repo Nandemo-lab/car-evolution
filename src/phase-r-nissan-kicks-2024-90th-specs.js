@@ -13,7 +13,7 @@ const row = (drive, weight, economy) => ({
   powertrain: `HR12DE 1.198L 発電用レギュラーガソリン＋EM47駆動モーター${drive === '4WD' ? '＋MM48後輪モーター' : ''}・e-POWER`,
   tireSize: '205/55R17 91V', fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
   source, equipmentSource, releaseSource,
-  sourceTableColumn: `X${drive === '4WD' ? ' FOUR' : ''} 90周年記念車 / ${drive === 'FF' ? '2WD' : '4WD'} / 2024年6月`,
+  sourceTableColumn: `X${drive === '4WD' ? ' FOUR' : ''} 90周年記念車 / ${drive === 'FF' ? '2WD' : '4WD'} / ${drive === 'FF' ? '6AA-RP15' : '6AA-SNP15'} / 5 / 2024年6月`,
   sourceCondition: '90周年記念車専用カッパー装飾・ガンメタ17インチホイール。前席・ステアリングヒーター、寒冷地仕様、インテリジェントルームミラーが標準。重量・WLTCは当該特別仕様車の専用諸元表。',
 })
 

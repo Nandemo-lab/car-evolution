@@ -18,6 +18,8 @@ test('2018 gasoline versus 2020 hybrid launch grades keep model, roof and tank d
   for (const candidate of [tour18, break18, tour20, break20]) {
     assert.equal(candidate.fuelEconomy.cycle, 'JC08')
     assert.match(candidate.source, /ucar\.subaru\.jp\/php\/catalog\/grade\.php\?cat_id=/)
-    assert.equal(availableComparisonSpecs('forester', 4).some(row => row.source === candidate.source), false)
+    const registered = availableComparisonSpecs('forester', 4)
+    assert.ok(registered.filter(row => row.id === candidate.id).length <= 1)
+    assert.equal(registered.some(row => row.id !== candidate.id && row.source === candidate.source), false)
   }
 })

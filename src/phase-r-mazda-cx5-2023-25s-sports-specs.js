@@ -9,7 +9,7 @@ const row = (drive, weight, economy) => ({
   turningRadius: 5.5, seats: 5, weight, drive,
   powertrain: 'PY-RPS 2.488L SKYACTIV-G 2.5 レギュラーガソリン・6EC-AT',
   fuelEconomy: { cycle: 'WLTC', kmPerL: economy }, source, equipmentSource,
-  sourceTableColumn: `25S Sports Appearance / ${drive === 'FF' ? '2WD' : '4WD'} / 6BA-KF5P / 19インチ / 2023年5月`,
+  sourceTableColumn: `25S Sports Appearance / ${drive === 'FF' ? '2WD' : '4WD'} / 6BA-KF5P / 5 / 19インチ / 2023年5月`,
   sourceCondition: 'マツダ2023年5月主要諸元と装備表。L Package／Sports Appearance／Exclusive Mode共通の車体諸元列とSports Appearance専用装備列を区別。ガソリン25SでありディーゼルXDや25Tターボではない。',
 })
 

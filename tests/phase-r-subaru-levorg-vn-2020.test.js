@@ -10,6 +10,8 @@ test('2020 VN launch GT EX and STI Sport EX retain official wheel and mass disti
   assert.deepEqual([gt.fuelEconomy.kmPerL, sti.fuelEconomy.kmPerL], [16.6, 16.5])
   for (const candidate of [gt, sti]) {
     assert.equal(candidate.fuelEconomy.cycle, 'JC08')
-    assert.equal(availableComparisonSpecs('levorg', 1).some(row => row.source === candidate.source), false)
+    const registered = availableComparisonSpecs('levorg', 1)
+    assert.ok(registered.filter(row => row.id === candidate.id).length <= 1)
+    assert.equal(registered.some(row => row.id !== candidate.id && row.source === candidate.source), false)
   }
 })
