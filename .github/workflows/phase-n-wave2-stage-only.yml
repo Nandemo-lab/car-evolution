@@ -1,7 +1,7 @@
 name: Phase N wave 2 isolated candidate
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'codex/phase-n-wave2-source-integrated-20261204']
     paths:
       - '.github/workflows/phase-n-wave2-stage-only.yml'
       - 'docs/operations/phase-n-wave2-urls.json'
