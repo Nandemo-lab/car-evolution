@@ -82,8 +82,8 @@ export const familyPurchaseFollowup = {
     href: '/freed-2026-air-ex-five-vs-crosstar.html', label: '2026年の5人仕様を確認',
   },
   'nbox-jf5-delicamini-ba-daytrip': {
-    heading: '送迎の4席と週末の荷物を同時に確認',
-    body: 'JF5 N-BOXとBA系デリカミニへ家族4人を乗せる状態を作り、ベビーカーと外遊びの荷物を積みます。後席位置を動かした場合は乗員の足元も再確認し、左右スライドドアと駆動方式は年式・グレード別資料に照らしてください。4人を超える同乗日は別の交通手段を決めておきます。',
+    heading: '4人乗車のまま荷室を測る',
+    body: 'Honda公式FAQの24モデルN-BOX/N-BOX CUSTOMの後席使用時荷室長は、後席最後端～最前端で440～630mm。三菱公式FAQのBA系デリカミニの約355mmは後席最後端から1ノッチ前の条件で、後席位置に応じた下部長は約355～675mmです。測定条件が違う数値だけで優劣を決めず、後席に子どもを座らせる位置を固定し、同じベビーカーと泥付き道具の収納方法を現車で試してください。4人乗車時に後席を格納した寸法は使えません。',
     href: '/kei-car-or-compact-family-five.html', label: '5人以上が乗る日の判断へ',
   },
   'delicamini-b3-hustler-mr92-outdoor': {
