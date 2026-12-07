@@ -1,0 +1,12 @@
+#sale-offer-range-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-block: 20px }
+#sale-offer-range-form label { display: block; line-height: 1.6 }
+#sale-offer-range-form input[type=number], #sale-offer-range-form select { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px; color: #eee; background: #171b20; border: 1px solid #aeb8c2; border-radius: 4px; font: inherit }
+#sale-offer-range-form .same-terms { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px }
+#sale-offer-range-form .same-terms input { width: 20px; height: 20px; flex: 0 0 auto }
+#sale-offer-range-form :is(input, select, button):focus-visible { outline: 2px solid #e2c16b; outline-offset: 2px }
+#sale-offer-range-form button { grid-column: 1 / -1; min-height: 44px; width: fit-content; padding: 8px 16px; color: #101113; background: #e2c16b; border: 0; border-radius: 4px; font: inherit; cursor: pointer }
+#sale-offer-range-result .table-scroll { overflow-x: auto; margin-block: 14px }
+#sale-offer-range-result table { width: 100%; min-width: 620px; border-collapse: collapse }
+#sale-offer-range-result th, #sale-offer-range-result td { text-align: left; padding: 10px; border-bottom: 1px solid #637078; vertical-align: top }
+#sale-offer-range-result > p:first-child { font-weight: 700 }
+@media (max-width: 600px) { #sale-offer-range-form { grid-template-columns: 1fr } #sale-offer-range-form button { width: 100% } }

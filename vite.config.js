@@ -968,6 +968,12 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/voxy/gen4-2022.webp',
     models: [{ name: 'ヴォクシー歴代', url: '/cars/voxy.html' }, { name: 'シエンタ歴代', url: '/cars/sienta.html' }],
   },
+  'replacement-sale-offer-range.html': {
+    name: '車の査定額の幅と買い替え資金',
+    title: `売却査定の下限・上限で買い替え資金を比較 | ${SITE_NAME}`,
+    description: '同じ車の査定下限・上限、旧車残債、購入日の借入と現金を入力し、入金時期別の購入日不足と売却後の必要資金を計算します。',
+    image: '', models: [{ name: '下取りと別売却', url: '/trade-in-vs-separate-sale.html' }],
+  },
   'sale-loan-balance-purchase-cash.html': {
     name: '車の売却時の残債と買い替え資金',
     title: `車売却のローン残債と買い替え資金を計算 | ${SITE_NAME}`,
