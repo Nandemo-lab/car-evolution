@@ -387,6 +387,7 @@ function standaloneEntryHtml(filename, cars) {
     voxy80Enhancement,
   }
   const target = {
+    dataset: {},
     set innerHTML(value) { context.__staticHtml = value },
     get innerHTML() { return context.__staticHtml },
     insertAdjacentHTML(position, value) {
@@ -1714,8 +1715,10 @@ function seoInjectPlugin() {
           body = body.replace(marker, `${decision}${marker}`)
         }
         const rendered = injectStaticFallback(html, body)
+        const preserveReferral = ['voxy-80-zenki-kouki.html', 'tanto-la600s-vs-la650s.html'].includes(filename)
         return {
-          html: comparisonData ? rendered.replace(/<main id="([^"]+)">/, '<main id="$1" data-prerendered="true">') : rendered,
+          html: comparisonData || preserveReferral
+            ? rendered.replace(/<main id="([^"]+)">/, '<main id="$1" data-prerendered="true">') : rendered,
           tags: withAdSenseVerification(buildComparisonTags(filename)),
         }
       }
