@@ -8,19 +8,19 @@ neither merging the PR nor dispatching a production job is authorized here.
 
 ## Frozen inputs
 
-- Publication source: `37ba1da18c3207631598c660cc6dddba5d49ed9f` (995 full candidate URLs).
+- Publication source: `93b7bf20dbf4048979774110070f5df0f81db896` (995 full candidate URLs).
 - Second-wave source: `8aec0800be174c069050e08f37b9ab34279119e4`, fixed 200 URLs.
-- Third-wave fixed manifest and selector: `039a5739862a3b894d5c630d961fbe705caf1f5a`,
+- Third-wave fixed manifest and selector: `30f368bdbf10a8bce165d7f5090a434c90a76097`,
   `docs/operations/phase-o-wave3-urls.json`. The source SHA and selection SHA
   serve different purposes; later development work must not silently replace either.
-- Isolated browser and content review: successful [run 47817499006](https://github.com/Nandemo-lab/car-evolution/actions/runs/47817499006),
-  head `e5ddd0257be2564b9c709a4def2f65014da4a70f`.
+- Repaired-source isolated browser and content review: [run 47846273463](https://github.com/Nandemo-lab/car-evolution/actions/runs/47846273463),
+  head `30f368bdbf10a8bce165d7f5090a434c90a76097`; success must be confirmed before release.
 - Exact scope: 461 live URL paths preserved, 200 selected paths added, 661 total;
   334 deferred paths remain 404 with no redirects. No new ad slot, image, design,
   Cloudflare plan, route, or DNS changes are part of this release.
-- The completed 461-URL release's active Worker version is pinned to
-  `424b34ef-ce77-452e-8ffa-47829793377d`. The workflow rejects any input
-  override or currently active Worker that differs from this ID before release.
+- The completed second-wave 461-URL Worker was `424b34ef-ce77-452e-8ffa-47829793377d`.
+  The 461-URL Carnext repair [run 47845455271](https://github.com/Nandemo-lab/car-evolution/actions/runs/47845455271)
+  is awaiting OWNER approval. Its successful new Worker version must replace that old pin in this workflow before any third-wave merge or dispatch. The workflow rejects any input override or currently active Worker that differs from its reviewed pin before release.
 
 ## Additional editorial check of the 200 selected pages
 
@@ -83,3 +83,5 @@ the fixed manifest, pass content and browser gates, verify current live scope
 and Worker version, and capture a tested immediate-prior rollback target.
 No change to those protections or unattended production release is proposed
 by this PR.
+
+The repaired source changes only two existing page hydration handlers, the narrowly scoped prerender marker, and a DOM QA script. The isolated and protected jobs require all six approved Carnext placements after hydration, without duplicate creatives or Gulliver. The third wave remains blocked until the 461-URL repair succeeds and the actual new Worker ID is pinned and reviewed.

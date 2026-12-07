@@ -43,25 +43,26 @@ jobs:
       - name: Checkout fixed 995 URL publication source
         uses: actions/checkout@v4
         with:
-          ref: 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          ref: 93b7bf20dbf4048979774110070f5df0f81db896
           path: candidate
           persist-credentials: false
       - name: Checkout fixed third-wave manifest and selection gate
         uses: actions/checkout@v4
         with:
-          ref: 039a5739862a3b894d5c630d961fbe705caf1f5a
+          ref: 30f368bdbf10a8bce165d7f5090a434c90a76097
           path: selection
           persist-credentials: false
       - name: Require successful second-wave release and isolated third-wave review
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = '37ba1da18c3207631598c660cc6dddba5d49ed9f'
-          test "$(git -C selection rev-parse HEAD)" = '039a5739862a3b894d5c630d961fbe705caf1f5a'
+          test "$(git -C candidate rev-parse HEAD)" = '93b7bf20dbf4048979774110070f5df0f81db896'
+          test "$(git -C selection rev-parse HEAD)" = '30f368bdbf10a8bce165d7f5090a434c90a76097'
           node --input-type=module <<'NODE'
           for (const [id, sha, event] of [
             [47817098025, '7343e376a950871f3490ffeb5c99885e8ea527c8', 'workflow_dispatch'],
-            [47817499006, 'e5ddd0257be2564b9c709a4def2f65014da4a70f', 'push'],
+            [47845455271, '3b6fd39bc86ce93973066abac0f4b16c9101f903', 'workflow_dispatch'],
+            [47846273463, '30f368bdbf10a8bce165d7f5090a434c90a76097', 'push'],
           ]) {
             const response = await fetch(`https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/${id}`, {
               headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
@@ -91,7 +92,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave3-live.xml
           test "$(grep -c '<loc>' /tmp/carvista-wave3-live.xml)" -eq 461
           cp selection/scripts/phase-o-wave3-select.mjs candidate/scripts/
-          node candidate/scripts/phase-o-wave3-select.mjs /tmp/carvista-wave3-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave3-reselected.json /tmp/carvista-wave3-baseline.xml 37ba1da18c3207631598c660cc6dddba5d49ed9f 200
+          node candidate/scripts/phase-o-wave3-select.mjs /tmp/carvista-wave3-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave3-reselected.json /tmp/carvista-wave3-baseline.xml 93b7bf20dbf4048979774110070f5df0f81db896 200
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('selection/docs/operations/phase-o-wave3-urls.json'))
@@ -104,7 +105,7 @@ jobs:
             throw new Error('Unsafe third-wave scope')
           NODE
           cd candidate
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-live.xml dist/sitemap.xml dist release-staged ../selection/docs/operations/phase-o-wave3-urls.json 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-live.xml dist/sitemap.xml dist release-staged ../selection/docs/operations/phase-o-wave3-urls.json 93b7bf20dbf4048979774110070f5df0f81db896
           node scripts/release-diff.mjs /tmp/carvista-wave3-live.xml release-staged/sitemap.xml ../release-evidence
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
@@ -150,6 +151,7 @@ jobs:
           python3 -m http.server 4179 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-wave3-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4179/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4179
+          node candidate/scripts/affiliate-dom-gate.mjs http://127.0.0.1:4179
       - name: Capture and require the active 461 URL Worker
         id: baseline
         env:
@@ -193,6 +195,7 @@ jobs:
             if test "$i" -eq 4; then exit 1; fi
             sleep 3
           done
+          node candidate/scripts/affiliate-dom-gate.mjs https://carvista.jp
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const paths = JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json')).deferredWithoutRedirect
