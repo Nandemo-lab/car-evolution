@@ -6,7 +6,7 @@ Production remains 461 URLs. The 661 and 856 URL predecessors are also unpublish
 ## Frozen identities
 
 - Source: `40c45197353abae230e0759cb54047fff115a7e8` (999 candidate URLs; contains the six-slot Carnext hydration repair).
-- Fixed baseline: the 661 paths in `phase-p-wave4-urls.json` plus its 195 selected paths, exactly 856 unique paths.
+- Fixed baseline: the 661 paths in `phase-q-wave4-refresh-urls.json` plus its 195 selected paths, exactly 856 unique paths. The fourth-wave source is pinned to `40c45197353abae230e0759cb54047fff115a7e8`.
 - Added: exactly 100 paths in `phase-q-wave5-urls.json`, for **956** packaged routes.
 - Excluded: 43 paths; all receive 404 in the isolated package, without redirects or sitemap entries. The five cross-model editorial holds from wave 4 remain excluded.
 - Source and URL selections are fixed independently of the current development branch. Updating the development source requires a new manifest and complete verification.

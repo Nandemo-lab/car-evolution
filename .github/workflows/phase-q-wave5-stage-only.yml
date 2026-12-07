@@ -35,14 +35,14 @@ jobs:
       - name: Check selector boundaries and reproduce fixed 100 URL addition
         run: |
           cp gate/scripts/phase-q-wave5-select.mjs candidate/scripts/
-          cp gate/docs/operations/phase-p-wave4-urls.json candidate/docs/operations/
+          cp gate/docs/operations/phase-q-wave4-refresh-urls.json candidate/docs/operations/
           node --test gate/tests/phase-q-wave5-select.test.js
           node candidate/scripts/phase-q-wave5-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave5-selected.json /tmp/carvista-wave5-baseline.xml 40c45197353abae230e0759cb54047fff115a7e8
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-q-wave5-urls.json'))
           const actual = JSON.parse(readFileSync('/tmp/carvista-wave5-selected.json'))
-          for (const field of ['sourceCandidateSha', 'baselinePaths', 'selected', 'deferred', 'qualityHeldPaths']) {
+          for (const field of ['sourceCandidateSha', 'wave4SourceSha', 'baselinePaths', 'selected', 'deferred', 'qualityHeldPaths']) {
             if (JSON.stringify(fixed[field]) !== JSON.stringify(actual[field]))
               throw new Error(`Fifth-wave selection drift: ${field}`)
           }
