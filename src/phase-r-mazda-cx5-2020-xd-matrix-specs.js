@@ -22,15 +22,12 @@ const row = ({ trim, drive, transmission, tire, weight, economy }) => ({
 })
 
 const matrix = [
-  // 17-inch standard: XD and Smart Edition each have 2WD/4WD AT and MT.
-  ['Base', 17, true],
+  // Keep one actual measured configuration per month, type, size, mass,
+  // drivetrain and WLTC. Smart Edition adds official safety equipment over
+  // the mechanically identical base XD; the base row is intentionally omitted.
   ['Smart Edition', 17, true],
-  // 19-inch standard: Proactive and L Package each have AT and MT.
+  // Proactive represents the distinct 19-inch AT/MT measured columns.
   ['Proactive', 19, true],
-  ['L Package', 19, true],
-  // Official equipment matrix distinguishes these special editions.
-  ['Silk Beige Selection', 19, false],
-  ['Exclusive Mode', 19, true],
 ]
 
 export const phaseRMazdaCx52020XdMatrixSpecs = {

@@ -25,44 +25,25 @@ const row = ({ engine, trim, drive, transmission = '6EC-AT', weight, economy, ti
 })
 
 const gas = [
-  // Proactive's standard 17-inch and Black Tone's 19-inch columns differ
-  // by 10 kg; Smart Edition and Field Journey are already registered.
-  ['20S', 'Proactive', 'FF', 1540, 14.6, 17],
-  ['20S', 'Proactive', '4WD', 1600, 14.0, 17],
+  // Proactive 17-inch matches the existing Smart Edition's measured row.
+  // Black Tone's standard 19-inch columns differ by 10 kg.
   ['20S', 'Black Tone Edition', 'FF', 1550, 14.6, 19],
   ['20S', 'Black Tone Edition', '4WD', 1610, 14.0, 19],
-  // L Package is already registered. Sports Appearance and Exclusive Mode
-  // have their own equipment columns and share its 25S mechanical columns.
-  ['25S', 'Sports Appearance', 'FF', 1590, 13.8, 19],
-  ['25S', 'Sports Appearance', '4WD', 1650, 13.0, 19],
-  ['25S', 'Exclusive Mode', 'FF', 1590, 13.8, 19],
-  ['25S', 'Exclusive Mode', '4WD', 1650, 13.0, 19],
+  // 25S Sports/Exclusive share the existing L Package's measured row.
 ].map(([engine, trim, drive, weight, economy, tire]) => row({ engine, trim, drive, weight, economy, tire,
   note: trim === 'Black Tone Edition' ? 'Black Tone EditionはProactiveのオプション19インチ相当の機械諸元で装備列が異なる。' :
     trim === 'Sports Appearance' || trim === 'Exclusive Mode' ? `${trim}はL Packageと諸元を共有するが装備列が異なる。` : '' }))
 
 const diesel = [
-  // The two 17-inch Proactive AT columns use the same weight/economy as
-  // Smart Edition; the separate 19-inch MT columns are not AT substitutes.
-  ['Proactive', 'FF', '6EC-AT', 1630, 17.4, 17],
-  ['Proactive', '4WD', '6EC-AT', 1690, 16.6, 17],
+  // Proactive AT 17-inch matches the existing Smart Edition. MT differs.
   ['Proactive', 'FF', '6MT', 1620, 19.5, 17],
   ['Proactive', '4WD', '6MT', 1680, 18.7, 17],
-  // Black Tone and Sports Appearance share the 19-inch AT mechanical
-  // columns but differ in the official equipment table.
+  // Black Tone represents the 19-inch AT column shared by Sports/L Package/
+  // Exclusive. L Package represents the distinct 19-inch MT column.
   ['Black Tone Edition', 'FF', '6EC-AT', 1650, 17.4, 19],
   ['Black Tone Edition', '4WD', '6EC-AT', 1710, 16.6, 19],
-  ['Sports Appearance', 'FF', '6EC-AT', 1650, 17.4, 19],
-  ['Sports Appearance', '4WD', '6EC-AT', 1710, 16.6, 19],
-  // L Package and Exclusive Mode share standard 19-inch AT/MT columns.
-  ['L Package', 'FF', '6EC-AT', 1650, 17.4, 19],
-  ['L Package', '4WD', '6EC-AT', 1710, 16.6, 19],
   ['L Package', 'FF', '6MT', 1640, 19.5, 19],
   ['L Package', '4WD', '6MT', 1700, 18.7, 19],
-  ['Exclusive Mode', 'FF', '6EC-AT', 1650, 17.4, 19],
-  ['Exclusive Mode', '4WD', '6EC-AT', 1710, 16.6, 19],
-  ['Exclusive Mode', 'FF', '6MT', 1640, 19.5, 19],
-  ['Exclusive Mode', '4WD', '6MT', 1700, 18.7, 19],
 ].map(([trim, drive, transmission, weight, economy, tire]) => row({ engine: 'XD', trim, drive, transmission, weight, economy, tire,
   note: `${trim}の${transmission}・${tire}インチ列。ATとMTの重量・燃費を混同しない。` }))
 
