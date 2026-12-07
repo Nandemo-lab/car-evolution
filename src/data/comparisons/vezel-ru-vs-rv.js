@@ -4,10 +4,10 @@ export default {
   "intent": "ru-vs-rv",
   "eyebrow": "HONDA · RU / RV · JAPAN",
   "heading": "ヴェゼル RU系とRV系<br />初代・2代目の違い",
-  "intro": "初代HYBRID Zと2代目e:HEV Zを、発売時のハイブリッド・FF同士で比較。型式の読み方から、駐車場と試乗で確かめることまで整理します。",
+  "intro": "2013年発売時のRU3 HYBRID Z・FFと2021年発売時のRV5 e:HEV Z・FFに固定して比較します。RU1〜RU4／RV3〜RV6の全型式と2024・2026年改良の年表は、歴代ページで確認してください。",
   "answer": {
     "title": "RUは1モーター＋7速DCT、RVは2モーターのe:HEV。",
-    "text": "顔つきだけでなくハイブリッドの仕組みが変わりました。比較するZ・FFではRVが35mm長く20mm広く、15mm低くなります。2024・2026年の改良もRV系の中の変更です。"
+    "text": "2013年RU3 HYBRID Z・FFと2021年RV5 e:HEV Z・FFでは、RVの全長が35mm長く、全幅が20mm広く、全高が15mm低い。車庫はミラーと開扉余地を別に測り、i-DCD／e:HEVの試乗は同じ走行条件で比べます。後年のRV改良車の外観・装備をこの発売時比較へ混ぜません。"
   },
   "imageNote": "画像は2013年発売時のRU3 HYBRID Zと2021年発売時のRV5 e:HEV Z。ともにFF・純正ホワイトパール系ですが、色名とホイール径は異なります。現行2026年型の外観を示す画像ではありません。",
   "cars": [
@@ -114,7 +114,7 @@ export default {
   "links": [
     {
       "title": "ヴェゼル歴代・改良年表",
-      "text": "2013年から2026年改良まで、世代と年式の区切りを確認。",
+      "text": "RU1〜RU4／RV3〜RV6の全型式、2018・2024・2026年改良の年表と年式確認はここから。",
       "href": "/cars/vezel.html",
       "image": "/images/cars/vezel/rv5-2021-ehev-z.webp"
     },

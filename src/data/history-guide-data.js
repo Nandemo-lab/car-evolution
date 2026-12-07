@@ -4,11 +4,11 @@ export const historyGuides = [
   {
     slug: 'kicks-p15-vs-p16-exterior', car: 'kicks', pair: [0, 1], name: 'キックス国内初代P15と2代目P16',
     title: 'キックスP15とP16の違い｜2026年新型の外観・e-POWER・駆動',
-    answer: '国内初代P15は2020年6月30日発売、2代目P16は2026年6月18日発売です。2022年に初代へ加わったe-4ORCEや改良仕様と、2026年の全面改良を分けて考えます。中古車の登録年だけでは世代を確定できません。',
+    answer: '国内初代P15は2020年6月30日発売、2代目P16は2026年6月18日発売です。2022年に初代へ第2世代e-POWERと4WDが追加され、2026年の2代目でキックス初のe-4ORCEが採用されました。改良と全面改良を分けて考えます。中古車の登録年だけでは世代を確定できません。',
     visual: '2020年のP15はダブルVモーショングリルとフローティングルーフ、2026年のP16は水平基調の広いグリルと特徴的なランプを公式発表が説明しています。左右の制作画像はP15発売時のXツートーンインテリアエディション、P16発売時のX・2WDを題材にしたもので、実寸や実車のグレードを示しません。',
     change: '2026年型には第3世代e-POWERとe-4ORCEが設定されました。P16のGは黒色グロス外装、X・X+等はディンプル柄のバンパーで、同じP16でも顔の細部が違います。ROCK CREEKは専用外装の派生仕様です。2020年型P15の発売時資料には2WDのXとXツートーンインテリアエディションが記載されます。発売時点の駆動設定と後年の追加を混ぜないようにします。',
     decision: 'P15の中古車では2022年の仕様変更前後、2WD／4WD、装備と保証を確認します。P16の新車を選ぶ場合はX系とGの外装、2WDとe-4ORCEの見積もりを別々に取得し、現車で後席と駐車時の視界を試します。年次とグレードをそろえず燃費や価格を単純比較しないでください。',
-    sources: [['日産 2020年キックス発売資料','https://global.nissannews.com/ja-JP/releases/200624-01-j'],['日産 2026年新型キックス発売資料','https://global.nissannews.com/ja-JP/releases/260617-01-j']], related: '/cars/kicks.html',
+    sources: [['日産 2020年キックス発売資料','https://global.nissannews.com/ja-JP/releases/200624-01-j'],['日産 2022年キックス改良資料','https://global.nissannews.com/ja-JP/releases/220719-01-j'],['日産 2026年新型キックス発売資料','https://global.nissannews.com/ja-JP/releases/260617-01-j']], related: '/cars/kicks.html',
   },
   {
     slug: 'solio-ma34s-vs-ma15s-door', car: 'solio', pair: [0, 1], name: 'ソリオMA34SとMA15S',
