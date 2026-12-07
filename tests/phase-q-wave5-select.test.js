@@ -5,7 +5,7 @@ import { wave4Baseline, hasIndividualEvidence, selectWave5, frozenSource } from 
 test('fifth-wave baseline preserves exact fourth-wave URL identity', () => {
   const wave4 = {
     baselineUrlCount: 661, targetCount: 195,
-    sourceCandidateSha: '039a5739862a3b894d5c630d961fbe705caf1f5a',
+    sourceCandidateSha: frozenSource,
     baselinePaths: Array.from({ length: 661 }, (_, i) => `/base-${i}.html`),
     selected: Array.from({ length: 195 }, (_, i) => ({ path: `/fourth-${i}.html` })),
   }

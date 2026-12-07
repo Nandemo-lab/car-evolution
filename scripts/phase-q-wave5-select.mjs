@@ -6,12 +6,12 @@ import { assessWave2Page, assertSelectionBoundary } from './phase-n-wave2-select
 import { baselineXml } from './phase-o-wave3-select.mjs'
 
 export const frozenSource = '40c45197353abae230e0759cb54047fff115a7e8'
-const wave4File = new URL('../docs/operations/phase-p-wave4-urls.json', import.meta.url)
+const wave4File = new URL('../docs/operations/phase-q-wave4-refresh-urls.json', import.meta.url)
 
 export function wave4Baseline(candidatePaths, wave4) {
   if (wave4.baselineUrlCount !== 661 || wave4.targetCount !== 195 ||
       wave4.baselinePaths.length !== 661 || wave4.selected.length !== 195 ||
-      wave4.sourceCandidateSha !== '039a5739862a3b894d5c630d961fbe705caf1f5a') {
+      wave4.sourceCandidateSha !== frozenSource) {
     throw new Error('fourth-wave fixed scope changed')
   }
   const baseline = [...wave4.baselinePaths, ...wave4.selected.map(row => row.path)]
