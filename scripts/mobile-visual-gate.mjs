@@ -254,8 +254,15 @@ try {
         await page.locator('#first-year-car-cash-form button').click()
         const compared = await page.locator('#first-year-car-cash-result').innerText()
         const columns = await page.locator('#first-year-car-cash-result tbody tr').first().locator('th,td').count()
+        await page.locator('#first-year-car-cash-form [name="alternativeProceedsMonth"]').selectOption('')
+        await page.locator('#first-year-car-cash-form [name="proceedsYen"]').fill('0')
+        await page.locator('#first-year-car-cash-form [name="oldCarSettlementYen"]').fill('160000')
+        await page.locator('#first-year-car-cash-form [name="oldCarSettlementMonth"]').selectOption('0')
+        await page.locator('#first-year-car-cash-form button').click()
+        const debt = await page.locator('#first-year-car-cash-result').innerText()
         return { passed: rows === 13 && message.includes('220,000円') && message.includes('2か月目') && cleared &&
-          compared.includes('20,000円') && compared.includes('200,000円減ります') && columns === 6,
+          compared.includes('20,000円') && compared.includes('200,000円減ります') && columns === 6 &&
+          debt.includes('不足160,000円') && debt.includes('旧車の残債精算不足 160,000円'),
           rows, cleared, comparisonColumns: columns }
       })() : null
       const checklistProbe = !production && path === '/used-car-condition-checklist.html' ? await (async () => {

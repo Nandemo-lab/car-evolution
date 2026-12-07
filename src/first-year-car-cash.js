@@ -20,12 +20,25 @@ export function firstYearCarCash(input) {
   const cash = yen(input.cashYen, '購入前に使える現金')
   const proceeds = yen(input.proceedsYen, '現在の車の売却手取り')
   const proceedsMonth = month(input.proceedsMonth, '売却手取りの入金', true)
+  const hasSettlementAmount = input.oldCarSettlementYen != null && String(input.oldCarSettlementYen).trim() !== ''
+  const hasSettlementMonth = input.oldCarSettlementMonth != null && String(input.oldCarSettlementMonth).trim() !== ''
+  if (hasSettlementAmount !== hasSettlementMonth) {
+    throw new RangeError('旧車の残債精算不足額と支払月を両方入力してください。')
+  }
+  const oldCarSettlement = hasSettlementAmount ? yen(input.oldCarSettlementYen, '旧車の残債精算不足') : 0
+  const oldCarSettlementMonth = hasSettlementMonth ? month(input.oldCarSettlementMonth, '旧車の残債精算不足の支払', true) : null
+  if (oldCarSettlement > 0 && proceeds > 0) {
+    throw new RangeError('同じ旧車で売却手取りと残債精算不足は同時に発生しません。実際の精算明細に沿って片方を0円にしてください。')
+  }
   const monthlyAvailable = yen(input.monthlyAvailableYen, '毎月車に使える現金')
   const loan = yen(input.monthlyLoanYen, '毎月のローン返済')
   const running = yen(input.monthlyRunningYen, '毎月の燃料・駐車等')
   if (borrowing > purchase) throw new RangeError('借入実行額が購入日の支払額を超えています。別途受け取る現金は購入前の現金欄で確認してください。')
   if (input.events?.length > 12) throw new RangeError('一時費用は12件以内で入力してください。')
   const expenses = Array.from({ length: 13 }, () => [])
+  if (oldCarSettlementMonth !== null) {
+    expenses[oldCarSettlementMonth].push({ name: '旧車の残債精算不足', amountYen: oldCarSettlement })
+  }
   for (const item of input.events || []) {
     // Blank date and amount means a deliberately omitted, unconfirmed event.
     if ((item.month === '' || item.month == null) && (item.amountYen === '' || item.amountYen == null)) continue
@@ -33,8 +46,9 @@ export function firstYearCarCash(input) {
     const amount = yen(item.amountYen, item.name || '一時費用')
     expenses[due].push({ name: String(item.name || '一時費用'), amountYen: amount })
   }
-  let balance = cash + borrowing - purchase + (proceedsMonth === 0 ? proceeds : 0)
-  const rows = [{ month: 0, balanceYen: balance, outYen: purchase, inYen: borrowing + (proceedsMonth === 0 ? proceeds : 0), events: [] }]
+  const purchaseDayOut = purchase + expenses[0].reduce((sum, item) => sum + item.amountYen, 0)
+  let balance = cash + borrowing - purchaseDayOut + (proceedsMonth === 0 ? proceeds : 0)
+  const rows = [{ month: 0, balanceYen: balance, outYen: purchaseDayOut, inYen: borrowing + (proceedsMonth === 0 ? proceeds : 0), events: expenses[0] }]
   let lowest = balance
   let lowestMonth = 0
   for (let i = 1; i <= 12; i++) {

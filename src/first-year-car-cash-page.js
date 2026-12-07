@@ -55,7 +55,7 @@ form?.addEventListener('submit', event => {
     }
     table.append(body); scroll.append(table); result.append(scroll)
     const note = document.createElement('p')
-    note.textContent = '残高がマイナスの行はその月までに現金を補う必要があります。税、保険、車検、タイヤ交換の未入力分、生活費、借入時手数料、想定外の修理は含みません。実際の請求月と金額が分かったら入力し直してください。入力値は保存・送信しません。'
+    note.textContent = '残高がマイナスの行はその月までに現金を補う必要があります。税、保険、車検、タイヤ交換、旧車の残債精算不足の未入力分、生活費、借入時手数料、想定外の修理は含みません。実際の請求月と金額が分かったら入力し直してください。入力値は保存・送信しません。'
     result.append(note)
     trackEvent('calculate_first_year_car_cash', { comparison_used: input.alternativeProceedsMonth !== '' })
   } catch (error) {
