@@ -1,0 +1,58 @@
+import './roomy-siblings.css'
+import './sienta-10-model-codes.css'
+import './used-offer-compare.css'
+import './new-used-ownership.css'
+import { compareNewUsedOwnership } from './new-used-ownership.js'
+import { bindResultFreshness } from './calculation-freshness.js'
+
+const form = document.getElementById('new-used-ownership-form')
+const result = document.getElementById('new-used-ownership-result')
+const yen = amount => `${amount.toLocaleString('ja-JP')}円`
+
+if (form && result) {
+  bindResultFreshness(form, result, '見積りや仮定が変わりました。再計算してください。')
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    result.replaceChildren()
+    if (!form.elements.noDuplicates.checked || !form.elements.sameTerm.checked) {
+      result.textContent = '二重計上がないことと、同じ保有年数の売却額を入力したことを確認してください。'
+      return
+    }
+    try {
+      const comparison = compareNewUsedOwnership(Object.fromEntries(new FormData(form).entries()))
+      const { newer, used, years, differenceYen } = comparison
+      const summary = document.createElement('p')
+      const winner = differenceYen === 0 ? '同額です' : differenceYen > 0
+        ? `中古車の方が${yen(differenceYen)}少ない試算です` : `新車の方が${yen(-differenceYen)}少ない試算です`
+      summary.textContent = `同じ${years}年保有して売る仮定では、新車${yen(newer.totalYen)}、中古車${yen(used.totalYen)}。${winner}。売却額と年間費用の予測が変われば逆転します。`
+      result.append(summary)
+      const scroll = document.createElement('div'); scroll.className = 'table-scroll'
+      const table = document.createElement('table')
+      const head = document.createElement('thead')
+      head.innerHTML = '<tr><th scope="col">費用の内訳</th><th scope="col">新車</th><th scope="col">中古車</th></tr>'
+      table.append(head)
+      const body = document.createElement('tbody')
+      for (const [label, key, sign] of [
+        ['支払総額', 'purchaseYen'], ['見積書にない確定費用', 'extraYen'],
+        [`${years}年分の年間費用`, 'runningForTermYen'], ['借入利息・別途費用', 'financeYen'],
+        ['保有年数後の売却想定額（控除）', 'resaleYen', -1], ['差引負担額', 'totalYen'],
+      ]) {
+        const row = document.createElement('tr')
+        const heading = document.createElement('th'); heading.scope = 'row'; heading.textContent = label
+        row.append(heading)
+        for (const candidate of [newer, used]) {
+          const cell = document.createElement('td')
+          cell.textContent = `${sign === -1 ? '−' : ''}${yen(candidate[key])}`
+          row.append(cell)
+        }
+        body.append(row)
+      }
+      table.append(body); scroll.append(table); result.append(scroll)
+      const note = document.createElement('p')
+      note.textContent = '支払総額には購入車の元本を含みます。頭金や借入元本を再度加算せず、売却想定額を一度だけ差し引きます。借入利息・別途費用には、支払総額に含まれない額だけを入力してください。今の車の売却や下取りは新車・中古車の同じ条件で比較する場合も、購入支払総額との控除関係を別途確認します。'
+      result.append(note)
+    } catch (error) {
+      result.textContent = error instanceof RangeError ? error.message : '入力を確認してください。'
+    }
+  })
+}

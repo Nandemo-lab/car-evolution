@@ -986,6 +986,12 @@ const EDITORIAL_GUIDES = {
     description: '任意保険2見積りの年間保険料と1回目の免責額を入力し、事故なし・補償対象の修理1回で初年度の手元負担を比較。翌年の等級変化は推定しません。',
     image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
   },
+  'new-vs-used-ownership-cost.html': {
+    name: '新車と中古車の保有費用比較',
+    title: `新車と中古車の総費用を比較｜購入額・維持費・売却額 | ${SITE_NAME}`,
+    description: '同じ年数で購入し売却する場合の差引負担を、手元の支払総額、年間費用、利息と売却想定額から計算。頭金と借入元本の二重計上を防ぎます。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
   'used-car-condition-checklist.html': {
     name: '中古車の現車確認チェックリスト',
     title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,
