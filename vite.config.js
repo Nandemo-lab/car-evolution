@@ -729,6 +729,13 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/sienta/gen3-2022.webp',
     models: [{ name: 'シエンタ', url: '/cars/sienta.html' }],
   },
+  'sienta-2022-vs-2025-parking-brake-hold.html': {
+    name: 'シエンタ2022年式と2025年改良車のブレーキ操作',
+    title: `シエンタ10系の電動パーキング｜2022年式と2025年改良車 | ${SITE_NAME}`,
+    description: '2022年式シエンタの足踏み式と2025年8月改良車の電動パーキング・ブレーキホールドをトヨタ取扱説明書とカタログで照合。中古車の現車確認手順。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }],
+  },
   'prius-2024-phev-g-vs-z.html': {
     name: 'プリウスPHEV GとZ',
     title: `プリウスPHEV GとZ｜2024年の追加グレードと装備 | ${SITE_NAME}`,
