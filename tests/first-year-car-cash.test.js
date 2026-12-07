@@ -54,3 +54,22 @@ test('a later same-year sale increases the purchase-day gap, without changing fi
   assert.throws(() => compareSaleReceiptMonths(base, ''), /比較する売却手取りの入金/)
   assert.throws(() => compareSaleReceiptMonths(base, '13'), /比較する売却手取りの入金/)
 })
+
+test('underwater old-car payoff is an expense at its actual month, not negative sale proceeds', () => {
+  const noSale = { ...base, proceedsYen: '0', oldCarSettlementYen: '160000', oldCarSettlementMonth: '0' }
+  const paidAtPurchase = firstYearCarCash(noSale)
+  assert.equal(paidAtPurchase.rows[0].outYen, 2160000)
+  assert.equal(paidAtPurchase.rows[0].balanceYen, -160000)
+  assert.deepEqual(paidAtPurchase.rows[0].events, [{ name: '旧車の残債精算不足', amountYen: 160000 }])
+  const paidAfter = firstYearCarCash({ ...noSale, oldCarSettlementMonth: '4' })
+  assert.equal(paidAfter.rows[0].balanceYen, 0)
+  assert.equal(paidAfter.rows[4].events[0].amountYen, 160000)
+  assert.equal(paidAfter.yearEndYen, paidAtPurchase.yearEndYen)
+})
+
+test('old-car settlement cannot silently overlap net sale proceeds or become zero from incomplete fields', () => {
+  assert.throws(() => firstYearCarCash({ ...base, oldCarSettlementYen: '160000', oldCarSettlementMonth: '0' }), /同じ旧車/)
+  assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementYen: '160000' }), /両方/)
+  assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementMonth: '0' }), /両方/)
+  assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementYen: '160000', oldCarSettlementMonth: '13' }), /旧車/)
+})
