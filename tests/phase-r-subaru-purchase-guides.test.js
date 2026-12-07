@@ -6,8 +6,8 @@ import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 import { phaseRSubaruPurchaseGuides } from '../src/data/phase-r-subaru-purchase-guides.js'
 import { relatedEditorialGuides } from '../src/related-editorial-guides.js'
 
-test('three distinct Subaru purchase decisions keep their manufacturer grade and year boundaries', async () => {
-  assert.equal(phaseRSubaruPurchaseGuides.length, 3)
+test('five distinct Subaru purchase decisions keep their manufacturer grade and year boundaries', async () => {
+  assert.equal(phaseRSubaruPurchaseGuides.length, 5)
   for (const guide of phaseRSubaruPurchaseGuides) {
     assert.equal(gradeDecisionGuides.filter(item => item.slug === guide.slug).length, 1)
     assert.ok(guide.sources.length >= 2 && guide.sources.every(([, url]) => url.startsWith('https://')))
@@ -21,8 +21,10 @@ test('three distinct Subaru purchase decisions keep their manufacturer grade and
     assert.ok(modelHtml.includes(`href="/${guide.slug}.html"`))
     execFileSync(process.execPath, [new URL('../scripts/render-grade-decision-guides.mjs', import.meta.url).pathname, '--check', `--slug=${guide.slug}`])
   }
-  const [crosstrek, outback, forester] = phaseRSubaruPurchaseGuides
+  const [crosstrek, outback, forester, cabin, garage] = phaseRSubaruPurchaseGuides
   assert.match(crosstrek.answer, /FWD.*AWD/)
   assert.match(outback.answer, /2023年9月.*広角単眼カメラ/)
   assert.match(forester.answer, /235\/50R19.*225\/55R18/)
+  assert.match(cabin.answer, /本革シート装着車に限ります.*撥水ポリウレタンシート/)
+  assert.match(garage.answer, /全長215mm・全幅45mm.*全高55mm/)
 })

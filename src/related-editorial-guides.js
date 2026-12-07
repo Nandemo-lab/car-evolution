@@ -32,6 +32,8 @@ const phaseRSubaruFeatured = [
   ['crosstrek', 'crosstrek-gu-2024-limited-fwd-vs-premium-shev', 'Limited FWDとS:HEVの購入費', '駆動・荷室・装備を見積書と現車で照合。'],
   ['legacy', 'legacy-outback-bt-2022-vs-2023-camera-mirror', 'アウトバック2022年と2023年のカメラ', '改良前後の後方視界と本革限定装備を確認。'],
   ['forester', 'forester-sl-2025-premium-ex-vs-xbreak-ex-tire-cost', 'フォレスターEXのタイヤ・保証費', '19／18インチと整備履歴を購入総額へ反映。'],
+  ['legacy', 'legacy-outback-bt-2023-limited-leather-vs-active-black-seat', 'アウトバック2023年の本革と撥水シート', 'シート送風の条件と内装の状態を現車で確認。'],
+  ['forester', 'forester-sl-2025-vs-outback-bt-2023-family-garage', 'フォレスターとアウトバックの車庫・荷室', '代表外寸と家族の荷物を実車で確認。'],
 ]
 
 const phase31Featured = [
