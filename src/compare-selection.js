@@ -218,6 +218,12 @@ import { phase56Toyota2011MinivanGas4wdSpecs } from './phase56-toyota-2011-miniv
 import { phase57ToyotaHeritageSuvSpecs } from './phase57-toyota-heritage-suv-specs.js'
 import { phase58ToyotaRav42008StyleSpecs } from './phase58-toyota-rav4-2008-style-specs.js'
 import { phase31NissanDayzRoox2016Specs } from './phase31-nissan-dayz-roox-2016-specs.js'
+import { phasePNissanSerenaC25LaunchSpecs } from './phase-p-nissan-serena-c25-launch-specs.js'
+import { phasePNissanElgrand2007RiderSpecs } from './phase-p-nissan-elgrand-2007-rider-specs.js'
+import { phasePNissanSerenaC27Autech2020Specs } from './phase-p-nissan-serena-c27-autech-2020-specs.js'
+import { phasePNissanSerenaC28Autech2024Specs } from './phase-p-nissan-serena-c28-autech-2024-specs.js'
+import { phasePNissanSerenaC28Autech2024OctSpecs } from './phase-p-nissan-serena-c28-autech-2024-oct-specs.js'
+import { phasePNissanSerenaC28Multi2026Specs } from './phase-p-nissan-serena-c28-multi-2026-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -818,6 +824,12 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase57ToyotaHeritageSuvSpecs[key] ?? []),
     ...(phase58ToyotaRav42008StyleSpecs[key] ?? []),
     ...(phase31NissanDayzRoox2016Specs[key] ?? []),
+    ...(phasePNissanSerenaC25LaunchSpecs[key] ?? []),
+    ...(phasePNissanElgrand2007RiderSpecs[key] ?? []),
+    ...(phasePNissanSerenaC27Autech2020Specs[key] ?? []),
+    ...(phasePNissanSerenaC28Autech2024Specs[key] ?? []),
+    ...(phasePNissanSerenaC28Autech2024OctSpecs[key] ?? []),
+    ...(phasePNissanSerenaC28Multi2026Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
