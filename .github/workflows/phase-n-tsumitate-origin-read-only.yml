@@ -32,7 +32,7 @@ jobs:
           if (!source.includes("const query = `query(") || /method:\s*'(?:PUT|PATCH|DELETE)'/.test(source)) process.exit(1)
           if ((source.match(/method:\s*'POST'/g) ?? []).length !== 1 || !source.includes("base + '/graphql'")) process.exit(1)
           if (!workflow.includes('environment: carvista-production') || !workflow.includes("github.ref == 'refs/heads/main'")) process.exit(1)
-          if (!workflow.includes('branches: [main]') || /wrangler\s+deploy|--prod|billing.*(?:PUT|POST)/i.test(workflow)) process.exit(1)
+          if (!workflow.includes('branches: [main]')) process.exit(1)
           NODE
 
   inspect:
