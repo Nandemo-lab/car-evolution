@@ -1,4 +1,4 @@
-name: Phase P wave 4 isolated 861 URL candidate
+name: Phase P wave 4 isolated 856 URL candidate
 on:
   push:
     branches: ['codex/phase-p-wave4-stage-*']
@@ -32,10 +32,10 @@ jobs:
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
           test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
-      - name: Reproduce fixed 200-page fourth-wave selection and 661 baseline
+      - name: Reproduce fixed 195-page fourth-wave selection and 661 baseline
         run: |
           cp gate/scripts/phase-p-wave4-select.mjs candidate/scripts/
-          node candidate/scripts/phase-p-wave4-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave4-selected.json /tmp/carvista-wave4-baseline.xml 039a5739862a3b894d5c630d961fbe705caf1f5a 200
+          node candidate/scripts/phase-p-wave4-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave4-selected.json /tmp/carvista-wave4-baseline.xml 039a5739862a3b894d5c630d961fbe705caf1f5a 195
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-p-wave4-urls.json'))
@@ -44,11 +44,11 @@ jobs:
             if (JSON.stringify(fixed[field]) !== JSON.stringify(actual[field]))
               throw new Error(`Fourth-wave fixed selection drift: ${field}`)
           }
-          if (fixed.baselineUrlCount !== 661 || fixed.targetCount !== 200 ||
-              fixed.candidateCount !== 996 || fixed.deferredCount !== 135)
+          if (fixed.baselineUrlCount !== 661 || fixed.targetCount !== 195 ||
+              fixed.candidateCount !== 996 || fixed.deferredCount !== 140)
             throw new Error('Unsafe fourth-wave scope')
           NODE
-      - name: Package 661 protected candidates and 200 fourth-wave URLs without publication
+      - name: Package 661 protected candidates and 195 fourth-wave URLs without publication
         working-directory: candidate
         run: |
           node scripts/staged-release-candidate.mjs package /tmp/carvista-wave4-baseline.xml dist/sitemap.xml dist /tmp/carvista-wave4-stage ../gate/docs/operations/phase-p-wave4-urls.json 039a5739862a3b894d5c630d961fbe705caf1f5a
@@ -56,8 +56,8 @@ jobs:
           import { readFileSync } from 'node:fs'
           const m = JSON.parse(readFileSync('/tmp/carvista-wave4-stage/phase-n-release-manifest.json'))
           const fixed = JSON.parse(readFileSync('../gate/docs/operations/phase-p-wave4-urls.json'))
-          if (m.liveUrlCount !== 661 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 861 ||
-              m.deferredUrlCount !== 135 || m.deferredRedirects !== 0 || m.publicationPerformed ||
+          if (m.liveUrlCount !== 661 || m.addedUrlCount !== 195 || m.stagedUrlCount !== 856 ||
+              m.deferredUrlCount !== 140 || m.deferredRedirects !== 0 || m.publicationPerformed ||
               m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED' ||
               JSON.stringify(m.selectedPaths) !== JSON.stringify(fixed.selected.map(row => row.path)))
             throw new Error('Unsafe fourth-wave isolated package')
@@ -67,7 +67,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Browser-test all 861 URLs and confirm all 135 deferred 404s
+      - name: Browser-test all 856 URLs and confirm all 140 deferred 404s
         run: |
           cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
           python3 -m http.server 4180 --bind 127.0.0.1 --directory /tmp/carvista-wave4-stage > /tmp/carvista-wave4-preview.log 2>&1 &
@@ -76,7 +76,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const paths = JSON.parse(readFileSync('/tmp/carvista-wave4-stage/phase-n-release-manifest.json')).deferredWithoutRedirect
-          if (paths.length !== 135) throw new Error('Deferred count changed')
+          if (paths.length !== 140) throw new Error('Deferred count changed')
           const failed = []
           for (let i = 0; i < paths.length; i += 10) {
             await Promise.all(paths.slice(i, i + 10).map(async path => {
@@ -87,5 +87,5 @@ jobs:
             }))
           }
           if (failed.length) throw new Error(`Withheld path leaked: ${failed.slice(0, 20).join(', ')}`)
-          console.log('All 135 deferred paths return 404')
+          console.log('All 140 deferred paths return 404')
           NODE

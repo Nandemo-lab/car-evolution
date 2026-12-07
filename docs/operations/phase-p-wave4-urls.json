@@ -667,11 +667,18 @@
     "/cars/insight.html",
     "/cars/super-one.html"
   ],
-  "targetCount": 200,
+  "targetCount": 195,
   "candidateCount": 996,
-  "eligibleCount": 218,
-  "deferredCount": 135,
-  "policy": "Individually cited purchase decisions with at least 900 substantive characters, safe canonical/image/links and topic diversity; search intent is a proxy, not observed demand.",
+  "eligibleCount": 213,
+  "deferredCount": 140,
+  "policy": "Individually cited purchase decisions with at least 900 substantive characters, safe canonical/image/links and topic diversity; five repetitive cross-model guides are quality-held; search intent is a proxy, not observed demand.",
+  "qualityHeldPaths": [
+    "/vezel-rv-cx5-kf-stroller-cargo.html",
+    "/nbox-jf5-delicamini-ba-daytrip.html",
+    "/nbox-jf5-spacia-mk94-family-cargo.html",
+    "/spacia-mk94-wagonr-smile-parking.html",
+    "/wagonrsmile-none-jg3-door-choice.html"
+  ],
   "familyCounts": {
     "alphard": 3,
     "aqua": 6,
@@ -698,7 +705,7 @@
     "move": 2,
     "n-box": 1,
     "n-one": 2,
-    "nbox": 17,
+    "nbox": 15,
     "noah": 3,
     "none": 2,
     "pajero": 3,
@@ -710,18 +717,17 @@
     "serena": 7,
     "sienta": 8,
     "solio": 4,
-    "spacia": 8,
+    "spacia": 7,
     "stepwgn": 5,
     "super": 1,
     "tanto": 2,
     "three": 1,
     "vellfire": 5,
-    "vezel": 8,
+    "vezel": 7,
     "vitz": 1,
     "voxy": 3,
     "voxy90": 1,
     "wagon": 1,
-    "wagonrsmile": 1,
     "wheelchair": 1,
     "yaris": 7
   },
@@ -786,22 +792,6 @@
         "relatedLivePages": 6,
         "decisionLinks": 0,
         "image": "official-photo-link",
-        "actionable": true,
-        "searchIntentProxy": 1
-      }
-    },
-    {
-      "path": "/spacia-mk94-wagonr-smile-parking.html",
-      "score": 92.47,
-      "signals": {
-        "officialSources": 2,
-        "substantiveCharacters": 1400,
-        "tableRows": 4,
-        "exactFacts": 6,
-        "purchaseTerms": 22,
-        "relatedLivePages": 10,
-        "decisionLinks": 2,
-        "image": "local-image-asset",
         "actionable": true,
         "searchIntentProxy": 1
       }
@@ -946,22 +936,6 @@
         "relatedLivePages": 7,
         "decisionLinks": 1,
         "image": "official-photo-link",
-        "actionable": true,
-        "searchIntentProxy": 1
-      }
-    },
-    {
-      "path": "/nbox-jf5-spacia-mk94-family-cargo.html",
-      "score": 91.17,
-      "signals": {
-        "officialSources": 2,
-        "substantiveCharacters": 1713,
-        "tableRows": 4,
-        "exactFacts": 6,
-        "purchaseTerms": 13,
-        "relatedLivePages": 11,
-        "decisionLinks": 2,
-        "image": "local-image-asset",
         "actionable": true,
         "searchIntentProxy": 1
       }
@@ -1399,22 +1373,6 @@
       }
     },
     {
-      "path": "/nbox-jf5-delicamini-ba-daytrip.html",
-      "score": 88.45,
-      "signals": {
-        "officialSources": 2,
-        "substantiveCharacters": 1674,
-        "tableRows": 4,
-        "exactFacts": 8,
-        "purchaseTerms": 13,
-        "relatedLivePages": 11,
-        "decisionLinks": 2,
-        "image": "local-image-asset",
-        "actionable": true,
-        "searchIntentProxy": 0
-      }
-    },
-    {
       "path": "/elgrand-e53-2026-g-vip-weight-height-garage.html",
       "score": 88.32,
       "signals": {
@@ -1426,22 +1384,6 @@
         "relatedLivePages": 6,
         "decisionLinks": 1,
         "image": "official-photo-link",
-        "actionable": true,
-        "searchIntentProxy": 0
-      }
-    },
-    {
-      "path": "/wagonrsmile-none-jg3-door-choice.html",
-      "score": 88.22,
-      "signals": {
-        "officialSources": 2,
-        "substantiveCharacters": 1575,
-        "tableRows": 4,
-        "exactFacts": 12,
-        "purchaseTerms": 11,
-        "relatedLivePages": 8,
-        "decisionLinks": 2,
-        "image": "local-image-asset",
         "actionable": true,
         "searchIntentProxy": 0
       }
@@ -3271,22 +3213,6 @@
       }
     },
     {
-      "path": "/vezel-rv-cx5-kf-stroller-cargo.html",
-      "score": 69.89,
-      "signals": {
-        "officialSources": 1,
-        "substantiveCharacters": 1259,
-        "tableRows": 4,
-        "exactFacts": 6,
-        "purchaseTerms": 8,
-        "relatedLivePages": 10,
-        "decisionLinks": 2,
-        "image": "local-image-asset",
-        "actionable": true,
-        "searchIntentProxy": 0
-      }
-    },
-    {
       "path": "/hustler-toughwild-2024-spacia-gear-2024-school-run.html",
       "score": 69.5,
       "signals": {
@@ -4034,6 +3960,11 @@
     "/used-car-recall-status-before-purchase.html",
     "/used-car-contract-cancellation-timing.html",
     "/used-car-recycling-fee-estimate-check.html",
+    "/nbox-jf5-spacia-mk94-family-cargo.html",
+    "/nbox-jf5-delicamini-ba-daytrip.html",
+    "/spacia-mk94-wagonr-smile-parking.html",
+    "/vezel-rv-cx5-kf-stroller-cargo.html",
+    "/wagonrsmile-none-jg3-door-choice.html",
     "/move-la850-2025-l-vs-x-slide-door.html",
     "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
     "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",

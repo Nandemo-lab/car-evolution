@@ -9,6 +9,17 @@ const fixedWave2 = new URL('../docs/operations/phase-n-wave2-urls.json', import.
 const fixedWave3 = new URL('../docs/operations/phase-o-wave3-urls.json', import.meta.url)
 const wave2Sha = '8aec0800be174c069050e08f37b9ab34279119e4'
 const wave3Sha = '37ba1da18c3207631598c660cc6dddba5d49ed9f'
+// These cross-model guides pass structural checks but repeat the same generic
+// buyer checklist with too little model-specific evidence. Rewrite and review
+// the individual comparison before considering them for publication.
+export const qualityHeldPaths = [
+  '/vezel-rv-cx5-kf-stroller-cargo.html',
+  '/nbox-jf5-delicamini-ba-daytrip.html',
+  '/nbox-jf5-spacia-mk94-family-cargo.html',
+  '/spacia-mk94-wagonr-smile-parking.html',
+  '/wagonrsmile-none-jg3-door-choice.html',
+]
+const qualityHold = new Set(qualityHeldPaths)
 
 export function fixedThirdWaveBaseline(candidateXml, wave2, wave3) {
   const candidate = sitemapPaths(candidateXml)
@@ -30,7 +41,7 @@ export function fixedThirdWaveBaseline(candidateXml, wave2, wave3) {
   return candidate.filter(path => baselineSet.has(path))
 }
 
-export async function selectWave4({ dist, candidateXml, sourceCandidateSha, targetCount = 200, wave2, wave3 }) {
+export async function selectWave4({ dist, candidateXml, sourceCandidateSha, targetCount = 195, wave2, wave3 }) {
   if (!/^[0-9a-f]{40}$/.test(sourceCandidateSha)) throw new Error('full source SHA required')
   if (!Number.isInteger(targetCount) || targetCount < 189 || targetCount > 239)
     throw new Error('fourth wave must bring the 661 baseline into the 850-900 URL range')
@@ -38,6 +49,8 @@ export async function selectWave4({ dist, candidateXml, sourceCandidateSha, targ
   const candidateSet = new Set(candidatePaths)
   const baselinePaths = fixedThirdWaveBaseline(candidateXml, wave2, wave3)
   const baselineSet = new Set(baselinePaths)
+  if (qualityHeldPaths.some(path => baselineSet.has(path) || !candidateSet.has(path)))
+    throw new Error('quality hold overlaps protected baseline or is absent from source')
   const eligible = []
   for (const path of candidatePaths) {
     if (baselineSet.has(path)) continue
@@ -45,6 +58,7 @@ export async function selectWave4({ dist, candidateXml, sourceCandidateSha, targ
     if (!(await stat(file)).isFile()) throw new Error(`${path}: built HTML missing`)
     const html = await readFile(file, 'utf8')
     await assertSelectionBoundary({ dist, path, html, candidateSet })
+    if (qualityHold.has(path)) continue
     const row = assessWave2Page(path, html, baselineSet)
     if (row.signals.officialSources < 1 || row.signals.substantiveCharacters < 900 ||
         row.signals.purchaseTerms < 2 || row.signals.image === 'no-image-evidence') continue
@@ -74,7 +88,8 @@ export async function selectWave4({ dist, candidateXml, sourceCandidateSha, targ
     version: 1, sourceCandidateSha, wave2SourceSha: wave2Sha, wave3SourceSha: wave3Sha,
     baselineUrlCount: 661, baselinePaths, targetCount, candidateCount: candidatePaths.length,
     eligibleCount: eligible.length, deferredCount: candidatePaths.length - 661 - targetCount,
-    policy: 'Individually cited purchase decisions with at least 900 substantive characters, safe canonical/image/links and topic diversity; search intent is a proxy, not observed demand.',
+    policy: 'Individually cited purchase decisions with at least 900 substantive characters, safe canonical/image/links and topic diversity; five repetitive cross-model guides are quality-held; search intent is a proxy, not observed demand.',
+    qualityHeldPaths,
     familyCounts: Object.fromEntries([...families].sort(([a], [b]) => a.localeCompare(b))),
     selected: selected.map(({ family, ...row }) => row),
     deferred: candidatePaths.filter(path => !baselineSet.has(path) && !selectedSet.has(path)),
