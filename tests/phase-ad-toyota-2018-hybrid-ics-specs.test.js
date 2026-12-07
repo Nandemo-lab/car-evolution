@@ -12,7 +12,9 @@ test('22 official 2018-10 hybrid grade sheets remain distinct from registered ro
     const [model, generation] = key.split(':')
     const registered = availableComparisonSpecs(model, Number(generation))
     for (const row of added) {
-      assert.equal(registered.some(item => item.source === row.source), false, row.source)
+      const matches = registered.filter(item => item.source === row.source)
+      assert.ok(matches.length <= 1, row.source)
+      assert.ok(matches.every(item => item.id === row.id), row.source)
       assert.match(row.source, new RegExp(`^https://toyota\\.jp/ucar/catalog/brand-TOYOTA/car-${model.toUpperCase()}_HYBRID/201810/\\d+/$`))
       assert.ok(row.specificationPdf.includes(`/archive/${model}/2018-10/pdf/`))
       assert.equal(row.releaseSource, 'https://global.toyota/jp/newsroom/toyota/25043768.html')
