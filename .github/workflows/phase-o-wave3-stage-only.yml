@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          ref: 93b7bf20dbf4048979774110070f5df0f81db896
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -25,7 +25,7 @@ jobs:
       - name: Build frozen source and verify approved assets
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          test "$(git rev-parse HEAD)" = 93b7bf20dbf4048979774110070f5df0f81db896
           npm ci
           npm run build:cloudflare
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -36,7 +36,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave3-live.xml
           cp gate/scripts/phase-o-wave3-select.mjs candidate/scripts/
-          node candidate/scripts/phase-o-wave3-select.mjs /tmp/carvista-wave3-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave3-selected.json /tmp/carvista-wave3-baseline.xml 37ba1da18c3207631598c660cc6dddba5d49ed9f 200
+          node candidate/scripts/phase-o-wave3-select.mjs /tmp/carvista-wave3-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave3-selected.json /tmp/carvista-wave3-baseline.xml 93b7bf20dbf4048979774110070f5df0f81db896 200
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-o-wave3-urls.json'))
@@ -51,7 +51,7 @@ jobs:
       - name: Package 461 baseline and 200 third-wave URLs without deployment
         working-directory: candidate
         run: |
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-baseline.xml dist/sitemap.xml dist /tmp/carvista-wave3-stage ../gate/docs/operations/phase-o-wave3-urls.json 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-baseline.xml dist/sitemap.xml dist /tmp/carvista-wave3-stage ../gate/docs/operations/phase-o-wave3-urls.json 93b7bf20dbf4048979774110070f5df0f81db896
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m = JSON.parse(readFileSync('/tmp/carvista-wave3-stage/phase-n-release-manifest.json'))
@@ -73,3 +73,5 @@ jobs:
           python3 -m http.server 4177 --bind 127.0.0.1 --directory /tmp/carvista-wave3-stage > /tmp/carvista-wave3-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4177/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave3-stage http://127.0.0.1:4177
+      - name: Verify six existing affiliate placements after hydration
+        run: node candidate/scripts/affiliate-dom-gate.mjs http://127.0.0.1:4177
