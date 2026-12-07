@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "sourceCandidateSha": "0383dd293c29bd6f772d1b85e3162c1d5f134c27",
+  "sourceCandidateSha": "8aec0800be174c069050e08f37b9ab34279119e4",
   "baselineUrlCount": 261,
   "targetCount": 200,
   "policy": "Official sources and substantive purchase decisions, existing-page links, image evidence, and per-model diversity. Search intent is a proxy, not measured volume.",

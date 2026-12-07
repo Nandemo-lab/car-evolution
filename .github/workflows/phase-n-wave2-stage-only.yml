@@ -23,7 +23,7 @@ jobs:
       - name: Checkout fixed development source without deploying it
         uses: actions/checkout@v4
         with:
-          ref: 0383dd293c29bd6f772d1b85e3162c1d5f134c27
+          ref: 8aec0800be174c069050e08f37b9ab34279119e4
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
       - name: Build and audit full source in isolation
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '0383dd293c29bd6f772d1b85e3162c1d5f134c27'
+          test "$(git rev-parse HEAD)" = '8aec0800be174c069050e08f37b9ab34279119e4'
           npm ci
           npm run build:cloudflare
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -43,7 +43,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
           cp gate/scripts/phase-n-wave2-select.mjs candidate/scripts/
-          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 0383dd293c29bd6f772d1b85e3162c1d5f134c27 200
+          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 8aec0800be174c069050e08f37b9ab34279119e4 200
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-n-wave2-urls.json'))
@@ -51,13 +51,13 @@ jobs:
           if (JSON.stringify(fixed) !== JSON.stringify(recomputed) ||
               fixed.baselineUrlCount !== 261 || fixed.targetCount !== 200 ||
               fixed.deferredCount !== fixed.candidateCount - 461 ||
-              fixed.sourceCandidateSha !== '0383dd293c29bd6f772d1b85e3162c1d5f134c27')
+              fixed.sourceCandidateSha !== '8aec0800be174c069050e08f37b9ab34279119e4')
             throw new Error('Second-wave paths, evidence signals, diversity, or 261 baseline changed')
           NODE
       - name: Package only 261 existing and 200 approved-candidate URLs
         working-directory: candidate
         run: |
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 0383dd293c29bd6f772d1b85e3162c1d5f134c27
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 8aec0800be174c069050e08f37b9ab34279119e4
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m = JSON.parse(readFileSync('/tmp/carvista-wave2-stage/phase-n-release-manifest.json'))
