@@ -104,7 +104,7 @@ const COMPARISON_PAGES = {
     name: 'ALPHARD 30系・40系の違い', title: 'アルファード30系と40系の違い・サイズ・見分け方 | CarVista', description: 'トヨタ アルファード30系と40系を画像と公式情報で比較。サイズ、型式、装備、中古車の見分け方と選び方を解説します。', image: '/images/cars/alphard/gen4-2023.webp', models: [{ name: 'トヨタ ALPHARD 30系', url: '/alphard-30-vs-40.html#alphard30' }, { name: 'トヨタ ALPHARD 40系', url: '/alphard-30-vs-40.html#alphard40' }],
   },
   'noah-80-vs-90.html': {
-    name: 'NOAH 80系・90系の違い', title: 'ノア80系と90系の違い・サイズ・見分け方 | CarVista', description: 'トヨタ ノア80系と90系を標準ボディの画像と公式情報で比較。サイズ、型式、装備、中古車の見分け方を解説します。', image: '/images/cars/noah/gen4-2022.webp', models: [{ name: 'トヨタ NOAH 80系', url: '/noah-80-vs-90.html#noah80' }, { name: 'トヨタ NOAH 90系', url: '/noah-80-vs-90.html#noah90' }],
+    name: 'NOAH 80系・90系の違い', title: 'ノア80系と90系の違い｜車幅35mm・7人／8人と中古車の確認 | CarVista', description: 'ノア80系と90系の標準ボディを比較。90系の代表全幅は35mm広く、定員と2列目は7人キャプテン・8人ベンチで分けて確認。車庫、ユニバーサルステップの装着条件、型式と見積総額を整理します。', image: '/images/cars/noah/gen4-2022.webp', models: [{ name: 'トヨタ NOAH 80系', url: '/noah-80-vs-90.html#noah80' }, { name: 'トヨタ NOAH 90系', url: '/noah-80-vs-90.html#noah90' }],
   },
   'n-box-jf3-vs-jf5.html': {
     name: 'N-BOX JF3・JF5の違い', title: 'N-BOX JF3とJF5の違い｜2代目・3代目の見分け方 | CarVista', description: 'ホンダN-BOX標準車のJF3/JF4とJF5/JF6を画像で比較。型式、装備、中古車の見分け方を解説します。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'ホンダ N-BOX JF3/JF4', url: '/n-box-jf3-vs-jf5.html#jf3' }, { name: 'ホンダ N-BOX JF5/JF6', url: '/n-box-jf3-vs-jf5.html#jf5' }],
