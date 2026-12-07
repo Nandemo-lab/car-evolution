@@ -279,6 +279,7 @@ import { phaseRMitsubishiDelicaD52026SeatGradesSpecs } from './phase-r-mitsubish
 import { phaseRMazdaCx52021GradeMatrixSpecs } from './phase-r-mazda-cx5-2021-grade-matrix-specs.js'
 import { phaseRMazdaCx52020XdMatrixSpecs } from './phase-r-mazda-cx5-2020-xd-matrix-specs.js'
 import { phaseRNissanElgrand2022GradeMatrixSpecs } from './phase-r-nissan-elgrand-2022-grade-matrix-specs.js'
+import { phaseSHondaNbox2023EndingMatrixSpecs } from './phase-s-honda-nbox-2023-ending-matrix-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -941,6 +942,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseRMazdaCx52021GradeMatrixSpecs[key] ?? []),
     ...(phaseRMazdaCx52020XdMatrixSpecs[key] ?? []),
     ...(phaseRNissanElgrand2022GradeMatrixSpecs[key] ?? []),
+    ...(phaseSHondaNbox2023EndingMatrixSpecs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
