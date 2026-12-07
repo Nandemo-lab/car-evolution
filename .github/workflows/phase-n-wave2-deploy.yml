@@ -74,8 +74,8 @@ jobs:
         working-directory: candidate
         run: |
           npm ci
-          npm test
           npm run build:cloudflare
+          npm test
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
