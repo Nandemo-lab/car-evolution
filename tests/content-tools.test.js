@@ -726,6 +726,7 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
   const sourceOnlyCost=new Set(carCostRound3Guides.filter(guide=>!guide.image&&guide.imageEvidence==='not-produced').map(guide=>`/${guide.slug}.html`))
   const sourceOnlyFamily=new Set(familyFourWheelGuides.map(guide=>`/${guide.slug}.html`))
   const publicRecordFallbacks=new Map([
+    ['/used-car-repair-history-display-check.html',['https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html','https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html','https://toyota.jp/ucar/about/certificate/','https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf']],
     ['/used-car-recall-status-before-purchase.html',['https://renrakuda.mlit.go.jp/renrakuda/recall-search.html','https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html','https://renrakuda.mlit.go.jp/renrakuda/report.html']],
     ['/used-car-contract-cancellation-timing.html',['https://www.faq.kokusen.go.jp/category/show/130?site_domain=default','https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf','https://www.kokusen.go.jp/soudan_topics/data/ucar.html']],
     ['/used-car-recycling-fee-estimate-check.html',['https://www.jars.gr.jp/','https://www.jars.gr.jp/gus/exju0010.html','https://www.kokusen.go.jp/wko/pdf/wko-202403_03.pdf']],

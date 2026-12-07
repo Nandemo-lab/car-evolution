@@ -993,6 +993,12 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/n-box/gen3-2023.webp',
     models: [{ name: 'N-BOX歴代', url: '/cars/n-box.html' }, { name: 'スペーシア歴代', url: '/cars/spacia.html' }],
   },
+  'used-car-repair-history-display-check.html': {
+    name: '中古車の修復歴表示の照合',
+    title: `中古車の修復歴なしを確認｜広告・店頭・修復箇所の書面 | ${SITE_NAME}`,
+    description: '中古車の修復歴「有」「無」「不明」を広告・店頭・車台番号・修復箇所書面で照合。外板補修と骨格修復を分け、未確認時の質問を端末内で整理します。',
+    image: '', models: [{ name: '中古車の現車確認', url: '/used-car-condition-checklist.html' }],
+  },
   'used-car-estimate-compare.html': {
     name: '中古車の見積もり比較と支払総額の確認',
     title: `中古車の見積もり比較｜支払総額・整備費・下取りの差額 | ${SITE_NAME}`,
