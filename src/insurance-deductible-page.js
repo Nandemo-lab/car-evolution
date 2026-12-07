@@ -1,0 +1,28 @@
+import './roomy-siblings.css'
+import './sienta-10-model-codes.css'
+import './used-offer-compare.css'
+import './insurance-deductible.css'
+import { compareInsuranceDeductibles } from './insurance-deductible-compare.js'
+import { bindResultFreshness } from './calculation-freshness.js'
+
+const form = document.getElementById('insurance-deductible-form')
+const result = document.getElementById('insurance-deductible-result')
+if (form && result) {
+  bindResultFreshness(form, result, '見積条件が変わりました。再計算してください。')
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    if (!form.elements.sameCoverage.checked) {
+      result.textContent = '補償する事故・保険金額・対象者が同じ見積もりか確認してください。'
+      return
+    }
+    try {
+      const data = compareInsuranceDeductibles(Object.fromEntries(new FormData(form).entries()))
+      const number = amount => `${amount.toLocaleString('ja-JP')}円`
+      const cheaper = (difference, a, b) => difference === 0 ? '同額' : difference < 0
+        ? `Aが${number(-difference)}少ない` : `Bが${number(difference)}少ない`
+      result.textContent = `事故がなければA ${number(data.a.noClaimYen)}、B ${number(data.b.noClaimYen)}（${cheaper(data.noClaimDifferenceYen)}）。対象となる修理が1回あり、修理費${number(data.repairYen)}で保険を使う単純な場合、初年度の保険料と自己負担はA ${number(data.a.firstCoveredRepairYen)}（自己負担${number(data.a.ownRepairYen)}）、B ${number(data.b.firstCoveredRepairYen)}（自己負担${number(data.b.ownRepairYen)}、${cheaper(data.firstCoveredRepairDifferenceYen)}）。翌年以降の等級・保険料、免責以外の費用は含めていません。保険を使うべきかは保険会社へ確認してください。`
+    } catch (error) {
+      result.textContent = error instanceof RangeError ? error.message : '入力を確認してください。'
+    }
+  })
+}

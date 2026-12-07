@@ -1,0 +1,19 @@
+// A first-party cash decision can be useful without a decorative car photo.
+// This narrow exception requires a working input/result UI, a distinct worked
+// comparison and three independent primary-source links. It cannot be reused
+// for a thin editorial page by adding a generic form.
+export function qualifiesImageFreeCalculator({ url, html, main, chars }) {
+  if (url !== '/car-insurance-deductible-compare.html' || chars < 1100) return false
+  if (!main.includes('id="insurance-deductible-form"') ||
+      !main.includes('id="insurance-deductible-result"') ||
+      !main.includes('role="status"') ||
+      !(/src="\/src\/insurance-deductible-page\.js"/.test(html) ||
+        /src="\/assets\/car-insurance-deductible-compare-[A-Za-z0-9_-]+\.js"/.test(html)) ||
+      !main.includes('事故なし') || !main.includes('補償対象')) return false
+  const inputs = [...main.matchAll(/<input\b[^>]*>/g)].map(match => match[0])
+  const numericNames = ['premiumAYen', 'deductibleAYen', 'premiumBYen', 'deductibleBYen', 'repairYen']
+  if (!numericNames.every(name => inputs.some(tag => tag.includes(`name="${name}"`) && tag.includes('type="number"') && tag.includes('required')))) return false
+  if (!inputs.some(tag => tag.includes('name="sameCoverage"') && tag.includes('type="checkbox"') && tag.includes('required'))) return false
+  if ((main.match(/<th scope="row">/g) || []).length < 2) return false
+  return ['q015', 'q044', 'q049'].every(number => main.includes(`href="https://soudanguide.sonpo.or.jp/car/${number}.html"`))
+}
