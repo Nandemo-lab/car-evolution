@@ -2199,7 +2199,7 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
             spec.source !== `${source}#page=${page}` ||
             spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 5 / ${gearbox} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}` ||
             !spec.powertrain?.includes(gearbox)) errors.push(`cx-5:0:${spec.id}: Mazda official tire and gearbox column differs`)
-        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+        const measured = row => [row.grade.match(/^\d{4}年\d+月/)?.[0], row.code, row.length, row.width, row.height, row.weight, row.drive,
           row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
           errors.push(`cx-5:0:${spec.id}: duplicated measured grade configuration`)
