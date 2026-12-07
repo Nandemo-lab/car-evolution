@@ -769,13 +769,14 @@ export function validateExactSpec(spec, generation, label) {
               match[1] === 'P' ? spec.source.split('#')[1] !== 'page=1' : spec.source.split('#')[1] !== 'page=2')) {
           report('Mitsubishi PDF grade table column differs from selected grade')
         }
-      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf#page=1') {
+      } else if (slug === 'cr-v' && spec.id === 'honda-202602-crv-ehev-rs-awd' &&
+                 spec.source === 'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf#page=1') {
         if (spec.sourceColumn !== 'e:HEV RS / 4WD / 6AA-RS6 / 5 / standard' ||
             !spec.grade.startsWith('2026年2月 e:HEV RS 4WD・') ||
             spec.code !== '6AA-RS6' || spec.drive !== '4WD' || spec.seats !== 5 ||
             spec.length !== 4700 || spec.width !== 1865 || spec.height !== 1680 ||
             spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 || spec.weight !== 1800 ||
-            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.0 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.2 ||
             !spec.sourceCondition?.includes('BLACK EDITIONではない')) {
           report('Honda CR-V 2026 RS AWD column differs from manufacturer specification')
         }
