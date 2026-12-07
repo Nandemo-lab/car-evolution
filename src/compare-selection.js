@@ -249,6 +249,30 @@ import { phaseRNissanKicks202490thSpecs } from './phase-r-nissan-kicks-2024-90th
 import { phaseRMazdaCx5202325sSportsSpecs } from './phase-r-mazda-cx5-2023-25s-sports-specs.js'
 import { phaseRToyota2016SpecialMinivanSpecs } from './phase-r-toyota-2016-special-minivan-specs.js'
 import { phaseRToyota2017MinivanFaceliftSpecs } from './phase-r-toyota-2017-minivan-facelift-specs.js'
+import { phaseTToyota2017MinivanGradeSpecs } from './phase-t-toyota-2017-minivan-grade-specs.js'
+import { phaseUToyotaEsquire2019SafetySpecs } from './phase-u-toyota-esquire-2019-safety-specs.js'
+import { phaseSHondaVezel2025GradeSpecs } from './phase-s-honda-vezel-2025-grade-specs.js'
+import { phaseSNissanKicksAutech2024Specs } from './phase-s-nissan-kicks-autech-2024-specs.js'
+import { phaseSSubaruXv2017Specs } from './phase-s-subaru-xv-2017-specs.js'
+import { phaseSSubaruXvForesterGradeSpecs } from './phase-s-subaru-xv-forester-grade-specs.js'
+import { phaseSSubaruForester2020HybridSpecs } from './phase-s-subaru-forester-2020-hybrid-specs.js'
+import { phaseSMazdaCx52021FaceliftSpecs } from './phase-s-mazda-cx5-2021-facelift-specs.js'
+import { phaseUSubaruXvGpGradeSpecs } from './phase-u-subaru-xv-gp-grade-specs.js'
+import { phaseVNissanKicksP15LaunchSpecs } from './phase-v-nissan-kicks-p15-launch-specs.js'
+import { phaseVSubaruXvGp2015Specs } from './phase-v-subaru-xv-gp-2015-specs.js'
+import { phaseVSubaruOutbackBtSpecialSpecs } from './phase-v-subaru-outback-bt-special-specs.js'
+import { phaseWSubaruXvForesterGradeSpecs } from './phase-w-subaru-xv-forester-grade-specs.js'
+import { phaseXSubaruXv20192020Specs } from './phase-x-subaru-xv-2019-2020-specs.js'
+import { phaseYSubaruXvForesterSpecialSpecs } from './phase-y-subaru-xv-forester-special-specs.js'
+import { phaseZSubaruForesterSl2025Specs } from './phase-z-subaru-forester-sl-2025-specs.js'
+import { phaseAASubaruCrosstrekGu2024Specs } from './phase-aa-subaru-crosstrek-gu-2024-specs.js'
+import { phaseABSubaruOutbackBt2022To2024Specs } from './phase-ab-subaru-outback-bt-2022-2024-specs.js'
+import { phaseAAHondaNbox2026FaceliftSpecs } from './phase-aa-honda-nbox-2026-facelift-specs.js'
+import { phaseABSubaruForesterSk2021Specs } from './phase-ab-subaru-forester-sk-2021-specs.js'
+import { phaseABToyota2019NoahVoxySafetySpecs } from './phase-ab-toyota-2019-noah-voxy-safety-specs.js'
+import { phaseACToyota2018LuxuryMinivanIcsSpecs } from './phase-ac-toyota-2018-luxury-minivan-ics-specs.js'
+import { phaseADToyota2018HybridIcsSpecs } from './phase-ad-toyota-2018-hybrid-ics-specs.js'
+import { phaseAEToyota2018V6IcsSpecs } from './phase-ae-toyota-2018-v6-ics-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -880,6 +904,30 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseRMazdaCx5202325sSportsSpecs[key] ?? []),
     ...(phaseRToyota2016SpecialMinivanSpecs[key] ?? []),
     ...(phaseRToyota2017MinivanFaceliftSpecs[key] ?? []),
+    ...(phaseTToyota2017MinivanGradeSpecs[key] ?? []),
+    ...(phaseUToyotaEsquire2019SafetySpecs[key] ?? []),
+    ...(phaseSHondaVezel2025GradeSpecs[key] ?? []),
+    ...(phaseSNissanKicksAutech2024Specs[key] ?? []),
+    ...(phaseSSubaruXv2017Specs[key] ?? []),
+    ...(phaseSSubaruXvForesterGradeSpecs[key] ?? []),
+    ...(phaseSSubaruForester2020HybridSpecs[key] ?? []),
+    ...(phaseSMazdaCx52021FaceliftSpecs[key] ?? []),
+    ...(phaseUSubaruXvGpGradeSpecs[key] ?? []),
+    ...(phaseVNissanKicksP15LaunchSpecs[key] ?? []),
+    ...(phaseVSubaruXvGp2015Specs[key] ?? []),
+    ...(phaseVSubaruOutbackBtSpecialSpecs[key] ?? []),
+    ...(phaseWSubaruXvForesterGradeSpecs[key] ?? []),
+    ...(phaseXSubaruXv20192020Specs[key] ?? []),
+    ...(phaseYSubaruXvForesterSpecialSpecs[key] ?? []),
+    ...(phaseZSubaruForesterSl2025Specs[key] ?? []),
+    ...(phaseAASubaruCrosstrekGu2024Specs[key] ?? []),
+    ...(phaseABSubaruOutbackBt2022To2024Specs[key] ?? []),
+    ...(phaseAAHondaNbox2026FaceliftSpecs[key] ?? []),
+    ...(phaseABSubaruForesterSk2021Specs[key] ?? []),
+    ...(phaseABToyota2019NoahVoxySafetySpecs[key] ?? []),
+    ...(phaseACToyota2018LuxuryMinivanIcsSpecs[key] ?? []),
+    ...(phaseADToyota2018HybridIcsSpecs[key] ?? []),
+    ...(phaseAEToyota2018V6IcsSpecs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),

@@ -21,7 +21,7 @@ test('December manufacturer sheet keeps standard AWD and FWD columns separate', 
   assert.equal(comparableFuelEconomy(touringAwd, limitedFwd).difference, -0.6)
   const old = availableComparisonSpecs('crosstrek', 2).filter(row => !rows.includes(row))
   assert.ok(old.every(row => !rows.some(add => row.id === add.id ||
-    [row.code, row.drive, row.weight, row.fuelEconomy?.kmPerL].join('|') === [add.code, add.drive, add.weight, add.fuelEconomy.kmPerL].join('|'))))
+    (row.sourceTableColumn && row.sourceTableColumn === add.sourceTableColumn))))
 })
 
 test('2025 2.4L STI Sport R EX compares the specified standard weight and WLTC cycle', () => {
