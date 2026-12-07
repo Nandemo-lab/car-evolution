@@ -273,6 +273,12 @@ import { phaseABToyota2019NoahVoxySafetySpecs } from './phase-ab-toyota-2019-noa
 import { phaseACToyota2018LuxuryMinivanIcsSpecs } from './phase-ac-toyota-2018-luxury-minivan-ics-specs.js'
 import { phaseADToyota2018HybridIcsSpecs } from './phase-ad-toyota-2018-hybrid-ics-specs.js'
 import { phaseAEToyota2018V6IcsSpecs } from './phase-ae-toyota-2018-v6-ics-specs.js'
+import { phaseRMazdaCx52023XdUpperTrimsSpecs, phaseRMazdaCx52023PracticalTrimsSpecs } from './phase-r-mazda-cx5-2023-xd-upper-trims-specs.js'
+import { phaseRMitsubishiDelicaD5Chamonix2024Specs } from './phase-r-mitsubishi-delica-d5-chamonix-2024-specs.js'
+import { phaseRMitsubishiDelicaD52026SeatGradesSpecs } from './phase-r-mitsubishi-delica-d5-2026-seat-grades-specs.js'
+import { phaseRMazdaCx52021GradeMatrixSpecs } from './phase-r-mazda-cx5-2021-grade-matrix-specs.js'
+import { phaseRMazdaCx52020XdMatrixSpecs } from './phase-r-mazda-cx5-2020-xd-matrix-specs.js'
+import { phaseRNissanElgrand2022GradeMatrixSpecs } from './phase-r-nissan-elgrand-2022-grade-matrix-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -928,6 +934,13 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseACToyota2018LuxuryMinivanIcsSpecs[key] ?? []),
     ...(phaseADToyota2018HybridIcsSpecs[key] ?? []),
     ...(phaseAEToyota2018V6IcsSpecs[key] ?? []),
+    ...(phaseRMazdaCx52023XdUpperTrimsSpecs[key] ?? []),
+    ...(phaseRMazdaCx52023PracticalTrimsSpecs[key] ?? []),
+    ...(phaseRMitsubishiDelicaD5Chamonix2024Specs[key] ?? []),
+    ...(phaseRMitsubishiDelicaD52026SeatGradesSpecs[key] ?? []),
+    ...(phaseRMazdaCx52021GradeMatrixSpecs[key] ?? []),
+    ...(phaseRMazdaCx52020XdMatrixSpecs[key] ?? []),
+    ...(phaseRNissanElgrand2022GradeMatrixSpecs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),

@@ -1,0 +1,53 @@
+// Written gross offer range for the same old car. No inferred market values.
+// Sale proceeds (including a negative payoff shortfall) enter exactly once.
+function yen(value, label) {
+  if ((typeof value !== 'string' && typeof value !== 'number') ||
+      !/^\d+$/.test(String(value).trim())) {
+    throw new RangeError(`${label}を1円単位で入力してください。未確認額は0円にしません。`)
+  }
+  const amount = Number(value)
+  if (!Number.isSafeInteger(amount) || amount > 100000000) {
+    throw new RangeError(`${label}は0〜1億円で入力してください。`)
+  }
+  return amount
+}
+
+export function compareSaleOfferRange(input) {
+  if (input.sameCarTerms !== true && input.sameCarTerms !== 'on') {
+    throw new RangeError('同じ旧車・引渡条件の査定額か確認してください。')
+  }
+  const lowOffer = yen(input.lowOfferYen, '低い方の査定額')
+  const highOffer = yen(input.highOfferYen, '高い方の査定額')
+  const payoff = yen(input.payoffYen, '旧車の一括精算額')
+  const saleFees = yen(input.saleFeesYen, '売却の確定費用')
+  const purchase = yen(input.purchaseYen, '購入日の支払総額')
+  const borrowing = yen(input.borrowingYen, '購入日に実行される借入金')
+  const cash = yen(input.cashYen, '購入前に使える現金')
+  if (lowOffer > highOffer) throw new RangeError('低い方の査定額は高い方を超えられません。')
+  if (purchase === 0 || borrowing > purchase) {
+    throw new RangeError('購入日の支払総額と、それを超えない借入実行額を入力してください。')
+  }
+  if (!['before', 'after'].includes(input.receiptTiming)) {
+    throw new RangeError('旧車の売却精算が購入日前か購入日後かを選んでください。')
+  }
+  const before = input.receiptTiming === 'before'
+  const withoutSaleYen = cash + borrowing - purchase
+  const scenario = offer => {
+    const netSaleYen = offer - payoff - saleFees
+    const purchaseDayBalanceYen = withoutSaleYen + (before ? netSaleYen : 0)
+    const afterSaleBalanceYen = withoutSaleYen + netSaleYen
+    return {
+      offerYen: offer, netSaleYen, purchaseDayBalanceYen, afterSaleBalanceYen,
+      purchaseDayGapYen: Math.max(0, -purchaseDayBalanceYen),
+      reserveYen: Math.max(0, -Math.min(purchaseDayBalanceYen, afterSaleBalanceYen)),
+    }
+  }
+  return {
+    low: scenario(lowOffer), high: scenario(highOffer),
+    receiptTiming: input.receiptTiming,
+    breakEvenOfferYen: purchase - cash - borrowing + payoff + saleFees,
+    // A later, higher offer cannot fund a purchase-day shortage.
+    purchaseDayGapIndependentOfOfferYen: before ? 0 : Math.max(0, -withoutSaleYen),
+    reserveRangeYen: scenario(lowOffer).reserveYen - scenario(highOffer).reserveYen,
+  }
+}

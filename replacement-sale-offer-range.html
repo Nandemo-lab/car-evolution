@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><link rel="icon" href="/favicon.ico"></head>
+<body><main class="sibling-guide sienta-code-guide">
+<nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/trade-in-vs-separate-sale.html">下取りと別売却</a></nav>
+<header class="guide-hero"><h1>売却査定に幅があるときの買い替え資金を比較</h1><p>買取先の査定が減額条件付きなら、高い提示額だけを頭金に入れると購入日に資金が足りなくなる場合があります。同じ車について書面で確認した低い方・高い方の査定額を入れ、旧車の残債と購入日の借入実行額を分けて比較します。</p></header>
+<section class="guide-answer"><h2>この計算で分かること</h2><p>査定の下限と上限で、購入日と売却精算後に必要な追加現金がいくら違うかを示します。入金が購入日より後なら、売却額が高くても購入日の支払には使えません。査定の幅は市場相場から推測せず、同じ車・同じ引渡条件の提示書面で確かめてください。購入日の借入実行額は金融機関が実際に支払日に交付する額を入力します。審査中の希望借入額や売却予定額を含めると、購入日の手元資金を過大に見積もります。</p></section>
+<section><h2>査定書と支払日をそろえて入力</h2><p>査定額は旧車ローン精算前の額です。最低額・最高額が同じなら同額を入力してください。旧車の残債と売却費用は各ケースから一度だけ差し引きます。下取り控除済みの新車見積を購入総額へ入れないでください。該当しない費用だけ0円にし、未確認の欄を0円とみなしません。入力値は保存・送信しません。</p>
+<form id="sale-offer-range-form">
+<label>低い方の査定額（円・残債精算前）<input name="lowOfferYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>高い方の査定額（円・残債精算前）<input name="highOfferYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>旧車ローンの一括精算額（円）<input name="payoffYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>売却の確定費用（円・精算額に含まれないもの）<input name="saleFeesYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>次の車の購入日に払う総額（円・下取り控除前）<input name="purchaseYen" type="number" min="1" max="100000000" step="1" inputmode="numeric" required></label>
+<label>購入日に実行される新しい借入額（円）<input name="borrowingYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>購入前に使える現金（円）<input name="cashYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>旧車の売却精算が使える時期<select name="receiptTiming" required><option value="">選択してください</option><option value="before">購入日の支払い前</option><option value="after">購入日の支払い後</option></select></label>
+<label class="same-terms"><input name="sameCarTerms" type="checkbox" required>両方の査定は同じ旧車と引渡条件の見積りであることを確認した</label>
+<button type="submit">査定額の幅と必要現金を比較</button>
+</form><div id="sale-offer-range-result" role="status" aria-live="polite"></div></section>
+<section><h2>査定額の上下で判断が変わる例</h2><p>仮定：同じ旧車の条件付き査定が90万〜120万円、一括精算85万円、売却費1万円、次車の購入支払総額250万円。購入日に借入200万円を実行し、手元現金40万円なら、旧車の精算後に残る額は下限4万円、上限34万円です。</p><div class="table-scroll"><table><thead><tr><th scope="col">仮の査定条件</th><th scope="col">精算後の旧車手取り</th><th scope="col">購入前に精算済み</th><th scope="col">購入後に精算</th></tr></thead><tbody><tr><th scope="row">下限90万円</th><td>4万円</td><td>購入日に6万円不足</td><td>購入日に10万円不足</td></tr><tr><th scope="row">境界96万円</th><td>10万円</td><td>購入日の不足0円</td><td>購入日に10万円不足</td></tr><tr><th scope="row">上限120万円</th><td>34万円</td><td>購入日に24万円残る</td><td>購入日に10万円不足</td></tr></tbody></table></div><p>売却精算が購入日前なら購入日に下限で6万円不足、上限で24万円残ります。購入日後なら両方とも購入日に10万円不足します。最終的な残高は同じでも、10万円を一時的に用意できるかが違います。査定が96万円なら精算後に必要な現金がちょうど0円になる計算ですが、査定確定や借入審査を保証しません。</p><p>売却の精算不足が出る場合も、マイナスの旧車手取りとして表示します。借入元金を購入費用へ再加算せず、借入の返済と利息はこの計算に含めません。返済や車検を含む月ごとの家計は<a href="/first-year-car-cash-calendar.html">購入後12か月の現金表</a>で確認してください。</p></section>
+<section><h2>契約前の照合順</h2><ol class="steps"><li>買取先ごとの減額条件と有効期限を確認し、下限・上限が同じ車両状態と引渡日を指すかを揃える。</li><li>借入先から旧車の売却日現在の一括精算額を取り、買取先が精算を代行する場合の手数料を別途確認する。</li><li>購入先の支払日と新しい借入の実行日、旧車の売却精算日を契約書で並べる。売却代金が遅れるなら、つなぎ費用と借入可否を別に見積もる。</li></ol><p>書面の金額・日付が異なる場合は、その条件で入力し直してください。査定後の減額や所有権解除、税・保険、家計の生活費、つなぎ借入利息は自動推定しません。</p><p>例えば旧車の一括精算額が130万円で下限査定が90万円、売却費が1万円なら、手取りはマイナス41万円です。購入日後に精算する場合、購入日の現金が足りていても売却日に追加41万円が必要です。二つの日付のうち厳しい方を準備額として表示するので、売却査定90万円を頭金として計上しません。下取りの注文書に旧車残債が組み込まれている場合は、見積内の精算欄を確認し、このページに同じ残債を再入力しないでください。</p></section>
+<section><h2>次の判断と資料</h2><div class="guide-actions"><a href="/trade-in-vs-separate-sale.html">下取りと別売却の契約を比較</a><a href="/sale-loan-balance-purchase-cash.html">売却残債と確定手取りを計算</a><a href="/used-car-estimate-compare.html">次車2台の支払総額を比べる</a></div><ul class="sources"><li><a href="https://www.jpuc.or.jp/useful/article/loan/" rel="noopener noreferrer">日本自動車購入協会：ローン返済中の車の売却と所有権解除</a></li><li><a href="https://www.jpuc.or.jp/useful/article/car-appraisal-guide-1/" rel="noopener noreferrer">日本自動車購入協会：査定を申し込む前に確認すること</a></li><li><a href="https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html" rel="noopener noreferrer">自動車公正取引協議会：中古車の支払総額などの必要表示</a></li></ul><p>査定の実現、借入審査、売却契約の条件は各事業者へ確認してください。</p></section>
+<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">編集方針</a><a href="/contact.html">訂正依頼</a></footer>
+</main><script type="module" src="/src/sale-offer-range-page.js"></script></body></html>
