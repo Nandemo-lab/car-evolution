@@ -21,3 +21,13 @@ test('repair below both deductibles is wholly self-funded, and a blank quote is 
   assert.throws(() => compareInsuranceDeductibles({ premiumAYen: 70000, deductibleAYen: 0,
     premiumBYen: 50000, deductibleBYen: 100000, repairYen: 30000.5 }), RangeError)
 })
+
+test('cash available at repair is tested against deductible, without charging annual premium twice', () => {
+  const quote = { premiumAYen: 70000, deductibleAYen: 50000, premiumBYen: 50000, deductibleBYen: 100000, repairYen: 200000 }
+  const result = compareInsuranceDeductibles({ ...quote, repairCashYen: '60000' })
+  assert.equal(result.aRepairCashGapYen, 0)
+  assert.equal(result.bRepairCashGapYen, 40000)
+  assert.equal(result.firstCoveredRepairDifferenceYen, -30000)
+  assert.equal(compareInsuranceDeductibles({ ...quote, repairCashYen: '' }).repairCashYen, undefined)
+  assert.throws(() => compareInsuranceDeductibles({ ...quote, repairCashYen: '-1' }), RangeError)
+})
