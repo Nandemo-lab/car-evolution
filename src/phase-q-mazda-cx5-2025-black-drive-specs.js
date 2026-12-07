@@ -1,5 +1,5 @@
 // Mazda 2025年12月の同一諸元表を列ごとに照合。Black Selection と
-// Drive Edition は仕様名が異なるため、装備・見積書は同名の列で照合する。
+// Sports Appearance と Drive Edition も独立した装備列で照合する。
 const pdf = 'https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/passenger/cx-5/grade/pdf/cx-5_specification_202510.pdf'
 
 const row = (trim, engine, drive, weight, economy, page) => {
@@ -26,6 +26,8 @@ export const phaseQMazdaCx52025BlackDriveSpecs = {
     row('Black Selection', '20S', '4WD', 1610, 14.0, 2),
     row('Black Selection', 'XD', 'FF', 1650, 17.4, 3),
     row('Black Selection', 'XD', '4WD', 1710, 16.6, 3),
+    row('Sports Appearance', 'XD', 'FF', 1650, 17.4, 3),
+    row('Sports Appearance', 'XD', '4WD', 1710, 16.6, 3),
     row('Drive Edition', 'XD', 'FF', 1650, 17.4, 3),
     row('Drive Edition', 'XD', '4WD', 1710, 16.6, 3),
   ],
