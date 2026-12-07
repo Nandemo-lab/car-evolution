@@ -238,6 +238,19 @@ try {
         return { passed: message.includes('25,848円') && message.includes('総返済額') && cleared,
           message: message.slice(0, 140), cleared }
       })() : null
+      const firstYearCashProbe = !production && path === '/first-year-car-cash-calendar.html' ? await (async () => {
+        const fields = { purchaseYen: '2000000', borrowingYen: '1500000', cashYen: '500000', proceedsYen: '300000', monthlyAvailableYen: '40000', monthlyLoanYen: '30000', monthlyRunningYen: '20000' }
+        for (const [name, value] of Object.entries(fields)) await page.locator(`#first-year-car-cash-form [name="${name}"]`).fill(value)
+        await page.locator('#first-year-car-cash-form [name="proceedsMonth"]').selectOption('3')
+        await page.locator('#first-year-car-cash-form [data-one-off]').nth(2).locator('[data-month]').fill('2')
+        await page.locator('#first-year-car-cash-form [data-one-off]').nth(2).locator('[data-amount]').fill('200000')
+        await page.locator('#first-year-car-cash-form button').click()
+        const message = await page.locator('#first-year-car-cash-result').innerText()
+        const rows = await page.locator('#first-year-car-cash-result tbody tr').count()
+        await page.locator('#first-year-car-cash-form [name="proceedsMonth"]').selectOption('0')
+        const cleared = (await page.locator('#first-year-car-cash-result').innerText()) === ''
+        return { passed: rows === 13 && message.includes('220,000円') && message.includes('2か月目') && cleared, rows, cleared }
+      })() : null
       const checklistProbe = !production && path === '/used-car-condition-checklist.html' ? await (async () => {
         const first = page.locator('.purchase-checklist input[type="checkbox"]').first()
         await first.check()
@@ -549,14 +562,17 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, withheldCompareProbe, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, withheldCompareProbe, analyticsProbe, searchProbe, generationCandidatesProbe, quoteProbe, offerProbe, loanProbe, firstYearCashProbe, checklistProbe, chooseProbe, verifiedFilterProbe, serviceJourneyProbe, parkingSpecProbe, missingSpecProbe, threeCandidateFilterProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
-    for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html']) {
+    const pcWidth = Number(process.env.MOBILE_QA_PC_WIDTH || 1280)
+    if (!Number.isInteger(pcWidth) || pcWidth < 320 || pcWidth > 2000) throw new Error('Invalid PC QA width')
+    const context = await browser.newContext({ viewport: { width: pcWidth, height: 900 }, deviceScaleFactor: 1 })
+    const pcPages = process.env.MOBILE_QA_PC_PATHS?.split(',') || ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html']
+    for (const path of pcPages) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
@@ -584,8 +600,8 @@ try {
         })))).filter(Boolean),
       }))
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
-      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-1280.png` })
-      results.push({ path, width: 1280, status: response?.status(), ...layout, errors })
+      await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${pcWidth}.png` })
+      results.push({ path, width: pcWidth, status: response?.status(), ...layout, errors })
       await page.close()
     }
     await context.close()
@@ -593,7 +609,7 @@ try {
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
 console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.withheldCompareProbe?.passed === false || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.loanProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
+if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.withheldCompareProbe?.passed === false || result.searchProbe?.passed === false || result.generationCandidatesProbe?.passed === false || result.quoteProbe?.passed === false || result.loanProbe?.passed === false || result.firstYearCashProbe?.passed === false || result.checklistProbe?.passed === false || result.chooseProbe?.passed === false || result.verifiedFilterProbe?.passed === false || result.serviceJourneyProbe?.passed === false || result.parkingSpecProbe?.passed === false || result.missingSpecProbe?.passed === false || result.threeCandidateFilterProbe?.passed === false ||
   result.analyticsProbe?.passed === false || (production && (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
     : result.affiliate.visible)))) process.exitCode = 1

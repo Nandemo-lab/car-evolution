@@ -46,6 +46,12 @@ jobs:
         env:
           MOBILE_QA_PATHS: /legacy-2001-tsr-na-vs-gt-turbo-at-used-budget.html,/legacy-2001-brighton-vs-250s-fuel-type-used-budget.html
         run: node scripts/mobile-visual-gate.mjs
+      - name: Check first-year car cash flow at 375, 390, 430 and 1440px
+        env:
+          MOBILE_QA_PATHS: /first-year-car-cash-calendar.html
+          MOBILE_QA_PC_PATHS: /first-year-car-cash-calendar.html
+          MOBILE_QA_PC_WIDTH: '1440'
+        run: node scripts/mobile-visual-gate.mjs
       - uses: actions/upload-artifact@v5
         if: always()
         with:
