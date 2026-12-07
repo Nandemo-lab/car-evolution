@@ -10,7 +10,7 @@ const sitemap = await readFile(releaseDir + '/sitemap.xml', 'utf8')
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, href]) => new URL(href).pathname)
 const omitted = new Set(manifest.deferredWithoutRedirect)
 const publicGuard = await readFile(releaseDir + '/phase-n-visibility.js', 'utf8')
-assert.ok([261, 461].includes(manifest.liveUrlCount), 'unexpected production baseline')
+assert.ok([261, 461, 661].includes(manifest.liveUrlCount), 'unexpected staged baseline')
 if (manifest.releaseType === 'stage1-repair') {
   assert.equal(manifest.liveUrlCount, 261)
   assert.equal(manifest.addedUrlCount, 0)
