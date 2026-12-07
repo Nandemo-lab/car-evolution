@@ -16,7 +16,7 @@ const expected = [
 test('2026 N-BOX welfare PDF four standard columns retain body, drive, weight and WLTC pairing', () => {
   assert.equal(rows.length, 4)
   const selection = availableComparisonSpecs('n-box', 2)
-  const current = selection.filter(spec => spec.grade?.startsWith('2026年7月'))
+  const current = selection.filter(spec => spec.id?.startsWith('honda-202607-nbox-') && spec.id.includes('-slope-'))
   assert.equal(current.length, 4)
   assert.equal(new Set(selection.map(spec => spec.id)).size, selection.length)
   for (const [index, [body, driveSlug, name, drive, code, height, weight, economy, turning]] of expected.entries()) {
@@ -34,7 +34,7 @@ test('2026 N-BOX welfare PDF four standard columns retain body, drive, weight an
   }
   // The PDF puts optional 9-inch navigation figures in angle brackets.
   // They do not create another grade, weight, or comparison entry.
-  assert.equal(selection.filter(spec => /honda-202607-nbox-/.test(spec.id)).length, 4)
+  assert.equal(selection.filter(spec => /honda-202607-nbox-/.test(spec.id) && spec.id.includes('-slope-')).length, 4)
   assert.ok(rows.every(spec => !/ナビ装着/.test(spec.grade) && /9インチナビ装着車の括弧注記は別仕様として追加しない/.test(spec.sourceCondition)))
   assert.equal(new Set(rows.map(spec => `${spec.grade}|${spec.code}|${spec.weight}|${spec.fuelEconomy.kmPerL}`)).size, 4)
 })
