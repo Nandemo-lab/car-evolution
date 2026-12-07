@@ -21,7 +21,7 @@ if (form && result) {
           ? ` 購入支払総額を手取りで払った後に${yen(numbers.surplusAfterPurchaseYen)}円残る計算です。`
           : ` 購入支払総額から手取りを一度だけ控除し、不足精算額を加味した最終負担は${yen(numbers.purchaseAfterSaleYen)}円です。`
       const timing = numbers.purchaseDayPaymentYen === undefined ? ''
-        : ` 売却代金の入金が購入後なら、購入日には先に${yen(numbers.purchaseDayPaymentYen)}円の支払いが必要です。${numbers.purchaseDayShortfallYen === undefined ? '手元資金は未入力のため購入日の不足額は計算していません。' : `入力した手元資金との差は${yen(numbers.purchaseDayShortfallYen)}円です。`}`
+        : ` 売却代金の入金が購入後なら、購入日に借入${yen(numbers.purchaseDayBorrowingYen ?? 0)}円が実行された後の支払は${yen(numbers.purchaseDayPaymentYen)}円です。${numbers.purchaseDayShortfallYen === undefined ? '手元資金は未入力のため購入日の不足額は計算していません。' : `入力した手元資金との差は${yen(numbers.purchaseDayShortfallYen)}円です。`}借入元金は最終負担から差し引かず、利息・手数料もこの計算に含みません。`
       result.textContent = `${sale}${purchase}${timing} 売却額の入金日、ローン完済と所有権解除の手続き、買取条件を契約先に確認してください。`
     } catch (error) {
       result.textContent = error instanceof RangeError ? error.message : '入力額を確認してください。'

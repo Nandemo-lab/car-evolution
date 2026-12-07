@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot } from '../src/auto-loan-scenarios.js'
+import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot, assessLoanPaymentCap } from '../src/auto-loan-scenarios.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
 import { readFileSync } from 'node:fs'
 
@@ -16,6 +16,14 @@ test('same actual borrowed principal yields 3/5/10 year monthly payment and tota
   assert.deepEqual(terms.map(item => item.months), [36, 60, 120])
   assert.ok(terms[0].regularPayment > terms[1].regularPayment)
   assert.ok(terms[2].interest > terms[1].interest && terms[1].interest > terms[0].interest)
+})
+
+test('monthly household ceiling checks the largest installment, including the final yen adjustment', () => {
+  const schedule = { regularPayment: 40000, finalPayment: 40003 }
+  assert.deepEqual(assessLoanPaymentCap(schedule, '40001'), { capYen: 40001, requiredMonthlyYen: 40003, shortfallYen: 2 })
+  assert.equal(assessLoanPaymentCap(schedule, '40003').shortfallYen, 0)
+  assert.equal(assessLoanPaymentCap(schedule, ''), null)
+  for (const raw of ['-1', '10.5', '100000001']) assert.throws(() => assessLoanPaymentCap(schedule, raw), RangeError)
 })
 
 test('unknown or excessive down payment does not silently become a zero loan', () => {

@@ -14,7 +14,8 @@ if (form && result) {
       const reason = terms.endsBy === 'distance' ? '予定走行距離の平均ペースでは距離上限が先です。'
         : terms.endsBy === 'time' ? '予定走行距離の平均ペースでは暦上の期間が先です。'
           : 'この平均ペースでは暦と距離の上限が同時です。'
-      result.textContent = `保証始期から${near(terms.expiresMonths)}で期限に達する試算です。${reason}予定保有期間のうち保証期間外は${near(terms.uncoveredMonths)}です。走行距離は毎月均等と仮定しており、実際の走行、保証開始日、対象部品、免責、必要な整備・事前承認は保証書で確認してください。故障や修理費は予測していません。`
+      const trip = terms.tripAdvancesByMonths === undefined ? '' : `入力した長距離走行を加えない場合の期限は${near(terms.ordinaryExpiresMonths)}。長距離走行を加えた場合、期限が${near(terms.tripAdvancesByMonths)}早まります。走行距離上限にその月の途中で達する場合は予定月の時点として表示します。`
+      result.textContent = `保証始期から${near(terms.expiresMonths)}で期限に達する試算です。${reason}予定保有期間のうち保証期間外は${near(terms.uncoveredMonths)}です。${trip}通常の走行距離は毎月均等と仮定しており、実際の走行、保証開始日、対象部品、免責、必要な整備・事前承認は保証書で確認してください。故障や修理費は予測していません。`
     } catch (error) {
       result.textContent = error instanceof RangeError ? error.message : '入力条件を確認してください。'
     }
