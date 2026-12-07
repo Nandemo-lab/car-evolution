@@ -12,7 +12,7 @@ const generations = [
     facelift: { fromYear: '2025', toYear: '2026', note: '国内はHEVを先行発売し、PHEVは2026年に追加。動力方式を年式だけで決めません。', points: ['2025年12月：HEVを発売', '2026年：PHEVを追加', 'Z・Adventure・GR SPORTで外観と寸法条件が異なる'] },
   },
   // Published generation indexes 0/1 above remain fixed for shared URLs and saved candidates.
-  { numeral: 'I', era: '初代', generationLabel: '初代', title: '10系', code: 'SXA10G / SXA11G', startYear: '1994', yearRange: '1994–2000', period: '1994年5月〜2000年5月',
+  { numeral: 'I', era: '初代', generationLabel: '初代', title: '10系', code: 'SXA10G / SXA11G / SXA15G / SXA11W / SXA10W / SXA10C', startYear: '1994', yearRange: '1994–2000', period: '1994年5月〜2000年5月',
     facelift: { fromYear: '1994', toYear: '1995', note: '発売時は3ドア・4人。後の5ドアを同じ1994年発売仕様として扱いません。掲載画像はありません。', points: ['1994年：3ドアのRAV4 L／Jを発売', '1995年：5ドアを追加', 'MTとATで10・15モード燃費が異なる'] } },
   { numeral: 'II', era: '2代目', generationLabel: '2代目', title: '20系', code: 'ZCA25W / ZCA26W / ACA20W / ACA21W', startYear: '2000', yearRange: '2000–2005', period: '2000年5月〜2005年11月',
     facelift: { fromYear: '2000', toYear: '2004', note: '3／5ドア、FF／4WD、ワイドスポーツで外寸が変わります。掲載画像はありません。', points: ['2000年：2代目へフルモデルチェンジ', '3ドアは4人、5ドアは5人', '1.8L FFと2.0L 4WDを区別'] } },

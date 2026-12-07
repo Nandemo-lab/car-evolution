@@ -185,6 +185,7 @@ import { phase48ToyotaVellfireHybridSpecs } from './phase48-toyota-vellfire-hybr
 import { phase49Toyota2020MinivanHybridSpecs } from './phase49-toyota-2020-minivan-hybrid-specs.js'
 import { phase50ToyotaAlphard2018HybridSpecs } from './phase50-toyota-alphard-2018-hybrid-specs.js'
 import { phase51ToyotaHarrierHybridSpecs } from './phase51-toyota-harrier-hybrid-specs.js'
+import { phasePToyotaRav41997To1998Specs } from './phase-p-toyota-rav4-1997-1998-specs.js'
 import { phase52ToyotaHarrier2017Specs } from './phase52-toyota-harrier-2017-specs.js'
 import { phase53ToyotaPrius20182020Specs } from './phase53-toyota-prius-2018-2020-specs.js'
 import { phase54Toyota2011MinivanHybridSpecs } from './phase54-toyota-2011-minivan-hybrid-specs.js'
@@ -798,6 +799,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase49Toyota2020MinivanHybridSpecs[key] ?? []),
     ...(phase50ToyotaAlphard2018HybridSpecs[key] ?? []),
     ...(phase51ToyotaHarrierHybridSpecs[key] ?? []),
+    ...(phasePToyotaRav41997To1998Specs[key] ?? []),
     ...(phase52ToyotaHarrier2017Specs[key] ?? []),
     ...(phase53ToyotaPrius20182020Specs[key] ?? []),
     ...(phase54Toyota2011MinivanHybridSpecs[key] ?? []),
