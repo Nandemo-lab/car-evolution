@@ -141,8 +141,18 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   if (missingLive.length) throw new Error(`candidate does not preserve ${missingLive.length} live URLs: ${missingLive.slice(0, 5).join(', ')}`)
   const selectedRows = selection.selected
   const repair = selection.releaseType === 'stage1-repair'
+  const productionRepair = selection.releaseType === 'production-repair'
   if (repair) {
     if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
+  } else if (productionRepair) {
+    if (livePaths.length !== 461 || selectedRows.length || selection.targetCount !== 0) throw new Error('production repair must retain exactly 461 published URLs')
+    const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
+    const wave2Paths = fixed.selected.map(row => row.path)
+    if (fixed.baselineUrlCount !== 261 || fixed.targetCount !== 200 ||
+        fixed.sourceCandidateSha !== '8aec0800be174c069050e08f37b9ab34279119e4' ||
+        new Set(wave2Paths).size !== 200 || wave2Paths.some(path => !live.has(path))) {
+      throw new Error('live 461 URL sitemap differs from the fixed second wave')
+    }
   } else if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
   const selectedPaths = selectedRows.map(row => row.path)
   if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
@@ -196,14 +206,14 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   }
   if (errors.length) throw new Error(errors.join('\n'))
   const stagedPaths = candidatePaths.filter(path => included.has(path))
-  const sitemap = repair ? liveXml : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
+  const sitemap = repair || productionRepair ? liveXml : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${stagedPaths.map(path => `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`).join('\n')}\n</urlset>\n`
   const baseRedirects = await readFile(join(dist, '_redirects'), 'utf8').catch(() => '')
   await writeFile(join(output, 'sitemap.xml'), sitemap)
   const unsafeRules = baseRedirects.split('\n').filter(line => deferred.has(line.trim().split(/\s+/)[0]))
   if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
   await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
   const report = {
-    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
+    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : productionRepair ? 'production-repair' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
     publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
     selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,
@@ -227,7 +237,7 @@ async function cli() {
     await writeFile(output, JSON.stringify({ version: 1, sourceCandidateSha, policy: 'source-backed purchase and comparison pages; fixed before OWNER approval', targetCount, selected }, null, 2) + '\n')
     console.log(JSON.stringify({ targetCount, selected: selected.length, first: selected.slice(0, 5).map(row => row.path) }))
   } else {
-    const selection = command === 'repair' ? { releaseType: 'stage1-repair', targetCount: 0, selected: [] } : JSON.parse(await readFile(fifth, 'utf8'))
+    const selection = command === 'repair' ? { releaseType: 'production-repair', targetCount: 0, selected: [] } : JSON.parse(await readFile(fifth, 'utf8'))
     const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: command === 'repair' ? fifth : sixth })
     console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects, removedDeferredLinks: report.removedDeferredLinks }))
   }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import test from 'node:test'
 import { auditAndPackageStage, scoreReleasePage, selectReleasePages } from '../scripts/staged-release-candidate.mjs'
@@ -136,6 +136,35 @@ test('repair mode preserves the exact 261-URL sitemap and excludes unpublished g
   assert.equal(report.deferredUrlCount, 1)
   assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
   assert.doesNotMatch(await readFile(join(output, 'index.html'), 'utf8'), /<img|Future guide|future\.html/)
+})
+
+test('production repair requires all 461 live URLs including the fixed second wave', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-production-repair-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-production-repair-output-'))
+  const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
+  const live = ['/', ...Array.from({ length: 260 }, (_, i) => `/published-${i}.html`), ...fixed.selected.map(row => row.path)]
+  const deferred = '/future.html'
+  assert.equal(new Set(live).size, 461)
+  const selection = { releaseType: 'production-repair', targetCount: 0, selected: [] }
+  await assert.rejects(auditAndPackageStage({ dist: root, output, liveXml: sitemap(live.slice(1)),
+    candidateXml: sitemap(live), selection, candidateSha: 'c'.repeat(40) }), /exactly 461/)
+  const wrong = [...live.slice(0, -1), '/other-published.html']
+  await assert.rejects(auditAndPackageStage({ dist: root, output, liveXml: sitemap(wrong),
+    candidateXml: sitemap(wrong), selection, candidateSha: 'c'.repeat(40) }), /differs from the fixed second wave/)
+  for (const path of [...live, deferred]) {
+    const file = join(root, path === '/' ? 'index.html' : path.slice(1))
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(file, page(path))
+  }
+  await writeFile(join(root, '404.html'), page('/404.html'))
+  const liveXml = sitemap(live)
+  const report = await auditAndPackageStage({ dist: root, output, liveXml,
+    candidateXml: sitemap([...live, deferred]), selection, candidateSha: 'c'.repeat(40) })
+  assert.equal(report.releaseType, 'production-repair')
+  assert.equal(report.stagedUrlCount, 461)
+  assert.equal(report.addedUrlCount, 0)
+  assert.equal(report.deferredUrlCount, 1)
+  assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
 })
 
 test('staged package fails closed when a non-anchor href exposes a deferred URL', async () => {
