@@ -1,0 +1,222 @@
+name: Stage CarVista second wave 261 to 461 (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main workflow commit SHA
+        required: true
+        type: string
+      expected_repaired_worker_version:
+        description: Active 261 URL Worker version after the separately approved mobile repair
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout protected workflow
+        uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - name: Confirm exact main workflow and repaired Worker input
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_WORKER: ${{ inputs.expected_repaired_worker_version }}
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/main'
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          test "$(git -C review rev-parse HEAD)" = "$EXPECTED_SHA"
+          [[ "$EXPECTED_WORKER" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]
+          test "$EXPECTED_WORKER" != '69214fa6-fb9a-4ff2-ac3b-cd56a64e5ea5'
+      - name: Checkout fixed 991 URL source without deploying
+        uses: actions/checkout@v4
+        with:
+          ref: 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4
+          path: candidate
+          persist-credentials: false
+      - name: Checkout reviewed second-wave list and browser gate
+        uses: actions/checkout@v4
+        with:
+          ref: 5982bd012c2f4510820edc818d59726ef259ea0f
+          path: selection
+          persist-credentials: false
+      - name: Require successful isolated 461 URL review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = '7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4'
+          test "$(git -C selection rev-parse HEAD)" = '5982bd012c2f4510820edc818d59726ef259ea0f'
+          node --input-type=module <<'NODE'
+          const r = await fetch('https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/47261227530', {
+            headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
+            signal: AbortSignal.timeout(15000) })
+          const run = await r.json()
+          if (!r.ok || run.head_sha !== '5982bd012c2f4510820edc818d59726ef259ea0f' ||
+              run.conclusion !== 'success' || run.event !== 'pull_request')
+            throw new Error('Fixed second-wave isolated CI has not passed')
+          console.log(`Isolated review: ${run.html_url} ${run.conclusion}`)
+          NODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and audit fixed source, images, TOP and ads
+        working-directory: candidate
+        run: |
+          npm ci
+          npm run build:cloudflare
+          npm test
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+      - name: Require repaired 261 URL baseline and exact 200-page candidate
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
+          test "$(grep -c '<loc>' /tmp/carvista-wave2-live.xml)" -eq 261
+          cp selection/scripts/phase-n-wave2-select.mjs candidate/scripts/
+          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4 200
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const fixed = JSON.parse(readFileSync('selection/docs/operations/phase-n-wave2-urls.json'))
+          const computed = JSON.parse(readFileSync('/tmp/carvista-wave2-reselected.json'))
+          if (fixed.sourceCandidateSha !== '7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4' ||
+              fixed.baselineUrlCount !== 261 || fixed.targetCount !== 200 || fixed.deferredCount !== 530 ||
+              JSON.stringify(fixed.selected.map(x => x.path)) !== JSON.stringify(computed.selected.map(x => x.path)))
+            throw new Error('Candidate list or production 261 URL baseline moved')
+          NODE
+          cd candidate
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist release-staged ../selection/docs/operations/phase-n-wave2-urls.json 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4
+          node scripts/release-diff.mjs /tmp/carvista-wave2-live.xml release-staged/sitemap.xml ../release-evidence
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('release-staged/phase-n-release-manifest.json'))
+          const d = JSON.parse(readFileSync('../release-evidence/release-diff.json'))
+          if (m.liveUrlCount !== 261 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 461 ||
+              m.deferredUrlCount !== 530 || m.deferredRedirects !== 0 || m.publicationPerformed ||
+              m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED' ||
+              d.previousUrlCount !== 261 || d.newUrlCount !== 200 || d.candidateUrlCount !== 461 || d.removed.length)
+            throw new Error('Unsafe second-wave package or sitemap difference')
+          NODE
+          cp release-staged/phase-n-release-manifest.json /tmp/carvista-wave2-manifest.json
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-wave2-live.xml dist/sitemap.xml dist release-baseline 7ee2bc19dbf8c61513fa47e5792885d7b31e8bf4
+          cmp /tmp/carvista-wave2-live.xml release-baseline/sitemap.xml
+          rm release-baseline/phase-n-release-manifest.json
+      - name: Install Chromium for package and live browser gates
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          cp selection/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          cp review/scripts/phase-n-stage1-repair-mobile.mjs candidate/scripts/
+      - name: Browser-test packaged 461 and confirm live 261 repair
+        run: |
+          python3 -m http.server 4178 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-wave2-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4178/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4178 261 200 530
+          node candidate/scripts/phase-n-stage1-repair-mobile.mjs https://carvista.jp
+      - name: Capture and require the separately repaired 261 URL Worker
+        id: baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_WORKER: ${{ inputs.expected_repaired_worker_version }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const data = await r.json()
+          const versions = data.result?.deployments?.[0]?.versions
+          if (!r.ok || !data.success || versions?.length !== 1 || versions[0].percentage !== 100 ||
+              versions[0].version_id !== process.env.EXPECTED_WORKER)
+            throw new Error('Repaired 261 URL Worker moved or was never approved')
+          appendFileSync(process.env.GITHUB_OUTPUT, `version=${versions[0].version_id}\n`)
+          console.log(`Captured rollback Worker: ${versions[0].version_id}`)
+          NODE
+      - name: Exclude local audit manifests from published assets
+        working-directory: candidate
+        run: |
+          rm release-staged/phase-n-release-manifest.json
+          test ! -e release-staged/phase-n-release-manifest.json
+      - name: Deploy fixed 461 URL package to the existing Worker
+        id: deploy
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc
+      - name: Verify 461 live HTTP, sitemap, canonical, 364 images and fonts
+        working-directory: candidate
+        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+      - name: Verify live hydrated pages, mobile widths and all 530 withheld URLs
+        run: |
+          cp /tmp/carvista-wave2-manifest.json candidate/release-staged/phase-n-release-manifest.json
+          for i in 1 2 3 4; do
+            if node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp 261 200 530; then break; fi
+            if test "$i" -eq 4; then exit 1; fi
+            sleep 3
+          done
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const paths = JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json')).deferredWithoutRedirect
+          if (paths.length !== 530) throw new Error('Deferred count changed')
+          const failures = []
+          for (let i = 0; i < paths.length; i += 10) {
+            await Promise.all(paths.slice(i, i + 10).map(async path => {
+              try {
+                const r = await fetch('https://carvista.jp' + path, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+                if (r.status !== 404) failures.push(`${path}: ${r.status}`)
+              } catch (error) { failures.push(`${path}: ${error.message}`) }
+            }))
+          }
+          if (failures.length) throw new Error(`Deferred URL status: ${failures.slice(0, 20).join(', ')}`)
+          console.log(`Confirmed 530 unpublished URLs return 404 without redirects`)
+          NODE
+      - name: Restore captured repaired 261 URL Worker on any deployment failure
+        id: rollback
+        if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.169.0 rollback '${{ steps.baseline.outputs.version }}' --name carvista-static --message 'Restore captured repaired 261 URL Worker after second-wave failure'
+      - name: Verify restored 261 URLs, approved assets and active Worker
+        if: ${{ always() && steps.rollback.outcome == 'success' }}
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-restored.xml
+          cmp /tmp/carvista-wave2-live.xml /tmp/carvista-wave2-restored.xml
+          node --input-type=module <<'NODE'
+          const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+            headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+          const data = await r.json()
+          const versions = data.result?.deployments?.[0]?.versions
+          if (!r.ok || !data.success || versions?.length !== 1 || versions[0].percentage !== 100 ||
+              versions[0].version_id !== '${{ steps.baseline.outputs.version }}')
+            throw new Error('Restored Worker differs from captured 261 URL baseline')
+          console.log(`Restored captured Worker: ${versions[0].version_id}`)
+          NODE
+      - name: Preserve sitemap difference and postrelease indexing queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-wave2-evidence
+          path: release-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
