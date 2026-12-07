@@ -974,6 +974,12 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/noah/gen4-2022.webp',
     models: [{ name: 'ノア歴代モデル', url: '/cars/noah.html' }, { name: 'ヴォクシー歴代モデル', url: '/cars/voxy.html' }],
   },
+  'used-car-mileage-meter-replacement-check.html': {
+    name: '中古車の走行距離とメーター交換記録の確認',
+    title: `中古車の走行距離が合わないとき｜メーター交換・記録を確認 | ${SITE_NAME}`,
+    description: '中古車の表示走行距離と車検証・整備記録が合わない場合の確認順。メーター交換、走行距離不明、改ざんを区別し、契約前に販売書面へ残す項目を整理します。',
+    image: '', models: [{ name: '中古車の現車確認', url: '/used-car-condition-checklist.html' }],
+  },
   'used-car-recall-status-before-purchase.html': {
     name: '中古車のリコール等実施状況を購入前に確認',
     title: `中古車のリコール未実施を購入前に確認｜車台番号の照合手順 | ${SITE_NAME}`,
