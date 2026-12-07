@@ -19,7 +19,7 @@ const cars = [
 
 const carCard = (car, index) => `<article class="lc-car" id="${car.id}"><img src="${car.image}" alt="${car.alt}" ${index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" /><div class="lc-car-copy"><small>${car.label}</small><h3>${car.name}</h3><p>${car.text}</p></div></article>`
 
-document.querySelector('#tanto-comparison-page').innerHTML = `
+if (!document.querySelector('#tanto-comparison-page').dataset.prerendered) document.querySelector('#tanto-comparison-page').innerHTML = `
   <header class="comparison-hero"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">DAIHATSU OFFICIAL FACT CHECK · 3RD VS 4TH</p><h1>タント LA600SとLA650Sの違い<br />3代目・4代目の見分け方</h1><p class="comparison-intro">LA600Sは3代目、LA650Sは4代目の2WD代表型式です。2019年7月のフルモデルチェンジを境にした別世代で、前期・後期の違いではありません。</p><div class="comparison-actions"><button class="share-button" type="button">共有する</button><button class="copy-button" type="button">URLをコピー</button></div></header>
   <section class="lc-section" aria-label="画像比較"><p class="comparison-eyebrow">LOOK FIRST</p><h2>まず2台の顔を見る</h2><div class="lc-cars">${cars.map(carCard).join('')}</div></section>
   <section class="lc-section lc-answer" aria-label="一番簡単な見分け方"><p class="comparison-eyebrow">FAST ANSWER</p><strong>ランプとフロント中央の横ラインが最短の見分け方。</strong><span>LA600Sは角張ったランプと大きな下部開口、LA650Sは細長いランプと黒い水平ガーニッシュが特徴です。どちらも標準タントで、カスタム専用顔は比較に混ぜていません。</span></section>
