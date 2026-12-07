@@ -36,6 +36,15 @@ const phaseRSubaruFeatured = [
   ['forester', 'forester-sl-2025-vs-outback-bt-2023-family-garage', 'フォレスターとアウトバックの車庫・荷室', '代表外寸と家族の荷物を実車で確認。'],
 ]
 
+const phaseSToyotaFeatured = [
+  ['noah', 'noah-80-2019-x-eight-vs-si-wxb2-eight-used', 'ノア80系2019年XとW×B II', '8人席、ICSのオプションと車庫幅を現車で判断。'],
+  ['voxy', 'voxy-80-2019-kirameki2-eight-gas-vs-seven-hybrid', 'ヴォクシー煌IIの8人ガソリンと7人HEV', '席数、電池保証、支払総額を分ける。'],
+  ['alphard', 'alphard-30-2018-25x-eight-vs-25s-c-seven', 'アルファード30系2.5XとS C', '8人席、最小回転半径と維持費を比較。'],
+  ['alphard', 'alphard-30-2018-25x-gas-vs-hybrid-x-eight-budget', 'アルファードXのFFとE-Four', '8人席を固定し全高、燃費、電池保証を比べる。'],
+  ['noah', 'noah-80-2019-x-vs-alphard-30-2018-x-eight-parking', 'ノアXとアルファードXの車庫幅', 'ガソリンFF・8人で外寸と総額をそろえる。'],
+  ['alphard', 'noah-80-2019-x-vs-alphard-30-2018-x-eight-parking', 'ノアXとアルファードXの車庫幅', 'ガソリンFF・8人で外寸と総額をそろえる。'],
+]
+
 const phase31Featured = [
   ['cr-v', 'crv-rs-2026-ff-vs-4wd-winter-fuel', '2026年CR-V RSのFFと4WD', '冬の装備、燃料費と本体差を同条件で判断。'],
 ]
@@ -177,6 +186,9 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...phaseSToyotaFeatured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
     ...phaseRSubaruFeatured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
       href: `/${guideSlug}.html`, label, description, image: '',
     })),
