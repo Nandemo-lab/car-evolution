@@ -1,5 +1,13 @@
 // Buyer-input scenarios, deliberately separate from the manufacturer vehicle specifications.
 export const phase21CostDecisionMatrices = {
+  'used-car-three-year-vs-ten-year-resale': {
+    heading: '保有終了時の手取りと残債を分ける判断表',
+    rows: [
+      ['3年で売却', '査定額から確定費用を引いた手取りを一度だけ控除。返済途中なら同日付の一括返済額を別に確認。', '査定書の有効期限、精算明細、一括返済見積り。'],
+      ['10年保有', '3年査定を延長せず10年時点の手取りを別仮定にする。交換済み費用を年額整備へ再計上しない。', '年次別の整備記録、交換見積り、売却時の査定書。'],
+      ['優劣が逆転する場合', '手取り、残債、年額費用を一項目ずつ変え、どの仮定で順位が変わるか記録する。', '同じ対象日・走行距離で揃えた二候補の書面。'],
+    ],
+  },
   'repair-before-selling-car-as-is-replacement-cost': {
     heading: '旧車の手取りから購入資金を比べる',
     rows: [

@@ -1,7 +1,7 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
-import { canonicalLinks, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
+import { canonicalLinks, comparisonSpecLinkFailure, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
 import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
@@ -103,8 +103,9 @@ for (const [pathname, html] of htmlByPath) {
   for (const link of links) {
     const href = link.href
     if (publishedKeys) {
-      const issue = toolSpecLinkFailure(href, publishedKeys)
-      if (issue) failures.push({ ...issue, page: pathname })
+      for (const issue of [toolSpecLinkFailure(href, publishedKeys), comparisonSpecLinkFailure(href, publishedKeys)]) {
+        if (issue) failures.push({ ...issue, page: pathname })
+      }
     }
     if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) continue
     if (href.startsWith('#')) {
