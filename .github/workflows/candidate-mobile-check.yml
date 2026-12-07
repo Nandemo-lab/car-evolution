@@ -54,6 +54,8 @@ jobs:
           MOBILE_QA_PC_PATHS: /first-year-car-cash-calendar.html
           MOBILE_QA_PC_WIDTH: '1440'
         run: node scripts/mobile-visual-gate.mjs
+      - name: Check insurance deductible comparison at 375, 390, 430 and 1440px
+        run: node scripts/audit-insurance-deductible-browser.mjs
       - uses: actions/upload-artifact@v5
         if: always()
         with:
