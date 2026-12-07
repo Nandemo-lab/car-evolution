@@ -52,3 +52,21 @@ export function firstYearCarCash(input) {
     yearEndYen: balance,
   }
 }
+
+// Keep every quote and expense identical; change only the month in which
+// the confirmed net proceeds are available. This isolates the liquidity
+// effect from the final cost and avoids adding sale proceeds twice.
+export function compareSaleReceiptMonths(input, alternativeMonth) {
+  const original = firstYearCarCash(input)
+  const selectedMonth = month(alternativeMonth, '比較する売却手取りの入金', true)
+  const alternative = firstYearCarCash({ ...input, proceedsMonth: String(selectedMonth) })
+  return {
+    original,
+    alternative,
+    reserveDifferenceYen: alternative.additionalReserveYen - original.additionalReserveYen,
+    purchaseDayGapDifferenceYen: alternative.purchaseDayGapYen - original.purchaseDayGapYen,
+    // Proceeds arriving after month 12 are deliberately not supported; the
+    // same amount must appear exactly once in both twelve-month timelines.
+    yearEndDifferenceYen: alternative.yearEndYen - original.yearEndYen,
+  }
+}
