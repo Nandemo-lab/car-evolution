@@ -60,6 +60,9 @@ const purchaseTools = new Set([
   '/trade-in-vs-separate-sale.html',
   '/used-car-condition-checklist.html',
   '/used-car-estimate-compare.html',
+  '/first-year-car-cash-calendar.html',
+  '/car-insurance-deductible-compare.html',
+  '/sale-loan-balance-purchase-cash.html',
 ])
 
 // Measure the editorial step before a purchase or sale decision. The URL's
