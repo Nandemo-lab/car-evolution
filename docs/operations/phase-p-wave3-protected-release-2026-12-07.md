@@ -1,0 +1,46 @@
+# CarVista third-wave protected release handoff
+
+This is the **461 → 661 URL** release only. The second wave's protected job
+[`47817098025`](https://github.com/Nandemo-lab/car-evolution/actions/runs/47817098025)
+completed successfully. The third wave requires its own OWNER approval. Its
+workflow and this handoff remain on a draft PR pending independent review;
+neither merging the PR nor dispatching a production job is authorized here.
+
+## Frozen inputs
+
+- Publication source: `37ba1da18c3207631598c660cc6dddba5d49ed9f` (995 full candidate URLs).
+- Second-wave source: `8aec0800be174c069050e08f37b9ab34279119e4`, fixed 200 URLs.
+- Third-wave fixed manifest and selector: `039a5739862a3b894d5c630d961fbe705caf1f5a`,
+  `docs/operations/phase-o-wave3-urls.json`. The source SHA and selection SHA
+  serve different purposes; later development work must not silently replace either.
+- Isolated browser and content review: successful [run 47817499006](https://github.com/Nandemo-lab/car-evolution/actions/runs/47817499006),
+  head `e5ddd0257be2564b9c709a4def2f65014da4a70f`.
+- Exact scope: 461 live URL paths preserved, 200 selected paths added, 661 total;
+  334 deferred paths remain 404 with no redirects. No new ad slot, image, design,
+  Cloudflare plan, route, or DNS changes are part of this release.
+- The completed 461-URL release's active Worker version is pinned to
+  `424b34ef-ce77-452e-8ffa-47829793377d`. The workflow rejects any input
+  override or currently active Worker that differs from this ID before release.
+
+## Protected job and rollback
+
+After independent review and third-wave authorization, merge
+`.github/workflows/phase-p-wave3-deploy.yml` to `main` separately. Dispatch it
+on `main` with the full reviewed **workflow commit SHA** and the pinned 461 URL
+Worker ID shown above. The job checks both inputs again
+inside `carvista-production`; the required OWNER reviewer approves that specific
+job only after its direct run URL is available.
+
+The workflow rebuilds the frozen publication source, reproduces the exact fixed
+manifest from the live 461 sitemap, audits the 661-path package and captures the
+live sitemap, TOP hero and fonts. It captures the active Worker version immediately
+before deployment and rejects a version different from the reviewed input. It
+then deploys to the existing Worker and verifies all 661 live HTTP responses,
+self-canonicals, images, fonts, hydrated links and all 334 withheld 404s.
+
+If deployment or live verification fails, the workflow rolls back to the captured
+461 URL Worker version and verifies the restored 461 sitemap, HTTP responses,
+canonicals, approved image hashes, fonts, TOP assets and active Worker version.
+The upload artifact retains the sitemap difference and new-URL indexing queue.
+Submitting that queue through the normal Search Console procedure is a separate
+post-publication step; a request is not evidence of indexing.
