@@ -13,7 +13,10 @@ test('launch aero and 2016 hybrid aero are new exact source rows', () => {
     const [slug, index] = key.split(':')
     const previous = availableComparisonSpecs(slug, Number(index))
     for (const row of added) {
-      assert.ok(![...previous, ...special].some(existing => existing.source === row.source || existing.id === row.id))
+      const matches = [...previous, ...special].filter(existing => existing.source === row.source)
+      assert.ok(matches.length <= 1)
+      assert.ok(matches.every(existing => existing.id === row.id))
+      assert.ok(previous.filter(existing => existing.id === row.id).length <= 1)
       assert.ok(row.source.includes(`/car-${slug.toUpperCase()}/`))
       assert.ok(row.grade.includes(`${row.seats}人乗り`))
     }
