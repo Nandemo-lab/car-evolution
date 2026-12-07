@@ -142,8 +142,8 @@ export const familyPurchaseFollowup = {
     href: '/third-row-everyday-or-occasional.html', label: '3列目の利用頻度から選ぶ',
   },
   'spacia-mk94-wagonr-smile-parking': {
-    heading: '立体駐車場では全高と人の通路を別に確認',
-    body: 'スペーシアMK94SとワゴンRスマイルの対象グレードの全高を公式諸元と駐車場規約に照らします。入庫できても後席のスライドドアを開ける側に子どもと荷物を持つ人が立てるかは現車で試してください。ルーフ用品やタイヤの変更がある個体は寸法を再確認します。',
+    heading: '高さ制限を通過しても、後席で荷物と子どもを試す',
+    body: '公表全高1,785mmのスペーシアHYBRID Xと1,695mmのスマイルHYBRID Xでは、1,800mm制限で数値上の余裕が15mmと105mmです。これを入庫可能の保証とせず、管理者の重量・パレット幅・アンテナ条件と購入個体の用品を確認。後席へ子どもを乗せる側に立ち、スライドドアと荷物の順を両車で試します。',
     href: '/high-roof-kei-parking-height.html', label: '軽ハイト車の高さ制限を確認',
   },
   'serena-c28-stepwgn-rp6-third-row': {
