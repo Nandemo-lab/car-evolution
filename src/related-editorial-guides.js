@@ -28,6 +28,12 @@ const phase32Featured = [
   ['n-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '軽と小型EVの駐車・総額を確認。'],
 ]
 
+const phaseRSubaruFeatured = [
+  ['crosstrek', 'crosstrek-gu-2024-limited-fwd-vs-premium-shev', 'Limited FWDとS:HEVの購入費', '駆動・荷室・装備を見積書と現車で照合。'],
+  ['legacy', 'legacy-outback-bt-2022-vs-2023-camera-mirror', 'アウトバック2022年と2023年のカメラ', '改良前後の後方視界と本革限定装備を確認。'],
+  ['forester', 'forester-sl-2025-premium-ex-vs-xbreak-ex-tire-cost', 'フォレスターEXのタイヤ・保証費', '19／18インチと整備履歴を購入総額へ反映。'],
+]
+
 const phase31Featured = [
   ['cr-v', 'crv-rs-2026-ff-vs-4wd-winter-fuel', '2026年CR-V RSのFFと4WD', '冬の装備、燃料費と本体差を同条件で判断。'],
 ]
@@ -169,6 +175,9 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...phaseRSubaruFeatured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
     ...phase32Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
       href: `/${guideSlug}.html`, label, description, image: '',
     })),

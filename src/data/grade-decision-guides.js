@@ -11,6 +11,7 @@ import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
 import { phase22BuyerGuides } from './phase22-buyer-guides.js'
+import { phaseRSubaruPurchaseGuides } from './phase-r-subaru-purchase-guides.js'
 import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
 import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
 import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
@@ -117,6 +118,7 @@ export const gradeDecisionGuides = [
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
   ...phase22BuyerGuides,
+  ...phaseRSubaruPurchaseGuides,
   phase58Rav4StyleGuide,
   phase59HarrierEngineGuide,
   phase60NoahSiSeatsGuide,
