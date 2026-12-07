@@ -980,6 +980,12 @@ const EDITORIAL_GUIDES = {
     description: '中古車購入日と毎月の現金、売却手取りの入金月、車検・保険・タイヤなどの支払月から、購入後12か月で必要な追加現金を計算。実際の見積額だけを入力します。',
     image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
   },
+  'car-insurance-deductible-compare.html': {
+    name: '中古車の車両保険料と免責の見積比較',
+    title: `車両保険の免責金額と保険料を比較｜中古車購入後の自己負担 | ${SITE_NAME}`,
+    description: '任意保険2見積りの年間保険料と1回目の免責額を入力し、事故なし・補償対象の修理1回で初年度の手元負担を比較。翌年の等級変化は推定しません。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
   'used-car-condition-checklist.html': {
     name: '中古車の現車確認チェックリスト',
     title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,

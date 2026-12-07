@@ -23,6 +23,7 @@ import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
 import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { chronologicalGenerationEntries } from '../src/generation-order.js'
+import { qualifiesImageFreeCalculator } from '../scripts/quality-calculator-no-image.mjs'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -769,7 +770,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
       const row=availableComparisonSpecs('legacy',3).find(spec=>spec.id===id)
       return row?.source&&body.includes(`href="${row.source}"`)
     })
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || publicRecordFallback || phaseGSourceFallback || phase134SourceFallback,`${pathname}: no image or verified source fallback`)
+    const calculatorFallback=qualifiesImageFreeCalculator({url:pathname,html,main:body,chars:text.length})
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || publicRecordFallback || phaseGSourceFallback || phase134SourceFallback || calculatorFallback,`${pathname}: no image or verified source fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)
