@@ -33,7 +33,7 @@ export const phaseADToyota2018HybridIcsSpecs = {
     row({ model: 'alphard', catalogId: '10118363', trim: 'ハイブリッド SR サイドリフトアップチルトシート装着車', length: 4950, weight: 2200 }),
     row({ model: 'alphard', catalogId: '10118364', trim: 'ハイブリッド S', length: 4950, weight: 2140 }),
   ],
-  'vellfire:2': [
+  'vellfire:1': [
     row({ model: 'vellfire', catalogId: '10118379', trim: 'ハイブリッド エグゼクティブラウンジ', length: 4935, weight: 2240 }),
     row({ model: 'vellfire', catalogId: '10118381', trim: 'ハイブリッド エグゼクティブラウンジ Z', length: 4935, weight: 2240 }),
     row({ model: 'vellfire', catalogId: '10118383', trim: 'ハイブリッド V Lエディション', length: 4935, weight: 2190 }),
