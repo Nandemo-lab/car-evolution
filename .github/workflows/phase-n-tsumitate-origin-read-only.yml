@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/phase-n-tsumitate-origin-read-only.yml
+      - .github/scripts/tsumitate-workers-readonly.mjs
   workflow_dispatch:
 
 permissions:
@@ -12,84 +13,28 @@ permissions:
 jobs:
   syntax:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - run: echo 'Manual read-only inspection; no Cloudflare call on pull requests.'
+      - uses: actions/checkout@v4
+      - run: node --check .github/scripts/tsumitate-workers-readonly.mjs
+      - name: Confirm the inspection cannot run on pull requests
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const source = readFileSync('.github/scripts/tsumitate-workers-readonly.mjs', 'utf8')
+          if (!source.includes("method: 'GET'") || !source.includes("method: 'POST'")) process.exit(1)
+          if (!source.includes("const query = `query(") || /method:\s*'(?:PUT|PATCH|DELETE)'/.test(source)) process.exit(1)
+          NODE
 
   inspect:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     environment: carvista-production
     steps:
-      - name: Check existing Workers account without mutations
+      - uses: actions/checkout@v4
+      - name: Inspect Workers account without changes
         env:
           CF_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
-        shell: bash
-        run: |
-          node --input-type=module <<'NODE'
-          import { appendFileSync } from 'node:fs';
-          const token = process.env.CF_API_TOKEN;
-          const account = process.env.CF_ACCOUNT_ID;
-          if (!token || !account) {
-            console.error('Protected Cloudflare credentials unavailable.');
-            process.exit(1);
-          }
-
-          // All calls are GET. Do not print credentials, account identifiers,
-          // response bodies, or Cloudflare error messages.
-          async function read(path) {
-            try {
-              const response = await fetch('https://api.cloudflare.com/client/v4' + path, {
-                method: 'GET',
-                headers: { Authorization: 'Bearer ' + token },
-                signal: AbortSignal.timeout(15000)
-              });
-              const data = await response.json().catch(() => null);
-              return {
-                status: response.status,
-                success: response.ok && data?.success === true,
-                result: data?.result,
-                totalCount: data?.result_info?.total_count
-              };
-            } catch {
-              return { status: 'network_error', success: false };
-            }
-          }
-
-          const verified = await read('/user/tokens/verify');
-          const subdomain = await read('/accounts/' + encodeURIComponent(account) + '/workers/subdomain');
-          const existing = await read('/accounts/' + encodeURIComponent(account) + '/workers/scripts/tsumitate-isolated-preview/subdomain');
-          const subscriptions = await read('/accounts/' + encodeURIComponent(account) + '/subscriptions');
-          const scripts = await read('/accounts/' + encodeURIComponent(account) + '/workers/scripts');
-
-          const tokenActive = verified.success && verified.result?.status === 'active';
-          const subdomainMatches = subdomain.success && subdomain.result?.subdomain === 'nandemomail24';
-          const existingVisible = existing.success && existing.result?.enabled === true;
-          const workerCount = scripts.success && Number.isInteger(scripts.totalCount)
-            ? scripts.totalCount : null;
-          const withinFreeWorkerCount = workerCount === null ? 'unverified' : workerCount < 100;
-          // A paginated first page cannot prove that the intended Worker name is unused.
-          const intendedNameVisible = scripts.success && Array.isArray(scripts.result)
-            ? scripts.result.some(worker => worker.id === 'tsumitate-plan') : null;
-
-          // Account subscription results do not, by themselves, prove the
-          // Workers Free/Paid tier. Keep that decision explicitly unresolved.
-          const lines = [
-            '# Tsumitate Workers origin, read-only',
-            '- API token active: ' + tokenActive,
-            '- Existing account subdomain matches expected origin: ' + subdomainMatches,
-            '- Existing isolated Worker workers.dev binding visible: ' + existingVisible,
-            '- Account subscription endpoint HTTP: ' + subscriptions.status,
-            '- Existing Worker count within Free 100-Worker limit: ' + withinFreeWorkerCount,
-            '- Intended Worker name visible in returned script page: ' + (intendedNameVisible ?? 'unverified'),
-            '- Workers Free/Paid tier and current request usage: unverified by this check',
-            '- Permission to create a separate Worker: unverified by GET requests',
-            '- No Worker, route, DNS, billing, or deployment was changed.'
-          ];
-          console.log(lines.join('\n'));
-          if (process.env.GITHUB_STEP_SUMMARY) {
-            appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
-          }
-          if (!tokenActive || !subdomainMatches || !existingVisible) process.exitCode = 1;
-          NODE
+        run: node .github/scripts/tsumitate-workers-readonly.mjs
