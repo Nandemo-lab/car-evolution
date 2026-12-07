@@ -9,6 +9,7 @@ import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
 import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { phase135SubaruLegacy2005Guides } from '../src/data/phase135-subaru-legacy-2005-guides.js'
 import { phase140SubaruLegacy2005SpecialGuides } from '../src/data/phase140-subaru-legacy-2005-special-guides.js'
+import { phaseRSubaruPurchaseGuides } from '../src/data/phase-r-subaru-purchase-guides.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
@@ -56,6 +57,7 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  ...phaseRSubaruPurchaseGuides.map(guide => `/${guide.slug}.html`),
   ...phase134SubaruLegacy2006Guides.map(guide => `/${guide.slug}.html`),
   ...phase135SubaruLegacy2005Guides.map(guide => `/${guide.slug}.html`),
   ...phase140SubaruLegacy2005SpecialGuides.map(guide => `/${guide.slug}.html`),
