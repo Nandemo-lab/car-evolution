@@ -185,10 +185,47 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc | tee /tmp/carvista-wave3-deploy.log
+          version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{36\}\).*/\1/p' /tmp/carvista-wave3-deploy.log | tail -1)"
+          [[ "$version" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Require new Worker version at 100 percent before public verification
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
+        run: |
+          node --input-type=module <<'NODE'
+          for (let attempt = 1; attempt <= 4; attempt++) {
+            const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
+              headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` }, signal: AbortSignal.timeout(15000) })
+            const data = await response.json()
+            const versions = data.result?.deployments?.[0]?.versions
+            if (response.ok && data.success && versions?.length === 1 && versions[0].percentage === 100 &&
+                versions[0].version_id === process.env.EXPECTED_NEW_WORKER) {
+              console.log(`New active Worker: ${versions[0].version_id}`)
+              break
+            }
+            if (attempt === 4) throw new Error('New 661 URL Worker is not the active 100 percent deployment')
+            await new Promise(resolve => setTimeout(resolve, 2000))
+          }
+          NODE
       - name: Verify 661 live HTTP, sitemap, canonical, images and fonts
         working-directory: candidate
-        run: VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs
+        run: |
+          # Cloudflare deployment changes can briefly differ between locations.
+          # Every attempt checks all 661 URLs and 364 approved images. A persistent
+          # failure still exits nonzero and restores the captured 461 URL Worker.
+          for attempt in 1 2 3 4; do
+            if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs; then
+              echo "Complete live audit passed on attempt $attempt"
+              exit 0
+            fi
+            if test "$attempt" -eq 4; then exit 1; fi
+            sleep "$((attempt * 10))"
+          done
       - name: Verify hydrated 661 URLs and all 334 withheld paths
         run: |
           cp /tmp/carvista-wave3-manifest.json candidate/release-staged/phase-n-release-manifest.json

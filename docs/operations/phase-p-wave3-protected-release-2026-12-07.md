@@ -85,3 +85,26 @@ No change to those protections or unattended production release is proposed
 by this PR.
 
 The repaired source changes only two existing page hydration handlers, the narrowly scoped prerender marker, and a DOM QA script. The isolated and protected jobs require all six approved Carnext placements after hydration, without duplicate creatives or Gulliver. The third wave still requires its own OWNER publication decision and protected job approval; successful 461 repair and this Worker pin do not authorize deployment.
+
+## First protected attempt and propagation guard
+
+[Run 47932054059](https://github.com/Nandemo-lab/car-evolution/actions/runs/47932054059)
+uploaded the fixed 661 package and created Worker version
+`97051d5e-7d3a-4302-a6eb-6f4812d72ea6`. The live sitemap matched 661,
+but the first full HTTP check found five newly selected HTML paths returning
+404. All 364 protected images and the other checked URLs passed. The job
+immediately rolled back to the captured 461 Worker
+`b11d79b3-ac18-466e-85e6-d66fcc258fa4`, then verified the restored
+461 sitemap and active Worker; the run remains a **failure**, not a release.
+
+Cloudflare documents that a deployment change can take a few seconds to reach
+all locations and that an old version's asset manifest can return 404 for a
+newly uploaded path. The five 404s are consistent with this propagation, but
+the first run did not record the newly active Worker through the API before
+the public scan, so this is a likely cause rather than a proven one. The
+guard now captures Wrangler's exact new version, requires the Cloudflare
+deployment API to show that version at 100%, then repeats the **entire**
+661-URL/canonical/font/364-image audit at most four times with bounded waits.
+Any persistent failure still restores and verifies the captured 461 Worker.
+No retry of the failed release is authorized merely by this code change;
+the revised workflow requires CI and a new protected job review.
