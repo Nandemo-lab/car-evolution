@@ -268,7 +268,7 @@ export const additionalExactSpecs = {
   ],
   'voxy:2': [
     { id: '2014-hybrid-v-ff', grade: '2014年2月 ハイブリッド V 2WD・7人乗り', code: 'DAA-ZWR80G', length: 4695, width: 1695, height: 1825, wheelbase: 2850, seats: 7, weight: 1620, drive: 'FF', powertrain: '1.8L ハイブリッド', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201402/10086722/' },
-    { id: '2014-gas-zs-ff', grade: '2014年1月 ZS ガソリン 2WD・7人乗り', code: 'DBA-ZRR80W', length: 4710, width: 1730, height: 1825, wheelbase: 2850, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086684/' },
+    { id: '2014-gas-zs-ff', grade: '2014年1月 ZS ガソリン 2WD・7人乗り', code: 'DBA-ZRR80W', length: 4710, width: 1730, height: 1825, wheelbase: 2850, turningRadius: 5.5, seats: 7, weight: 1600, drive: 'FF', powertrain: '2.0L ガソリン', fuelEconomy: { cycle: 'JC08', kmPerL: 16 }, source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201401/10086684/' },
   ],
   'voxy:1': [
     { id: '2007-gas-z-ff', grade: '2007年6月 Z ガソリン 2WD・8人乗り', code: 'DBA-ZRR70W', length: 4640, width: 1720, height: 1850, wheelbase: 2825, seats: 8, weight: 1580, drive: 'FF', powertrain: '2.0L ガソリン', source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/200706/10041822/' },
