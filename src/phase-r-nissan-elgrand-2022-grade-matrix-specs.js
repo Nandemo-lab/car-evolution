@@ -34,7 +34,7 @@ const row = ([trim, seats, length, frontMass, allMass, engine], index, drive) =>
     powertrain: `${engine} ${large ? '3.5L' : '2.5L'} ガソリン・エクストロニックCVT-M6`,
     fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
     tireSize: '225/55R18', source, releaseSource,
-    sourceTableColumn: `2022-11-01 / page 3 / ${four ? '4WD' : '2WD'} / column ${index + 1} / ${trim} / ${seats} seats / ${code} / ${length}mm / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+    sourceTableColumn: `${trim} / ${four ? '4WD' : '2WD'} / ${code} / ${seats} / 2022-11-01 page 3 column ${index + 1} / ${length}mm / ${weight}kg / WLTC ${economy.toFixed(1)}`,
     sourceCondition: `日産2022年11月1日発売の仕様向上後、公式諸元表${four ? '4WD' : '2WD'}列${index + 1}。${large ? '3.5L VQ35DEは無鉛プレミアムガソリン指定。' : '2.5L QR25DEは3.5Lと燃費・型式が異なる。'}メーカーオプションで車重が変わる個体は現車確認。WLTCと旧JC08を混同しない。`,
   }
 }

@@ -20,7 +20,7 @@ const row = ({ engine, trim, drive, transmission = '6EC-AT', weight, economy, ti
   source: `${source}#page=${engine === 'XD' ? 2 : 1}`,
   equipmentSource: `${source}#page=${engine === 'XD' ? 5 : 4}`,
   releaseSource,
-  sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${transmission} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+  sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${engine === '20S' ? '6BA-KFEP' : engine === '25S' ? '6BA-KF5P' : '3DA-KF2P'} / 5 / ${transmission} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
   sourceCondition: `2021年11月現在のマツダ主要諸元表とグレード別装備。${note}サンルーフ・i-ELOOP等の追加装着車の重量を転記しない。2021年12月発売の改良型に限定。`,
 })
 

@@ -13,7 +13,7 @@ const row = ({ trim, drive, transmission, weight, economy }) => ({
   powertrain: `SH-VPTS 2.188L SKYACTIV-D 2.2 ディーゼルターボ（軽油）・${transmission}`,
   fuelEconomy: { cycle: 'WLTC', kmPerL: economy }, tireSize: '225/55R19',
   source, equipmentSource, releaseSource,
-  sourceTableColumn: `XD ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${transmission} / 3DA-KF2P / 5 / 19インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+  sourceTableColumn: `XD ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / 3DA-KF2P / 5 / ${transmission} / 19インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
   sourceCondition: `マツダ主要諸元（2023年5月現在）XD ${trim}列の標準装備車。角括弧内のサンルーフ装着時重量を含まない。軽油、ATとMT、2WDと4WDを個別に比較し、19インチタイヤ装着車の値とする。`,
 })
 
@@ -44,7 +44,7 @@ const practicalTrim = ({ trim, engine, drive, weight, economy, tire }) => ({
   tireSize: tire === 17 ? '225/65R17' : '225/55R19',
   source: source.replace('#page=2', `#page=${engine === 'XD' ? '2' : '1'}`),
   equipmentSource, releaseSource,
-  sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / 6EC-AT / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+  sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${engine === 'XD' ? '3DA-KF2P' : '6BA-KFEP'} / 5 / 6EC-AT / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
   sourceCondition: `マツダ2023年5月現在の諸元と装備表。${trim === 'Field Journey' ? 'Field Journeyは4WD・標準17インチのオールシーズンタイヤ' : 'Black Tone Editionは標準19インチタイヤ'}の列。オプション装着時重量は含めない。燃料と駆動方式は現車の型式で照合する。`,
 })
 

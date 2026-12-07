@@ -13,7 +13,7 @@ const row = ({ trim, seats, weight, column }) => ({
   powertrain: '4N14 2.267L クリーンディーゼルターボ（軽油）・8速スポーツモードA/T・S-AWC',
   fuelEconomy: { cycle: 'WLTC', kmPerL: 12.9 }, tireSize: '225/55R18',
   source, releaseSource: trim === 'CHAMONIX' ? chamonixReleaseSource : faceliftReleaseSource,
-  sourceTableColumn: `${trim} / ${seats}人 / 4WD / 3DA-CV1W / ${weight}kg / 2026年11月版 ${column}`,
+  sourceTableColumn: `${trim} / 4WD / 3DA-CV1W / ${seats} / ${weight}kg / 2026年11月版 ${column}`,
   sourceCondition: '2026年11月版のメーカー諸元表。2026年1月大幅改良後のS-AWC車で、7人／8人の車両重量を混同しない。2024年までの車体幅1795mm・WLTC12.6km/Lとは別仕様。',
 })
 

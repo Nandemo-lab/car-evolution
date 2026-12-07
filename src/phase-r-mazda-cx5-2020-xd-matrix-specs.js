@@ -17,7 +17,7 @@ const row = ({ trim, drive, transmission, tire, weight, economy }) => ({
   source: `${source}#page=2`, equipmentSource: `${source}#page=3`,
   ...(trim === 'Smart Edition' ? { releaseSource: smartRelease } :
     trim === 'Silk Beige Selection' ? { releaseSource: earlierRelease } : {}),
-  sourceTableColumn: `XD${trim === 'Base' ? '' : ` ${trim}`} / ${drive === 'FF' ? '2WD' : '4WD'} / ${transmission} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+  sourceTableColumn: `XD${trim === 'Base' ? '' : ` ${trim}`} / ${drive === 'FF' ? '2WD' : '4WD'} / 3DA-KF2P / 5 / ${transmission} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
   sourceCondition: `マツダ2020年5月版主要諸元・装備列。${trim === 'Silk Beige Selection' ? 'Silk Beige SelectionはProactiveベースの特別仕様車で19インチATのみ。' : trim === 'Exclusive Mode' ? 'Exclusive ModeはL Packageベースで同じ機械諸元だが装備は異なる。' : trim === 'Smart Edition' ? 'Smart Editionは5月28日に追加販売、ベースXDと装備を分ける。' : ''}サンルーフやi-ELOOP等のメーカーオプション装着時重量は除外。12月改良後の200PS車と区別する。`,
 })
 

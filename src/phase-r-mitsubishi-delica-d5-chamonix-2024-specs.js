@@ -12,7 +12,7 @@ const row = ({ seats, sideStep, weight, column }) => ({
   powertrain: '4N14 2.267L クリーンディーゼルターボ（軽油）・8速スポーツモードA/T',
   fuelEconomy: { cycle: 'WLTC', kmPerL: 12.6 }, tireSize: '225/55R18',
   source, releaseSource, engineSource,
-  sourceTableColumn: `CHAMONIX / ${column} / ${seats}人 / 電動サイドステップ${sideStep ? '装着' : '非装着'} / ${weight}kg`,
+  sourceTableColumn: `CHAMONIX / 4WD / 3DA-CV1W / ${seats} / ${column} / 電動サイドステップ${sideStep ? '装着' : '非装着'} / ${weight}kg`,
   sourceCondition: '三菱自動車2024年11月CHAMONIX固有の4列。7人乗りの2列目独立シートと8人乗り、電動サイドステップの装着有無を区別する。車高・燃費は4列共通のメーカー値。',
 })
 
