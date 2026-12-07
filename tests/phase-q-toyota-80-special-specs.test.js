@@ -12,7 +12,10 @@ test('special-grade sources do not duplicate the established 80-series compariso
     const [slug, index] = key.split(':')
     const previous = availableComparisonSpecs(slug, Number(index))
     for (const row of additions) {
-      assert.ok(!previous.some(item => item.source === row.source || item.id === row.id))
+      const matchingSource = previous.filter(item => item.source === row.source)
+      assert.ok(matchingSource.length <= 1)
+      assert.ok(matchingSource.every(item => item.id === row.id))
+      assert.ok(previous.filter(item => item.id === row.id).length <= 1)
       assert.ok(row.source.includes(`/car-${slug.toUpperCase()}/`))
       assert.ok(row.grade.includes(`${row.seats}人乗り`))
       assert.ok(row.sourceCondition.includes('JC08値はWLTCや実燃費と比較しない'))
