@@ -7,11 +7,11 @@ import { phaseRMazdaCx52023PracticalTrimsSpecs } from '../src/phase-r-mazda-cx5-
 
 const rows = phaseRMazdaCx52021GradeMatrixSpecs['cx-5:0']
 
-test('2021 Mazda matrix has distinct verified grades and no registered grade overlap', () => {
+test('2021 Mazda matrix has distinct verified grades registered once', () => {
   assert.equal(rows.length, 8)
   assert.equal(new Set(rows.map(row => row.id)).size, rows.length)
-  const registered = new Set(availableComparisonSpecs('cx-5', 0).map(row => row.grade))
-  assert.ok(rows.every(row => !registered.has(row.grade)))
+  const registered = availableComparisonSpecs('cx-5', 0)
+  assert.ok(rows.every(row => registered.filter(existing => existing.id === row.id && existing.grade === row.grade).length === 1))
   assert.ok(rows.every(row => row.source.startsWith('https://www.mazda.co.jp/') && row.equipmentSource.includes('mazda.co.jp')))
   assert.ok(rows.every(row => row.sourceTableColumn.includes(`${row.weight}kg`) && row.sourceCondition.includes('2021年11月')))
 })

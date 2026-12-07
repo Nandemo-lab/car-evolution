@@ -5,10 +5,10 @@ import { phaseRMazdaCx52020XdMatrixSpecs } from '../src/phase-r-mazda-cx5-2020-x
 
 const rows = phaseRMazdaCx52020XdMatrixSpecs['cx-5:0']
 
-test('2020 May diesel matrix separates the 190 PS revision and has no registered overlap', () => {
+test('2020 May diesel matrix separates the 190 PS revision and is registered once', () => {
   assert.equal(rows.length, 8)
   assert.equal(new Set(rows.map(row => row.id)).size, 8)
-  assert.ok(rows.every(row => !availableComparisonSpecs('cx-5', 0).some(existing => existing.grade === row.grade)))
+  assert.ok(rows.every(row => availableComparisonSpecs('cx-5', 0).filter(existing => existing.id === row.id && existing.grade === row.grade).length === 1))
   assert.ok(rows.every(row => row.powertrain.includes('190PS') && row.source.includes('mazda.co.jp')))
   assert.ok(rows.every(row => row.sourceTableColumn.includes(row.weight + 'kg') && row.sourceCondition.includes('12月改良後の200PS車と区別')))
 })

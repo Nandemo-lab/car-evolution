@@ -11,8 +11,8 @@ test('Nissan 2022 Elgrand official page has twelve 2WD and twelve 4WD grade/seat
   assert.equal(rows.filter(row => row.drive === '4WD').length, 12)
   assert.equal(new Set(rows.map(row => row.id)).size, 24)
   assert.equal(new Set(rows.map(row => row.grade)).size, 24)
-  const registered = new Set(availableComparisonSpecs('elgrand', 2).map(row => row.grade))
-  assert.ok(rows.every(row => !registered.has(row.grade)))
+  const registered = new Map(availableComparisonSpecs('elgrand', 2).map(row => [row.id, row]))
+  assert.ok(rows.every(row => registered.get(row.id)?.grade === row.grade))
   assert.ok(rows.every(row => row.source.includes('20221101/elgrand_specsheet.pdf#page=3')))
 })
 
