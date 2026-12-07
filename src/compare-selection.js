@@ -193,6 +193,7 @@ import { phase119Toyota2012GasSpecialSpecs } from './phase119-toyota-2012-gas-sp
 import { phase120ToyotaHeritageSpecialSpecs } from './phase120-toyota-heritage-special-specs.js'
 import { phase121SubaruLegacy1989WagonSpecs } from './phase121-subaru-legacy-1989-wagon-specs.js'
 import { phase122SubaruLegacy1989SedanSpecs } from './phase122-subaru-legacy-1989-sedan-specs.js'
+import { phaseOHondaStepwgn2026HevSpecs } from './phase-o-honda-stepwgn-2026-hev-specs.js'
 import { phase123SubaruLegacy1993SedanSpecs } from './phase123-subaru-legacy-1993-sedan-specs.js'
 import { phase124SubaruLegacy1993WagonSpecs } from './phase124-subaru-legacy-1993-wagon-specs.js'
 import { phase125SubaruLegacy1996WagonSpecs } from './phase125-subaru-legacy-1996-wagon-specs.js'
@@ -786,6 +787,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase120ToyotaHeritageSpecialSpecs[key] ?? []),
     ...(phase121SubaruLegacy1989WagonSpecs[key] ?? []),
     ...(phase122SubaruLegacy1989SedanSpecs[key] ?? []),
+    ...(phaseOHondaStepwgn2026HevSpecs[key] ?? []),
     ...(phase123SubaruLegacy1993SedanSpecs[key] ?? []),
     ...(phase124SubaruLegacy1993WagonSpecs[key] ?? []),
     ...(phase125SubaruLegacy1996WagonSpecs[key] ?? []),
