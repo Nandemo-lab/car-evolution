@@ -12,7 +12,7 @@ const entries = Object.entries(phase12ToyotaSpecs).flatMap(([key, values]) => va
 const more = Object.entries(phase12ToyotaMoreSpecs).flatMap(([key, values]) => values.map(spec => ({ key, ...spec })))
 
 test('each reviewed Toyota grade has its own model, release month and source page', () => {
-  assert.equal(entries.length, 40)
+  assert.equal(entries.length, 41)
   const urls = new Set()
   for (const spec of entries) {
     const [slug, index] = spec.key.split(':')
@@ -89,5 +89,6 @@ test('early minivans and later hybrid seating use their correct body and drive',
   assert.deepEqual([byId['toyota-200111-noah-1010490'].code, byId['toyota-200111-noah-1010490'].height, byId['toyota-200111-noah-1010490'].drive], ['TA-AZR65G', 1875, '4WD'])
   assert.deepEqual([byId['toyota-200706-noah-10041837'].seats, byId['toyota-200706-noah-10041837'].code], [5, 'DBA-ZRR75G'])
   assert.deepEqual([byId['toyota-201809-sienta-10117744'].seats, byId['toyota-201809-sienta-10117744'].fuelEconomy], [5, { cycle: 'JC08', kmPerL: 28.8 }])
+  assert.deepEqual([byId['toyota-201809-sienta-10117737'].code, byId['toyota-201809-sienta-10117737'].seats, byId['toyota-201809-sienta-10117737'].drive], ['DBA-NSP170G', 7, 'FF'])
   assert.deepEqual([byId['toyota-201501-vellfire-10095388'].drive, byId['toyota-201501-vellfire-10095388'].height], ['4WD', 1950])
 })
