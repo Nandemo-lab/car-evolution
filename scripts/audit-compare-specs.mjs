@@ -775,7 +775,7 @@ export function validateExactSpec(spec, generation, label) {
             spec.code !== '6AA-RS6' || spec.drive !== '4WD' || spec.seats !== 5 ||
             spec.length !== 4700 || spec.width !== 1865 || spec.height !== 1680 ||
             spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 || spec.weight !== 1800 ||
-            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.0 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.2 ||
             !spec.sourceCondition?.includes('BLACK EDITIONではない')) {
           report('Honda CR-V 2026 RS AWD column differs from manufacturer specification')
         }
