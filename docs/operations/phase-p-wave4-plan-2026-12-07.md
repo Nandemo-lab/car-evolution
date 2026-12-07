@@ -50,9 +50,23 @@ held pages are false. The fourth-wave publication still needs separate OWNER
 approval after the preceding production waves are verified.
 
 The stage-only CI rebuilds the frozen development source, reproduces the fixed
-manifest, packages and browser-checks all 861 URLs plus deferred 404s. It does
+manifest, packages and browser-checks all 856 URLs plus deferred 404s. It does
 not publish, submit a sitemap, request indexing, change an advertisement, or
 authorize a paid plan. Production currently follows the separately protected
 second-wave and third-wave releases. A fourth-wave production workflow must
 capture the **actual immediately prior 661 URL Worker version** and receive a
 separate OWNER approval; the 461 URL Worker is not its rollback target.
+
+## Publication block after the 461 URL affiliate repair
+
+This 856 URL package is an **isolated selection candidate**, not a production
+source. Frozen development SHA `039a5739…` predates the repair to two existing
+Carnext hydration handlers; deploying it as-is would regress the approved six
+placements to four in the browser. The successful 461 URL repair must be
+confirmed first, then the third wave must publish its repaired source and pass
+its 661 URL live checks. A future fourth-wave release must carry forward the
+repair, reselect against the actual live 661 sitemap, repeat the full isolated
+content/browser and hydrated six-placement gates, pin the then-active 661 URL
+Worker for rollback, and receive separate OWNER approval. Its source SHA and
+Worker version are not fixed by this PR. No workflow in this candidate PR has
+Cloudflare deployment credentials or a deployment step.

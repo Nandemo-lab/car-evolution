@@ -1,3 +1,5 @@
+# Selection-only CI. The 039a source predates the six-slot Carnext hydration repair.
+# Never use its package as a production source; reselect and recheck after 661 is live.
 name: Phase P wave 4 isolated 856 URL candidate
 on:
   push:
