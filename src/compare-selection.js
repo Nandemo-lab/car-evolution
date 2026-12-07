@@ -268,6 +268,9 @@ import { phaseZSubaruForesterSl2025Specs } from './phase-z-subaru-forester-sl-20
 import { phaseAASubaruCrosstrekGu2024Specs } from './phase-aa-subaru-crosstrek-gu-2024-specs.js'
 import { phaseABSubaruOutbackBt2022To2024Specs } from './phase-ab-subaru-outback-bt-2022-2024-specs.js'
 import { phaseAAHondaNbox2026FaceliftSpecs } from './phase-aa-honda-nbox-2026-facelift-specs.js'
+import { phaseABSubaruForesterSk2021Specs } from './phase-ab-subaru-forester-sk-2021-specs.js'
+import { phaseABToyota2019NoahVoxySafetySpecs } from './phase-ab-toyota-2019-noah-voxy-safety-specs.js'
+import { phaseACToyota2018LuxuryMinivanIcsSpecs } from './phase-ac-toyota-2018-luxury-minivan-ics-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -918,6 +921,9 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseAASubaruCrosstrekGu2024Specs[key] ?? []),
     ...(phaseABSubaruOutbackBt2022To2024Specs[key] ?? []),
     ...(phaseAAHondaNbox2026FaceliftSpecs[key] ?? []),
+    ...(phaseABSubaruForesterSk2021Specs[key] ?? []),
+    ...(phaseABToyota2019NoahVoxySafetySpecs[key] ?? []),
+    ...(phaseACToyota2018LuxuryMinivanIcsSpecs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
