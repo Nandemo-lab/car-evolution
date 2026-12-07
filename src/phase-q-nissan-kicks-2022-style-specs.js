@@ -14,7 +14,7 @@ const row = (drive, weight, economy) => ({
   powertrain: `HR12DE 1.198L 発電用ガソリン＋EM47モーター${drive === '4WD' ? '＋MM48後輪モーター' : ''}・e-POWER`,
   fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
   source, equipmentSource, releaseSource,
-  sourceTableColumn: `X${drive === '4WD' ? ' FOUR' : ''} スタイルエディション / ${drive === 'FF' ? '2WD' : '4WD'} / 2022年7月`,
+  sourceTableColumn: `X${drive === '4WD' ? ' FOUR' : ''} スタイルエディション / ${drive === 'FF' ? '2WD' : '4WD'} / ${drive === 'FF' ? '6AA-RP15' : '6AA-SNP15'} / 5 / 2022年7月`,
   sourceCondition: '専用ダーククローム調グリル、ブラウン内装、LEDリヤコンビランプ一体型フィニッシャーはメーカー公式発売資料による。重量とWLTCは主要諸元表の駆動方式ごとの共通値。実車のメーカーオプション装着状況を確認。',
 })
 

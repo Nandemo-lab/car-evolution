@@ -15,7 +15,7 @@ const row = (trim, engine, drive, weight, economy, page) => {
       : 'PE-VPS 1.997L SKYACTIV-G 2.0 ガソリン・6EC-AT',
     fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
     source: `${pdf}#page=${page}`,
-    sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${diesel ? '3DA-KF2P' : '6BA-KFEP'} / 19インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
+    sourceTableColumn: `${engine} ${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${diesel ? '3DA-KF2P' : '6BA-KFEP'} / 5 / 19インチ / ${weight}kg / WLTC ${economy.toFixed(1)}`,
     sourceCondition: '2025年12月現在のメーカー主要諸元。標準ルーフの車両重量。XD Drive Editionのサンルーフ装着時は+10kgで室内高も異なるため、別条件を標準値へ混ぜない。',
   }
 }
