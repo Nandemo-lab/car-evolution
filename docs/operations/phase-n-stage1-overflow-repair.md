@@ -1,4 +1,14 @@
-# Phase N first release: mobile overflow repair candidate (unpublished)
+# Phase N first release: production mobile overflow repair
+
+## Production handoff (2026-12-07 JST)
+
+The OWNER-approved protected job [47802673460](https://github.com/Nandemo-lab/car-evolution/actions/runs/47802673460) completed successfully. Workflow/main SHA: `dcca363f387319a87e151fab34f1c67b0af1178a`; fixed source SHA: `1f795bbf12c075c01cd0f43736434388edd2df2b`. Captured pre-repair 261-URL Worker: `69214fa6-fb9a-4ff2-ac3b-cd56a64e5ea5`; live repaired Worker: `5232461f-720e-4a5f-b33a-a0a5258f7f34`. Rollback step was skipped because verification succeeded. Do not repeat the already successful repair job.
+
+The deployed sitemap still contains exactly 261 URLs (original 111 plus first-wave 150). The post-deploy live verifier returned `{"origin":"https://carvista.jp","releaseDist":"release-staged","urls":261,"fontFiles":3,"checkedImages":364,"errors":[]}`. The production browser gate returned `{"checked":12,"failures":[]}` for TOP and Prius/Freed/Vezel at 375/390/430 px; horizontal overflow was resolved. The package preserved the 728 deferred URLs as unpublished and made zero redirects. Approved TOP, existing 357 + new 7 images, VOXY hero, six Carnext placements and disabled Gulliver were unchanged. No DNS or paid plan change.
+
+The first approved job [47261754695](https://github.com/Nandemo-lab/car-evolution/actions/runs/47261754695) failed before deploy because tests ran before build; the workflow-only correction was merged in `dcca363f387319a87e151fab34f1c67b0af1178a`. The ordinary main Mobile visual gate, including production routes/ad placements and TOP 1440px, was re-dispatched at [47804494839](https://github.com/Nandemo-lab/car-evolution/actions/runs/47804494839). Its final status must be checked independently; the protected repair job is already successful. No sitemap resubmission or URL inspection request is warranted by this byte-identical repair.
+
+## Original pre-release analysis (historical)
 
 ## Observed regression
 
