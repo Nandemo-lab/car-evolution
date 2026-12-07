@@ -22,6 +22,32 @@ neither merging the PR nor dispatching a production job is authorized here.
   `424b34ef-ce77-452e-8ffa-47829793377d`. The workflow rejects any input
   override or currently active Worker that differs from this ID before release.
 
+## Additional editorial check of the 200 selected pages
+
+The fixed source's 200 selected HTML files are byte-for-byte unchanged between
+publication source `37ba1da1…` and the later development snapshot `039a5739…`.
+An inspection of those selected bodies against the 996-route development
+snapshot (which also contains all 995 frozen routes) found:
+
+| Signal | Result |
+| --- | ---: |
+| Selected pages with a repeated lead answer | 0 |
+| Shortest body after shared navigation/header/footer removal | 1,019 characters |
+| Highest 8-character text overlap with another source page | 0.727 |
+| Selected pages without a manufacturer source in the fixed manifest | 0 |
+
+The closest twelve pages are 2005–06 Subaru Legacy BP/BL exact-grade decisions.
+They share a layout and maintenance checklist, so wording similarity alone is
+high. Direct reading of the closest BP and BL 2006 2.0GT/spec.B pair confirmed
+distinct manufacturer individual-grade links for each side, body-specific
+vehicle height and weight, 17/18-inch tire distinctions, and separate exact
+comparison links. The parking-limit cluster also contains distinct official
+model dimensions and calculations for each stated constraint. No page was
+removed on this evidence; the 200 additions remain fixed. These checks do not
+prove search demand or indexing. A future factual or editorial defect can still
+hold an individual route before publication, with a newly reviewed manifest
+and isolated CI rather than a silent replacement.
+
 ## Protected job and rollback
 
 After independent review and third-wave authorization, merge
