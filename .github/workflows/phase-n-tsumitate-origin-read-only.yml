@@ -1,0 +1,49 @@
+name: Tsumitate Workers origin read-only check
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-n-tsumitate-origin-read-only.yml
+      - .github/scripts/tsumitate-workers-readonly.mjs
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/phase-n-tsumitate-origin-read-only.yml
+      - .github/scripts/tsumitate-workers-readonly.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check .github/scripts/tsumitate-workers-readonly.mjs
+      - name: Confirm the inspection cannot run on pull requests
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const source = readFileSync('.github/scripts/tsumitate-workers-readonly.mjs', 'utf8')
+          const workflow = readFileSync('.github/workflows/phase-n-tsumitate-origin-read-only.yml', 'utf8')
+          if (!source.includes("method: 'GET'") || !source.includes("method: 'POST'")) process.exit(1)
+          if (!source.includes("const query = `query(") || /method:\s*'(?:PUT|PATCH|DELETE)'/.test(source)) process.exit(1)
+          if ((source.match(/method:\s*'POST'/g) ?? []).length !== 1 || !source.includes("base + '/graphql'")) process.exit(1)
+          if (!workflow.includes('environment: carvista-production') || !workflow.includes("github.ref == 'refs/heads/main'")) process.exit(1)
+          if (!workflow.includes('branches: [main]')) process.exit(1)
+          NODE
+
+  inspect:
+    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: carvista-production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect Workers account without changes
+        env:
+          CF_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: node .github/scripts/tsumitate-workers-readonly.mjs
