@@ -63,6 +63,7 @@ const purchaseTools = new Set([
   '/first-year-car-cash-calendar.html',
   '/car-insurance-deductible-compare.html',
   '/sale-loan-balance-purchase-cash.html',
+  '/new-vs-used-ownership-cost.html',
 ])
 
 // Measure the editorial step before a purchase or sale decision. The URL's
