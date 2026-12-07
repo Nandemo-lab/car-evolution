@@ -263,6 +263,11 @@ import { phaseVSubaruXvGp2015Specs } from './phase-v-subaru-xv-gp-2015-specs.js'
 import { phaseVSubaruOutbackBtSpecialSpecs } from './phase-v-subaru-outback-bt-special-specs.js'
 import { phaseWSubaruXvForesterGradeSpecs } from './phase-w-subaru-xv-forester-grade-specs.js'
 import { phaseXSubaruXv20192020Specs } from './phase-x-subaru-xv-2019-2020-specs.js'
+import { phaseYSubaruXvForesterSpecialSpecs } from './phase-y-subaru-xv-forester-special-specs.js'
+import { phaseZSubaruForesterSl2025Specs } from './phase-z-subaru-forester-sl-2025-specs.js'
+import { phaseAASubaruCrosstrekGu2024Specs } from './phase-aa-subaru-crosstrek-gu-2024-specs.js'
+import { phaseABSubaruOutbackBt2022To2024Specs } from './phase-ab-subaru-outback-bt-2022-2024-specs.js'
+import { phaseAAHondaNbox2026FaceliftSpecs } from './phase-aa-honda-nbox-2026-facelift-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -908,6 +913,11 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseVSubaruOutbackBtSpecialSpecs[key] ?? []),
     ...(phaseWSubaruXvForesterGradeSpecs[key] ?? []),
     ...(phaseXSubaruXv20192020Specs[key] ?? []),
+    ...(phaseYSubaruXvForesterSpecialSpecs[key] ?? []),
+    ...(phaseZSubaruForesterSl2025Specs[key] ?? []),
+    ...(phaseAASubaruCrosstrekGu2024Specs[key] ?? []),
+    ...(phaseABSubaruOutbackBt2022To2024Specs[key] ?? []),
+    ...(phaseAAHondaNbox2026FaceliftSpecs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
