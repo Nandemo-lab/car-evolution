@@ -6,9 +6,9 @@ import { availableComparisonSpecs } from '../src/compare-selection.js'
 test('2014 VOXY ZS keeps seat and drive differences tied to distinct Toyota grades', async () => {
   const specs = availableComparisonSpecs('voxy', 2)
   const ids = [
-    'toyota-201401-voxy-zs-ff-seven',
-    'toyota-201401-voxy-zs-ff-eight',
-    'toyota-201401-voxy-zs-four-seven',
+    '2014-gas-zs-ff',
+    '2014-10086689',
+    '2014-10086686',
   ]
   const rows = ids.map(id => specs.find(row => row.id === id))
   assert.ok(rows.every(Boolean))
