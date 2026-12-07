@@ -285,6 +285,7 @@ import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-s
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
 import { phase11SuzukiDaihatsuSpecs } from './phase11-suzuki-daihatsu-specs.js'
+import { phaseUMazdaCx52017LaunchGrades } from './phase-u-mazda-cx5-2017-launch-grades.js'
 
 // Exact catalog grades only. Other generations must not inherit these dimensions.
 export const exactSpecs = {
@@ -949,6 +950,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
     ...(phase11SuzukiDaihatsuSpecs[key] ?? []),
+    ...(phaseUMazdaCx52017LaunchGrades[key] ?? []),
   ]
 }
 
