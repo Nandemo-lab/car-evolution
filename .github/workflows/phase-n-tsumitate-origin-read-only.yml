@@ -27,7 +27,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         shell: bash
         run: |
-          node <<'NODE'
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
           const token = process.env.CF_API_TOKEN;
           const account = process.env.CF_ACCOUNT_ID;
           if (!token || !account) {
@@ -88,7 +89,7 @@ jobs:
           ];
           console.log(lines.join('\n'));
           if (process.env.GITHUB_STEP_SUMMARY) {
-            require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
           }
           if (!tokenActive || !subdomainMatches || !existingVisible) process.exitCode = 1;
           NODE
