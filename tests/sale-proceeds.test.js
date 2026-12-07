@@ -24,6 +24,19 @@ test('missing and sub-yen inputs never become invented cash', () => {
   ]) assert.throws(() => saleProceeds(values), RangeError)
 })
 
+test('a loan executed on purchase day reduces temporary cash but does not erase final debt', () => {
+  const quote = { offerMan: '250', payoffMan: '190', feeMan: '2', purchaseMan: '300', cashMan: '50' }
+  const before = saleProceeds(quote)
+  const after = saleProceeds({ ...quote, borrowingMan: '200' })
+  assert.equal(after.purchaseDayBorrowingYen, 2000000)
+  assert.equal(after.purchaseDayPaymentYen, 1000000)
+  assert.equal(after.purchaseDayShortfallYen, 500000)
+  assert.equal(after.purchaseAfterSaleYen, before.purchaseAfterSaleYen)
+  assert.equal(after.netYen, before.netYen)
+  assert.throws(() => saleProceeds({ ...quote, borrowingMan: '301' }), /借入実行額/)
+  assert.throws(() => saleProceeds({ ...quote, purchaseMan: '', borrowingMan: '100' }), /購入支払総額/)
+})
+
 test('new calculator has source and paths from both purchasing decisions', async () => {
   const page = await readFile(new URL('../sale-loan-balance-purchase-cash.html', import.meta.url), 'utf8')
   assert.match(page, /jpuc\.or\.jp\/useful\/article\/loan\//)

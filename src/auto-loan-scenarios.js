@@ -41,6 +41,19 @@ export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent 
   return { principalMan: Number(principalMan), principalYen, ...termsFor(principalYen, annualRatePercent) }
 }
 
+// A household supplied payment ceiling is compared with both regular and
+// final installments. It is not used to infer a safe borrowing amount.
+export function assessLoanPaymentCap(schedule, rawCapYen) {
+  if (rawCapYen === undefined || rawCapYen === null || String(rawCapYen).trim() === '') return null
+  if ((typeof rawCapYen !== 'string' && typeof rawCapYen !== 'number') || !/^\d+$/.test(String(rawCapYen).trim())) {
+    throw new RangeError('毎月の返済に使える額を円単位で入力してください')
+  }
+  const capYen = Number(rawCapYen)
+  if (!Number.isSafeInteger(capYen) || capYen > 100000000) throw new RangeError('毎月の返済に使える額は0〜1億円で入力してください')
+  const requiredMonthlyYen = Math.max(schedule.regularPayment, schedule.finalPayment)
+  return { capYen, requiredMonthlyYen, shortfallYen: Math.max(0, requiredMonthlyYen - capYen) }
+}
+
 // The loan tool can show what is actually outstanding on a sale date without
 // pretending that the whole scheduled interest is owed after early payoff.
 // An optional visitor quote makes the payoff shortage or remainder explicit;

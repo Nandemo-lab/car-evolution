@@ -25,6 +25,22 @@ test('missing or impossible warranty terms do not become zero or a new promise',
   ]) assert.throws(() => warrantyWindow(values), RangeError)
 })
 
+test('a scheduled long journey advances mileage expiry only if it occurs before the existing limit', () => {
+  const quote = { startKm: 35000, annualKm: 12000, durationMonths: 60, limitKm: 60000, ownershipMonths: 72 }
+  const ordinary = warrantyWindow(quote)
+  assert.equal(ordinary.expiresMonths, 25)
+  const journey = warrantyWindow({ ...quote, oneTimeKm: 10000, oneTimeMonth: 12 })
+  assert.equal(journey.expiresMonths, 15)
+  assert.equal(journey.tripAdvancesByMonths, 10)
+  assert.equal(journey.uncoveredMonths, 57)
+  const crosses = warrantyWindow({ ...quote, oneTimeKm: 20000, oneTimeMonth: 12 })
+  assert.equal(crosses.expiresMonths, 12)
+  assert.equal(warrantyWindow({ ...quote, oneTimeKm: 10000, oneTimeMonth: 30 }).expiresMonths, 25)
+  assert.throws(() => warrantyWindow({ ...quote, oneTimeKm: 10000 }), /両方/)
+  assert.throws(() => warrantyWindow({ ...quote, oneTimeMonth: 12 }), /両方/)
+  assert.throws(() => warrantyWindow({ ...quote, oneTimeKm: 1000, oneTimeMonth: 73 }), /保有予定期間内/)
+})
+
 test('static warranty explanation remains present without executing the calculator', async () => {
   const html = await readFile(new URL('../used-car-warranty-end-before-ownership-term.html', import.meta.url), 'utf8')
   assert.match(html, /id="warranty-window-form"/)
