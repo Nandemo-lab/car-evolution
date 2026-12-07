@@ -29,3 +29,20 @@ test('a one-yen difference and purchase-day cash need keep the written quote pre
     assert.match(html, /name="separateSale"[^>]*step="0\.0001"/)
   }
 })
+
+test('optional cash balance shows only purchase-day liquidity gap, never changes final net expense', () => {
+  const quotes = { purchaseWithTrade: '250', purchaseWithoutTrade: '245.0002', tradeIn: '80', separateSale: '90' }
+  const baseline = compareReplacementCosts(quotes)
+  assert.equal(baseline.purchaseDayShortfallMan, undefined)
+  assert.equal(compareReplacementCosts({ ...quotes, availableCash: '' }).purchaseDayShortfallMan, undefined)
+  const withCash = compareReplacementCosts({ ...quotes, availableCash: '200.0001' })
+  assert.equal(withCash.purchaseDayShortfallMan, 45.0001)
+  assert.equal(withCash.separateSaleDifference, baseline.separateSaleDifference)
+  assert.equal(withCash.saving, baseline.saving)
+  assert.equal(compareReplacementCosts({ ...quotes, availableCash: '300' }).purchaseDayShortfallMan, 0)
+  assert.throws(() => compareReplacementCosts({ ...quotes, availableCash: '200.00001' }), RangeError)
+  for (const page of ['trade-in-vs-separate-sale.html', 'voxy-80-used-check.html', 'n-box-jf1-used-check.html']) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8')
+    assert.match(html, /name="availableCash"[^>]*step="0\.0001"/)
+  }
+})
