@@ -232,6 +232,10 @@ import { phasePNissanElgrandE53Autech2026Specs } from './phase-p-nissan-elgrand-
 import { phasePNissanSerenaC28AutechLine2026Specs } from './phase-p-nissan-serena-c28-autech-line-2026-specs.js'
 import { phasePNissanRooxAutechLine2026NaSpecs } from './phase-p-nissan-roox-autech-line-2026-na-specs.js'
 import { phasePNissanKicksRockCreekUtility2026Specs } from './phase-p-nissan-kicks-p16-rockcreek-utility-specs.js'
+import { phasePSubaruLevorg2026Specs } from './phase-p-subaru-levorg-2026-specs.js'
+import { phasePSubaruForester2026Specs } from './phase-p-subaru-forester-2026-specs.js'
+import { phasePSubaruCrosstrekSpecialSpecs } from './phase-p-subaru-crosstrek-special-specs.js'
+import { phasePSubaruLevorgBlack2026Specs } from './phase-p-subaru-levorg-black-2026-specs.js'
 import { phase32SubaruForester2024Specs } from './phase32-subaru-forester-2024-specs.js'
 import { phase33SubaruForesterHeritageSpecs } from './phase33-subaru-forester-heritage-specs.js'
 import { suzukiCatalogSpecs } from './suzuki-catalog-specs.js'
@@ -846,6 +850,10 @@ export function availableComparisonSpecs(slug, index) {
     ...(phasePNissanSerenaC28AutechLine2026Specs[key] ?? []),
     ...(phasePNissanRooxAutechLine2026NaSpecs[key] ?? []),
     ...(phasePNissanKicksRockCreekUtility2026Specs[key] ?? []),
+    ...(phasePSubaruLevorg2026Specs[key] ?? []),
+    ...(phasePSubaruForester2026Specs[key] ?? []),
+    ...(phasePSubaruCrosstrekSpecialSpecs[key] ?? []),
+    ...(phasePSubaruLevorgBlack2026Specs[key] ?? []),
     ...(phase32SubaruForester2024Specs[key] ?? []),
     ...(phase33SubaruForesterHeritageSpecs[key] ?? []),
     ...(suzukiCatalogSpecs[key] ?? []),
