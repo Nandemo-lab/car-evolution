@@ -10,11 +10,11 @@ neither merging the PR nor dispatching a production job is authorized here.
 
 - Publication source: `93b7bf20dbf4048979774110070f5df0f81db896` (995 full candidate URLs).
 - Second-wave source: `8aec0800be174c069050e08f37b9ab34279119e4`, fixed 200 URLs.
-- Third-wave fixed manifest and selector: `30f368bdbf10a8bce165d7f5090a434c90a76097`,
+- Third-wave fixed manifest and selector: `1a55b9b7db1087ff2fdaca949579277b83a806b9`,
   `docs/operations/phase-o-wave3-urls.json`. The source SHA and selection SHA
   serve different purposes; later development work must not silently replace either.
-- Repaired-source isolated browser and content review: [run 47846273463](https://github.com/Nandemo-lab/car-evolution/actions/runs/47846273463),
-  head `30f368bdbf10a8bce165d7f5090a434c90a76097`; success must be confirmed before release.
+- Repaired-source isolated browser and content review: [run 47847497877](https://github.com/Nandemo-lab/car-evolution/actions/runs/47847497877),
+  head `1a55b9b7db1087ff2fdaca949579277b83a806b9`; success must be confirmed before release.
 - Exact scope: 461 live URL paths preserved, 200 selected paths added, 661 total;
   334 deferred paths remain 404 with no redirects. No new ad slot, image, design,
   Cloudflare plan, route, or DNS changes are part of this release.
