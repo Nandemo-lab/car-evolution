@@ -48,7 +48,8 @@ jobs:
               return {
                 status: response.status,
                 success: response.ok && data?.success === true,
-                result: data?.result
+                result: data?.result,
+                totalCount: data?.result_info?.total_count
               };
             } catch {
               return { status: 'network_error', success: false };
@@ -59,10 +60,17 @@ jobs:
           const subdomain = await read('/accounts/' + encodeURIComponent(account) + '/workers/subdomain');
           const existing = await read('/accounts/' + encodeURIComponent(account) + '/workers/scripts/tsumitate-isolated-preview/subdomain');
           const subscriptions = await read('/accounts/' + encodeURIComponent(account) + '/subscriptions');
+          const scripts = await read('/accounts/' + encodeURIComponent(account) + '/workers/scripts');
 
           const tokenActive = verified.success && verified.result?.status === 'active';
           const subdomainMatches = subdomain.success && subdomain.result?.subdomain === 'nandemomail24';
           const existingVisible = existing.success && existing.result?.enabled === true;
+          const workerCount = scripts.success && Number.isInteger(scripts.totalCount)
+            ? scripts.totalCount : null;
+          const withinFreeWorkerCount = workerCount === null ? 'unverified' : workerCount < 100;
+          // A paginated first page cannot prove that the intended Worker name is unused.
+          const intendedNameVisible = scripts.success && Array.isArray(scripts.result)
+            ? scripts.result.some(worker => worker.id === 'tsumitate-plan') : null;
 
           // Account subscription results do not, by themselves, prove the
           // Workers Free/Paid tier. Keep that decision explicitly unresolved.
@@ -72,7 +80,9 @@ jobs:
             '- Existing account subdomain matches expected origin: ' + subdomainMatches,
             '- Existing isolated Worker workers.dev binding visible: ' + existingVisible,
             '- Account subscription endpoint HTTP: ' + subscriptions.status,
-            '- Workers Free/Paid tier and current usage: unverified by this check',
+            '- Existing Worker count within Free 100-Worker limit: ' + withinFreeWorkerCount,
+            '- Intended Worker name visible in returned script page: ' + (intendedNameVisible ?? 'unverified'),
+            '- Workers Free/Paid tier and current request usage: unverified by this check',
             '- Permission to create a separate Worker: unverified by GET requests',
             '- No Worker, route, DNS, billing, or deployment was changed.'
           ];
