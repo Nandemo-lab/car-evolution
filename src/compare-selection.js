@@ -1,4 +1,3 @@
-import { phaseN2014VoxyZsSpecs } from './phase-n-2014-voxy-zs-specs.js'
 import { phase4CatalogSpecs } from './phase4-catalog-specs.js'
 import { phase5CatalogSpecs } from './phase5-catalog-specs.js'
 import { phase6CatalogSpecs } from './phase6-catalog-specs.js'
@@ -592,7 +591,6 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase3ExactSpecs[key] ?? []),
     ...(phase3MoreSpecs[key] ?? []),
     ...(phase3HistoricalSpecs[key] ?? []),
-    ...(phaseN2014VoxyZsSpecs[key] ?? []),
     ...(phase4CatalogSpecs[key] ?? []),
     ...(phase5CatalogSpecs[key] ?? []),
     ...(phase6CatalogSpecs[key] ?? []),
