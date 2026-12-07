@@ -1,7 +1,7 @@
 name: Phase Q fifth-wave 956 URL isolated candidate
 on:
   push:
-    branches: ['codex/phase-q-wave5-stage-*']
+    branches: ['codex/phase-q-wave5-stage-*', 'codex/phase-r-wave5-lineage-*']
   workflow_dispatch:
 permissions:
   contents: read
