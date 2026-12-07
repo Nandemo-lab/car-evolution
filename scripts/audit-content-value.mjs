@@ -31,6 +31,7 @@ const trust = new Set(['about.html', 'contact.html', 'editorial-policy.html', 'p
 // fallback is accepted only when every reviewed public source and a concrete
 // decision table remain in the built HTML.
 const publicRecordGuides = new Map([
+  ['/used-car-repair-history-display-check.html', ['https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html', 'https://toyota.jp/ucar/about/certificate/', 'https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf']],
   ['/used-car-recall-status-before-purchase.html', ['https://renrakuda.mlit.go.jp/renrakuda/recall-search.html', 'https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html', 'https://renrakuda.mlit.go.jp/renrakuda/report.html']],
   ['/used-car-contract-cancellation-timing.html', ['https://www.faq.kokusen.go.jp/category/show/130?site_domain=default', 'https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf', 'https://www.kokusen.go.jp/soudan_topics/data/ucar.html']],
   ['/used-car-recycling-fee-estimate-check.html', ['https://www.jars.gr.jp/', 'https://www.jars.gr.jp/gus/exju0010.html', 'https://www.kokusen.go.jp/wko/pdf/wko-202403_03.pdf']],
