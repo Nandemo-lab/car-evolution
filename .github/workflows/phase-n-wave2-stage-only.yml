@@ -1,0 +1,79 @@
+name: Phase N wave 2 isolated candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase-n-wave2-stage-only.yml'
+      - 'docs/operations/phase-n-wave2-urls.json'
+      - 'scripts/phase-n-wave2-select.mjs'
+      - 'scripts/staged-release-browser-gate.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout stage-only review files
+        uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - name: Checkout fixed development source without deploying it
+        uses: actions/checkout@v4
+        with:
+          ref: 0383dd293c29bd6f772d1b85e3162c1d5f134c27
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and audit full source in isolation
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '0383dd293c29bd6f772d1b85e3162c1d5f134c27'
+          npm ci
+          npm run build:cloudflare
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+      - name: Verify exact 261 production baseline and reproduce 200-page selection
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-live.xml
+          cp gate/scripts/phase-n-wave2-select.mjs candidate/scripts/
+          node candidate/scripts/phase-n-wave2-select.mjs /tmp/carvista-wave2-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave2-reselected.json 0383dd293c29bd6f772d1b85e3162c1d5f134c27 200
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-n-wave2-urls.json'))
+          const recomputed = JSON.parse(readFileSync('/tmp/carvista-wave2-reselected.json'))
+          if (JSON.stringify(fixed) !== JSON.stringify(recomputed) ||
+              fixed.baselineUrlCount !== 261 || fixed.targetCount !== 200 ||
+              fixed.deferredCount !== fixed.candidateCount - 461 ||
+              fixed.sourceCandidateSha !== '0383dd293c29bd6f772d1b85e3162c1d5f134c27')
+            throw new Error('Second-wave paths, evidence signals, diversity, or 261 baseline changed')
+          NODE
+      - name: Package only 261 existing and 200 approved-candidate URLs
+        working-directory: candidate
+        run: |
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave2-live.xml dist/sitemap.xml dist /tmp/carvista-wave2-stage ../gate/docs/operations/phase-n-wave2-urls.json 0383dd293c29bd6f772d1b85e3162c1d5f134c27
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('/tmp/carvista-wave2-stage/phase-n-release-manifest.json'))
+          const fixed = JSON.parse(readFileSync('../gate/docs/operations/phase-n-wave2-urls.json'))
+          if (m.liveUrlCount !== 261 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 461 ||
+              m.deferredUrlCount !== fixed.deferredCount || m.deferredRedirects !== 0 || m.publicationPerformed || m.indexingPerformed ||
+              m.approvalState !== 'OWNER_APPROVAL_REQUIRED') throw new Error('Unsafe candidate manifest')
+          NODE
+      - name: Install isolated Chromium for hydrated-page audit
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test all 461 staged pages and representative 404s without publication
+        run: |
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          python3 -m http.server 4176 --bind 127.0.0.1 --directory /tmp/carvista-wave2-stage > /tmp/carvista-wave2-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4176/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave2-stage http://127.0.0.1:4176
