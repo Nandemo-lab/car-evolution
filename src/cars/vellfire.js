@@ -135,11 +135,24 @@ export default {
   heroImage: '/images/cars/vellfire/hero-gen3-3q.webp',
   generationGuide: {
     title: '20・30・40系を見分ける代表ポイント',
-    intro: 'VELLFIREは2008年登場の初代20系、2015年の2代目30系、2023年の3代目40系という3世代です。まず画像で顔つきを見比べ、販売期間と車検証の型式で確定します。',
+    intro: 'ヴェルファイアの歴代は2008年の20系、2015年の30系、2023年の40系の3世代。20系と30系の前後期は各世代内の改良です。まず顔と発売時期で候補を絞り、車検証の型式・グレード・動力で確定します。',
     items: [
       { title: '初代・20系', description: '二段積みのヘッドランプと横基調グリルで、力強く先進的な個性を確立。掲載車はブラック系のガソリン2WD代表仕様です。', meta: '2008年5月〜2015年1月 · ANH20W / GGH20W / ATH20W' },
       { title: '2代目・30系', description: '上下に分かれた鋭い灯火と大型グリルへ進化。掲載車は2015年発売時のAGH30W Z“Aエディション”・2.5Lガソリン・2WDです。', meta: '2015年1月〜2023年6月 · AGH30W / GGH30W / AYH30W' },
       { title: '3代目・40系', description: '逆スラント基調の立体的な顔とワイドなグリルが目印。掲載車はZ Premier・2.4Lターボガソリン・2WD・ブラックです。', meta: '2023年6月〜現在 · TAHA40W / AAHH40W ほか' },
+    ],
+  },
+  quickGuide: {
+    title: '20・30・40系の中古候補をどう分けるか',
+    intro: '2023年発売の40系にはZ Premierの2.4LターボガソリンとHEVがあり、外観だけで動力を決められません。2025年追加のPHEVも発売年と定員を別に確認します。',
+    items: [
+      { title: '20系と30系', text: '初代20系は2008年、2代目30系は2015年発売。各世代の改良前後を別記事で確認し、年式と車検証の型式、2列目・3列目の実車動作を照合します。' },
+      { title: '40系の動力', text: 'トヨタの2023年発売資料ではZ Premierの2.4Lターボガソリンとハイブリッドを設定。ターボ車の写真を40系HEV全体の装備・走りの根拠にせず、候補個体の動力と駆動を揃えて比べます。' },
+      { title: '送迎と駐車', text: '後席で過ごす時間と運転する時間を分けて試乗。車庫では全幅だけでなくミラー、左右の開扉、3列目を使ったときの荷物を測り、保証と支払総額を同じ見積書で比較します。' },
+    ],
+    links: [
+      { href: '/vellfire-30-zenki-kouki.html', label: '30系の改良前後を確認' },
+      { href: '/compare-alphard-vellfire.html', label: 'アルファードとの選び方を比較' },
     ],
   },
   guides: [
@@ -165,8 +178,8 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   seo: {
-    title: 'VELLFIRE 歴代モデル・20系/30系/40系の違い — CarVista',
-    description: 'トヨタ ヴェルファイア全3世代を統一画像で比較。20系・30系・40系の型式、販売期間、見分け方とデザイン進化が一目でわかる。',
+    title: 'ヴェルファイア歴代20・30・40系の違い｜型式と年式 | CarVista',
+    description: 'ヴェルファイア全3世代の型式・年式と改良前後を整理。40系Z Premierの2.4LターボとHEVを区別し、後席・駐車場・保証を中古車ごとに確認します。',
   },
   defaultIndex: 2,
   generations,

@@ -153,15 +153,15 @@ export default {
   },
   quickGuide: {
     title: 'MA15S・MA36S・MA37Sを3点で見分ける',
-    intro: '2020年登録車はMA36SかMA37Sかを先に確認し、ルーミーとの比較は後席と荷室を同条件にします。 選択した世代の大きな画像を見たあと、ライト・グリル・型式の順で確認します。',
+    intro: '2020年登録の中古車は先代MA36Sと新世代MA37Sが混在するため、年式より型式を先に確認します。2020年発売時の標準ソリオは先代より全長80mm、荷室床面長100mm拡大し、最小回転半径4.8mを維持。荷物の寸法と駐車場でこの差を試します。',
     items: [
       { title: 'MA15S｜水平グリル', text: '2011〜2015年。横基調のグリルと両側スライドドアが目印です。' },
       { title: 'MA36S｜メッシュの顔', text: '2015〜2020年。シャープなランプとメッシュ基調グリルへ変わります。' },
-      { title: 'MA37S｜2020年発売時の顔', text: '画像は2020年発売時で、2025年1月改良の顔とは異なります。MA36Sとの中古比較では年次装備表と現車を照合し、同じチャイルドシートと荷物で後席・荷室、左右ドアの動きを試します。' },
+      { title: 'MA37S｜荷室100mm拡大の条件', text: 'スズキの2020年発売資料で標準ソリオの全長は先代比80mm、荷室床面長は100mm増。MA36Sと比べる際は同じベビーカーを積み、後席位置を揃えて床面と後席の使い勝手を試します。掲載画像は2020年発売時の顔で、2025年1月改良後の顔とは異なります。' },
     ],
     links: [
       { href: '/solio-ma36s-zenki-kouki.html', label: 'MA36Sの前期・後期を見る' },
-      { href: '/solio-family-used-check.html', label: '後席・荷室を現車で比べる' },
+      { href: '/solio-ma36s-vs-ma37s.html', label: 'MA36SとMA37Sのサイズ差を確認' },
     ],
   },
   guides: [
@@ -186,8 +186,8 @@ export default {
   // representativeColor above. See "What Representative Grade and Color
   // are" in design-identity.md.
   seo: {
-    title: 'ソリオ歴代・型式｜MA15S・MA36S・MA37Sの違い | CarVista',
-    description: 'ソリオMA15S・MA36S・MA37Sの外観と型式を比較。中古MA36S・MA37Sの後席、荷室、左右ドアを家族の使い方に合わせて確認。',
+    title: 'ソリオ歴代・型式｜MA15Sの改良とMA36S・MA37Sの違い | CarVista',
+    description: 'ソリオMA15Sの2013年改良、MA36SとMA37Sの世代差を整理。2020年型の荷室床面長100mm拡大と2025年改良を分け、中古車を照合します。',
   },
   defaultIndex: 3,
   generations,
