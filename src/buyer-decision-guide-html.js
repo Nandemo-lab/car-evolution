@@ -3,6 +3,7 @@ import { phase21CostDecisionMatrices } from './data/phase21-cost-decision-matric
 import { phase22BuyerDecisionMatrices } from './data/phase22-buyer-decision-matrices.js'
 import { familyPurchaseFollowup } from './data/family-purchase-followup.js'
 import { firstYearCashFollowups } from './data/first-year-cash-followups.js'
+import { renderCostDocumentDecision } from './data/phase-p-cost-document-decisions.js'
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 const specKey = ([slug, generation, id]) => `${slug}:${generation}:${id}`
@@ -57,6 +58,6 @@ ${rows.map(([label, a, b]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(a
 <section><h2>見積りを自分の条件へ置き換える例</h2><p>${esc(guide.worked)}</p><p>ここで示す購入額、税・保険、金利、売却額はメーカー公表値ではありません。実際の見積書と契約条件に置き換え、候補の装備と現車状態を確認してください。</p></section>
 ${decisionMatrix}${warrantyWindow}<section><h2>同じ仕様を選んで${periodsText}を試算</h2><p>${esc(guide.decision)}</p><div class="guide-actions"><a href="${esc(comparison)}">この2仕様の総費用を比較</a><a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(specKey(guide.left))}">見積差額とローン返済</a><a href="/parking-clearance.html?spec=${encodeURIComponent(specKey(guide.left))}">駐車枠との差</a><a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(specKey(guide.left))}">現車チェック</a></div><p>価格、税金、保険、整備、頭金、固定年利、売却額はメーカー諸元ではありません。利用者の見積値を全候補・各期間に入力します。未入力額は0円と推定せず、計算結果を表示しません。購入総額は借入元金と重複計上しません。ローンは保有期間と同じ${loanMonthsText}、全期間固定金利・元利均等の仮定です。手数料、駐車場代、電気代、将来の実燃費は含みません。</p></section>
 <section><h2>関連する判断と公式資料</h2><p><a href="${esc(guide.related)}">${esc(guide.relatedLabel)}</a> ／ ${generationLinks}</p><ul class="sources"><li><a href="${esc(left.source)}" rel="noopener noreferrer">${esc(left.grade)}のメーカー個別諸元</a></li><li><a href="${esc(right.source)}" rel="noopener noreferrer">${esc(right.grade)}のメーカー個別諸元</a></li></ul><p>掲載した方法は購入判断のための編集上の提案です。実際の見積額、契約条件、売却額や運用費を保証しません。</p></section>
-${cashSection}${familySection}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script>${warrantyWindow ? '<script type="module" src="/src/warranty-window-page.js"></script>' : ''}</body></html>
+${cashSection}${familySection}${renderCostDocumentDecision(guide.slug)}<footer class="guide-footer"><a href="/about.html">運営情報</a><a href="/editorial-policy.html">画像・編集方針</a><a href="/contact.html">訂正依頼</a></footer></main><script type="module" src="/src/decision-guide.js"></script>${warrantyWindow ? '<script type="module" src="/src/warranty-window-page.js"></script>' : ''}</body></html>
 `
 }
