@@ -47,6 +47,16 @@ test('a large as-is bridge cost can make the break-even repaired offer below zer
   assert.equal(result.differenceYen, 10000)
 })
 
+test('confirmed direct warranty payment reduces only own repair cost, never the purchase price', () => {
+  const covered = compareRepairBeforeSale({ ...quote, confirmedWarrantyYen: '60000' })
+  assert.equal(covered.repairOwnYen, 40000)
+  assert.equal(covered.repairedNetYen, 590000)
+  assert.equal(covered.repairedPurchaseCashYen, 1910000)
+  assert.equal(covered.breakEvenRepairedOfferYen, 660000)
+  assert.throws(() => compareRepairBeforeSale({ ...quote, confirmedWarrantyYen: '100001' }), /保証会社/)
+  assert.throws(() => compareRepairBeforeSale({ ...quote, confirmedWarrantyYen: '-1' }), /保証会社/)
+})
+
 test('missing, fractional, unsafe and negative amounts never silently become zero', () => {
   for (const field of Object.keys(quote)) {
     for (const value of ['', '-1', '1.5', 'Infinity', '100000001']) {

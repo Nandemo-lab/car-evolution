@@ -1,5 +1,6 @@
 #repair-sale-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-block: 20px }
 #repair-sale-form label { display: block; line-height: 1.6 }
+#repair-sale-form > p { grid-column: 1 / -1; margin: 0; line-height: 1.7 }
 #repair-sale-form input { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px; color: #eee; background: #171b20; border: 1px solid #aeb8c2; border-radius: 4px; font: inherit }
 #repair-sale-form input:focus-visible, #repair-sale-form button:focus-visible { outline: 2px solid #e2c16b; outline-offset: 2px }
 #repair-sale-form button { grid-column: 1 / -1; min-height: 44px; width: fit-content; padding: 8px 16px; color: #101113; background: #e2c16b; border: 0; border-radius: 4px; font: inherit; cursor: pointer }

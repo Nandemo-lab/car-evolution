@@ -20,7 +20,8 @@ if (form && result) {
       const number = amount => `${amount.toLocaleString('ja-JP')}円`
       const cheaper = (difference, a, b) => difference === 0 ? '同額' : difference < 0
         ? `Aが${number(-difference)}少ない` : `Bが${number(difference)}少ない`
-      result.textContent = `事故がなければA ${number(data.a.noClaimYen)}、B ${number(data.b.noClaimYen)}（${cheaper(data.noClaimDifferenceYen)}）。対象となる修理が1回あり、修理費${number(data.repairYen)}で保険を使う単純な場合、初年度の保険料と自己負担はA ${number(data.a.firstCoveredRepairYen)}（自己負担${number(data.a.ownRepairYen)}）、B ${number(data.b.firstCoveredRepairYen)}（自己負担${number(data.b.ownRepairYen)}、${cheaper(data.firstCoveredRepairDifferenceYen)}）。翌年以降の等級・保険料、免責以外の費用は含めていません。保険を使うべきかは保険会社へ確認してください。`
+      const liquidity = data.repairCashYen === undefined ? '' : `修理時に使える現金${number(data.repairCashYen)}と比べ、修理時の自己負担の不足はA ${number(data.aRepairCashGapYen)}、B ${number(data.bRepairCashGapYen)}です。年間保険料はこの手元資金から再び差し引いていません。`
+      result.textContent = `事故がなければA ${number(data.a.noClaimYen)}、B ${number(data.b.noClaimYen)}（${cheaper(data.noClaimDifferenceYen)}）。対象となる修理が1回あり、修理費${number(data.repairYen)}で保険を使う単純な場合、初年度の保険料と自己負担はA ${number(data.a.firstCoveredRepairYen)}（自己負担${number(data.a.ownRepairYen)}）、B ${number(data.b.firstCoveredRepairYen)}（自己負担${number(data.b.ownRepairYen)}、${cheaper(data.firstCoveredRepairDifferenceYen)}）。${liquidity}翌年以降の等級・保険料、免責以外の費用は含めていません。保険を使うべきかは保険会社へ確認してください。`
     } catch (error) {
       result.textContent = error instanceof RangeError ? error.message : '入力を確認してください。'
     }

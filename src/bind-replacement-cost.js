@@ -19,10 +19,11 @@ export function bindReplacementCost(guideId) {
       const liquidity = comparison.purchaseDayShortfallMan === undefined ? '' : comparison.purchaseDayShortfallMan === 0
         ? '入力した手元資金で購入日の支払いを賄える計算です。'
         : `入力した手元資金との差は${comparison.purchaseDayShortfallMan}万円です。`
-      result.textContent = `下取りなら${describe(comparison.tradeInDifference)}、別に売るなら${describe(comparison.separateSaleDifference)}。${answer}。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に${comparison.separatePurchaseBeforeSaleMan}万円を支払います。${liquidity}これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。`
+      const day = comparison.purchaseDayShortfallMan === undefined ? '' : `借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は${comparison.tradePurchaseDayPaymentMan}万円、手元資金との差は${comparison.tradePurchaseDayShortfallMan}万円です。別売却の入金が購入後なら、別売却案の当日支払額は${comparison.separatePurchaseDayPaymentMan}万円、手元資金との差は${comparison.purchaseDayShortfallMan}万円です。借入元金と売却手取りは最終負担から再控除しません。`
+      result.textContent = `下取りなら${describe(comparison.tradeInDifference)}、別に売るなら${describe(comparison.separateSaleDifference)}。${answer}。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に${comparison.separatePurchaseBeforeSaleMan}万円を支払います。${day}${comparison.purchaseDayShortfallMan === undefined ? liquidity : ''}これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。`
       trackEvent('replacement_cost_compare', { guide_id: guideId })
     } catch {
-      result.textContent = '見積書と売却見積もりの4つの金額、手元資金を入力する場合はその金額を、0万円以上・1円単位で入力してください。'
+      result.textContent = '見積書と売却見積もりの4つの金額、手元資金と借入実行額を0万円以上・1円単位で確認してください。借入額を入れる場合は手元資金も入力します。'
     }
   })
 }

@@ -32,9 +32,18 @@ test('purchase-day gap and omitted or partial events remain explicit', () => {
 })
 
 test('rejects invalid yen, dates and borrowing above purchase amount', () => {
-  for (const patch of [{ borrowingYen: '2000001' }, { cashYen: '0.1' }, { proceedsMonth: '13' }, { monthlyLoanYen: '' }, { events: [{ month: '0', amountYen: '300' }] }]) {
+  for (const patch of [{ borrowingYen: '2000001' }, { cashYen: '0.1' }, { proceedsMonth: '13' }, { monthlyLoanYen: '' }, { events: [{ month: '13', amountYen: '300' }] }]) {
     assert.throws(() => firstYearCarCash({ ...base, ...patch }), RangeError)
   }
+})
+
+test('known insurance due on purchase day is charged once before later sale proceeds', () => {
+  const result = firstYearCarCash({ ...base, events: [{ name: '別払いの保険', month: '0', amountYen: '80000' }] })
+  assert.equal(result.rows[0].outYen, 2080000)
+  assert.equal(result.purchaseDayGapYen, 80000)
+  assert.equal(result.rows[0].events[0].name, '別払いの保険')
+  assert.equal(result.rows[3].inYen, 340000)
+  assert.equal(result.yearEndYen, firstYearCarCash({ ...base, events: [] }).yearEndYen - 80000)
 })
 
 test('changing only the sale receipt month separates liquidity from total cost', () => {

@@ -42,7 +42,7 @@ export function firstYearCarCash(input) {
   for (const item of input.events || []) {
     // Blank date and amount means a deliberately omitted, unconfirmed event.
     if ((item.month === '' || item.month == null) && (item.amountYen === '' || item.amountYen == null)) continue
-    const due = month(item.month, item.name || '一時費用')
+    const due = month(item.month, item.name || '一時費用', true)
     const amount = yen(item.amountYen, item.name || '一時費用')
     expenses[due].push({ name: String(item.name || '一時費用'), amountYen: amount })
   }
