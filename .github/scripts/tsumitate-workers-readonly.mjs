@@ -52,7 +52,7 @@ async function readDailyUsage() {
   }
 }
 
-const [verified, subdomain, preview, scripts, subscriptions, accountSettings, billableInfo, usage] = await Promise.all([
+const [userVerified, subdomain, preview, scripts, subscriptions, accountSettings, billableInfo, usage] = await Promise.all([
   read('/user/tokens/verify'),
   read(root + '/workers/subdomain'),
   read(root + '/workers/scripts/tsumitate-isolated-preview/subdomain'),
@@ -62,6 +62,7 @@ const [verified, subdomain, preview, scripts, subscriptions, accountSettings, bi
   read(root + '/billable-usage/info'),
   readDailyUsage(),
 ])
+const verified = userVerified.success ? userVerified : await read(root + '/tokens/verify')
 
 // Token policy inspection is optional: a token may not be allowed to read its
 // own metadata. Never mistake a successful scripts GET for write authority.
@@ -72,7 +73,7 @@ if (!policy?.success && tokenId) policy = await read(root + '/tokens/' + tokenId
 const policies = policy?.success && Array.isArray(policy.result?.policies) ? policy.result.policies : []
 const accountResourceMatches = resources => {
   const value = JSON.stringify(resources ?? {})
-  return value.includes(account) || value.includes('"*"')
+  return value.includes(account) || value.includes('"*"') || value.includes('com.cloudflare.api.account.*')
 }
 const canWrite = policies.some(row => row.effect === 'allow' && accountResourceMatches(row.resources) &&
   row.permission_groups?.some(group => /Workers (Scripts (Write|Edit)|Admin|Editor)/i.test(String(group.name ?? ''))))
