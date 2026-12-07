@@ -27,6 +27,19 @@ export default {
     { title: '2025年：ルークス BB系', description: 'BB1A／BB2A等へフルモデルチェンジ。かどまる四角の意匠が目印ですが、標準車、ハイウェイスター、AUTECH LINEを同じ顔として扱いません。', meta: 'BB1A〜BB6A · 4代目' },
     { title: '中古車の確認順', description: '正式車名、型式、NA／ターボ、2WD／4WD、標準系／ハイウェイスターを照合。2025年登録だけでBB系と決めず、製造時期と車台番号を販売店へ確認します。', meta: '名称 → 型式 → 動力 → 外装系統' },
   ] },
+  quickGuide: {
+    title: 'ルークスは名前・B4/BB・動力を順に確認',
+    intro: '2009年ML21S、2014年デイズ ルークスB21A、2020年B4系、2025年BB系は4世代。2025年登録でもB4とBBの両方を候補に残し、車検証の型式で分けます。',
+    items: [
+      { title: 'B4の2023年改良', text: '2020年B4系内の外観改良は2025年BB系への世代交代と別です。ハイウェイスターのV字グリルと標準車を混同せず、型式、NA／ターボ、2WD／4WD、装備年次を確認します。' },
+      { title: 'BB系の外装と安全支援', text: '掲載画像はハイウェイスターGターボ・2WD代表。標準S／XやAUTECH LINEへその装備を広げず、車両別の運転支援、後席と電動ドア、タイヤ条件を販売店の装備表で照合します。' },
+      { title: '軽の車庫と支払総額', text: '2WD／4WDでは公式諸元の全高・燃費が異なる条件があります。実車のミラー、駐車枠と後席開口を測り、燃料費、タイヤ、納車整備、保証、下取り手取りを同じ使用期間で比べます。' },
+    ],
+    links: [
+      { href: '/roox-b4-vs-bb.html', label: 'B4系とBB系の代表値を比較' },
+      { href: '/roox-bb-standard-vs-highwaystar.html', label: 'BB系の標準車とハイウェイスター' },
+    ],
+  },
   guides: [{ href: '/roox-bb-standard-vs-highwaystar.html', label: 'BB系標準車とハイウェイスター', description: '2025年型のS／XとGターボ、運転支援仕様を分けて確認。', image: '/images/cars/roox/bb2a-2025-highway-star.webp' }, { href: '/roox-b4-vs-bb.html', label: 'ルークスB4系・BB系の違い', title: 'ルークス旧型と新型の違い', description: 'ハイウェイスターGターボ・2WDで新旧を比較。', image: '/images/cars/roox/bb2a-2025-highway-star.webp' }],
-  seo: { title: 'ルークス 歴代・型式｜ML21S・B21A・B4系・BB系の違い | CarVista', description: '日産ルークスの初代ML21S、デイズ ルークスB21A、B4系、BB系を整理。公式諸元で2WD・4WDの全高・燃費差、名称、改良、中古車確認順を解説します。' }, defaultIndex: 1, generations,
+  seo: { title: 'ルークス歴代型式｜ML21S・B21A・B4系・BB系 | CarVista', description: '日産ルークス4世代の名称と型式、2023年B4改良と2025年BBへの交代を分ける。NA／ターボと駆動、後席・車庫・保証を中古個体で確認します。' }, defaultIndex: 1, generations,
 }
