@@ -619,14 +619,15 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'rav4-60-2025-z-vs-adventure-grade', car: 'rav4',
+    actionHref: '/choose-two-vehicles.html?left=rav4%3A1&leftGrade=catalog-202512-10161352&right=rav4%3A1&rightGrade=catalog-202512-10161353&candidates=rav4%3A1%3Acatalog-202512-10161352%2Crav4%3A1%3Acatalog-202512-10161353', actionLabel: 'この2グレードを支払総額で比較',
     title: 'RAV4 6代目のZとAdventure｜全幅25mm差と40万円差をどう選ぶ',
     intro: '2025年12月発売時の6代目RAV4、ZとAdventureのHEV・E-Four同士を比べます。50系のAdventureや後発のPHEVとは分けて確認します。',
     answer: '発売時のトヨタ公式資料ではZは全幅1,855mm、Adventureは1,880mm。どちらもHEV・E-Fourで、希望小売価格はZ 490万円、Adventure 450万円です。Adventureの専用ノーズと大型アーチモールは車庫幅と乗降余地に関わるため、40万円差を外観の好みだけで判断しません。',
     image: '/images/cars/rav4/axan64-2025-hev-z.webp', imageLabel: '2025年のRAV4 6代目HEV Zを題材にした制作画像。Adventureの顔や専用アーチを示さず、完全照合は未確認です。',
-    facts: [['対象', '2025年12月17日発売時の6代目HEV・E-Four Z/Adventure'],['寸法', 'Zは全長4,600×全幅1,855×全高1,680mm、Adventureは全長4,620×全幅1,880×全高1,680mm'],['発売時価格', 'Z 4,900,000円、Adventure 4,500,000円。リサイクル料金などは別'],['Zの外装', 'ボディ同色バンパー、メッシュグリルなどのSUVハンマーヘッド意匠'],['Adventureの外装', '専用の高いノーズピーク、大型アーチモール、専用内装色ミネラル']],
+    facts: [['対象', '2025年12月17日発売時の6代目HEV・E-Four Z/Adventure'],['寸法', 'Zは全長4,600×全幅1,855×全高1,680mm、Adventureは全長4,620×全幅1,880×全高1,680mm'],['幅1,900mmの車庫を仮定', '公表車体幅との差はZが45mm、Adventureが20mm。ミラー・ドア・設備の余白は別に測る'],['発売時価格', 'Z 4,900,000円、Adventure 4,500,000円。リサイクル料金などは別'],['Zの外装', 'ボディ同色バンパー、メッシュグリルなどのSUVハンマーヘッド意匠'],['Adventureの外装', '専用の高いノーズピーク、大型アーチモール、専用内装色ミネラル']],
     inspection: '同じ6代目でも2026年改良やPHEV予定車と発売時のHEVを混ぜません。Z公式代表写真はオプション装着車なので、標準の顔や装備は注文書と装備表へ戻します。Adventureもタイヤ、外装用品を後付けした別仕様との取り違えを避け、純正グレードを確認します。',
-    decision: 'まず車庫の幅制限を調べ、Adventureの1,880mmが許容されるか確認します。そのうえで隣車がいる状態の後席乗降、バックゲート、同じ荷物を積む実車テストを行い、40万円の車両価格差に選ぶ用品と保険を足して総額で比べてください。駆動名だけで雪道の制動を保証しません。',
-    sources: [['トヨタ 2025年新型RAV4発売・グレード別寸法と価格','https://global.toyota/jp/newsroom/toyota/43738655.html'],['トヨタ 2026年RAV4一部改良・改良後の対象時期','https://global.toyota/jp/newsroom/toyota/44936457.html']], related: '/rav4-50-vs-60.html',
+    decision: 'まず車庫の幅制限を調べ、Adventureの1,880mmが許容されるか確認します。たとえば幅1,900mmの規約でも車体幅との差はZ 45mm、Adventure 20mmだけで、両側のドアやミラーを開ける幅ではありません。隣車がいる状態で後席乗降、バックゲート、同じ荷物の実車テストを行い、発売時の40万円の本体価格差を現時点の中古相場に置き換えず、用品と保険を含む実見積総額で比べます。駆動名だけで雪道の制動を保証しません。',
+    sources: [['トヨタ 2025年新型RAV4発売・グレード別寸法と価格','https://global.toyota/jp/newsroom/toyota/43738655.html'],['トヨタ 2025年HEV Z個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161352/'],['トヨタ 2025年HEV Adventure個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161353/'],['トヨタ 2026年RAV4一部改良・改良後の対象時期','https://global.toyota/jp/newsroom/toyota/44936457.html']], related: '/rav4-50-vs-60.html',
   },
   {
     slug: 'freed-2026-air-ex-black-style-vs-standard', car: 'freed',
