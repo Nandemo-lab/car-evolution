@@ -6,9 +6,9 @@ import { phaseQMazdaCx52025BlackDriveSpecs } from '../src/phase-q-mazda-cx5-2025
 const rows = phaseQMazdaCx52025BlackDriveSpecs['cx-5:0']
 const find = (grade, drive) => rows.find(row => row.grade.includes(grade) && row.drive === drive)
 
-test('six exact 2025 Mazda grade columns are distinct from previously registered grades', () => {
-  assert.equal(rows.length, 6)
-  assert.equal(new Set(rows.map(row => row.id)).size, 6)
+test('eight exact 2025 Mazda grade columns are distinct from previously registered grades', () => {
+  assert.equal(rows.length, 8)
+  assert.equal(new Set(rows.map(row => row.id)).size, 8)
   const earlier = availableComparisonSpecs('cx-5', 0).filter(row => !rows.some(candidate => candidate.id === row.id))
   const earlierColumns = new Set(earlier.map(row => row.sourceTableColumn || row.sourceColumn).filter(Boolean))
   for (const row of rows) {
@@ -28,5 +28,7 @@ test('fuel and mass comparison uses matched engine and drive rather than optione
   assert.deepEqual([gasFF.weight, gasAWD.weight, gasFF.fuelEconomy.kmPerL, gasAWD.fuelEconomy.kmPerL], [1550, 1610, 14.6, 14.0])
   assert.deepEqual([dieselFF.weight, dieselAWD.weight, dieselFF.fuelEconomy.kmPerL, dieselAWD.fuelEconomy.kmPerL], [1650, 1710, 17.4, 16.6])
   assert.equal(find('XD Drive Edition', 'FF').weight, 1650)
+  assert.deepEqual([find('XD Sports Appearance', 'FF').weight, find('XD Sports Appearance', '4WD').weight], [1650, 1710])
+  assert.deepEqual([find('XD Sports Appearance', 'FF').fuelEconomy.kmPerL, find('XD Sports Appearance', '4WD').fuelEconomy.kmPerL], [17.4, 16.6])
   assert.match(find('XD Drive Edition', '4WD').sourceCondition, /サンルーフ.*\+10kg/)
 })
