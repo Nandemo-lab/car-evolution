@@ -960,6 +960,12 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/voxy/gen4-2022.webp',
     models: [{ name: 'ヴォクシー歴代', url: '/cars/voxy.html' }, { name: 'シエンタ歴代', url: '/cars/sienta.html' }],
   },
+  'sale-loan-balance-purchase-cash.html': {
+    name: '車の売却時の残債と買い替え資金',
+    title: `車売却のローン残債と買い替え資金を計算 | ${SITE_NAME}`,
+    description: '売却見積額から一括精算額と確定費用を引き、買い替えに使える手取りと購入日の必要資金を1円単位で計算。入金時期と所有権解除も確認します。',
+    image: '', models: [{ name: '下取りと別売却', url: '/trade-in-vs-separate-sale.html' }],
+  },
   'used-car-condition-checklist.html': {
     name: '中古車の現車確認チェックリスト',
     title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,

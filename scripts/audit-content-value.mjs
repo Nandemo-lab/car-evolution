@@ -34,6 +34,7 @@ const publicRecordGuides = new Map([
   ['/used-car-contract-cancellation-timing.html', ['https://www.faq.kokusen.go.jp/category/show/130?site_domain=default', 'https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf', 'https://www.kokusen.go.jp/soudan_topics/data/ucar.html']],
   ['/used-car-recycling-fee-estimate-check.html', ['https://www.jars.gr.jp/', 'https://www.jars.gr.jp/gus/exju0010.html', 'https://www.kokusen.go.jp/wko/pdf/wko-202403_03.pdf']],
   ['/used-car-mileage-meter-replacement-check.html', ['https://www.aftc.or.jp/contents/mc/kiyaku/chuuko/hanbai.html', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html', 'https://wwwtb.mlit.go.jp/tohoku/fs/pdf-file/fs-805.pdf#page=104']],
+  ['/sale-loan-balance-purchase-cash.html', ['https://www.jpuc.or.jp/useful/article/loan/', 'https://www.jpuc.or.jp/useful/article/car-appraisal-guide-1/', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html']],
 ])
 // The 2023 Corolla Cross artwork failed a direct manufacturer-catalogue
 // comparison. These four guides keep their sourced specifications and an
