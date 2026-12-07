@@ -62,7 +62,7 @@ export async function selectWave5({ dist, candidateXml, wave4, sourceCandidateSh
     version: 1, sourceCandidateSha, wave4SourceSha: wave4.sourceCandidateSha,
     baselineUrlCount: 856, baselinePaths, targetCount,
     candidateCount: candidates.length, eligibleCount: eligible.length,
-    deferredCount: candidates.length - baseline.length - selected.length,
+    deferredCount: candidates.length - baseline.size - selected.length,
     qualityHeldPaths: [...hold],
     policy: 'Source-backed decision, exact numeric comparison or image evidence; five repetitive guides withheld. Scores proxy intent, not measured traffic.',
     selected, deferred: candidates.filter(path => !baseline.has(path) && !selectedSet.has(path)),
