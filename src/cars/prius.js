@@ -92,7 +92,7 @@ export default {
       { title: '60系｜HEVとPHEVを分ける', text: '2023年発売時のHEVは1月、PHEVは3月に登場し、PHEVはZグレードに設定。薄いハンマーヘッドランプだけでは動力を見分けられません。MXWH60／65とZVW60／65などの型式、充電口、装備表を確認し、自宅・外出先の充電可否と支払総額を分けて比べます。' },
     ],
     links: [
-      { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後を画像比較' },
+      { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後と公式後方写真の確認' },
       { href: '/prius-30-vs-50.html', label: '30系と50系の世代比較' },
       { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認順' },
       { href: '/prius-50-vs-60.html', label: '50系と60系の世代比較' },
