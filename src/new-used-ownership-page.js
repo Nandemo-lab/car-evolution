@@ -35,7 +35,7 @@ if (form && result) {
       for (const [label, key, sign] of [
         ['支払総額', 'purchaseYen'], ['見積書にない確定費用', 'extraYen'],
         [`${years}年分の年間費用`, 'runningForTermYen'], ['借入利息・別途費用', 'financeYen'],
-        ['保有年数後の売却想定額（控除）', 'resaleYen', -1], ['差引負担額', 'totalYen'],
+        ['保有年数後の売却想定額（控除）', 'resaleYen', -1], ['売却時の確定費用', 'saleFeesYen'], ['差引負担額', 'totalYen'],
       ]) {
         const row = document.createElement('tr')
         const heading = document.createElement('th'); heading.scope = 'row'; heading.textContent = label
@@ -49,7 +49,7 @@ if (form && result) {
       }
       table.append(body); scroll.append(table); result.append(scroll)
       const note = document.createElement('p')
-      note.textContent = '支払総額には購入車の元本を含みます。頭金や借入元本を再度加算せず、売却想定額を一度だけ差し引きます。借入利息・別途費用には、支払総額に含まれない額だけを入力してください。今の車の売却や下取りは新車・中古車の同じ条件で比較する場合も、購入支払総額との控除関係を別途確認します。'
+      note.textContent = '支払総額には購入車の元本を含みます。頭金や借入元本を再度加算せず、売却想定額を一度だけ差し引き、売却時の確定費用を一度だけ足します。売却額を既に手取りで入力した場合は売却費用欄を0円にしてください。借入利息・別途費用には、支払総額に含まれない額だけを入力してください。今の車の売却や下取りは新車・中古車の同じ条件で比較する場合も、購入支払総額との控除関係を別途確認します。'
       result.append(note)
     } catch (error) {
       result.textContent = error instanceof RangeError ? error.message : '入力を確認してください。'

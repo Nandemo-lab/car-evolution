@@ -16,14 +16,17 @@ function oneCandidate(input, prefix, label, years) {
   const annualYen = amount(input[`${prefix}AnnualYen`], `${label}の年間費用`)
   const financeYen = amount(input[`${prefix}FinanceYen`], `${label}の借入利息・別途費用`)
   const resaleYen = amount(input[`${prefix}ResaleYen`], `${label}の売却想定額`)
+  const saleFeesRaw = input[`${prefix}SaleFeesYen`]
+  const saleFeesYen = saleFeesRaw === undefined ? 0 : amount(saleFeesRaw, `${label}の売却時の確定費用`)
   // The loan principal is already in purchaseYen. No down payment or loan
   // principal input is accepted here, and a resale amount is subtracted once.
   const purchaseLessResaleYen = purchaseYen - resaleYen
   return {
-    purchaseYen, extraYen, annualYen, financeYen, resaleYen,
+    purchaseYen, extraYen, annualYen, financeYen, resaleYen, saleFeesYen,
+    resaleNetYen: resaleYen - saleFeesYen,
     purchaseLessResaleYen,
     runningForTermYen: annualYen * years,
-    totalYen: purchaseLessResaleYen + extraYen + annualYen * years + financeYen,
+    totalYen: purchaseLessResaleYen + extraYen + annualYen * years + financeYen + saleFeesYen,
   }
 }
 

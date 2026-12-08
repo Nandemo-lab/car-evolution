@@ -4,11 +4,12 @@
 <nav class="guide-nav" aria-label="サイト内の移動"><a href="/">CarVista</a><a href="/trade-in-vs-separate-sale.html">下取りと別売却</a></nav>
 <header class="guide-hero"><h1>売却査定に幅があるときの買い替え資金を比較</h1><p>買取先の査定が減額条件付きなら、高い提示額だけを頭金に入れると購入日に資金が足りなくなる場合があります。同じ車について書面で確認した低い方・高い方の査定額を入れ、旧車の残債と購入日の借入実行額を分けて比較します。</p></header>
 <section class="guide-answer"><h2>この計算で分かること</h2><p>査定の下限と上限で、購入日と売却精算後に必要な追加現金がいくら違うかを示します。入金が購入日より後なら、売却額が高くても購入日の支払には使えません。査定の幅は市場相場から推測せず、同じ車・同じ引渡条件の提示書面で確かめてください。購入日の借入実行額は金融機関が実際に支払日に交付する額を入力します。審査中の希望借入額や売却予定額を含めると、購入日の手元資金を過大に見積もります。</p></section>
-<section><h2>査定書と支払日をそろえて入力</h2><p>査定額は旧車ローン精算前の額です。最低額・最高額が同じなら同額を入力してください。旧車の残債と売却費用は各ケースから一度だけ差し引きます。下取り控除済みの新車見積を購入総額へ入れないでください。該当しない費用だけ0円にし、未確認の欄を0円とみなしません。入力値は保存・送信しません。</p>
+<section><h2>査定書と支払日をそろえて入力</h2><p>査定額は旧車ローン精算前の額です。最低額・最高額が同じなら同額を入力してください。旧車の残債と売却費用は各ケースから一度だけ差し引きます。下取り控除済みの新車見積を購入総額へ入れないでください。該当しない費用だけ0円にし、未確認の欄を0円とみなしません。売却入金より前に旧車の残債を一部先払いする契約なら、購入日までの支払額を先払い欄に入力します。一括精算額の内数であり、売却精算後の総額へ再加算しません。先払いがない場合は0円と入力します。売却入金が購入日前なら先払い欄は0円にしてください。入力値は保存・送信しません。</p>
 <form id="sale-offer-range-form">
 <label>低い方の査定額（円・残債精算前）<input name="lowOfferYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
 <label>高い方の査定額（円・残債精算前）<input name="highOfferYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
 <label>旧車ローンの一括精算額（円）<input name="payoffYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
+<label>売却代金の入金前に購入日までに先払いする旧車残債（円）<input name="earlyPayoffYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
 <label>売却の確定費用（円・精算額に含まれないもの）<input name="saleFeesYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>
 <label>次の車の購入日に払う総額（円・下取り控除前）<input name="purchaseYen" type="number" min="1" max="100000000" step="1" inputmode="numeric" required></label>
 <label>購入日に実行される新しい借入額（円）<input name="borrowingYen" type="number" min="0" max="100000000" step="1" inputmode="numeric" required></label>

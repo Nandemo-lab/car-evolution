@@ -19,6 +19,8 @@ export function compareSaleOfferRange(input) {
   const lowOffer = yen(input.lowOfferYen, '低い方の査定額')
   const highOffer = yen(input.highOfferYen, '高い方の査定額')
   const payoff = yen(input.payoffYen, '旧車の一括精算額')
+  const hasEarlyPayoff = input.earlyPayoffYen !== undefined
+  const earlyPayoff = hasEarlyPayoff ? yen(input.earlyPayoffYen, '売却入金前の先払い残債') : 0
   const saleFees = yen(input.saleFeesYen, '売却の確定費用')
   const purchase = yen(input.purchaseYen, '購入日の支払総額')
   const borrowing = yen(input.borrowingYen, '購入日に実行される借入金')
@@ -31,10 +33,13 @@ export function compareSaleOfferRange(input) {
     throw new RangeError('旧車の売却精算が購入日前か購入日後かを選んでください。')
   }
   const before = input.receiptTiming === 'before'
+  if (earlyPayoff > payoff || before && earlyPayoff > 0) {
+    throw new RangeError('先払い残債は旧車の一括精算額以下にし、売却入金が購入後の場合だけ入力してください。')
+  }
   const withoutSaleYen = cash + borrowing - purchase
   const scenario = offer => {
     const netSaleYen = offer - payoff - saleFees
-    const purchaseDayBalanceYen = withoutSaleYen + (before ? netSaleYen : 0)
+    const purchaseDayBalanceYen = withoutSaleYen + (before ? netSaleYen : -earlyPayoff)
     const afterSaleBalanceYen = withoutSaleYen + netSaleYen
     return {
       offerYen: offer, netSaleYen, purchaseDayBalanceYen, afterSaleBalanceYen,
@@ -45,9 +50,10 @@ export function compareSaleOfferRange(input) {
   return {
     low: scenario(lowOffer), high: scenario(highOffer),
     receiptTiming: input.receiptTiming,
+    ...(hasEarlyPayoff ? { earlyPayoffYen: earlyPayoff } : {}),
     breakEvenOfferYen: purchase - cash - borrowing + payoff + saleFees,
     // A later, higher offer cannot fund a purchase-day shortage.
-    purchaseDayGapIndependentOfOfferYen: before ? 0 : Math.max(0, -withoutSaleYen),
+    purchaseDayGapIndependentOfOfferYen: before ? 0 : Math.max(0, earlyPayoff - withoutSaleYen),
     reserveRangeYen: scenario(lowOffer).reserveYen - scenario(highOffer).reserveYen,
   }
 }
