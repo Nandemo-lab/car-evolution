@@ -69,6 +69,7 @@ import { phase30NissanRooxEquipmentSpecs } from './phase30-nissan-roox-equipment
 import { phase34VerifiedContrastSpecs } from './phase34-verified-contrast-specs.js'
 import { phase35NissanRoox2025Specs } from './phase35-nissan-roox-2025-specs.js'
 import { phase36SubaruForesterHeritageSpecs } from './phase36-subaru-forester-heritage-specs.js'
+import { phaseRSubaruForesterShGradeSpecs } from './phase-r-subaru-forester-sh-grade-specs.js'
 import { phase37NissanRoox2020Specs } from './phase37-nissan-roox-2020-specs.js'
 import { phase38NissanRoox2023Specs } from './phase38-nissan-roox-2023-specs.js'
 import { phase64NissanElgrandE52LaunchSpecs } from './phase64-nissan-elgrand-e52-launch-specs.js'
@@ -733,6 +734,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase34VerifiedContrastSpecs[key] ?? []),
     ...(phase35NissanRoox2025Specs[key] ?? []),
     ...(phase36SubaruForesterHeritageSpecs[key] ?? []),
+    ...(phaseRSubaruForesterShGradeSpecs[key] ?? []),
     ...(phase37NissanRoox2020Specs[key] ?? []),
     ...(phase38NissanRoox2023Specs[key] ?? []),
     ...(phase64NissanElgrandE52LaunchSpecs[key] ?? []),
