@@ -20,3 +20,37 @@ export function reviewRepairHistory({ advertisement, display, locationNote, vehi
     ],
   }
 }
+
+function quotedYen(raw, label) {
+  if ((typeof raw !== 'number' && typeof raw !== 'string') || !/^\d+$/.test(String(raw).trim())) {
+    throw new RangeError(`${label}を1円単位で確認してください。未確認額は0円として扱いません。`)
+  }
+  const value = Number(raw)
+  if (!Number.isSafeInteger(value) || value > 100000000) throw new RangeError(`${label}は0〜1億円で入力してください。`)
+  return value
+}
+
+// This is only a cash-timing calculation for the same identified vehicle.
+// A seller's direct payment to the repair shop is not a price discount and
+// must not be deducted from the purchase quote a second time.
+export function repairHistoryPurchaseCash(input) {
+  if (input.vehicleMatch !== 'yes') throw new RangeError('同じ車台番号の購入見積と修理見積を照合してから計算してください。')
+  const purchase = quotedYen(input.purchaseYen, '購入支払総額')
+  const repair = quotedYen(input.separateRepairYen, '支払総額に含まれない確定修理費')
+  const seller = quotedYen(input.sellerRepairYen, '販売店が修理店へ直接支払う額')
+  const borrowing = quotedYen(input.borrowingYen, '購入日に実行される借入金')
+  const cash = quotedYen(input.cashYen, '購入前に使える現金')
+  if (purchase === 0 || seller > repair || borrowing > purchase) {
+    throw new RangeError('購入支払総額、修理費内の販売店直接負担、購入額以下の借入を確認してください。')
+  }
+  if (!['purchase', 'later'].includes(input.repairDue)) throw new RangeError('自己負担の修理費を払う時期を選んでください。')
+  const repairOwnYen = repair - seller
+  const purchaseDayCashNeedYen = purchase - borrowing + (input.repairDue === 'purchase' ? repairOwnYen : 0)
+  return {
+    repairOwnYen,
+    purchaseDayCashNeedYen,
+    purchaseDayGapYen: Math.max(0, purchaseDayCashNeedYen - cash),
+    laterRepairYen: input.repairDue === 'later' ? repairOwnYen : 0,
+    totalGapAfterRepairYen: Math.max(0, purchase + repairOwnYen - borrowing - cash),
+  }
+}

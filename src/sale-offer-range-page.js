@@ -16,7 +16,7 @@ form?.addEventListener('submit', event => {
     const values = Object.fromEntries(new FormData(form).entries())
     const comparison = compareSaleOfferRange(values)
     const intro = document.createElement('p')
-    intro.textContent = `低い方の査定でも不足しないための追加現金は最大${money(comparison.low.reserveYen)}。査定幅だけで必要な準備額は${money(comparison.reserveRangeYen)}変わります。これは借入を購入日に実行し、売却精算が入力した時期に一度だけ入る仮定です。`
+    intro.textContent = `低い方の査定でも不足しないための追加現金は最大${money(comparison.low.reserveYen)}。査定幅だけで必要な準備額は${money(comparison.reserveRangeYen)}変わります。これは借入を購入日に実行し、旧車残債の先払い${money(comparison.earlyPayoffYen ?? 0)}を購入日までに支払い、売却精算が入力した時期に一度だけ入る仮定です。先払いは一括精算額の内数で、売却後に再び差し引きません。`
     result.append(intro)
     const table = document.createElement('table')
     table.innerHTML = '<thead><tr><th scope="col">確認する段階</th><th scope="col">低い方の査定</th><th scope="col">高い方の査定</th></tr></thead>'

@@ -27,6 +27,18 @@ test('one-yen changes to a quote or resale survive, no integer rounding or extra
   assert.equal(oneYen.differenceYen, -429998)
 })
 
+test('sale cost is added once after gross resale, while a net proceeds input needs a zero sale fee', () => {
+  const gross = compareNewUsedOwnership({ ...example, newSaleFeesYen: '50000', usedSaleFeesYen: '100000' })
+  const net = compareNewUsedOwnership({ ...example, newResaleYen: '1750000', newSaleFeesYen: '0',
+    usedResaleYen: '700000', usedSaleFeesYen: '0' })
+  assert.equal(gross.newer.resaleNetYen, 1750000)
+  assert.equal(gross.used.resaleNetYen, 700000)
+  assert.equal(gross.newer.totalYen, net.newer.totalYen)
+  assert.equal(gross.used.totalYen, net.used.totalYen)
+  assert.equal(gross.differenceYen, net.differenceYen)
+  assert.throws(() => compareNewUsedOwnership({ ...example, newSaleFeesYen: '' }), /売却時/)
+})
+
 test('unknown fields, invalid duration, and oversized amounts cannot silently become zero', () => {
   for (const years of ['', '0', '11', '3.5', '-1', 'NaN']) {
     assert.throws(() => compareNewUsedOwnership({ ...example, years }), RangeError)
@@ -40,7 +52,7 @@ test('unknown fields, invalid duration, and oversized amounts cannot silently be
 test('page requires matching ownership horizon and no double counting before showing a result', () => {
   const html = readFileSync(new URL('../new-vs-used-ownership-cost.html', import.meta.url), 'utf8')
   for (const field of ['years', 'newPurchaseYen', 'newExtraYen', 'newAnnualYen', 'newFinanceYen',
-    'newResaleYen', 'usedPurchaseYen', 'usedExtraYen', 'usedAnnualYen', 'usedFinanceYen', 'usedResaleYen']) {
+    'newResaleYen', 'newSaleFeesYen', 'usedPurchaseYen', 'usedExtraYen', 'usedAnnualYen', 'usedFinanceYen', 'usedResaleYen', 'usedSaleFeesYen']) {
     assert.match(html, new RegExp(`name="${field}"[^>]*required`))
   }
   assert.match(html, /name="noDuplicates"[^>]*required/)

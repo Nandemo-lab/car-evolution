@@ -33,6 +33,18 @@ test('later sale cannot repair a purchase-day shortage even at a higher offer', 
   assert.equal(later.reserveRangeYen, 0)
 })
 
+test('documented early old-loan payoff worsens purchase-day liquidity without charging payoff twice', () => {
+  const later = compareSaleOfferRange({ ...input, receiptTiming: 'after', earlyPayoffYen: '200000' })
+  assert.equal(later.low.purchaseDayGapYen, 300000)
+  assert.equal(later.high.purchaseDayGapYen, 300000)
+  assert.equal(later.low.afterSaleBalanceYen, -60000)
+  assert.equal(later.high.afterSaleBalanceYen, 240000)
+  assert.equal(later.breakEvenOfferYen, 960000)
+  assert.equal(later.purchaseDayGapIndependentOfOfferYen, 300000)
+  assert.throws(() => compareSaleOfferRange({ ...input, earlyPayoffYen: '200000' }), /先払い残債/)
+  assert.throws(() => compareSaleOfferRange({ ...input, receiptTiming: 'after', earlyPayoffYen: '850001' }), /先払い残債/)
+})
+
 test('an underwater old loan makes the sale-day shortfall explicit', () => {
   const result = compareSaleOfferRange({ ...input, payoffYen: '1300000',
     cashYen: '700000', receiptTiming: 'after' })
@@ -63,6 +75,7 @@ test('new page is reachable, has explicit inputs and does not transmit visitor q
   const config = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8')
   const script = readFileSync(new URL('../src/sale-offer-range-page.js', import.meta.url), 'utf8')
   for (const field of Object.keys(input)) assert.match(page, new RegExp(`name="${field}"[^>]*required`))
+  assert.match(page, /name="earlyPayoffYen"[^>]*required/)
   assert.match(hub, /href="\/replacement-sale-offer-range\.html"/)
   assert.match(config, /'replacement-sale-offer-range\.html': \{/)
   assert.doesNotMatch(script, /trackEvent|fetch\(|localStorage|sessionStorage/)
