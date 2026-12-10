@@ -1,0 +1,57 @@
+name: CarVista Cloudflare account read-only audit
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/carvista-account-readonly.yml
+      - .github/scripts/carvista-account-readonly.mjs
+      - docs/operations/phase-p-carvista-readonly-automation.md
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/carvista-account-readonly.yml
+      - .github/scripts/carvista-account-readonly.mjs
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check .github/scripts/carvista-account-readonly.mjs
+      - name: Assert separated credentials and read-only API calls
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const script = readFileSync('.github/scripts/carvista-account-readonly.mjs', 'utf8')
+          const workflow = readFileSync('.github/workflows/carvista-account-readonly.yml', 'utf8')
+          const inspect = workflow.slice(workflow.lastIndexOf('  inspect:'))
+          if ((script.match(/method:\s*'POST'/g) ?? []).length !== 1 ||
+              !script.includes("base + '/graphql'") || !script.includes('const query = `query(')) process.exit(1)
+          if (/method:\s*'(?:PUT|PATCH|DELETE)'/.test(script) ||
+              !inspect.includes('CARVISTA_CF_ACCOUNT_AUDIT_TOKEN') ||
+              !inspect.includes('CARVISTA_CF_ACCOUNT_AUDIT_ID')) process.exit(1)
+          if (/CARVISTA_CF_DEPLOY_TOKEN|CARVISTA_CF_READ_TOKEN|carvista-production|carvista-zone-read/.test(inspect)) process.exit(1)
+          NODE
+
+  inspect:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect Worker, plan, usage and production sample
+        env:
+          CARVISTA_CF_ACCOUNT_AUDIT_TOKEN: ${{ secrets.CARVISTA_CF_ACCOUNT_AUDIT_TOKEN }}
+          CARVISTA_CF_ACCOUNT_AUDIT_ID: ${{ vars.CARVISTA_CF_ACCOUNT_AUDIT_ID }}
+        run: node .github/scripts/carvista-account-readonly.mjs
