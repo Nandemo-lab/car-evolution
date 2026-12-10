@@ -11,7 +11,7 @@ test('body variant aliases are backed by a published grade or generation rather 
   const cases = [
     [jimny, 'jimny', ['NOMADE', 'ジムニーノマド'], /ジムニーノマド/, 1],
     [jimny, 'jimny', ['SIERRA', 'ジムニーシエラ'], /ジムニーシエラ/, 0],
-    [legacy, 'legacy', ['Outback', 'アウトバック'], /Outback/i, null],
+    [legacy, 'legacy', ['Outback', 'アウトバック'], /Outback|アウトバック/i, null],
     [legacy, 'legacy', ['Touring Wagon', 'ツーリングワゴン'], /Touring Wagon/i, null],
   ]
   for (const [car, slug, queries, evidence, generation] of cases) {

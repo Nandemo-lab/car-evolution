@@ -2,11 +2,13 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { carCostRound3Guides } from '../src/data/phase19-cost-round3-guides.js'
+import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase21CostDecisionMatrices } from '../src/data/phase21-cost-decision-matrices.js'
 
-test('five purchase guides compare distinct cash flows in visible source-backed tables', () => {
-  assert.deepEqual(Object.keys(phase21CostDecisionMatrices).sort(), carCostRound3Guides.map(guide => guide.slug).sort())
-  for (const guide of carCostRound3Guides) {
+test('purchase guides compare distinct cash flows in visible source-backed tables', () => {
+  const matrixGuides = [...carCostRound3Guides, ...buyerDecisionGuides.filter(guide => phase21CostDecisionMatrices[guide.slug])]
+  assert.deepEqual(Object.keys(phase21CostDecisionMatrices).sort(), matrixGuides.map(guide => guide.slug).sort())
+  for (const guide of matrixGuides) {
     const matrix = phase21CostDecisionMatrices[guide.slug]
     assert.equal(matrix.rows.length, 3)
     const html = readFileSync(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')

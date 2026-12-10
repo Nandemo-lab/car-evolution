@@ -85,17 +85,18 @@ export default {
   },
   quickGuide: {
     title: '30系・50系・60系の違いを見落とさない',
-    intro: '写真で世代を絞り、車検証の型式と改良時期で確定します。',
+    intro: '写真で世代を絞り、車検証の型式と改良時期で確定します。60系の2023年発売時はHEVが1月、PHEVが3月で、同じ顔でも駆動方式と充電環境を別に検討します。',
     items: [
       { title: '30系', text: 'ZVW30。2011年12月の改良で前後ランプとバンパーが変化。前後期は同じ世代です。' },
       { title: '50系｜2018年12月の境界', text: 'ZVW50／51／55。改良でランプなどの意匠が変わり、Toyota Safety Senseが全車標準に。写真だけで前後期を決めず、運転支援の採否、駆動用電池の診断・保証、整備記録と支払総額を車両ごとに比べます。' },
-      { title: '60系｜HEVとPHEVを分ける', text: 'MXWH60／65やZVW60／65。薄いハンマーヘッドランプで世代を絞り、HEV・PHEV、グレード、駆動方式を車検証と装備表で確認します。' },
+      { title: '60系｜HEVとPHEVを分ける', text: '2023年発売時のHEVは1月、PHEVは3月に登場し、PHEVはZグレードに設定。薄いハンマーヘッドランプだけでは動力を見分けられません。MXWH60／65とZVW60／65などの型式、充電口、装備表を確認し、自宅・外出先の充電可否と支払総額を分けて比べます。' },
     ],
     links: [
-      { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後を画像比較' },
+      { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後と公式後方写真の確認' },
       { href: '/prius-30-vs-50.html', label: '30系と50系の世代比較' },
       { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認順' },
       { href: '/prius-50-vs-60.html', label: '50系と60系の世代比較' },
+      { href: '/prius-60-hev-vs-phev-choice.html', label: '60系HEVとPHEVの充電条件を比較' },
     ],
   },
   evolutionNotes: [

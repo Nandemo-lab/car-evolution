@@ -1,0 +1,29 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { phaseSToyotaFamilyBuyers } from '../src/data/phase-s-toyota-family-buyers.js'
+import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
+
+test('five 2018/19 Toyota family purchase questions retain exact seats, safety and source boundaries', async () => {
+  assert.equal(phaseSToyotaFamilyBuyers.length, 5)
+  assert.equal(new Set(phaseSToyotaFamilyBuyers.map(guide => guide.slug)).size, 5)
+  for (const guide of phaseSToyotaFamilyBuyers) {
+    assert.equal(gradeDecisionGuides.filter(item => item.slug === guide.slug).length, 1)
+    assert.ok(guide.sources.length >= 3 && guide.sources.every(([, url]) => url.startsWith('https://')))
+    assert.ok(guide.inspection.length > 75 && guide.fieldCheck.length > 75 && guide.decision.length > 75)
+    assert.equal(guide.checkSteps.length, 3)
+    const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
+    assert.match(html, /車検証|装備票/)
+    assert.match(html, /トヨタ/)
+    const model = await readFile(new URL(`../cars/${guide.car}.html`, import.meta.url), 'utf8')
+    assert.ok(model.includes(`href="/${guide.slug}.html"`))
+    execFileSync(process.execPath, [new URL('../scripts/render-grade-decision-guides.mjs', import.meta.url).pathname, '--check', `--slug=${guide.slug}`])
+  }
+  const [noah, voxy, alphardSeats, alphardEngine, crossModel] = phaseSToyotaFamilyBuyers
+  assert.match(noah.answer, /X系ではオプション.*Si W×B IIなどその他は標準/)
+  assert.match(voxy.answer, /ガソリン8人.*ハイブリッド7人/)
+  assert.match(alphardSeats.answer, /5\.6m.*5\.8m/)
+  assert.match(alphardEngine.answer, /1935mm.*1950mm/)
+  assert.match(crossModel.answer, /250mm長く155mm幅広く110mm高く/)
+})

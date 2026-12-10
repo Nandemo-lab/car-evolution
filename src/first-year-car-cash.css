@@ -1,0 +1,7 @@
+#first-year-car-cash-result .table-scroll { margin-block: 16px; overflow-x: auto }
+#first-year-car-cash-result table { min-width: 620px; width: 100%; border-collapse: collapse }
+#first-year-car-cash-result th, #first-year-car-cash-result td { padding: 10px; border-bottom: 1px solid #637078; text-align: left; white-space: nowrap }
+#first-year-car-cash-result th:first-child { position: sticky; left: 0; background: #171b20 }
+#first-year-car-cash-form select { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 8px; font: inherit }
+#first-year-car-cash-form [data-one-off] { align-self: start }
+#first-year-car-cash-result > p:first-child { font-weight: 700 }

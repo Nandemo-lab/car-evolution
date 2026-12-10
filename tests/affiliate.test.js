@@ -181,4 +181,10 @@ test('editorial purchase-tool journey measures page and position without selecte
   assert.equal(purchaseToolClickDetails({ ...link, getAttribute: () => 'https://px.a8.net/svt/ejp?a8mat=x' }, '/cars/voxy.html', 'https://carvista.jp'), null)
   assert.equal(purchaseToolClickDetails({ ...link, getAttribute: () => '/unapproved-destination.html' }, '/cars/voxy.html', 'https://carvista.jp'), null)
   assert.equal(purchaseToolClickDetails(link, '/voxy-80-used-check.html?query=private', 'https://carvista.jp'), null)
+  for (const tool of ['/first-year-car-cash-calendar.html', '/car-insurance-deductible-compare.html', '/sale-loan-balance-purchase-cash.html', '/new-vs-used-ownership-cost.html']) {
+    const result = purchaseToolClickDetails({ ...link, getAttribute: () => `${tool}?cash=private` },
+      '/trade-in-vs-separate-sale.html', 'https://carvista.jp')
+    assert.equal(result?.parameters.destination, tool)
+    assert.equal(JSON.stringify(result).includes('private'), false)
+  }
 })

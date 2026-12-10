@@ -104,7 +104,7 @@ const COMPARISON_PAGES = {
     name: 'ALPHARD 30系・40系の違い', title: 'アルファード30系と40系の違い・サイズ・見分け方 | CarVista', description: 'トヨタ アルファード30系と40系を画像と公式情報で比較。サイズ、型式、装備、中古車の見分け方と選び方を解説します。', image: '/images/cars/alphard/gen4-2023.webp', models: [{ name: 'トヨタ ALPHARD 30系', url: '/alphard-30-vs-40.html#alphard30' }, { name: 'トヨタ ALPHARD 40系', url: '/alphard-30-vs-40.html#alphard40' }],
   },
   'noah-80-vs-90.html': {
-    name: 'NOAH 80系・90系の違い', title: 'ノア80系と90系の違い・サイズ・見分け方 | CarVista', description: 'トヨタ ノア80系と90系を標準ボディの画像と公式情報で比較。サイズ、型式、装備、中古車の見分け方を解説します。', image: '/images/cars/noah/gen4-2022.webp', models: [{ name: 'トヨタ NOAH 80系', url: '/noah-80-vs-90.html#noah80' }, { name: 'トヨタ NOAH 90系', url: '/noah-80-vs-90.html#noah90' }],
+    name: 'NOAH 80系・90系の違い', title: 'ノア80系と90系の違い｜車幅35mm・7人／8人と中古車の確認 | CarVista', description: 'ノア80系と90系の標準ボディを比較。90系の代表全幅は35mm広く、定員と2列目は7人キャプテン・8人ベンチで分けて確認。車庫、ユニバーサルステップの装着条件、型式と見積総額を整理します。', image: '/images/cars/noah/gen4-2022.webp', models: [{ name: 'トヨタ NOAH 80系', url: '/noah-80-vs-90.html#noah80' }, { name: 'トヨタ NOAH 90系', url: '/noah-80-vs-90.html#noah90' }],
   },
   'n-box-jf3-vs-jf5.html': {
     name: 'N-BOX JF3・JF5の違い', title: 'N-BOX JF3とJF5の違い｜2代目・3代目の見分け方 | CarVista', description: 'ホンダN-BOX標準車のJF3/JF4とJF5/JF6を画像で比較。型式、装備、中古車の見分け方を解説します。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'ホンダ N-BOX JF3/JF4', url: '/n-box-jf3-vs-jf5.html#jf3' }, { name: 'ホンダ N-BOX JF5/JF6', url: '/n-box-jf3-vs-jf5.html#jf5' }],
@@ -387,6 +387,7 @@ function standaloneEntryHtml(filename, cars) {
     voxy80Enhancement,
   }
   const target = {
+    dataset: {},
     set innerHTML(value) { context.__staticHtml = value },
     get innerHTML() { return context.__staticHtml },
     insertAdjacentHTML(position, value) {
@@ -729,6 +730,13 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/sienta/gen3-2022.webp',
     models: [{ name: 'シエンタ', url: '/cars/sienta.html' }],
   },
+  'sienta-2022-vs-2025-parking-brake-hold.html': {
+    name: 'シエンタ2022年式と2025年改良車のブレーキ操作',
+    title: `シエンタ10系の電動パーキング｜2022年式と2025年改良車 | ${SITE_NAME}`,
+    description: '2022年式シエンタの足踏み式と2025年8月改良車の電動パーキング・ブレーキホールドをトヨタ取扱説明書とカタログで照合。中古車の現車確認手順。',
+    image: '/images/cars/sienta/gen3-2022.webp',
+    models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }],
+  },
   'prius-2024-phev-g-vs-z.html': {
     name: 'プリウスPHEV GとZ',
     title: `プリウスPHEV GとZ｜2024年の追加グレードと装備 | ${SITE_NAME}`,
@@ -960,6 +968,36 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/voxy/gen4-2022.webp',
     models: [{ name: 'ヴォクシー歴代', url: '/cars/voxy.html' }, { name: 'シエンタ歴代', url: '/cars/sienta.html' }],
   },
+  'replacement-sale-offer-range.html': {
+    name: '車の査定額の幅と買い替え資金',
+    title: `売却査定の下限・上限で買い替え資金を比較 | ${SITE_NAME}`,
+    description: '同じ車の査定下限・上限、旧車残債、購入日の借入と現金を入力し、入金時期別の購入日不足と売却後の必要資金を計算します。',
+    image: '', models: [{ name: '下取りと別売却', url: '/trade-in-vs-separate-sale.html' }],
+  },
+  'sale-loan-balance-purchase-cash.html': {
+    name: '車の売却時の残債と買い替え資金',
+    title: `車売却のローン残債と買い替え資金を計算 | ${SITE_NAME}`,
+    description: '売却見積額から一括精算額と確定費用を引き、買い替えに使える手取りと購入日の必要資金を1円単位で計算。入金時期と所有権解除も確認します。',
+    image: '', models: [{ name: '下取りと別売却', url: '/trade-in-vs-separate-sale.html' }],
+  },
+  'first-year-car-cash-calendar.html': {
+    name: '中古車購入後12か月の資金繰り',
+    title: `中古車購入後12か月の資金繰り｜車検・保険・売却入金を月別に計算 | ${SITE_NAME}`,
+    description: '中古車購入日と毎月の現金、売却手取りの入金月、車検・保険・タイヤなどの支払月から、購入後12か月で必要な追加現金を計算。実際の見積額だけを入力します。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
+  'car-insurance-deductible-compare.html': {
+    name: '中古車の車両保険料と免責の見積比較',
+    title: `車両保険の免責金額と保険料を比較｜中古車購入後の自己負担 | ${SITE_NAME}`,
+    description: '任意保険2見積りの年間保険料と1回目の免責額を入力し、事故なし・補償対象の修理1回で初年度の手元負担を比較。翌年の等級変化は推定しません。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
+  'new-vs-used-ownership-cost.html': {
+    name: '新車と中古車の保有費用比較',
+    title: `新車と中古車の総費用を比較｜購入額・維持費・売却額 | ${SITE_NAME}`,
+    description: '同じ年数で購入し売却する場合の差引負担を、手元の支払総額、年間費用、利息と売却想定額から計算。頭金と借入元本の二重計上を防ぎます。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
   'used-car-condition-checklist.html': {
     name: '中古車の現車確認チェックリスト',
     title: `中古車の現車確認チェックリスト｜表示・状態・見積もりの順番 | ${SITE_NAME}`,
@@ -967,12 +1005,42 @@ const EDITORIAL_GUIDES = {
     image: '/images/cars/n-box/gen3-2023.webp',
     models: [{ name: 'N-BOX歴代', url: '/cars/n-box.html' }, { name: 'スペーシア歴代', url: '/cars/spacia.html' }],
   },
+  'used-car-repair-history-display-check.html': {
+    name: '中古車の修復歴表示の照合',
+    title: `中古車の修復歴なしを確認｜広告・店頭・修復箇所の書面 | ${SITE_NAME}`,
+    description: '中古車の修復歴「有」「無」「不明」を広告・店頭・車台番号・修復箇所書面で照合。外板補修と骨格修復を分け、未確認時の質問を端末内で整理します。',
+    image: '', models: [{ name: '中古車の現車確認', url: '/used-car-condition-checklist.html' }],
+  },
   'used-car-estimate-compare.html': {
     name: '中古車の見積もり比較と支払総額の確認',
     title: `中古車の見積もり比較｜支払総額・整備費・下取りの差額 | ${SITE_NAME}`,
     description: '中古車2件の支払総額、別途整備費、下取り額を端末内で比較。保証、修復歴、走行距離と納車条件の確認方法も自動車公正取引協議会の表示ルールに沿って整理します。',
     image: '/images/cars/noah/gen4-2022.webp',
     models: [{ name: 'ノア歴代モデル', url: '/cars/noah.html' }, { name: 'ヴォクシー歴代モデル', url: '/cars/voxy.html' }],
+  },
+  'used-car-mileage-meter-replacement-check.html': {
+    name: '中古車の走行距離とメーター交換記録の確認',
+    title: `中古車の走行距離が合わないとき｜メーター交換・記録を確認 | ${SITE_NAME}`,
+    description: '中古車の表示走行距離と車検証・整備記録が合わない場合の確認順。メーター交換、走行距離不明、改ざんを区別し、契約前に販売書面へ残す項目を整理します。',
+    image: '', models: [{ name: '中古車の現車確認', url: '/used-car-condition-checklist.html' }],
+  },
+  'used-car-recall-status-before-purchase.html': {
+    name: '中古車のリコール等実施状況を購入前に確認',
+    title: `中古車のリコール未実施を購入前に確認｜車台番号の照合手順 | ${SITE_NAME}`,
+    description: '中古車のリコール、改善対策、サービスキャンペーンを購入前に確認。型式検索と車台番号検索を分け、改修済みか販売店へ書面で確認する手順を整理します。',
+    image: '', models: [{ name: '中古車の現車確認', url: '/used-car-condition-checklist.html' }],
+  },
+  'used-car-contract-cancellation-timing.html': {
+    name: '中古車の契約成立時期とキャンセル条件',
+    title: `中古車契約はいつ成立する？キャンセル条件を注文書で確認 | ${SITE_NAME}`,
+    description: '中古車の契約成立時期、申込金、ローン審査、キャンセル料を注文書で確認する手順。見積比較から契約へ進む前に確認する項目を整理します。',
+    image: '', models: [{ name: '中古車の見積比較', url: '/used-car-estimate-compare.html' }],
+  },
+  'used-car-recycling-fee-estimate-check.html': {
+    name: '中古車のリサイクル料金と預託状況の確認',
+    title: `中古車のリサイクル料金は見積りのどこを見る？預託状況を確認 | ${SITE_NAME}`,
+    description: '中古車購入・下取り時のリサイクル料金を見積書で確認。車両価格、支払総額、預託状況、売却手取りへ二重計上しないための照合手順を整理します。',
+    image: '', models: [{ name: '下取りと別売却の比較', url: '/trade-in-vs-separate-sale.html' }],
   },
   "nbox-jf5-spacia-mk94-family-cargo.html": { name: "N-BOX JF5とスペーシア MK94S｜送迎と荷物の積み替え", title: "N-BOX JF5とスペーシア MK94S｜送迎と荷物の積み替え | CarVista", description: "ベビーカーを積んだまま買い物袋を置けるか、後席を子どもの位置に合わせて確かめたい家族向け。 N-BOX JF5とスペーシア MK94Sをメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/n-box/gen3-2023.webp", models: [{ name: "N-BOX JF5", url: "/cars/n-box.html" }, { name: "スペーシア MK94S", url: "/cars/spacia.html" }] },
   "nbox-jf5-delicamini-ba-daytrip.html": { name: "N-BOX JF5とデリカミニ BA系｜日常送迎と週末の外遊び", title: "N-BOX JF5とデリカミニ BA系｜日常送迎と週末の外遊び | CarVista", description: "平日の狭い駐車枠を基準にするか、週末の大きな荷物と外装の好みを重視するかを整理。 N-BOX JF5とデリカミニ BA系をメーカーの発売資料で区別し、家族の乗降、荷室、駐車、購入候補の確認順を整理します。", image: "/images/cars/n-box/gen3-2023.webp", models: [{ name: "N-BOX JF5", url: "/cars/n-box.html" }, { name: "デリカミニ BA系", url: "/cars/delica-mini.html" }] },
@@ -1671,8 +1739,10 @@ function seoInjectPlugin() {
           body = body.replace(marker, `${decision}${marker}`)
         }
         const rendered = injectStaticFallback(html, body)
+        const preserveReferral = ['voxy-80-zenki-kouki.html', 'tanto-la600s-vs-la650s.html'].includes(filename)
         return {
-          html: comparisonData ? rendered.replace(/<main id="([^"]+)">/, '<main id="$1" data-prerendered="true">') : rendered,
+          html: comparisonData || preserveReferral
+            ? rendered.replace(/<main id="([^"]+)">/, '<main id="$1" data-prerendered="true">') : rendered,
           tags: withAdSenseVerification(buildComparisonTags(filename)),
         }
       }

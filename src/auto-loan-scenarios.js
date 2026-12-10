@@ -41,14 +41,28 @@ export function compareAutoLoanPrincipalTerms({ principalMan, annualRatePercent 
   return { principalMan: Number(principalMan), principalYen, ...termsFor(principalYen, annualRatePercent) }
 }
 
+// A household supplied payment ceiling is compared with both regular and
+// final installments. It is not used to infer a safe borrowing amount.
+export function assessLoanPaymentCap(schedule, rawCapYen) {
+  if (rawCapYen === undefined || rawCapYen === null || String(rawCapYen).trim() === '') return null
+  if ((typeof rawCapYen !== 'string' && typeof rawCapYen !== 'number') || !/^\d+$/.test(String(rawCapYen).trim())) {
+    throw new RangeError('毎月の返済に使える額を円単位で入力してください')
+  }
+  const capYen = Number(rawCapYen)
+  if (!Number.isSafeInteger(capYen) || capYen > 100000000) throw new RangeError('毎月の返済に使える額は0〜1億円で入力してください')
+  const requiredMonthlyYen = Math.max(schedule.regularPayment, schedule.finalPayment)
+  return { capYen, requiredMonthlyYen, shortfallYen: Math.max(0, requiredMonthlyYen - capYen) }
+}
+
 // The loan tool can show what is actually outstanding on a sale date without
 // pretending that the whole scheduled interest is owed after early payoff.
 // An optional visitor quote makes the payoff shortage or remainder explicit;
 // no future sale price is inferred.
-export function loanSaleSnapshot({ principalYen, annualRatePercent, months, saleAfterMonths, salePriceMan }) {
+export function loanSaleSnapshot({ principalYen, annualRatePercent, months, saleAfterMonths, salePriceMan, payoffFeeMan }) {
   const hasSalePrice = salePriceMan != null && String(salePriceMan).trim() !== ''
+  const hasPayoffFee = payoffFeeMan != null && String(payoffFeeMan).trim() !== ''
   if (saleAfterMonths == null || saleAfterMonths === '') {
-    if (hasSalePrice) throw new RangeError('売却想定額を使う場合は売却時点も入力してください')
+    if (hasSalePrice || hasPayoffFee) throw new RangeError('売却想定額や一括返済費用を使う場合は売却時点も入力してください')
     return null
   }
   const elapsedMonths = Number(saleAfterMonths)
@@ -56,7 +70,20 @@ export function loanSaleSnapshot({ principalYen, annualRatePercent, months, sale
     throw new RangeError('売却時点は1〜180か月の整数で入力してください')
   }
   const position = loanPositionAtMonth({ principalYen, annualRatePercent, months, elapsedMonths })
-  if (!hasSalePrice) return { elapsedMonths, ...position }
+  let payoffFeeYen = 0
+  if (hasPayoffFee) {
+    if (typeof payoffFeeMan !== 'string' && typeof payoffFeeMan !== 'number') {
+      throw new RangeError('一括返済費用は0〜10000万円を1円単位で入力してください')
+    }
+    const payoffFee = Number(payoffFeeMan)
+    payoffFeeYen = Math.round(payoffFee * 10000)
+    if (!Number.isFinite(payoffFee) || payoffFee < 0 || payoffFee > 10000 ||
+        Math.abs(payoffFee * 10000 - payoffFeeYen) > 1e-6) {
+      throw new RangeError('一括返済費用は0〜10000万円を1円単位で入力してください')
+    }
+  }
+  const totalPayoffYen = position.balanceYen + payoffFeeYen
+  if (!hasSalePrice) return { elapsedMonths, ...position, payoffFeeYen, totalPayoffYen }
   if (typeof salePriceMan !== 'string' && typeof salePriceMan !== 'number') {
     throw new RangeError('売却想定額は0〜10000万円を1円単位で入力してください')
   }
@@ -66,7 +93,7 @@ export function loanSaleSnapshot({ principalYen, annualRatePercent, months, sale
       Math.abs(salePrice * 10000 - salePriceYen) > 1e-6) {
     throw new RangeError('売却想定額は0〜10000万円を1円単位で入力してください')
   }
-  return { elapsedMonths, ...position, salePriceYen,
-    settlementShortfallYen: Math.max(0, position.balanceYen - salePriceYen),
-    saleProceedsAfterLoanYen: Math.max(0, salePriceYen - position.balanceYen) }
+  return { elapsedMonths, ...position, payoffFeeYen, totalPayoffYen, salePriceYen,
+    settlementShortfallYen: Math.max(0, totalPayoffYen - salePriceYen),
+    saleProceedsAfterLoanYen: Math.max(0, salePriceYen - totalPayoffYen) }
 }

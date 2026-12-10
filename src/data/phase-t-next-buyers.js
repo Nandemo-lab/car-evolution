@@ -1,0 +1,130 @@
+// Each question fixes the manufacturer year, grade, seating and drive before discussing costs.
+// Historical MSRP is deliberately omitted: only a current written used-car quote can price a vehicle.
+const toyota2019 = 'https://global.toyota/jp/newsroom/toyota/25996186.html'
+const noahX = 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201901/10119418/'
+const noahHybridX = 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/201901/10119407/'
+const voxyZS = 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201901/10119385/'
+const voxyKirameki = 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201901/10119403/'
+const voxyKirameki4wd = 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/201901/10119405/'
+const voxyEquipment = 'https://toyota.jp/pages/contents/voxy/003_p_007/pdf/spec/voxy_special_equipment_list_201901.pdf#page=1'
+const honda2011 = 'https://www.honda.co.jp/factbook/auto/nbox/201111/P20.pdf#page=1'
+const honda2015 = 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/performance/spec/pdf/spec_nbox.pdf#page=1'
+const honda2015Release = 'https://global.honda/jp/news/2015/4150205-n-box.html'
+const mazda2023 = 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_202210.pdf#page=1'
+const mazdaEquipment = 'https://www.mazda.co.jp/globalassets/assets/cars/cx-5/common/pdf/cx-5_specification_202210.pdf#page=6'
+const mazdaRelease = 'https://newsroom.mazda.com/ja/publicity/release/2023/202309/230904a.html'
+
+export const phaseTNextBuyers = [
+  {
+    slug: 'noah-80-2019-x-gas-eight-vs-hybrid-x-seven-family-cash', car: 'noah',
+    title: 'ノア80系Xの2019年型｜ガソリン8人とハイブリッド7人の家計判断',
+    intro: '2019年1月型のX同士に限定し、燃料代の試算より先に8人席が必要かを決めます。ハイブリッドXを8人乗りと読み替えない比較です。',
+    answer: 'トヨタの個別諸元ではガソリンX・FF・8人はDBA-ZRR80G、1570kg、JC08 16.0km/L。ハイブリッドX・FF・7人はDAA-ZWR80G、1610kg、JC08 23.8km/Lです。両車は4695×1695×1825mmですが、席数と動力系が違います。燃費の試験差だけから中古購入差額の回収年数を約束できません。',
+    image: '/images/cars/noah/gen3-2017-zwr80g-post-facelift.png', imageLabel: '80系ノア2017年改良型を題材とする制作画像。2019年Xの7／8席や動力・実車装備は示しません。',
+    facts: [['ガソリンX', '2019年1月FF・8人、DBA-ZRR80G、1570kg、JC08 16.0km/L'], ['ハイブリッドX', '同月FF・7人、DAA-ZWR80G、1610kg、JC08 23.8km/L'], ['車庫', '両方4695×1695×1825mm。ミラー、後方ゲート、用品はこの公表外寸に含めて判定しない'], ['後席', '8人のベンチと7人の独立席では3列目への通路とチャイルドシート配置が変わる'], ['資金', 'ハイブリッドの駆動用電池診断と保証を別見積にし、購入時支出と給油費を混ぜない']],
+    inspection: '車検証のZRR80G／ZWR80G、7／8人定員を確認。後席、スライドドア、整備記録と修復歴を現車で調べ、ハイブリッドは駆動用電池の診断書と保証条件を販売店に求めます。安全装備の作動を危険な方法で試しません。',
+    fieldCheck: '家族の人数とチャイルドシートの位置を決め、2列目を固定した状態で3列目に乗り降りします。自宅の車庫ではゲート開放とドアの通路を実測。年間走行距離と燃料単価を同一にし、実燃費の幅を自分で入力してください。',
+    decision: '8席が必須ならガソリンXが対象です。7席で足りるなら個体別の購入総額、保証、電池診断と整備見積を揃え、同じ保有年数で比較します。JC08は実使用の支出を保証しません。',
+    checkSteps: ['2019年1月XのFFと7／8人を装備票で固定する。', '2列目、3列目、電池診断と保証を現車・書面で確認する。', '支払総額と年ごとの燃料・整備費を別行で比較する。'],
+    sources: [['トヨタ ノアXガソリン8人個別諸元', noahX], ['トヨタ ノアハイブリッドX 7人個別諸元', noahHybridX], ['トヨタ 2019年1月改良', toyota2019]],
+    related: '/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '8人と7人の実見積を入力する',
+  },
+  {
+    slug: 'noah-x-vs-voxy-kirameki-2019-eight-winter-garage', car: 'noah',
+    title: 'ノアXとヴォクシー煌IIの2019年8人乗り｜幅と冬の車庫条件',
+    intro: '2019年1月のノアX・FFとヴォクシーZS煌II・4WDを8人席で比較。中古の候補が別の駆動・外装のとき、車庫幅と高さの両方から絞ります。',
+    answer: 'トヨタ個別諸元ではノアX・FFは4695×1695×1825mm、1570kg、JC08 16.0km/L。ヴォクシーZS煌II・4WDは4710×1735×1870mm、1690kg、JC08 14.8km/L。後者は15mm長く40mm幅広く45mm高い代表値です。幅1700mm・高1850mmの設備なら煌IIは両方の上限を公表値で超えます。',
+    image: '/images/cars/noah/gen3-2017-zwr80g-post-facelift.png', imageLabel: '80系ノアを題材とする制作画像。ヴォクシー煌II・4WDの外装や公表全高は示しません。',
+    facts: [['ノアX', '2019年1月ガソリンFF・8人、DBA-ZRR80G、4695×1695×1825mm、1570kg'], ['ヴォクシー煌II', '同月ガソリン4WD・8人、DBA-ZRR85W、4710×1735×1870mm、1690kg'], ['車庫の差', '煌IIは代表値で＋15mm長く＋40mm幅広く＋45mm高い。ミラーと用品は別に確認'], ['燃費', '同じJC08でも16.0対14.8km/Lは実燃費・中古車の価格差を保証しない'], ['冬の装備', '4WDの利点と冬タイヤは別の条件。下回り腐食と保管費も確認']],
+    inspection: '型式ZRR80GとZRR85W、8人定員、2019年1月の改良年月と正式グレードを照合。煌IIは両側パワードア、ノアXはICSのオプション有無を個体ごとに確認し、錆、タイヤ、修復歴、保証を販売店の書面で確かめます。',
+    fieldCheck: '設備の幅・高さと測定方法を管理者に確認し、ゲート、ミラー、用品込みで実車の通行・乗降を試します。雪の頻度、坂道、冬タイヤの保管場所を先に決め、FFと4WDの違いだけで安全性を断定しません。',
+    decision: '公表寸法の上限超過がある煌II・4WDはその車庫では候補から外します。別の駐車場を確保できる場合は冬タイヤ、錆の点検、ドア機構と保証を含む中古支払総額をノアXと比べます。',
+    checkSteps: ['両車の2019年1月型、8人、FF／4WDを確認する。', '車庫幅・高さ、左右ドアとタイヤを実車で確認する。', '冬支出と整備・保証を別行にした見積で決める。'],
+    sources: [['トヨタ ノアX FF 8人個別値', noahX], ['トヨタ ヴォクシー煌II 4WD 8人個別値', voxyKirameki4wd], ['トヨタ 2019年改良とICS範囲', toyota2019]],
+    related: '/noah-80-2019-x-gas-eight-vs-hybrid-x-seven-family-cash.html', actionHref: '/parking-clearance.html', actionLabel: '車庫の実測余裕を確認する',
+  },
+  {
+    slug: 'voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair', car: 'voxy',
+    title: 'ヴォクシー80系ZSと煌IIの8人乗り｜両側ドア修理を含む購入判断',
+    intro: '2019年1月・FF・ガソリン8人の同じエアロ車で、煌IIの追加装備に対する中古購入と将来の修理を比べます。',
+    answer: 'トヨタの同月個別諸元でZSは1600kg、ZS煌IIは1610kg、いずれもDBA-ZRR80W、4710×1735×1825mm、JC08 16.0km/Lです。煌IIには両側パワースライドドアなどの特別装備が発表されています。装備の価値はドアの実動作と保証を含む個体の見積で判断します。',
+    image: '/images/cars/voxy/80-zs-post-facelift-v1.png', imageLabel: '80系ヴォクシーZS改良型を題材とする制作画像。煌II専用装備やドア機構の状態は示しません。',
+    facts: [['標準ZS', '2019年1月FF・8人、DBA-ZRR80W、4710×1735×1825mm、1600kg'], ['ZS煌II', '同月FF・8人、DBA-ZRR80W、同じ公表外寸、1610kg'], ['燃料', '両車JC08 16.0km/L。同じ試験値でも中古個体の燃料費は走行条件による'], ['特別装備', '煌IIはリヤオートエアコンとワンタッチ付デュアルパワースライドドアなどを発表'], ['修理予算', 'ドア機構、センサー、エアコン、タイヤと保証免責を購入総額から独立した見積行にする']],
+    inspection: 'ZSと煌IIは同じ型式なので車検証だけで特別仕様車を断定しません。当時の正式グレード票と販売個体の装備を照合し、左右の電動ドアを乗降位置で片側ずつ操作します。レール、挟み込み防止、異音と修理履歴を確認します。',
+    fieldCheck: '子どもが使う側でチャイルドシートを設置し、雨天の送迎で両側の電動化が必要か確認。車庫では全幅1735mmに加え開扉・通路幅、ゲート後方の余裕を測ります。長期の保有なら保証期間内外でドア修理の扱いを販売店に聞きます。',
+    decision: '両側電動ドアと後席空調が必須なら煌IIで作動と保証が確認できる個体を優先。不要ならZSの整備状態と支払総額を比較し、発売時の本体価格差を現在の中古差額に代入しません。',
+    checkSteps: ['ZS／煌IIの正式グレードとFF・8人を特定する。', '両側ドアとリヤ空調、保証範囲を現車で確認する。', '実見積に初回整備と用品を分けて比較する。'],
+    sources: [['トヨタ ZS 8人FF個別諸元', voxyZS], ['トヨタ ZS煌II 8人FF個別諸元', voxyKirameki], ['トヨタ 煌II装備一覧', voxyEquipment], ['トヨタ 2019年特別仕様', toyota2019]],
+    related: '/voxy-80-2019-kirameki2-eight-gas-vs-seven-hybrid.html', actionHref: '/used-car-estimate-compare.html', actionLabel: 'ドア整備を含む総額を比較する',
+  },
+  {
+    slug: 'voxy-80-2019-kirameki2-ff-vs-4wd-eight-snow-roof', car: 'voxy',
+    title: 'ヴォクシー煌IIの2019年8人乗り｜FFと4WDの冬タイヤ・車庫高',
+    intro: '同じ年次と煌II・ガソリン8人を固定し、雪の使用条件と1870mmの全高を先に判定します。別グレードやハイブリッドの数値は混ぜません。',
+    answer: 'トヨタの個別諸元ではFFはDBA-ZRR80W、1610kg、4710×1735×1825mm、JC08 16.0km/L。4WDはDBA-ZRR85W、1690kg、4710×1735×1870mm、JC08 14.8km/Lです。4WDは代表値で45mm高く、全高1850mm制限の車庫なら公表値で20mm超過します。',
+    image: '/images/cars/voxy/80-zs-post-facelift-v1.png', imageLabel: '80系ZS改良型を題材とする制作画像。FF／4WDの区別や実際の全高は示しません。',
+    facts: [['FF', '2019年1月煌II・ガソリン8人、DBA-ZRR80W、1610kg、1825mm高、JC08 16.0km/L'], ['4WD', '同月同グレード8人、DBA-ZRR85W、1690kg、1870mm高、JC08 14.8km/L'], ['共通外寸', '全長4710mm、全幅1735mm。ミラー、ルーフ用品、ゲートを別に実測'], ['全高の境界', '4WDはFFより45mm高い。1850mm規約なら4WDは公表値で20mm超過'], ['冬の支出', '駆動方式だけで雪道の安全を約束せず、適切な冬タイヤと保管・交換費を別計上']],
+    inspection: '車検証ZRR80W／ZRR85Wと販売時の装備票で年次、8人、4WDを照合。下回りの錆や修復歴、足回り、冬用タイヤ4本の状態、両側パワードアの動作を確認します。JC08差を実際の年間燃料代と同一視しません。',
+    fieldCheck: '車庫上限とアンテナ・ルーフ用品・路面傾斜を管理者の規約で確認。送迎経路に雪や坂があるか、タイヤ保管場所と交換頻度を家族で整理。冬タイヤの購入・保管と納車整備の見積を別々に取ります。',
+    decision: '4WDの車庫適合が取れなければ対象から外します。適合するなら冬タイヤと個体の下回り状態を含め、FFと4WDの同条件の支払総額と使用経路を比べます。公表燃費だけで価格差回収を見積もりません。',
+    checkSteps: ['ZRR80W／ZRR85Wと同年次の8人を確定する。', '車庫全高、錆、冬タイヤ、ドア機構を確認する。', '冬用タイヤと燃料・整備費を別見積にする。'],
+    sources: [['トヨタ 煌II FF 8人個別諸元', voxyKirameki], ['トヨタ 煌II 4WD 8人個別諸元', voxyKirameki4wd], ['トヨタ 煌II装備一覧', voxyEquipment]],
+    related: '/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html', actionHref: '/parking-clearance.html', actionLabel: '車庫高と用品の余裕を確認する',
+  },
+  {
+    slug: 'nbox-jf1-2011-g-vs-2015-gl-slide-family-repair', car: 'n-box',
+    title: '初代N-BOXの2011年Gと2015年G・L｜後席スライドと修理予算',
+    intro: '同じJF1の自然吸気FFでも、発売初期Gと2015年改良G・Lの後席スライド装着車では年次・装備が違います。登録年だけから後席が動くと考えないための比較です。',
+    answer: 'Honda公式の2011年11月G・FF標準値は1770mm高、930kg。2015年2月G・L・FFでスライドリアシート装着時は1780mm高、960kg、JC08 25.6km/Lです。2011年Gのオプション装着時重量は別列のため、930kgと混ぜません。後席を前後に動かしたい場合は2015年車の装着票と現車で確定します。',
+    image: '/images/cars/n-box/gen1-2011.webp', imageLabel: '初代N BOX発売時を題材とする制作画像。2015年G・Lの後席オプションは示しません。',
+    facts: [['2011年G', '2011年11月発売・FF・DBA-JF1、標準値930kg、3395×1475×1770mm'], ['2015年G・L', '2015年2月改良・FF・DBA-JF1、スライドリアシート装着時960kg、3395×1475×1780mm'], ['装備の確認', '2015年の後席スライドはメーカーオプション。年式とG・L名だけで装着済みとは判定しない'], ['車庫の確認', '代表値で2015年装着車は10mm高い。アンテナや設備上限は実車で確認'], ['支出の順序', '低年式の車両代だけで決めず、初回整備・タイヤ・保証・シート可動部を分けて見積もる']],
+    inspection: '双方とも車検証がJF1でも発売時期とG／G・Lを照合。2015年車は後席左右の前後移動と固定、4段リクライニング、装備票を確認します。2011年車はシートベルト、エアコン、スライドドアの作動と修復歴、全車の点検記録を販売店に確認します。',
+    fieldCheck: 'チャイルドシートとベビーカーを置き、2011年Gの固定位置で足元と荷室が足りるか、2015年装着車の後席を前後させて試します。幼児の乗降側のドア、車庫の高さ、保証の対象部品を同じ用紙に記録してください。',
+    decision: '固定後席で足りるなら個体状態と保証が良い2011年Gも残します。後席スライドが必要なら2015年G・Lの装着個体に絞り、可動部の整備費と購入総額を確認。異なる年次のJC08を将来の実燃費や中古価値として保証しません。',
+    checkSteps: ['JF1と発売年月、G／G・Lと後席オプションを分けて確認する。', 'チャイルドシートと荷室、シート固定と車庫を試す。', '現見積に整備・タイヤ・保証を別行で加える。'],
+    sources: [['Honda 2011年発売時N BOX G個別諸元', honda2011], ['Honda 2015年改良後G・L個別諸元', honda2015], ['Honda 2015年改良と後席オプション', honda2015Release]],
+    related: '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '初回整備と車両代を比較する',
+  },
+  {
+    slug: 'nbox-jf1-2015-gl-slide-ff-vs-4wd-winter-height', car: 'n-box',
+    title: '2015年N-BOX G・Lの後席スライド車｜FFと4WDの冬と車高',
+    intro: '2015年2月改良・自然吸気G・Lの後席スライド装着車だけに絞り、4WDの冬使用と1800mmの立体車庫を判断します。',
+    answer: 'Honda個別諸元の装着車はFFのJF1が960kg・全高1780mm・JC08 25.6km/L、4WDのJF2は1010kg・1800mm・23.6km/L。全高1800mm上限なら4WDの公表値に余裕はありません。装備を装着しない標準車の重量をこの比較に混ぜません。',
+    image: '/images/cars/n-box/jf1-2015-post-facelift-v1.png', imageLabel: '初代2015年改良型を題材とする制作画像。後席スライド装着やFF／4WDは示しません。',
+    facts: [['FF装着車', '2015年2月G・L・DBA-JF1、960kg、3395×1475×1780mm、JC08 25.6km/L'], ['4WD装着車', '同月G・L・DBA-JF2、1010kg、3395×1475×1800mm、JC08 23.6km/L'], ['後席', '両方ともメーカーオプション装着車に限定。5:5分割の前後スライドとリクライニングを現車で操作'], ['車庫', '4WDはFFより20mm高い。1800mm上限の設備なら4WDは公表値と一致'], ['冬の予算', '冬用タイヤ、下回り防錆・整備の実見積を車両本体と分ける']],
+    inspection: '車検証JF1/JF2、駆動、後席スライドのオプション票を照合します。4WDは下回りの錆と足回り、冬用タイヤの状態と保管状況を、両車は後席固定部とスライドドア、整備記録を確認します。冬道の安全を駆動方式だけから断定しません。',
+    fieldCheck: '設備管理者に車高制限の測定方法とルーフ用品の扱いを確認。家族の乗降・荷室を後席の前後位置で試し、冬用タイヤ交換と保管を含む実支出を見積書で別行にします。',
+    decision: '高さ1800mm制限で管理者の実車確認ができない4WD個体は見送ります。FFが使用地域に足りるか雪道と坂を考え、両車が使える場合は冬タイヤ、錆の修理、保証を含めた総額で比較します。JC08差は実燃費差ではありません。',
+    checkSteps: ['2015年2月G・L、スライド装着とJF1/JF2を固定する。', '車庫、後席、錆、タイヤと保証を現車で確認する。', '冬費用と車両購入総額を分けて比べる。'],
+    sources: [['Honda 2015年G・L後席装着別諸元', honda2015], ['Honda 2015年改良の発表', honda2015Release], ['Honda 2015年装備一覧', 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/equipment/list/']],
+    related: '/nbox-jf1-2015-gl-na-slide-vs-custom-family.html', actionHref: '/parking-clearance.html', actionLabel: '1800mm車庫の余裕を確認する',
+  },
+  {
+    slug: 'cx5-kf-2023-20s-vs-xd-proactive-4wd-fuel-inspection', car: 'cx-5',
+    title: '2023年CX-5 Proactive 4WD｜20SガソリンとXD軽油の整備判断',
+    intro: '2023年5月時点のProactive・4WD・6AT・19インチを揃え、燃料方式を選ぶときに点検すべき中古個体と年間の支出を分けます。',
+    answer: 'マツダ年次諸元は20S Proactive 4WD・ATを1610kg、WLTC 14.0km/L、XD Proactive 4WD・ATを1710kg、16.6km/Lと掲載します。燃料は前者がガソリン、後者が軽油です。異なる燃料の単価と実燃費を同一にせず、燃料費差で車両価格差を自動的に回収すると見積もりません。',
+    image: '/images/cars/cx-5/kf5p-sports-appearance.webp', imageLabel: '同世代KF型のSports Appearanceを題材とする制作画像。Proactiveの外観・燃料方式や個体の点検履歴は示しません。',
+    facts: [['20S Proactive', '2023年5月4WD・6AT・19インチ、6BA-KFEP、1610kg、WLTC 14.0km/L'], ['XD Proactive', '同月4WD・6AT・19インチ、3DA-KF2P、1710kg、WLTC 16.6km/L'], ['外寸', '両車4575×1845×1690mm。装着用品と車庫・ゲートの余裕を別に測る'], ['燃料', '20Sは無鉛レギュラー、XDは軽油。給油単価と年間距離は利用者の実条件を入力'], ['整備', 'XDの排気系・短距離使用の点検記録、両車のタイヤ・保証を個体別に確認']],
+    inspection: '車台番号、KFEP／KF2P、AT・4WD、メーカー諸元の年次を照合。XDの排気系や定期整備の履歴を販売店に説明してもらい、ガソリン車も冷却、駆動、ブレーキを省略しません。煤や故障を走行距離だけから断定しません。',
+    fieldCheck: '普段の短距離と長距離の割合、年間距離、2種類の燃料単価を記録します。幅1845mmの車庫でドアとゲート、家族の後席・荷室を試し、両車の同じサイズの冬タイヤや保証を見積書に含めます。',
+    decision: '普段の使い方と点検履歴がXDに適し、書面の保証条件に納得できるならXDを候補に残します。短距離中心なら20Sも比較し、購入・整備・燃料を別々の実見積で同じ保有期間に揃えます。',
+    checkSteps: ['2023年5月・4WD・6AT・19インチの両Proactiveを確定する。', 'XDの整備履歴と両車の保証・タイヤを照合する。', '異なる燃料単価と実使用距離で総額を試算する。'],
+    sources: [['マツダ2023年CX-5主要諸元・20S列', mazda2023], ['マツダ同諸元・XD列', mazda2023.replace('#page=1', '#page=2')], ['マツダ2023年商品改良', mazdaRelease]],
+    related: '/cx5-kf-gas-vs-diesel-2020.html', actionHref: '/used-car-estimate-compare.html', actionLabel: '燃料方式別の総費用を比較する',
+  },
+  {
+    slug: 'cx5-kf-2023-xd-smart-mt-vs-proactive-at-ff-used', car: 'cx-5',
+    title: '2023年CX-5 XDのMTとAT｜Smart EditionとProactiveの中古確認',
+    intro: '2023年5月時点のディーゼルXD・FFに固定し、Smart Edition 17インチ6MTとProactive 19インチ6ATを、変速機・タイヤと運転者の使い方で比較します。',
+    answer: 'マツダ諸元のXD Smart Edition・FF・6MT・17インチは1620kg、WLTC 19.5km/L。XD Proactive・FF・6AT・19インチは1650kg、17.4km/Lです。MTとATに加えタイヤ・グレードも異なるため、試験燃費の2.1km/L差を変速機だけの効果とは言えません。',
+    image: '/images/cars/cx-5/kf5p-sports-appearance.webp', imageLabel: '同世代KF型のSports Appearanceを題材とする制作画像。Smart EditionとProactiveの装備、変速機、タイヤを示しません。',
+    facts: [['Smart Edition', '2023年5月XD・FF・6MT・17インチ、3DA-KF2P、1620kg、WLTC 19.5km/L'], ['Proactive', '同月XD・FF・6AT・19インチ、3DA-KF2P、1650kg、WLTC 17.4km/L'], ['型式', '同じKF2PでもMT/ATとグレードを識別できない。個体の装備票を照合'], ['燃費', '同一WLTCでも変速機・タイヤ・装備が変わるため差をMT単独の節約額にしない'], ['取得後', 'タイヤ交換、クラッチ又はAT関連の個体整備と保証範囲を別見積にする']],
+    inspection: 'Smart Editionの6MTとProactiveの6AT、実際に装着する17／19インチ、2019年以前の類似グレードを区別。変速時の異音・引っ掛かり、タイヤ4本の状態、整備記録、保証の対象を試乗と書面で確認します。',
+    fieldCheck: '家族の運転者全員がMT免許と運転予定を持つかを先に確認。普段の渋滞、坂道、駐車条件で合法かつ安全に試乗し、タイヤの次回交換時期と整備費を同じ年数で比べます。',
+    decision: '運転者がMTを使わないならSmart Edition 6MTの公表燃費が高くても候補から外します。双方使えるなら個体の整備・タイヤ・保証と支払総額を比較し、MTの実燃費や将来の売却額を公表値から断定しません。',
+    checkSteps: ['2023年5月XD・FF、MT/ATと17／19インチを確定する。', '運転者の免許と試乗、変速機・タイヤの状態を確認する。', '整備とタイヤ交換を実見積に含める。'],
+    sources: [['マツダ2023年CX-5 XD個別諸元', mazda2023.replace('#page=1', '#page=2')], ['マツダ同年次装備一覧', mazdaEquipment], ['マツダ2023年商品改良・MT廃止の時期', mazdaRelease]],
+    related: '/cx5-kf-2023-mt-discontinued-used-check.html', actionHref: '/used-car-estimate-compare.html', actionLabel: 'MTとATの支出を比較する',
+  },
+]

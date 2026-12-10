@@ -23,13 +23,13 @@ jobs:
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Build candidate and run all static quality gates
         run: npm run build:cloudflare
-      - name: Package approved 261 URLs without a deployment
+      - name: Package the published 461 URLs as a repair-only regression
         run: |
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
-          node scripts/staged-release-candidate.mjs package /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged docs/operations/phase-n-staged-urls.json "$GITHUB_SHA"
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged "$GITHUB_SHA"
       - name: Start isolated stage preview
         run: |
           python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/carvista-phase-n-staged > /tmp/carvista-stage-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
-      - name: Check 261 hydrated pages, canonicals, and deferred 404s
+      - name: Check 461 hydrated pages, canonicals, and deferred 404s
         run: node scripts/staged-release-browser-gate.mjs /tmp/carvista-phase-n-staged

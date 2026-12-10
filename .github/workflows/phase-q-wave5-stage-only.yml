@@ -1,0 +1,78 @@
+name: Phase Q fifth-wave 956 URL isolated candidate
+on:
+  push:
+    branches: ['codex/phase-q-wave5-stage-*', 'codex/phase-r-wave5-lineage-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 40c45197353abae230e0759cb54047fff115a7e8
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build frozen source and audit content, ads and protected images
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 40c45197353abae230e0759cb54047fff115a7e8
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-wave5-build.log 2>&1 || { tail -100 /tmp/carvista-wave5-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+      - name: Check selector boundaries and reproduce fixed 100 URL addition
+        run: |
+          cp gate/scripts/phase-q-wave5-select.mjs candidate/scripts/
+          cp gate/docs/operations/phase-q-wave4-refresh-urls.json candidate/docs/operations/
+          node --test gate/tests/phase-q-wave5-select.test.js
+          node candidate/scripts/phase-q-wave5-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave5-selected.json /tmp/carvista-wave5-baseline.xml 40c45197353abae230e0759cb54047fff115a7e8
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-q-wave5-urls.json'))
+          const actual = JSON.parse(readFileSync('/tmp/carvista-wave5-selected.json'))
+          for (const field of ['sourceCandidateSha', 'wave4SourceSha', 'baselinePaths', 'selected', 'deferred', 'qualityHeldPaths']) {
+            if (JSON.stringify(fixed[field]) !== JSON.stringify(actual[field]))
+              throw new Error(`Fifth-wave selection drift: ${field}`)
+          }
+          if (fixed.baselineUrlCount !== 856 || fixed.targetCount !== 100 ||
+              fixed.candidateCount !== 999 || fixed.deferredCount !== 43 ||
+              fixed.qualityHeldPaths.some(path => !fixed.deferred.includes(path)))
+            throw new Error('Unsafe fifth-wave scope')
+          NODE
+      - name: Package staged routes without production credentials
+        working-directory: candidate
+        run: |
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave5-baseline.xml dist/sitemap.xml dist /tmp/carvista-wave5-stage ../gate/docs/operations/phase-q-wave5-urls.json 40c45197353abae230e0759cb54047fff115a7e8
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('/tmp/carvista-wave5-stage/phase-n-release-manifest.json'))
+          if (m.liveUrlCount !== 856 || m.addedUrlCount !== 100 || m.stagedUrlCount !== 956 ||
+              m.deferredUrlCount !== 43 || m.deferredRedirects || m.publicationPerformed ||
+              m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED')
+            throw new Error('Unsafe fifth-wave package')
+          NODE
+      - name: Install Chromium for hydrated page and phone audits
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser-check all 956 pages, 43 deferred 404s, ads and phone widths
+        run: |
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          cp gate/scripts/phase-q-wave5-visual.mjs candidate/scripts/
+          python3 -m http.server 4181 --bind 127.0.0.1 --directory /tmp/carvista-wave5-stage > /tmp/carvista-wave5-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4181/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave5-stage http://127.0.0.1:4181
+          node candidate/scripts/phase-q-wave5-visual.mjs /tmp/carvista-wave5-stage http://127.0.0.1:4181

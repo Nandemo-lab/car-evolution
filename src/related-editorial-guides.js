@@ -28,6 +28,23 @@ const phase32Featured = [
   ['n-one', 'super-one-2026-vs-n-one-original-2025-ev-gas-garage', 'Super-ONEとガソリンN-ONE Original', '軽と小型EVの駐車・総額を確認。'],
 ]
 
+const phaseRSubaruFeatured = [
+  ['crosstrek', 'crosstrek-gu-2024-limited-fwd-vs-premium-shev', 'Limited FWDとS:HEVの購入費', '駆動・荷室・装備を見積書と現車で照合。'],
+  ['legacy', 'legacy-outback-bt-2022-vs-2023-camera-mirror', 'アウトバック2022年と2023年のカメラ', '改良前後の後方視界と本革限定装備を確認。'],
+  ['forester', 'forester-sl-2025-premium-ex-vs-xbreak-ex-tire-cost', 'フォレスターEXのタイヤ・保証費', '19／18インチと整備履歴を購入総額へ反映。'],
+  ['legacy', 'legacy-outback-bt-2023-limited-leather-vs-active-black-seat', 'アウトバック2023年の本革と撥水シート', 'シート送風の条件と内装の状態を現車で確認。'],
+  ['forester', 'forester-sl-2025-vs-outback-bt-2023-family-garage', 'フォレスターとアウトバックの車庫・荷室', '代表外寸と家族の荷物を実車で確認。'],
+]
+
+const phaseSToyotaFeatured = [
+  ['noah', 'noah-80-2019-x-eight-vs-si-wxb2-eight-used', 'ノア80系2019年XとW×B II', '8人席、ICSのオプションと車庫幅を現車で判断。'],
+  ['voxy', 'voxy-80-2019-kirameki2-eight-gas-vs-seven-hybrid', 'ヴォクシー煌IIの8人ガソリンと7人HEV', '席数、電池保証、支払総額を分ける。'],
+  ['alphard', 'alphard-30-2018-25x-eight-vs-25s-c-seven', 'アルファード30系2.5XとS C', '8人席、最小回転半径と維持費を比較。'],
+  ['alphard', 'alphard-30-2018-25x-gas-vs-hybrid-x-eight-budget', 'アルファードXのFFとE-Four', '8人席を固定し全高、燃費、電池保証を比べる。'],
+  ['noah', 'noah-80-2019-x-vs-alphard-30-2018-x-eight-parking', 'ノアXとアルファードXの車庫幅', 'ガソリンFF・8人で外寸と総額をそろえる。'],
+  ['alphard', 'noah-80-2019-x-vs-alphard-30-2018-x-eight-parking', 'ノアXとアルファードXの車庫幅', 'ガソリンFF・8人で外寸と総額をそろえる。'],
+]
+
 const phase31Featured = [
   ['cr-v', 'crv-rs-2026-ff-vs-4wd-winter-fuel', '2026年CR-V RSのFFと4WD', '冬の装備、燃料費と本体差を同条件で判断。'],
 ]
@@ -169,6 +186,12 @@ const featured = new Set([
 export function relatedEditorialGuides(car, slug = car.slug) {
   const existing = new Set((car.guides || []).map(guide => guide.href))
   return [
+    ...phaseSToyotaFeatured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
+    ...phaseRSubaruFeatured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
+      href: `/${guideSlug}.html`, label, description, image: '',
+    })),
     ...phase32Featured.filter(([carSlug]) => carSlug === slug).map(([, guideSlug, label, description]) => ({
       href: `/${guideSlug}.html`, label, description, image: '',
     })),

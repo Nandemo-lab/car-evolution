@@ -11,6 +11,11 @@ import { phase20FifthBuyerGuides } from './phase20-fifth-buyer-guides.js'
 import { phase20SixthBuyerGuides } from './phase20-sixth-buyer-guides.js'
 import { phase21PowertrainGradeGuides } from './phase21-powertrain-grade-guides.js'
 import { phase22BuyerGuides } from './phase22-buyer-guides.js'
+import { phaseRSubaruPurchaseGuides } from './phase-r-subaru-purchase-guides.js'
+import { phaseSToyotaFamilyBuyers } from './phase-s-toyota-family-buyers.js'
+import { phaseTNboxCx5Buyers } from './phase-t-nbox-cx5-buyers.js'
+import { phaseTNextBuyers } from './phase-t-next-buyers.js'
+import { phaseTSecondBuyers } from './phase-t-second-buyers.js'
 import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
 import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
 import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
@@ -117,6 +122,11 @@ export const gradeDecisionGuides = [
   ...phase20SixthBuyerGuides,
   ...phase21PowertrainGradeGuides,
   ...phase22BuyerGuides,
+  ...phaseRSubaruPurchaseGuides,
+  ...phaseSToyotaFamilyBuyers,
+  ...phaseTNboxCx5Buyers,
+  ...phaseTNextBuyers,
+  ...phaseTSecondBuyers,
   phase58Rav4StyleGuide,
   phase59HarrierEngineGuide,
   phase60NoahSiSeatsGuide,
@@ -619,14 +629,15 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'rav4-60-2025-z-vs-adventure-grade', car: 'rav4',
+    actionHref: '/choose-two-vehicles.html?left=rav4%3A1&leftGrade=catalog-202512-10161352&right=rav4%3A1&rightGrade=catalog-202512-10161353&candidates=rav4%3A1%3Acatalog-202512-10161352%2Crav4%3A1%3Acatalog-202512-10161353', actionLabel: 'この2グレードを支払総額で比較',
     title: 'RAV4 6代目のZとAdventure｜全幅25mm差と40万円差をどう選ぶ',
     intro: '2025年12月発売時の6代目RAV4、ZとAdventureのHEV・E-Four同士を比べます。50系のAdventureや後発のPHEVとは分けて確認します。',
     answer: '発売時のトヨタ公式資料ではZは全幅1,855mm、Adventureは1,880mm。どちらもHEV・E-Fourで、希望小売価格はZ 490万円、Adventure 450万円です。Adventureの専用ノーズと大型アーチモールは車庫幅と乗降余地に関わるため、40万円差を外観の好みだけで判断しません。',
     image: '/images/cars/rav4/axan64-2025-hev-z.webp', imageLabel: '2025年のRAV4 6代目HEV Zを題材にした制作画像。Adventureの顔や専用アーチを示さず、完全照合は未確認です。',
-    facts: [['対象', '2025年12月17日発売時の6代目HEV・E-Four Z/Adventure'],['寸法', 'Zは全長4,600×全幅1,855×全高1,680mm、Adventureは全長4,620×全幅1,880×全高1,680mm'],['発売時価格', 'Z 4,900,000円、Adventure 4,500,000円。リサイクル料金などは別'],['Zの外装', 'ボディ同色バンパー、メッシュグリルなどのSUVハンマーヘッド意匠'],['Adventureの外装', '専用の高いノーズピーク、大型アーチモール、専用内装色ミネラル']],
+    facts: [['対象', '2025年12月17日発売時の6代目HEV・E-Four Z/Adventure'],['寸法', 'Zは全長4,600×全幅1,855×全高1,680mm、Adventureは全長4,620×全幅1,880×全高1,680mm'],['幅1,900mmの車庫を仮定', '公表車体幅との差はZが45mm、Adventureが20mm。ミラー・ドア・設備の余白は別に測る'],['発売時価格', 'Z 4,900,000円、Adventure 4,500,000円。リサイクル料金などは別'],['Zの外装', 'ボディ同色バンパー、メッシュグリルなどのSUVハンマーヘッド意匠'],['Adventureの外装', '専用の高いノーズピーク、大型アーチモール、専用内装色ミネラル']],
     inspection: '同じ6代目でも2026年改良やPHEV予定車と発売時のHEVを混ぜません。Z公式代表写真はオプション装着車なので、標準の顔や装備は注文書と装備表へ戻します。Adventureもタイヤ、外装用品を後付けした別仕様との取り違えを避け、純正グレードを確認します。',
-    decision: 'まず車庫の幅制限を調べ、Adventureの1,880mmが許容されるか確認します。そのうえで隣車がいる状態の後席乗降、バックゲート、同じ荷物を積む実車テストを行い、40万円の車両価格差に選ぶ用品と保険を足して総額で比べてください。駆動名だけで雪道の制動を保証しません。',
-    sources: [['トヨタ 2025年新型RAV4発売・グレード別寸法と価格','https://global.toyota/jp/newsroom/toyota/43738655.html'],['トヨタ 2026年RAV4一部改良・改良後の対象時期','https://global.toyota/jp/newsroom/toyota/44936457.html']], related: '/rav4-50-vs-60.html',
+    decision: 'まず車庫の幅制限を調べ、Adventureの1,880mmが許容されるか確認します。たとえば幅1,900mmの規約でも車体幅との差はZ 45mm、Adventure 20mmだけで、両側のドアやミラーを開ける幅ではありません。隣車がいる状態で後席乗降、バックゲート、同じ荷物の実車テストを行い、発売時の40万円の本体価格差を現時点の中古相場に置き換えず、用品と保険を含む実見積総額で比べます。駆動名だけで雪道の制動を保証しません。',
+    sources: [['トヨタ 2025年新型RAV4発売・グレード別寸法と価格','https://global.toyota/jp/newsroom/toyota/43738655.html'],['トヨタ 2025年HEV Z個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161352/'],['トヨタ 2025年HEV Adventure個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161353/'],['トヨタ 2026年RAV4一部改良・改良後の対象時期','https://global.toyota/jp/newsroom/toyota/44936457.html']], related: '/rav4-50-vs-60.html',
   },
   {
     slug: 'freed-2026-air-ex-black-style-vs-standard', car: 'freed',
@@ -752,9 +763,10 @@ export const gradeDecisionGuides = [
       ['X系の外装', 'X・X+・Xシンプルパッケージのフロント／サイドシル／リアにディンプル柄'],
       ['Gの外装', 'バンパーなどの外装部品に黒色グロス塗装'],
       ['動力・駆動', '全車第3世代e-POWER。2WDとe-4ORCEの両方がグレードごとに設定'],
+      ['発売時の税込本体価格', '2WD X 3,259,300円／G 3,898,400円、e-4ORCE X 3,599,200円／G 4,248,200円。2026年6月発表時で、用品・登録費は含まない'],
       ['派生仕様', 'ROCK CREEKは別の専用外装。XとGの比較画像へ混ぜない'],
     ],
-    decision: 'まず必要な駆動方式を決め、X・X+・Gで同じ駆動・メーカーオプションを揃えた見積もりを取ります。外装は日産の公式グレード写真で照合。試乗時には後席の乗降、荷室と自宅の駐車条件を確認します。発売時価格は契約時の支払総額を保証しません。',
+    decision: 'まず必要な駆動方式を決め、同じ2WD同士のX／Gの発売時税込本体差639,100円、e-4ORCE同士の差649,000円を区別します。これは装備一品の価格ではありません。X+やシンプルパッケージを別グレードとして、画面・運転支援の有無とメーカーオプションを見積書で揃え、後席、荷室、車庫を実車で試します。発表時価格は契約時の支払総額を保証しません。',
     inspection: '同じXでもシンプルパッケージ、X、X+は注文書の名称が違います。Gと比較するなら、グロス塗装の範囲に加えてディスプレイや運転支援などのメーカーオプションを一項目ずつ見積もりで揃えます。公式写真にROCK CREEKやディーラー用品車が混ざっていないかも確認してください。',
     sources: [['日産 2026年新型キックス発表・X/G外装と全グレード','https://global.nissannews.com/ja-JP/releases/260617-01-j'],['日産 公式キックスWebカタログ・グレード写真','https://www3.nissan.co.jp/vehicles/new/kicks.html']], related: '/kicks-p15-vs-p16-exterior.html',
     nextGuide: { href: '/kicks-p16-2026-xplus-vs-g-tire-fuel-ff-4wd.html', label: 'X＋とGのタイヤ・公表燃費を比較', reason: '外装の次は同じ駆動で17/19インチ、重量とWLTCを揃え、購入後のタイヤ費を見積もります。' },
@@ -821,10 +833,10 @@ export const gradeDecisionGuides = [
     intro: '2022年発売のノア90系ZとS-Zは同じ世代の標準・エアロ系列です。80系との世代差や前期後期の話と混ぜず、駐車枠と装備の条件を揃えます。',
     answer: 'トヨタの公式発表はZを標準ボディ、S-Zをエアロモデルとして別の写真で示します。7人乗りハイブリッド・2WDのオプション装着車という公式写真の条件を外し、全90系の姿や装備だと断定できません。',
     image: '/images/cars/noah/gen4-2022.webp', imageLabel: 'ノア90系の代表制作画像。ZとS-Z双方の純正外装を証明するものではありません。',
-    facts: [['対象年次', '2022年1月発売時の90系。年次別の改良と分ける'],['Zの写真', '標準ボディのハイブリッド・2WD・7人乗り、オプション装着車'],['S-Zの写真', 'エアロモデルのハイブリッド・2WD・7人乗り、オプション装着車'],['後席装備', 'オットマン機構はS-ZとZのメーカーパッケージオプション、2WD車のみ'],['ドア装備', 'ユニバーサルステップは全車メーカーオプション。S-Z標準とは決めない']],
-    decision: '標準とエアロでは車幅・用品を含む実際の駐車余裕を車検証と公式諸元で確認します。後席のオットマン、ステップ、バックドアはオプション装着車かどうかを見積書で照合し、家族全員で乗車と荷物の出し入れを試します。',
+    facts: [['対象年次', '2022年1月発売時の90系。年次別の改良と分ける'],['Zの写真', '標準ボディのハイブリッド・2WD・7人乗り、オプション装着車'],['S-Zの写真', 'エアロモデルのハイブリッド・2WD・7人乗り、オプション装着車'],['全幅', '2022年のハイブリッドZ・FFとハイブリッドS-Z・FFはともに1,730mm。80系の標準とSiの車幅差を90系へ持ち込まない'],['後席装備', 'オットマン機構はS-ZとZのメーカーパッケージオプション、2WD車のみ'],['ドア装備', 'ユニバーサルステップは全車メーカーオプション。S-Z標準とは決めない']],
+    decision: '2022年のハイブリッドZ・FFとS-Z・FFは公表全幅がともに1,730mmです。外装が違うだけでS-Zを車幅の大きい候補と扱わず、車庫ではミラー、開扉余地、用品を現車で測ります。後席オットマン、ステップ、バックドアの装着を見積書で照合し、家族全員の乗車と荷物の出し入れを試します。',
     inspection: '公式発売写真にはどちらにもオプション装着車の注記があります。オットマン機構はZとS-Zのパッケージオプションで、しかも2WD車に限定されます。ユニバーサルステップも全車メーカーオプションの扱いです。写真に見える装備を見積書に列挙し、駆動方式が違う候補の装備差と混ぜないようにします。',
-    sources: [['トヨタ 2022年ノア発売資料・ZとS-Z写真と装備注記','https://global.toyota/jp/newsroom/toyota/36614622.html'],['トヨタ 2022年発表の車両写真','https://global.toyota/jp/album/images/36614622/']], related: '/noah-80-vs-90.html',
+    sources: [['トヨタ 2022年ノア発売資料・ZとS-Z写真と装備注記','https://global.toyota/jp/newsroom/toyota/36614622.html'],['トヨタ 2022年発表の車両写真','https://global.toyota/jp/album/images/36614622/'],['トヨタ 2022年ハイブリッドZ・FF個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141635/'],['トヨタ 2022年ハイブリッドS-Z・FF個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141630/']], related: '/noah-80-vs-90.html',
   },
   {
     slug: 'serena-c28-x-vs-highwaystar', car: 'serena',
@@ -876,14 +888,14 @@ export const gradeDecisionGuides = [
   },
   {
     slug: 'voxy-90-sg-vs-sz-grade', car: 'voxy',
-    title: 'ヴォクシー90系S-GとS-Z｜2022年型の後席装備と外観',
-    intro: '90系ヴォクシーのS-GとS-Zを、2022年発売時の同じ世代で比べます。80系ZSとの世代差や2017年改良による顔の変化とは別です。',
-    answer: 'トヨタの2022年資料では、S-Zを公式写真の代表に使っています。S-Zの後席オットマンは2WDのメーカーパッケージオプションで、90系S-Zなら必ず装備という意味ではありません。S-GとS-Zの差は候補車の装備表で確定します。',
+    title: 'ヴォクシー90系S-GとS-Zの違い｜7人・8人乗りと後席装備',
+    intro: '90系ヴォクシーのS-GとS-Zを、2022年発売時の定員と後席装備から比較します。80系ZSとの世代差や2017年改良による顔の変化とは別です。',
+    answer: '2022年型のハイブリッド・FFにはS-Gの7人乗りと8人乗りがあり、S-Zは7人乗りです。8人乗車が必要ならS-Gの該当車を先に確認します。S-Zの後席オットマンは2WDのメーカーパッケージオプションで、S-Zなら必ず装備という意味ではありません。',
     image: '/images/cars/voxy/gen4-2022.webp', imageLabel: '90系ヴォクシーを題材にした制作画像。S-GとS-Zの実車外装を同じ条件で示す比較写真ではありません。',
-    facts: [['対象', '2022年1月発売時の90系ヴォクシー。80系ZSとの違いではない'],['外装', 'S-GとS-Zの純正写真は該当グレード・オプションを確認し、用品車を混ぜない'],['後席オットマン', 'S-Zの2WD車でメーカーパッケージオプション。S-Gへ一般化しない'],['ユニバーサルステップ', '全車にメーカーオプション設定。装着車か見積書で確認'],['バックドア', 'パワーバックドアはS-Zにメーカーパッケージオプション。通常のフリーストップ機構と分ける']],
+    facts: [['対象', '2022年1月発売時の90系ヴォクシー。80系ZSとの違いではない'],['定員', '2022年型ハイブリッド・FFのS-Gは7人乗りと8人乗り、S-Zは7人乗り。中古車の定員を車検証で確かめる'],['全幅', '同年式のハイブリッドS-G・FFとS-Z・FFはともに1,730mm。グレード名だけで車幅差を想定しない'],['後席オットマン', 'S-Zの2WD車でメーカーパッケージオプション。S-Gへ一般化しない'],['ユニバーサルステップ', '全車にメーカーオプション設定。装着車か見積書で確認'],['バックドア', 'パワーバックドアはS-Zにメーカーパッケージオプション。通常のフリーストップ機構と分ける']],
     inspection: 'S-Zの公式発売写真はハイブリッド・2WD・7人乗りのオプション装着車です。S-Gの中古広告と見比べるなら、装着用品と動力・駆動・7人／8人乗りの違いを先に書き出します。ドア開閉やオットマンが写真に写っていないことを未装着の証明にせず、現車と見積書で照合します。',
-    decision: '後席の使用頻度、乗車人数、駐車枠から必要装備を選びます。S-GとS-Zの候補を同じ動力・駆動・定員に揃え、オットマン、ステップ、バックドアの装着を明記した見積もりと現車で比較します。',
-    sources: [['トヨタ 2022年ノア／ヴォクシー発売資料とオプション注記','https://global.toyota/jp/newsroom/toyota/36614622.html'],['トヨタ 2022年ノア／ヴォクシー公式写真集','https://global.toyota/jp/album/images/36614622/']], related: '/voxy-80-90-model-codes.html',
+    decision: '8人乗車が必要なら2022年型S-Gの8人乗りを候補に残し、7人乗りでよければ同じ動力・駆動のS-GとS-Zの実車を比較します。全幅はいずれも1,730mmの例なので駐車枠はミラーと開扉余地を実測。2列目の使い方とオットマン、ステップ、バックドアの装着を見積書に記録します。',
+    sources: [['トヨタ 2022年ノア／ヴォクシー発売資料とオプション注記','https://global.toyota/jp/newsroom/toyota/36614622.html'],['トヨタ 2022年S-Gハイブリッド・FF 8人乗り諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141623/'],['トヨタ 2022年S-Zハイブリッド・FF 7人乗り諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141620/']], related: '/voxy-80-90-model-codes.html',
   },
 
   {
@@ -1012,11 +1024,11 @@ export const gradeDecisionGuides = [
     intro: '170系との世代比較ではなく、2022年発売の10系でZとGの同年次・同座席仕様を選ぶための比較です。',
     answer: 'トヨタの発売資料ではZはハンズフリーデュアルパワースライドドアを標準、Gは左右パワースライドドアを標準としてハンズフリーをメーカーオプションに設定。外観画像だけでハンズフリーの装着を判断できません。',
     image: '/images/cars/sienta/gen3-2022.webp', imageLabel: '2022年シエンタ10系を題材にした制作画像。ZとGのハンズフリー装着を示しません。',
-    facts: [['対象', '2022年8月発売時の10系ZとG'],['Zのスライドドア', 'ハンズフリーデュアルパワースライドドアを標準装備'],['Gのスライドドア', '左右パワースライドドア標準。ハンズフリーはメーカーオプション'],['座席', '5人・7人乗りや動力・駆動を候補車ごとに固定'],['その他の装備', '駐車支援、ディスプレイ等はメーカーオプションの注記を確認']],
+    facts: [['対象', '2022年8月発売時の10系ZとG'],['ガソリンFF・7人の個別諸元', '両者5BA-MXPC10G、4,260×1,695×1,695mm、WLTC 18.3km/L。2022年Z/Gの個別諸元に限る'],['発売時の本体価格', 'Z 256万円、G 234万円で差22万円。現時点の中古車価格や用品込み支払総額ではない'],['Zのスライドドア', 'ハンズフリーデュアルパワースライドドアを標準装備'],['Gのスライドドア', '左右パワースライドドア標準。ハンズフリーはメーカーオプション'],['座席', '5人・7人乗りや動力・駆動を候補車ごとに固定'],['その他の装備', '駐車支援、ディスプレイ等はメーカーオプションの注記を確認']],
     inspection: 'Gの中古車でもハンズフリーがオプション装着済みの場合があります。標準装備の違いを個体の有無と混同しないよう、左右ドアの作動を現車で試し、注文書のメーカーオプションを照合します。',
     fieldCheck: '買い物袋を両手に持った状態で、家族が普段使う側のハンズフリー操作を候補車で再現します。Gのオプション装着車とZの標準車を同一機能で比較したい場合、注文書に装着されたスライドドア機能とセンサー位置を記録してください。5人乗りと7人乗りは荷室と3列目の使い方が大きく違うため、外装グレードの比較以前に座席数を固定します。',
-    decision: '荷物を持った乗降の頻度を考え、ハンズフリーが必要ならGのオプション込みとZを同じ動力・駆動・座席数で見積もります。チャイルドシート、3列目と駐車枠を実車で確かめてください。',
-    sources: [['トヨタ 2022年新型シエンタ発売・ドア装備注記','https://global.toyota/jp/newsroom/toyota/37542166.html'],['トヨタ 2024年シエンタ一部改良・年次境界','https://global.toyota/jp/newsroom/toyota/40810175.html']], related: '/sienta-gen2-vs-gen3.html',
+    decision: '荷物を持った乗降の頻度を考え、ハンズフリーが必要ならGのオプション装着個体とZを同じガソリンFF・7人乗りで見積もります。発売時22万円差は中古価格差ではないため、両車の実際の支払総額、保証、タイヤとドアの作動状況を記録します。チャイルドシート、3列目と駐車枠も実車で確かめてください。',
+    sources: [['トヨタ 2022年新型シエンタ発売・ドア装備注記','https://global.toyota/jp/newsroom/toyota/37542166.html'],['トヨタ 2022年ZガソリンFF・7人個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144761/'],['トヨタ 2022年GガソリンFF・7人個別諸元','https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144763/'],['トヨタ 2024年シエンタ一部改良・年次境界','https://global.toyota/jp/newsroom/toyota/40810175.html']], related: '/sienta-gen2-vs-gen3.html',
   },
   {
     slug: 'vellfire-40-z-premier-vs-executive-lounge', car: 'vellfire',

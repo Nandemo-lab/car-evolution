@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright'
+
+const origin = process.argv[2] || 'http://127.0.0.1:4173'
+const pages = [
+  '/cars/noah.html', '/cars/voxy.html', '/cars/tanto.html',
+  '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html',
+]
+const standalone = new Set(['/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html'])
+const creative = '4BGVY4+36WOJ6+32YG+HYFLU'
+const browser = await chromium.launch({ headless: true, ...(process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE
+  ? { executablePath: process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE } : {}) })
+try {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  // The test inspects the approved markup without sending affiliate impressions.
+  await context.route(/https:\/\/(?:px\.a8\.net|www\d+\.a8\.net)\//, route => route.fulfill({ status: 200, body: '' }))
+  for (const path of pages) {
+    if (standalone.has(path)) {
+      const html = await readFile('dist' + path, 'utf8')
+      assert.equal((html.match(/data-referral="valuation"/g) ?? []).length, 1, `${path}: initial creative`)
+      assert.match(html, /data-prerendered="true"/, `${path}: static render flag`)
+    }
+    const page = await context.newPage()
+    try {
+      const response = await page.goto(new URL(path, origin).href, { waitUntil: 'networkidle', timeout: 30000 })
+      assert.equal(response?.status(), 200, `${path}: HTTP`)
+      const state = await page.evaluate(() => ({
+        placements: [...document.querySelectorAll('[data-referral="valuation"]')].map(node => ({
+          partner: node.dataset.partner,
+          links: [...node.querySelectorAll('a[href]')].map(link => link.getAttribute('href')),
+          pixels: [...node.querySelectorAll('img[src]')].map(img => img.getAttribute('src')),
+        })),
+        gulliver: document.querySelectorAll('[data-referral="usedCarSearch"]').length,
+      }))
+      assert.equal(state.placements.length, 1, `${path}: exactly one hydrated valuation placement`)
+      assert.equal(state.gulliver, 0, `${path}: disabled Gulliver placement`)
+      assert.equal(state.placements[0].partner, 'a8_s00000014380003', `${path}: approved partner`)
+      assert.deepEqual(state.placements[0].links, [`https://px.a8.net/svt/ejp?a8mat=${creative}`], `${path}: exact A8 anchor`)
+      assert.deepEqual(state.placements[0].pixels, [`https://www19.a8.net/0.gif?a8mat=${creative}`], `${path}: exact impression pixel`)
+    } finally { await page.close() }
+  }
+  console.log(JSON.stringify({ hydratedApprovedPlacements: pages.length, duplicatePlacements: 0, gulliverPlacements: 0 }))
+} finally { await browser.close() }

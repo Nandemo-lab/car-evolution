@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot } from '../src/auto-loan-scenarios.js'
+import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot, assessLoanPaymentCap } from '../src/auto-loan-scenarios.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from '../src/auto-loan-estimate.js'
 import { readFileSync } from 'node:fs'
 
@@ -16,6 +16,14 @@ test('same actual borrowed principal yields 3/5/10 year monthly payment and tota
   assert.deepEqual(terms.map(item => item.months), [36, 60, 120])
   assert.ok(terms[0].regularPayment > terms[1].regularPayment)
   assert.ok(terms[2].interest > terms[1].interest && terms[1].interest > terms[0].interest)
+})
+
+test('monthly household ceiling checks the largest installment, including the final yen adjustment', () => {
+  const schedule = { regularPayment: 40000, finalPayment: 40003 }
+  assert.deepEqual(assessLoanPaymentCap(schedule, '40001'), { capYen: 40001, requiredMonthlyYen: 40003, shortfallYen: 2 })
+  assert.equal(assessLoanPaymentCap(schedule, '40003').shortfallYen, 0)
+  assert.equal(assessLoanPaymentCap(schedule, ''), null)
+  for (const raw of ['-1', '10.5', '100000001']) assert.throws(() => assessLoanPaymentCap(schedule, raw), RangeError)
 })
 
 test('unknown or excessive down payment does not silently become a zero loan', () => {
@@ -112,4 +120,26 @@ test('an entered sale quote exposes either the extra cash needed or the cash lef
   assert.match(page, /salePriceMan: values\.salePriceMan/)
   assert.match(page, /settlementShortfallYen/)
   assert.match(page, /saleProceedsAfterLoanYen/)
+})
+
+test('a confirmed early-payoff fee is separated from principal and included once in sale settlement', () => {
+  const input = { principalYen: 2000001, annualRatePercent: 2.5, months: 120, saleAfterMonths: '36' }
+  const withoutFee = loanSaleSnapshot({ ...input, salePriceMan: '150' })
+  const withFee = loanSaleSnapshot({ ...input, salePriceMan: '150', payoffFeeMan: '1.2345' })
+  assert.equal(withFee.payoffFeeYen, 12345)
+  assert.equal(withFee.totalPayoffYen, withoutFee.balanceYen + 12345)
+  assert.equal(withFee.settlementShortfallYen, Math.max(0, withFee.totalPayoffYen - 1500000))
+  assert.equal(withFee.saleProceedsAfterLoanYen, Math.max(0, 1500000 - withFee.totalPayoffYen))
+
+  const noQuote = loanSaleSnapshot({ ...input, payoffFeeMan: '1.2345' })
+  assert.equal(noQuote.totalPayoffYen, noQuote.balanceYen + 12345)
+  assert.equal(noQuote.salePriceYen, undefined)
+  assert.throws(() => loanSaleSnapshot({ ...input, payoffFeeMan: '0.00001' }), /一括返済費用/)
+  assert.throws(() => loanSaleSnapshot({ ...input, payoffFeeMan: '-1' }), /一括返済費用/)
+  assert.throws(() => loanSaleSnapshot({ ...input, saleAfterMonths: '', payoffFeeMan: '1' }), /売却時点/)
+
+  const page = readFileSync(new URL('../src/used-car-estimate-compare-page.js', import.meta.url), 'utf8')
+  assert.match(page, /name="payoffFeeMan"[^>]*min="0"[^>]*max="10000"[^>]*step="0\.0001"/)
+  assert.match(page, /payoffFeeMan: values\.payoffFeeMan/)
+  assert.match(page, /精算合計/)
 })

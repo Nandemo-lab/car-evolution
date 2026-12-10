@@ -7,7 +7,7 @@ export default {
   "intro": "2019年発売の5代目HYBRID Gと、2025年12月発売の6代目HEV Zを比較。国内仕様の2.5Lハイブリッド・E-Fourを基準に、顔つき、サイズ、購入時の確認条件を整理します。",
   "answer": {
     "title": "Z同士でなく、HEVの標準ボディ同士。長さと幅は同じです。",
-    "text": "旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。新型だから一律に大型化したとはいえません。AdventureとGR SPORTを混ぜると寸法も外観も変わります。"
+    "text": "旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。ただし2019年HYBRID Gの最小回転半径5.5mと2025年HEV Zの5.7mは異なります。AdventureとGR SPORTを混ぜると寸法も外観も変わります。"
   },
   "imageNote": "左は2019年HYBRID G・AXAH54、右は2025年発売時HEV Z・AXAN64。ともにE-Four。ボディ色・ホイール・装備等級は異なり、色やホイールだけを世代の判別材料にしません。",
   "cars": [
@@ -53,7 +53,7 @@ export default {
   "changes": [
     {
       "title": "寸法より「座ったとき」を比べる",
-      "text": "この2仕様では全長・全幅とホイールベースが変わりません。買い替えで確認したいのは、ミラーを含む通過幅、目線から見えるボンネットの角、駐車時の死角。数値が同じでも運転者の見え方と後方カメラの表示は別に試す必要があります。"
+      "text": "この2仕様では全長・全幅とホイールベースが変わりませんが、公表最小回転半径は2019年HYBRID Gが5.5m、2025年HEV Zが5.7mです。Uターンの可否を数値だけで決めず、普段の車庫でミラーを含む通過幅、着座時の死角、バックカメラの表示を両方試してください。"
     },
     {
       "title": "操作系とソフトウェアの世代が変わる",
@@ -86,7 +86,7 @@ export default {
       "2,690 mm"
     ]
   ],
-  "dimensionNote": "2019年HYBRID Gと2025年HEV Z、E-Four同士。新型の現行公式諸元（2026年9月版）で照合。Adventure・GR SPORT・PHEVへ流用不可。キャリアやドアミラーなども別に確認してください。",
+  "dimensionNote": "2019年HYBRID Gと2025年HEV Z、E-Four同士。新型の現行公式諸元（2026年9月版）と発売時個別諸元で照合。全長・全幅が一致しても最小回転半径は5.5m／5.7m。Adventure・GR SPORT・PHEVへ流用不可。キャリアやドアミラーなども別に確認してください。",
   "choices": [
     {
       "title": "50系が候補になる人",
@@ -109,9 +109,19 @@ export default {
     {
       "title": "在庫の登録年と発売年を分ける",
       "text": "2026年登録でも5代目の在庫車である可能性があります。型式、製造時期、前後の写真、装備明細をセットで確認します。外装キットや交換グリルのある車両は、顔だけで年式を決めないでください。"
+    },
+    {
+      "title": "同じ購入候補で見積り条件を固定する",
+      "text": "2019年HYBRID Gと2025年HEV Zの代表外寸は共通の4600×1855mmですが、最小回転半径5.5／5.7mを道路幅の適合保証には使えません。二台とも同じ車庫の入口と切り返しを安全に試し、用品を含む高さも確認します。車齢・保証が違うため支払総額、次の点検・タイヤ、保証範囲、売却予定年を個体ごとに書面で比較。発売時価格を中古相場へ転用せず、未確認の修理費を0円にしません。"
     }
   ],
   "links": [
+    {
+      "title": "2019年HYBRID Gと2025年HEV Zを同じ画面で比較",
+      "text": "公式個別諸元の2仕様を固定し、購入総額・維持費は自分の見積額で入力する。",
+      "href": "/choose-two-vehicles.html?left=rav4%3A0&leftGrade=representative&right=rav4%3A1&rightGrade=catalog-202512-10161352&candidates=rav4%3A0%3Arepresentative%2Crav4%3A1%3Acatalog-202512-10161352",
+      "image": null
+    },
     {
       "title": "50系XのFF・4WDを購入候補で比べる",
       "text": "50系ガソリンXの型式と駆動を固定し、同じ2019年諸元で中古車を確認。",
@@ -119,16 +129,16 @@ export default {
       "image": "/images/cars/rav4/axah54-2019-hybrid-g.webp"
     },
     {
-      "title": "ハリアー60系・80系の違い",
-      "text": "都市型SUVの車幅と使い方も比べる。",
-      "href": "/harrier-60-vs-80.html",
+      "title": "50系の三つの4WDを中古車で識別",
+      "text": "ガソリン二方式とHYBRID E-Fourはグレードと整備条件を分ける。",
+      "href": "/rav4-50-2019-three-awd-systems-used-choice.html",
       "image": null
     },
     {
-      "title": "ヴェゼルRU系・RV系の違い",
-      "text": "よりコンパクトなSUVの寸法と選び方。",
-      "href": "/vezel-ru-vs-rv.html",
-      "image": "/images/cars/vezel/rv5-2021-ehev-z.webp"
+      "title": "60系ZとAdventureの車幅・費用を比較",
+      "text": "同じ2025年HEVでも25mmの全幅差があるため車庫条件を確認する。",
+      "href": "/rav4-60-2025-z-vs-adventure-grade.html",
+      "image": null
     }
   ],
   "sources": [
@@ -139,6 +149,10 @@ export default {
     {
       "label": "Toyota 2019年HYBRID Gの諸元",
       "href": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/201904/10120929/"
+    },
+    {
+      "label": "Toyota 2025年HEV Zの個別諸元",
+      "href": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161352/"
     },
     {
       "label": "Toyota 2025年新型HEV発売",

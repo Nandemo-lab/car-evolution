@@ -9,9 +9,12 @@ import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
 import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { phase135SubaruLegacy2005Guides } from '../src/data/phase135-subaru-legacy-2005-guides.js'
 import { phase140SubaruLegacy2005SpecialGuides } from '../src/data/phase140-subaru-legacy-2005-special-guides.js'
+import { phaseRSubaruPurchaseGuides } from '../src/data/phase-r-subaru-purchase-guides.js'
+import { phaseSToyotaFamilyBuyers } from '../src/data/phase-s-toyota-family-buyers.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
+import { qualifiesImageFreeCalculator } from './quality-calculator-no-image.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -25,6 +28,19 @@ const walk = async (dir, prefix = '') => {
 }
 const names = await walk(dist)
 const trust = new Set(['about.html', 'contact.html', 'editorial-policy.html', 'privacy.html'])
+// These guides concern records and written contract terms rather than vehicle
+// appearance. A decorative car image would not support the decision, so the
+// fallback is accepted only when every reviewed public source and a concrete
+// decision table remain in the built HTML.
+const publicRecordGuides = new Map([
+  ['/used-car-repair-history-display-check.html', ['https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html', 'https://toyota.jp/ucar/about/certificate/', 'https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf']],
+  ['/used-car-recall-status-before-purchase.html', ['https://renrakuda.mlit.go.jp/renrakuda/recall-search.html', 'https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html', 'https://renrakuda.mlit.go.jp/renrakuda/report.html']],
+  ['/used-car-contract-cancellation-timing.html', ['https://www.faq.kokusen.go.jp/category/show/130?site_domain=default', 'https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf', 'https://www.kokusen.go.jp/soudan_topics/data/ucar.html']],
+  ['/used-car-recycling-fee-estimate-check.html', ['https://www.jars.gr.jp/', 'https://www.jars.gr.jp/gus/exju0010.html', 'https://www.kokusen.go.jp/wko/pdf/wko-202403_03.pdf']],
+  ['/used-car-mileage-meter-replacement-check.html', ['https://www.aftc.or.jp/contents/mc/kiyaku/chuuko/hanbai.html', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html', 'https://wwwtb.mlit.go.jp/tohoku/fs/pdf-file/fs-805.pdf#page=104']],
+  ['/sale-loan-balance-purchase-cash.html', ['https://www.jpuc.or.jp/useful/article/loan/', 'https://www.jpuc.or.jp/useful/article/car-appraisal-guide-1/', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html']],
+  ['/first-year-car-cash-calendar.html', ['https://www.aftc.or.jp/contents/am/shiharai/index.html', 'https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html', 'https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/tenken/t1/t1-2/']],
+])
 // The 2023 Corolla Cross artwork failed a direct manufacturer-catalogue
 // comparison. These four guides keep their sourced specifications and an
 // explicit explanation while the mismatched file remains unpublished.
@@ -42,6 +58,8 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  ...phaseRSubaruPurchaseGuides.map(guide => `/${guide.slug}.html`),
+  ...phaseSToyotaFamilyBuyers.map(guide => `/${guide.slug}.html`),
   ...phase134SubaruLegacy2006Guides.map(guide => `/${guide.slug}.html`),
   ...phase135SubaruLegacy2005Guides.map(guide => `/${guide.slug}.html`),
   ...phase140SubaruLegacy2005SpecialGuides.map(guide => `/${guide.slug}.html`),
@@ -345,7 +363,8 @@ for (const name of names) {
   const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] || html
   const text = strip(main)
   const answer = strip(main.match(/<section\b[^>]*class="guide-answer"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '')
-  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, answer, text, grams: grams(text) })
+  const publicSources = publicRecordGuides.get(`/${name}`)
+  pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, publicRecordFallback: publicSources?.every(source => main.includes(`href="${source}"`)) && (main.match(/<th scope="row">/g) || []).length >= 3, imageFreeCalculator: qualifiesImageFreeCalculator({ url: `/${name}`, html, main, chars: text.length }), answer, text, grams: grams(text) })
 }
 
 for (const page of pages) {
@@ -367,6 +386,6 @@ for (const page of pages) {
 }
 const duplicateAnswers = [...answers.values()].filter(group => group.length > 1)
 const report = pages.map(({ text, grams: _, answer, ...page }) => page).sort((a, b) => a.chars - b.chars)
-const failures = pages.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2) && !(sourceOnlyCostGuides.has(page.url) && page.text.includes('掲載可能な照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/メーカー個別諸元/g) || []).length >= 2) && !(sourceOnlyFamilyGuides.has(page.url) && page.text.includes('照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/年式とグレードを固定した公表値/g) || []).length >= 1)) || page.sources === 0 || page.nearest.score > .82).map(({ text, grams, answer, ...page }) => page)
+const failures = pages.filter((page) => page.chars < 900 || page.h1 !== 1 || (page.images === 0 && !(withheldImageGuides.has(page.url) && page.withheld && page.sources >= 2) && !(officialPhotoFallbackGuides.has(page.url) && page.officialPhotoFallback && page.sources >= 2) && !(exactGradeTableGuides.has(page.url) && page.exactGradeTable && page.sources >= 2) && !(publicRecordGuides.has(page.url) && page.publicRecordFallback && page.sources >= 3) && !(sourceOnlyCostGuides.has(page.url) && page.text.includes('掲載可能な照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/メーカー個別諸元/g) || []).length >= 2) && !(sourceOnlyFamilyGuides.has(page.url) && page.text.includes('照合済み制作画像はありません') && page.sources >= 2 && (page.text.match(/年式とグレードを固定した公表値/g) || []).length >= 1) && !(page.imageFreeCalculator && page.chars >= 1100 && page.sources >= 3)) || page.sources === 0 || page.nearest.score > .82).map(({ text, grams, answer, ...page }) => page)
 console.log(JSON.stringify({ audited: report.length, failures, duplicateAnswers, weakest: report.slice(0, 10) }, null, 2))
 if (failures.length || duplicateAnswers.length) process.exitCode = 1

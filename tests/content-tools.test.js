@@ -23,6 +23,7 @@ import { phaseGUsedGradeGuides } from '../src/data/phaseg-used-grade-guides.js'
 import { phase134SubaruLegacy2006Guides } from '../src/data/phase134-subaru-legacy-2006-guides.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { chronologicalGenerationEntries } from '../src/generation-order.js'
+import { qualifiesImageFreeCalculator } from '../scripts/quality-calculator-no-image.mjs'
 
 test('寸法差は同じ単位の単一数値だけ計算する', () => {
   assert.equal(millimetres('1,750 mm'),1750)
@@ -724,6 +725,15 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
   ])
   const sourceOnlyCost=new Set(carCostRound3Guides.filter(guide=>!guide.image&&guide.imageEvidence==='not-produced').map(guide=>`/${guide.slug}.html`))
   const sourceOnlyFamily=new Set(familyFourWheelGuides.map(guide=>`/${guide.slug}.html`))
+  const publicRecordFallbacks=new Map([
+    ['/used-car-repair-history-display-check.html',['https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html','https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html','https://toyota.jp/ucar/about/certificate/','https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf']],
+    ['/used-car-recall-status-before-purchase.html',['https://renrakuda.mlit.go.jp/renrakuda/recall-search.html','https://renrakuda.mlit.go.jp/renrakuda/recallinfo-000.html','https://renrakuda.mlit.go.jp/renrakuda/report.html']],
+    ['/used-car-contract-cancellation-timing.html',['https://www.faq.kokusen.go.jp/category/show/130?site_domain=default','https://www.kokusen.go.jp/c-edu/pdf/tr_ucar_ja_lf.pdf','https://www.kokusen.go.jp/soudan_topics/data/ucar.html']],
+    ['/used-car-recycling-fee-estimate-check.html',['https://www.jars.gr.jp/','https://www.jars.gr.jp/gus/exju0010.html','https://www.kokusen.go.jp/wko/pdf/wko-202403_03.pdf']],
+    ['/used-car-mileage-meter-replacement-check.html',['https://www.aftc.or.jp/contents/mc/kiyaku/chuuko/hanbai.html','https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hinshitsu.html','https://wwwtb.mlit.go.jp/tohoku/fs/pdf-file/fs-805.pdf#page=104']],
+    ['/sale-loan-balance-purchase-cash.html',['https://www.jpuc.or.jp/useful/article/loan/','https://www.jpuc.or.jp/useful/article/car-appraisal-guide-1/','https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html']],
+    ['/first-year-car-cash-calendar.html',['https://www.aftc.or.jp/contents/am/shiharai/index.html','https://www.aftc.or.jp/contents/am/kiyaku/chuuko/hitsuyou.html','https://www.mlit.go.jp/jidosha/jidosha/tenkenseibi/tenken/t1/t1-2/']],
+  ])
   for(const url of urls){
     const pathname=new URL(url).pathname
     if(trust.has(pathname)) continue
@@ -744,6 +754,13 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
     const catalogFallback=exactGradeTable.has(pathname) && body.includes('照合済み制作画像はありません') && body.includes('年式とグレードを固定した公表値') && (body.match(/<th scope="row">/g)||[]).length>=10
     const costSourceFallback=sourceOnlyCost.has(pathname)&&body.includes('掲載可能な照合済み制作画像はありません')&&(body.match(/<th scope="row">/g)||[]).length>=8&&(body.match(/メーカー個別諸元/g)||[]).length>=2
     const familySourceFallback=sourceOnlyFamily.has(pathname)&&body.includes('照合済み制作画像はありません')&&(body.match(/<th scope="row">/g)||[]).length>=5&&(body.match(/https:\/\/toyota\.jp\/ucar\/catalog\//g)||[]).length>=2
+    // Contract, recall and recycling decisions are fixed by public records and
+    // written terms, not a vehicle photograph. Require every reviewed public
+    // source and a concrete decision table instead of adding a misleading car
+    // image only to satisfy the visual-content floor.
+    const publicRecordSources=publicRecordFallbacks.get(pathname)
+    const publicRecordFallback=publicRecordSources?.every(source=>body.includes(`href="${source}"`))
+      &&(body.match(/<th scope="row">/g)||[]).length>=3
     const phaseGGuide=phaseGUsedGradeGuides.find(guide=>pathname===`/${guide.slug}.html`)
     const phaseGSourceFallback=phaseGGuide&&body.includes('照合済み制作画像はありません')&&(body.match(/<th scope="row">/g)||[]).length>=7&&[phaseGGuide.left,phaseGGuide.right].every(([model,generation,id])=>{
       const row=availableComparisonSpecs(model,generation).find(spec=>spec.id===id)
@@ -754,7 +771,8 @@ test('全index対象コンテンツはJavaScriptなしでも主要回答・画�
       const row=availableComparisonSpecs('legacy',3).find(spec=>spec.id===id)
       return row?.source&&body.includes(`href="${row.source}"`)
     })
-    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || phaseGSourceFallback || phase134SourceFallback,`${pathname}: no image or manufacturer fallback`)
+    const calculatorFallback=qualifiesImageFreeCalculator({url:pathname,html,main:body,chars:text.length})
+    assert.ok((body.match(/<img\b/g)||[]).length>=1 || (imageWithheld && /https:\/\/(?:toyota\.jp|global\.toyota|www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|www\.honda\.co\.jp|newsroom\.mazda\.com|global\.honda|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.mitsubishi-motors\.co\.jp|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp)\//.test(body)) || catalogFallback || costSourceFallback || familySourceFallback || publicRecordFallback || phaseGSourceFallback || phase134SourceFallback || calculatorFallback,`${pathname}: no image or verified source fallback`)
     assert.ok(/<h2\b/.test(body),`${pathname}: no static information hierarchy`)
     assert.ok(/https:\/\//.test(body),`${pathname}: no static source link`)
     assert.ok(!/画像準備中|alt="(?:undefined|null)"/.test(body),`${pathname}: invalid static image fallback`)

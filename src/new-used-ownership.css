@@ -1,0 +1,22 @@
+#new-used-ownership-form > label:has(input[type="checkbox"]) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+#new-used-ownership-form input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin: 2px 0 0;
+}
+#new-used-ownership-result .table-scroll { overflow-x: auto }
+#new-used-ownership-result table { width: 100%; min-width: 480px; border-collapse: collapse }
+#new-used-ownership-result th, #new-used-ownership-result td {
+  padding: 9px;
+  border-bottom: 1px solid #637078;
+  text-align: left;
+  white-space: nowrap;
+}

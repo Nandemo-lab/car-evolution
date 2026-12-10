@@ -95,6 +95,34 @@ export function validateExactSpec(spec, generation, label) {
         report('SUBARU FORESTER phase36 individual U-Car grade differs')
       }
     }
+    if (slug === 'forester' && /^subaru-phase-r-forester-sh-/.test(spec.id)) {
+      // Every new row maps to one manufacturer catalog page with a measured
+      // weight and a distinct date/grade/gearbox; do not reuse a source row.
+      const rows = {
+        '10045169': ['2007年12月', '2.0XT', 'CBA-SH5', 1460, 'EJ20', '5MT', 1675],
+        '10049807': ['2008年8月', '2.0XT ブラックレザーリミテッド', 'CBA-SH5', 1510, 'EJ20', '4AT', 1675],
+        '10062700': ['2010年4月', '2.0XT', 'DBA-SH5', 1470, 'EJ20', '5MT', 1675],
+        '10065700': ['2010年10月', '2.0X', 'DBA-SHJ', 1450, 'FB20', '4AT', 1675],
+        '10065702': ['2010年10月', '2.0XS', 'DBA-SHJ', 1460, 'FB20', '4AT', 1675],
+        '10065703': ['2010年10月', '2.0XS', 'DBA-SHJ', 1440, 'FB20', '5MT', 1675],
+        '10065704': ['2010年10月', '2.0XS プラチナセレクション', 'DBA-SHJ', 1480, 'FB20', '4AT', 1675],
+        '10065705': ['2010年10月', '2.0XS プレミアムセレクション', 'DBA-SHJ', 1520, 'FB20', '4AT', 1675],
+        '10065707': ['2010年10月', '2.0XT', 'DBA-SH5', 1490, 'EJ20', '5MT', 1675],
+        '10065720': ['2010年12月', 'tS', 'CBA-SH9', 1540, 'EJ25', '5AT', 1660],
+      }
+      const id = spec.id.replace('subaru-phase-r-forester-sh-', '')
+      const [month, trim, code, weight, engine, gearbox, height] = rows[id] ?? []
+      const grade = `${month} ${trim}・${engine === 'FB20' || trim === '2.0X' ? '2.0L自然吸気' : engine === 'EJ25' ? '2.5Lターボ' : '2.0Lターボ'}・${gearbox}・4WD・5人乗り`
+      const powertrain = `${engine} ${engine === 'FB20' ? '1.995L ガソリン' : engine === 'EJ25' ? '2.457L ガソリンICターボ' : trim === '2.0X' ? '1.994L ガソリン' : '1.994L ガソリンICターボ'}・${gearbox}`
+      if (!month || spec.source !== `https://ucar.subaru.jp/php/catalog/grade.php?cat_id=${id}` ||
+          spec.grade !== grade || spec.code !== code || spec.weight !== weight ||
+          spec.length !== 4560 || spec.width !== 1780 || spec.height !== height ||
+          spec.wheelbase !== 2615 || spec.turningRadius !== 5.3 || spec.seats !== 5 ||
+          spec.drive !== '4WD' || spec.powertrain !== powertrain ||
+          spec.fuelEconomy !== undefined || !spec.sourceCondition?.includes('10モード／10・15モード')) {
+        report('SUBARU FORESTER SH individual U-Car catalog differs')
+      }
+    }
     if (slug === 'forester' && /^subaru-phase38-forester-sj-/.test(spec.id)) {
       const rows = {
         '10079762': ['2012年11月 2.0i-L', 4595, 1695, 1480, 'CVT', 15.2, true],
@@ -769,13 +797,14 @@ export function validateExactSpec(spec, generation, label) {
               match[1] === 'P' ? spec.source.split('#')[1] !== 'page=1' : spec.source.split('#')[1] !== 'page=2')) {
           report('Mitsubishi PDF grade table column differs from selected grade')
         }
-      } else if (slug === 'cr-v' && spec.source === 'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf#page=1') {
+      } else if (slug === 'cr-v' && spec.id === 'honda-202602-crv-ehev-rs-awd' &&
+                 spec.source === 'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf#page=1') {
         if (spec.sourceColumn !== 'e:HEV RS / 4WD / 6AA-RS6 / 5 / standard' ||
             !spec.grade.startsWith('2026年2月 e:HEV RS 4WD・') ||
             spec.code !== '6AA-RS6' || spec.drive !== '4WD' || spec.seats !== 5 ||
             spec.length !== 4700 || spec.width !== 1865 || spec.height !== 1680 ||
             spec.wheelbase !== 2700 || spec.turningRadius !== 5.5 || spec.weight !== 1800 ||
-            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.0 ||
+            spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 18.2 ||
             !spec.sourceCondition?.includes('BLACK EDITIONではない')) {
           report('Honda CR-V 2026 RS AWD column differs from manufacturer specification')
         }
@@ -2198,7 +2227,7 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
             spec.source !== `${source}#page=${page}` ||
             spec.sourceTableColumn !== `${trim} / ${drive === 'FF' ? '2WD' : '4WD'} / ${code} / 5 / ${gearbox} / ${tire}インチ / ${weight}kg / WLTC ${economy.toFixed(1)}` ||
             !spec.powertrain?.includes(gearbox)) errors.push(`cx-5:0:${spec.id}: Mazda official tire and gearbox column differs`)
-        const measured = row => [row.code, row.length, row.width, row.height, row.weight, row.drive,
+        const measured = row => [row.grade.match(/^\d{4}年\d+月/)?.[0], row.code, row.length, row.width, row.height, row.weight, row.drive,
           row.fuelEconomy?.cycle, row.fuelEconomy?.kmPerL].join('|')
         if (candidates.some(other => other.id !== spec.id && measured(other) === measured(spec)))
           errors.push(`cx-5:0:${spec.id}: duplicated measured grade configuration`)
@@ -2639,6 +2668,16 @@ if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta
       }
     }
     const ids = new Set()
+    if (selection.car.slug === 'forester' && selection.index === 2) {
+      const additions = candidates.filter(row => /^subaru-phase-r-forester-sh-/.test(row.id))
+      if (additions.length !== 10) errors.push('forester:2: SH individual catalog matrix incomplete')
+      const physical = row => [row.code, row.length, row.width, row.height,
+        row.weight, row.drive, row.powertrain].join('|')
+      for (const row of additions) {
+        if (candidates.some(other => other.id !== row.id && physical(other) === physical(row)))
+          errors.push(`forester:2:${row.id}: duplicated measured powertrain configuration`)
+      }
+    }
     for (const spec of candidates) {
       verified++
       const label = `${selection.car.slug}:${selection.index}:${spec.id}`
