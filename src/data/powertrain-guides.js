@@ -243,6 +243,7 @@ export const powertrainGuides = [
   },
   {
     slug: 'corolla-cross-2025-z-vs-gr-sport',
+    parkingWorksheet: true,
     title: 'カローラクロス2025年ZとGR SPORT｜発売時期・車高と燃費',
     description: '2025年カローラクロスのハイブリッドZ・FFと8月追加GR SPORT・4WDを公式個別諸元で比較。外観、寸法、WLTC値はグレードと駆動を同時に固定。',
     image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg', imageAlt: '2025年カローラクロスZ・FFを題材にした制作画像。GR SPORTの専用外観ではない',
