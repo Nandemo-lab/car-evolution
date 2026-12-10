@@ -44,6 +44,7 @@ import { phase19CatalogSpecs } from './phase19-catalog-specs.js'
 import { phase19Round2SpecsA } from './phase19-round2-specs-a.js'
 import { phase19Round2SpecsB } from './phase19-round2-specs-b.js'
 import { phase19Round3SpecsC } from './phase19-round3-specs-c.js'
+import { phaseRAqua2026GrSportSpecs } from './phase-r-aqua-2026-gr-sport-specs.js'
 import { phase19Round3SpecsF } from './phase19-round3-specs-f.js'
 import { phase19Round3SpecsE } from './phase19-round3-specs-e.js'
 import { phase20SubaruSuzukiSpecs } from './phase20-subaru-suzuki-specs.js'
@@ -710,6 +711,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase19Round2SpecsA[key] ?? []),
     ...(phase19Round2SpecsB[key] ?? []),
     ...(phase19Round3SpecsC[key] ?? []),
+    ...(phaseRAqua2026GrSportSpecs[key] ?? []),
     ...(phase19Round3SpecsF[key] ?? []),
     ...(phase19Round3SpecsE[key] ?? []),
     ...(phase20SubaruSuzukiSpecs[key] ?? []),
