@@ -240,6 +240,7 @@ import { phasePSubaruLevorgBlack2026Specs } from './phase-p-subaru-levorg-black-
 import { phaseQSubaruForesterSj20122017Specs } from './phase-q-subaru-forester-sj-2012-2017-specs.js'
 import { phaseQMazdaCx52025BlackDriveSpecs } from './phase-q-mazda-cx5-2025-black-drive-specs.js'
 import { phaseQNissanKicks2022StyleSpecs } from './phase-q-nissan-kicks-2022-style-specs.js'
+import { phaseRNissanKicks2022TwoToneSpecs } from './phase-r-nissan-kicks-2022-two-tone-specs.js'
 import { phaseQToyota80SpecialSpecs } from './phase-q-toyota-80-special-specs.js'
 import { phaseQToyota80AeroSpecs } from './phase-q-toyota-80-aero-specs.js'
 import { phaseQToyota80SafetyAeroSpecs } from './phase-q-toyota-80-safety-aero-specs.js'
@@ -905,6 +906,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseQSubaruForesterSj20122017Specs[key] ?? []),
     ...(phaseQMazdaCx52025BlackDriveSpecs[key] ?? []),
     ...(phaseQNissanKicks2022StyleSpecs[key] ?? []),
+    ...(phaseRNissanKicks2022TwoToneSpecs[key] ?? []),
     ...(phaseQToyota80SpecialSpecs[key] ?? []),
     ...(phaseQToyota80AeroSpecs[key] ?? []),
     ...(phaseQToyota80SafetyAeroSpecs[key] ?? []),
