@@ -12,9 +12,22 @@ const failingPaths = [
 ]
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 
+export function failedWave3Paths(logText, expectedPaths) {
+  const allowed = new Set(expectedPaths)
+  for (const line of logText.trim().split('\n').reverse()) {
+    try {
+      const result = JSON.parse(line)
+      if (!Array.isArray(result.errors)) continue
+      return [...new Set(result.errors.map(error => /^([^:]+):/.exec(error)?.[1])
+        .filter(path => path?.startsWith('/') && allowed.has(path)))]
+    } catch { /* the verifier may also print progress messages */ }
+  }
+  return []
+}
+
 export async function diagnoseWave3Edge({
   releaseDir, evidenceDir, origin = process.env.RELEASE_ORIGIN || 'https://carvista.jp',
-  fetchImpl = fetch, probeTimeoutMs = 3000,
+  fetchImpl = fetch, probeTimeoutMs = 3000, auditLogText = '',
   cloudflareToken = process.env.CLOUDFLARE_API_TOKEN,
   cloudflareAccountId = process.env.CLOUDFLARE_ACCOUNT_ID,
 }) {
@@ -23,16 +36,20 @@ export async function diagnoseWave3Edge({
   if (expected.length !== 661 || failingPaths.some(path => !expected.includes(path))) {
     throw new Error('Frozen 661 URL package or five failure paths changed')
   }
-  // Catch the five historical 404s first while rollback time is limited.
-  const samples = [...failingPaths, '/sitemap.xml', '/',
-    ...expected.filter(path => path !== '/' && !failingPaths.includes(path)).slice(0, 2)]
+  // Record every verifier failure, then probe a bounded sample of the new
+  // failures before the five historical 404s. Batch probes keep rollback near.
+  const failedPaths = failedWave3Paths(auditLogText, expected)
+  const samples = [...new Set([...failedPaths.slice(0, 10), ...failingPaths, '/sitemap.xml', '/',
+    ...expected.filter(path => path !== '/' && !failingPaths.includes(path)).slice(0, 2)])]
+  const unprobedFailedPaths = failedPaths.filter(path => !samples.includes(path))
   const rows = []
   const activeWorker = { expectedVersion: process.env.EXPECTED_NEW_WORKER || null }
   const evidenceFile = join(evidenceDir, 'wave3-edge-diagnostics.json')
   let writeChain = Promise.resolve()
   const save = complete => {
     const report = { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
-      checkedSamples: rows.length, expectedSamples: samples.length, complete, activeWorker, rows }
+      failedPaths, unprobedFailedPaths, checkedSamples: rows.length,
+      expectedSamples: samples.length, complete, activeWorker, rows }
     const body = JSON.stringify(report, null, 2) + '\n'
     const temporary = evidenceFile + '.tmp'
     writeChain = writeChain.then(async () => {
@@ -59,23 +76,26 @@ export async function diagnoseWave3Edge({
     } catch (error) { activeWorker.error = error.message }
     await save(false)
   })()
-  for (const path of samples) {
-    const local = join(releaseDir, path === '/' ? 'index.html' : path.slice(1))
-    const expectedBytes = await readFile(path === '/sitemap.xml' ? join(releaseDir, 'sitemap.xml') : local)
-    const row = { path, packagedSha256: hash(expectedBytes) }
-    try {
-      const response = await fetchImpl(origin + path, {
-        cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(probeTimeoutMs),
-      })
-      const bytes = Buffer.from(await response.arrayBuffer())
-      Object.assign(row, {
-        status: response.status, responseSha256: hash(bytes), matchesPackagedBytes: bytes.equals(expectedBytes),
-        url: response.url, headers: Object.fromEntries(
-          ['cf-ray', 'cf-cache-status', 'age', 'etag', 'cache-control', 'content-type', 'location']
-            .filter(key => response.headers.has(key)).map(key => [key, response.headers.get(key)])),
-      })
-    } catch (error) { row.error = error.message }
-    rows.push(row)
+  for (let i = 0; i < samples.length; i += 5) {
+    rows.push(...await Promise.all(samples.slice(i, i + 5).map(async path => {
+      const local = join(releaseDir, path === '/' ? 'index.html' : path.slice(1))
+      const row = { path }
+      try {
+        const expectedBytes = await readFile(path === '/sitemap.xml' ? join(releaseDir, 'sitemap.xml') : local)
+        row.packagedSha256 = hash(expectedBytes)
+        const response = await fetchImpl(origin + path, {
+          cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(probeTimeoutMs),
+        })
+        const bytes = Buffer.from(await response.arrayBuffer())
+        Object.assign(row, {
+          status: response.status, responseSha256: hash(bytes), matchesPackagedBytes: bytes.equals(expectedBytes),
+          url: response.url, headers: Object.fromEntries(
+            ['cf-ray', 'cf-cache-status', 'age', 'etag', 'cache-control', 'content-type', 'location']
+              .filter(key => response.headers.has(key)).map(key => [key, response.headers.get(key)])),
+        })
+      } catch (error) { row.error = error.message }
+      return row
+    })))
     // A job timeout cannot erase all evidence or delay rollback for diagnostics.
     await save(false)
   }
@@ -84,9 +104,10 @@ export async function diagnoseWave3Edge({
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  const [releaseDir, evidenceDir] = process.argv.slice(2)
+  const [releaseDir, evidenceDir, auditLogFile] = process.argv.slice(2)
   if (!releaseDir || !evidenceDir) {
     throw new Error('usage: diagnose-wave3-edge.mjs RELEASE_DIR EVIDENCE_DIR')
   }
-  console.log(JSON.stringify(await diagnoseWave3Edge({ releaseDir, evidenceDir })))
+  console.log(JSON.stringify(await diagnoseWave3Edge({ releaseDir, evidenceDir,
+    auditLogText: auditLogFile ? await readFile(auditLogFile, 'utf8') : '' })))
 }
