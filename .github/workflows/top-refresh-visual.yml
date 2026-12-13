@@ -14,16 +14,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - name: Select browser scope
+        id: scope
+        run: node scripts/ci-browser-scope.mjs
       - uses: actions/setup-node@v7
+        if: steps.scope.outputs.run == 'true'
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+        if: steps.scope.outputs.run == 'true'
       - name: Install isolated browser test runner
+        if: steps.scope.outputs.run == 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
       - name: Exclude unrelated Microsoft apt feed on ephemeral runner
+        if: steps.scope.outputs.run == 'true'
         run: |
           for source in /etc/apt/sources.list.d/*; do
             if [ -f "$source" ] && grep -q 'packages.microsoft.com' "$source"; then
@@ -31,15 +40,22 @@ jobs:
             fi
           done
       - run: $RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright install --with-deps chromium
+        if: steps.scope.outputs.run == 'true'
       - run: npm run build:cloudflare
+        if: steps.scope.outputs.run == 'true'
       - name: Start isolated local preview
+        if: steps.scope.outputs.run == 'true'
         run: |
           npx vite preview --host 127.0.0.1 --port 4173 > /tmp/carvista-top-refresh.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
       - run: node scripts/capture-home-refresh.cjs
+        if: steps.scope.outputs.run == 'true'
       - run: node scripts/check-top-design-regression.cjs
+        if: steps.scope.outputs.run == 'true'
       - run: node scripts/measure-home-vitals.cjs http://127.0.0.1:4173/ after
+        if: steps.scope.outputs.run == 'true'
       - name: Keep approved first-view speed and stability
+        if: steps.scope.outputs.run == 'true'
         run: |
           node <<'NODE'
           const fs = require('node:fs')
@@ -51,7 +67,7 @@ jobs:
           }
           NODE
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         with:
           name: top-refresh-evidence
           path: top-refresh-evidence/
