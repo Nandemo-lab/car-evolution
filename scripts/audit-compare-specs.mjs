@@ -1445,6 +1445,7 @@ export function validateExactSpec(spec, generation, label) {
         }
       } else if (slug === 'freed' && /^honda-202611-freed-/.test(spec.id)) {
         const columns = [
+          ['e:HEV AIR', 'FF', '6AA-GT5', 1695, 1755, 6],
           ['e:HEV AIR', '4WD', '6AA-GT7', 1695, 1780, 6],
           ['AIR', '4WD', '5BA-GT3', 1695, 1780, 6],
           ['e:HEV CROSSTAR', 'FF', '6AA-GT6', 1720, 1755, 5],
@@ -1464,7 +1465,12 @@ export function validateExactSpec(spec, generation, label) {
             spec.code !== code || spec.drive !== drive || spec.seats !== seats ||
             spec.length !== 4310 || spec.width !== width || spec.height !== height ||
             spec.wheelbase !== 2740 || spec.turningRadius !== 5.2 ||
-            spec.weight !== undefined || spec.fuelEconomy !== undefined) {
+            (trim === 'e:HEV AIR' ? (
+              spec.weight !== (drive === 'FF' ? 1460 : 1550) ||
+              spec.fuelEconomy?.cycle !== 'WLTC' ||
+              spec.fuelEconomy?.kmPerL !== (drive === 'FF' ? 25.6 : 21.3) ||
+              spec.sourceCatalog !== `https://toyota.jp/ucar/catalog/brand-HONDA/car-FREED/202611/${drive === 'FF' ? '10165789' : '10165790'}/`
+            ) : spec.weight !== undefined || spec.fuelEconomy !== undefined)) {
           report('Honda FREED 2026 grade, drive or measured dimensions differ from official table')
         }
       } else if (slug === 'solio' && spec.id === 'suzuki-200508-solio-13e-4wd-4at') {

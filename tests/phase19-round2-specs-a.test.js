@@ -17,7 +17,7 @@ test('dated manufacturer grade sheets are unique and selectable in their own gen
       urls.add(sourceColumn)
     }
   }
-  assert.equal(urls.size, 74)
+  assert.equal(urls.size, 75)
 })
 
 test('older Subaru fuel measurements keep their original cycle', () => {
