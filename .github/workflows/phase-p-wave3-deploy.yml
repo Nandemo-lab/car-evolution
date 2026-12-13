@@ -154,6 +154,20 @@ jobs:
           mkdir -p /tmp/carvista-wave3-affiliate
           ln -s "$GITHUB_WORKSPACE/candidate/release-staged" /tmp/carvista-wave3-affiliate/dist
           (cd /tmp/carvista-wave3-affiliate && node "$GITHUB_WORKSPACE/candidate/scripts/affiliate-dom-gate.mjs" http://127.0.0.1:4179)
+      - name: Verify all 661 URLs through the staged Worker asset runtime before deployment
+        working-directory: candidate
+        run: |
+          npx --yes wrangler@4.169.0 dev --local --ip 127.0.0.1 --port 4180 --config wrangler.staged.deploy.jsonc > /tmp/carvista-wave3-worker-preview.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4180/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if test "$ready" -ne 1; then cat /tmp/carvista-wave3-worker-preview.log; exit 1; fi
+          RELEASE_ORIGIN=http://127.0.0.1:4180 RELEASE_DIST=release-staged VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
       - name: Capture and require the active 461 URL Worker
         id: baseline
         env:
@@ -250,6 +264,15 @@ jobs:
           }
           if (failures.length) throw new Error(`Deferred URL status: ${failures.slice(0, 20).join(', ')}`)
           NODE
+      - name: Capture edge diagnostics before rollback when verification fails
+        if: ${{ failure() && steps.deploy.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
+        run: node review/scripts/diagnose-wave3-edge.mjs candidate/release-staged release-evidence
       - name: Restore captured 461 URL Worker after deployment failure
         id: rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
