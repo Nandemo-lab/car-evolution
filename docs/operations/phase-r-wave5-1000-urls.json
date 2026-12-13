@@ -2,7 +2,7 @@
   "version": 1,
   "sourceCandidateSha": "b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4",
   "previousSelectionSha": "40c45197353abae230e0759cb54047fff115a7e8",
-  "baselineUrlCount": 956,
+  "baselineUrlCount": 856,
   "baselinePaths": [
     "/",
     "/editorial-policy.html",
@@ -859,111 +859,11 @@
     "/nbox-jf3-2017-gl-vs-gex-ff-seat-slide.html",
     "/levorg-vn-2026-hardware-upgrade-cost.html",
     "/elgrand-e53-2026-autech-line-x-g-spec.html",
-    "/levorg-vm-2014-16gt-eyesight-vs-gts.html",
-    "/sienta-2022-vs-2025-parking-brake-hold.html",
-    "/sienta-2003-x-ff-4wd-small-turn.html",
-    "/corolla-cross-2021-s-hybrid-gas-fuel-cost.html",
-    "/serena-c28-2026-highwaystar-v-gas-4wd-vs-e4orce-seats-height.html",
-    "/used-car-three-year-vs-ten-year-resale.html",
-    "/serena-c28-2024-x-awd-gas-vs-e4orce-seats.html",
-    "/prius-30-2011-g-vs-2012-phv-s-home-charging-estimate.html",
-    "/sienta-2015-g-wheelchair-five-vs-seven-estimate.html",
-    "/kicks-p16-2026-x-simple-vs-g-ff-fuel.html",
-    "/stepwgn-rf1-1999-g-speedy-roof-1900-parking.html",
-    "/noah-voxy-2026-efour-sx-sg-seven-used.html",
-    "/prius-50-2015-s-ff-vs-four-winter-fuel.html",
-    "/prius-50-2015-s-vs-s-touring-parking-turn.html",
-    "/sienta-170-2018-funbase-gas-vs-hybrid-five.html",
-    "/prius-60-2023-z-ff-efour-fuel-winter.html",
-    "/solio-ma36-2015-g-vs-hybrid-mx-ff-fuel.html",
-    "/serena-c28-luxion-2023-vs-2026-type-fuel.html",
-    "/serena-c28-highwaystar-v-2023-vs-2026-fuel-option.html",
-    "/harrier-80-z-leather-gas-ff-vs-4wd.html",
-    "/noah-70-2010-yy-five-vs-si-seven-parking.html",
-    "/voxy-70-2010-v-vs-zs-seven-width.html",
-    "/corolla-cross-2021-hybrid-s-ff-efour-family.html",
-    "/serena-c28-epower-x-2023-vs-2026-fuel-equipment.html",
-    "/sienta-ncp81-2011-dice-ff-4wd-fuel-turn.html",
-    "/alphard-40-2025-hev-x-eight-z-seven-family-estimate.html",
-    "/vellfire-20-2008-24v-seven-vs-24z-eight.html",
-    "/alphard-10-2002-mz-vs-ms-seven-parking-width.html",
-    "/aqua-2014-xurban-vs-2019-crossover-width.html",
-    "/noah-60-2004-side-lift-seven-vs-s-eight.html",
-    "/aqua-2014-xurban-vs-2014-g-gs-body-turn.html",
-    "/prius-nhw11-2000-vs-2002-s-old-cycle.html",
-    "/nbox-jf1-2015-c-vs-turbo-l-4wd-options.html",
-    "/harrier-30-2003-airs-ff-4wd-1800-weight-limit.html",
-    "/forester-sg5-2002-x20-xt-turbo-used.html",
-    "/sienta-2015-g-ff-seven-4wd-six-seat-snow.html",
-    "/nbox-jf1-2017-g-ff-4wd-1790mm-garage.html",
-    "/stepwgn-rp3-rp5-2020-spada-gas-ehev-size.html",
-    "/freed-gb5-gb7-2016-six-seat-hybrid-gas.html",
-    "/voxy-60-2004-transx-five-vs-z-eight-cargo.html",
-    "/alphard-10-2002-mz-ff-4wd-weight-height.html",
-    "/noah-80-2014-si-ff-4wd-height.html",
-    "/aqua-mxpk-2022-b-ff-efour-small-turn.html",
-    "/delica-d5-2024-p-8-urban-gear-7-seat.html",
-    "/noah-80-2014-x-si-eight-1700mm-parking-width.html",
-    "/spacia-mk53-2017-x-vs-custom-xs-4wd-tight-turn.html",
-    "/roomy-2016-g-custom-gs-3720-driveway-depth.html",
-    "/spacia-mk53-2017-custom-xs-turbo-vs-xs-fuel.html",
-    "/stepwgn-rf1-1996-n-five-vs-w-eight-seat.html",
-    "/vellfire-20-2008-35v-ff-4wd-height.html",
-    "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html",
-    "/alphard-10-2002-mz-seven-eight-seat-layout.html",
-    "/aqua-nhp10-2019-gr-sport-17inch-turning-radius.html",
-    "/noah-60-2004-yy-ff-4wd-five-seat-garage.html",
-    "/forester-sh5-2007-x-2011-xt-old-suv.html",
-    "/serena-c28-2023-x-epower-eight-vs-2022-gas.html",
-    "/serena-c28-2023-epower-x-vs-luxion-eight-seven.html",
-    "/spacia-mk53-2017-custom-gs-vs-xs-turn.html",
-    "/spacia-mk32-2013-custom-xs-vs-ts-turbo-turn.html",
-    "/hustler-mr31-2014-g-cvt-vs-g-turbo.html",
-    "/serena-c28-2026-x-ff-vs-4wd-parking-1900.html",
-    "/serena-c28-launch-xv-gas-vs-epower-eight.html",
-    "/sienta-2018-funbase-five-vs-gcuero-seven-cargo.html",
-    "/kicks-p16-2026-x-simple-ff-e4orce-parking.html",
-    "/solio-ma15-2012-bandit-idling-stop-fuel.html",
-    "/solio-ma36-2015-g-awd-vs-hybrid-mz-awd.html",
-    "/insight-ze2-2009-g-vs-ls-used-choice.html",
-    "/solio-ma15-2011-x-ff-4wd-fuel-budget.html",
-    "/freed-gb3-2008-seven-eight-seat-school-run.html",
-    "/insight-ze1-1999-5mt-vs-cvt-two-seat.html",
-    "/hustler-mr92-2020-x-turbo-vs-x-ff.html",
-    "/hustler-mr31-2014-a-mt-vs-cvt-used-check.html",
-    "/sienta-2025-z-efour-five-vs-seven-cargo.html",
-    "/cx5-km-2026-s-vs-g-liftgate-family.html",
-    "/noah-70-2010-yy-x-4wd-five-seven-cargo.html",
-    "/tanto-l375-2007-x-custom-rs-turning-narrow-street.html",
-    "/roox-bb-2025-highwaystar-turbo-ff-4wd-height.html",
-    "/delica-d5-2016-roadest-gas-diesel-4wd.html",
-    "/spacia-mk32s-2013-custom-xs-radar-brake-option.html",
-    "/spacia-mk32-2013-custom-gs-ff-4wd-height.html",
-    "/vezel-ru2-ru4-2013-awd-gas-idcd.html",
-    "/freed-gb5-gb6-final-six-seven-winter-garage.html",
-    "/voxy-70-2010-transx-five-zs-eight-4wd-width.html",
-    "/stepwgn-rk-2014-spada-s-ff-4wd-1820-garage.html",
-    "/cx5-km-2026-see-through-parking.html",
-    "/stepwgn-rf3-2001-d-ff-4wd-1850-height.html",
-    "/corolla-cross-2021-2023-safety.html",
-    "/vezel-rv-2026-z-vs-play-color-equipment.html",
-    "/nbox-jf5-2026-fashion-vs-standard-white-roof.html",
-    "/raize-a200a-2019-x-vs-xs-safety-ff.html",
-    "/nbox-joy-2024-vs-standard-flat-floor-budget.html",
-    "/roox-bb-2026-rock-creek-turbo-price.html",
-    "/n-one-jg3-2022-original-vs-urban-heater.html",
-    "/n-box-jf5-2023-standard-vs-fashion-style-ff.html",
-    "/super-one-2026-6kw-charge-daily.html",
-    "/n-one-jg3-2020-original-ff-vs-4wd-winter.html",
-    "/n-one-jg3-2020-premium-vs-tourer-ff.html",
-    "/elgrand-e53-2026-vip-vs-g-rear-seat.html",
-    "/n-one-jg3-2020-original-vs-premium-na-ff.html",
-    "/insight-ze4-2020-prime-vs-black-style.html",
-    "/super-one-2026-1500w-power-supply-connector.html"
+    "/levorg-vm-2014-16gt-eyesight-vs-gts.html"
   ],
-  "targetCount": 44,
+  "targetCount": 144,
   "candidateCount": 1036,
-  "eligibleCount": 52,
+  "eligibleCount": 152,
   "qualityHeldPaths": [
     "/vezel-rv-cx5-kf-stroller-cargo.html",
     "/nbox-jf5-delicamini-ba-daytrip.html",
@@ -972,6 +872,1706 @@
     "/wagonrsmile-none-jg3-door-choice.html"
   ],
   "selected": [
+    {
+      "path": "/sienta-2022-vs-2025-parking-brake-hold.html",
+      "score": 124.3,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 6,
+        "substantiveCharacters": 1464,
+        "tableRows": 4,
+        "exactFacts": 20,
+        "purchaseTerms": 13,
+        "relatedLivePages": 8,
+        "decisionLinks": 1,
+        "image": "local-image-asset",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-2003-x-ff-4wd-small-turn.html",
+      "score": 115.41,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 4,
+        "substantiveCharacters": 1513,
+        "tableRows": 12,
+        "exactFacts": 42,
+        "purchaseTerms": 22,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/corolla-cross-2021-s-hybrid-gas-fuel-cost.html",
+      "score": 112.8,
+      "family": "corolla-cross",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 2783,
+        "tableRows": 11,
+        "exactFacts": 37,
+        "purchaseTerms": 61,
+        "relatedLivePages": 10,
+        "decisionLinks": 4,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2026-highwaystar-v-gas-4wd-vs-e4orce-seats-height.html",
+      "score": 112.8,
+      "family": "serena",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 2414,
+        "tableRows": 15,
+        "exactFacts": 57,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/used-car-three-year-vs-ten-year-resale.html",
+      "score": 112.31,
+      "family": "used",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 2341,
+        "tableRows": 13,
+        "exactFacts": 53,
+        "purchaseTerms": 64,
+        "relatedLivePages": 9,
+        "decisionLinks": 4,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2024-x-awd-gas-vs-e4orce-seats.html",
+      "score": 109.13,
+      "family": "serena",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1960,
+        "tableRows": 15,
+        "exactFacts": 61,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/prius-30-2011-g-vs-2012-phv-s-home-charging-estimate.html",
+      "score": 108.34,
+      "family": "prius",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1865,
+        "tableRows": 15,
+        "exactFacts": 28,
+        "purchaseTerms": 33,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-2015-g-wheelchair-five-vs-seven-estimate.html",
+      "score": 107.71,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1789,
+        "tableRows": 15,
+        "exactFacts": 37,
+        "purchaseTerms": 22,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/kicks-p16-2026-x-simple-vs-g-ff-fuel.html",
+      "score": 107.63,
+      "family": "kicks",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1779,
+        "tableRows": 12,
+        "exactFacts": 30,
+        "purchaseTerms": 25,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rf1-1999-g-speedy-roof-1900-parking.html",
+      "score": 107.59,
+      "family": "stepwgn",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1775,
+        "tableRows": 15,
+        "exactFacts": 46,
+        "purchaseTerms": 27,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/noah-voxy-2026-efour-sx-sg-seven-used.html",
+      "score": 107.41,
+      "family": "noah",
+      "signals": {
+        "officialSources": 3,
+        "substantiveCharacters": 1225,
+        "tableRows": 8,
+        "exactFacts": 29,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 2,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/prius-50-2015-s-ff-vs-four-winter-fuel.html",
+      "score": 106.74,
+      "family": "prius",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1673,
+        "tableRows": 15,
+        "exactFacts": 44,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/prius-50-2015-s-vs-s-touring-parking-turn.html",
+      "score": 106.64,
+      "family": "prius",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1661,
+        "tableRows": 16,
+        "exactFacts": 29,
+        "purchaseTerms": 30,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-170-2018-funbase-gas-vs-hybrid-five.html",
+      "score": 106.22,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1610,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/prius-60-2023-z-ff-efour-fuel-winter.html",
+      "score": 105.92,
+      "family": "prius",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1575,
+        "tableRows": 15,
+        "exactFacts": 37,
+        "purchaseTerms": 25,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/solio-ma36-2015-g-vs-hybrid-mx-ff-fuel.html",
+      "score": 105.83,
+      "family": "solio",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1563,
+        "tableRows": 12,
+        "exactFacts": 29,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-luxion-2023-vs-2026-type-fuel.html",
+      "score": 105.72,
+      "family": "serena",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1550,
+        "tableRows": 12,
+        "exactFacts": 38,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-highwaystar-v-2023-vs-2026-fuel-option.html",
+      "score": 105.56,
+      "family": "serena",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1531,
+        "tableRows": 12,
+        "exactFacts": 39,
+        "purchaseTerms": 25,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/harrier-80-z-leather-gas-ff-vs-4wd.html",
+      "score": 105.34,
+      "family": "harrier",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1505,
+        "tableRows": 12,
+        "exactFacts": 46,
+        "purchaseTerms": 24,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/noah-70-2010-yy-five-vs-si-seven-parking.html",
+      "score": 105.31,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1501,
+        "tableRows": 16,
+        "exactFacts": 53,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/voxy-70-2010-v-vs-zs-seven-width.html",
+      "score": 105.17,
+      "family": "voxy",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1484,
+        "tableRows": 15,
+        "exactFacts": 52,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/corolla-cross-2021-hybrid-s-ff-efour-family.html",
+      "score": 104.94,
+      "family": "corolla-cross",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1457,
+        "tableRows": 12,
+        "exactFacts": 40,
+        "purchaseTerms": 24,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-epower-x-2023-vs-2026-fuel-equipment.html",
+      "score": 104.92,
+      "family": "serena",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1455,
+        "tableRows": 12,
+        "exactFacts": 42,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-ncp81-2011-dice-ff-4wd-fuel-turn.html",
+      "score": 104.8,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1440,
+        "tableRows": 12,
+        "exactFacts": 39,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/alphard-40-2025-hev-x-eight-z-seven-family-estimate.html",
+      "score": 104.38,
+      "family": "alphard",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1389,
+        "tableRows": 15,
+        "exactFacts": 50,
+        "purchaseTerms": 16,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-24v-seven-vs-24z-eight.html",
+      "score": 104.08,
+      "family": "vellfire",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1353,
+        "tableRows": 12,
+        "exactFacts": 45,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2002-mz-vs-ms-seven-parking-width.html",
+      "score": 103.79,
+      "family": "alphard",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1319,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/aqua-2014-xurban-vs-2019-crossover-width.html",
+      "score": 103.78,
+      "family": "aqua",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1318,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/noah-60-2004-side-lift-seven-vs-s-eight.html",
+      "score": 103.54,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1289,
+        "tableRows": 12,
+        "exactFacts": 34,
+        "purchaseTerms": 17,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/aqua-2014-xurban-vs-2014-g-gs-body-turn.html",
+      "score": 103.5,
+      "family": "aqua",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1284,
+        "tableRows": 12,
+        "exactFacts": 31,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/prius-nhw11-2000-vs-2002-s-old-cycle.html",
+      "score": 103.43,
+      "family": "prius",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1276,
+        "tableRows": 12,
+        "exactFacts": 28,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/nbox-jf1-2015-c-vs-turbo-l-4wd-options.html",
+      "score": 103.42,
+      "family": "nbox",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1275,
+        "tableRows": 12,
+        "exactFacts": 29,
+        "purchaseTerms": 22,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/harrier-30-2003-airs-ff-4wd-1800-weight-limit.html",
+      "score": 103.39,
+      "family": "harrier",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1751,
+        "tableRows": 15,
+        "exactFacts": 40,
+        "purchaseTerms": 24,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/forester-sg5-2002-x20-xt-turbo-used.html",
+      "score": 103.08,
+      "family": "forester",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1233,
+        "tableRows": 12,
+        "exactFacts": 30,
+        "purchaseTerms": 25,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-2015-g-ff-seven-4wd-six-seat-snow.html",
+      "score": 102.93,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1696,
+        "tableRows": 15,
+        "exactFacts": 59,
+        "purchaseTerms": 21,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/nbox-jf1-2017-g-ff-4wd-1790mm-garage.html",
+      "score": 102.72,
+      "family": "nbox",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1671,
+        "tableRows": 15,
+        "exactFacts": 39,
+        "purchaseTerms": 23,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/stepwgn-rp3-rp5-2020-spada-gas-ehev-size.html",
+      "score": 102.4,
+      "family": "stepwgn",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1632,
+        "tableRows": 15,
+        "exactFacts": 35,
+        "purchaseTerms": 22,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/freed-gb5-gb7-2016-six-seat-hybrid-gas.html",
+      "score": 102.25,
+      "family": "freed",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1614,
+        "tableRows": 12,
+        "exactFacts": 34,
+        "purchaseTerms": 28,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/voxy-60-2004-transx-five-vs-z-eight-cargo.html",
+      "score": 102.19,
+      "family": "voxy",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1283,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 15,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2002-mz-ff-4wd-weight-height.html",
+      "score": 101.92,
+      "family": "alphard",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1574,
+        "tableRows": 12,
+        "exactFacts": 42,
+        "purchaseTerms": 22,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/noah-80-2014-si-ff-4wd-height.html",
+      "score": 101.23,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1492,
+        "tableRows": 12,
+        "exactFacts": 46,
+        "purchaseTerms": 22,
+        "relatedLivePages": 10,
+        "decisionLinks": 4,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/aqua-mxpk-2022-b-ff-efour-small-turn.html",
+      "score": 101.01,
+      "family": "aqua",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1465,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 23,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/delica-d5-2024-p-8-urban-gear-7-seat.html",
+      "score": 101,
+      "family": "delica",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1464,
+        "tableRows": 12,
+        "exactFacts": 40,
+        "purchaseTerms": 16,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/noah-80-2014-x-si-eight-1700mm-parking-width.html",
+      "score": 100.93,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1288,
+        "tableRows": 15,
+        "exactFacts": 38,
+        "purchaseTerms": 14,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/spacia-mk53-2017-x-vs-custom-xs-4wd-tight-turn.html",
+      "score": 100.31,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1657,
+        "tableRows": 19,
+        "exactFacts": 35,
+        "purchaseTerms": 15,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/roomy-2016-g-custom-gs-3720-driveway-depth.html",
+      "score": 100.05,
+      "family": "roomy",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1350,
+        "tableRows": 15,
+        "exactFacts": 36,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/spacia-mk53-2017-custom-xs-turbo-vs-xs-fuel.html",
+      "score": 100.02,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1706,
+        "tableRows": 15,
+        "exactFacts": 35,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rf1-1996-n-five-vs-w-eight-seat.html",
+      "score": 99.76,
+      "family": "stepwgn",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1675,
+        "tableRows": 15,
+        "exactFacts": 37,
+        "purchaseTerms": 24,
+        "relatedLivePages": 10,
+        "decisionLinks": 4,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/vellfire-20-2008-35v-ff-4wd-height.html",
+      "score": 99.72,
+      "family": "vellfire",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1310,
+        "tableRows": 12,
+        "exactFacts": 37,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html",
+      "score": 99.63,
+      "family": "roomy",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1132,
+        "tableRows": 8,
+        "exactFacts": 21,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/alphard-10-2002-mz-seven-eight-seat-layout.html",
+      "score": 99.58,
+      "family": "alphard",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1293,
+        "tableRows": 12,
+        "exactFacts": 41,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/aqua-nhp10-2019-gr-sport-17inch-turning-radius.html",
+      "score": 99.34,
+      "family": "aqua",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1265,
+        "tableRows": 12,
+        "exactFacts": 25,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/noah-60-2004-yy-ff-4wd-five-seat-garage.html",
+      "score": 99.34,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1265,
+        "tableRows": 12,
+        "exactFacts": 35,
+        "purchaseTerms": 17,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/forester-sh5-2007-x-2011-xt-old-suv.html",
+      "score": 99.33,
+      "family": "forester",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1264,
+        "tableRows": 12,
+        "exactFacts": 35,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/serena-c28-2023-x-epower-eight-vs-2022-gas.html",
+      "score": 99.28,
+      "family": "serena",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1618,
+        "tableRows": 16,
+        "exactFacts": 45,
+        "purchaseTerms": 21,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2023-epower-x-vs-luxion-eight-seven.html",
+      "score": 99.26,
+      "family": "serena",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1615,
+        "tableRows": 16,
+        "exactFacts": 52,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/spacia-mk53-2017-custom-gs-vs-xs-turn.html",
+      "score": 99.14,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1601,
+        "tableRows": 16,
+        "exactFacts": 28,
+        "purchaseTerms": 22,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/spacia-mk32-2013-custom-xs-vs-ts-turbo-turn.html",
+      "score": 99.07,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1592,
+        "tableRows": 15,
+        "exactFacts": 31,
+        "purchaseTerms": 22,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/hustler-mr31-2014-g-cvt-vs-g-turbo.html",
+      "score": 98.47,
+      "family": "hustler",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1521,
+        "tableRows": 12,
+        "exactFacts": 32,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-2026-x-ff-vs-4wd-parking-1900.html",
+      "score": 98.42,
+      "family": "serena",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1514,
+        "tableRows": 12,
+        "exactFacts": 41,
+        "purchaseTerms": 19,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/serena-c28-launch-xv-gas-vs-epower-eight.html",
+      "score": 97.88,
+      "family": "serena",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1449,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 21,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-2018-funbase-five-vs-gcuero-seven-cargo.html",
+      "score": 97.26,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1291,
+        "tableRows": 15,
+        "exactFacts": 36,
+        "purchaseTerms": 15,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/kicks-p16-2026-x-simple-ff-e4orce-parking.html",
+      "score": 97.2,
+      "family": "kicks",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1368,
+        "tableRows": 12,
+        "exactFacts": 31,
+        "purchaseTerms": 19,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/solio-ma15-2012-bandit-idling-stop-fuel.html",
+      "score": 96.56,
+      "family": "solio",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1291,
+        "tableRows": 12,
+        "exactFacts": 29,
+        "purchaseTerms": 17,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/solio-ma36-2015-g-awd-vs-hybrid-mz-awd.html",
+      "score": 96.5,
+      "family": "solio",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1284,
+        "tableRows": 12,
+        "exactFacts": 29,
+        "purchaseTerms": 17,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/insight-ze2-2009-g-vs-ls-used-choice.html",
+      "score": 96.28,
+      "family": "insight",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1257,
+        "tableRows": 12,
+        "exactFacts": 34,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/solio-ma15-2011-x-ff-4wd-fuel-budget.html",
+      "score": 96.26,
+      "family": "solio",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1255,
+        "tableRows": 12,
+        "exactFacts": 29,
+        "purchaseTerms": 20,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/freed-gb3-2008-seven-eight-seat-school-run.html",
+      "score": 96.24,
+      "family": "freed",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1733,
+        "tableRows": 15,
+        "exactFacts": 48,
+        "purchaseTerms": 23,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/insight-ze1-1999-5mt-vs-cvt-two-seat.html",
+      "score": 96.24,
+      "family": "insight",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1253,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/hustler-mr92-2020-x-turbo-vs-x-ff.html",
+      "score": 96.2,
+      "family": "hustler",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1248,
+        "tableRows": 12,
+        "exactFacts": 28,
+        "purchaseTerms": 17,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/hustler-mr31-2014-a-mt-vs-cvt-used-check.html",
+      "score": 96.14,
+      "family": "hustler",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1241,
+        "tableRows": 12,
+        "exactFacts": 28,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/sienta-2025-z-efour-five-vs-seven-cargo.html",
+      "score": 95.82,
+      "family": "sienta",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1142,
+        "tableRows": 8,
+        "exactFacts": 30,
+        "purchaseTerms": 13,
+        "relatedLivePages": 8,
+        "decisionLinks": 2,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/cx5-km-2026-s-vs-g-liftgate-family.html",
+      "score": 104.78,
+      "family": "cx5",
+      "signals": {
+        "officialSources": 3,
+        "substantiveCharacters": 1294,
+        "tableRows": 4,
+        "exactFacts": 20,
+        "purchaseTerms": 17,
+        "relatedLivePages": 7,
+        "decisionLinks": 2,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/noah-70-2010-yy-x-4wd-five-seven-cargo.html",
+      "score": 95.22,
+      "family": "noah",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1238,
+        "tableRows": 15,
+        "exactFacts": 38,
+        "purchaseTerms": 13,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/tanto-l375-2007-x-custom-rs-turning-narrow-street.html",
+      "score": 95.13,
+      "family": "tanto",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1360,
+        "tableRows": 15,
+        "exactFacts": 25,
+        "purchaseTerms": 17,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/roox-bb-2025-highwaystar-turbo-ff-4wd-height.html",
+      "score": 93.23,
+      "family": "roox",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1372,
+        "tableRows": 12,
+        "exactFacts": 34,
+        "purchaseTerms": 20,
+        "relatedLivePages": 10,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/delica-d5-2016-roadest-gas-diesel-4wd.html",
+      "score": 93,
+      "family": "delica",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1344,
+        "tableRows": 12,
+        "exactFacts": 34,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/spacia-mk32s-2013-custom-xs-radar-brake-option.html",
+      "score": 92.81,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1321,
+        "tableRows": 12,
+        "exactFacts": 27,
+        "purchaseTerms": 16,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/spacia-mk32-2013-custom-gs-ff-4wd-height.html",
+      "score": 92.72,
+      "family": "spacia",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1311,
+        "tableRows": 12,
+        "exactFacts": 36,
+        "purchaseTerms": 18,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/vezel-ru2-ru4-2013-awd-gas-idcd.html",
+      "score": 92.44,
+      "family": "vezel",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1277,
+        "tableRows": 12,
+        "exactFacts": 30,
+        "purchaseTerms": 21,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/freed-gb5-gb6-final-six-seven-winter-garage.html",
+      "score": 91.49,
+      "family": "freed",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1319,
+        "tableRows": 15,
+        "exactFacts": 50,
+        "purchaseTerms": 15,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/voxy-70-2010-transx-five-zs-eight-4wd-width.html",
+      "score": 90.97,
+      "family": "voxy",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1328,
+        "tableRows": 15,
+        "exactFacts": 45,
+        "purchaseTerms": 13,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/stepwgn-rk-2014-spada-s-ff-4wd-1820-garage.html",
+      "score": 85.53,
+      "family": "stepwgn",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1360,
+        "tableRows": 15,
+        "exactFacts": 40,
+        "purchaseTerms": 14,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/cx5-km-2026-see-through-parking.html",
+      "score": 92.47,
+      "family": "cx5",
+      "signals": {
+        "officialSources": 4,
+        "substantiveCharacters": 1376,
+        "tableRows": 0,
+        "exactFacts": 13,
+        "purchaseTerms": 12,
+        "relatedLivePages": 6,
+        "decisionLinks": 1,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/stepwgn-rf3-2001-d-ff-4wd-1850-height.html",
+      "score": 81.85,
+      "family": "stepwgn",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1230,
+        "tableRows": 15,
+        "exactFacts": 44,
+        "purchaseTerms": 12,
+        "relatedLivePages": 9,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/corolla-cross-2021-2023-safety.html",
+      "score": 78.07,
+      "family": "corolla-cross",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1412,
+        "tableRows": 4,
+        "exactFacts": 16,
+        "purchaseTerms": 11,
+        "relatedLivePages": 8,
+        "decisionLinks": 3,
+        "image": "no-image-evidence",
+        "actionable": false,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/vezel-rv-2026-z-vs-play-color-equipment.html",
+      "score": 63.42,
+      "family": "vezel",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1058,
+        "tableRows": 0,
+        "exactFacts": 9,
+        "purchaseTerms": 8,
+        "relatedLivePages": 8,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/nbox-jf5-2026-fashion-vs-standard-white-roof.html",
+      "score": 63.38,
+      "family": "nbox",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1030,
+        "tableRows": 0,
+        "exactFacts": 6,
+        "purchaseTerms": 10,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/raize-a200a-2019-x-vs-xs-safety-ff.html",
+      "score": 62.91,
+      "family": "raize",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1117,
+        "tableRows": 0,
+        "exactFacts": 11,
+        "purchaseTerms": 6,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/nbox-joy-2024-vs-standard-flat-floor-budget.html",
+      "score": 62.59,
+      "family": "nbox",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1091,
+        "tableRows": 0,
+        "exactFacts": 6,
+        "purchaseTerms": 9,
+        "relatedLivePages": 7,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/roox-bb-2026-rock-creek-turbo-price.html",
+      "score": 62.44,
+      "family": "roox",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1457,
+        "tableRows": 3,
+        "exactFacts": 6,
+        "purchaseTerms": 12,
+        "relatedLivePages": 7,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/n-one-jg3-2022-original-vs-urban-heater.html",
+      "score": 62.08,
+      "family": "n-one",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1029,
+        "tableRows": 0,
+        "exactFacts": 6,
+        "purchaseTerms": 9,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/n-box-jf5-2023-standard-vs-fashion-style-ff.html",
+      "score": 60.12,
+      "family": "n-box",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1202,
+        "tableRows": 0,
+        "exactFacts": 5,
+        "purchaseTerms": 7,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/super-one-2026-6kw-charge-daily.html",
+      "score": 58.73,
+      "family": "super",
+      "signals": {
+        "officialSources": 3,
+        "substantiveCharacters": 1155,
+        "tableRows": 0,
+        "exactFacts": 0,
+        "purchaseTerms": 7,
+        "relatedLivePages": 7,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
+    {
+      "path": "/n-one-jg3-2020-original-ff-vs-4wd-winter.html",
+      "score": 58.71,
+      "family": "n-one",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1117,
+        "tableRows": 0,
+        "exactFacts": 5,
+        "purchaseTerms": 8,
+        "relatedLivePages": 5,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/n-one-jg3-2020-premium-vs-tourer-ff.html",
+      "score": 58.19,
+      "family": "n-one",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1067,
+        "tableRows": 0,
+        "exactFacts": 4,
+        "purchaseTerms": 7,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/elgrand-e53-2026-vip-vs-g-rear-seat.html",
+      "score": 58.04,
+      "family": "elgrand",
+      "signals": {
+        "officialSources": 1,
+        "substantiveCharacters": 1313,
+        "tableRows": 0,
+        "exactFacts": 10,
+        "purchaseTerms": 7,
+        "relatedLivePages": 8,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/n-one-jg3-2020-original-vs-premium-na-ff.html",
+      "score": 57.8,
+      "family": "n-one",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1224,
+        "tableRows": 0,
+        "exactFacts": 6,
+        "purchaseTerms": 6,
+        "relatedLivePages": 5,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/insight-ze4-2020-prime-vs-black-style.html",
+      "score": 57.42,
+      "family": "insight",
+      "signals": {
+        "officialSources": 2,
+        "substantiveCharacters": 1035,
+        "tableRows": 0,
+        "exactFacts": 5,
+        "purchaseTerms": 6,
+        "relatedLivePages": 6,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 1
+      }
+    },
+    {
+      "path": "/super-one-2026-1500w-power-supply-connector.html",
+      "score": 55.98,
+      "family": "super",
+      "signals": {
+        "officialSources": 3,
+        "substantiveCharacters": 1065,
+        "tableRows": 0,
+        "exactFacts": 0,
+        "purchaseTerms": 7,
+        "relatedLivePages": 5,
+        "decisionLinks": 0,
+        "image": "official-photo-link",
+        "actionable": true,
+        "searchIntentProxy": 0
+      }
+    },
     {
       "path": "/cx5-kf-gas-vs-diesel-2020.html",
       "score": 123.08,

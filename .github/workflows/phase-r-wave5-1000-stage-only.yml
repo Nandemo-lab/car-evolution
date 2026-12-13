@@ -1,4 +1,4 @@
-name: Phase R 1000 URL isolated candidate
+name: Phase R fifth-wave 1000 URL isolated candidate
 on:
   push:
     branches: ['codex/overnight-release-audit-*']
@@ -34,19 +34,19 @@ jobs:
       - name: Regenerate and compare all 1000 selected paths
         run: |
           cp gate/scripts/phase-n-wave2-select.mjs candidate/scripts/
-          cp gate/scripts/phase-r-wave6-select.mjs candidate/scripts/
+          cp gate/scripts/phase-r-wave5-1000-select.mjs candidate/scripts/
           cp gate/docs/operations/phase-q-wave5-urls.json candidate/docs/operations/
           node --test gate/tests/phase-n-wave2-select.test.js gate/tests/staged-release-candidate.test.js
-          node candidate/scripts/phase-r-wave6-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1000-selected.json /tmp/carvista-1000-baseline.xml b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
-          cmp /tmp/carvista-1000-selected.json gate/docs/operations/phase-r-wave6-1000-urls.json
+          node candidate/scripts/phase-r-wave5-1000-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1000-selected.json /tmp/carvista-1000-baseline.xml b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
+          cmp /tmp/carvista-1000-selected.json gate/docs/operations/phase-r-wave5-1000-urls.json
       - name: Build staged package without Cloudflare credentials
         run: |
           cp gate/scripts/staged-release-candidate.mjs candidate/scripts/
-          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1000-baseline.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1000-stage gate/docs/operations/phase-r-wave6-1000-urls.json b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
+          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1000-baseline.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1000-stage gate/docs/operations/phase-r-wave5-1000-urls.json b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
           node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs'
           const m=JSON.parse(readFileSync('/tmp/carvista-1000-stage/phase-n-release-manifest.json'))
-          if(m.liveUrlCount!==956 || m.addedUrlCount!==44 || m.stagedUrlCount!==1000 || m.deferredUrlCount!==36 || m.deferredRedirects || m.publicationPerformed || m.indexingPerformed || m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('unsafe 1000 URL stage')
+          if(m.liveUrlCount!==856 || m.addedUrlCount!==144 || m.stagedUrlCount!==1000 || m.deferredUrlCount!==36 || m.deferredRedirects || m.publicationPerformed || m.indexingPerformed || m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('unsafe 1000 URL stage')
           NODE
       - name: Verify every 1000 HTTP route and 36 deferred 404s
         run: |
@@ -62,8 +62,8 @@ jobs:
       - name: Check all hydrated routes and deferred links
         run: |
           cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
-          cp gate/scripts/phase-r-wave6-visual.mjs candidate/scripts/
+          cp gate/scripts/phase-r-wave5-1000-visual.mjs candidate/scripts/
           python3 -m http.server 4181 --bind 127.0.0.1 --directory /tmp/carvista-1000-stage > /tmp/carvista-1000-browser-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4181/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1000-stage http://127.0.0.1:4181
-          node candidate/scripts/phase-r-wave6-visual.mjs /tmp/carvista-1000-stage http://127.0.0.1:4181
+          node candidate/scripts/phase-r-wave5-1000-visual.mjs /tmp/carvista-1000-stage http://127.0.0.1:4181
