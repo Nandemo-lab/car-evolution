@@ -29,10 +29,10 @@ jobs:
   audit:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.id == 49132327293 &&
+      github.event.workflow_run.id == 49162104678 &&
       github.event.workflow_run.event == 'workflow_dispatch' &&
       github.event.workflow_run.head_branch == 'main' &&
-      github.event.workflow_run.head_sha == '5dc2e3826c025975490535def04a67a714f6124b' &&
+      github.event.workflow_run.head_sha == 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f' &&
       github.event.workflow_run.path == '.github/workflows/phase-p-wave3-deploy.yml'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
