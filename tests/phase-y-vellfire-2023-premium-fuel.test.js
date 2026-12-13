@@ -21,6 +21,7 @@ test('2023 Vellfire Z Premier FF premium gasoline cannot share an HEV fuel price
 test('Vellfire buyer example prices premium and regular separately without using the single-price calculator', () => {
   const guide = buyerDecisionGuides.find(item => item.slug === 'vellfire-40-z-premier-turbo-hybrid-five-year-cost')
   assert.match(guide.method, /共通燃料単価フォームはこの組み合わせを試算しません/)
+  assert.match(guide.worked, /仮定の入力例として/)
   assert.match(guide.worked, /プレミアム190円\/L、レギュラー170円\/L/)
   const annualTurbo = Math.round(10000 / 10.3 * 190)
   const annualHev = Math.round(10000 / 17.7 * 170)
