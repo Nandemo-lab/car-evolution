@@ -3,6 +3,7 @@ import './comparison-page.css'
 import './land-cruiser-300-vs-250.css'
 import './click-glow.js'
 import { trackEvent } from './analytics.js'
+import { bindStandaloneValuationEvents } from './referral-events.js'
 
 const cars = [
   {
@@ -32,5 +33,6 @@ if (!document.querySelector('#tanto-comparison-page').dataset.prerendered) docum
   <a class="comparison-more" href="/cars/tanto.html">タント歴代モデルを見る</a>`
 
 async function copyUrl(button, message) { return copySafely(button, location.href, message) }
+bindStandaloneValuationEvents(document.querySelector('#tanto-comparison-page'), window.location.pathname, trackEvent, { vehicle: 'TANTO', intent: 'la600s-vs-la650s' })
 document.querySelector('.share-button').addEventListener('click', async (event) => { trackEvent('share_comparison', { vehicle: 'TANTO', intent: 'la600s-vs-la650s', method: navigator.share ? 'native' : 'copy' }); return shareSafely(event.currentTarget, { title: document.title, text: 'タント LA600SとLA650Sの違い', url: location.href }) })
 document.querySelector('.copy-button').addEventListener('click', (event) => { trackEvent('copy_comparison_url', { vehicle: 'TANTO', intent: 'la600s-vs-la650s' }); return copyUrl(event.currentTarget, 'コピーしました') })

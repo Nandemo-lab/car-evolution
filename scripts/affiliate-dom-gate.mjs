@@ -38,6 +38,25 @@ try {
       assert.equal(state.placements[0].partner, 'a8_s00000014380003', `${path}: approved partner`)
       assert.deepEqual(state.placements[0].links, [`https://px.a8.net/svt/ejp?a8mat=${creative}`], `${path}: exact A8 anchor`)
       assert.deepEqual(state.placements[0].pixels, [`https://www19.a8.net/0.gif?a8mat=${creative}`], `${path}: exact impression pixel`)
+      if (standalone.has(path)) {
+        // Intercept the test clicks before navigation. No A8 visit or real
+        // impression is produced; the site must still dispatch its own events.
+        const events = await page.evaluate(() => {
+          const captured = []
+          window.addEventListener('carvista:analytics', event => captured.push(event.detail))
+          for (const selector of ['[data-referral="valuation"] a[href]', '[data-commerce-step="valuation-precheck"]']) {
+            const link = document.querySelector(selector)
+            if (!link) throw new Error(`Missing standalone referral or precheck: ${selector}`)
+            link.addEventListener('click', event => event.preventDefault(), { capture: true })
+            link.click()
+          }
+          return captured
+        })
+        assert.deepEqual(events.map(event => event.name),
+          ['click_vehicle_valuation', 'open_valuation_precheck'], `${path}: first-party click events`)
+        assert.ok(events.every(event => event.parameters.page_path === path), `${path}: page attribution`)
+        assert.ok(events.every(event => !JSON.stringify(event).includes('a8mat')), `${path}: no campaign URL leaked`)
+      }
     } finally { await page.close() }
   }
   console.log(JSON.stringify({ hydratedApprovedPlacements: pages.length, duplicatePlacements: 0, gulliverPlacements: 0 }))
