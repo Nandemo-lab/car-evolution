@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
 
 const origin = 'https://carvista.jp'
-const officialHost = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|mitsubishi-motors\.(?:co\.jp|com))$/
+const officialHost = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|newsroom\.mazda\.com|mitsubishi-motors\.(?:co\.jp|com))$/
 const prefixFamilies = ['land-cruiser', 'corolla-cross', 'n-box', 'n-one', 'cx-5', 'cx-8', 'cr-v', 'e:hev']
 const routeFile = (dist, path) => join(dist, path === '/' ? 'index.html' : path.endsWith('/') ? `${path.slice(1)}index.html` : path.slice(1))
 const unique = values => [...new Set(values)]

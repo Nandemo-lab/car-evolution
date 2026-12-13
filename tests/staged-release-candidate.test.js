@@ -16,6 +16,11 @@ test('source-backed purchase guidance outranks a generic official-source page', 
   assert.ok(decision.score > generic.score)
 })
 
+test('release scoring recognizes Mazda newsroom and rejects lookalike hosts', () => {
+  assert.equal(scoreReleasePage('/cx5.html', '<a href="https://newsroom.mazda.com/ja/publicity/release/2020/202012/201203d.html">Mazda</a>').signals.officialSources, 1)
+  assert.equal(scoreReleasePage('/cx5.html', '<a href="https://newsroom.mazda.com.example.org/fake">Mazda</a>').signals.officialSources, 0)
+})
+
 test('selection fixes the requested number of unique, source-backed new URLs', async () => {
   const root = await mkdtemp(join(tmpdir(), 'carvista-stage-select-'))
   const paths = ['/']

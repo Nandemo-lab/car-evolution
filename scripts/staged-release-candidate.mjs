@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
 
 const origin = 'https://carvista.jp'
-const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|mitsubishi-motors\.(?:co\.jp|com))$/
+const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|newsroom\.mazda\.com|mitsubishi-motors\.(?:co\.jp|com))$/
 const essentialDecisionPaths = [
   '/choose-two-vehicles.html', '/parking-clearance.html', '/trade-in-vs-separate-sale.html',
   '/used-car-condition-checklist.html', '/used-car-estimate-compare.html',
@@ -142,6 +142,16 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   const selectedRows = selection.selected
   const repair = selection.releaseType === 'stage1-repair'
   const productionRepair = selection.releaseType === 'production-repair'
+  // The reviewed 956 -> 1000 addition is smaller than the older 100-200 URL
+  // wave policy. Never generalize the exception to an arbitrary small release.
+  const fixed1000 = selection.baselineUrlCount === 956 && selection.targetCount === 44 &&
+    selectedRows.length === 44 && livePaths.length === 956 && candidatePaths.length === 1036 &&
+    candidateSha === 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4' &&
+    selection.sourceCandidateSha === candidateSha &&
+    Array.isArray(selection.baselinePaths) && selection.baselinePaths.length === 956 &&
+    selection.baselinePaths.every((path, index) => path === livePaths[index]) &&
+    Array.isArray(selection.qualityHeldPaths) && selection.qualityHeldPaths.length === 5 &&
+    selection.qualityHeldPaths.every(path => !live.has(path) && !selectedRows.some(row => row.path === path))
   if (repair) {
     if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
   } else if (productionRepair) {
@@ -153,7 +163,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
         new Set(wave2Paths).size !== 200 || wave2Paths.some(path => !live.has(path))) {
       throw new Error('live 461 URL sitemap differs from the fixed second wave')
     }
-  } else if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
+  } else if (!fixed1000 && (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200)) throw new Error('selection must fix 100-200 URLs, except the exact reviewed 956-to-1000 stage')
   const selectedPaths = selectedRows.map(row => row.path)
   if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
   if (selectedPaths.some(path => live.has(path) || !candidate.has(path))) throw new Error('staged URL must be new and present in candidate')

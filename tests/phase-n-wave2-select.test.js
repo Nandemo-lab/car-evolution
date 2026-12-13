@@ -31,6 +31,13 @@ test('wave-two page keeps official evidence and purchase-decision signals', () =
   assert.equal(row.signals.actionable, true)
 })
 
+test('Mazda newsroom citations count as manufacturer evidence without accepting impersonating domains', () => {
+  const news = validPage().replace('https://toyota.jp/ucar/catalog/', 'https://newsroom.mazda.com/ja/publicity/release/2020/202012/201203d.html')
+  const spoof = validPage().replace('https://toyota.jp/ucar/catalog/', 'https://newsroom.mazda.com.example.org/ja/publicity/release/')
+  assert.equal(assessWave2Page(path, news, new Set()).signals.officialSources, 1)
+  assert.equal(assessWave2Page(path, spoof, new Set()).signals.officialSources, 0)
+})
+
 test('wave-two boundary accepts only an exact canonical with complete links and image files', async () => {
   const dist = await fixture()
   const candidateSet = new Set([path, '/used-car-estimate.html'])
