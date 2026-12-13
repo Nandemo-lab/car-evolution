@@ -253,6 +253,7 @@ import { phaseQEsquireBlackTailoredSpecs } from './phase-q-esquire-black-tailore
 import { phaseRSubaruForesterSk20182020Specs } from './phase-r-subaru-forester-sk-2018-2020-specs.js'
 import { phaseRSubaruLevorgVn2020Specs } from './phase-r-subaru-levorg-vn-2020-specs.js'
 import { phasePSubaruLevorg2023SmartSpecs } from './phase-p-subaru-levorg-2023-smart-specs.js'
+import { phasePSuzukiSpaciaMk42s2015Specs } from './phase-p-suzuki-spacia-mk42s-2015-specs.js'
 import { phaseRNissanKicks202490thSpecs } from './phase-r-nissan-kicks-2024-90th-specs.js'
 import { phaseRMazdaCx5202325sSportsSpecs } from './phase-r-mazda-cx5-2023-25s-sports-specs.js'
 import { phaseRToyota2016SpecialMinivanSpecs } from './phase-r-toyota-2016-special-minivan-specs.js'
@@ -925,6 +926,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseRSubaruForesterSk20182020Specs[key] ?? []),
     ...(phaseRSubaruLevorgVn2020Specs[key] ?? []),
     ...(phasePSubaruLevorg2023SmartSpecs[key] ?? []),
+    ...(phasePSuzukiSpaciaMk42s2015Specs[key] ?? []),
     ...(phaseRNissanKicks202490thSpecs[key] ?? []),
     ...(phaseRMazdaCx5202325sSportsSpecs[key] ?? []),
     ...(phaseRToyota2016SpecialMinivanSpecs[key] ?? []),
