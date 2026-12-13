@@ -47,18 +47,24 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
   const paths = fixedPaths(manifest)
   const { bodyText, ...sitemap } = await probe('/sitemap.xml', origin, fetchImpl)
   let livePaths = []
+  let validLiveOrigin = false
   try {
-    livePaths = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\/loc>/g)]
-      .map(([, url]) => new URL(url).pathname)
+    const urls = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(([, raw]) => new URL(raw))
+    validLiveOrigin = urls.every(url => url.origin === new URL(origin).origin && !url.search && !url.hash)
+    livePaths = urls.map(url => url.pathname)
   } catch { /* preserve the response metadata for malformed XML */ }
-  // A separately approved fourth wave may finish during this delay. Its
-  // sitemap preserves these 661 paths as an ordered prefix; keep auditing
-  // them without misreporting a legitimate 856-path advance as an incident.
-  const sitemapMatches = sitemap.status === 200 && livePaths.length >= paths.length &&
-    new Set(livePaths).size === livePaths.length && paths.every((path, index) => livePaths[index] === path)
+  // The fixed manifest selects by purchase-value score, while the release
+  // package emits the candidate sitemap in source order. Require exact 661
+  // membership, or retention of all 661 after a separately approved later wave.
+  const liveSet = new Set(livePaths)
+  const sitemapMatches = sitemap.status === 200 && validLiveOrigin &&
+    livePaths.length >= paths.length && liveSet.size === livePaths.length &&
+    paths.every(path => liveSet.has(path))
   const rows = new Array(paths.length)
-  const sitemapEvidence = { ...sitemap, actualUrls: livePaths.length, matchesFrozenPrefix: sitemapMatches,
-    exactThirdWave: livePaths.length === paths.length }
+  const sitemapEvidence = { ...sitemap, actualUrls: livePaths.length,
+    livePathsSha256: hash(livePaths.join('\n')),
+    containsFrozenSelection: sitemapMatches, exactThirdWave: sitemapMatches && livePaths.length === paths.length }
   const snapshot = complete => {
     const checked = rows.filter(Boolean)
     const failures = checked.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
@@ -113,7 +119,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     await rename(temporary, evidenceFile)
   }
   const result = await auditWave3({ manifest, onProgress })
-  console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.matchesFrozenPrefix,
+  console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.containsFrozenSelection,
     historical: result.historical.map(row => [row.path, row.ordinary.status]),
     failures: result.failures.map(row => [row.path, row.ordinary.status, row.noCache?.status]) }))
   if (!result.passed) process.exitCode = 1
