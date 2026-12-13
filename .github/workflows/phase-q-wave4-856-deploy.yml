@@ -190,7 +190,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         run: |
           set -o pipefail
-          npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc | tee /tmp/carvista-wave4-deploy.log
+          timeout 300s npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc | tee /tmp/carvista-wave4-deploy.log
           version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{36\}\).*/\1/p' /tmp/carvista-wave4-deploy.log | tail -1)"
           [[ "$version" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -222,25 +222,32 @@ jobs:
           mkdir -p ../release-evidence
           for attempt in 1 2 3 4; do
             audit_log="../release-evidence/wave4-live-attempt-$attempt.log"
-            if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs > "$audit_log" 2>&1; then
+            audit_status=0
+            if timeout 210s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs > "$audit_log" 2>&1; then
               cat "$audit_log"
               echo "Complete 856 live audit passed on attempt $attempt"
               exit 0
+            else
+              audit_status=$?
             fi
             cat "$audit_log"
-            timeout 10s node ../review/scripts/diagnose-staged-edge.mjs release-staged "$audit_log" "../release-evidence/wave4-edge-attempt-$attempt.json" 856 || true
+            timeout 20s node ../review/scripts/diagnose-staged-edge.mjs release-staged "$audit_log" "../release-evidence/wave4-edge-attempt-$attempt.json" 856 || true
+            # A published URL returning 404 is a release failure. Do not let
+            # a later cache or edge response turn that failure into success.
+            # A timed-out full audit must also restore the captured baseline.
+            if test "$audit_status" -eq 124 || grep -Fq 'HTTP 404' "$audit_log"; then exit 1; fi
             if test "$attempt" -eq 4; then exit 1; fi
             sleep "$((attempt * 10))"
           done
       - name: Verify hydrated 856 and all 143 deferred paths
         run: |
           cp /tmp/carvista-wave4-manifest.json candidate/release-staged/phase-n-release-manifest.json
-          node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp
-          node candidate/scripts/phase-q-wave4-visual.mjs candidate/release-staged https://carvista.jp
+          timeout 300s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp
+          timeout 120s node candidate/scripts/phase-q-wave4-visual.mjs candidate/release-staged https://carvista.jp
       - name: Capture final edge evidence before fourth-wave rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 1
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
@@ -257,7 +264,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.169.0 rollback '${{ steps.baseline.outputs.version }}' --name carvista-static --message 'Restore captured 661 URL Worker after fourth-wave failure'
+        run: timeout 120s npx --yes wrangler@4.169.0 rollback '${{ steps.baseline.outputs.version }}' --name carvista-static --message 'Restore captured 661 URL Worker after fourth-wave failure'
       - name: Verify restored 661 URLs, assets, sitemap and Worker
         if: ${{ always() && steps.rollback.outcome == 'success' }}
         working-directory: candidate
@@ -265,7 +272,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
         run: |
-          VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs
+          timeout 210s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave4-restored.xml
           cmp /tmp/carvista-wave4-live.xml /tmp/carvista-wave4-restored.xml
           node --input-type=module <<'NODE'
