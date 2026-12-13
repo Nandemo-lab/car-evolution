@@ -49,7 +49,7 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
   let livePaths = []
   let validLiveOrigin = false
   try {
-    const urls = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\\/loc>/g)]
+    const urls = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map(([, raw]) => new URL(raw))
     validLiveOrigin = urls.every(url => url.origin === new URL(origin).origin && !url.search && !url.hash)
     livePaths = urls.map(url => url.pathname)
