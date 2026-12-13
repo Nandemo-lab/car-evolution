@@ -59,7 +59,7 @@ jobs:
           test "$(git -C selection rev-parse HEAD)" = a1d5ce8b03e3fda1d01ab2b642785d43cb628451
           node --input-type=module <<'NODE'
           for (const [id, sha, workflow] of [
-            [49132327293, '5dc2e3826c025975490535def04a67a714f6124b', 'phase-p-wave3-deploy.yml'],
+            [49162104678, 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f', 'phase-p-wave3-deploy.yml'],
             [47871890840, 'a1d5ce8b03e3fda1d01ab2b642785d43cb628451', 'phase-q-wave4-refresh-only.yml'],
           ]) {
             const response = await fetch(`https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/${id}`, {
