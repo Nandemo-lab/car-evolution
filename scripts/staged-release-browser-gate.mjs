@@ -32,7 +32,8 @@ assert.ok(paths.every(path => !omitted.has(path)))
 for (const path of omitted) assert.ok(!publicGuard.includes(JSON.stringify(path)), 'unpublished slug leaked into public JS: ' + path)
 assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true,
+  ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) })
 const failures = []
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -58,11 +59,7 @@ try {
       }
     } catch (error) { failures.push(path + ': ' + error.message) }
   }
-  const deferredSamples = [0, Math.floor((manifest.deferredWithoutRedirect.length - 1) / 2), manifest.deferredWithoutRedirect.length - 1]
-    .filter(index => index >= 0)
-    .map(index => manifest.deferredWithoutRedirect[index])
-    .filter((path, index, rows) => path && rows.indexOf(path) === index)
-  for (const path of deferredSamples) {
+  for (const path of manifest.deferredWithoutRedirect) {
     const response = await page.request.get(new URL(path, origin).href, { maxRedirects: 0 })
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
   }

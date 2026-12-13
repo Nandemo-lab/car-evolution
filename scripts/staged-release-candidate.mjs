@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
 
 const origin = 'https://carvista.jp'
-const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|mitsubishi-motors\.(?:co\.jp|com))$/
+const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|newsroom\.mazda\.com|mitsubishi-motors\.(?:co\.jp|com))$/
 const essentialDecisionPaths = [
   '/choose-two-vehicles.html', '/parking-clearance.html', '/trade-in-vs-separate-sale.html',
   '/used-car-condition-checklist.html', '/used-car-estimate-compare.html',
