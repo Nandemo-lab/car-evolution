@@ -9,7 +9,9 @@ const prius = (id, trim, powertrain, code, drive, weight, economy) => ({
   code, length: 4600, width: 1780, height: 1430, wheelbase: 2750,
   turningRadius: 5.4, seats: 5, weight, drive,
   powertrain: `M20A-FXS 1.986L ${powertrain}`,
-  fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
+  ...(powertrain.includes('プラグイン')
+    ? { phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: economy } }
+    : { fuelEconomy: { cycle: 'WLTC', kmPerL: economy } }),
   source: priusCatalog(id),
   sourceCondition: `トヨタ認定中古車2026年7月版 ${trim} ${code} ${drive} 個別票。PHEVのWLTC値は充電費用を含む総費用を表さず、HEVと同一条件の燃料費として比較しない。`,
 })
