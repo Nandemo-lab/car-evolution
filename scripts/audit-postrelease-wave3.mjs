@@ -1,0 +1,86 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const sourceSha = '93b7bf20dbf4048979774110070f5df0f81db896'
+const historicalFailures = new Set([
+  '/legacy-bl-2006-20i-vs-20r-at-running-cost.html',
+  '/legacy-bl-2006-20gt-vs-specb-5at.html',
+  '/legacy-bl-2005-20gt-vs-specb-at-tire.html',
+  '/alphard-20-2008-350x-vs-350s-ff-eight.html',
+  '/alphard-20-2008-350g-vs-l-ff-seven-roof.html',
+])
+const hash = value => createHash('sha256').update(value).digest('hex')
+const headerNames = ['cf-ray', 'cf-cache-status', 'age', 'etag', 'cache-control', 'content-type', 'server', 'x-robots-tag']
+
+export function fixedPaths(manifest) {
+  const paths = [...manifest.baselinePaths, ...manifest.selected.map(row => row.path)]
+  if (manifest.sourceCandidateSha !== sourceSha || manifest.baselinePaths.length !== 461 ||
+      manifest.selected.length !== 200 || manifest.deferred.length !== 334 ||
+      paths.length !== 661 || new Set(paths).size !== 661 ||
+      [...historicalFailures].some(path => !paths.includes(path)))
+    throw new Error('Frozen third-wave selection changed')
+  return paths
+}
+
+async function probe(path, origin, fetchImpl, noCache = false) {
+  try {
+    const response = await fetchImpl(new URL(path, origin), {
+      redirect: 'manual', signal: AbortSignal.timeout(12000),
+      ...(noCache ? { headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' } } : {}),
+    })
+    const body = Buffer.from(await response.arrayBuffer())
+    const text = body.toString('utf8')
+    const canonical = new URL(path, 'https://carvista.jp').href
+    return { status: response.status, responseSha256: hash(body),
+      headers: Object.fromEntries(headerNames.filter(key => response.headers.has(key))
+        .map(key => [key, response.headers.get(key)])),
+      ...(path === '/sitemap.xml' ? { bodyText: text } : {}),
+      canonical: response.headers.get('content-type')?.includes('text/html') ?
+        text.includes(`rel="canonical" href="${canonical}"`) ||
+        text.includes(`href="${canonical}" rel="canonical"`) : false }
+  } catch (error) { return { error: error.message } }
+}
+
+export async function auditWave3({ manifest, origin = 'https://carvista.jp', fetchImpl = fetch, concurrency = 8 }) {
+  const paths = fixedPaths(manifest)
+  const { bodyText, ...sitemap } = await probe('/sitemap.xml', origin, fetchImpl)
+  let livePaths = []
+  try {
+    livePaths = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(([, url]) => new URL(url).pathname)
+  } catch { /* preserve the response metadata for malformed XML */ }
+  const sitemapMatches = sitemap.status === 200 && JSON.stringify(livePaths) === JSON.stringify(paths)
+  const rows = new Array(paths.length)
+  let next = 0
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    for (;;) {
+      const index = next++
+      if (index >= paths.length) break
+      const path = paths[index]
+      const ordinary = await probe(path, origin, fetchImpl)
+      const failure = ordinary.status !== 200 || ordinary.canonical !== true
+      rows[index] = { path, ordinary, ...(failure ? { noCache: await probe(path, origin, fetchImpl, true) } : {}) }
+    }
+  }))
+  const failures = rows.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
+  return { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
+    checkedPathsSha256: hash(paths.join('\n')), checkedUrls: rows.length,
+    sitemap: { ...sitemap, actualUrls: livePaths.length, matchesFrozenManifest: sitemapMatches },
+    historical: rows.filter(row => historicalFailures.has(row.path)),
+    failures, passed: sitemapMatches && failures.length === 0 }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [selectionFile, evidenceFile] = process.argv.slice(2)
+  if (!selectionFile || !evidenceFile) throw new Error('usage: audit-postrelease-wave3.mjs SELECTION_JSON EVIDENCE_JSON')
+  const manifest = JSON.parse(await readFile(selectionFile, 'utf8'))
+  const result = await auditWave3({ manifest })
+  await mkdir(dirname(evidenceFile), { recursive: true })
+  await writeFile(evidenceFile, JSON.stringify(result, null, 2) + '\n')
+  console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.matchesFrozenManifest,
+    historical: result.historical.map(row => [row.path, row.ordinary.status]),
+    failures: result.failures.map(row => [row.path, row.ordinary.status, row.noCache?.status]) }))
+  if (!result.passed) process.exitCode = 1
+}
