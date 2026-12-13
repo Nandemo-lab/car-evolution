@@ -46,6 +46,7 @@ import { phase19Round2SpecsB } from './phase19-round2-specs-b.js'
 import { phase19Round3SpecsC } from './phase19-round3-specs-c.js'
 import { phaseRAqua2026GrSportSpecs } from './phase-r-aqua-2026-gr-sport-specs.js'
 import { phaseRPrius2026GradeSpecs } from './phase-r-prius-2026-grade-specs.js'
+import { phaseP2ToyotaPrius2026USpecs } from './phase-p2-toyota-prius-2026-u-specs.js'
 import { phaseRPriusSienta2026Specs } from './phase-r-prius-sienta-2026-specs.js'
 import { phaseRSienta2026DriveSeatsSpecs } from './phase-r-sienta-2026-drive-seats-specs.js'
 import { phaseRToyota2026BuyersSpecs } from './phase-r-toyota-2026-buyers-specs.js'
@@ -728,6 +729,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phase19Round3SpecsC[key] ?? []),
     ...(phaseRAqua2026GrSportSpecs[key] ?? []),
     ...(phaseRPrius2026GradeSpecs[key] ?? []),
+    ...(phaseP2ToyotaPrius2026USpecs[key] ?? []),
     ...(phaseRPriusSienta2026Specs[key] ?? []),
     ...(phaseRSienta2026DriveSeatsSpecs[key] ?? []),
     ...(phaseRToyota2026BuyersSpecs[key] ?? []),
