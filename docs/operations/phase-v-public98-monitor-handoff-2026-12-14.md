@@ -9,6 +9,14 @@
 - 広域障害時もsite map後・6件バッチごとにatomic JSONを保存し、未完了は `complete:false`/`passed:false`。7日間のstatus-only artifactを残す。固定98が137等へ変わった場合にはmanifestを明示更新するまでscope異常として失敗する。98→137公開の条件を満たした意味ではない。
 - [#653](https://github.com/Nandemo-lab/car-evolution/pull/653) は初回404を再試行200で消してしまう欠陥を修正し、main SHA `0b3049284f3b281be54029ac9c13cc5e1d7534ec` に統合。初回404の時刻・限定ヘッダー・再試行statusを本文なしで残し、復旧しても監視を失敗にする。head `e86da835bbf10e7d676740ce82d300571d9e3e0c` の [全98実HTTPと対象テスト](https://github.com/Nandemo-lab/car-evolution/actions/runs/49155268050)・[モバイル視覚CI](https://github.com/Nandemo-lab/car-evolution/actions/runs/49155268045) は両方成功。第3弾661 URLを配信するrelease gateには触れない。定時schedule実行成功は引き続き未観測。
 
+## CarVistaの本番461 URL監視
+
+- [#627](https://github.com/Nandemo-lab/car-evolution/pull/627) でdefault branch `main` に読取専用公開監視を統合したSHAは `9b6f896e29af118d6d2df8f7fb1cdf721a940372`。API読取時の `.github/workflows/site-health.yml` はworkflow ID `452491146`、state `active`。cron `23 0 * * *` UTC = JST同日09:23。PR統合時は当日cronを経過しており、初回の予定は2026-12-14 09:23 JST頃（GitHub側の遅延可）。
+- 日次はサイトマップ検査＋固定2 URL＋回転4 URLの公開HTMLをGETし、UTC日曜日は**その時点の全サイトマップURL**を8件ずつ検査する。サイトマップ全件URLのHTMLを毎日検査しているわけではない。HTTP・self canonical・noindex違反は同じ障害Issueで追跡し、既知の障害URLを翌日も再検査する。
+- 平日のCLIは全検査を最大3回再試行し、従来は初回404→後続200なら初回証拠を失って成功した。[#659](https://github.com/Nandemo-lab/car-evolution/pull/659) はこれを修正し、main SHA `f14e4cc2c9b828d89cbf40f298fc990024b00c06` に統合。初回404の時刻、許可された `date`／`cf-ray`／`cf-cache-status`／`age`、試行番号と最終HTTP statusを本文・任意ヘッダーなしで記録し、後続200でも失敗判定とする。現本番461未満にsitemap URL数が縮小した場合も失敗し、承認済み段階公開で661へ増加する場合の数値上限は設けない。件数下限は**個別URLの差し替えを検出する保証ではない**。
+- #659の最終head `e469fa5940a01bdb9ecf9bdfc6bd09acc6c90509` で[専用read-only回帰CI 49157108790](https://github.com/Nandemo-lab/car-evolution/actions/runs/49157108790) と[Mobile visual gate 49157108421](https://github.com/Nandemo-lab/car-evolution/actions/runs/49157108421) が成功。公開配信・stage3/4/5保護ゲート・DNSは変更していない。
+- GitHub Actionsの全scheduled履歴をAPIで確認した時点では6件すべて旧 `CarVista Trend Radar`（最新2026-12-09）で、CarVista監視・積立監視のscheduled runはともに**0件**。両workflowが `active` であることと、実定時成功は別の状態。Car監視の15分jobが広域timeoutに達した場合は最終レポートが未生成となる余地があり、初回404メモリ上の証拠保存は完了済みrunに限られる。次回運用改善候補としてpartial artifact保存を検討する。
+
 ## 計測データと取得境界
 
 - [以前の確定GSC/GA4実測](./phase-p-measured-traffic-2026-12-14.md) を保持。今回GSC Wizardの `list_sites` とCarVista `query_top_pages`、`get_ga4_overview` はいずれも `INVALID_ARGUMENT` となり、URL別の追加実測は未取得。課金・API有効化をしていない。既存の28日値を新しい期間の値と取り違えない。
