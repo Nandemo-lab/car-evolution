@@ -1,0 +1,65 @@
+name: Recover sanitized CarVista third-wave failure evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/phase-x-wave3-evidence-inspect.yml
+      - scripts/inspect-wave3-evidence.mjs
+      - tests/inspect-wave3-evidence.test.js
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/phase-x-wave3-evidence-inspect.yml
+permissions:
+  contents: read
+jobs:
+  unit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/inspect-wave3-evidence.test.js
+  inspect:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download only the historical failed-run evidence artifact
+        id: historical
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: carvista-wave3-evidence
+          run-id: 47932054059
+          repository: Nandemo-lab/car-evolution
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/carvista-wave3-evidence
+      - name: Emit only sanitized file metadata, JSON keys and five failed routes
+        run: |
+          node scripts/inspect-wave3-evidence.mjs \
+            "$RUNNER_TEMP/carvista-wave3-evidence" \
+            "$RUNNER_TEMP/carvista-wave3-evidence-summary.json" \
+            "${{ steps.historical.outcome }}"
+      - name: Preserve sanitized evidence for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-wave3-historical-sanitized
+          path: ${{ runner.temp }}/carvista-wave3-evidence-summary.json
+          if-no-files-found: warn
+          retention-days: 7
