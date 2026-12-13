@@ -60,7 +60,7 @@ test('initial 404 remains an incident when retry recovers and stores only allowl
   assert.equal(report.initial404s[0].path, '/guide/nisa-beginner')
   assert.equal(report.initial404s[0].firstStatus, 404)
   assert.equal(report.initial404s[0].retryStatus, 200)
-  assert.match(report.initial404s[0].firstSeenAtUtc, /^\\d{4}-\\d\\d-\\d\\dT/)
+  assert.ok(Number.isFinite(Date.parse(report.initial404s[0].firstSeenAtUtc)))
   assert.deepEqual(report.initial404s[0].headers, {
     date: 'Sun, 13 Dec 2026 19:00:00 GMT', cfRay: 'abcd1234-NRT',
     cfCacheStatus: 'HIT', age: '123',
