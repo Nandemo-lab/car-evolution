@@ -28,14 +28,36 @@ export function selectPaths(paths, date, full = false) {
     extra[(day + Math.floor(slot * extra.length / 6)) % extra.length])
   return [...new Set([...fixedPaths.filter(path => paths.includes(path)), ...rotating])]
 }
-async function get(fetcher, url) {
+function safeHeader(value, pattern) {
+  return value && pattern.test(value) ? value : null
+}
+function first404Record(response, path) {
+  return {
+    path, firstStatus: 404, firstSeenAtUtc: new Date().toISOString(),
+    headers: {
+      date: safeHeader(response.headers.get('date'), /^[A-Za-z0-9, :]{1,64}$/),
+      cfRay: safeHeader(response.headers.get('cf-ray'), /^[A-Za-z0-9-]{1,128}$/),
+      cfCacheStatus: safeHeader(response.headers.get('cf-cache-status'), /^[A-Za-z-]{1,32}$/),
+      age: safeHeader(response.headers.get('age'), /^[0-9]{1,10}$/),
+    },
+    retryStatus: null,
+  }
+}
+async function get(fetcher, url, path, initial404s, errors) {
   let last
+  let incident = null
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetcher(url, {
         redirect: 'manual', signal: AbortSignal.timeout(8000),
       })
       last = response
+      if (attempt === 0 && response.status === 404) {
+        incident = first404Record(response, path)
+        initial404s.push(incident)
+        errors.push(path + ': initial HTTP 404 before retry')
+      }
+      if (attempt === 1 && incident) incident.retryStatus = response.status
       if (response.status === 200 || attempt === 1) return response
     } catch (error) {
       last = error
@@ -49,6 +71,7 @@ async function get(fetcher, url) {
 export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date = new Date(), full = false, onProgress = async () => {}) {
   const errors = []
   const checkedPaths = []
+  const initial404s = []
   const expected = manifest.paths
   const origin = manifest.origin
   if (expected.length !== manifest.expectedProductionRoutes || new Set(expected).size !== expected.length)
@@ -60,9 +83,10 @@ export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date =
     observedSitemapRoutes: observed.length, mode: full || date.getUTCDay() === 0 ? 'full' : 'daily-sample',
     complete, passed: complete && errors.length === 0 && checkedPaths.length === selected.length,
     checkedPaths: [...checkedPaths].sort(), errors: [...errors].sort(),
+    initial404s: initial404s.map(incident => ({ ...incident, headers: { ...incident.headers } })),
   })
   try {
-    const response = await get(fetcher, origin + '/sitemap.xml')
+    const response = await get(fetcher, origin + '/sitemap.xml', '/sitemap.xml', initial404s, errors)
     if (response.status !== 200) throw new Error('HTTP ' + response.status)
     if (!/xml/i.test(response.headers.get('content-type') || '')) throw new Error('non-XML content type')
     observed = sitemapPaths(await response.text(), origin)
@@ -79,7 +103,7 @@ export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date =
     await Promise.all(selected.slice(offset, offset + 6).map(async path => {
       checkedPaths.push(path)
       try {
-        const response = await get(fetcher, origin + path)
+        const response = await get(fetcher, origin + path, path, initial404s, errors)
         if (response.status !== 200) { errors.push(path + ': HTTP ' + response.status); return }
         if (!/text\/html/i.test(response.headers.get('content-type') || '')) {
           errors.push(path + ': non-HTML content type'); return
