@@ -15,6 +15,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 export async function diagnoseWave3Edge({
   releaseDir, evidenceDir, origin = process.env.RELEASE_ORIGIN || 'https://carvista.jp',
   fetchImpl = fetch, probeTimeoutMs = 3000,
+  cloudflareToken = process.env.CLOUDFLARE_API_TOKEN,
+  cloudflareAccountId = process.env.CLOUDFLARE_ACCOUNT_ID,
 }) {
   const xml = await readFile(join(releaseDir, 'sitemap.xml'), 'utf8')
   const expected = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
@@ -27,16 +29,36 @@ export async function diagnoseWave3Edge({
   const rows = []
   const activeWorker = { expectedVersion: process.env.EXPECTED_NEW_WORKER || null }
   const evidenceFile = join(evidenceDir, 'wave3-edge-diagnostics.json')
-  const save = async complete => {
+  let writeChain = Promise.resolve()
+  const save = complete => {
     const report = { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
       checkedSamples: rows.length, expectedSamples: samples.length, complete, activeWorker, rows }
+    const body = JSON.stringify(report, null, 2) + '\\n'
     const temporary = evidenceFile + '.tmp'
-    await writeFile(temporary, JSON.stringify(report, null, 2) + '\n')
-    await rename(temporary, evidenceFile)
-    return report
+    writeChain = writeChain.then(async () => {
+      await writeFile(temporary, body)
+      await rename(temporary, evidenceFile)
+    })
+    return writeChain.then(() => report)
   }
   await mkdir(evidenceDir, { recursive: true })
   await save(false)
+  // Capture the active Worker while probing the five historically failing
+  // pages, so a bounded diagnostic can preserve both kinds of evidence.
+  const workerProbe = (async () => {
+    if (!cloudflareToken || !cloudflareAccountId) return
+    try {
+      const response = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/workers/scripts/carvista-static/deployments?per_page=1`, {
+        headers: { Authorization: `Bearer ${cloudflareToken}` },
+        signal: AbortSignal.timeout(probeTimeoutMs),
+      })
+      const data = await response.json()
+      activeWorker.apiStatus = response.status
+      activeWorker.versions = data.result?.deployments?.[0]?.versions
+        ?.map(({ version_id, percentage }) => ({ version_id, percentage })) ?? []
+    } catch (error) { activeWorker.error = error.message }
+    await save(false)
+  })()
   for (const path of samples) {
     const local = join(releaseDir, path === '/' ? 'index.html' : path.slice(1))
     const expectedBytes = await readFile(path === '/sitemap.xml' ? join(releaseDir, 'sitemap.xml') : local)
@@ -57,18 +79,7 @@ export async function diagnoseWave3Edge({
     // A job timeout cannot erase all evidence or delay rollback for diagnostics.
     await save(false)
   }
-  if (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) {
-    try {
-      const response = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/carvista-static/deployments?per_page=1`, {
-        headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` },
-        signal: AbortSignal.timeout(probeTimeoutMs),
-      })
-      const data = await response.json()
-      activeWorker.apiStatus = response.status
-      activeWorker.versions = data.result?.deployments?.[0]?.versions
-        ?.map(({ version_id, percentage }) => ({ version_id, percentage })) ?? []
-    } catch (error) { activeWorker.error = error.message }
-  }
+  await workerProbe
   return save(true)
 }
 
