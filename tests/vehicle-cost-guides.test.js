@@ -51,7 +51,7 @@ test('guide generation refuses a missing or mixed-cycle grade rather than silent
   const current = availableComparisonSpecs('noah', 3).find(row => row.id === guide.left)
   const past = availableComparisonSpecs('noah', 2).find(row => row.id === '2014-10090269')
   assert.throws(() => renderVehicleCostGuide(guide, car, current, undefined), /published grades/)
-  assert.throws(() => renderVehicleCostGuide(guide, car, current, past), /同一測定方式/)
+  assert.throws(() => renderVehicleCostGuide(guide, car, current, past), /燃費測定方式が異なるため、燃料費を直接比較できません/)
 })
 
 test('official premium-fuel Vellfire cannot enter a shared-price cost guide', async () => {
