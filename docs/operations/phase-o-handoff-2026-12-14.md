@@ -114,3 +114,10 @@
 - 開発本線の最新[#670](https://github.com/Nandemo-lab/car-evolution/pull/670)は費用ガイド生成器に `fuelCostEligibility` を適用し、ヴェルファイア2023ガソリンのプレミアムとHEVのレギュラーを共通燃料単価で誤比較する記事生成を拒否。既存7記事のHTML/数値一致、Content 1,162テスト成功。開発統合SHA `b2a19fbcc68ba00b2ab87fb68cb6c19927e17e79`、仕様+0、URL+0。現開発1,039 URL／公式比較仕様3,155件、本番461 URL。
 
 朝の最優先操作は、新[第3弾保護ジョブ 49162104678](https://github.com/Nandemo-lab/car-evolution/actions/runs/49162104678) の固定SHA・差分・失敗時切り戻しをレビューし、OWNERが承認判断すること。承認後も全661の本番HTTP結果と切り戻し結果を確認するまで第4弾へ進めない。
+
+## 追加調査：失敗Worker版の静的アセット一覧APIと権限境界（2026-12-14）
+
+- 失敗時のWranglerログに表示されたWorker版は `97051d5e-7d3a-4302-a6eb-6f4812d72ea6`。Cloudflare[Workers静的アセットの説明](https://developers.cloudflare.com/workers/static-assets/)は、版ごとに要求パスをファイルへ結ぶmanifestが存在し、その版にパスがない場合は返却が失敗し得ると説明する。ただし、この一般的な仕組みを今回の5件404の確定原因と扱わない。
+- Cloudflare[Assets API一覧](https://developers.cloudflare.com/api/workers/assets/upload/)はアセットuploadとupload-session作成の**POST 2件**のみを掲載。公開された読み取り専用APIに「既存Worker版の全path/hash manifestをGETする」endpointは見当たらない。[Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/)は登録時に全path・個別hashをPOSTし、既存アセットを再利用しても新しい版のmanifestへそのパスを含める必要があると記す。照会目的のupload-session POSTは状態変更を伴うため、今回実施しない。
+- Cloudflare[Get Worker Version API](https://developers.cloudflare.com/api/workers/versions/methods/get/)の**GET返却 `assets`** は公開schema上 `config` と機密扱いの `jwt` の2属性で、個別path/hashを返さない。同じページの `asset_manifest_sha256` はTerraform **作成用Resource** の任意入力欄に現れ、GETのReturns／read-only Data sourceには現れない。これを「失敗版のmanifest hashを取得した」と解釈しない。GET版メタデータで版URLなどを確認する余地はあるが、それだけでは5件のasset在庫を立証できない。
+- 既存 `CARVISTA_CF_READ_TOKEN` はGitHubの `carvista-zone-read` 保護環境でDNS/zone取得に使用し、Worker版GETに必要な `Workers Content Read-Only` 等の権限は未確認。別の `CARVISTA_CF_DEPLOY_TOKEN` は `carvista-production` 保護環境内でのみ使う。OWNER承認のない保護環境や追加権限を迂回せず、**失敗版／現行版のGETも実施していない**。版URLによる個別GETは有効化と正確なURLが確認できれば補助的な経路検査にはなるが、manifest全path/hashの取得とは異なる。今後も404機序は未確定として、失敗時ヘッダー・Worker版・本文hashおよび配信前に保存する固定manifestを照合する。
