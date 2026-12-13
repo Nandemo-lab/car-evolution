@@ -24,7 +24,7 @@ test('preflight detects reused individual grade IDs across separate modules', ()
 
 test('every registered Toyota/Subaru individual grade source is unique before build', async () => {
   const result = await auditIndividualGradeSources()
-  assert.ok(result.checkedRows >= 3156)
+  assert.ok(result.checkedRows >= 3155)
   assert.ok(result.distinctSourceIds > 100)
   assert.deepEqual(result.duplicates, [])
 })

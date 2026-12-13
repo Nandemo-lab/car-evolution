@@ -6,7 +6,7 @@ import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 test('eight distinct official columns resolve to the intended generation and grade', async () => {
   const all = Object.values(phase11SubaruMitsubishiMoreSpecs).flat()
-  assert.equal(all.length, 8)
+  assert.equal(all.length, 7)
   const urls = new Set(), signatures = new Set()
   for (const [key, entries] of Object.entries(phase11SubaruMitsubishiMoreSpecs)) {
     const [slug, index] = key.split(':')
@@ -37,5 +37,8 @@ test('old diesel, turbo and hybrid configurations keep their fuel cycles and bod
   const gu = phase11SubaruMitsubishiMoreSpecs['crosstrek:2'][0]
   assert.deepEqual([gp.code, gt.code, gu.code], ['DAA-GPE', '5AA-GTE', '5AA-GUE'])
   for (const row of [gp, gt, gu]) assert.match(row.powertrain, /マイルドハイブリッド/)
-  assert.equal(phase11SubaruMitsubishiMoreSpecs['forester:1'][0].fuelEconomy, undefined)
+  const xt = availableComparisonSpecs('forester', 1).filter(row => row.source.includes('cat_id=4502592'))
+  assert.deepEqual(xt.map(row => [row.id, row.turningRadius, row.fuelEconomy]), [
+    ['subaru-200202-forester-xt-awd-4at', 5.3, { cycle: '10・15', kmPerL: 13.0 }],
+  ])
 })

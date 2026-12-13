@@ -1,16 +1,6 @@
 // Each row is a single manufacturer's grade/drive/transmission column.
 // Published catalog photos often cover other grades and are not image evidence.
 export const phase11SubaruMitsubishiMoreSpecs = {
-  'forester:1': [
-    {
-      id: 'subaru-200202-forester-xt-4at-awd',
-      grade: '2002年2月 XT 2.0Lターボ・4AT・4WD・5人乗り',
-      code: 'TA-SG5', length: 4450, width: 1735, height: 1585,
-      wheelbase: 2525, seats: 5, weight: 1410,
-      drive: '4WD', powertrain: 'EJ20 1.994L ターボガソリン・4AT',
-      source: 'https://ucar.subaru.jp/php/catalog/grade.php?baitai=iphone&cat_id=4502592',
-    },
-  ],
   'forester:4': [
     {
       id: 'subaru-202010-forester-sport-turbo-awd',
