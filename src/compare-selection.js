@@ -1004,8 +1004,12 @@ export function parseComparisonQuery(query, cars) {
     const match = /^([a-z0-9-]+):(\d{1,2})$/.exec(raw)
     const car = match && cars.find(item => item.slug === match[1])
     const index = match && Number(match[2])
-    const specId = values.get(`${side}Grade`) || undefined
+    const requestedSpecId = values.get(`${side}Grade`) || undefined
     if (!car || index >= car.generations.length) return null
+    // An older duplicate grade ID may still exist in a shared comparison URL.
+    // Resolve it to the retained official row without adding a second grade.
+    const specId = car.slug === 'forester' && index === 1 && requestedSpecId === 'subaru-200202-forester-xt-4at-awd'
+      ? 'subaru-200202-forester-xt-awd-4at' : requestedSpecId
     if (specId && !availableComparisonSpecs(car.slug, index).some(spec => spec.id === specId)) return null
     return { car, generation: car.generations[index], index, specId }
   }

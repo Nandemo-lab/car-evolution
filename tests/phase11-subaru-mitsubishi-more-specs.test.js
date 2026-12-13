@@ -1,10 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { phase11SubaruMitsubishiMoreSpecs } from '../src/phase11-subaru-mitsubishi-more-specs.js'
-import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparableFuelEconomy, parseComparisonQuery, comparisonQuery } from '../src/compare-selection.js'
+import forester from '../src/cars/forester.js'
+import rav4 from '../src/cars/rav4.js'
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
-test('eight distinct official columns resolve to the intended generation and grade', async () => {
+test('seven distinct official columns resolve to the intended generation and grade', async () => {
   const all = Object.values(phase11SubaruMitsubishiMoreSpecs).flat()
   assert.equal(all.length, 7)
   const urls = new Set(), signatures = new Set()
@@ -41,4 +43,14 @@ test('old diesel, turbo and hybrid configurations keep their fuel cycles and bod
   assert.deepEqual(xt.map(row => [row.id, row.turningRadius, row.fuelEconomy]), [
     ['subaru-200202-forester-xt-awd-4at', 5.3, { cycle: '10・15', kmPerL: 13.0 }],
   ])
+})
+
+test('old Forester XT comparison URL resolves to the retained grade ID', () => {
+  const old = '?left=forester%3A1&leftGrade=subaru-200202-forester-xt-4at-awd&right=rav4%3A0'
+  const selection = parseComparisonQuery(old, [forester, rav4])
+  assert.ok(selection)
+  assert.equal(selection[0].specId, 'subaru-200202-forester-xt-awd-4at')
+  const canonical = comparisonQuery(...selection)
+  assert.ok(canonical.includes('leftGrade=subaru-200202-forester-xt-awd-4at'))
+  assert.equal(canonical.includes('xt-4at-awd'), false)
 })

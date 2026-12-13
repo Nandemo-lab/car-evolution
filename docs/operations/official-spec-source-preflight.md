@@ -7,3 +7,5 @@
 2026年12月14日の#642で2025カローラ クロスGR SPORTが `phase5-catalog-specs.js` に、#645で2026年RAV4 PHEV GR SPORTが `phase12-toyota-more-specs.js` に収録済みと判明した。コード検索を対象module名だけで絞ると見落とす。この検査はファイル名に依存せず、選択画面に登録済みの全仕様を検査する。
 
 初回preflight CIはSUBARU `cat_id=4502592` の既存二重登録を検出した。2002年2月Forester XT 4AT 4WDの同一公式個別票を、`phase11-subaru-mitsubishi-more-specs.js` の簡略行（URLに `baitai=iphone`）と `phase19-round2-specs-a.js` の詳細行が参照していた。後者の公式照合済み寸法・半径・10・15モード燃費を保持して前者を削除し、比較仕様数を1減らす。URLの追加クエリや末尾スラッシュだけでは別グレードと扱わない。
+
+既存共有URLの `leftGrade`／`rightGrade` に削除済み旧ID `subaru-200202-forester-xt-4at-awd` がある場合だけ、読み取り時に保持行 `subaru-200202-forester-xt-awd-4at` に置換する。以後のリンク生成は保持行IDとなり、重複仕様を復活させない。
