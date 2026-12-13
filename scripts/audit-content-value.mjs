@@ -12,6 +12,7 @@ import { phase140SubaruLegacy2005SpecialGuides } from '../src/data/phase140-suba
 import { phaseRSubaruPurchaseGuides } from '../src/data/phase-r-subaru-purchase-guides.js'
 import { phaseSToyotaFamilyBuyers } from '../src/data/phase-s-toyota-family-buyers.js'
 import { phaseUCrossBrandBuyers } from '../src/data/phase-u-cross-brand-buyers.js'
+import { phaseVSpacia2015Buyers } from '../src/data/phase-v-spacia-2015-buyers.js'
 import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
@@ -62,6 +63,7 @@ const officialPhotoFallbackGuides = new Set([
   ...phaseRSubaruPurchaseGuides.map(guide => `/${guide.slug}.html`),
   ...phaseSToyotaFamilyBuyers.map(guide => `/${guide.slug}.html`),
   ...phaseUCrossBrandBuyers.map(guide => `/${guide.slug}.html`),
+  ...phaseVSpacia2015Buyers.map(guide => `/${guide.slug}.html`),
   ...phase134SubaruLegacy2006Guides.map(guide => `/${guide.slug}.html`),
   ...phase135SubaruLegacy2005Guides.map(guide => `/${guide.slug}.html`),
   ...phase140SubaruLegacy2005SpecialGuides.map(guide => `/${guide.slug}.html`),
