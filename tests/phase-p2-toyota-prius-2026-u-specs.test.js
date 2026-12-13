@@ -11,7 +11,7 @@ test('2026 Prius U FF and E-Four retain distinct source records and do not blend
   const sourceIds = new Set(available.map(row => row.source).filter(url => /car-PRIUS\/202607\//.test(url)))
   assert.equal(sourceIds.size, available.filter(row => /car-PRIUS\/202607\//.test(row.source)).length)
   for (const row of rows) {
-    assert.deepEqual(validateExactSpec(row, prius.generations[4], row.id), [])
+    assert.deepEqual(validateExactSpec(row, prius.generations[4], `prius:4:${row.id}`), [])
     assert(available.some(candidate => candidate.id === row.id))
     assert.match(row.grade, /U.*1\.8L.*KINTO専用/)
     assert.equal(row.fuelEconomy.cycle, 'WLTC')
