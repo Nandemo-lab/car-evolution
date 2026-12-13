@@ -45,6 +45,34 @@ test('documented early old-loan payoff worsens purchase-day liquidity without ch
   assert.throws(() => compareSaleOfferRange({ ...input, receiptTiming: 'after', earlyPayoffYen: '850001' }), /先払い残債/)
 })
 
+test('a cash floor is part of starting cash and reveals the quote-dependent reserve gap', () => {
+  const before = compareSaleOfferRange({ ...input, cashFloorYen: '150000' })
+  assert.equal(before.low.cashFloorGapYen, 210000)
+  assert.equal(before.high.cashFloorGapYen, 0)
+  assert.equal(before.low.reserveYen, 60000)
+  assert.equal(before.floorGapRangeYen, 210000)
+  assert.equal(before.floorBreakEvenOfferYen, 1110000)
+  assert.equal(before.purchaseDayFloorGapIndependentOfOfferYen, 0)
+  const after = compareSaleOfferRange({ ...input, cashFloorYen: '150000', receiptTiming: 'after' })
+  assert.equal(after.low.cashFloorGapYen, 250000)
+  assert.equal(after.high.cashFloorGapYen, 250000)
+  assert.equal(after.purchaseDayFloorGapIndependentOfOfferYen, 250000)
+  assert.equal(after.floorGapRangeYen, 0)
+  assert.equal(after.low.afterSaleBalanceYen, -60000)
+  assert.equal(after.high.afterSaleBalanceYen, 240000)
+  const payoff = compareSaleOfferRange({ ...input, cashFloorYen: '150000',
+    receiptTiming: 'after', earlyPayoffYen: '200000' })
+  assert.equal(payoff.low.cashFloorGapYen, 450000)
+  assert.equal(payoff.low.afterSaleBalanceYen, -60000)
+})
+
+test('cash floor needs a deliberate amount already included in starting cash', () => {
+  assert.throws(() => compareSaleOfferRange({ ...input, cashFloorYen: '400001' }), /以下/)
+  assert.throws(() => compareSaleOfferRange({ ...input, cashFloorYen: '-1' }), RangeError)
+  assert.equal(compareSaleOfferRange({ ...input, cashFloorYen: '' }).cashFloorYen, undefined)
+  assert.equal(compareSaleOfferRange({ ...input, cashFloorYen: '0' }).low.cashFloorGapYen, 60000)
+})
+
 test('an underwater old loan makes the sale-day shortfall explicit', () => {
   const result = compareSaleOfferRange({ ...input, payoffYen: '1300000',
     cashYen: '700000', receiptTiming: 'after' })
@@ -75,6 +103,9 @@ test('new page is reachable, has explicit inputs and does not transmit visitor q
   const config = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8')
   const script = readFileSync(new URL('../src/sale-offer-range-page.js', import.meta.url), 'utf8')
   for (const field of Object.keys(input)) assert.match(page, new RegExp(`name="${field}"[^>]*required`))
+  assert.match(page, /name="cashFloorYen"[^>]*inputmode="numeric"/)
+  assert.match(page, /確保分を除いて入力した場合は、下欄を空欄/)
+  assert.match(page, /売却精算が購入日後なら査定額によらず購入日に25万円不足/)
   assert.match(page, /name="earlyPayoffYen"[^>]*required/)
   assert.match(hub, /href="\/replacement-sale-offer-range\.html"/)
   assert.match(config, /'replacement-sale-offer-range\.html': \{/)
