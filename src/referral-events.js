@@ -64,6 +64,24 @@ export function commerceJourneyClickDetails(link, pagePath) {
   }
 }
 
+// Two standalone comparison pages keep the approved creative in prerendered
+// HTML. Their page scripts must attach the same click measurement as the
+// shared comparison renderer; merely importing analytics does not do so.
+export function bindStandaloneValuationEvents(root, pagePath, track, dimensions) {
+  for (const wrapper of root.querySelectorAll('[data-referral="valuation"]')) {
+    wrapper.addEventListener('click', event => {
+      const click = referralClickDetails(wrapper, event.target, pagePath)
+      if (click) track(click.name, { ...click.parameters, ...dimensions })
+    })
+  }
+  for (const link of root.querySelectorAll('[data-commerce-step="valuation-precheck"]')) {
+    link.addEventListener('click', () => {
+      const click = commerceJourneyClickDetails(link, pagePath)
+      if (click) track(click.name, { ...click.parameters, ...dimensions })
+    })
+  }
+}
+
 const purchaseTools = new Set([
   '/choose-two-vehicles.html',
   '/parking-clearance.html',

@@ -6,6 +6,7 @@ import './facelift-detail-crop.css'
 import './comparison-visual-first.css'
 import './click-glow.js'
 import { trackEvent } from './analytics.js'
+import { bindStandaloneValuationEvents } from './referral-events.js'
 import { bindFaceliftDetailTools, faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './facelift-detail-tools.js'
 import { voxy80Enhancement } from './facelift-enhancements.js'
 import { bindComparisonViewToggle } from './generation-comparison.js'
@@ -40,6 +41,7 @@ if (!document.querySelector('#voxy-facelift-page').dataset.prerendered) document
   <a class="comparison-more" href="/cars/voxy.html">VOXYの歴代モデル一覧を見る</a>`
 
 async function copyUrl(button, message) { return copySafely(button, location.href, message) }
+bindStandaloneValuationEvents(document.querySelector('#voxy-facelift-page'), window.location.pathname, trackEvent, { vehicle: 'VOXY', intent: '80-zenki-kouki' })
 document.querySelector('.share-button').addEventListener('click', async (event) => { trackEvent('share_identification_guide', { vehicle: 'VOXY', intent: '80-zenki-kouki', method: navigator.share ? 'native' : 'copy' }); return shareSafely(event.currentTarget, { title: document.title, text: 'VOXY 80系 ZS 前期・後期の違い', url: location.href }) })
 document.querySelector('.copy-button').addEventListener('click', (event) => { trackEvent('copy_identification_guide_url', { vehicle: 'VOXY', intent: '80-zenki-kouki' }); return copyUrl(event.currentTarget, 'コピーしました') })
 document.querySelectorAll('[data-related-link]').forEach((link) => link.addEventListener('click', () => trackEvent('open_related_content', { vehicle: 'VOXY', intent: '80-zenki-kouki' })))
