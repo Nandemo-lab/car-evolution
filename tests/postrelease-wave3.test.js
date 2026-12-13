@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { auditWave3, fixedPaths } from '../scripts/audit-postrelease-wave3.mjs'
 
@@ -17,6 +18,7 @@ const manifest = {
 test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with no-cache', async () => {
   const paths = fixedPaths(manifest)
   const calls = []
+  const checkpoints = []
   const fakeFetch = async (url, options) => {
     const path = url.pathname
     const noCache = options.headers?.['Cache-Control'] === 'no-cache'
@@ -32,8 +34,17 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
     return new Response(`<link rel="canonical" href="https://carvista.jp${path}">`,
       { headers: { 'content-type': 'text/html', 'cf-ray': noCache ? 'revalidated-edge' : 'current-edge' } })
   }
-  const result = await auditWave3({ manifest, origin: 'https://carvista.jp', fetchImpl: fakeFetch })
+  const result = await auditWave3({ manifest, origin: 'https://carvista.jp', fetchImpl: fakeFetch,
+    onProgress: async snapshot => checkpoints.push(snapshot) })
   assert.equal(result.checkedUrls, 661)
+  assert.equal(checkpoints[0].checkedUrls, 0)
+  assert.equal(checkpoints[0].complete, false)
+  assert.equal(checkpoints[0].passed, false)
+  assert.ok(checkpoints.some(snapshot => snapshot.checkedUrls >= 16 && !snapshot.complete))
+  assert.ok(checkpoints.some(snapshot => snapshot.failures.some(row => row.path === failed)))
+  assert.ok(checkpoints.some(snapshot => snapshot.failures.some(row => row.path === failed && !row.noCache)))
+  assert.equal(checkpoints.at(-1).complete, true)
+  assert.equal(checkpoints.at(-1).checkedUrls, 661)
   assert.equal(result.sitemap.matchesFrozenPrefix, true)
   assert.equal(result.sitemap.exactThirdWave, true)
   assert.equal(result.passed, false)
@@ -68,4 +79,14 @@ test('an already approved later wave retains the 661-path safety audit without a
 
 test('a different selection cannot silently run as the protected third wave', () => {
   assert.throws(() => fixedPaths({ ...manifest, selected: manifest.selected.slice(1) }), /Frozen third-wave selection/)
+})
+
+test('delayed audit only runs after the exact reviewed production run succeeds', async () => {
+  const text = await readFile(new URL('../.github/workflows/phase-p-wave3-delayed-live-audit.yml', import.meta.url), 'utf8')
+  assert.match(text, /workflow_run\.id == 49132327293/)
+  assert.match(text, /workflow_run\.conclusion == 'success'/)
+  assert.match(text, /workflow_run\.head_sha == '5dc2e3826c025975490535def04a67a714f6124b'/)
+  assert.match(text, /workflow_run\.path == '\.github\/workflows\/phase-p-wave3-deploy\.yml'/)
+  assert.match(text, /run: sleep 300/)
+  assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
 })
