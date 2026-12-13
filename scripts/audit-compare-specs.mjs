@@ -467,7 +467,7 @@ export function validateExactSpec(spec, generation, label) {
           ['G / FF / 6BA-RV3 / 5', [1580, 1250, 17.0, 5.3]],
           ['G / 4WD / 6BA-RV4 / 5', [1580, 1330, 15.6, 5.3]],
           ['e:HEV X / 4WD / 6AA-RV6 / 5', [1580, 1430, 22.0, 5.3]],
-          ['e:HEV Z / FF / 6AA-RV5 / 5', [1590, 1380, 24.8, 5.5]],
+          ['e:HEV Z / FF / 6AA-RV5 / 5', [1580, 1380, 24.8, 5.5]],
           ['e:HEV Z / 4WD / 6AA-RV6 / 5', [1590, 1450, 22.0, 5.5]],
         ])
         const [height, weight, economy, turning] = month === '2021年4月 ' ? launch2021.get(spec.sourceColumn) ?? [] : []

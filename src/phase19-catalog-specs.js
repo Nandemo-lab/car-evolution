@@ -172,7 +172,7 @@ export const phase19CatalogSpecs = {
     {
       id: 'honda-202104-vezel-ehev-z-ff',
       grade: '2021年4月 e:HEV Z 1.5L ハイブリッド・FF・5人乗り',
-      code: '6AA-RV5', length: 4330, width: 1790, height: 1590,
+      code: '6AA-RV5', length: 4330, width: 1790, height: 1580,
       wheelbase: 2610, turningRadius: 5.5, seats: 5, weight: 1380,
       drive: 'FF', powertrain: 'LEC 1.496L ガソリン＋H5モーター・電気式無段変速機',
       fuelEconomy: { cycle: 'WLTC', kmPerL: 24.8 },

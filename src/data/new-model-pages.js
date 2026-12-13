@@ -12,7 +12,7 @@ export const newModelPages = {
   "vezel-ru-vs-rv.html": {
     "name": "ヴェゼルRU系とRV系の違い",
     "title": "ヴェゼルRU系とRV系の違い｜発売時Z・FFの寸法とi-DCD／e:HEV | CarVista",
-    "description": "2013年RU3 HYBRID Z・FFと2021年RV5 e:HEV Z・FFに固定して比較。全長35mm、全幅20mm、全高15mmの差と、車庫・試乗・中古個体の確認順を整理。全型式と改良年表は歴代ページへ。",
+    "description": "2013年RU3 HYBRID Z・FFと2021年RV5 e:HEV Z・FFに固定して比較。全長35mm、全幅20mm、全高25mmの差と、車庫・試乗・中古個体の確認順を整理。全型式と改良年表は歴代ページへ。",
     "image": "/images/cars/vezel/rv5-2021-ehev-z.webp",
     "models": [
       {
