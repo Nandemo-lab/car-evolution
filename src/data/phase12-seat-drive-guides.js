@@ -82,7 +82,7 @@ export const phase12SeatDriveGuides = [
     slug: 'forester-sg5-2002-x20-xt-turbo-used', car: 'forester', generation: 1, image: '',
     title: 'フォレスターSG5のX20とXT｜2002年ターボ中古車の見積条件',
     description: '2002年2月のSG5 X20とXT 4AT・4WDを個別諸元で比較。全高5mm・重量90kg差を駐車と整備で確認。',
-    left: 'subaru-200202-forester-x20-awd', right: 'subaru-200202-forester-xt-4at-awd',
+    left: 'subaru-200202-forester-x20-awd', right: 'subaru-200202-forester-xt-awd-4at',
     lead: '古いSG系フォレスターを選ぶとき、同じSG5型式のX20とXTを「同じ駐車サイズ、同じ整備費」として扱えません。2002年発売時の二グレードに固定してから中古個体の状態を比べます。',
     answer: 'SUBARUの個別諸元では両車全長4450・全幅1735mm、4WD・5人。X20は全高1590mm・1320kg、XTは1585mm・1410kgです。ターボの有無で購入後の点検箇所が変わり、車重差90kgを積載力差と解釈しません。',
     situation: '高さ制限1600mm近辺の車庫なら公表値と管理者条件を合わせ、ルーフ用品・タイヤで余白が減ることを確認します。整備費は現車の走行距離、油脂交換記録、保証の有無を個別に見積もります。',
