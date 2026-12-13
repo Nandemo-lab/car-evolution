@@ -251,7 +251,7 @@ jobs:
             cat "$audit_log"
             # Prioritize the five historical failures and save each partial
             # edge response before a 20-second cap can end diagnosis.
-            timeout 20s node ../review/scripts/diagnose-wave3-edge.mjs release-staged ../release-evidence || true
+            timeout 20s node ../review/scripts/diagnose-wave3-edge.mjs release-staged ../release-evidence "$audit_log" || true
             if test -f ../release-evidence/wave3-edge-diagnostics.json; then
               mv ../release-evidence/wave3-edge-diagnostics.json "../release-evidence/wave3-edge-attempt-$attempt.json"
             fi
@@ -293,7 +293,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
           EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
-        run: timeout 20s node review/scripts/diagnose-wave3-edge.mjs candidate/release-staged release-evidence
+        run: |
+          audit_log="$(ls release-evidence/wave3-live-attempt-*.log 2>/dev/null | sort -V | tail -1 || true)"
+          timeout 20s node review/scripts/diagnose-wave3-edge.mjs candidate/release-staged release-evidence "$audit_log"
       - name: Restore captured 461 URL Worker after deployment failure
         id: rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
