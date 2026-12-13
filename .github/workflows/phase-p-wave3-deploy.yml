@@ -230,6 +230,10 @@ jobs:
           NODE
       - name: Verify 661 live HTTP, sitemap, canonical, images and fonts
         working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
         run: |
           # Cloudflare deployment changes can briefly differ between locations.
           # Every attempt checks all 661 URLs and 364 approved images. A persistent
@@ -238,6 +242,11 @@ jobs:
             if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs; then
               echo "Complete live audit passed on attempt $attempt"
               exit 0
+            fi
+            # Preserve the first transient failure as well as persistent ones.
+            node ../review/scripts/diagnose-wave3-edge.mjs release-staged ../release-evidence || true
+            if test -f ../release-evidence/wave3-edge-diagnostics.json; then
+              mv ../release-evidence/wave3-edge-diagnostics.json "../release-evidence/wave3-edge-attempt-$attempt.json"
             fi
             if test "$attempt" -eq 4; then exit 1; fi
             sleep "$((attempt * 10))"
