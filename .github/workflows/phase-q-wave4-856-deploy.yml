@@ -214,12 +214,21 @@ jobs:
           NODE
       - name: Audit every live 856 response, canonical, font and protected image
         working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
         run: |
+          mkdir -p ../release-evidence
           for attempt in 1 2 3 4; do
-            if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs; then
+            audit_log="../release-evidence/wave4-live-attempt-$attempt.log"
+            if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs > "$audit_log" 2>&1; then
+              cat "$audit_log"
               echo "Complete 856 live audit passed on attempt $attempt"
               exit 0
             fi
+            cat "$audit_log"
+            timeout 10s node ../review/scripts/diagnose-staged-edge.mjs release-staged "$audit_log" "../release-evidence/wave4-edge-attempt-$attempt.json" 856 || true
             if test "$attempt" -eq 4; then exit 1; fi
             sleep "$((attempt * 10))"
           done
@@ -228,6 +237,19 @@ jobs:
           cp /tmp/carvista-wave4-manifest.json candidate/release-staged/phase-n-release-manifest.json
           node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp
           node candidate/scripts/phase-q-wave4-visual.mjs candidate/release-staged https://carvista.jp
+      - name: Capture final edge evidence before fourth-wave rollback
+        if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
+        run: |
+          mkdir -p release-evidence
+          audit_log="$(ls release-evidence/wave4-live-attempt-*.log 2>/dev/null | tail -1 || true)"
+          if test -z "$audit_log"; then audit_log=release-evidence/wave4-failure.log; : > "$audit_log"; fi
+          timeout 20s node review/scripts/diagnose-staged-edge.mjs candidate/release-staged "$audit_log" release-evidence/wave4-edge-before-rollback.json 856
       - name: Restore captured 661 Worker after any postdeployment failure
         id: rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
