@@ -1,0 +1,45 @@
+name: Savings public 98 health
+on:
+  schedule:
+    - cron: '41 18 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/savings-public-health.yml'
+      - 'scripts/check-tsumitate-live-health.mjs'
+      - 'scripts/tsumitate-live98-paths.json'
+      - 'tests/tsumitate-live-health.test.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: savings-public-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Verify fail-closed route and noindex checks
+        run: node --test tests/tsumitate-live-health.test.mjs
+      - name: Inspect sitemap and public HTML only
+        env:
+          HEALTH_REPORT_PATH: ${{ runner.temp }}/savings-public-health.json
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node scripts/check-tsumitate-live-health.mjs --full
+          else
+            node scripts/check-tsumitate-live-health.mjs
+          fi
+      - name: Preserve status-only report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: savings-public-health-${{ github.run_id }}
+          path: ${{ runner.temp }}/savings-public-health.json
+          if-no-files-found: warn
+          retention-days: 7
