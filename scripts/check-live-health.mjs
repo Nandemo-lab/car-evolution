@@ -4,6 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import { canonicalLinks, inspectSitemap } from './site-integrity.mjs'
 
 const fixedPaths = ['/', '/cars/voxy.html']
+const minimumPublishedRoutes = 461
 const incidentMarker = /<!-- carvista-health-paths:(\[[^\n]*\]) -->/
 
 export function incidentPathsFromBody(body = '') {
@@ -54,7 +55,7 @@ export function healthIncidentBody(report, runUrl) {
   ].join('\n')
 }
 
-export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvista.jp', date = new Date(), incidentPaths = []) {
+export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvista.jp', date = new Date(), incidentPaths = [], onResponse = () => {}) {
   const errors = []
   const checkedPaths = []
   const check = async path => {
@@ -62,8 +63,9 @@ export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvist
     try {
       // Fetch HTML only. No JavaScript, analytics events, ads, or affiliate URLs are invoked.
       const response = await fetcher(new URL(path, origin), { signal: AbortSignal.timeout(15000), redirect: 'error' })
-      const body = await response.text()
+      onResponse(path, response)
       if (response.status !== 200) { errors.push(`${path}: HTTP ${response.status}`); return null }
+      const body = await response.text()
       if (path.endsWith('.xml')) {
         const integrity = inspectSitemap(body, origin)
         if (!/<urlset\b/.test(body) || integrity.failures.length) errors.push(`${path}: invalid sitemap`)
@@ -95,18 +97,55 @@ export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvist
       errors.push(`${path}: previously failed URL absent from current sitemap`)
     }
   }
-  return { origin, checkedPaths, errors }
+  return { origin, checkedPaths, errors, observedSitemapRoutes: sitemapPaths?.size ?? null }
+}
+
+function safeHeader(value, pattern) {
+  return value && pattern.test(value) ? value : null
+}
+function initial404Incident(path, response, attempt) {
+  return {
+    path, firstStatus: 404, firstSeenAtUtc: new Date().toISOString(), attempt,
+    headers: {
+      date: safeHeader(response.headers?.get?.('date'), /^[A-Za-z0-9, :]{1,64}$/),
+      cfRay: safeHeader(response.headers?.get?.('cf-ray'), /^[A-Za-z0-9-]{1,128}$/),
+      cfCacheStatus: safeHeader(response.headers?.get?.('cf-cache-status'), /^[A-Za-z-]{1,32}$/),
+      age: safeHeader(response.headers?.get?.('age'), /^[0-9]{1,10}$/),
+    },
+    finalStatus: null,
+  }
+}
+export async function checkLiveHealthWithRetries(fetcher = fetch, origin = 'https://carvista.jp',
+  date = new Date(), pause = () => new Promise(done => setTimeout(done, 3000)),
+  minRoutes = minimumPublishedRoutes) {
+  const attempts = date.getUTCDay() === 0 ? 1 : 3
+  const first404s = new Map()
+  const finalStatuses = new Map()
+  let result
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    result = await checkLiveHealth(fetcher, origin, date, [], (path, response) => {
+      finalStatuses.set(path, response.status)
+      if (response.status === 404 && !first404s.has(path))
+        first404s.set(path, initial404Incident(path, response, attempt))
+    })
+    if (result.observedSitemapRoutes !== null && result.observedSitemapRoutes < minRoutes)
+      result.errors.push('/sitemap.xml: published route count ' + result.observedSitemapRoutes +
+        ' below frozen minimum ' + minRoutes)
+    if (!result.errors.length) break
+    if (attempt < attempts) await pause()
+  }
+  result.initial404s = [...first404s.values()].map(incident => ({
+    ...incident, finalStatus: finalStatuses.get(incident.path) ?? null,
+  }))
+  for (const incident of result.initial404s) {
+    if (!result.errors.includes(incident.path + ': HTTP 404'))
+      result.errors.push(incident.path + ': initial HTTP 404 before retry')
+  }
+  return result
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  let result
-  // A full pass is expensive; the daily follow-up already rechecks failed URLs.
-  const attempts = new Date().getUTCDay() === 0 ? 1 : 3
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    result = await checkLiveHealth()
-    if (!result.errors.length) break
-    if (attempt + 1 < attempts) await new Promise(done => setTimeout(done, 3000))
-  }
+  const result = await checkLiveHealthWithRetries()
   console.log(JSON.stringify(result))
   if (process.env.HEALTH_REPORT_PATH) await writeFile(process.env.HEALTH_REPORT_PATH, JSON.stringify(result))
   if (result.errors.length) process.exitCode = 1
