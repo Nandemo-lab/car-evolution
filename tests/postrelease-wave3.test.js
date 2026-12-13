@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { auditWave3, fixedPaths } from '../scripts/audit-postrelease-wave3.mjs'
+
+const failed = '/legacy-bl-2006-20i-vs-20r-at-running-cost.html'
+const historical = [failed, '/legacy-bl-2006-20gt-vs-specb-5at.html',
+  '/legacy-bl-2005-20gt-vs-specb-at-tire.html', '/alphard-20-2008-350x-vs-350s-ff-eight.html',
+  '/alphard-20-2008-350g-vs-l-ff-seven-roof.html']
+const manifest = {
+  sourceCandidateSha: '93b7bf20dbf4048979774110070f5df0f81db896',
+  baselinePaths: ['/', ...Array.from({ length: 460 }, (_, i) => `/baseline-${i}.html`)],
+  selected: [...historical, ...Array.from({ length: 195 }, (_, i) => `/selected-${i}.html`)]
+    .map(path => ({ path })),
+  deferred: Array.from({ length: 334 }, (_, i) => `/deferred-${i}.html`),
+}
+
+test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with no-cache', async () => {
+  const paths = fixedPaths(manifest)
+  const calls = []
+  const fakeFetch = async (url, options) => {
+    const path = url.pathname
+    const noCache = options.headers?.['Cache-Control'] === 'no-cache'
+    calls.push({ path, noCache })
+    if (path === '/sitemap.xml') {
+      return new Response(paths.map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
+        { headers: { 'content-type': 'application/xml', 'cf-ray': 'sitemap-edge' } })
+    }
+    if (path === failed && !noCache) {
+      return new Response('missing', { status: 404,
+        headers: { 'content-type': 'text/html', 'cf-ray': 'stale-edge', 'cf-cache-status': 'HIT' } })
+    }
+    return new Response(`<link rel="canonical" href="https://carvista.jp${path}">`,
+      { headers: { 'content-type': 'text/html', 'cf-ray': noCache ? 'revalidated-edge' : 'current-edge' } })
+  }
+  const result = await auditWave3({ manifest, origin: 'https://carvista.jp', fetchImpl: fakeFetch })
+  assert.equal(result.checkedUrls, 661)
+  assert.equal(result.sitemap.matchesFrozenManifest, true)
+  assert.equal(result.passed, false)
+  assert.equal(result.failures.length, 1)
+  assert.equal(result.failures[0].path, failed)
+  assert.equal(result.failures[0].ordinary.status, 404)
+  assert.equal(result.failures[0].ordinary.headers['cf-ray'], 'stale-edge')
+  assert.equal(result.failures[0].noCache.status, 200)
+  assert.equal(result.failures[0].noCache.headers['cf-ray'], 'revalidated-edge')
+  assert.equal(result.historical.length, 5)
+  assert.equal(calls.length, 663) // sitemap + all 661 URLs + one no-cache diagnosis
+  assert.equal(calls.filter(call => call.noCache).length, 1)
+})
+
+test('a different selection cannot silently run as the protected third wave', () => {
+  assert.throws(() => fixedPaths({ ...manifest, selected: manifest.selected.slice(1) }), /Frozen third-wave selection/)
+})
