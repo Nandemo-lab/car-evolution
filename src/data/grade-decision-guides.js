@@ -18,6 +18,7 @@ import { phaseTNextBuyers } from './phase-t-next-buyers.js'
 import { phaseTSecondBuyers } from './phase-t-second-buyers.js'
 import { phaseUCrossBrandBuyers } from './phase-u-cross-brand-buyers.js'
 import { phaseVSpacia2015Buyers } from './phase-v-spacia-2015-buyers.js'
+import { phaseUSpaciaModelCodeBuyers } from './phase-u-spacia-model-code-buyers.js'
 import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
 import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
 import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
@@ -131,6 +132,7 @@ export const gradeDecisionGuides = [
   ...phaseTSecondBuyers,
   ...phaseUCrossBrandBuyers,
   ...phaseVSpacia2015Buyers,
+  ...phaseUSpaciaModelCodeBuyers,
   phase58Rav4StyleGuide,
   phase59HarrierEngineGuide,
   phase60NoahSiSeatsGuide,
