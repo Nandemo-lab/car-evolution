@@ -23,6 +23,7 @@ test('diagnosis parses exact failed paths and retains both cached and uncached e
       if (path !== '/sitemap.xml') await writeFile(join(directory, path === '/' ? 'index.html' : path.slice(1)), body)
     }
     const calls = []
+    const checkpoints = []
     const fetchImpl = async (input, options) => {
       const url = new URL(input)
       calls.push({ path: url.pathname, cache: options.headers?.['Cache-Control'] })
@@ -39,10 +40,12 @@ test('diagnosis parses exact failed paths and retains both cached and uncached e
     const result = await captureEdgeEvidence({
       releaseDir: directory, logText, expectedCount: 856, fetchImpl,
       cloudflareToken: 'mock-token', cloudflareAccount: 'mock-account', expectedVersion: 'new-version',
+      onProgress: async snapshot => checkpoints.push({ rows: snapshot.rows.length, complete: snapshot.complete }),
     })
     assert.equal(result.actualUrls, 856)
     assert.deepEqual(result.failedPaths, ['/guide-12.html'])
     assert.equal(result.rows.length, 5)
+    assert.deepEqual(checkpoints, [{ rows: 0, complete: false }, { rows: 5, complete: false }, { rows: 5, complete: true }])
     const failed = result.rows.find(row => row.path === '/guide-12.html')
     assert.equal(failed.ordinary.status, 404)
     assert.equal(failed.ordinary.headers['cf-ray'], 'test-ray')
@@ -64,7 +67,8 @@ test('both protected release workflows preserve full verification and rollback a
     assert.match(text, /environment: carvista-production/)
     assert.match(text, /test "\$GITHUB_SHA" = "\$EXPECTED_SHA"/)
     assert.match(text, new RegExp(`for attempt in 1 2 3 4; do[\\s\\S]*?VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release\\.mjs`))
-    assert.match(text, new RegExp(`diagnose-staged-edge\\.mjs release-staged[\\s\\S]*?${size} \\|\\| true`))
+    assert.match(text, new RegExp(`timeout 10s node [^\\n]*diagnose-staged-edge\\.mjs release-staged[\\s\\S]*?${size} \\|\\| true`))
+    assert.match(text, /timeout 20s node review\\/scripts\\/diagnose-staged-edge\\.mjs/)
     const preRollback = text.indexOf(`Capture final edge evidence before ${wave === 'wave4' ? 'fourth' : 'fifth'}-wave rollback`)
     const rollback = text.indexOf('      - name: Restore captured ')
     assert.ok(preRollback > 0 && preRollback < rollback, `${wave} captures before rollback`)
