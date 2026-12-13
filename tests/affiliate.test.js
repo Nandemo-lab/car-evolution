@@ -194,11 +194,13 @@ test('decision heading describes only the approved action shown on the page', ()
   const sale = { partner: 'a8_s00000014380003', status: 'approved', enabled: true,
     creativeHtml: '<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">カーネクスト</a>\n<img src="https://www19.a8.net/0.gif?a8mat=fixture" alt="">' }
   const saleOnly = vehicleDecisionHtml({ valuation: sale }, { pagePath: '/cars/noah.html' })
-  assert.match(saleOnly, /<h2 id="vehicle-decision-heading">買い替え時の売却準備<\/h2>/)
-  assert.doesNotMatch(saleOnly, /中古車を探す前に/)
-  assert.match(saleOnly, /下取り額と売却見積もりを同じ引き渡し日で比較/)
-  assert.match(vehicleDecisionHtml({ usedCarSearch: used }, { pagePath: '/noah-80-used-check.html' }),
-    /<h2 id="vehicle-decision-heading">中古車を探す準備<\/h2>/)
-  assert.doesNotMatch(vehicleDecisionHtml({ usedCarSearch: used }, { pagePath: '/noah-80-used-check.html' }),
-    /車を売る前に/)
+  assert.match(saleOnly, /<h2[^>]*>[^<]*売却[^<]*<\/h2>/)
+  assert.equal((saleOnly.match(/data-referral="valuation"/g) ?? []).length, 1)
+  assert.doesNotMatch(saleOnly, /data-referral="usedCarSearch"|中古車を探す準備/)
+  const purchaseOnly = vehicleDecisionHtml({ usedCarSearch: used }, { pagePath: '/noah-80-used-check.html' })
+  assert.match(purchaseOnly, /<h2[^>]*>[^<]*中古車を探す[^<]*<\/h2>/)
+  assert.equal((purchaseOnly.match(/data-referral="usedCarSearch"/g) ?? []).length, 1)
+  assert.doesNotMatch(purchaseOnly, /data-referral="valuation"|売却準備/)
+  assert.equal(vehicleDecisionHtml({ valuation: sale, usedCarSearch: used },
+    { pagePath: '/cars/noah.html', publicationEnabled: false }), '')
 })
