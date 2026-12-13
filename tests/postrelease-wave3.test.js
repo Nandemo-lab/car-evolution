@@ -17,6 +17,7 @@ const manifest = {
 
 test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with no-cache', async () => {
   const paths = fixedPaths(manifest)
+  const packagedOrder = [paths[0], paths[461], ...paths.slice(1, 461), ...paths.slice(462)]
   const calls = []
   const checkpoints = []
   const fakeFetch = async (url, options) => {
@@ -24,7 +25,7 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
     const noCache = options.headers?.['Cache-Control'] === 'no-cache'
     calls.push({ path, noCache })
     if (path === '/sitemap.xml') {
-      return new Response(paths.map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
+      return new Response(packagedOrder.map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
         { headers: { 'content-type': 'application/xml', 'cf-ray': 'sitemap-edge' } })
     }
     if (path === failed && !noCache) {
@@ -45,7 +46,7 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
   assert.ok(checkpoints.some(snapshot => snapshot.failures.some(row => row.path === failed && !row.noCache)))
   assert.equal(checkpoints.at(-1).complete, true)
   assert.equal(checkpoints.at(-1).checkedUrls, 661)
-  assert.equal(result.sitemap.matchesFrozenPrefix, true)
+  assert.equal(result.sitemap.containsFrozenSelection, true)
   assert.equal(result.sitemap.exactThirdWave, true)
   assert.equal(result.passed, false)
   assert.equal(result.failures.length, 1)
@@ -61,10 +62,11 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
 
 test('an already approved later wave retains the 661-path safety audit without a false sitemap alarm', async () => {
   const paths = fixedPaths(manifest)
+  const interleaved = [paths[0], paths[461], ...paths.slice(1, 461), ...paths.slice(462)]
   const fakeFetch = async url => {
     const path = url.pathname
     return path === '/sitemap.xml'
-      ? new Response([...paths, '/later-wave.html'].map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
+      ? new Response([...interleaved, '/later-wave.html'].map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
         { headers: { 'content-type': 'application/xml' } })
       : new Response(`<link rel="canonical" href="https://carvista.jp${path}">`,
         { headers: { 'content-type': 'text/html' } })
@@ -74,7 +76,29 @@ test('an already approved later wave retains the 661-path safety audit without a
   assert.equal(result.checkedUrls, 661)
   assert.equal(result.sitemap.actualUrls, 662)
   assert.equal(result.sitemap.exactThirdWave, false)
-  assert.equal(result.sitemap.matchesFrozenPrefix, true)
+  assert.equal(result.sitemap.containsFrozenSelection, true)
+})
+
+test('a replaced or duplicate release URL and wrong-host sitemap cannot pass frozen selection', async () => {
+  const paths = fixedPaths(manifest)
+  for (const [name, entries] of [
+    ['replaced', [...paths.slice(0, -1), '/not-approved.html']],
+    ['duplicate', [...paths.slice(0, -1), paths[0]]],
+    ['wrong-host', paths.map((path, index) => index === 1 ? 'https://other.example' + path : path)],
+  ]) {
+    const fakeFetch = async url => {
+      const path = url.pathname
+      return path === '/sitemap.xml'
+        ? new Response(entries.map(item => `<loc>${item.startsWith('https://') ? item : 'https://carvista.jp' + item}</loc>`).join(''),
+          { headers: { 'content-type': 'application/xml' } })
+        : new Response(`<link rel="canonical" href="https://carvista.jp${path}">`,
+          { headers: { 'content-type': 'text/html' } })
+    }
+    const result = await auditWave3({ manifest, fetchImpl: fakeFetch })
+    assert.equal(result.checkedUrls, 661, name)
+    assert.equal(result.sitemap.containsFrozenSelection, false, name)
+    assert.equal(result.passed, false, name)
+  }
 })
 
 test('a different selection cannot silently run as the protected third wave', () => {
