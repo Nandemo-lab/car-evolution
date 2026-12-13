@@ -18,9 +18,13 @@ const makeFetch = (paths, badGuide = false) => async url => {
   return new Response(html(path), { status: 200, headers: { 'content-type': 'text/html' } })
 }
 test('full check reads every pinned public path', async () => {
-  const report = await checkSavingsPublicHealth(makeFetch(manifest.paths), manifest, new Date('2026-12-13T18:00:00Z'), true)
+  const snapshots = []
+  const report = await checkSavingsPublicHealth(makeFetch(manifest.paths), manifest, new Date('2026-12-13T18:00:00Z'), true,
+    async state => snapshots.push(state))
   assert.equal(report.checkedPaths.length, 2)
   assert.deepEqual(report.errors, [])
+  assert.deepEqual(snapshots.map(state => [state.complete, state.passed, state.checkedPaths.length]),
+    [[false, false, 0], [false, false, 2], [true, true, 2]])
 })
 test('sitemap scope and noindex cannot silently pass', async () => {
   const report = await checkSavingsPublicHealth(
@@ -29,4 +33,6 @@ test('sitemap scope and noindex cannot silently pass', async () => {
   )
   assert.ok(report.errors.some(error => error.includes('sitemap route scope changed')))
   assert.ok(report.errors.some(error => error.includes('/guide/nisa-beginner: noindex')))
+  assert.equal(report.complete, true)
+  assert.equal(report.passed, false)
 })
