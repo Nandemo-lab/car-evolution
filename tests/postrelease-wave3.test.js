@@ -9,14 +9,19 @@ const historical = [failed, '/legacy-bl-2006-20gt-vs-specb-5at.html',
   '/alphard-20-2008-350g-vs-l-ff-seven-roof.html']
 const manifest = {
   sourceCandidateSha: '93b7bf20dbf4048979774110070f5df0f81db896',
-  baselinePaths: ['/', ...Array.from({ length: 460 }, (_, i) => `/baseline-${i}.html`)],
-  selected: [...historical, ...Array.from({ length: 195 }, (_, i) => `/selected-${i}.html`)]
+  // Real frozen 4bffe3 selection ends its baseline in cars/super-one,
+  // while its first score-ranked addition is an editorial root article.
+  baselinePaths: ['/', ...Array.from({ length: 459 }, (_, i) => `/baseline-${i}.html`), '/cars/super-one.html'],
+  selected: ['/elgrand-e52-vip-four-vs-seven-seat-used.html', ...historical,
+    ...Array.from({ length: 194 }, (_, i) => `/selected-${i}.html`)]
     .map(path => ({ path })),
   deferred: Array.from({ length: 334 }, (_, i) => `/deferred-${i}.html`),
 }
 
 test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with no-cache', async () => {
   const paths = fixedPaths(manifest)
+  assert.equal(paths[460], '/cars/super-one.html')
+  assert.equal(paths[461], '/elgrand-e52-vip-four-vs-seven-seat-used.html')
   const packagedOrder = [paths[0], paths[461], ...paths.slice(1, 461), ...paths.slice(462)]
   const calls = []
   const checkpoints = []
