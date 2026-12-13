@@ -34,7 +34,8 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
   }
   const result = await auditWave3({ manifest, origin: 'https://carvista.jp', fetchImpl: fakeFetch })
   assert.equal(result.checkedUrls, 661)
-  assert.equal(result.sitemap.matchesFrozenManifest, true)
+  assert.equal(result.sitemap.matchesFrozenPrefix, true)
+  assert.equal(result.sitemap.exactThirdWave, true)
   assert.equal(result.passed, false)
   assert.equal(result.failures.length, 1)
   assert.equal(result.failures[0].path, failed)
@@ -45,6 +46,24 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
   assert.equal(result.historical.length, 5)
   assert.equal(calls.length, 663) // sitemap + all 661 URLs + one no-cache diagnosis
   assert.equal(calls.filter(call => call.noCache).length, 1)
+})
+
+test('an already approved later wave retains the 661-path safety audit without a false sitemap alarm', async () => {
+  const paths = fixedPaths(manifest)
+  const fakeFetch = async url => {
+    const path = url.pathname
+    return path === '/sitemap.xml'
+      ? new Response([...paths, '/later-wave.html'].map(item => `<loc>https://carvista.jp${item}</loc>`).join(''),
+        { headers: { 'content-type': 'application/xml' } })
+      : new Response(`<link rel="canonical" href="https://carvista.jp${path}">`,
+        { headers: { 'content-type': 'text/html' } })
+  }
+  const result = await auditWave3({ manifest, fetchImpl: fakeFetch })
+  assert.equal(result.passed, true)
+  assert.equal(result.checkedUrls, 661)
+  assert.equal(result.sitemap.actualUrls, 662)
+  assert.equal(result.sitemap.exactThirdWave, false)
+  assert.equal(result.sitemap.matchesFrozenPrefix, true)
 })
 
 test('a different selection cannot silently run as the protected third wave', () => {
