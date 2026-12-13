@@ -51,7 +51,11 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
     livePaths = [...(bodyText ?? '').matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map(([, url]) => new URL(url).pathname)
   } catch { /* preserve the response metadata for malformed XML */ }
-  const sitemapMatches = sitemap.status === 200 && JSON.stringify(livePaths) === JSON.stringify(paths)
+  // A separately approved fourth wave may finish during this delay. Its
+  // sitemap preserves these 661 paths as an ordered prefix; keep auditing
+  // them without misreporting a legitimate 856-path advance as an incident.
+  const sitemapMatches = sitemap.status === 200 && livePaths.length >= paths.length &&
+    new Set(livePaths).size === livePaths.length && paths.every((path, index) => livePaths[index] === path)
   const rows = new Array(paths.length)
   let next = 0
   await Promise.all(Array.from({ length: concurrency }, async () => {
@@ -67,7 +71,8 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
   const failures = rows.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
   return { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
     checkedPathsSha256: hash(paths.join('\n')), checkedUrls: rows.length,
-    sitemap: { ...sitemap, actualUrls: livePaths.length, matchesFrozenManifest: sitemapMatches },
+    sitemap: { ...sitemap, actualUrls: livePaths.length, matchesFrozenPrefix: sitemapMatches,
+      exactThirdWave: livePaths.length === paths.length },
     historical: rows.filter(row => historicalFailures.has(row.path)),
     failures, passed: sitemapMatches && failures.length === 0 }
 }
@@ -79,7 +84,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const result = await auditWave3({ manifest })
   await mkdir(dirname(evidenceFile), { recursive: true })
   await writeFile(evidenceFile, JSON.stringify(result, null, 2) + '\n')
-  console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.matchesFrozenManifest,
+  console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.matchesFrozenPrefix,
     historical: result.historical.map(row => [row.path, row.ordinary.status]),
     failures: result.failures.map(row => [row.path, row.ordinary.status, row.noCache?.status]) }))
   if (!result.passed) process.exitCode = 1
