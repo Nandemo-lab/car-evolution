@@ -27,8 +27,8 @@ export const newModelPages = {
   },
   "rav4-50-vs-60.html": {
     "name": "RAV4 50系と60系の違い",
-    "title": "RAV4 50系と60系の違い｜HEV・E-Fourのサイズと選び方 | CarVista",
-    "description": "2019年発売の5代目HYBRID Gと、2025年12月発売の6代目HEV Zを比較。国内仕様の2.5Lハイブリッド・E-Fourを基準に、顔つき、サイズ、購入時の確認条件を整理します。旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。新型だから一律に大型化したとはいえません。AdventureとGR SPORTを混ぜると寸法も外観も変わります。",
+    "title": "RAV4 50系と60系の違い｜サイズは同じ？HEV E-Fourの公式諸元 | CarVista",
+    "description": "RAV4 50系HYBRID G（2019年）と60系HEV Z（2025年）のサイズを公式諸元で比較。全長4,600mm・全幅1,855mmは同じ、最小回転半径は5.5mと5.7m。顔つき、車庫と購入判断も整理します。AdventureやPHEVは別仕様です。",
     "image": "/images/cars/rav4/axan64-2025-hev-z.webp",
     "models": [
       {
