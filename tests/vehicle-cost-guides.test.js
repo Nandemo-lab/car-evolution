@@ -54,6 +54,25 @@ test('guide generation refuses a missing or mixed-cycle grade rather than silent
   assert.throws(() => renderVehicleCostGuide(guide, car, current, past), /同一測定方式/)
 })
 
+test('official premium-fuel Vellfire cannot enter a shared-price cost guide', async () => {
+  const guide = { ...vehicleCostGuides[0], slug: 'vellfire-premium-fuel-regression', car: 'vellfire', generation: 2 }
+  const car = (await import('../src/cars/vellfire.js')).default
+  const rows = availableComparisonSpecs('vellfire', 2)
+  const gas = rows.find(row => row.id === 'representative')
+  const hybrid = rows.find(row => row.id === '2023-hybrid-z-premier-ff')
+  assert.match(gas.powertrain, /無鉛プレミアム/)
+  assert.match(hybrid.powertrain, /ハイブリッド/)
+  assert.deepEqual([gas.source, hybrid.source], [
+    'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/202306/10149476/',
+    'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/202306/10149474/',
+  ])
+  assert.throws(() => renderVehicleCostGuide(guide, car, gas, hybrid), /プレミアムガソリン指定と他の燃料指定が混在/)
+  const existingBuyerGuide = await readFile(new URL('../vellfire-40-z-premier-turbo-hybrid-five-year-cost.html', import.meta.url), 'utf8')
+  assert.match(existingBuyerGuide, /プレミアムとレギュラーの単価を別々に/)
+  assert.match(existingBuyerGuide, /共通燃料単価フォームはこの組み合わせを試算しません/)
+  assert.ok(existingBuyerGuide.includes(gas.source) && existingBuyerGuide.includes(hybrid.source))
+})
+
 test('revised existing guides link exact grades and their worked examples match the calculator', async () => {
   const cases = [
     ['yaris-2020-gas-vs-hybrid-choice.html', 'yaris', 3, '2020-10127869', 'representative', 12000, ['95,327', '56,983']],
