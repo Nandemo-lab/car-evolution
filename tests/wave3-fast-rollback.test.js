@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { diagnoseWave3Edge } from '../scripts/diagnose-wave3-edge.mjs'
+import { diagnoseWave3Edge, failedWave3Paths } from '../scripts/diagnose-wave3-edge.mjs'
 
 const failures = [
   '/legacy-bl-2006-20i-vs-20r-at-running-cost.html',
@@ -13,7 +13,7 @@ const failures = [
   '/alphard-20-2008-350g-vs-l-ff-seven-roof.html',
 ]
 
-test('first historical 404 survives a later probe stall as atomic partial evidence', async () => {
+test('historical 404 batch survives a later probe stall as atomic partial evidence', async () => {
   const root = await mkdtemp(join(tmpdir(), 'carvista-wave3-diag-'))
   const releaseDir = join(root, 'release')
   const evidenceDir = join(root, 'evidence')
@@ -37,7 +37,7 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
         ] }] } }))
       }
       const path = new URL(url).pathname
-      if (path === failures[1]) {
+      if (path === '/candidate-0.html') {
         beforeSecond = JSON.parse(await readFile(evidenceFile, 'utf8'))
       }
       return new Response(path === failures[0] ? 'missing' : 'published', {
@@ -50,7 +50,7 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
       cloudflareToken: 'test-token', cloudflareAccountId: 'test-account',
     })
     assert.equal(beforeSecond.complete, false)
-    assert.equal(beforeSecond.checkedSamples, 1)
+    assert.equal(beforeSecond.checkedSamples, 5)
     assert.equal(beforeSecond.rows[0].path, failures[0])
     assert.equal(beforeSecond.rows[0].status, 404)
     assert.ok(beforeSecond.rows[0].responseSha256)
@@ -65,11 +65,49 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
   }
 })
 
+test('new failing paths are recorded and probed before historical examples within the rollback bound', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-wave3-new-failure-'))
+  const releaseDir = join(root, 'release')
+  const evidenceDir = join(root, 'evidence')
+  const newlyFailed = '/candidate-44.html'
+  const paths = ['/', ...failures, ...Array.from({ length: 655 }, (_, i) => `/candidate-${i}.html`)]
+  const errors = [`${newlyFailed}: HTTP 404`, `${newlyFailed}: canonical`, '/candidate-45.html: HTTP 500']
+  const auditLogText = `progress\n${JSON.stringify({ errors })}\n`
+  try {
+    await mkdir(releaseDir, { recursive: true })
+    await writeFile(join(releaseDir, 'sitemap.xml'), paths.map(path => `<loc>https://carvista.jp${path}</loc>`).join(''))
+    for (const path of [...failures, newlyFailed, '/candidate-45.html', '/candidate-0.html', '/candidate-1.html']) {
+      await writeFile(join(releaseDir, path.slice(1)), 'published')
+    }
+    await writeFile(join(releaseDir, 'index.html'), 'published')
+    assert.deepEqual(failedWave3Paths(auditLogText, paths), [newlyFailed, '/candidate-45.html'])
+    const seen = []
+    const result = await diagnoseWave3Edge({ releaseDir, evidenceDir, auditLogText,
+      cloudflareToken: null, fetchImpl: async url => {
+        const path = new URL(url).pathname
+        seen.push(path)
+        return new Response(path === newlyFailed ? 'missing' : 'published', {
+          status: path === newlyFailed ? 404 : 200,
+          headers: { 'cf-ray': 'new-ray-NRT', 'cf-cache-status': 'MISS' },
+        })
+      } })
+    assert.deepEqual(result.failedPaths, [newlyFailed, '/candidate-45.html'])
+    assert.deepEqual(result.unprobedFailedPaths, [])
+    assert.equal(result.rows[0].path, newlyFailed)
+    assert.equal(result.rows[0].status, 404)
+    assert.equal(result.rows[0].headers['cf-ray'], 'new-ray-NRT')
+    assert.ok(result.rows[0].packagedSha256)
+    assert.ok(seen.includes('/candidate-45.html'))
+    assert.ok(result.rows.some(row => row.path === failures[0]))
+  } finally { await rm(root, { recursive: true, force: true }) }
+})
+
 test('reviewed deploy workflow caps diagnostics and rolls back after the first HTTP 404', async () => {
   const workflow = await readFile(new URL('../.github/workflows/phase-p-wave3-deploy.yml', import.meta.url), 'utf8')
   assert.match(workflow, /timeout 300s npx --yes wrangler@4\.169\.0 deploy/)
   assert.match(workflow, /timeout 180s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged/)
   assert.match(workflow, /timeout 20s node \.\.\/review\/scripts\/diagnose-wave3-edge\.mjs/)
+  assert.match(workflow, /diagnose-wave3-edge\.mjs release-staged \.\.\/release-evidence "\$audit_log"/)
   assert.match(workflow, /grep -Fq 'HTTP 404' "\$audit_log"/)
   assert.match(workflow, /timeout 120s npx --yes wrangler@4\.169\.0 rollback/)
   assert.match(workflow, /Restore captured 461 URL Worker after deployment failure/)
