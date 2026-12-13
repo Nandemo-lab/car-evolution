@@ -107,6 +107,10 @@ export default {
       "text": "2025年6月発売のG Premium Limited／T Premium Limitedは初代の特別仕様車です。同年10月の2代目へのフルモデルチェンジとは別。登録年だけで新旧を決めず、型式・製造時期・装備明細を販売店へ照会してください。"
     },
     {
+      "title": "初代のハイブリッド補助系を中古点検へ",
+      "text": "2023年発売のB38A T Premium・4WDはターボ（ハイブリッド）で、三菱のB3*A向け説明では減速時の回生電力をリチウムイオン電池へ蓄え、加速時にエンジンを補助します。初代の中古候補では電池や補助系の点検履歴、警告表示、保証対象を販売店へ確認。2025年発売のBA6Aターボ車は別仕様なので、旧型の整備項目や未確認の交換費をそのまま新型の見積りへ移さず、候補ごとの資料を揃えます。"
+    },
+    {
       "title": "ルーフとタイヤを購入前に測る",
       "text": "比較画像の初代B38A T Premium・4WDと新型BA6A T Premium・4WDのルーフレール付き代表全高は、ともに1,830mm。高さ1,850mm制限なら車体だけの差20mmで、レール・追加用品・パレットを含めた入庫保証にはなりません。初代のLimited装備と新型DELIMARU Packageも通常T Premiumへ一律に含めず、ナビ、カメラ、録画機器、ETCの型番・保証と現車作動を見積書で横に並べます。"
     },
@@ -142,6 +146,10 @@ export default {
     {
       "label": "三菱 2025年Premium Limited",
       "href": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250403_1.html"
+    },
+    {
+      "label": "三菱 初代B3*Aのハイブリッド機能",
+      "href": "https://faq.mitsubishi-motors.co.jp/faq/show/960?site_domain=default"
     },
     {
       "label": "三菱 2代目発売発表",
