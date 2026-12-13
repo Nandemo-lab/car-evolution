@@ -261,6 +261,7 @@ import { phaseQSuzukiSpaciaCustomMk53s2020Specs } from './phase-q-suzuki-spacia-
 import { phaseRSuzukiSpaciaCustomMk42s2015Specs } from './phase-r-suzuki-spacia-custom-mk42s-2015-specs.js'
 import { phaseSSuzukiSolioBandit2025Specs } from './phase-s-suzuki-solio-bandit-2025-specs.js'
 import { phaseTSuzukiSolioBandit2020Specs } from './phase-t-suzuki-solio-bandit-2020-specs.js'
+import { phaseUSuzukiSolioBanditParallelSpecs } from './phase-u-suzuki-solio-bandit-parallel-specs.js'
 import { phaseRNissanKicks202490thSpecs } from './phase-r-nissan-kicks-2024-90th-specs.js'
 import { phaseRMazdaCx5202325sSportsSpecs } from './phase-r-mazda-cx5-2023-25s-sports-specs.js'
 import { phaseRToyota2016SpecialMinivanSpecs } from './phase-r-toyota-2016-special-minivan-specs.js'
@@ -941,6 +942,7 @@ export function availableComparisonSpecs(slug, index) {
     ...(phaseRSuzukiSpaciaCustomMk42s2015Specs[key] ?? []),
     ...(phaseSSuzukiSolioBandit2025Specs[key] ?? []),
     ...(phaseTSuzukiSolioBandit2020Specs[key] ?? []),
+    ...(phaseUSuzukiSolioBanditParallelSpecs[key] ?? []),
     ...(phaseRNissanKicks202490thSpecs[key] ?? []),
     ...(phaseRMazdaCx5202325sSportsSpecs[key] ?? []),
     ...(phaseRToyota2016SpecialMinivanSpecs[key] ?? []),
