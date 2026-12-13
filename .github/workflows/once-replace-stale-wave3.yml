@@ -1,0 +1,47 @@
+name: Once replace stale CarVista wave 3 approval
+# Delete this temporary workflow and script after the one authorized replacement.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/once-replace-stale-wave3.yml'
+      - 'scripts/once-replace-stale-wave3.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/once-replace-stale-wave3.yml'
+permissions:
+  contents: read
+concurrency:
+  group: once-replace-stale-wave3
+  cancel-in-progress: false
+jobs:
+  syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/once-replace-stale-wave3.mjs
+  replace:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and cancel exact stale run, then request a fresh protected approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/once-replace-stale-wave3.mjs
