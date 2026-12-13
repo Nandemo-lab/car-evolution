@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+import { captureEdgeEvidence, verifierErrors } from '../scripts/diagnose-staged-edge.mjs'
+
+test('diagnosis parses exact failed paths and retains both cached and uncached edge evidence', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'carvista-edge-'))
+  try {
+    const paths = ['/', ...Array.from({ length: 855 }, (_, i) => `/guide-${i + 1}.html`)]
+    const sitemap = paths.map(path => `<loc>https://carvista.jp${path}</loc>`).join('')
+    await writeFile(join(directory, 'sitemap.xml'), sitemap)
+    const files = new Map([
+      ['/', '<link rel="canonical" href="https://carvista.jp/">'],
+      ['/guide-1.html', 'first'],
+      ['/guide-12.html', 'restored'],
+      ['/guide-855.html', 'last'],
+      ['/sitemap.xml', sitemap],
+    ])
+    for (const [path, body] of files) {
+      if (path !== '/sitemap.xml') await writeFile(join(directory, path === '/' ? 'index.html' : path.slice(1)), body)
+    }
+    const calls = []
+    const fetchImpl = async (input, options) => {
+      const url = new URL(input)
+      calls.push({ path: url.pathname, cache: options.headers?.['Cache-Control'] })
+      if (url.host === 'api.cloudflare.com') {
+        return Response.json({ success: true, result: { deployments: [{ versions: [{ version_id: 'new-version', percentage: 100 }] }] } })
+      }
+      const fail = url.pathname === '/guide-12.html' && !options.headers
+      return new Response(fail ? 'missing' : files.get(url.pathname), {
+        status: fail ? 404 : 200, headers: { 'CF-Ray': 'test-ray', 'CF-Cache-Status': fail ? 'HIT' : 'MISS' },
+      })
+    }
+    const logText = ['plain intro', JSON.stringify({ errors: ['/guide-12.html: HTTP 404', '/guide-12.html: canonical'] })].join('\n')
+    assert.deepEqual(verifierErrors(logText), ['/guide-12.html: HTTP 404', '/guide-12.html: canonical'])
+    const result = await captureEdgeEvidence({
+      releaseDir: directory, logText, expectedCount: 856, fetchImpl,
+      cloudflareToken: 'mock-token', cloudflareAccount: 'mock-account', expectedVersion: 'new-version',
+    })
+    assert.equal(result.actualUrls, 856)
+    assert.deepEqual(result.failedPaths, ['/guide-12.html'])
+    assert.equal(result.rows.length, 5)
+    const failed = result.rows.find(row => row.path === '/guide-12.html')
+    assert.equal(failed.ordinary.status, 404)
+    assert.equal(failed.ordinary.headers['cf-ray'], 'test-ray')
+    assert.equal(failed.noCache.status, 200)
+    assert.equal(failed.noCache.responseSha256, createHash('sha256').update('restored').digest('hex'))
+    assert.equal(failed.matchesPackagedBytes, false)
+    assert.deepEqual(result.activeWorker.versions, [{ version_id: 'new-version', percentage: 100 }])
+    assert.equal(calls.filter(call => call.path === '/guide-12.html').length, 2)
+    await assert.rejects(captureEdgeEvidence({ releaseDir: directory, logText, expectedCount: 1000, fetchImpl }), /expected URL count/)
+  } finally { await rm(directory, { recursive: true, force: true }) }
+})
+
+test('both protected release workflows preserve full verification and rollback after evidence', async () => {
+  for (const [file, wave, size] of [
+    ['phase-q-wave4-856-deploy.yml', 'wave4', '856'],
+    ['phase-r-wave5-1000-deploy.yml', 'wave5', '1000'],
+  ]) {
+    const text = await readFile(new URL(`../.github/workflows/${file}`, import.meta.url), 'utf8')
+    assert.match(text, /environment: carvista-production/)
+    assert.match(text, /test "\$GITHUB_SHA" = "\$EXPECTED_SHA"/)
+    assert.match(text, new RegExp(`for attempt in 1 2 3 4; do[\\s\\S]*?VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release\\.mjs`))
+    assert.match(text, new RegExp(`diagnose-staged-edge\\.mjs release-staged[\\s\\S]*?${size} \\|\\| true`))
+    const preRollback = text.indexOf(`Capture final edge evidence before ${wave === 'wave4' ? 'fourth' : 'fifth'}-wave rollback`)
+    const rollback = text.indexOf('      - name: Restore captured ')
+    assert.ok(preRollback > 0 && preRollback < rollback, `${wave} captures before rollback`)
+    assert.match(text.slice(preRollback, rollback), /continue-on-error: true[\s\S]*timeout-minutes: 3/)
+    assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
+  }
+})
