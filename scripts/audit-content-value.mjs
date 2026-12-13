@@ -16,6 +16,7 @@ import { buyerDecisionGuides } from '../src/data/buyer-decision-guides.js'
 import { phase29Pages } from './phase29-page-source.mjs'
 import { phase30Pages } from './phase30-page-source.mjs'
 import { qualifiesImageFreeCalculator } from './quality-calculator-no-image.mjs'
+import { findNearestPages } from './content-similarity.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const walk = async (dir, prefix = '') => {
@@ -352,11 +353,6 @@ const strip = (html) => html
   .replace(/\s+/g, ' ')
   .trim()
 const grams = (text) => new Set([...Array(Math.max(0, text.length - 7))].map((_, i) => text.slice(i, i + 8)))
-const similarity = (a, b) => {
-  let shared = 0
-  for (const value of a) if (b.has(value)) shared += 1
-  return shared / Math.max(1, Math.min(a.size, b.size))
-}
 
 const pages = []
 for (const name of names) {
@@ -369,15 +365,7 @@ for (const name of names) {
   pages.push({ url: `/${name}`, chars: text.length, h1: (html.match(/<h1\b/gi) || []).length, images: (main.match(/<img\b/gi) || []).length, sources: (main.match(/href="https?:\/\//gi) || []).length, cues: (main.match(/class="lc-image-cue"/g) || []).length, withheld: (main.includes('公式カタログとの外観照合で不一致が確認されたため掲載を停止しました') || main.includes('公式発売写真との外観照合で不一致が確認されたため掲載を停止しました') || /制作画像[^<]{0,120}(?:ため掲載を停止しました|の掲載を停止しました|不一致のため掲載停止)/.test(main)), officialPhotoFallback: main.includes('照合済み制作画像はありません') && /<a href="https:\/\/(?:www\.subaru\.co\.jp|www\.subaru\.jp|ucar\.subaru\.jp|newsroom\.mazda\.com|www\.mazda\.co\.jp|global\.honda|www\.honda\.co\.jp|global\.nissannews\.com|history\.nissan\.co\.jp|www\.mitsubishi-motors\.com|www\.suzuki\.co\.jp|www\.daihatsu\.com|u-catch\.daihatsu\.co\.jp|global\.toyota|toyota\.jp)[^" ]*"[^>]*>メーカー公式発表の写真を確認<\/a>/.test(main), exactGradeTable: main.includes('年式とグレードを固定した公表値') && main.includes('照合済み制作画像はありません') && (main.match(/<th scope="row">/g) || []).length >= 10, publicRecordFallback: publicSources?.every(source => main.includes(`href="${source}"`)) && (main.match(/<th scope="row">/g) || []).length >= 3, imageFreeCalculator: qualifiesImageFreeCalculator({ url: `/${name}`, html, main, chars: text.length }), answer, text, grams: grams(text) })
 }
 
-for (const page of pages) {
-  let nearest = { url: '', score: 0 }
-  for (const other of pages) {
-    if (page === other) continue
-    const score = similarity(page.grams, other.grams)
-    if (score > nearest.score) nearest = { url: other.url, score: Number(score.toFixed(3)) }
-  }
-  page.nearest = nearest
-}
+findNearestPages(pages).forEach((nearest, index) => { pages[index].nearest = nearest })
 
 const answers = new Map()
 for (const page of pages) {
