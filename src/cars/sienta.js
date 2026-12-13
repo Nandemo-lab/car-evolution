@@ -72,6 +72,8 @@ export default {
   vehicleName: 'SIENTA',
   references: { items: [
     { generations: '全3世代', label: 'Toyota公式 シエンタ歴代ギャラリー', url: 'https://global.toyota/jp/mobility/toyota-brand/gallery/sienta.html' },
+    { generations: '初代 NCP81G/NCP85G', label: 'Toyota認定中古車 2003年発売G・FFの型式', url: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012625/' },
+    { generations: '初代 NCP81G/NCP85G', label: 'Toyota認定中古車 2003年発売X・4WDの型式', url: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/200309/10012629/' },
     { generations: '2代目 170系', label: 'Toyota 2015年シエンタ発売資料', url: 'https://global.toyota/jp/newsroom/toyota/21805713.html' },
     { generations: '2代目 FUNBASE', label: 'Toyota 2018年マイナーチェンジ資料', url: 'https://global.toyota/jp/newsroom/toyota/24507657.html' },
     { generations: '3代目 10系', label: 'Toyota 2022年シエンタ発売資料', url: 'https://global.toyota/jp/newsroom/toyota/37542166.html' },
@@ -115,8 +117,8 @@ export default {
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/sienta/hero-mxpl10-3q.webp',
   generationGuide: {
-    title: '丸目・170系・10系を顔と用途で見分ける',
-    intro: 'シエンタは各世代に3列仕様を持つコンパクトミニバンです。2代目FUNBASEなどの2列仕様は用途が異なるため、型式・定員と画像を合わせて確認します。',
+    title: '丸目の初代は何年式？ NCP81G・170系・10系を見分ける',
+    intro: '丸型2灯の初代標準車は2003年9月発売でNCP81G（FF）／NCP85G（4WD）、2015年からは切れ長ランプの170系、2022年からは丸みのある「シカクマル」10系です。3代目の丸みを初代の丸目2灯と混同せず、写真で世代を絞って車検証の型式を確認します。各世代に3列仕様がありますが、2代目FUNBASEなどの2列仕様は用途が異なるため定員も照合してください。',
     items: [
       { title: '初代・NCP80系', description: '丸型2灯と短いボンネットが決め手。長期販売された初代は、親しみやすい顔とコンパクトな3列パッケージが特徴です。', meta: '2003年〜2015年 · NCP81G / NCP85G' },
       { title: '2代目・170系', description: '切れ長ランプと、バンパーへ流れ落ちる黒いガーニッシュで一目瞭然。後期の2列FUNBASEは、通常の3列車と用途を分けて確認します。', meta: '2015年〜2022年 · NSP170G / NHP170G ほか' },
@@ -135,6 +137,7 @@ export default {
     links: [
       { href: '/sienta-gen2-zenki-kouki.html', label: '170系の前期・後期を比較' },
       { href: '/sienta-gen2-vs-gen3.html', label: '170系と10系を比較' },
+      { href: '/sienta-10-model-codes.html', label: 'MXPC10GとMXPL10Gの型式・動力を確認' },
       { href: '/compare-freed-sienta.html', label: 'フリードとシエンタを比較' },
     ],
   },
@@ -172,8 +175,8 @@ export default {
   // real original saturation). Minor remaining difference from gen3's
   // solid single-tone body; not a full match.
   seo: {
-    title: 'シエンタ歴代の見分け方｜80系・170系・10系と年式 | CarVista',
-    description: 'シエンタ全3世代を画像で比較。丸目の80系、黒いガーニッシュの170系、シカクマルの10系を見分け、2018年改良・FUNBASEの座席数と中古車の確認点を整理。',
+    title: 'シエンタ歴代の型式・年式｜丸目の初代NCP81Gと170系・10系 | CarVista',
+    description: 'シエンタ3世代を画像で比較。丸目の初代は2003年発売のNCP81G/85G、2015年から170系、2022年から10系です。MXPC10GとMXPL10Gの動力差や2018年改良・FUNBASEの定員も確認。',
   },
   defaultIndex: 2,
   generations,
