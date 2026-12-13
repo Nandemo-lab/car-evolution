@@ -28,5 +28,6 @@ test('Vellfire buyer example prices premium and regular separately without using
   for (const amount of [annualTurbo, annualHev, annualTurbo - annualHev, (annualTurbo - annualHev) * 5]) {
     assert.ok(guide.worked.includes(String(amount)))
   }
+  assert.match(guide.worked, /年額を円単位に四捨五入した差88421円を5倍/)
   assert.doesNotMatch(guide.worked, /165049|69004|345020/)
 })
