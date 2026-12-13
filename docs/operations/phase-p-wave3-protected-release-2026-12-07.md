@@ -127,6 +127,10 @@ The diagnostic step cannot prevent rollback. Full 661 URL live checks and the
 protection review remain required; this instrumentation alone is not a release
 approval or proof of a fixed production route.
 
+The live audit also records a diagnostic artifact after **each** failed full
+attempt, even if a later attempt succeeds. This preserves a transient edge
+failure that would otherwise disappear from the final success result.
+
 Before production, the workflow also runs the packaged assets through Wrangler's
 local Worker asset runtime and checks **all 661 HTTP responses**, canonicals,
 three fonts and 364 approved images. This supplements the complete Chromium
