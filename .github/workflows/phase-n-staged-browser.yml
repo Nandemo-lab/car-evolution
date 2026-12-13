@@ -20,7 +20,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
-          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          # GitHub's Ubuntu runner has Chromium's system libraries. --with-deps
+          # refreshes unrelated apt sources and can fail on the Microsoft feed.
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
       - name: Build candidate and run all static quality gates
         run: npm run build:cloudflare
       - name: Package the published 461 URLs as a repair-only regression
