@@ -5,3 +5,4 @@ import './replacement-cost.css'
 import { bindReplacementCost } from './bind-replacement-cost.js'
 
 bindReplacementCost('standalone_trade_in_vs_separate_sale')
+import './negative-equity-routes-page.js'
