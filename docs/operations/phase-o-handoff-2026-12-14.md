@@ -87,3 +87,16 @@
 - 展開された収録ファイルは **`new-indexing-urls.txt`（12,382 bytes）と `release-diff.json`（13,904 bytes）の2件のみ**。両方に当時404となった5記事の正確なパスが全件含まれる。固定ソース `93b7bf20dbf4048979774110070f5df0f81db896` の `scripts/release-diff.mjs` は前者を `indexingQueue`（追加URLの一覧）から、後者を `previousUrlCount,candidateUrlCount,newUrlCount,indexingQueue,removed` の5キーから作る。これで5件が公開選定リストに載った証拠は増えたが、エッジ配信成功を証明しない。
 - 収録2ファイルには**当時の5件のHTTP応答status/headers、`CF-Ray`による配信POP、`CF-Cache-Status`、本文hash、Workerと個別asset manifestの対応、アセットhashは保存されていない**。失敗ジョブログではWranglerのアップロード一覧に2記事だけ明記、3記事は一覧省略。この現存証拠から404のキャッシュ・配信伝播・asset manifest・URL処理のどれが根本原因か断定できない。
 - 修正済み第三弾の**隔離**Wrangler Asset Runtime全661経路HTTPは [run 49131378312](https://github.com/Nandemo-lab/car-evolution/actions/runs/49131378312)／job `151135063411` で成功。一方、修正済み**本番**保護run [49132327293](https://github.com/Nandemo-lab/car-evolution/actions/runs/49132327293) は依然 `waiting`／結論なしで、その本番前後のHTTPステップは未実行。#652の5分後監査と#657の第5弾856件ゲートで修正した選定順序誤判定を、この過去5件404の原因と混同しない。次のOWNER承認判断では固定SHA、現在の461 Worker、全661の隔離検査と切り戻し、失敗時のヘッダー・hash・POP証拠保存を確認する。保護環境は迂回せず、未成功を公開済みと記録しない。
+
+
+## 追記：トヨタ個別票に基づく既存グレード燃料条件とPHEV表示（2026-12-14）
+
+- [#655](https://github.com/Nandemo-lab/car-evolution/pull/655) は既存の2023年6月ヴェルファイア Z PremierガソリンFFのトヨタ[個別票10149476](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE/202306/10149476/) が指定する無鉛プレミアムに表記を訂正。既存ハイブリッドZ Premierの[個別票10149474](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_HYBRID/202306/10149474/) はレギュラー。共通燃料単価フォームでの誤比較を止め、既存の5年費用購入ガイドは年10,000kmと仮定単価プレミアム190円/L・レギュラー170円/L、ガソリン10.3km/L・HEV17.7km/Lで1年の丸め済み差88,421円・5年を丸め済み年間差×5の442,105円と明記。単価は市況や将来価格ではない。生成HTML一致・計算式の回帰を修正し、最終HEAD `fa826088e11ec5ff801b56f3b07f1f755876755e` の4系統CIが成功、dev `48b99500a5a72d78c17c6c1abe1ef137551d5eec` に統合。**既存記事改善1/仕様+0/URL+0**。
+- 調査中の2025年1月ヴェルファイアPHEV Executive Lounge・6人乗りトヨタ個別票 `10155726` は、既存 `src/phase11-toyota-fifth-specs.js` に登録済みで、[#662](https://github.com/Nandemo-lab/car-evolution/pull/662) の全カタログ公式source ID事前検査が実重複を検出。**#662は閉鎖・未統合、新規+0**。[#663](https://github.com/Nandemo-lab/car-evolution/pull/663) は既存行へ同票に記載のWLTC16.7km/LだけをPHEV専用 `phevWltcFuelEconomy` として追補し、汎用 `fuelEconomy` 未定義、HEV燃費差・燃料費推計から除外する対象テストを追加。4系統CI成功後dev `b45e610cc96964928b470cf01ed16eaf7733f8e0` に統合。**仕様+0/URL+0**。
+- [#668](https://github.com/Nandemo-lab/car-evolution/pull/668) は同じ保存済みphase11の2025年1月アルファードPHEV Executive Lounge・6人乗り `6LA-AAHP45W` のトヨタ[個別票10155736](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_PHEV/202501/10155736/)を再照合。既存行にのみWLTC16.7km/LのPHEV専用欄を追加し、HEVと同単価費用比較しない回帰テストを置く。**仕様+0/URL+0**。最終HEAD `377238586dcfba96f706b0eca0858317c34f0925` で4系統CI全成功、他変更は引き継ぎ文書のみで競合なし、dev `92f593f3e00530ce2a3484092a5462f68cd58a0a` へ統合。
+- 現時点の確認済み開発本線の公式比較仕様 **3,155件**（開始3,116から純増39、2002年フォレスター実重複1件を削除）。第3弾保護環境の本番公開はOWNER承認待ちで、現本番461 URL。
+
+## 注意：第3弾旧保護runは承認・rerunしない（2026-12-14）
+
+- 待機中の旧[run 49132327293](https://github.com/Nandemo-lab/car-evolution/actions/runs/49132327293) は当時のworkflow固定SHA `5dc2e382` を実行する。旧workflowの失敗診断は1回最大150秒×4回と最終3分を費やす余地があり、job制限65分超過時に自動rollbackまで到達しない残余リスクがある。保護環境承認や旧runのrerunは**行わない**。
+- 改善した[#665](https://github.com/Nandemo-lab/car-evolution/pull/665) はmain `437e4b517f2adfa23ffacaa9cdee9b4de711f2cb` に統合済み。旧runへは遡及適用されない。安全な新workflowの追加レビューを経て**新規dispatch**を実行し、その新しい保護環境承認ジョブの固定SHAと全661隔離HTTP検証・自動切り戻し条件を照合してOWNERに新runのみ提示する。本追記時点で新dispatch／本番公開成功を確認していない。本番461 URLのまま。
