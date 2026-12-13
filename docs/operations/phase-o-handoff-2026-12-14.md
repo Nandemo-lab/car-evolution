@@ -103,7 +103,7 @@
 
 ## 2026-12-14 午前：旧保護run取消・新承認待ちrunと後続公開条件（最新）
 
-- 今夜の開始時点（最初の追加PR #611前）の開発本線実SHAは `ab723d91fea7eb2ea4639c04a361102283b3a702`（候補1,036 URL／公式比較仕様3,116）、mainは `137aa362b3bf6d0c206fa358abe99fc55c710a9d`。この数値を生成した最終コンテンツ固定SHAは `b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4` で、開発branch tipとは異なる。現main `4370a2f1640977a363096f45f29060f236928f5f` と新保護run自身の凍結SHA `e4138f0ee19963ea64b2f2e8fec404fdb2f0950f` も別物。
+- 今夜の開始時点（公式比較仕様PR #611の統合前）の開発本線実SHAは `ab723d91fea7eb2ea4639c04a361102283b3a702`（候補1,036 URL／公式比較仕様3,116）、mainは `137aa362b3bf6d0c206fa358abe99fc55c710a9d`。この数値を生成した最終コンテンツ固定SHAは `b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4` で、開発branch tipとは異なる。現main `4370a2f1640977a363096f45f29060f236928f5f` と新保護run自身の凍結SHA `e4138f0ee19963ea64b2f2e8fec404fdb2f0950f` も別物。
 
 
 - [一度限りの自動整理run 49162061967](https://github.com/Nandemo-lab/car-evolution/actions/runs/49162061967) は `completed/success`。旧[49132327293](https://github.com/Nandemo-lab/car-evolution/actions/runs/49132327293) は固定旧SHA `5dc2e3826c025975490535def04a67a714f6124b` のまま `completed/cancelled`。新[第3弾run 49162104678](https://github.com/Nandemo-lab/car-evolution/actions/runs/49162104678) は固定main SHA `e4138f0ee19963ea64b2f2e8fec404fdb2f0950f`、`waiting`／結論なし、保護環境 `carvista-production` のOWNER承認待ち。旧ジョブを承認・rerunしない。新ジョブを承認するかはOWNER判断で、保護環境を迂回しない。
