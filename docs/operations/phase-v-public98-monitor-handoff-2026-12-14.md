@@ -7,7 +7,7 @@
 - [PRの最終head実HTTP run 49154127802](https://github.com/Nandemo-lab/car-evolution/actions/runs/49154127802) は本番sitemap観測98、全98 HTML検査、`complete:true`、`passed:true`、エラー0で成功。これはPR eventの実行であり、定時schedule実行の成功ではない。
 - cron `41 18 * * *` UTC、JST翌03:41。統合時点では当日のcron時刻が過ぎていたため初回の予定は2026-12-15 03:41 JST頃。GitHub Actions側の遅延もあり得る。**初回schedule runは未観測**で、定時運用成功を実績に数えない。
 - 広域障害時もsite map後・6件バッチごとにatomic JSONを保存し、未完了は `complete:false`/`passed:false`。7日間のstatus-only artifactを残す。固定98が137等へ変わった場合にはmanifestを明示更新するまでscope異常として失敗する。98→137公開の条件を満たした意味ではない。
-- [#653](https://github.com/Nandemo-lab/car-evolution/pull/653) は初回404を再試行200で消してしまう欠陥への別PR。初回404の時刻・限定ヘッダー・再試行結果を本文なしで残し、復旧しても監視を失敗にする。CIとmain統合が完了するまでは適用済みと扱わない。第3弾661 URLを配信するrelease gateには触れない。
+- [#653](https://github.com/Nandemo-lab/car-evolution/pull/653) は初回404を再試行200で消してしまう欠陥を修正し、main SHA `0b3049284f3b281be54029ac9c13cc5e1d7534ec` に統合。初回404の時刻・限定ヘッダー・再試行statusを本文なしで残し、復旧しても監視を失敗にする。head `e86da835bbf10e7d676740ce82d300571d9e3e0c` の [全98実HTTPと対象テスト](https://github.com/Nandemo-lab/car-evolution/actions/runs/49155268050)・[モバイル視覚CI](https://github.com/Nandemo-lab/car-evolution/actions/runs/49155268045) は両方成功。第3弾661 URLを配信するrelease gateには触れない。定時schedule実行成功は引き続き未観測。
 
 ## 計測データと取得境界
 
