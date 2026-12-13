@@ -1,0 +1,30 @@
+name: Staged edge diagnosis regression
+on:
+  pull_request:
+    paths:
+      - scripts/diagnose-staged-edge.mjs
+      - tests/staged-edge-diagnostics.test.js
+      - .github/workflows/phase-q-wave4-856-deploy.yml
+      - .github/workflows/phase-r-wave5-1000-deploy.yml
+      - .github/workflows/staged-edge-diagnostics-test.yml
+  push:
+    branches:
+      - main
+    paths:
+      - scripts/diagnose-staged-edge.mjs
+      - tests/staged-edge-diagnostics.test.js
+      - .github/workflows/phase-q-wave4-856-deploy.yml
+      - .github/workflows/phase-r-wave5-1000-deploy.yml
+      - .github/workflows/staged-edge-diagnostics-test.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/staged-edge-diagnostics.test.js
