@@ -25,6 +25,22 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   if (reviewed.size !== 7) errors.push(`reviewed TOP image manifest has ${reviewed.size} images, expected 7`)
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
   const builtPaths = (await imagePaths(buildDir)).map(path => relative(buildDir, path))
+  const sourceSet = new Set(sourcePaths)
+  const builtSet = new Set(builtPaths)
+  // The approved image manifest proves that files are intact, but a guide
+  // can still point to a filename that never existed in that manifest.
+  for (const entry of await readdir(join(root, 'src/cars'))) {
+    if (!entry.endsWith('.js')) continue
+    const car = (await import(new URL(`../src/cars/${entry}`, import.meta.url))).default
+    for (const guide of car.guides || []) {
+      if (!guide.image) continue
+      const image = guide.image.replace(/^\//, '')
+      if (!guide.image.startsWith('/images/') || !sourceSet.has(image))
+        errors.push(`vehicle guide image missing from source: ${entry} ${guide.href} ${guide.image}`)
+      else if (!builtSet.has(image))
+        errors.push(`vehicle guide image missing from build: ${entry} ${guide.href} ${guide.image}`)
+    }
+  }
   for (const path of sourcePaths) if (!entries.has(path) && !reviewed.has(path)) errors.push(`unapproved source image: ${path}`)
   // TOP-only assets are independent of the original 357 and have their own
   // manifest. Vite fingerprints hero output names, so verify their bytes too.
