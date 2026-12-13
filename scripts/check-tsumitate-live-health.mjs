@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, rename, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -33,7 +33,7 @@ async function get(fetcher, url) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetcher(url, {
-        redirect: 'manual', signal: AbortSignal.timeout(15000),
+        redirect: 'manual', signal: AbortSignal.timeout(8000),
       })
       last = response
       if (response.status === 200 || attempt === 1) return response
@@ -41,19 +41,26 @@ async function get(fetcher, url) {
       last = error
       if (attempt === 1) throw error
     }
-    await new Promise(done => setTimeout(done, 1500))
+    await new Promise(done => setTimeout(done, 1000))
   }
   if (last instanceof Error) throw last
   return last
 }
-export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date = new Date(), full = false) {
+export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date = new Date(), full = false, onProgress = async () => {}) {
   const errors = []
   const checkedPaths = []
   const expected = manifest.paths
   const origin = manifest.origin
   if (expected.length !== manifest.expectedProductionRoutes || new Set(expected).size !== expected.length)
     throw new Error('invalid pinned route manifest')
+  const selected = selectPaths(expected, date, full)
   let observed = []
+  const snapshot = complete => ({
+    origin, dateUtc: date.toISOString(), expectedRoutes: expected.length,
+    observedSitemapRoutes: observed.length, mode: full || date.getUTCDay() === 0 ? 'full' : 'daily-sample',
+    complete, passed: complete && errors.length === 0 && checkedPaths.length === selected.length,
+    checkedPaths: [...checkedPaths].sort(), errors: [...errors].sort(),
+  })
   try {
     const response = await get(fetcher, origin + '/sitemap.xml')
     if (response.status !== 200) throw new Error('HTTP ' + response.status)
@@ -67,7 +74,7 @@ export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date =
   } catch (error) {
     errors.push('sitemap: ' + String(error.message || error))
   }
-  const selected = selectPaths(expected, date, full)
+  await onProgress(snapshot(false))
   for (let offset = 0; offset < selected.length; offset += 6) {
     await Promise.all(selected.slice(offset, offset + 6).map(async path => {
       checkedPaths.push(path)
@@ -93,18 +100,22 @@ export async function checkSavingsPublicHealth(fetcher = fetch, manifest, date =
         errors.push(path + ': ' + String(error.message || error))
       }
     }))
+    await onProgress(snapshot(false))
   }
-  return {
-    origin, dateUtc: date.toISOString(), expectedRoutes: expected.length,
-    observedSitemapRoutes: observed.length, mode: full || date.getUTCDay() === 0 ? 'full' : 'daily-sample',
-    checkedPaths: checkedPaths.sort(), errors: errors.sort(),
-  }
+  const result = snapshot(true)
+  await onProgress(result)
+  return result
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const manifest = JSON.parse(await readFile(manifestUrl, 'utf8'))
-  const result = await checkSavingsPublicHealth(fetch, manifest, new Date(), process.argv.includes('--full'))
+  const saveReport = async report => {
+    if (!process.env.HEALTH_REPORT_PATH) return
+    const target = process.env.HEALTH_REPORT_PATH
+    await writeFile(target + '.tmp', JSON.stringify(report) + '\n')
+    await rename(target + '.tmp', target)
+  }
+  const result = await checkSavingsPublicHealth(fetch, manifest, new Date(), process.argv.includes('--full'), saveReport)
   console.log(JSON.stringify(result))
-  if (process.env.HEALTH_REPORT_PATH) await writeFile(process.env.HEALTH_REPORT_PATH, JSON.stringify(result) + '\n')
   if (result.errors.length) process.exitCode = 1
 }
