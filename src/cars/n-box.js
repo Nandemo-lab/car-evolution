@@ -85,6 +85,7 @@ export default {
     { generations: '初代 JF1/JF2', label: 'Honda初代N-BOX公式諸元（JF1がFF・JF2が4WD）', url: 'https://www.honda.co.jp/auto-archive/nbox/2012/webcatalog/ecology/' },
     { generations: '初代 JF1/JF2・2015年改良', label: 'Honda 2015年モデル装備表（後席スライドはタイプ別オプション）', url: 'https://www.honda.co.jp/auto-archive/nbox/2015-10/webcatalog/equipment/' },
     { generations: '2代目 JF3/JF4', label: 'Honda 2017年N-BOX発売資料', url: 'https://global.honda/jp/news/2017/4170831-n-box.html' },
+    { generations: '2代目 JF3/JF4・2020年改良', label: 'Honda 2020年N-BOX改良資料（パーキングセンサー追加）', url: 'https://global.honda/jp/news/2020/4201224-n-box.html' },
     { generations: '2代目 JF3/JF4', label: 'Honda 2代目N-BOX公式諸元（JF3がFF・JF4が4WD）', url: 'https://www.honda.co.jp/auto-archive/nbox/2019/common/pdf/nbox_spec_list.pdf#page=1' },
     { generations: '3代目 JF5/JF6', label: 'Honda 2023年N-BOX発売資料', url: 'https://global.honda/jp/news/2023/4231005-n-box.html' },
     { generations: '3代目 JF5/JF6', label: 'Honda 2023年N-BOX公式諸元（JF5がFF・JF6が4WD）', url: 'https://www.honda.co.jp/factbook/auto/nbox/202310/4231005-n-box.pdf#page=37' },
@@ -143,10 +144,10 @@ export default {
   },
   quickGuide: {
     title: 'JF型式で世代を確定し、同じ世代の改良年も調べる',
-    intro: '車検証のJF1/JF2は初代、JF3/JF4は2代目、JF5/JF6は3代目です。奇数はFF、偶数は4WDで、たとえばJF1とJF3は駆動方式が同じでも世代が異なります。2020年改良や標準車とCustomの違いは型式だけでは分からないため、装備表と現車を照合します。',
+    intro: '車検証のJF1/JF2は初代、JF3/JF4は2代目、JF5/JF6は3代目です。各世代の奇数はFF、偶数は4WD。型式が分かっても、改良時期・グレード・安全装備までは確定しません。中古候補は販売書面と現車を照合してください。',
     items: [
       { title: '初代JF1/JF2｜2015年2月', text: '標準車のフロント意匠が変更。スライドリアシートはタイプ別メーカーオプションで、後期型なら必ず装着とは言えません。型式・グレードと装備表を読み、後席を実際に動かしてから荷室と乗降を判断。Customの外装で標準車の前後期を決めません。' },
-      { title: '2代目JF3/JF4｜装備と整備', text: '2020年12月改良は初代からの世代交代と別です。標準車かCustomか、NAかターボか、FFか4WDかを販売資料で固定。両側電動ドアの作動、タイヤ、車検残と保証を見積書で分けて比べます。' },
+      { title: '2代目JF3/JF4｜安全装備と2020年改良', text: '2017年発売時のHonda SENSINGは一部タイプで非装着仕様も選べました。JF3/JF4やグレード名だけで装着を決めず、個体の装備票と作動状態を販売店に確認します。2020年12月改良で追加されたパーキングセンサーも2017年車に遡って付いているとは扱いません。標準車／Custom、NA／ターボ、駆動方式を固定し、電動ドア、タイヤ、車検残と保証を個体別に比べてください。' },
       { title: '3代目JF5/JF6｜2026年改良', text: '2023年発売時と2026年7月改良後の標準車では下部加飾が異なり、掲載画像は発売時代表。後席を動かしてベビーカーと乗降を試し、NA／ターボ、装備、納車整備と下取り手取りを同条件で比較します。' },
     ],
     links: [
@@ -174,8 +175,8 @@ export default {
   // and same-condition generation images remain unchanged.
   homeCardImage: '/images/cars/n-box/home-card.webp',
   seo: {
-    title: 'N-BOX歴代3世代の違い｜JF1・JF3・JF5の外観と駆動型式 | CarVista',
-    description: 'N-BOXは初代JF1/JF2、2代目JF3/JF4、3代目JF5/JF6。各世代の奇数型式はFF、偶数は4WDです。2015・2020・2026年の改良は型式だけで判別せず、装備表と現車で確認します。',
+    title: 'N-BOXの歴代違い｜JF1・JF3・JF5、改良年と中古車の見分け方 | CarVista',
+    description: 'JF1/JF2・JF3/JF4・JF5/JF6の世代と駆動を整理。2017年のHonda SENSING非装着仕様や2020年のパーキングセンサー追加は、型式だけで判断できません。中古候補の装備票と現車を確認します。',
   },
   defaultIndex: 2,
   generations,
