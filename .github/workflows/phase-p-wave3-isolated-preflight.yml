@@ -1,0 +1,71 @@
+name: CarVista wave 3 isolated Worker asset preflight
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-p-wave3-deploy.yml
+      - .github/workflows/phase-p-wave3-isolated-preflight.yml
+      - scripts/diagnose-wave3-edge.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carvista-wave3-isolated-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  worker-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93b7bf20dbf4048979774110070f5df0f81db896
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4bffe3a54c59919d4543da112962942e5e7190b3
+          path: selection
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild frozen source and pass quality gates
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 93b7bf20dbf4048979774110070f5df0f81db896
+          npm ci
+          npm run build:cloudflare
+      - name: Package exactly the same 461 plus 200 URL selection
+        run: |
+          test "$(git -C selection rev-parse HEAD)" = 4bffe3a54c59919d4543da112962942e5e7190b3
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave3-live.xml
+          test "$(grep -c '<loc>' /tmp/carvista-wave3-live.xml)" -eq 461
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const paths = [...readFileSync('/tmp/carvista-wave3-live.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
+          const fixed = JSON.parse(readFileSync('selection/docs/operations/phase-o-wave3-urls.json'))
+          if (JSON.stringify(paths) !== JSON.stringify(fixed.baselinePaths)) throw new Error('Live baseline differs from frozen 461 URL selection')
+          NODE
+          cd candidate
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-live.xml dist/sitemap.xml dist release-staged ../selection/docs/operations/phase-o-wave3-urls.json 93b7bf20dbf4048979774110070f5df0f81db896
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('release-staged/phase-n-release-manifest.json'))
+          if (m.liveUrlCount !== 461 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 661 || m.deferredUrlCount !== 334)
+            throw new Error('Wave 3 package counts differ from frozen scope')
+          NODE
+          rm release-staged/phase-n-release-manifest.json
+      - name: Audit all 661 paths through local Cloudflare Worker asset runtime
+        working-directory: candidate
+        run: |
+          npx --yes wrangler@4.169.0 dev --local --ip 127.0.0.1 --port 4180 --config wrangler.staged.deploy.jsonc > /tmp/carvista-wave3-isolated-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4180/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if test "$ready" -ne 1; then cat /tmp/carvista-wave3-isolated-worker.log; exit 1; fi
+          RELEASE_ORIGIN=http://127.0.0.1:4180 RELEASE_DIST=release-staged VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
