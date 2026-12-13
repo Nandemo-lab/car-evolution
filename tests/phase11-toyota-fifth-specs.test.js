@@ -50,4 +50,8 @@ test('Alphard six-seat PHEV and four-seat Spacious Lounge do not inherit seven-s
   assert.deepEqual([phev.seats, spacious.seats], [6, 4])
   assert.deepEqual([phev.code, spacious.code], ['6LA-AAHP45W', '6AA-AAHH45W'])
   assert.equal(phev.fuelEconomy, undefined)
+  assert.deepEqual(phev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 16.7 })
+  assert.equal(phev.source, 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_PHEV/202501/10155736/')
+  assert.equal(comparableFuelEconomy(phev, spacious), null)
+  assert.match(fuelCostEligibility([phev, spacious]), /対象外/)
 })
