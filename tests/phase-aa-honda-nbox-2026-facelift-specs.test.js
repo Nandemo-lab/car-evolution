@@ -21,8 +21,10 @@ test('2026 Honda release has ten non-slope grades in two official drive columns'
     assert.ok(row.priceAtReleaseYen > 1700000)
     assert.equal(row.source, 'https://www.honda.co.jp/Nbox/common/pdf/nbox_spec_list.pdf#page=1')
     assert.equal(row.releaseSource, 'https://global.honda/jp/news/2026/4260716-n-box.html')
-    assert.equal(row.weight, undefined)
-    assert.equal(row.fuelEconomy, undefined)
+    if (!row.grade.startsWith('2026年7月 N-BOX・')) {
+      assert.equal(row.weight, undefined)
+      assert.equal(row.fuelEconomy, undefined)
+    }
   }
 })
 
@@ -34,5 +36,19 @@ test('2026 special trims and turbo transmission remain distinct', () => {
   assert.equal(turbo.length, 8)
   assert.ok(turbo.every(row => row.powertrain.includes('パドルシフト付')))
   assert.ok(rows.filter(row => !row.grade.includes('ターボ')).every(row => !row.powertrain.includes('パドルシフト付')))
-  assert.ok(rows.every(row => row.sourceCondition.includes('未登録')))
+  assert.ok(rows.filter(row => !row.grade.startsWith('2026年7月 N-BOX・')).every(row => row.sourceCondition.includes('未登録')))
+})
+
+test('2026 standard N-BOX has individually cross-checked FF and 4WD weight/WLTC', () => {
+  const standard = rows.filter(row => row.grade.startsWith('2026年7月 N-BOX・'))
+  assert.deepEqual(standard.map(row => [row.drive, row.code, row.weight, row.fuelEconomy]), [
+    ['FF', '5BA-JF5', 910, { cycle: 'WLTC', kmPerL: 21.6 }],
+    ['4WD', '5BA-JF6', 970, { cycle: 'WLTC', kmPerL: 19.5 }],
+  ])
+  assert.deepEqual(standard.map(row => row.sourceCatalog), [
+    'https://toyota.jp/ucar/catalog/brand-HONDA/car-NBOX/202607/10164249/',
+    'https://toyota.jp/ucar/catalog/brand-HONDA/car-NBOX/202607/10164250/',
+  ])
+  assert.ok(standard.every(row => row.sourceTableColumn.includes('先頭N-BOX標準車列')))
+  assert.ok(standard.every(row => row.sourceCondition.includes('9インチナビ装着時の括弧内燃費と混同しない')))
 })
