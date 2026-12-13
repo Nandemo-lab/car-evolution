@@ -112,9 +112,9 @@ test('a different selection cannot silently run as the protected third wave', ()
 
 test('delayed audit only runs after the exact reviewed production run succeeds', async () => {
   const text = await readFile(new URL('../.github/workflows/phase-p-wave3-delayed-live-audit.yml', import.meta.url), 'utf8')
-  assert.match(text, /workflow_run\.id == 49132327293/)
+  assert.match(text, /workflow_run\.id == 49162104678/)
   assert.match(text, /workflow_run\.conclusion == 'success'/)
-  assert.match(text, /workflow_run\.head_sha == '5dc2e3826c025975490535def04a67a714f6124b'/)
+  assert.match(text, /workflow_run\.head_sha == 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f'/)
   assert.match(text, /workflow_run\.path == '\.github\/workflows\/phase-p-wave3-deploy\.yml'/)
   assert.match(text, /run: sleep 300/)
   assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
