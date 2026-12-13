@@ -47,7 +47,7 @@ test('old diesel, turbo and hybrid configurations keep their fuel cycles and bod
 
 test('old Forester XT comparison URL resolves to the retained grade ID', () => {
   const old = '?left=forester%3A1&leftGrade=subaru-200202-forester-xt-4at-awd&right=rav4%3A0'
-  const selection = parseComparisonQuery(old, [forester, rav4])
+  const selection = parseComparisonQuery(old, [{ ...forester, slug: 'forester' }, { ...rav4, slug: 'rav4' }])
   assert.ok(selection)
   assert.equal(selection[0].specId, 'subaru-200202-forester-xt-awd-4at')
   const canonical = comparisonQuery(...selection)
