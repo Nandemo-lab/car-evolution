@@ -151,17 +151,19 @@ function approvedLink(destination, linkText, key, pagePath) {
 
 export function vehicleDecisionHtml(destinations = affiliateDestinations, { pagePath, publicationEnabled = affiliatePublication.enabled } = {}) {
   if (publicationEnabled !== true) return ''
-  const content = journeys.map(({ key, title, advice, linkText }) => {
-    if (key === 'valuation' && !valuationPages.has(pagePath)) return ''
-    if (key === 'usedCarSearch' && !purchasePages.has(pagePath)) return ''
+  const available = journeys.flatMap(({ key, title, advice, linkText }) => {
+    if (key === 'valuation' && !valuationPages.has(pagePath)) return []
+    if (key === 'usedCarSearch' && !purchasePages.has(pagePath)) return []
     const link = approvedLink(destinations[key], linkText, key, pagePath)
     // On the six selected replacement pages, show the already approved
     // valuation creative without requiring an extra tap on a small screen.
     const worksheet = key === 'valuation' && comparisonWorksheet[pagePath]
       ? `<p><a href="${comparisonWorksheet[pagePath].href}" data-commerce-step="valuation-precheck" data-placement="replacement-decision" data-slot="${pagePath.startsWith('/cars/') ? 'car-before-back-home' : 'comparison-before-more'}">${comparisonWorksheet[pagePath].label}</a></p>` : ''
     const contextualAdvice = key === 'valuation' ? replacementAdvice[pagePath] ?? advice : purchaseAdvice[pagePath] ?? advice
-    return link ? `<details open data-vehicle-intent="${key}"><summary>${title}</summary><p>${contextualAdvice}</p>${worksheet}${link}</details>` : ''
-  }).join('')
-  if (!content) return ''
-  return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">中古車購入・売却の準備</h2><div>${content}</div></aside>`
+    return link ? [{ key, html: `<details open data-vehicle-intent="${key}"><summary>${title}</summary><p>${contextualAdvice}</p>${worksheet}${link}</details>` }] : []
+  })
+  if (!available.length) return ''
+  const heading = available.length === 1 && available[0].key === 'valuation'
+    ? '買い替え時の売却準備' : available.length === 1 ? '中古車を探す準備' : '中古車購入・売却の準備'
+  return `<aside class="comparison-cta comparison-vehicle-decision" aria-labelledby="vehicle-decision-heading"><h2 id="vehicle-decision-heading">${heading}</h2><div>${available.map(({ html }) => html).join('')}</div></aside>`
 }
