@@ -97,7 +97,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   await mkdir(dirname(outputPath), { recursive: true })
   const onProgress = async result => {
     const temporary = outputPath + '.tmp'
-    await writeFile(temporary, JSON.stringify(result, null, 2) + '\\n')
+    await writeFile(temporary, JSON.stringify(result, null, 2) + '\n')
     await rename(temporary, outputPath)
   }
   const result = await captureEdgeEvidence({
