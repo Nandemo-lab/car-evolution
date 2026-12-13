@@ -20,3 +20,12 @@ test('new buyer decisions stay on two sourced exact rows and preserve unknowns',
     assert.match(html, /現車|車検証/)
   }
 })
+
+test('Forester buyer guide opens the retained manufacturer grade and source', () => {
+  const guide = phase12SeatDriveGuides.find(item => item.slug === 'forester-sg5-2002-x20-xt-turbo-used')
+  assert.equal(guide.right, 'subaru-200202-forester-xt-awd-4at')
+  const html = readFileSync(new URL('../forester-sg5-2002-x20-xt-turbo-used.html', import.meta.url), 'utf8')
+  assert.match(html, /rightGrade=subaru-200202-forester-xt-awd-4at/)
+  assert.doesNotMatch(html, /rightGrade=subaru-200202-forester-xt-4at-awd/)
+  assert.match(html, /https:\/\/ucar\.subaru\.jp\/php\/catalog\/grade\.php\?cat_id=4502592/)
+})
