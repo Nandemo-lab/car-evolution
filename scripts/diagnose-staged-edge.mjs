@@ -58,6 +58,17 @@ export async function captureEdgeEvidence({
   const result = { checkedAt: new Date().toISOString(), origin, expectedUrls: expectedCount,
     actualUrls: paths.length, failedPaths: failed, omittedFailedPaths: failed.slice(20),
     verifierErrors: errors, activeWorker, rows, complete: false }
+  if (cloudflareToken && cloudflareAccount) {
+    try {
+      const response = await fetchImpl(
+        'https://api.cloudflare.com/client/v4/accounts/' + cloudflareAccount + '/workers/scripts/carvista-static/deployments?per_page=1',
+        { headers: { Authorization: 'Bearer ' + cloudflareToken }, signal: AbortSignal.timeout(3000) })
+      const body = await response.json()
+      activeWorker.apiStatus = response.status
+      activeWorker.versions = body.result?.deployments?.[0]?.versions?.map(({ version_id, percentage }) =>
+        ({ version_id, percentage })) ?? []
+    } catch (error) { activeWorker.error = error.message }
+  }
   await onProgress(result)
   for (let i = 0; i < selected.length; i += 5) {
     rows.push(...await Promise.all(selected.slice(i, i + 5).map(async path => {
@@ -73,17 +84,6 @@ export async function captureEdgeEvidence({
         matchesPackagedBytes: packaged ? ordinary.responseSha256 === sha256(packaged) : null }
     })))
     await onProgress(result)
-  }
-  if (cloudflareToken && cloudflareAccount) {
-    try {
-      const response = await fetchImpl(
-        'https://api.cloudflare.com/client/v4/accounts/' + cloudflareAccount + '/workers/scripts/carvista-static/deployments?per_page=1',
-        { headers: { Authorization: 'Bearer ' + cloudflareToken }, signal: AbortSignal.timeout(3000) })
-      const body = await response.json()
-      activeWorker.apiStatus = response.status
-      activeWorker.versions = body.result?.deployments?.[0]?.versions?.map(({ version_id, percentage }) =>
-        ({ version_id, percentage })) ?? []
-    } catch (error) { activeWorker.error = error.message }
   }
   result.complete = true
   await onProgress(result)
