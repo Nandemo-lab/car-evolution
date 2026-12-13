@@ -1,5 +1,11 @@
 name: Recover sanitized CarVista third-wave failure evidence
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/phase-x-wave3-evidence-inspect.yml
+      - scripts/inspect-wave3-evidence.mjs
+      - tests/inspect-wave3-evidence.test.js
   push:
     branches: [main]
     paths:
@@ -9,8 +15,20 @@ permissions:
   contents: read
   actions: read
 jobs:
+  unit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/inspect-wave3-evidence.test.js
   inspect:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
