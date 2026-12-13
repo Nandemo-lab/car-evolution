@@ -10,6 +10,7 @@ const u = (id, code, drive, weight, economy) => ({
   powertrain: '2ZR-FXE 1.797L ガソリン＋モーター・電気式無段変速機',
   fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
   source: catalog(id),
+  gradeSource: 'https://toyota.jp/prius/ugrade/',
   sourceCondition: `トヨタ認定中古車2026年7月 U ${code} ${drive} 個別票。UはKINTO専用。Z/Gの2.0LやPHEVとは別の車両仕様。WLTCの試験値は実燃費ではない。`,
 })
 
