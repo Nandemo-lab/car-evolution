@@ -96,6 +96,7 @@ export default {
     { generations: '初代・2代目', label: 'スズキ スペーシア100万台達成・歴代整理', url: 'https://www.suzuki.co.jp/release/a/2021/0406/' },
     { generations: '2代目 MK53S', label: 'スズキ 2017年全面改良資料', url: 'https://www.suzuki.co.jp/release/a/2017/1214/' },
     { generations: '3代目 MK54S/MK94S', label: 'スズキ 2023年全面改良資料', url: 'https://www.suzuki.co.jp/release/a/2023/1109/' },
+    { generations: '3代目 MK54S/MK94S', label: 'スズキ 車種別環境情報・グレード別車両型式', url: 'https://www.suzuki.co.jp/about/csr/environmental_info/pdf/spacia.pdf' },
   ] },
   brand: 'スズキ', // used only for JSON-LD ("スズキ スペーシア MK94S型" etc.)
   maker: 'Suzuki', // English, for grouping cards on the Home page (see src/home.js) -- joins the existing Suzuki group (ソリオ)
@@ -133,8 +134,8 @@ export default {
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/spacia/hero-mk94s-3q.webp',
   generationGuide: {
-    title: 'MK32S・MK53S・MK94Sを見分ける3つの顔',
-    intro: '型式・年式の入口は初代MK32S（2013年）／改良後MK42S（2015年）、2代目MK53S（2017年）、3代目の標準車MK94S（2023年）です。MK54Sは同年のカスタムターボなど別仕様に使われるため、カスタム固有の顔を標準車の世代差に混ぜません。型式別の発売・改良時期は下の一覧ガイドで照合してください。',
+    title: 'スペーシア型式・年式一覧の入口｜MK32S・MK42S・MK53S・MK94S・MK54S',
+    intro: '初代MK32S（2013年）から同じ初代のS-エネチャージ採用後MK42S（2015年）へ、2代目MK53S（2017年）、3代目MK94S／MK54S（2023年）へ移ります。2023年のスズキ公式表では標準HYBRID G／Xとカスタムの自然吸気車はMK94S、カスタムXSターボはMK54S。MK54SとMK94Sは別世代という意味ではありません。初度登録年だけでなく、車検証の型式・正式グレードとスズキの年次別資料を照合してください。',
     items: [
       { title: '初代・MK32S/MK42S', description: '丸みのあるランプと縦基調の細いグリルが目印。2015年5月の一部改良後は、S-エネチャージ搭載のMK42Sへ移行しました。', meta: '2013年〜2017年 · MK32S / MK42S' },
       { title: '2代目・MK53S', description: 'Sマークを囲む太いクロームと、より四角く水平なボディへ変化。標準車の穏やかな顔とカスタムの迫力ある顔は分けて判別します。', meta: '2017年〜2023年 · MK53S' },
@@ -173,8 +174,8 @@ export default {
   // worse than the original mismatch). Removed so Home's mini-card falls
   // back to heroImage like SOLIO's own card does.
   seo: {
-    title: 'スペーシア歴代の型式・年式｜MK32S・MK42S・MK53S・MK94S | CarVista',
-    description: 'スペーシアMK53S・MK94Sの違いと標準・カスタムを整理。2023年型のHYBRID G／Xで異なる後席フラップと電動パーキングの条件を確認できます。',
+    title: 'スペーシアの型式・年式一覧｜MK32S・MK42S・MK53S・MK94S・MK54S | CarVista',
+    description: 'スペーシアの歴代型式と年式を一覧で確認。初代MK32S／MK42S、2代目MK53S、3代目MK94SとカスタムターボMK54Sの違いをスズキ公式資料で整理します。',
   },
   defaultIndex: 2,
   generations,
