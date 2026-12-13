@@ -70,7 +70,7 @@ export default {
   heroImage: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png',
   homeCardImage: null,
   generationGuide: {
-  "title": "ヴェゼルは国内2世代。改良年と型式を分けて確認",
+  "title": "ヴェゼルのRU系・RV系とは？ 世代と駆動型式を分けて確認",
   "intro": "国内のヴェゼルは初代RU系（2013年12月発売）と2代目RV系（2021年4月発売）の2世代です。RU1／RU2は初代ガソリン、RU3／RU4は初代ハイブリッド。RV3／RV4は2代目ガソリン、RV5／RV6は2代目e:HEV。2024年・2026年の改良もRV系で、型式だけでは改良年を特定できません。画像は2013年HYBRID Z・FFと2026年e:HEV Z・FFの代表で、全グレードの装備を示しません。海外HR-Vの区分は含めません。",
   "items": [
     {
@@ -112,8 +112,8 @@ export default {
   "layout": "chronology"
 },
   quickGuide: {
-    title: 'RU／RVと改良年を分けて中古車を確認',
-    intro: 'ここはRU1〜RU4／RV3〜RV6の型式と2013〜2026年の改良年表を確認する入口です。発売時のHYBRID Z・FFとe:HEV Z・FFの寸法や購入個体の比較は、専用のRU／RV比較へ進んでください。改良年は型式だけで確定しません。',
+    title: 'RV5とRV6の違いはFF・4WD。RU／RVと改良年を分ける',
+    intro: 'RV5は2代目e:HEVのFF、RV6は同じ世代・動力の4WDです。RV3とRV4は2代目ガソリンのFFと4WD。RUは初代、RVは2代目という世代差と、同じ世代内の駆動方式を混同しないでください。このページではRU1〜RU4／RV3〜RV6と2013〜2026年の改良年表を確認できます。発売時のHYBRID Z・FFとe:HEV Z・FFの寸法や購入個体の比較は、専用のRU／RV比較へ。改良年は型式だけで確定しません。',
     items: [
       { title: 'RU1〜RU4／RV3〜RV6', text: 'RU1＝初代ガソリンFF、RU2＝同4WD、RU3＝初代i-DCDハイブリッドFF、RU4＝同4WD。RV3＝2代目ガソリンFF、RV4＝同4WD、RV5＝2代目e:HEV FF、RV6＝同4WD。まず車検証の型式を見て、販売票の動力・駆動と一致させます。' },
       { title: '2024年と2026年の仕様', text: '2024年改良でPLaYはe:HEV Zのパッケージとなり、2026年改良ではZ系のホイールアーチとバンパーガーニッシュがボディ同色になりました。発売時PLaY、2024年Z、2026年Zを写真だけで同一視しません。' },
@@ -129,8 +129,8 @@ export default {
     { href: '/vezel-2024-vs-2026.html', label: '2024年仕様・2026年改良の違い', description: 'e:HEV Z・FFを固定し、外装色と装備差を公式資料で確認する。', image: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png' },
   ],
   seo: {
-    title: 'ヴェゼル歴代・型式と年式｜RU1〜RU4・RV3〜RV6の調べ方 | CarVista',
-    description: 'ヴェゼル歴代の型式と改良年表。RU1・RU2はガソリン、RU3・RU4はi-DCD、RV3・RV4はガソリン、RV5・RV6はe:HEV。型式だけで特定できない2024年・2026年改良を資料と車台番号で確認。発売時Z・FF同士の寸法比較は専用記事へ。',
+    title: 'ヴェゼルRU系・RV系の違い｜RV5・RV6の駆動と型式・年式 | CarVista',
+    description: 'ヴェゼルのRUは初代、RVは2代目。RV5はe:HEVのFF、RV6は4WD。ガソリンのRV3・RV4とも分け、2013〜2026年の改良年と型式を公式資料で確認します。',
   },
   defaultIndex: 1,
   generations,
