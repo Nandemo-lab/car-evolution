@@ -63,7 +63,7 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
     const checked = rows.filter(Boolean)
     const failures = checked.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
     return { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
-      checkedPathsSha256: hash(paths.join('\\n')), checkedUrls: checked.length,
+      checkedPathsSha256: hash(paths.join('\n')), checkedUrls: checked.length,
       sitemap: sitemapEvidence, historical: checked.filter(row => historicalFailures.has(row.path)),
       failures, complete, passed: complete && sitemapMatches && failures.length === 0 }
   }
