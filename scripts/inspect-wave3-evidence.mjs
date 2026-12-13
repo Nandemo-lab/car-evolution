@@ -11,8 +11,12 @@ const historical = [
 ]
 const historicSet = new Set(historical)
 const headerAllowlist = new Set(['cf-ray', 'cf-cache-status', 'age', 'content-type'])
-const safeName = value => /^[a-zA-Z0-9_./-]{1,180}$/.test(value) && !/secret|token|password|credential|private/i.test(value)
-const safeKey = value => /^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/.test(value) && !/secret|token|password|auth|cookie|private|api.?key|bearer/i.test(value)
+const knownFiles = new Set(['release-diff.json', 'new-indexing-urls.txt'])
+const knownKeys = new Set([
+  'previousUrlCount', 'candidateUrlCount', 'newUrlCount', 'indexingQueue',
+  'removed', 'path', 'url', 'pathname', 'status', 'httpStatus', 'http_status',
+  'headers', 'response', 'responseSha256', 'assetManifestSha256', 'failures',
+])
 const hexDigest = value => typeof value === 'string' && /^[a-fA-F0-9]{64}$/.test(value)
 
 function historicalPath(value) {
@@ -57,12 +61,13 @@ export async function inspectEvidence(directory, downloadOutcome = 'success') {
     await filesUnder(root).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)) : []
   for (const { full, name } of foundFiles) {
     const size = (await stat(full)).size
-    if (!safeName(name) || size > 1024 * 1024) {
-      files.push({ name: '[unsafe-or-large-file]', bytes: size })
+    const label = knownFiles.has(name) ? name : '[redacted-name]'
+    if (size > 1024 * 1024) {
+      files.push({ name: label, bytes: size, tooLarge: true })
       continue
     }
     const bytes = await readFile(full)
-    const entry = { name, bytes: bytes.length,
+    const entry = { name: label, bytes: bytes.length,
       historicalMentions: historical.filter(path => bytes.includes(Buffer.from(path))) }
     files.push(entry)
     if (!name.endsWith('.json')) continue
@@ -77,9 +82,9 @@ export async function inspectEvidence(directory, downloadOutcome = 'success') {
       const ownPath = [node.path, node.url, node.pathname, node.request?.url]
         .map(historicalPath).find(Boolean) || contextPath
       for (const [key, value] of Object.entries(node)) {
-        if (safeKey(key)) keySet.add(key)
+        if (knownKeys.has(key)) keySet.add(key)
         if (key === 'assetManifestSha256' && hexDigest(value)) {
-          manifestHashes.push({ file: name, field: 'assetManifestSha256', sha256: value.toLowerCase() })
+          manifestHashes.push({ file: label, field: 'assetManifestSha256', sha256: value.toLowerCase() })
         }
         if (value && typeof value === 'object') visit(value, historicalPath(key) || ownPath, depth + 1)
       }
@@ -92,15 +97,22 @@ export async function inspectEvidence(directory, downloadOutcome = 'success') {
       if ((Number.isInteger(status) && status >= 100 && status <= 599) ||
           Object.keys(headers).length || Object.keys(hashes).length) {
         foundHttp.push({ path: ownPath, ...(Number.isInteger(status) ? { status } : {}),
-          headers, hashes, file: name })
+          headers, hashes, file: label })
       }
     }
     visit(data)
   }
+  const seenHttp = new Set()
+  const uniqueHttp = foundHttp.filter(row => {
+    const key = JSON.stringify(row)
+    if (seenHttp.has(key)) return false
+    seenHttp.add(key)
+    return true
+  })
   return { sourceRunId: 47932054059, artifactId: 16111471433,
     available: downloadOutcome === 'success' && foundFiles.length > 0,
-    files, jsonKeys: [...keySet].sort().slice(0, 180),
-    historicalHttp: foundHttp.slice(0, 50), manifestHashes: manifestHashes.slice(0, 50),
+    files, jsonKeys: [...keySet].sort(),
+    historicalHttp: uniqueHttp.slice(0, 50), manifestHashes: manifestHashes.slice(0, 50),
     limitations: 'Only allowlisted fields shown; absence in this summary is not proof the original response lacked them.' }
 }
 
