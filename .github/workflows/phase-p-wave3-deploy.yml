@@ -146,7 +146,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
-          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          # Avoid a third-party apt feed that has returned 403 in CI. The
+          # browser launch below verifies that runtime libraries are present.
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
           cp selection/scripts/staged-release-browser-gate.mjs candidate/scripts/
           python3 -m http.server 4179 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-wave3-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4179/ >/dev/null && break; sleep 1; done
@@ -154,6 +156,20 @@ jobs:
           mkdir -p /tmp/carvista-wave3-affiliate
           ln -s "$GITHUB_WORKSPACE/candidate/release-staged" /tmp/carvista-wave3-affiliate/dist
           (cd /tmp/carvista-wave3-affiliate && node "$GITHUB_WORKSPACE/candidate/scripts/affiliate-dom-gate.mjs" http://127.0.0.1:4179)
+      - name: Verify all 661 URLs through the staged Worker asset runtime before deployment
+        working-directory: candidate
+        run: |
+          npx --yes wrangler@4.169.0 dev --local --ip 127.0.0.1 --port 4180 --config wrangler.staged.deploy.jsonc > /tmp/carvista-wave3-worker-preview.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4180/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if test "$ready" -ne 1; then cat /tmp/carvista-wave3-worker-preview.log; exit 1; fi
+          RELEASE_ORIGIN=http://127.0.0.1:4180 RELEASE_DIST=release-staged VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs
       - name: Capture and require the active 461 URL Worker
         id: baseline
         env:
@@ -214,6 +230,10 @@ jobs:
           NODE
       - name: Verify 661 live HTTP, sitemap, canonical, images and fonts
         working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
         run: |
           # Cloudflare deployment changes can briefly differ between locations.
           # Every attempt checks all 661 URLs and 364 approved images. A persistent
@@ -222,6 +242,11 @@ jobs:
             if VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs; then
               echo "Complete live audit passed on attempt $attempt"
               exit 0
+            fi
+            # Preserve the first transient failure as well as persistent ones.
+            node ../review/scripts/diagnose-wave3-edge.mjs release-staged ../release-evidence || true
+            if test -f ../release-evidence/wave3-edge-diagnostics.json; then
+              mv ../release-evidence/wave3-edge-diagnostics.json "../release-evidence/wave3-edge-attempt-$attempt.json"
             fi
             if test "$attempt" -eq 4; then exit 1; fi
             sleep "$((attempt * 10))"
@@ -250,6 +275,15 @@ jobs:
           }
           if (failures.length) throw new Error(`Deferred URL status: ${failures.slice(0, 20).join(', ')}`)
           NODE
+      - name: Capture edge diagnostics before rollback when verification fails
+        if: ${{ failure() && steps.deploy.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_NEW_WORKER: ${{ steps.deploy.outputs.version }}
+        run: node review/scripts/diagnose-wave3-edge.mjs candidate/release-staged release-evidence
       - name: Restore captured 461 URL Worker after deployment failure
         id: rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}

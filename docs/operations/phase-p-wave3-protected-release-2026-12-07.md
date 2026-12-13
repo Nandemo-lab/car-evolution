@@ -108,3 +108,31 @@ deployment API to show that version at 100%, then repeats the **entire**
 Any persistent failure still restores and verifies the captured 461 Worker.
 No retry of the failed release is authorized merely by this code change;
 the revised workflow requires CI and a new protected job review.
+
+## Pending run removed and root-cause evidence still needed
+
+The older approval-waiting [run 48672092651](https://github.com/Nandemo-lab/car-evolution/actions/runs/48672092651)
+was **cancelled** on 2026-12-14 JST before OWNER review. Do not rerun or approve
+it; its frozen source is identical to the failed publication source. The
+packaged five files and their sitemap entries exist, and the failed run's
+Wrangler upload reported success. This narrows the failure to live delivery,
+but old/new edge asset manifests remain a hypothesis until response headers,
+body hashes and the active Worker version are captured together.
+
+The next guarded workflow writes `wave3-edge-diagnostics.json` to its evidence
+artifact if a complete live audit fails. It records the five affected paths,
+sitemap and controls, Cloudflare response headers and body hashes, packaged
+hashes, and active Worker version **before** restoring the captured 461 Worker.
+The diagnostic step cannot prevent rollback. Full 661 URL live checks and the
+protection review remain required; this instrumentation alone is not a release
+approval or proof of a fixed production route.
+
+The live audit also records a diagnostic artifact after **each** failed full
+attempt, even if a later attempt succeeds. This preserves a transient edge
+failure that would otherwise disappear from the final success result.
+
+Before production, the workflow also runs the packaged assets through Wrangler's
+local Worker asset runtime and checks **all 661 HTTP responses**, canonicals,
+three fonts and 364 approved images. This supplements the complete Chromium
+check against the file server. A local runtime pass cannot prove global edge
+propagation; the complete live audit and rollback still provide that gate.
