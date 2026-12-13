@@ -67,11 +67,11 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
 
 test('reviewed deploy workflow caps diagnostics and rolls back after the first HTTP 404', async () => {
   const workflow = await readFile(new URL('../.github/workflows/phase-p-wave3-deploy.yml', import.meta.url), 'utf8')
-  assert.match(workflow, /timeout 300s npx --yes wrangler@4\\.169\\.0 deploy/)
+  assert.match(workflow, /timeout 300s npx --yes wrangler@4\.169\.0 deploy/)
   assert.match(workflow, /timeout 180s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged/)
   assert.match(workflow, /timeout 20s node \.\.\/review\/scripts\/diagnose-wave3-edge\.mjs/)
   assert.match(workflow, /grep -Fq 'HTTP 404' "\$audit_log"/)
-  assert.match(workflow, /timeout 120s npx --yes wrangler@4\\.169\\.0 rollback/)
+  assert.match(workflow, /timeout 120s npx --yes wrangler@4\.169\.0 rollback/)
   assert.match(workflow, /Restore captured 461 URL Worker after deployment failure/)
   assert.match(workflow, /environment: carvista-production/)
 })
