@@ -42,6 +42,7 @@ test('delayed audit covers all 661 paths and contrasts an ordinary edge 404 with
   assert.equal(checkpoints[0].passed, false)
   assert.ok(checkpoints.some(snapshot => snapshot.checkedUrls >= 16 && !snapshot.complete))
   assert.ok(checkpoints.some(snapshot => snapshot.failures.some(row => row.path === failed)))
+  assert.ok(checkpoints.some(snapshot => snapshot.failures.some(row => row.path === failed && !row.noCache)))
   assert.equal(checkpoints.at(-1).complete, true)
   assert.equal(checkpoints.at(-1).checkedUrls, 661)
   assert.equal(result.sitemap.matchesFrozenPrefix, true)
