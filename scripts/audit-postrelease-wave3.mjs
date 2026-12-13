@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -43,7 +43,7 @@ async function probe(path, origin, fetchImpl, noCache = false) {
   } catch (error) { return { error: error.message } }
 }
 
-export async function auditWave3({ manifest, origin = 'https://carvista.jp', fetchImpl = fetch, concurrency = 8 }) {
+export async function auditWave3({ manifest, origin = 'https://carvista.jp', fetchImpl = fetch, concurrency = 8, onProgress = async () => {} }) {
   const paths = fixedPaths(manifest)
   const { bodyText, ...sitemap } = await probe('/sitemap.xml', origin, fetchImpl)
   let livePaths = []
@@ -57,7 +57,21 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
   const sitemapMatches = sitemap.status === 200 && livePaths.length >= paths.length &&
     new Set(livePaths).size === livePaths.length && paths.every((path, index) => livePaths[index] === path)
   const rows = new Array(paths.length)
+  const sitemapEvidence = { ...sitemap, actualUrls: livePaths.length, matchesFrozenPrefix: sitemapMatches,
+    exactThirdWave: livePaths.length === paths.length }
+  const snapshot = complete => {
+    const checked = rows.filter(Boolean)
+    const failures = checked.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
+    return { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
+      checkedPathsSha256: hash(paths.join('\\n')), checkedUrls: checked.length,
+      sitemap: sitemapEvidence, historical: checked.filter(row => historicalFailures.has(row.path)),
+      failures, complete, passed: complete && sitemapMatches && failures.length === 0 }
+  }
+  // Preserve evidence even if the action is cancelled or times out midway.
+  await onProgress(snapshot(false))
   let next = 0
+  let completed = 0
+  let writeChain = Promise.resolve()
   await Promise.all(Array.from({ length: concurrency }, async () => {
     for (;;) {
       const index = next++
@@ -66,24 +80,31 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
       const ordinary = await probe(path, origin, fetchImpl)
       const failure = ordinary.status !== 200 || ordinary.canonical !== true
       rows[index] = { path, ordinary, ...(failure ? { noCache: await probe(path, origin, fetchImpl, true) } : {}) }
+      completed++
+      if (completed % 16 === 0) {
+        const partial = snapshot(false)
+        writeChain = writeChain.then(() => onProgress(partial))
+        await writeChain
+      }
     }
   }))
-  const failures = rows.filter(row => row.ordinary.status !== 200 || !row.ordinary.canonical)
-  return { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
-    checkedPathsSha256: hash(paths.join('\n')), checkedUrls: rows.length,
-    sitemap: { ...sitemap, actualUrls: livePaths.length, matchesFrozenPrefix: sitemapMatches,
-      exactThirdWave: livePaths.length === paths.length },
-    historical: rows.filter(row => historicalFailures.has(row.path)),
-    failures, passed: sitemapMatches && failures.length === 0 }
+  await writeChain
+  const result = snapshot(true)
+  await onProgress(result)
+  return result
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [selectionFile, evidenceFile] = process.argv.slice(2)
   if (!selectionFile || !evidenceFile) throw new Error('usage: audit-postrelease-wave3.mjs SELECTION_JSON EVIDENCE_JSON')
   const manifest = JSON.parse(await readFile(selectionFile, 'utf8'))
-  const result = await auditWave3({ manifest })
   await mkdir(dirname(evidenceFile), { recursive: true })
-  await writeFile(evidenceFile, JSON.stringify(result, null, 2) + '\n')
+  const onProgress = async snapshot => {
+    const temporary = evidenceFile + '.tmp'
+    await writeFile(temporary, JSON.stringify(snapshot, null, 2) + '\n')
+    await rename(temporary, evidenceFile)
+  }
+  const result = await auditWave3({ manifest, onProgress })
   console.log(JSON.stringify({ checkedUrls: result.checkedUrls, sitemapMatches: result.sitemap.matchesFrozenPrefix,
     historical: result.historical.map(row => [row.path, row.ordinary.status]),
     failures: result.failures.map(row => [row.path, row.ordinary.status, row.noCache?.status]) }))
