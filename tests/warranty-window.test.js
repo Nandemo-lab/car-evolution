@@ -41,9 +41,38 @@ test('a scheduled long journey advances mileage expiry only if it occurs before 
   assert.throws(() => warrantyWindow({ ...quote, oneTimeKm: 1000, oneTimeMonth: 73 }), /保有予定期間内/)
 })
 
+test('a planned commute change is measured from the warranty start without counting earlier months twice', () => {
+  const quote = { startKm: 35000, annualKm: 12000, durationMonths: 60, limitKm: 60000, ownershipMonths: 72 }
+  const faster = warrantyWindow({ ...quote, annualKmAfter: 24000, annualKmChangeMonth: 12 })
+  assert.equal(faster.unchangedExpiresMonths, 25)
+  assert.equal(faster.expiresMonths, 18.5)
+  assert.equal(faster.paceDifferenceMonths, -6.5)
+  assert.equal(faster.uncoveredMonths, 53.5)
+  const slower = warrantyWindow({ ...quote, annualKmAfter: 6000, annualKmChangeMonth: 12 })
+  assert.equal(slower.expiresMonths, 38)
+  assert.equal(warrantyWindow({ ...quote, annualKmAfter: 24000, annualKmChangeMonth: 0 }).expiresMonths, 12.5)
+  assert.equal(warrantyWindow({ ...quote, annualKmAfter: 24000, annualKmChangeMonth: 30 }).expiresMonths, 25)
+})
+
+test('one-time travel and the later commute change both affect mileage in chronological order', () => {
+  const quote = { startKm: 35000, annualKm: 12000, durationMonths: 60, limitKm: 60000, ownershipMonths: 72,
+    annualKmAfter: 24000, annualKmChangeMonth: 12 }
+  const earlyJourney = warrantyWindow({ ...quote, oneTimeKm: 5000, oneTimeMonth: 10 })
+  assert.equal(earlyJourney.expiresMonths, 16)
+  assert.equal(earlyJourney.ordinaryExpiresMonths, 18.5)
+  assert.equal(earlyJourney.tripAdvancesByMonths, 2.5)
+  assert.equal(warrantyWindow({ ...quote, oneTimeKm: 10000, oneTimeMonth: 14 }).expiresMonths, 14)
+  assert.equal(warrantyWindow({ ...quote, oneTimeKm: 10000, oneTimeMonth: 20 }).expiresMonths, 18.5)
+  assert.throws(() => warrantyWindow({ ...quote, annualKmChangeMonth: undefined }), /両方/)
+  assert.throws(() => warrantyWindow({ ...quote, annualKmAfter: undefined }), /両方/)
+  assert.throws(() => warrantyWindow({ ...quote, annualKmChangeMonth: 73 }), /保有予定期間内/)
+})
+
 test('static warranty explanation remains present without executing the calculator', async () => {
   const html = await readFile(new URL('../used-car-warranty-end-before-ownership-term.html', import.meta.url), 'utf8')
   assert.match(html, /id="warranty-window-form"/)
+  assert.match(html, /name="annualKmAfter"/)
+  assert.match(html, /name="annualKmChangeMonth"/)
   assert.match(html, /保証外の期間/)
   assert.match(html, /https:\/\/www\.aftc\.or\.jp\/contents\/am\/kiyaku\/chuuko\/hitsuyou\.html/)
   assert.match(html, /src="\/src\/warranty-window-page\.js"/)
