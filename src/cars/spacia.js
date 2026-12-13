@@ -153,6 +153,7 @@ export default {
     ],
     links: [
       { href: '/spacia-model-code-years.html', label: '型式と発売時期を一覧で確認' },
+      { href: '/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html', label: 'MK54SとMK94Sの購入条件を比べる' },
       { href: '/spacia-mk53s-used-check.html', label: 'MK53S中古車の装備確認へ' },
       { href: '/spacia-mk53s-vs-mk94s.html', label: '2代目と3代目を画像で比較' },
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアの選び方を比較' },
