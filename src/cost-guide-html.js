@@ -1,4 +1,4 @@
-import { annualFuelComparison } from './vehicle-running-cost.js'
+import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { costGuideCashWindows } from './data/cost-guide-cash-windows.js'
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -7,6 +7,8 @@ const yen = value => value.toLocaleString('ja-JP')
 export function renderVehicleCostGuide(guide, car, left, right) {
   if (!left || !right || left.id === right.id || !left.source || !right.source ||
       !left.grade || !right.grade || !left.code || !right.code) throw new Error(`${guide.slug}: published grades required`)
+  const fuelIssue = fuelCostEligibility([left, right])
+  if (fuelIssue) throw new Error(`${guide.slug}: ${fuelIssue}`)
   const estimate = annualFuelComparison({ distanceKm: guide.distanceKm, yenPerLitre: 170,
     leftEconomy: left.fuelEconomy, rightEconomy: right.fuelEconomy })
   const values = new URLSearchParams({ left: `${guide.car}:${guide.generation}`, leftGrade: left.id,
