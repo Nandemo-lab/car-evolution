@@ -16,6 +16,7 @@ import { phaseSToyotaFamilyBuyers } from './phase-s-toyota-family-buyers.js'
 import { phaseTNboxCx5Buyers } from './phase-t-nbox-cx5-buyers.js'
 import { phaseTNextBuyers } from './phase-t-next-buyers.js'
 import { phaseTSecondBuyers } from './phase-t-second-buyers.js'
+import { phaseUCrossBrandBuyers } from './phase-u-cross-brand-buyers.js'
 import { phase58Rav4StyleGuide } from './phase58-rav4-style-guide.js'
 import { phase59HarrierEngineGuide } from './phase59-harrier-engine-guide.js'
 import { phase60NoahSiSeatsGuide } from './phase60-noah-si-seats-guide.js'
@@ -127,6 +128,7 @@ export const gradeDecisionGuides = [
   ...phaseTNboxCx5Buyers,
   ...phaseTNextBuyers,
   ...phaseTSecondBuyers,
+  ...phaseUCrossBrandBuyers,
   phase58Rav4StyleGuide,
   phase59HarrierEngineGuide,
   phase60NoahSiSeatsGuide,
