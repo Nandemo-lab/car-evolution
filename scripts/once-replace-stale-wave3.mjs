@@ -103,15 +103,18 @@ async function run() {
     if (matching.length === 1) {
       discovered = matching[0].html_url
       discoveredStatus = matching[0].status
-      break
+      if (discoveredStatus === 'waiting') break
+      if (discoveredStatus === 'completed' || discoveredStatus === 'in_progress')
+        throw new Error('New protected run is ' + discoveredStatus + ', not waiting for OWNER approval')
     }
     if (matching.length > 1) throw new Error('Multiple new runs found; dispatch was sent only once')
     await pause(3000)
   }
+  check(discoveredStatus === 'waiting', 'New run approval-waiting state was not confirmed before deadline')
 }
 try {
   await run()
-  summarize('## CarVista wave 3 replacement, read-only preparation')
+  summarize('## CarVista wave 3 protected queue replacement; no production approval or deploy')
   summarize('- Old protected job cancelled: https://github.com/' + repo + '/actions/runs/' + oldId)
   summarize('- Replacement workflow SHA: ' + process.env.GITHUB_SHA)
   summarize('- Protected dispatch accepted; verified approval-waiting status: ' + (discoveredStatus === 'waiting'))
@@ -125,6 +128,8 @@ try {
   summarize('## CarVista wave 3 replacement stopped safely')
   summarize('- Old run cancellation confirmed: ' + oldCancelled)
   summarize('- Replacement dispatch accepted: ' + dispatchAccepted)
+  summarize('- New run URL: ' + (discovered || 'not yet available'))
+  summarize('- New run last observed status: ' + (discoveredStatus || 'unconfirmed'))
   summarize('- Status: ' + error.message)
   summarize('- Inspect protected runs: https://github.com/' + repo + '/actions/workflows/phase-p-wave3-deploy.yml')
   process.exitCode = 1
