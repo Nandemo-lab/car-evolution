@@ -62,6 +62,8 @@ jobs:
       - name: Check all hydrated routes and deferred links
         run: |
           cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          cp gate/scripts/phase-r-wave6-visual.mjs candidate/scripts/
           python3 -m http.server 4181 --bind 127.0.0.1 --directory /tmp/carvista-1000-stage > /tmp/carvista-1000-browser-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4181/ >/dev/null && break; sleep 1; done
           node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1000-stage http://127.0.0.1:4181
+          node candidate/scripts/phase-r-wave6-visual.mjs /tmp/carvista-1000-stage http://127.0.0.1:4181
