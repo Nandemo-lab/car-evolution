@@ -71,7 +71,13 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
   await onProgress(snapshot(false))
   let next = 0
   let completed = 0
+  let immediateFailures = 0
   let writeChain = Promise.resolve()
+  const checkpoint = async () => {
+    const partial = snapshot(false)
+    writeChain = writeChain.then(() => onProgress(partial))
+    await writeChain
+  }
   await Promise.all(Array.from({ length: concurrency }, async () => {
     for (;;) {
       const index = next++
@@ -79,13 +85,15 @@ export async function auditWave3({ manifest, origin = 'https://carvista.jp', fet
       const path = paths[index]
       const ordinary = await probe(path, origin, fetchImpl)
       const failure = ordinary.status !== 200 || ordinary.canonical !== true
-      rows[index] = { path, ordinary, ...(failure ? { noCache: await probe(path, origin, fetchImpl, true) } : {}) }
-      completed++
-      if (completed % 16 === 0) {
-        const partial = snapshot(false)
-        writeChain = writeChain.then(() => onProgress(partial))
-        await writeChain
+      const row = { path, ordinary }
+      rows[index] = row
+      if (failure) {
+        // Preserve the first failed edge responses before a no-cache retry can stall.
+        if (immediateFailures++ < 5) await checkpoint()
+        rows[index] = { ...row, noCache: await probe(path, origin, fetchImpl, true) }
       }
+      completed++
+      if (completed % 16 === 0) await checkpoint()
     }
   }))
   await writeChain
