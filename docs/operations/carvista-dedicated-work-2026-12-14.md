@@ -31,13 +31,16 @@
 | 2026年N-BOX標準車2既存行の重量・WLTC | [#694](https://github.com/Nandemo-lab/car-evolution/pull/694) | Honda表照合、CI 4/4成功、開発本線へ統合。件数純増0 |
 | JF3対JF5の中古安全装備の設定条件 | [#696](https://github.com/Nandemo-lab/car-evolution/pull/696) | Honda公式資料、CI 4/4成功、開発本線へ統合 |
 | 第5弾成功後の1,000 URL同数更新packager | [#695](https://github.com/Nandemo-lab/car-evolution/pull/695) | CI 4/4成功、開発本線へ統合。配信workflow未実装 |
-| 同一PRの旧候補CI取消（保護配信は除外） | [#693](https://github.com/Nandemo-lab/car-evolution/pull/693) | CI 4/4成功、開発本線へ統合。実効の計測は次回PR更新後 |
+| 同一PRの旧候補CI取消（保護配信は除外） | [#693](https://github.com/Nandemo-lab/car-evolution/pull/693) | CI 4/4成功、開発本線へ統合。#516の次head時に旧Mobile/TOPのcancelを実測、保護公開はwaiting維持 |
+| 既存売却導線2ページのイベント計測補完 | [#697](https://github.com/Nandemo-lab/car-evolution/pull/697) | CI 4/4成功、A8 6枠の隔離ブラウザ試験、開発本線へ統合。GA4実受信は未取得 |
+| JF1対JF3の中古判断と安全装備条件 | [#699](https://github.com/Nandemo-lab/car-evolution/pull/699) | Honda 2017資料、CI 4/4成功、開発本線へ統合 |
+| 第3弾失敗時の全失敗URLの診断証拠 | [#698](https://github.com/Nandemo-lab/car-evolution/pull/698) | Mobile・隔離Worker CI成功、main `efcbec6bd3d5f7bcb5153946276608b245e9d39d`へ統合。待機runには非適用 |
 
-開発本線の確認済み最新統合SHAは `ceb34ae05895954571e8f5647cbb79e3a00c8ab2`。候補1,039 URL、公式比較仕様3,164件（開始から純増8件）、新規記事0、既存比較3記事・ノア・N-BOXなどを改善。各差分のGitHub CIは成功。統合後headの全CIは別途進行・待機中で、成功前にその結果を成功と記録しない。Vercelの `build-rate-limit` は無料枠の配信回数制限であり、GitHub Actionsのコード検査と分ける。有料化しない。
+2026-12-14 08:15 JST 時点の開発本線の確認済み最新統合SHAは `b4c2e157a841fa2fc4340aaeb465cdaef19b1c6c`。候補1,039 URL、公式比較仕様3,164件（開始から純増8件）、新規記事0、既存比較3記事・ノア・N-BOXなどを改善。各差分のGitHub CIは成功。統合後headの全CIは別途進行・待機中で、成功前にその結果を成功と記録しない。Vercelの `build-rate-limit` は無料枠の配信回数制限であり、GitHub Actionsのコード検査と分ける。有料化しない。
 
 第3弾固定源は995候補、第4弾源は999候補、第5弾源は1,036候補。最新devの売却専用見出し、RAV4比較の新title、スペーシア型式・年式の新titleは固定第3〜5弾に含まれない。第5弾成功後に本番1,000 URLを保全する同数のsource refreshを別SHA・別CI・OWNER承認・直前Workerへの切り戻しで準備する。1,000件同数packagerは#695で隔離検査済み。ただし実本番1,000件の成功run・Worker版・将来の凍結ソースが未存在のため、保護配信workflowは未実装。第3弾の固定ジョブは変更しない。
 
-未統合：[#697](https://github.com/Nandemo-lab/car-evolution/pull/697)は既存2売却導線の計測欠落、[#698](https://github.com/Nandemo-lab/car-evolution/pull/698)は第3弾失敗時の全失敗URL診断、[#699](https://github.com/Nandemo-lab/car-evolution/pull/699)はJF1/JF3中古判断改善。各PRはCI進行中で成功扱いしない。#698は固定SHAの現待機runに遡及せず、mainへ安全に統合できた後の新しいdispatchにのみ適用される。
+未統合：[#700](https://github.com/Nandemo-lab/car-evolution/pull/700)は2026年5月ヴォクシーHV FF 3仕様（+3候補、修復済みhead `0db89566` のCI未完了）。[#701](https://github.com/Nandemo-lab/car-evolution/pull/701)はN-BOX安全装備専用ページの発売時設定条件（CI未完了）。いずれも検査完了前に統合しない。#700初回headは大容量ファイル取得の切り詰め出力が紛れたため破棄し、元blobを完全取得して登録2行だけの差分に修復した。#698のmain診断改善は固定SHAの現待機runに遡及しない。
 
 旧WorkのPR #680と競合がないか、次回も最新head・変更ファイル・CIを再取得する。積立タイムマシンと監督録はこのWorkでは変更しない。
 
