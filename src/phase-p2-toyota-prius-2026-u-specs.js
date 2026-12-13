@@ -11,7 +11,7 @@ const u = (id, code, drive, weight, economy) => ({
   fuelEconomy: { cycle: 'WLTC', kmPerL: economy },
   source: catalog(id),
   gradeSource: 'https://toyota.jp/prius/ugrade/',
-  sourceCondition: `トヨタ認定中古車2026年7月 U ${code} ${drive} 個別票。UはKINTO専用。Z/Gの2.0LやPHEVとは別の車両仕様。WLTCの試験値は実燃費ではない。`,
+  sourceCondition: `トヨタ認定中古車2026年7月 U ${code} ${drive} 個別票。UのKINTO提供はトヨタ公式U GRADE（https://toyota.jp/prius/ugrade/）で確認。Z/Gの2.0LやPHEVとは別の車両仕様。WLTCの試験値は実燃費ではない。`,
 })
 
 export const phaseP2ToyotaPrius2026USpecs = {
