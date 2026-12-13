@@ -188,3 +188,17 @@ test('editorial purchase-tool journey measures page and position without selecte
     assert.equal(JSON.stringify(result).includes('private'), false)
   }
 })
+
+test('decision heading describes only the approved action shown on the page', () => {
+  const used = { partner: 'used-partner', status: 'approved', enabled: true, url: 'https://example.test/stock' }
+  const sale = { partner: 'a8_s00000014380003', status: 'approved', enabled: true,
+    creativeHtml: '<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">カーネクスト</a>\n<img src="https://www19.a8.net/0.gif?a8mat=fixture" alt="">' }
+  const saleOnly = vehicleDecisionHtml({ valuation: sale }, { pagePath: '/cars/noah.html' })
+  assert.match(saleOnly, /<h2 id="vehicle-decision-heading">買い替え時の売却準備<\/h2>/)
+  assert.doesNotMatch(saleOnly, /中古車を探す前に/)
+  assert.match(saleOnly, /下取り額と売却見積もりを同じ引き渡し日で比較/)
+  assert.match(vehicleDecisionHtml({ usedCarSearch: used }, { pagePath: '/noah-80-used-check.html' }),
+    /<h2 id="vehicle-decision-heading">中古車を探す準備<\/h2>/)
+  assert.doesNotMatch(vehicleDecisionHtml({ usedCarSearch: used }, { pagePath: '/noah-80-used-check.html' }),
+    /車を売る前に/)
+})
