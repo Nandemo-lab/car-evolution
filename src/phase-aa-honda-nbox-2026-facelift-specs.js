@@ -1,10 +1,12 @@
 // The July 2026 minor change adds distinct JOY BLACK STYLE trims and revises
 // CUSTOM's face. Honda's current specification PDF lists each type in FF and
 // 4WD, while its dated release states the actual July grade/drive availability.
-// Weight and WLTC are deliberately absent: the PDF extraction merges option
-// and type columns, so assigning a numeric value here would be speculative.
+// Only the leftmost standard N-BOX FF/4WD columns have independently matched
+// grade records. Other type columns remain unassigned because PDF extraction
+// merges option and type columns.
 const source = 'https://www.honda.co.jp/Nbox/common/pdf/nbox_spec_list.pdf#page=1'
 const releaseSource = 'https://global.honda/jp/news/2026/4260716-n-box.html'
+const standardCatalog = drive => `https://toyota.jp/ucar/catalog/brand-HONDA/car-NBOX/202607/${drive === 'FF' ? '10164249' : '10164250'}/`
 
 const types = [
   ['standard', 'N-BOX', false, 1768800, 1914000, 'メッキ加飾を追加したフロントロアグリルとリアガーニッシュ。'],
@@ -21,17 +23,21 @@ const types = [
 
 const row = ([slug, name, turbo, ffPrice, awdPrice, feature], drive) => {
   const awd = drive === '4WD'
+  const standard = slug === 'standard'
   const code = awd ? '5BA-JF6' : '5BA-JF5'
   return {
     id: `honda-202607-nbox-${slug}-${drive.toLowerCase()}-aa`,
     grade: `2026年7月 ${name}・${drive}・CVT・4人乗り`,
     code, length: 3395, width: 1475, height: awd ? 1815 : 1790,
     wheelbase: 2520, seats: 4, drive,
+    ...(standard ? { weight: awd ? 970 : 910,
+      fuelEconomy: { cycle: 'WLTC', kmPerL: awd ? 19.5 : 21.6 },
+      sourceCatalog: standardCatalog(drive) } : {}),
     powertrain: `S07B 0.658L ガソリン${turbo ? 'ターボ・パドルシフト付' : ''}・CVT`,
     priceAtReleaseYen: awd ? awdPrice : ffPrice,
     source, releaseSource,
-    sourceTableColumn: `${name} / ${awd ? '4WD' : '2WD'} / ${code} / 4 / 2026年7月改良`,
-    sourceCondition: `${feature} 価格は2026年7月発表時の全国メーカー希望小売価格で、保険・登録諸費用を含まない。公式PDFの車重・WLTCはオプション列の対応を確定できないため未登録。中古車では年式、改良前後の外観・装備、修復歴、整備履歴を現車で確認。`,
+    sourceTableColumn: `${name} / ${awd ? '4WD' : '2WD'} / ${code} / 4 / 2026年7月改良${standard ? ` / Honda主要諸元表の先頭N-BOX標準車列 / ${awd ? 970 : 910}kg / WLTC ${awd ? 19.5 : 21.6}` : ''}`,
+    sourceCondition: `${feature} 価格は2026年7月発表時の全国メーカー希望小売価格で、保険・登録諸費用を含まない。${standard ? `Honda現行主要諸元表の先頭N-BOX ${drive}標準車列の車重とWLTC。2026年7月改良の発売資料・価格に対応し、トヨタ認定中古車の同月個別票（${standardCatalog(drive)}）で型式・重量・WLTCを二次照合。9インチナビ装着時の括弧内燃費と混同しない。` : '公式PDFの車重・WLTCはオプション列の対応を確定できないため未登録。'}中古車では年式、改良前後の外観・装備、修復歴、整備履歴を現車で確認。`,
   }
 }
 
