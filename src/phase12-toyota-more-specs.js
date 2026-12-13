@@ -182,6 +182,9 @@ export const phase12ToyotaMoreSpecs = {
       weight: 1990,
       drive: "4WD",
       powertrain: "A25A-FXS 2.5L PHEV",
+      // The 2026-03 individual grade page explicitly identifies this WLTC result.
+      // Keep PHEV data separate from fuelEconomy, which drives pairwise fuel-cost arithmetic.
+      phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: 21.5 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202603/10162154/",
     },
   ],
