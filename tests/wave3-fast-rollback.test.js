@@ -31,6 +31,11 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
     await writeFile(join(releaseDir, 'index.html'), 'published')
     let beforeSecond
     const fakeFetch = async url => {
+      if (url.startsWith('https://api.cloudflare.com/')) {
+        return new Response(JSON.stringify({ result: { deployments: [{ versions: [
+          { version_id: '97051d5e-7d3a-4302-a6eb-6f4812d72ea6', percentage: 100 },
+        ] }] } }))
+      }
       const path = new URL(url).pathname
       if (path === failures[1]) {
         beforeSecond = JSON.parse(await readFile(evidenceFile, 'utf8'))
@@ -40,13 +45,18 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
         headers: { 'cf-ray': 'abc12345-NRT', 'cf-cache-status': 'HIT' },
       })
     }
-    const completed = await diagnoseWave3Edge({ releaseDir, evidenceDir, fetchImpl: fakeFetch })
+    const completed = await diagnoseWave3Edge({
+      releaseDir, evidenceDir, fetchImpl: fakeFetch,
+      cloudflareToken: 'test-token', cloudflareAccountId: 'test-account',
+    })
     assert.equal(beforeSecond.complete, false)
     assert.equal(beforeSecond.checkedSamples, 1)
     assert.equal(beforeSecond.rows[0].path, failures[0])
     assert.equal(beforeSecond.rows[0].status, 404)
     assert.ok(beforeSecond.rows[0].responseSha256)
     assert.equal(completed.complete, true)
+    assert.equal(completed.activeWorker.versions[0].version_id,
+      '97051d5e-7d3a-4302-a6eb-6f4812d72ea6')
     assert.equal(completed.checkedSamples, 9)
     assert.equal(completed.expectedSamples, 9)
     assert.deepEqual(completed.rows.slice(0, 5).map(row => row.path), failures)
@@ -57,9 +67,11 @@ test('first historical 404 survives a later probe stall as atomic partial eviden
 
 test('reviewed deploy workflow caps diagnostics and rolls back after the first HTTP 404', async () => {
   const workflow = await readFile(new URL('../.github/workflows/phase-p-wave3-deploy.yml', import.meta.url), 'utf8')
+  assert.match(workflow, /timeout 300s npx --yes wrangler@4\\.169\\.0 deploy/)
   assert.match(workflow, /timeout 180s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged/)
   assert.match(workflow, /timeout 20s node \.\.\/review\/scripts\/diagnose-wave3-edge\.mjs/)
   assert.match(workflow, /grep -Fq 'HTTP 404' "\$audit_log"/)
+  assert.match(workflow, /timeout 120s npx --yes wrangler@4\\.169\\.0 rollback/)
   assert.match(workflow, /Restore captured 461 URL Worker after deployment failure/)
   assert.match(workflow, /environment: carvista-production/)
 })
