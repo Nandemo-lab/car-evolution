@@ -4,6 +4,8 @@ on:
     paths:
       - scripts/diagnose-staged-edge.mjs
       - tests/staged-edge-diagnostics.test.js
+      - scripts/verify-wave5-baseline.mjs
+      - tests/wave5-baseline.test.js
       - .github/workflows/phase-q-wave4-856-deploy.yml
       - .github/workflows/phase-r-wave5-1000-deploy.yml
       - .github/workflows/staged-edge-diagnostics-test.yml
@@ -13,6 +15,8 @@ on:
     paths:
       - scripts/diagnose-staged-edge.mjs
       - tests/staged-edge-diagnostics.test.js
+      - scripts/verify-wave5-baseline.mjs
+      - tests/wave5-baseline.test.js
       - .github/workflows/phase-q-wave4-856-deploy.yml
       - .github/workflows/phase-r-wave5-1000-deploy.yml
       - .github/workflows/staged-edge-diagnostics-test.yml
@@ -27,4 +31,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/staged-edge-diagnostics.test.js
+      - run: node --test tests/staged-edge-diagnostics.test.js tests/wave5-baseline.test.js
