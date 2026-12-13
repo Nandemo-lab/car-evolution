@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { checkLiveHealth, dailySample, healthIncidentBody, incidentPathsFromBody } from '../scripts/check-live-health.mjs'
+import { checkLiveHealth, checkLiveHealthWithRetries, dailySample, healthIncidentBody, incidentPathsFromBody } from '../scripts/check-live-health.mjs'
 
 const page = path => `<!doctype html><link rel="canonical" href="https://carvista.jp${path}"><h1>CarVista</h1>`
 const sitemap = '<urlset><url><loc>https://carvista.jp/</loc></url></urlset>'
@@ -110,4 +110,41 @@ test('recovery checks the exact previously failed page even after daily samples 
     'https://carvista.jp', nextDay, [failed])
   assert.match(missing.errors.join(' '), /previously failed URL absent from current sitemap/)
   assert.deepEqual(incidentPathsFromBody('<!-- carvista-health-paths:["https://evil.test/", "../admin", "/cars/ok.html"] -->'), ['/cars/ok.html'])
+})
+
+test('a recovered initial 404 stays actionable and stores only bounded public headers', async () => {
+  let rootHits = 0
+  const fetcher = async url => {
+    if (url.pathname === '/' && ++rootHits === 1)
+      return { status: 404, headers: { get: name => ({
+        'cf-ray': 'abcd1234-NRT', 'cf-cache-status': 'HIT',
+        age: '12', date: 'Mon, 14 Dec 2026 00:23:00 GMT',
+        location: '/secret?token=private', 'set-cookie': 'secret=private',
+      })[name] ?? null }, text: async () => { throw Error('404 body must not be read') } }
+    return fake()(url)
+  }
+  const report = await checkLiveHealthWithRetries(fetcher, 'https://carvista.jp',
+    new Date('2026-12-14T00:23:00Z'), async () => {}, 1)
+  assert.equal(rootHits, 2)
+  assert.ok(report.errors.includes('/: initial HTTP 404 before retry'))
+  assert.equal(report.initial404s.length, 1)
+  assert.equal(report.initial404s[0].path, '/')
+  assert.equal(report.initial404s[0].firstStatus, 404)
+  assert.equal(report.initial404s[0].finalStatus, 200)
+  assert.equal(report.initial404s[0].attempt, 1)
+  assert.ok(Number.isFinite(Date.parse(report.initial404s[0].firstSeenAtUtc)))
+  assert.deepEqual(report.initial404s[0].headers, {
+    date: 'Mon, 14 Dec 2026 00:23:00 GMT',
+    cfRay: 'abcd1234-NRT', cfCacheStatus: 'HIT', age: '12',
+  })
+  assert.equal(JSON.stringify(report).includes('private'), false)
+  assert.match(healthIncidentBody(report, 'run'), /initial HTTP 404 before retry/)
+})
+
+test('a valid sitemap with too few published paths fails the frozen live floor', async () => {
+  const report = await checkLiveHealthWithRetries(fake(), 'https://carvista.jp',
+    new Date('2026-12-14T00:23:00Z'), async () => {}, 2)
+  assert.equal(report.observedSitemapRoutes, 1)
+  assert.ok(report.errors.includes('/sitemap.xml: published route count 1 below frozen minimum 2'))
+  assert.deepEqual(report.initial404s, [])
 })
