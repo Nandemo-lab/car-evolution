@@ -172,6 +172,49 @@ test('production repair requires all 461 live URLs including the fixed second wa
   assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
 })
 
+test('1000 URL refresh preserves every published path and withholds all 39 unapproved candidates', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-thousand-source-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-thousand-refresh-'))
+  const live = ['/', ...Array.from({ length: 999 }, (_, i) => `/published-${i}.html`)]
+  const deferred = Array.from({ length: 39 }, (_, i) => `/future-${i}.html`)
+  const sourceSha = 'd'.repeat(40)
+  const selection = {
+    version: 1, releaseType: 'production-refresh-1000', sourceCandidateSha: sourceSha,
+    upstreamWave5SourceSha: 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4',
+    baselineUrlCount: 1000, baselinePaths: live, targetCount: 0, selected: [],
+    candidateCount: 1039, deferredCount: 39, deferred,
+  }
+  const liveXml = sitemap(live)
+  const candidateXml = sitemap([...live, ...deferred])
+  const packageRefresh = (paths = live, fixed = selection, candidate = candidateXml) =>
+    auditAndPackageStage({ dist: root, output, liveXml: sitemap(paths), candidateXml: candidate,
+      selection: fixed, candidateSha: sourceSha })
+
+  await assert.rejects(packageRefresh(live.slice(0, -1)), /exactly 1000/)
+  await assert.rejects(packageRefresh([live[1], live[0], ...live.slice(2)]), /exact published baseline/)
+  await assert.rejects(packageRefresh(live, { ...selection, sourceCandidateSha: 'e'.repeat(40) }), /source or exact published baseline/)
+  await assert.rejects(packageRefresh(live, { ...selection, selected: [{ path: deferred[0] }] }), /without additions/)
+  await assert.rejects(packageRefresh(live, selection, sitemap([...live.slice(0, -1), ...deferred])), /does not preserve 1 live URLs/)
+  await assert.rejects(packageRefresh(live, { ...selection, deferred: deferred.slice(1) }), /withheld URLs differ/)
+
+  for (const path of [...live, ...deferred]) {
+    const file = join(root, path === '/' ? 'index.html' : path.slice(1))
+    await writeFile(file, page(path, path === '/' ? `<a href="${deferred[0]}">future</a>` : ''))
+  }
+  await writeFile(join(root, '404.html'), page('/404.html'))
+  const report = await packageRefresh()
+  assert.equal(report.releaseType, 'production-refresh-1000')
+  assert.equal(report.approvalState, 'OWNER_APPROVAL_REQUIRED')
+  assert.equal(report.publicationPerformed, false)
+  assert.equal(report.stagedUrlCount, 1000)
+  assert.equal(report.addedUrlCount, 0)
+  assert.equal(report.deferredUrlCount, 39)
+  assert.deepEqual(report.deferredWithoutRedirect, deferred)
+  assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
+  assert.doesNotMatch(await readFile(join(output, 'index.html'), 'utf8'), /href="\/future-0.html"/)
+  await assert.rejects(readFile(join(output, 'future-0.html')), /ENOENT/)
+})
+
 test('staged package fails closed when a non-anchor href exposes a deferred URL', async () => {
   const root = await mkdtemp(join(tmpdir(), 'carvista-stage-unsafe-'))
   const output = await mkdtemp(join(tmpdir(), 'carvista-stage-unsafe-output-'))
