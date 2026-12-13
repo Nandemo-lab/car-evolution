@@ -6,7 +6,8 @@ import { phase12VitzSpecs } from '../src/phase12-vitz-specs.js'
 import { phase12ToyotaFaceliftSpecs } from '../src/phase12-toyota-facelift-specs.js'
 import { phase12ToyotaLegacySpecs } from '../src/phase12-toyota-legacy-specs.js'
 import { phase12AlphardLaunchSpecs } from '../src/phase12-alphard-launch-specs.js'
-import { availableComparisonSpecs } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
+import { fuelCostEligibility } from '../src/vehicle-running-cost.js'
 
 const entries = Object.entries(phase12ToyotaSpecs).flatMap(([key, values]) => values.map(spec => ({ key, ...spec })))
 const more = Object.entries(phase12ToyotaMoreSpecs).flatMap(([key, values]) => values.map(spec => ({ key, ...spec })))
@@ -35,7 +36,15 @@ test('new PHEV generations and five-seat utility cabins retain their distinct co
   const five = byId['toyota-201905-prius-10121287']
   assert.deepEqual([four.code, four.seats, five.code, five.seats], ['DLA-ZVW52', 4, 'DLA-ZVW52', 5])
   assert.equal(four.fuelEconomy, undefined, 'PHV hybrid-mode mileage must not masquerade as petrol-only economy')
-  assert.equal(byId['toyota-202603-rav4-10162154'].fuelEconomy, undefined)
+  const rav4Phev = byId['toyota-202603-rav4-10162154']
+  assert.equal(rav4Phev.fuelEconomy, undefined, 'PHEV WLTC must not enter generic HEV fuel arithmetic')
+  assert.deepEqual(rav4Phev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 21.5 })
+  assert.deepEqual([rav4Phev.code, rav4Phev.drive, rav4Phev.source], [
+    '6LA-AXAP64', '4WD', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202603/10162154/',
+  ])
+  const hev = { powertrain: 'A25A-FXS ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22.5 } }
+  assert.equal(comparableFuelEconomy(rav4Phev, hev), null)
+  assert.match(fuelCostEligibility([rav4Phev, hev]), /プラグイン車/)
   assert.deepEqual([byId['toyota-202605-noah-10163230'].seats, byId['toyota-202605-voxy-10163231'].seats], [5, 5])
   for (const spec of more) assert.ok(availableComparisonSpecs(...[spec.key.split(':')[0], +spec.key.split(':')[1]]).some(row => row.id === spec.id))
 })
