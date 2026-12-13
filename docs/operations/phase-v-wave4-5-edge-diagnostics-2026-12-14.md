@@ -9,6 +9,6 @@
 - verifier の途中例外やブラウザ検査失敗でも、切り戻し**前**の短時間・失敗許容ステップで edge 診断を再取得する。証拠は既存の `release-evidence/` artifact に入り、切り戻しの成否条件へ影響しない。診断の追加HTTPは配信先に対する GET のみで、Worker 変更や purge は行わない。
 - 第3弾同様、既存の保護環境 `carvista-production`、固定候補SHA、依存する前段成功 run、全件実HTTP検査、過去Worker version への rollback、復元後監査を維持する。
 
-診断 JSON に失敗URLが一件もない場合、sitemap mismatch や verifier 途中例外の可能性があるため試行ログを先に読む。追加診断の失敗は `timeout` または各段階 `continue-on-error` でrollbackを阻止しない。新しい公開を許可する根拠は4回の完全監査がすべて通った場合の workflow 成功のみである。
+診断 JSON に失敗URLが一件もない場合、sitemap mismatch や verifier 途中例外の可能性があるため試行ログを先に読む。追加診断の失敗は `timeout`、各試行の `|| true` または切り戻し直前の `continue-on-error` で rollback を阻止しない。新しい公開を許可する根拠は最大4回のうち1回の全件監査に成功し、後続検査も通過した workflow 成功のみである。
 
 検証: `node --test tests/staged-edge-diagnostics.test.js`。モックした404/cache差、公開パッケージSHA、active Worker情報、保護環境/4回検査/診断順序/rollback/artifact条件をチェックする。
