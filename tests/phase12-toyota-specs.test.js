@@ -30,12 +30,25 @@ test('each reviewed Toyota grade has its own model, release month and source pag
 })
 
 test('new PHEV generations and five-seat utility cabins retain their distinct conditions', () => {
-  assert.equal(more.length, 12)
+  assert.equal(more.length, 13)
   const byId = Object.fromEntries(more.map(spec => [spec.id, spec]))
   const four = byId['toyota-201702-prius-10108737']
   const five = byId['toyota-201905-prius-10121287']
   assert.deepEqual([four.code, four.seats, five.code, five.seats], ['DLA-ZVW52', 4, 'DLA-ZVW52', 5])
   assert.equal(four.fuelEconomy, undefined, 'PHV hybrid-mode mileage must not masquerade as petrol-only economy')
+  const vellfirePhev = byId['toyota-202501-vellfire-phev-executive-lounge-10155726']
+  assert.deepEqual([vellfirePhev.grade, vellfirePhev.code, vellfirePhev.seats, vellfirePhev.weight, vellfirePhev.drive], [
+    '2025年1月 プラグインハイブリッド Executive Lounge E-Four・6人乗り', '6LA-AAHP45W', 6, 2470, 'E-Four',
+  ])
+  assert.deepEqual([vellfirePhev.length, vellfirePhev.width, vellfirePhev.height, vellfirePhev.wheelbase, vellfirePhev.turningRadius], [4995, 1850, 1945, 3000, 5.9])
+  assert.equal(vellfirePhev.source, 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_PHEV/202501/10155726/')
+  assert.deepEqual(vellfirePhev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 16.7 })
+  assert.match(vellfirePhev.sourceCondition, /2025年1月PHEV.*6人乗り.*2023年ハイブリッド7人乗り/)
+  assert.equal(vellfirePhev.fuelEconomy, undefined, 'PHEV data cannot enter HEV fuel-cost comparisons')
+  const executiveHev = availableComparisonSpecs('vellfire', 2).find(row => row.id === 'toyota-202306-vellfire-executive-hev-4wd')
+  assert.equal(executiveHev.seats, 7, 'the older HEV Executive Lounge is a distinct seven-seat grade')
+  assert.equal(comparableFuelEconomy(vellfirePhev, executiveHev), null)
+  assert.match(fuelCostEligibility([vellfirePhev, executiveHev]), /プラグイン車/)
   const rav4Phev = byId['toyota-202603-rav4-10162154']
   assert.equal(rav4Phev.fuelEconomy, undefined, 'PHEV WLTC must not enter generic HEV fuel arithmetic')
   assert.deepEqual(rav4Phev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 21.5 })

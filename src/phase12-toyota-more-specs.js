@@ -188,6 +188,26 @@ export const phase12ToyotaMoreSpecs = {
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202603/10162154/",
     },
   ],
+  'vellfire:2': [
+    {
+      id: "toyota-202501-vellfire-phev-executive-lounge-10155726",
+      grade: "2025年1月 プラグインハイブリッド Executive Lounge E-Four・6人乗り",
+      code: "6LA-AAHP45W",
+      length: 4995,
+      width: 1850,
+      height: 1945,
+      wheelbase: 3000,
+      turningRadius: 5.9,
+      seats: 6,
+      weight: 2470,
+      drive: "E-Four",
+      powertrain: "A25A-FXS 2.487L プラグインハイブリッド",
+      // The individual page lists WLTC fuel use for this PHEV, not a HEV cost-comparison value.
+      phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: 16.7 },
+      sourceCondition: "2025年1月PHEV Executive Lounge・E-Four・6人乗りの個別諸元。2023年ハイブリッド7人乗りとは型式・定員が異なる。",
+      source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_PHEV/202501/10155726/",
+    },
+  ],
   'voxy:3': [
     {
       id: "toyota-202605-voxy-10163231",
