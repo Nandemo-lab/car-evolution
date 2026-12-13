@@ -25,6 +25,11 @@ export function compareSaleOfferRange(input) {
   const purchase = yen(input.purchaseYen, '購入日の支払総額')
   const borrowing = yen(input.borrowingYen, '購入日に実行される借入金')
   const cash = yen(input.cashYen, '購入前に使える現金')
+  const hasCashFloor = input.cashFloorYen !== undefined && String(input.cashFloorYen).trim() !== ''
+  const cashFloor = hasCashFloor ? yen(input.cashFloorYen, '買い替え後も確保したい現金') : null
+  if (cashFloor !== null && cashFloor > cash) {
+    throw new RangeError('確保したい現金は購入前の現金以下にしてください。現金へ重ねて加算しません。')
+  }
   if (lowOffer > highOffer) throw new RangeError('低い方の査定額は高い方を超えられません。')
   if (purchase === 0 || borrowing > purchase) {
     throw new RangeError('購入日の支払総額と、それを超えない借入実行額を入力してください。')
@@ -45,6 +50,9 @@ export function compareSaleOfferRange(input) {
       offerYen: offer, netSaleYen, purchaseDayBalanceYen, afterSaleBalanceYen,
       purchaseDayGapYen: Math.max(0, -purchaseDayBalanceYen),
       reserveYen: Math.max(0, -Math.min(purchaseDayBalanceYen, afterSaleBalanceYen)),
+      ...(cashFloor !== null ? {
+        cashFloorGapYen: Math.max(0, cashFloor - Math.min(purchaseDayBalanceYen, afterSaleBalanceYen)),
+      } : {}),
     }
   }
   return {
@@ -55,5 +63,11 @@ export function compareSaleOfferRange(input) {
     // A later, higher offer cannot fund a purchase-day shortage.
     purchaseDayGapIndependentOfOfferYen: before ? 0 : Math.max(0, earlyPayoff - withoutSaleYen),
     reserveRangeYen: scenario(lowOffer).reserveYen - scenario(highOffer).reserveYen,
+    ...(cashFloor !== null ? {
+      cashFloorYen: cashFloor,
+      floorBreakEvenOfferYen: purchase - cash - borrowing + payoff + saleFees + cashFloor,
+      purchaseDayFloorGapIndependentOfOfferYen: before ? 0 : Math.max(0, cashFloor + earlyPayoff - withoutSaleYen),
+      floorGapRangeYen: scenario(lowOffer).cashFloorGapYen - scenario(highOffer).cashFloorGapYen,
+    } : {}),
   }
 }
