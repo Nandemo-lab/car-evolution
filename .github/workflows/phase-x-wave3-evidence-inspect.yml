@@ -12,7 +12,6 @@ on:
       - .github/workflows/phase-x-wave3-evidence-inspect.yml
 permissions:
   contents: read
-  actions: read
 jobs:
   unit:
     if: github.event_name == 'pull_request'
@@ -28,6 +27,9 @@ jobs:
       - run: node --test tests/inspect-wave3-evidence.test.js
   inspect:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
