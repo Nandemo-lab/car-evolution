@@ -121,3 +121,11 @@
 - Cloudflare[Assets API一覧](https://developers.cloudflare.com/api/workers/assets/upload/)はアセットuploadとupload-session作成の**POST 2件**のみを掲載。公開された読み取り専用APIに「既存Worker版の全path/hash manifestをGETする」endpointは見当たらない。[Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/)は登録時に全path・個別hashをPOSTし、既存アセットを再利用しても新しい版のmanifestへそのパスを含める必要があると記す。照会目的のupload-session POSTは状態変更を伴うため、今回実施しない。
 - Cloudflare[Get Worker Version API](https://developers.cloudflare.com/api/workers/versions/methods/get/)の**GET返却 `assets`** は公開schema上 `config` と機密扱いの `jwt` の2属性で、個別path/hashを返さない。同じページの `asset_manifest_sha256` はTerraform **作成用Resource** の任意入力欄に現れ、GETのReturns／read-only Data sourceには現れない。これを「失敗版のmanifest hashを取得した」と解釈しない。GET版メタデータで版URLなどを確認する余地はあるが、それだけでは5件のasset在庫を立証できない。
 - 既存 `CARVISTA_CF_READ_TOKEN` はGitHubの `carvista-zone-read` 保護環境でDNS/zone取得に使用し、Worker版GETに必要な `Workers Content Read-Only` 等の権限は未確認。別の `CARVISTA_CF_DEPLOY_TOKEN` は `carvista-production` 保護環境内でのみ使う。OWNER承認のない保護環境や追加権限を迂回せず、**失敗版／現行版のGETも実施していない**。版URLによる個別GETは有効化と正確なURLが確認できれば補助的な経路検査にはなるが、manifest全path/hashの取得とは異なる。今後も404機序は未確定として、失敗時ヘッダー・Worker版・本文hashおよび配信前に保存する固定manifestを照合する。
+
+
+## 追記：2026年プリウスPHEVの既登録WLTC値を専用欄へ分離（2026-12-14）
+
+- 既存 `src/phase-r-prius-sienta-2026-specs.js` の2026年7月プリウスPHEV G（[トヨタ個別票10163994](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202607/10163994/)）とZ（[同10163992](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-PRIUS/202607/10163992/)）は、いずれも6LA-MXWH61・FF・WLTC 25.9km/Lで、車重のみそれぞれ1,560/1,570kg。票と既存の行を別々に照合した。新たな2仕様を登録したのではなく、**既存の2行を修正**した。
+- 修正前はこの25.9を汎用 `fuelEconomy` に置いていたため、同時期HEV G FFのWLTC28.4との `comparableFuelEconomy` が2.5km/Lを返し、比較画面のPHEV専用表示条件も働かず、HEV対PHEVの数値差を表示できる状態だった。購入時には充電費用等の条件が異なり、この差を費用判断の指標に使わない。
+- [#676](https://github.com/Nandemo-lab/car-evolution/pull/676) でこの2行の25.9を `phevWltcFuelEconomy` 専用欄へ移動。実数値・出典・型式・年式・車重は維持。HEVとの自動燃費差は `null`、共通単価の費用試算はPHEV対象外、個別公表WLTCは比較画面の専用行へ表示する。対象回帰と全Contentテスト **1,162/1,162** 成功、「Phase N staged browser gate」「Candidate mobile check」「Adopted TOP design regression」も成功。GitHub mergeable=true clean、最新開発本線との競合なしを確認し、dev `a6d6b0708fdd29a7f7a895f3a31ca8f40eb4a7b4` に統合。
+- **仕様新規+0、既存仕様修正2行、既存記事修正0、新規URL+0**。現開発候補1,039 URL・公式比較仕様3,155件・本番461 URL。第3弾新保護ジョブはOWNER判断待ちで、過去5件404の根本原因は未確定。本番・main・広告設定はこの変更で触っていない。
