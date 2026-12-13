@@ -1,0 +1,65 @@
+name: CarVista third-wave delayed live coverage audit
+on:
+  pull_request:
+    paths:
+      - .github/workflows/phase-p-wave3-delayed-live-audit.yml
+      - scripts/audit-postrelease-wave3.mjs
+      - tests/postrelease-wave3.test.js
+  workflow_run:
+    workflows: ['Stage CarVista third wave 461 to 661 (manual)']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: carvista-wave3-delayed-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+jobs:
+  unit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/postrelease-wave3.test.js
+  audit:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_sha == '5dc2e3826c025975490535def04a67a714f6124b' &&
+      github.event.workflow_run.path == '.github/workflows/phase-p-wave3-deploy.yml'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4bffe3a54c59919d4543da112962942e5e7190b3
+          path: selection
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Allow edge deployment propagation before independent audit
+        run: sleep 300
+      - name: Recheck every published third-wave path and capture cache contrast on failures
+        run: |
+          node review/scripts/audit-postrelease-wave3.mjs \
+            selection/docs/operations/phase-o-wave3-urls.json \
+            release-evidence/wave3-delayed-live-coverage.json
+      - name: Save read-only delayed audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-wave3-delayed-${{ github.event.workflow_run.id }}
+          path: release-evidence/wave3-delayed-live-coverage.json
+          if-no-files-found: warn
+          retention-days: 7
