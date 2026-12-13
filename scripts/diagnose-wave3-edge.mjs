@@ -33,7 +33,7 @@ export async function diagnoseWave3Edge({
   const save = complete => {
     const report = { checkedAt: new Date().toISOString(), origin, expectedUrls: 661,
       checkedSamples: rows.length, expectedSamples: samples.length, complete, activeWorker, rows }
-    const body = JSON.stringify(report, null, 2) + '\\n'
+    const body = JSON.stringify(report, null, 2) + '\n'
     const temporary = evidenceFile + '.tmp'
     writeChain = writeChain.then(async () => {
       await writeFile(temporary, body)
