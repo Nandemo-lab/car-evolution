@@ -97,15 +97,7 @@ jobs:
       - name: Require the exact published 856 baseline and fixed 144 new pages
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave5-live.xml
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs'
-          const fixed = JSON.parse(readFileSync('selection/docs/operations/phase-r-wave5-1000-urls.json'))
-          const paths = [...readFileSync('/tmp/carvista-wave5-live.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
-          if (paths.length !== 856 || JSON.stringify(paths) !== JSON.stringify(fixed.baselinePaths) ||
-              fixed.sourceCandidateSha !== 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4' ||
-              fixed.selected.length !== 144 || fixed.deferred.length !== 36)
-            throw new Error('Fifth-wave frozen selection differs from real 856 URL production')
-          NODE
+          node review/scripts/verify-wave5-baseline.mjs /tmp/carvista-wave5-live.xml selection/docs/operations/phase-r-wave5-1000-urls.json
           node selection/scripts/phase-r-wave5-1000-select.mjs candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave5-reselected.json /tmp/carvista-wave5-fixed-baseline.xml b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
           cmp /tmp/carvista-wave5-reselected.json selection/docs/operations/phase-r-wave5-1000-urls.json
           cp selection/scripts/staged-release-candidate.mjs candidate/scripts/
