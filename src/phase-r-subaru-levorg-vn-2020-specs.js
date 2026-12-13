@@ -13,6 +13,7 @@ const row = (catId, trim, weight, tires, economy) => ({
 export const phaseRSubaruLevorgVn2020Specs = {
   'levorg:1': [
     row(10131441, 'GT EX', 1550, '215/50R17', 16.6),
+    row(10131442, 'GT-H', 1570, '225/45R18', 16.5),
     row(10131445, 'STI Sport EX', 1580, '225/45R18', 16.5),
   ],
 }
