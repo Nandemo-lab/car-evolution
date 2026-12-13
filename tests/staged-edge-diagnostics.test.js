@@ -68,7 +68,7 @@ test('both protected release workflows preserve full verification and rollback a
     assert.match(text, /test "\$GITHUB_SHA" = "\$EXPECTED_SHA"/)
     assert.match(text, new RegExp(`for attempt in 1 2 3 4; do[\\s\\S]*?VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release\\.mjs`))
     assert.match(text, new RegExp(`timeout 10s node [^\\n]*diagnose-staged-edge\\.mjs release-staged[\\s\\S]*?${size} \\|\\| true`))
-    assert.match(text, /timeout 20s node review\\/scripts\\/diagnose-staged-edge\\.mjs/)
+    assert.ok(text.includes('timeout 20s node review/scripts/diagnose-staged-edge.mjs'))
     const preRollback = text.indexOf(`Capture final edge evidence before ${wave === 'wave4' ? 'fourth' : 'fifth'}-wave rollback`)
     const rollback = text.indexOf('      - name: Restore captured ')
     assert.ok(preRollback > 0 && preRollback < rollback, `${wave} captures before rollback`)
