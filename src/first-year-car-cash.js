@@ -18,6 +18,11 @@ export function firstYearCarCash(input) {
   const purchase = yen(input.purchaseYen, '購入日の支払額')
   const borrowing = yen(input.borrowingYen, '購入日に実行される借入金')
   const cash = yen(input.cashYen, '購入前に使える現金')
+  const hasCashFloor = input.cashFloorYen != null && String(input.cashFloorYen).trim() !== ''
+  const cashFloor = hasCashFloor ? yen(input.cashFloorYen, '12か月維持したい現金の下限') : null
+  if (cashFloor !== null && cashFloor > cash) {
+    throw new RangeError('現金の下限は購入前現金の内数で入力してください。重ねて入金へ加算しません。')
+  }
   const proceeds = yen(input.proceedsYen, '現在の車の売却手取り')
   const proceedsMonth = month(input.proceedsMonth, '売却手取りの入金', true)
   const hasSettlementAmount = input.oldCarSettlementYen != null && String(input.oldCarSettlementYen).trim() !== ''
@@ -62,6 +67,7 @@ export function firstYearCarCash(input) {
     rows,
     purchaseDayGapYen: Math.max(0, -rows[0].balanceYen),
     additionalReserveYen: Math.max(0, -lowest),
+    ...(cashFloor !== null ? { cashFloorYen: cashFloor, cashFloorGapYen: Math.max(0, cashFloor - lowest) } : {}),
     tightestMonth: lowestMonth,
     yearEndYen: balance,
   }
@@ -78,6 +84,9 @@ export function compareSaleReceiptMonths(input, alternativeMonth) {
     original,
     alternative,
     reserveDifferenceYen: alternative.additionalReserveYen - original.additionalReserveYen,
+    ...(original.cashFloorYen !== undefined ? {
+      cashFloorGapDifferenceYen: alternative.cashFloorGapYen - original.cashFloorGapYen,
+    } : {}),
     purchaseDayGapDifferenceYen: alternative.purchaseDayGapYen - original.purchaseDayGapYen,
     // Proceeds arriving after month 12 are deliberately not supported; the
     // same amount must appear exactly once in both twelve-month timelines.

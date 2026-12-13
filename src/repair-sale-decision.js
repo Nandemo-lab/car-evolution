@@ -22,6 +22,8 @@ export function compareRepairBeforeSale(input) {
   const repairOwn = repair - warranty
   const asIsTravel = quotedYen(input.asIsTravelYen, '現状売却案の代替交通費')
   const repairTravel = quotedYen(input.repairTravelYen, '修理案の代替交通費')
+  const hasPreSaleCash = input.cashBeforeRepairYen !== undefined && String(input.cashBeforeRepairYen).trim() !== ''
+  const preSaleCash = hasPreSaleCash ? quotedYen(input.cashBeforeRepairYen, '修理代を払う前の現金') : null
   const loanSettlement = quotedYen(input.loanSettlementYen, '旧車の残債精算額')
   const purchase = quotedYen(input.purchaseYen, '次の車の支払総額')
   if (purchase === 0) throw new RangeError('次の車の支払総額を見積書で確認してください。')
@@ -39,5 +41,9 @@ export function compareRepairBeforeSale(input) {
     repairedPurchaseCashYen: cashFor(repairedNetYen),
     asIsSurplusYen: Math.max(0, asIsNetYen - purchase),
     repairedSurplusYen: Math.max(0, repairedNetYen - purchase),
+    ...(preSaleCash !== null ? {
+      repairBeforeSaleOutYen: repairOwn + repairTravel,
+      repairBeforeSaleGapYen: Math.max(0, repairOwn + repairTravel - preSaleCash),
+    } : {}),
   }
 }

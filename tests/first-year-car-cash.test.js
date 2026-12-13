@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { firstYearCarCash, compareSaleReceiptMonths } from '../src/first-year-car-cash.js'
 
 const base = { purchaseYen: '2000000', borrowingYen: '1500000', cashYen: '500000', proceedsYen: '300000', proceedsMonth: '3', monthlyAvailableYen: '40000', monthlyLoanYen: '30000', monthlyRunningYen: '20000', events: [{ name: '車検・整備', month: '2', amountYen: '200000' }] }
@@ -81,4 +82,26 @@ test('old-car settlement cannot silently overlap net sale proceeds or become zer
   assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementYen: '160000' }), /両方/)
   assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementMonth: '0' }), /両方/)
   assert.throws(() => firstYearCarCash({ ...base, proceedsYen: '0', oldCarSettlementYen: '160000', oldCarSettlementMonth: '13' }), /旧車/)
+})
+
+test('an optional cash floor is included in starting cash and applied at the tightest month', () => {
+  const late = firstYearCarCash({ ...base, cashFloorYen: '150000' })
+  assert.equal(late.cashFloorGapYen, 370000)
+  assert.equal(late.additionalReserveYen, 220000)
+  assert.equal(late.tightestMonth, 2)
+  assert.equal(late.yearEndYen, firstYearCarCash(base).yearEndYen)
+  const comparison = compareSaleReceiptMonths({ ...base, cashFloorYen: '150000' }, '0')
+  assert.equal(comparison.alternative.cashFloorGapYen, 170000)
+  assert.equal(comparison.cashFloorGapDifferenceYen, -200000)
+  assert.equal(comparison.yearEndDifferenceYen, 0)
+  assert.equal(firstYearCarCash({ ...base, cashFloorYen: '0' }).cashFloorGapYen, 220000)
+  assert.equal(firstYearCarCash({ ...base, cashFloorYen: '' }).cashFloorYen, undefined)
+  assert.throws(() => firstYearCarCash({ ...base, cashFloorYen: '500001' }), /内数/)
+})
+
+test('the cash floor is explained as an optional part of the same cash input', () => {
+  const html = readFileSync(new URL('../first-year-car-cash-calendar.html', import.meta.url), 'utf8')
+  assert.match(html, /name="cashFloorYen"/)
+  assert.match(html, /確保分を除いている場合は空欄/)
+  assert.match(html, /追加37万円/)
 })

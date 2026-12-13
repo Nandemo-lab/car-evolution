@@ -24,6 +24,11 @@ form?.addEventListener('submit', event => {
       warranty.textContent = `保証会社が修理店へ直接支払う額を除き、自分で払う修理費は${yen(comparison.repairOwnYen)}です。後日払い戻しの保証なら、この額を当日の支払に流用できません。入金時期を別に確認してください。`
       result.append(warranty)
     }
+    if (comparison.repairBeforeSaleGapYen !== undefined) {
+      const advance = document.createElement('p')
+      advance.textContent = `修理代と修理期間の代替交通費を査定入金前に払うなら、先に支払う額は${yen(comparison.repairBeforeSaleOutYen)}、その時点で現金が${yen(comparison.repairBeforeSaleGapYen)}不足します。修理後の査定額はこの先払いには使えません。この一時不足は下の購入に必要な現金と足し合わせず、修理費と入金日を時系列で確かめてください。`
+      result.append(advance)
+    }
     const table = document.createElement('table')
     const caption = document.createElement('caption')
     caption.textContent = '旧車の売却と次の車の支払総額を同じ条件で比較'

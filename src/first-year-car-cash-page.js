@@ -23,6 +23,11 @@ form?.addEventListener('submit', event => {
     const summary = document.createElement('p')
     summary.textContent = `購入日の不足は${fmt(cash.purchaseDayGapYen)}。12か月を通して現金が足りなくなる時期は${cash.tightestMonth === 0 ? '購入日' : `${cash.tightestMonth}か月目`}で、購入前に用意する現金の追加額は最大${fmt(cash.additionalReserveYen)}です。これは入力した費用と入金月を前提にした必要額です。`
     result.append(summary)
+    if (cash.cashFloorYen !== undefined) {
+      const floor = document.createElement('p')
+      floor.textContent = `購入前現金に含めた手元資金${fmt(cash.cashFloorYen)}を12か月保つには、最も厳しい${cash.tightestMonth === 0 ? '購入日' : `${cash.tightestMonth}か月目`}に追加${fmt(cash.cashFloorGapYen)}が必要です。この額は上の不足分を含むため合算しません。確保額を購入費や入金へ加算していません。`
+      result.append(floor)
+    }
     let comparison
     if (input.alternativeProceedsMonth !== '') {
       comparison = compareSaleReceiptMonths(input, input.alternativeProceedsMonth)
@@ -35,6 +40,12 @@ form?.addEventListener('submit', event => {
       const tightest = alternative.tightestMonth === 0 ? '購入日' : `${alternative.tightestMonth}か月目`
       comparisonSummary.textContent = `同じ売却手取りを${chosenMonth}に受け取る場合、購入日の不足は${fmt(alternative.purchaseDayGapYen)}、12か月の最大追加現金は${fmt(alternative.additionalReserveYen)}（${tightest}）です。入金月だけを変えると${effect}。12か月末の残高差は${fmt(comparison.yearEndDifferenceYen)}です。費用や売却額は変更していません。`
       result.append(comparisonSummary)
+      if (cash.cashFloorYen !== undefined) {
+        const floorComparison = document.createElement('p')
+        const delta = comparison.cashFloorGapDifferenceYen
+        floorComparison.textContent = `手元資金${fmt(cash.cashFloorYen)}の下限を守るための追加額は、比較する入金月では${fmt(alternative.cashFloorGapYen)}です。入金月だけを変えると${delta === 0 ? '変わりません' : delta > 0 ? `${fmt(delta)}増えます` : `${fmt(-delta)}減ります`}。売却手取りを2回受け取る計算ではありません。`
+        result.append(floorComparison)
+      }
     }
     const scroll = document.createElement('div'); scroll.className = 'table-scroll'
     const table = document.createElement('table')

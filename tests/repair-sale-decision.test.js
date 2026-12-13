@@ -57,6 +57,21 @@ test('confirmed direct warranty payment reduces only own repair cost, never the 
   assert.throws(() => compareRepairBeforeSale({ ...quote, confirmedWarrantyYen: '-1' }), /保証会社/)
 })
 
+test('repair paid before the sale has its own temporary cash gap without adding repair twice', () => {
+  const ordinary = compareRepairBeforeSale({ ...quote, cashBeforeRepairYen: '50000' })
+  assert.equal(ordinary.repairBeforeSaleOutYen, 120000)
+  assert.equal(ordinary.repairBeforeSaleGapYen, 70000)
+  assert.equal(ordinary.repairedNetYen, 530000)
+  assert.equal(ordinary.repairedPurchaseCashYen, 1970000)
+  const covered = compareRepairBeforeSale({ ...quote, cashBeforeRepairYen: '50000', confirmedWarrantyYen: '60000' })
+  assert.equal(covered.repairBeforeSaleOutYen, 60000)
+  assert.equal(covered.repairBeforeSaleGapYen, 10000)
+  assert.equal(covered.repairedNetYen, 590000)
+  assert.equal(compareRepairBeforeSale({ ...quote, cashBeforeRepairYen: '0' }).repairBeforeSaleGapYen, 120000)
+  assert.equal(compareRepairBeforeSale({ ...quote, cashBeforeRepairYen: '' }).repairBeforeSaleGapYen, undefined)
+  assert.throws(() => compareRepairBeforeSale({ ...quote, cashBeforeRepairYen: '-1' }), RangeError)
+})
+
 test('missing, fractional, unsafe and negative amounts never silently become zero', () => {
   for (const field of Object.keys(quote)) {
     for (const value of ['', '-1', '1.5', 'Infinity', '100000001']) {
@@ -73,5 +88,7 @@ test('existing guide has explicit inputs, local comparison and no analytics payl
     assert.match(html, new RegExp(`name="${field}"[^>]*required`))
   }
   assert.match(html, /src="\/src\/repair-sale-page\.js"/)
+  assert.match(html, /name="cashBeforeRepairYen"/)
+  assert.match(html, /一時不足と購入に必要な現金は同じ支払を含むため足し合わせず/)
   assert.doesNotMatch(script, /trackEvent|fetch\(|localStorage|sessionStorage/)
 })
