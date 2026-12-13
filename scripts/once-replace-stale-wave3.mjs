@@ -13,6 +13,7 @@ const summary = process.env.GITHUB_STEP_SUMMARY
 let oldCancelled = false
 let dispatchAccepted = false
 let discovered = ''
+let discoveredStatus = ''
 const summarize = (line) => { if (summary) appendFileSync(summary, line + '\n') }
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 async function gh(path, method = 'GET', body) {
@@ -101,6 +102,7 @@ async function run() {
       item.head_sha === process.env.GITHUB_SHA && item.event === 'workflow_dispatch')
     if (matching.length === 1) {
       discovered = matching[0].html_url
+      discoveredStatus = matching[0].status
       break
     }
     if (matching.length > 1) throw new Error('Multiple new runs found; dispatch was sent only once')
@@ -112,8 +114,11 @@ try {
   summarize('## CarVista wave 3 replacement, read-only preparation')
   summarize('- Old protected job cancelled: https://github.com/' + repo + '/actions/runs/' + oldId)
   summarize('- Replacement workflow SHA: ' + process.env.GITHUB_SHA)
-  summarize('- New protected job awaiting OWNER review: ' + (discovered ||
+  summarize('- Protected dispatch accepted; verified approval-waiting status: ' + (discoveredStatus === 'waiting'))
+  summarize('- New protected job: ' + (discovered ||
     'Run ID has not appeared yet; inspect https://github.com/' + repo + '/actions/workflows/phase-p-wave3-deploy.yml'))
+  if (discoveredStatus && discoveredStatus !== 'waiting')
+    summarize('- Observed status: ' + discoveredStatus + '; OWNER approval-waiting state not yet confirmed.')
   summarize('- This automation did not approve the protected environment or deploy production.')
   console.log('Old run cancellation confirmed; protected replacement dispatch accepted. See summary.')
 } catch (error) {
