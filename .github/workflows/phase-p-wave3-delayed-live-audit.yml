@@ -1,5 +1,11 @@
 name: CarVista third-wave delayed live coverage audit
 on:
+  workflow_dispatch:
+    inputs:
+      expected_release_run_id:
+        description: Exact successful protected third-wave run ID (read-only audit)
+        required: true
+        type: string
   pull_request:
     paths:
       - .github/workflows/phase-p-wave3-delayed-live-audit.yml
@@ -10,6 +16,7 @@ on:
     types: [completed]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: carvista-wave3-delayed-${{ github.event.workflow_run.id }}
   cancel-in-progress: false
@@ -28,12 +35,16 @@ jobs:
       - run: node --test tests/postrelease-wave3.test.js
   audit:
     if: >-
+      ((github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.expected_release_run_id == '49162104678') ||
+      (github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.id == 49162104678 &&
       github.event.workflow_run.event == 'workflow_dispatch' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_sha == 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f' &&
-      github.event.workflow_run.path == '.github/workflows/phase-p-wave3-deploy.yml'
+      github.event.workflow_run.path == '.github/workflows/phase-p-wave3-deploy.yml'))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -49,8 +60,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Require exact successful protected run and minimum five-minute interval
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node review/scripts/verify-wave3-delayed-trigger.mjs 49162104678
       - name: Allow edge deployment propagation before independent audit
-        run: sleep 300
+        run: sleep '${{ steps.release.outputs.wait_seconds }}'
       - name: Recheck every published third-wave path and capture cache contrast on failures
         run: |
           node review/scripts/audit-postrelease-wave3.mjs \
