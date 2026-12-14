@@ -3,14 +3,15 @@
 @font-face { font-family: "Zen Kaku Gothic New CV"; src: url("/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); font-style: normal; font-weight: 500 600; font-display: swap; }
 @font-face { font-family: "Zen Kaku Gothic New CV"; src: url("/fonts/ZenKakuGothicNew-Bold.woff2") format("woff2"); font-style: normal; font-weight: 700 900; font-display: swap; }
 :root {
-  color-scheme: dark;
-  --cv-paper: #0d0e10;
-  --cv-surface: #151719;
-  --cv-ink: #f1f0eb;
-  --cv-secondary: #b7b9b6;
-  --cv-line: #343638;
-  --cv-gold: #d6bd83;
-  --cv-radius: 6px;
+  color-scheme: light;
+  --cv-paper: #f6f5f2;
+  --cv-surface: #fff;
+  --cv-ink: #242724;
+  --cv-secondary: #525954;
+  --cv-line: #d9dcd8;
+  --cv-gold: #315368;
+  --cv-radius: 3px;
+
   --cv-font: "Zen Kaku Gothic New CV", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   font-family: var(--cv-font);
   background: var(--cv-paper);
@@ -170,4 +171,334 @@ main a:focus-visible, main button:focus-visible, main input:focus-visible, main 
   .year-finder button { grid-column: 1 / -1; }
   .guide-hero h1, .spacia-code-guide .guide-hero h1 { font-size: clamp(26px, 7vw, 32px); }
   .comparison-hero h1 { font-size: clamp(26px, 7vw, 32px); }
+}
+
+/* 2026 editorial direction: quiet warm paper, natural Japanese typography,
+   photographs on their own dark stage. No remote font or new image asset. */
+html, body { background: var(--cv-paper); color: var(--cv-ink); }
+main { overflow-wrap: normal; }
+main p, main li, main dd { line-height: 1.65; }
+main h1, main h2, main h3 { font-weight: 600; letter-spacing: -.015em; overflow-wrap: break-word; }
+main :is(h1,h2,h3,p,li,dd) { text-wrap: wrap; }
+main a { text-underline-offset: 3px; }
+.section-eyebrow, .comparison-eyebrow, .guide-kicker, .eyebrow,
+.generation-quick-guide-heading p { font-family: var(--cv-font); letter-spacing: 0; text-transform: none; opacity: 1; color: var(--cv-secondary); }
+.section-eyebrow { display: none; }
+.mobile-site-header { background: var(--cv-paper); color: var(--cv-ink); border-bottom: 1px solid var(--cv-line); }
+.mobile-site-header a, .mobile-home-link, .mobile-site-logo { color: var(--cv-ink); }
+.mobile-scroll-top { background: var(--cv-surface); color: var(--cv-ink); }
+
+/* Home: one photograph-led example with the real search directly next to it. */
+#home { max-width: 1180px; background: var(--cv-paper); }
+.home-hero { display: block; min-height: 0; padding: 64px 24px 34px; background: var(--cv-paper); }
+.home-hero-layout { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; }
+.home-hero-copy { max-width: none; }
+.home-hero-title { font-size: clamp(25px, 3.1vw, 34px); font-weight: 600; line-height: 1.18; letter-spacing: -.025em; }
+.home-hero-tagline { margin-top: 16px; font-size: clamp(16px, 2vw, 19px); font-weight: 500; line-height: 1.55; white-space: normal; }
+.home-hero-desc { margin-top: 8px; max-width: 33ch; font-size: 13px; line-height: 1.65; color: var(--cv-secondary); }
+#home .model-finder { margin: 27px 0 0; padding: 0; border: 0; }
+#home .model-finder > label { margin-bottom: 9px; font-size: 13px; font-weight: 600; }
+#home .model-finder input, #home .year-finder select { background-color: #fff; color: var(--cv-ink); border: 1px solid #a8afac; box-shadow: none; }
+#home .model-finder input::placeholder { color: #68716e; }
+#home .model-finder button, #home .year-finder button { color: #fff; background: var(--cv-gold); border: 0; }
+#home .model-finder .model-finder-help { margin-top: 8px; color: var(--cv-secondary); font-size: 12px; }
+#home .model-finder li a { color: var(--cv-ink); background: #fff; }
+#home .model-finder li a:hover, #home .model-finder li a.is-active { background: #e9efed; }
+.home-hero-evolution { color: var(--cv-ink); }
+.home-hero-evolution-head { margin-bottom: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.home-hero-evolution-head span { color: var(--cv-ink); opacity: 1; }
+.home-hero-evolution-grid { gap: 5px; }
+.home-hero-era { overflow: hidden; background: #222; }
+.home-hero-evolution-caption { justify-content: flex-start; margin-top: 9px; color: var(--cv-gold); font-size: 12px; letter-spacing: 0; }
+.home-hero-evolution-caption strong { color: var(--cv-gold); font-weight: 500; }
+.all-cars { padding-top: 28px; }
+.all-cars-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.all-cars-heading { margin: 0; font-size: 21px; }
+.all-cars-count { margin: 0; color: var(--cv-secondary); font-size: 12px; white-space: nowrap; opacity: 1; }
+.year-finder { border-top: 1px solid var(--cv-line); padding-top: 18px; }
+.year-finder-heading h3 { font-size: 15px; }
+#home .year-finder label { color: var(--cv-secondary); opacity: 1; font-size: 12px; }
+#home .year-finder select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23242724' stroke-width='1.8' fill='none'/%3E%3C/svg%3E"); }
+.year-finder-result > p { color: var(--cv-secondary); }
+.year-candidate { background: #fff; color: var(--cv-ink); }
+.model-directory-wrap, .maker-filter { border-color: var(--cv-line); }
+.model-directory-wrap summary, .model-directory-wrap p { color: var(--cv-ink); }
+.maker-filter > span, .maker-filter > p { color: var(--cv-secondary); opacity: 1; font-size: 12px; }
+.maker-filter button { border-color: var(--cv-line); color: var(--cv-ink); border-radius: var(--cv-radius); font-family: var(--cv-font); font-weight: 500; }
+.maker-filter button[aria-pressed="true"] { border-color: var(--cv-gold); color: #fff; background: var(--cv-gold); }
+.maker-name { color: var(--cv-ink); font-weight: 600; letter-spacing: 0; opacity: 1; }
+.mini-card { background: none; border: 0; border-radius: 0; gap: 7px; color: var(--cv-ink); }
+.mini-card-photo { background: #202226; }
+.mini-card-name { padding: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.comparison-links { border-top: 1px solid var(--cv-line); }
+.comparison-links h2 { margin: 0; color: var(--cv-ink); }
+.comparison-links-grid { margin-top: 14px; gap: 0; }
+.comparison-links-grid a { color: var(--cv-ink); border-color: var(--cv-line); font-weight: 500; }
+.about { padding-top: 28px; padding-bottom: 28px; }
+.about-text { color: var(--cv-secondary); opacity: 1; font-weight: 400; }
+.policy, .site-updates { border-color: var(--cv-line); }
+.policy-text, .policy-link, .policy a, .site-updates li, .site-updates time { color: var(--cv-secondary); opacity: 1; }
+.policy a:hover { color: var(--cv-gold); }
+
+/* Comparison pages: a shared publication layout, with the images on charcoal. */
+.comparison-hero { padding-top: 30px; }
+.comparison-home, .comparison-eyebrow { color: var(--cv-secondary); font-family: var(--cv-font); letter-spacing: 0; opacity: 1; }
+.comparison-eyebrow { margin-top: 24px; }
+.comparison-hero h1 { font-size: clamp(25px, 3.8vw, 35px); line-height: 1.38; }
+.comparison-intro { color: var(--cv-secondary); opacity: 1; font-size: 14px; }
+.share-button, .copy-button { color: var(--cv-ink); border: 1px solid var(--cv-line); background: #fff; border-radius: var(--cv-radius); font-family: var(--cv-font); }
+.comparison-pair-basis, .comparison-pair-basis strong, .comparison-image-context summary,
+.comparison-image-context p, .comparison-basis { color: var(--cv-secondary); }
+.comparison-card { color: var(--cv-ink); background: #fff; border: 1px solid var(--cv-line); border-radius: var(--cv-radius); }
+.comparison-card-copy { padding: 12px 10px 16px; }
+.comparison-card-meta { opacity: 1; color: var(--cv-secondary); }
+.comparison-card-note { color: var(--cv-secondary); opacity: 1; }
+.comparison-image-context, .comparison-deep-dive, .comparison-reading article { border-color: var(--cv-line); }
+.comparison-guide-note p, .comparison-deep-dive > summary span, .verification-flow p,
+.comparison-decision article p, .comparison-sources > p, .comparison-spec-condition,
+.comparison-spec-list dt { color: var(--cv-secondary); opacity: 1; }
+.comparison-decision article, .comparison-spec-list article, .verification-flow li { background: none; border-color: var(--cv-line); }
+.verification-flow li > span { color: var(--cv-gold); border-color: var(--cv-gold); }
+.comparison-sources a { color: var(--cv-gold); }
+
+/* Vehicle pages preserve the existing dark image theater; reading areas are light. */
+.hero, .hero-copy { color: #f6f5f2; }
+.hero-copy h1 { font-size: clamp(27px, 4vw, 36px); }
+.page-share, .timeline, .generation-quick-guide, .detail-visual, .detail, .policy { border-color: var(--cv-line); }
+.page-share .visual-policy-note, .page-share p, .timeline-heading span,
+.timeline-scroll-hint, .generation-quick-guide-heading > span, .generation-quick-guide-points span,
+.generation-quick-facts li { color: var(--cv-secondary); opacity: 1; }
+.page-share button, .generation-quick-guide nav a { color: var(--cv-ink); border-color: var(--cv-line); font-family: var(--cv-font); border-radius: var(--cv-radius); }
+.timeline-item { color: #f6f5f2; }
+.timeline-current, .timeline-status { color: var(--cv-gold); background: none; border-color: var(--cv-line); }
+.generation-quick-guide-points article { border-color: var(--cv-line); background: none; }
+.guide-hero p, .guide-answer p, .sibling-guide article p { color: var(--cv-secondary); }
+.guide-kicker, .code, .guide-answer h2 { color: var(--cv-gold) !important; letter-spacing: 0; }
+.guide-answer { border-color: var(--cv-gold); }
+.guide-actions a { color: #fff; background: var(--cv-gold); }
+
+@media (max-width: 699px) {
+  .home-hero { padding: 46px 20px 22px; }
+  .home-hero-layout { grid-template-columns: 1fr; gap: 24px; }
+  .home-hero-tagline { margin-top: 8px; }
+  .home-hero-desc { margin-top: 5px; }
+  #home .model-finder { margin-top: 16px; }
+  .home-hero-evolution-head { margin-bottom: 7px; }
+  .home-hero-evolution-grid { gap: 3px; }
+  .home-hero-evolution-caption { margin-top: 7px; }
+  .all-cars { padding-top: 14px; }
+  .year-finder { padding-top: 13px; }
+  .comparison-hero h1, .guide-hero h1 { font-size: 27px; }
+}
+
+/* Reading surfaces previously inherited light-on-charcoal copy. Keep only
+   photographs and the generation picker dark; the surrounding story is ink. */
+#car-page, #generation-comparison-page { color: var(--cv-ink); }
+.comparison-answer, .comparison-decision, .comparison-specs, .comparison-sources,
+.comparison-reading, .comparison-focus, .comparison-next, .comparison-cta,
+.comparison-trust, .comparison-more, .comparison-guide-note { color: var(--cv-ink); }
+.comparison-answer > p:last-child, .comparison-reading-disclosure > summary span,
+.comparison-deep-dive > summary span, .comparison-focus-intro,
+.comparison-focus figcaption span, .comparison-next-card small,
+.comparison-next-grid span, .comparison-cta > span, .comparison-trust a,
+.comparison-next-grid b, .comparison-more { color: var(--cv-secondary); opacity: 1; }
+.comparison-focus figure { background: none; border-top: 1px solid var(--cv-line); border-radius: 0; box-shadow: none; }
+.comparison-focus figcaption { padding: 12px 0; }
+.comparison-reading-disclosure, .comparison-deep-dive { border-color: var(--cv-line); }
+.comparison-sources a, .comparison-trust a { color: var(--cv-gold); }
+.comparison-cta a, .comparison-next-grid a { color: var(--cv-ink); border-color: var(--cv-line); }
+.comparison-cta p { color: var(--cv-secondary); border-color: var(--cv-line); }
+.comparison-spec-list dl div { border-color: var(--cv-line); }
+.comparison-next-grid a:hover, .comparison-next-grid a:focus-visible { background: #fff; }
+.comparison-hero .comparison-eyebrow, .comparison-answer .comparison-eyebrow,
+.comparison-reading .comparison-eyebrow, .comparison-focus .comparison-eyebrow,
+.comparison-next .comparison-eyebrow, .comparison-decision .comparison-eyebrow,
+.comparison-specs .comparison-eyebrow, .comparison-sources .comparison-eyebrow { margin-top: 0; }
+.comparison-pair-basis { color: var(--cv-secondary); }
+.comparison-pair-basis strong { color: var(--cv-ink); }
+.comparison-eyebrow, #car-page .next-discovery-eyebrow,
+#car-page .vehicle-guides-heading > p, #car-page .generation-guide-heading > p,
+#car-page .page-references-heading > p, #car-page .generation-quick-guide-heading > p {
+  display: none;
+}
+.comparison-hero { padding-bottom: 24px; }
+.comparison-answer { padding-top: 8px; padding-bottom: 14px; }
+.comparison-answer h2 { margin-bottom: 8px; }
+.comparison-grid { padding-bottom: 20px; }
+.comparison-next-grid { gap: 0; }
+
+/* Vehicle pages: keep the image hero and selector on charcoal, switch the
+   reading sections to paper with explicit ink rather than inherited white. */
+#car-page .hero { background: #101215; }
+#car-page .hero-copy, #car-page .hero-copy .eyebrow { color: #fff; }
+#car-page .hero-copy .eyebrow, #car-page .hero-copy .tagline,
+#car-page .page-share > p:not(.visual-policy-note),
+#car-page .next-discovery-heading > p:last-child,
+#car-page .vehicle-guides-heading > span { display: none; }
+#car-page .timeline-item { color: #fff; }
+#car-page .timeline-tag, #car-page .timeline-model, #car-page .timeline-year { color: #f6f5f2; }
+#car-page .timeline-status { color: #b5d4e4; }
+#car-page .detail-info, #car-page .detail-info p, #car-page .detail-info li,
+#car-page .generation-quick-guide, #car-page .generation-quick-guide h2,
+#car-page .generation-quick-guide-points article, #car-page .generation-quick-guide-points p,
+#car-page .vehicle-decision, #car-page .vehicle-decision details,
+#car-page .comparison-followups, #car-page .comparison-followups a,
+#car-page .next-discovery, #car-page .references, #car-page .policy { color: var(--cv-ink); }
+#car-page .generation-quick-guide-heading p { color: var(--cv-secondary); font-family: var(--cv-font); letter-spacing: 0; }
+#car-page .generation-quick-guide-points article, #car-page .generation-quick-guide-points p,
+#car-page .comparison-followups a, #car-page .vehicle-decision details,
+#car-page .vehicle-decision details a { border-color: var(--cv-line); }
+#car-page .generation-quick-guide-points article { background: none; }
+#car-page .generation-quick-guide-points p, #car-page .vehicle-decision details p { color: var(--cv-secondary); }
+#car-page .next-discovery a, #car-page .references a { color: var(--cv-ink); }
+#car-page .next-discovery, #car-page .generation-guide, #car-page .vehicle-guides,
+#car-page .page-references, #car-page .page-trust-nav { color: var(--cv-ink); border-color: var(--cv-line); }
+#car-page .next-discovery-heading > p:last-child,
+#car-page .generation-guide-heading > span, #car-page .vehicle-guides-heading > span,
+#car-page .page-references-note, #car-page .page-references-heading > span,
+#car-page .page-references-list li > span, #car-page .page-references-contact,
+#car-page .page-trust-nav a, #car-page .generation-guide-grid span,
+#car-page .vehicle-guides-grid span, #car-page .generation-quick-guide-points span,
+#car-page .generation-quick-guide-points p, #car-page .detail-info :is(p,span,small,li) {
+  color: var(--cv-secondary); opacity: 1; font-weight: 400;
+}
+#car-page .generation-quick-guide-points article strong,
+#car-page .generation-guide-grid strong, #car-page .vehicle-guides-grid strong { color: var(--cv-ink); }
+#car-page .generation-guide-grid article, #car-page .vehicle-guides-grid a {
+  min-height: 0; border: 0; border-top: 1px solid var(--cv-line);
+  border-radius: 0; background: none; padding: 12px 0; color: var(--cv-ink);
+}
+#car-page .generation-guide-grid b, #car-page .vehicle-guides-grid b { color: var(--cv-gold); opacity: 1; }
+#car-page .discovery-card { background: none; color: var(--cv-ink); border-radius: var(--cv-radius); box-shadow: none; }
+#car-page .discovery-card-meta { padding: 10px 1px; }
+#car-page .discovery-card-maker { color: var(--cv-secondary); opacity: 1; letter-spacing: 0; }
+#car-page .discovery-card-name, #car-page .discovery-card-arrow { color: var(--cv-ink); opacity: 1; }
+#car-page .page-references-list, #car-page .page-references-list li,
+#car-page .history-disclosure > summary { border-color: var(--cv-line); }
+#car-page .page-references-list a, #car-page .page-references-contact a,
+#car-page .page-trust-nav a { color: var(--cv-gold); }
+#car-page .generation-quick-guide { padding-bottom: 18px; }
+#car-page .generation-quick-guide-heading > span { color: var(--cv-secondary); opacity: 1; }
+#car-page .detail-eyebrow, #car-page .detail-meta { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); letter-spacing: 0; }
+#car-page .detail-eyebrow .detail-dot, #car-page .detail-meta .detail-dot { opacity: 1; }
+#car-page .facelift-toggle { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
+#car-page .facelift-toggle-label { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
+#car-page .facelift-note.is-open, #car-page .facelift-list li { color: var(--cv-secondary); opacity: 1; font-family: var(--cv-font); }
+#car-page .generation-quick-guide-points { gap: 0; }
+#car-page .next-discovery, #car-page .vehicle-guides, #car-page .page-references { padding-top: 28px; padding-bottom: 28px; }
+#car-page .vehicle-guides-heading, #car-page .page-references-heading { padding-top: 0; }
+
+/* Long-form comparison widgets use the same paper/ink scheme. Their dark
+   specification tables remain a deliberate separate surface. */
+.lc-visual-context, .lc-visual-context summary, .lc-context-intro,
+.comparison-compact-reminder, .comparison-compact-reminder strong,
+.lc-visual-points p, .lc-visual-points.is-compact summary,
+.lc-image-cue strong, .lc-image-cue span, .lc-note, .lc-source a,
+.lc-related-card small { color: var(--cv-secondary); opacity: 1; }
+.lc-visual-points.is-compact summary, .lc-image-cue strong,
+.comparison-compact-reminder strong { color: var(--cv-ink); }
+.lc-visual-points > div, .lc-visual-points.is-compact details,
+.lc-quick-facts article, .lc-grid article, .lc-related-card {
+  border-color: var(--cv-line); background: none; border-radius: 0;
+}
+.lc-visual-points.is-compact details { border-width: 1px 0 0; }
+.lc-visual-points.is-compact summary { padding-left: 0; font-weight: 600; }
+.lc-visual-points.is-compact p { padding-left: 0; }
+.lc-car-copy small, .lc-car-details summary, .lc-image-cue b,
+.lc-quick-facts small, .lc-quick-facts strong, .lc-grid h3,
+.lc-related-card, .lc-related-card strong { color: var(--cv-ink); }
+.lc-car-details summary, .lc-image-cue b { color: var(--cv-gold); letter-spacing: 0; }
+.lc-quick-facts span, .lc-grid p { color: var(--cv-secondary); opacity: 1; }
+.lc-related-card small { color: var(--cv-secondary); }
+.lc-related-card:hover, .lc-related-card:focus-visible { background: #fff; }
+.lc-progressive > summary, .lc-visual-context { border-color: var(--cv-line); }
+.lc-progressive > summary small, .lc-visual-context summary { color: var(--cv-gold); }
+.lc-source a { color: var(--cv-gold); }
+
+/* Editorial treatment: ordinary text and photographs carry the hierarchy.
+   Keep boundaries only for form fields, selected controls and real tables. */
+.maker-filter { border: 0; padding: 0; margin: 0 0 22px; }
+.maker-filter > span { margin-bottom: 5px; }
+.maker-filter > div { gap: 2px 18px; border-bottom: 1px solid var(--cv-line); }
+.maker-filter button, .maker-filter button[aria-pressed="true"] {
+  min-height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: none; color: var(--cv-secondary);
+  font-size: 13px; font-weight: 400;
+}
+.maker-filter button[aria-pressed="true"] { color: var(--cv-ink); border-bottom-color: var(--cv-ink); font-weight: 600; }
+.maker-filter > p { margin: 7px 0 0; }
+.maker-name { margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+.mini-card, .mini-card:not(.mini-card--soon):is(:hover,:focus-visible,:active) {
+  border: 0; border-radius: 0; box-shadow: none; transform: none;
+}
+.mini-card-photo { border-radius: 0; }
+.mini-card-name { padding: 0; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.mini-card-soon-label { padding: 0; margin: 0; letter-spacing: 0; }
+.mini-card:not(.mini-card--soon):focus-visible { outline-offset: 4px; }
+.model-finder li .model-result-kind { padding: 0; border: 0; border-radius: 0; color: var(--cv-secondary); font-size: 11px; }
+.model-finder li a:hover, .model-finder li a.is-active { color: var(--cv-ink); background: #e9efed; }
+.year-candidate { padding: 12px 0; border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+.year-result-actions a { padding: 6px 0; border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 4px; color: var(--cv-gold); }
+.model-directory-group a { padding: 11px 0; border-radius: 0; background: none; }
+
+.comparison-card, html[data-comparison="voxy-noah"] .comparison-grid .comparison-card {
+  overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.comparison-card:is(:hover,:focus-visible,:active) { transform: none; box-shadow: none; }
+.comparison-card img { border-radius: 0; }
+.comparison-card-copy, html[data-comparison="voxy-noah"] .comparison-grid .comparison-card-copy { padding: 11px 0 18px; }
+.comparison-card-name { font-weight: 500; }
+.comparison-card-meta { font-size: 12px; }
+.comparison-next-grid a, .comparison-next-grid > div, .comparison-next-grid .comparison-next-card {
+  border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; padding: 14px 0;
+}
+.comparison-cta p { width: auto; padding: 0; border: 0; border-radius: 0; letter-spacing: 0; }
+.verification-flow li > span { width: auto; height: auto; display: inline; border: 0; border-radius: 0; }
+.comparison-image-context, .comparison-notebook { border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; }
+.lc-image-labels { gap: 0 12px; }
+.lc-image-labels span { padding: 0; border: 0; border-radius: 0; background: none; color: var(--cv-secondary); font-size: 11px; line-height: 1.6; }
+.lc-image-labels span + span::before { content: "・"; margin-right: 12px; }
+.lc-visual-points > div, .lc-visual-points.is-compact details { border-width: 1px 0 0; border-color: var(--cv-line); background: none; padding: 12px 0; }
+.lc-image-cue, .lc-quick-facts article, .lc-grid article, .lc-related-card { border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+.lc-related-card:hover, .lc-related-card:focus-visible { background: none; }
+.lc-visual-points.is-compact summary, .lc-visual-points.is-compact p { padding-left: 0; padding-right: 0; }
+.comparison-view-toggle, html[data-comparison="voxy-noah"] .comparison-view-toggle {
+  padding: 0; border: 0; border-bottom: 1px solid var(--cv-line); border-radius: 0; background: none;
+}
+.comparison-view-toggle button, html[data-comparison="voxy-noah"] .comparison-view-toggle button,
+.comparison-view-toggle button[aria-pressed="true"] {
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  color: var(--cv-secondary); font-weight: 400;
+}
+.comparison-view-toggle button[aria-pressed="true"], html[data-comparison="voxy-noah"] .comparison-view-toggle button[aria-pressed="true"] {
+  color: var(--cv-ink); border-bottom-color: var(--cv-ink); font-weight: 600;
+}
+.guide-answer { border: 0; padding: 0; }
+.guide-answer h2 { color: var(--cv-ink) !important; }
+.guide-kicker, .code { letter-spacing: 0; }
+#car-page .generation-quick-guide-points article, #car-page .vehicle-decision details,
+#car-page .comparison-followups a { border: 0; border-top: 1px solid var(--cv-line); border-radius: 0; background: none; }
+#car-page .timeline-status, #car-page .timeline-current { border: 0; background: none; border-radius: 0; }
+#car-page .discovery-card { border: 0; border-radius: 0; }
+
+@media (max-width: 699px) {
+  .maker-filter > div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .maker-filter button { flex: 0 0 auto; }
+  .mini-card-name { padding: 0; }
+  .lc-visual-first .lc-car-copy { padding: 11px 0 16px; }
+}
+
+/* The guide templates were authored on charcoal. Keep their explanatory copy
+   readable when the shared paper background is applied. */
+.sibling-guide .guide-hero p, .sibling-guide .guide-answer p,
+.sibling-guide section > p, .sibling-guide .steps,
+.sibling-guide .guide-visual figcaption, .sibling-guide .source-note,
+.sibling-guide .guide-table caption, .sibling-guide .sibling-grid article p,
+.sienta-code-guide .guide-visual figcaption, .sienta-code-guide .source-note {
+  color: var(--cv-secondary); opacity: 1;
+}
+.sibling-guide .guide-answer strong { color: var(--cv-ink); }
+.sibling-guide .guide-footer { gap: 12px 18px; }
+@media (max-width: 699px) {
+  .sibling-guide { padding-top: 72px; }
 }
