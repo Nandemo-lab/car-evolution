@@ -1,11 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "carvista-static-preview",
+  "main": "./src/preview-gate.js",
   "compatibility_date": "2026-11-04",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./dist-cloudflare-preview",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "none",
     "not_found_handling": "404-page"
   }

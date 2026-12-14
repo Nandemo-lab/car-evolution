@@ -12,16 +12,16 @@ export function homeCatalog(cars) {
 function groupByMaker(cars, roadmap) {
   const groups = new Map()
   const makerLabels = new Map([
-    ['toyota', 'TOYOTA'],
-    ['nissan', 'NISSAN'],
-    ['honda', 'HONDA'],
-    ['mitsubishi', 'MITSUBISHI'],
-    ['suzuki', 'SUZUKI'],
-    ['daihatsu', 'DAIHATSU'],
-    ['mazda', 'MAZDA'],
-    ['subaru', 'SUBARU'],
+    ['toyota', 'トヨタ'],
+    ['nissan', '日産'],
+    ['honda', 'ホンダ'],
+    ['mitsubishi', '三菱'],
+    ['suzuki', 'スズキ'],
+    ['daihatsu', 'ダイハツ'],
+    ['mazda', 'マツダ'],
+    ['subaru', 'スバル'],
   ])
-  const normalizeMaker = (maker = '') => makerLabels.get(String(maker).trim().toLowerCase()) || String(maker).trim().toUpperCase()
+  const normalizeMaker = (maker = '') => makerLabels.get(String(maker).trim().toLowerCase()) || String(maker).trim()
   for (const car of cars) {
     const maker = normalizeMaker(car.maker)
     if (!groups.has(maker)) groups.set(maker, { maker, cars: [], comingSoon: [] })
@@ -59,7 +59,7 @@ export function homeCarsHtml(cars, roadmap = []) {
           <div class="mini-card mini-card--soon" aria-disabled="true">
             <span class="mini-card-photo"></span>
             <span class="mini-card-name">${item.name}</span>
-            <span class="mini-card-soon-label">Coming Soon</span>
+            <span class="mini-card-soon-label">追加予定</span>
           </div>`
           )
           .join('')}

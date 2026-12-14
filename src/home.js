@@ -63,14 +63,6 @@ function initScrollFade() {
   els.forEach((el) => observer.observe(el))
 }
 
-function initHeroCta() {
-  const cta = document.getElementById('home-cta')
-  cta.addEventListener('click', (event) => {
-    event.preventDefault()
-    document.getElementById('all-cars').scrollIntoView({ behavior: 'smooth', block: 'start' })
-  })
-}
-
 function initGrowthEvents() {
   document.querySelector('.home-hero-evolution')?.addEventListener('click', () => {
     trackEvent('open_hero_example', { vehicle: 'VOXY' })
@@ -98,10 +90,9 @@ function initGrowthEvents() {
 function renderAllCarsSummary(cars, roadmap) {
   const el = document.getElementById('all-cars-count')
   const count = homeCatalog(cars).length
-  const modelWord = count === 1 ? 'Model' : 'Models'
-  let text = `${count} ${modelWord}`
+  let text = `${count}車種を掲載`
   if (roadmap.length > 0) {
-    text += ` · ${roadmap.length} Coming Soon`
+    text += ` · 追加予定${roadmap.length}車種`
   }
   el.textContent = text
 }
@@ -140,7 +131,6 @@ document.getElementById('auto-comparison-links').innerHTML = homeComparisonLinks
 renderAllCarsSummary(cars, roadmap)
 initMakerFilter()
 initScrollFade()
-initHeroCta()
 initGrowthEvents()
 
 bindModelFinder(homeCatalog(cars))
