@@ -172,6 +172,37 @@ test('production repair requires all 461 live URLs including the fixed second wa
   assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
 })
 
+test('661 URL repair accepts the confirmed wave 3 paths and fails closed on rollback or replacement', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-wave3-repair-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-wave3-output-'))
+  const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-o-wave3-urls.json', import.meta.url), 'utf8'))
+  const baseline = JSON.parse(await readFile(new URL('../docs/operations/production-baseline.json', import.meta.url), 'utf8')).lastOwnerConfirmedProduction
+  const live = [...fixed.baselinePaths, ...fixed.selected.map(row => row.path)]
+  assert.equal(new Set(live).size, 661)
+  const selection = { releaseType: 'production-repair', targetCount: 0, selected: [], productionBaseline: baseline }
+  const packageAt = (published, chosen = selection) => auditAndPackageStage({ dist: root, output,
+    liveXml: sitemap(published), candidateXml: sitemap([...live, '/future.html', '/replacement.html']),
+    selection: chosen, candidateSha: 'c'.repeat(40) })
+
+  await assert.rejects(packageAt(fixed.baselinePaths), /exactly 661/)
+  await assert.rejects(packageAt([...live.slice(0, -1), '/replacement.html']), /confirmed third-wave baseline/)
+  await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, workerVersion: 'old-worker' } }),
+    /confirmed third-wave baseline/)
+  for (const path of [...live, '/future.html', '/replacement.html']) {
+    const file = join(root, path === '/' ? 'index.html' : path.slice(1))
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(file, page(path))
+  }
+  await writeFile(join(root, '404.html'), page('/404.html'))
+  const liveXml = sitemap(live)
+  const result = await packageAt(live)
+  assert.equal(result.stagedUrlCount, 661)
+  assert.equal(result.addedUrlCount, 0)
+  assert.equal(result.deferredUrlCount, 2)
+  assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), liveXml)
+  await assert.rejects(readFile(join(output, 'future.html')), /ENOENT/)
+})
+
 test('1000 URL refresh preserves every published path and withholds all 39 unapproved candidates', async () => {
   const root = await mkdtemp(join(tmpdir(), 'carvista-thousand-source-'))
   const output = await mkdtemp(join(tmpdir(), 'carvista-thousand-refresh-'))
