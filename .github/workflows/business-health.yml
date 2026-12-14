@@ -1,0 +1,20 @@
+name: Three-site public health
+on:
+  pull_request:
+    paths: ['scripts/check-business-health.mjs', 'tests/business-health.test.js', '.github/workflows/business-health.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '13 0 * * *'
+permissions:
+  contents: read
+jobs:
+  read-only-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/business-health.test.js
+      - run: node scripts/check-business-health.mjs
