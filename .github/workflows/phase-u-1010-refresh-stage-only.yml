@@ -1,7 +1,7 @@
-name: CarVista ROOX 1010 URL official editorial refresh isolated
+name: CarVista combined 1010 URL editorial refresh isolated
 on:
   push:
-    branches: ['codex/roox-1010-trend-refresh-stage-20261216']
+    branches: ['codex/batched-1010-refresh-stage-20261216']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: e057dae2ffe2550eddb641502d3833ceec139c9c
+          ref: fbd034ae9f60942de9f6c121b798ec57366a3406
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,9 +23,10 @@ jobs:
           node-version: '22'
       - name: Build frozen candidate and protect approved images
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = e057dae2ffe2550eddb641502d3833ceec139c9c
+          test "$(git -C candidate rev-parse HEAD)" = fbd034ae9f60942de9f6c121b798ec57366a3406
           cd candidate
           npm ci
+          node --test tests/roox-2026-refresh.test.js tests/freed-delica-2026-refresh.test.js
           npm run build:cloudflare > /tmp/carvista-1010-refresh-build.log 2>&1 || { tail -80 /tmp/carvista-1010-refresh-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -35,7 +36,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-1010.xml
           node gate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-live-1010.xml candidate/dist/sitemap.xml candidate/dist \
-            /tmp/carvista-1010-refresh-stage e057dae2ffe2550eddb641502d3833ceec139c9c \
+            /tmp/carvista-1010-refresh-stage fbd034ae9f60942de9f6c121b798ec57366a3406 \
             gate/docs/operations/phase-u-1010-refresh-baseline.json
           cmp /tmp/carvista-live-1010.xml /tmp/carvista-1010-refresh-stage/sitemap.xml
           node --input-type=module <<'NODE'
@@ -69,16 +70,32 @@ jobs:
           try {
             for(const width of [375,390,430]) {
               const page=await browser.newPage({viewport:{width,height:844}})
-              for(const path of ['/cars/roox.html','/roox-b4-vs-bb.html']) {
+              const expected={
+                '/cars/roox.html':['198万2,200円','ROCK CREEK'],
+                '/roox-b4-vs-bb.html':['198万2,200円','ROCK CREEK'],
+                '/cars/freed.html':['2026年11月','AIR EX'],
+                '/freed-gen2-vs-gen3.html':['344万4,100円','BLACK STYLE'],
+                '/cars/delica-mini.html':['2026年12月','200万9,700円'],
+                '/delica-mini-b3-vs-ba.html':['200万9,700円','非装着'],
+                '/delica-mini-ba-ek-space-2025-five-vs-three-modes.html':['1,843,600円','1,895,300円']
+              }
+              for(const path of Object.keys(expected)) {
                 const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
                 await page.waitForFunction(()=>window.__carvistaStageGuardReady===true)
-                if(path==='/cars/roox.html') {await page.locator('#generation-guide-summary').click()} else {await page.getByText('装備差・公式根拠・注意事項',{exact:true}).click()}
+                if(path.startsWith('/cars/')) {
+                  const guide=page.locator('#generation-guide-summary')
+                  if(await guide.count()) await guide.click()
+                  for(const details of await page.locator('details:not([open]) > summary').all()) if(await details.isVisible()) await details.click()
+                } else {
+                  const more=page.getByText('装備差・公式根拠・注意事項',{exact:true})
+                  if(await more.count()) await more.click()
+                }
                 const result=await page.evaluate(async()=>{const images=[...document.images];for(const image of images) image.loading='eager';await Promise.allSettled(images.map(image=>image.decode()));return {text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:images.filter(x=>!x.complete||!x.naturalWidth).length}})
-                if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width+' '+JSON.stringify({status:response.status(),price:result.text.includes('198万2,200円'),model:result.text.includes('ROCK CREEK'),overflow:result.overflow,broken:result.broken}))
+                if(response.status()!==200||!expected[path].every(x=>result.text.includes(x))||result.overflow||result.broken) throw Error(path+' failed '+width+' '+JSON.stringify({status:response.status(),matched:expected[path].filter(x=>result.text.includes(x)),overflow:result.overflow,broken:result.broken}))
               }
               await page.close()
             }
-            console.log('ROOX 2 pages x 3 widths passed')
+            console.log('7 editorial pages x 3 widths passed')
           } finally { await browser.close() }
           NODE
       - name: Audit every rendered page, mobile and six approved ads
