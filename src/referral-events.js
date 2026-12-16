@@ -19,9 +19,9 @@ export function referralClickDetails(wrapper, clickTarget, pagePath) {
       const link = new URL(anchor.href)
       const pixel = new URL(wrapper.querySelector('img[src]')?.src)
       if (link.protocol !== 'https:' || link.hostname !== 'px.a8.net' || link.pathname !== '/svt/ejp' ||
-          link.username || link.password || link.hash || link.searchParams.size !== 1 ||
+          link.username || link.password || link.port || link.hash || link.searchParams.size !== 1 ||
           !link.searchParams.get('a8mat') || pixel.protocol !== 'https:' ||
-          pixel.username || pixel.password ||
+          pixel.username || pixel.password || pixel.port ||
           pixel.hash || pixel.searchParams.size !== 1 ||
           !/^www\d+\.a8\.net$/.test(pixel.hostname) || pixel.pathname !== '/0.gif' ||
           pixel.searchParams.get('a8mat') !== link.searchParams.get('a8mat')) return null

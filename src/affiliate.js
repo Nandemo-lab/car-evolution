@@ -30,6 +30,8 @@ const valuationPages = new Set([
   '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html',
   '/tanto-la600s-vs-la650s.html',
 ])
+// Return a copy for offline review; never expose the live renderer allowlist.
+export function approvedValuationPages() { return [...valuationPages] }
 
 // A stock inquiry is a purchase action, not a valuation action. Keep it
 // separate from both the six existing valuation placements and Gulliver's
@@ -111,6 +113,7 @@ const journeys = [
 
 // The publisher-supplied A8 anchor and impression pixel are a single creative.
 // A partner ID alone is insufficient evidence that an arbitrary URL is approved.
+// Structural validation only: current partner authorization requires separately verified A8 evidence.
 export function isAuthenticA8Creative(creative) {
   if (typeof creative !== 'string' || /<script|\son\w+\s*=|javascript:|<iframe|<form/i.test(creative)) return false
   const anchors = [...creative.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi)]
@@ -125,7 +128,9 @@ export function isAuthenticA8Creative(creative) {
     return link.protocol === 'https:' && link.hostname === 'px.a8.net' && link.pathname === '/svt/ejp' &&
       pixel.protocol === 'https:' && /^www\d+\.a8\.net$/.test(pixel.hostname) && pixel.pathname === '/0.gif' &&
       Boolean(link.searchParams.get('a8mat')) && link.searchParams.get('a8mat') === pixel.searchParams.get('a8mat') &&
-      !link.username && !link.password && !pixel.username && !pixel.password
+      link.searchParams.size === 1 && pixel.searchParams.size === 1 &&
+      !link.username && !link.password && !pixel.username && !pixel.password &&
+      !link.port && !pixel.port && !link.hash && !pixel.hash
   } catch { return false }
 }
 
