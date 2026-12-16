@@ -3,7 +3,7 @@
 ## 固定点
 - 開発本線: `codex/phase-n-cont-integrated-20261204`、#712統合SHA `a6203332e7888e984d746e47791340b827e2e8cc`。この記録更新後headはGitHub履歴を参照。候補1,039 URL、公式比較仕様3,169件。#710（RAV4寸法・車庫判断）、#705（STEP WGN公式1件）、#706（VOXY座席ガイド）、#697（売却導線2ページ計測）は開発本線統合済み。
 - 本番: 第4弾保護run [49182457338](https://github.com/Nandemo-lab/car-evolution/actions/runs/49182457338) completed/success。固定source `40c45197353abae230e0759cb54047fff115a7e8`、selection `a1d5ce8b03e3fda1d01ab2b642785d43cb628451`、新Worker `3db7b9b9-09b3-4eab-9be2-79e3364fa031`、旧661 Worker `4da469c5-d5b0-4d78-9922-c87dad789d62`。856 URL、旧661保持/195追加/削除0。保護jobで856全件HTTP/self canonical/画像364/フォント3、hydrated856/保留143、広告6枠、375/390/430pxを検査し成功。rollback skipped。独立実HTTP監査でも856/856が200+self canonical、過去404の5件も200。
-- main `f31c9a2341f906447509585a8a1638f5ed1faad2` の第5弾[保護run 49689382596](https://github.com/Nandemo-lab/car-evolution/actions/runs/49689382596)は、OWNER承認後、1,000 URL版Worker `5fcb6b16-8f7a-4005-80f8-5507cb89ae70` を100%配信した。しかし全件HTTP/canonical監査で `/sienta-2025-z-efour-five-vs-seven-cargo.html` が1回404となり、**失敗として直前856版Worker `3db7b9b9-09b3-4eab-9be2-79e3364fa031` へ自動切り戻し成功**。本番公開は856 URLのまま。CI基準も856のまま。固定source `b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4`、selection `2a4205ff85c75faaf079b2e64dd885635b2bc87d`、main `f31c9a...`。旧856保全/復旧検査成功、1,000版の全数検証は未成功。
+- 失敗時のmain `f31c9a2341f906447509585a8a1638f5ed1faad2` の第5弾[保護run 49689382596](https://github.com/Nandemo-lab/car-evolution/actions/runs/49689382596)は、OWNER承認後、1,000 URL版Worker `5fcb6b16-8f7a-4005-80f8-5507cb89ae70` を100%配信した。しかし全件HTTP/canonical監査で `/sienta-2025-z-efour-five-vs-seven-cargo.html` が1回404となり、**失敗として直前856版Worker `3db7b9b9-09b3-4eab-9be2-79e3364fa031` へ自動切り戻し成功**。本番公開は856 URLのまま。CI基準も856のまま。固定source `b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4`、selection `2a4205ff85c75faaf079b2e64dd885635b2bc87d`、main `f31c9a...`。旧856保全/復旧検査成功、1,000版の全数検証は未成功。
 - [証拠artifact 16950797124](https://github.com/Nandemo-lab/car-evolution/actions/runs/49689382596/artifacts/16950797124)のedge診断では、最初の404直後、同じ失敗URLの通常/ no-cache GETがHTTP200、packaged HTMLとSHA256一致。新Worker100%配信中、IAD MISSで確認。2回目も200。瞬間的404は実測だが原因は未確定。初回失敗レスポンスのヘッダー/POPは残っていない。再配信する前に有限のエッジ安定待機、全1,000件の再監査、持続的エラーなら証拠保存・856へ切り戻す保護workflow修正をPR/CIで確定する。修正版は別の保護ジョブとなり、新たなOWNER承認が必要。
 
 ## 保存済みの改善・進行中
@@ -16,8 +16,9 @@
 - 残39 URL = 第5弾固定源1,036候補からの繰延36 + 最新dev追加Spacia 3。繰延36には編集HOLD 5、選定基準を満たすが枠外8、基準未達23。適格8件のURLは固定manifestに列挙されず未特定。第5弾成功・同数refresh後の隔離ビルドで出典/重複/画像/内部リンクを再判定し、HOLDと未達を自動公開しない。
 
 ## 次の操作
-1. 第5弾失敗後の現856 Workerと856 URL保全を確認し、[workflow修正PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)の専用CI・Mobile CIを確認。初回404の応答情報、有限待機、証拠が一致した場合だけ全1,000再監査を追加。失敗時の切り戻しと診断証拠を維持し、404が持続したら再配信しない。
-2. 固定main SHA・source/selection・対象/切り戻し先を再確認して修正版保護ジョブを準備。OWNERへ直接URLと残存リスク（初回404原因未確定、検出時の一時的404/自動切り戻し）を提示する。承認を迂回しない。
+- [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。新ジョブの起動は自動承認審査が拒否（前回承認は失敗run限定）したため、**未起動・未承認**。回避しない。
+1. OWNERが[修正版第5弾workflow](https://github.com/Nandemo-lab/car-evolution/actions/workflows/phase-r-wave5-1000-deploy.yml)の「Run workflow」で branch `main`、`expected_sha=20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`、`successful_fourth_wave_run_id=49182457338`、`expected_previous_worker_version=3db7b9b9-09b3-4eab-9be2-79e3364fa031` を入力し新ジョブ起動。保護environment `carvista-production` の待機ジョブを、その直接URLで別途Review deployments→Approve and deploy。起動も承認もOWNER操作で、現時点では実行しない。
+2. OWNER操作後、事前856保全と新1,000隔離/全件実HTTP・canonical・画像・広告、後続独立監査、切り戻しの成否を確認。新しい一時的404が発生し得るが、証拠不一致・持続404なら856へ自動復旧。公開前の本番は856。
 3. 成功後のみ1,000全件HTTP/canonical/画像、既存856、広告6枠、ブラウザと独立監査を確認し、開発CI基準を1,000へ更新。次いで1,000同数refresh（#697/#710/#705/#706）と残39を品質ゲートで準備。
 
 ## 計測・制約
