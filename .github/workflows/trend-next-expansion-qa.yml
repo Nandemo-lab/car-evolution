@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0a0f841dbbd3f5d2cf72c747f2c1023ed6b0bd08
+          ref: 912ebe058bd2bc35b092891d538f33fdf0518838
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -20,9 +20,9 @@ jobs:
       - name: Build isolated 1041 source paths; no production package
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 0a0f841dbbd3f5d2cf72c747f2c1023ed6b0bd08
+          test "$(git rev-parse HEAD)" = 912ebe058bd2bc35b092891d538f33fdf0518838
           npm ci
-          npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A30 -B2 '^not ok' /tmp/carvista-next-build.log | head -180 || true; tail -12 /tmp/carvista-next-build.log; exit 1; }
+          npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A30 -B2 '^not ok' /tmp/carvista-next-build.log | head -180 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -100 || true; tail -12 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
