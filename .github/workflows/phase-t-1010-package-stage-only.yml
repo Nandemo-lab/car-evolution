@@ -60,8 +60,9 @@ jobs:
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" gate/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
           node gate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1010-stage http://127.0.0.1:4184
-          node gate/scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
+          ln -s /tmp/carvista-1010-stage gate/dist
           cd gate
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
           node --input-type=module <<'NODE'
           import { chromium } from 'playwright'
           import { readFileSync } from 'node:fs'
