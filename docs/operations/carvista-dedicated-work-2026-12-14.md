@@ -13,7 +13,7 @@
 - 第4・第5弾固定sourceは開発本線の新しい#697計測・#710 SEO・#705仕様・#706ガイドをすべて含まない。第5弾成功後、既存1,000 URLを保全する同数source refreshで取り込む。#695のpackagerと `phase-s-1000-source-refresh-design.md` は準備済みだが、本番1,000の成功Workerと固定refresh源がまだなく、配信workflow未実装。件数だけの拡大を優先しない。
 - 旧Workの [PR #680](https://github.com/Nandemo-lab/car-evolution/pull/680) は未統合。重複と出典を確認するまで統合しない。
 
-- 残39 URL = 第5弾固定源1,036候補からの繰延36 + 最新dev追加Spacia 3。繰延36には編集HOLD 5、選定基準を満たすが枠外8、基準未達23。適格8件のURLは固定manifestに列挙されず未特定。第5弾成功・同数refresh後の隔離ビルドで出典/重複/画像/内部リンクを再判定し、HOLDと未達を自動公開しない。
+- 残39 URL = 第5弾固定源1,036候補からの繰延36 + 最新dev追加Spacia 3。繰延36には編集HOLD 5、選定基準を満たすが枠外8、基準未達23。適格8件は固定sourceの既存 `hasIndividualEvidence` gateで特定: `/crv-rs-2026-black-edition-sensing360.html`, `/noah-90-2026-welcab-type1-type2-seating.html`, `/sienta-10-2026-welcab-type1-type2-child.html`, `/super-one-2026-city-vs-boost-drive-modes.html`, `/cx-5-kf-2021-sports-appearance-25s-vs-xd-ff.html`, `/cx5-km-2026-dea-sd-card-service.html`, `/cx5-km-2026-google-gemini-update.html`, `/cx5-kf-2017-feb-aug-safety.html`。これは公開確定ではない。後者のローカル画像を含め画像現物/権利、出典現行性、canonical/重複を隔離ビルドで再確認し、HOLD5/基準未達23を自動公開しない。Spacia3も別判定。
 
 ## 次の操作
 - [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。修正版[run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)をOWNERが起動（main 20bffa8）。2026-12-16 10:44 JST時点でGitHubは**waiting / carvista-production Review deployments待ち**。OWNERが承認済みとの申告と画面状態に差がある。配信・1,000公開は未開始、承認を迂回しない。
