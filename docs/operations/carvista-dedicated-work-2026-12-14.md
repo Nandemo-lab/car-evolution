@@ -28,7 +28,7 @@
 
 ## 隔週公式調査（2026-12-16確認）
 - [Trend Radar](https://github.com/Nandemo-lab/car-evolution/actions/workflows/trend-radar.yml) はactive。12/9の定期run [48203591898](https://github.com/Nandemo-lab/car-evolution/actions/runs/48203591898) は公式ソース取得エラー0・候補3件のIssue生成に成功。12/16の定期run [49743151496](https://github.com/Nandemo-lab/car-evolution/actions/runs/49743151496) は成功だが隔週gateで調査スキップ。次の予定は12/23水曜00:17 JST（GitHub Actionsの実起動は遅延し得る）。
-- 現状は公式発表から候補Issueまで。**諸元・価格の照合、既存記事/比較表/DBの更新、新車ページ生成、品質テスト、本番反映は自動化されていない**。候補Issueには二輪・非車両・海外市場案件が混入した。[PR #730](https://github.com/Nandemo-lab/car-evolution/pull/730) はJST隔週境界、車両候補フィルタ、候補0件でも実行証拠保存を修正するmain向け隔離PR。ローカル対象テスト3/3成功、CI・統合待ち。公開環境への自動配信権限は与えない。後続は公式変更の人手照合→既存コンテンツ差分のレビュー可能なPR→CI→保護環境OWNER承認で段階設計する。
+- 現状は公式発表から候補Issueまで。**諸元・価格の照合、既存記事/比較表/DBの更新、新車ページ生成、品質テスト、本番反映は自動化されていない**。候補Issueには二輪・非車両・海外市場案件が混入した。[PR #730](https://github.com/Nandemo-lab/car-evolution/pull/730) はJST隔週境界、車両候補フィルタ、候補0件でも実行証拠保存を修正するmain向け隔離PR。対象テスト3/3・PRスマホCI成功後、main `c43e4b70adb311891bc60f0cc5da84fb0264a577` に統合済み。次回の12/23定期実行で修正後の実稼働を再確認。公開環境への自動配信権限は与えない。後続は公式変更の人手照合→既存コンテンツ差分のレビュー可能なPR→CI→保護環境OWNER承認で段階設計する。
 - GSC「クロール済み・未登録」3件は12/11時点の古い分類：`/favicon.ico`、公開済み`/serena-c28-2026-black-edition.html`、`/roomy-tank-thor-justy.html`。記事2件は現行配信/本文を確認し、重大な現行不具合の証拠なし。12/16 sitemap読込後の再クロール推移を見る。
 
 ## 復旧・制約
