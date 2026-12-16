@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-13T23:57:05.902Z",
+  "origin": "https://carvista.jp",
+  "expectedUrls": 661,
+  "checkedPathsSha256": "32216297a5284984d2881079c15d18d1ba5b47c9e8a64371bc4b744d6bbcfc4a",
+  "checkedUrls": 661,
+  "sitemap": {
+    "status": 200,
+    "responseSha256": "15403df747a7eae0463c2b5f01e3ba74b1a0ac0fa344b8fb9f821cb03adff069",
+    "headers": {
+      "cf-ray": "a698e8279bc10201-SYD",
+      "cf-cache-status": "HIT",
+      "etag": "W/\"64e89a2ae4ca1cb21caeafeb3d764023\"",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/xml",
+      "server": "envoy"
+    },
+    "canonical": false,
+    "actualUrls": 661,
+    "livePathsSha256": "bf1f320a45524484ef1ef423202321cd90fffa28dbc53b994dc146570b4ede87",
+    "containsFrozenSelection": true,
+    "exactThirdWave": true
+  },
+  "historical": [
+    {
+      "path": "/legacy-bl-2006-20i-vs-20r-at-running-cost.html",
+      "ordinary": {
+        "status": 200,
+        "responseSha256": "2c692e388dc293d03980fe61a77de4dca2ed311fe32aa2345058b6017b8bd1ba",
+        "headers": {
+          "cf-ray": "a698e8a5ff840201-SYD",
+          "cf-cache-status": "HIT",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-type": "text/html",
+          "server": "envoy"
+        },
+        "canonical": true
+      }
+    },
+    {
+      "path": "/legacy-bl-2005-20gt-vs-specb-at-tire.html",
+      "ordinary": {
+        "status": 200,
+        "responseSha256": "886a3ba4ae9edf42ae435138c49f08ad704e33eaf8aa3a87df4b2731336a0347",
+        "headers": {
+          "cf-ray": "a698e8a8fe0d0201-SYD",
+          "cf-cache-status": "HIT",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-type": "text/html",
+          "server": "envoy"
+        },
+        "canonical": true
+      }
+    },
+    {
+      "path": "/legacy-bl-2006-20gt-vs-specb-5at.html",
+      "ordinary": {
+        "status": 200,
+        "responseSha256": "b6325bc5ad214461097a384bc38d657773a991072e5bb6f7f48b053042f41cad",
+        "headers": {
+          "cf-ray": "a698e8abbbd80201-SYD",
+          "cf-cache-status": "HIT",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-type": "text/html",
+          "server": "envoy"
+        },
+        "canonical": true
+      }
+    },
+    {
+      "path": "/alphard-20-2008-350g-vs-l-ff-seven-roof.html",
+      "ordinary": {
+        "status": 200,
+        "responseSha256": "9ffc64778abb158d41b7407d8da97710a6baca11d4c107e45c6904c1933f0658",
+        "headers": {
+          "cf-ray": "a698e8b1c8030201-SYD",
+          "cf-cache-status": "HIT",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-type": "text/html",
+          "server": "envoy"
+        },
+        "canonical": true
+      }
+    },
+    {
+      "path": "/alphard-20-2008-350x-vs-350s-ff-eight.html",
+      "ordinary": {
+        "status": 200,
+        "responseSha256": "34a120321ff14bc5c7b39c7ce8fbf15f3801219709dbec952753c6319ad2f97a",
+        "headers": {
+          "cf-ray": "a698e8b96f860201-SYD",
+          "cf-cache-status": "HIT",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "content-type": "text/html",
+          "server": "envoy"
+        },
+        "canonical": true
+      }
+    }
+  ],
+  "failures": [],
+  "complete": true,
+  "passed": true
+}
