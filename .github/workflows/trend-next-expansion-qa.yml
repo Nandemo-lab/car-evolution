@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1b7528a0ee995e0169a346ab98c5c1e0b881b6be
+          ref: 0a0f841dbbd3f5d2cf72c747f2c1023ed6b0bd08
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -20,7 +20,7 @@ jobs:
       - name: Build isolated 1041 source paths; no production package
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 1b7528a0ee995e0169a346ab98c5c1e0b881b6be
+          test "$(git rev-parse HEAD)" = 0a0f841dbbd3f5d2cf72c747f2c1023ed6b0bd08
           npm ci
           npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A30 -B2 '^not ok' /tmp/carvista-next-build.log | head -180 || true; tail -12 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
