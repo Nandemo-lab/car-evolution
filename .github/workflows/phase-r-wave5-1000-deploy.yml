@@ -216,6 +216,8 @@ jobs:
             await new Promise(resolve => setTimeout(resolve, 2000))
           }
           NODE
+      - name: Allow finite edge propagation after the 100 percent Worker switch
+        run: sleep 20
       - name: Audit every live 1000 response, canonical, font and protected image
         working-directory: candidate
         env:
@@ -236,9 +238,17 @@ jobs:
             fi
             cat "$audit_log"
             timeout 20s node ../review/scripts/diagnose-staged-edge.mjs release-staged "$audit_log" "../release-evidence/wave5-edge-attempt-$attempt.json" 1000 || true
-            # A newly published URL returning 404 is a release failure even
-            # if a later request happens to pass. Keep time for rollback.
-            if test "$audit_status" -eq 124 || grep -Fq 'HTTP 404' "$audit_log"; then exit 1; fi
+            # An initial 404 can be retried once only when edge evidence
+            # proves the active Worker serves the exact packaged bytes.
+            # A second 404, timeout, inconsistent response, or any other
+            # diagnostic failure still rolls back to the captured 856 Worker.
+            if test "$audit_status" -eq 124; then exit 1; fi
+            if grep -Fq 'HTTP 404' "$audit_log"; then
+              if test "$attempt" -ne 1; then exit 1; fi
+              node ../review/scripts/assess-transient-edge-404.mjs "$audit_log" "../release-evidence/wave5-edge-attempt-$attempt.json" "$EXPECTED_NEW_WORKER"
+              sleep 20
+              continue
+            fi
             if test "$attempt" -eq 4; then exit 1; fi
             sleep "$((attempt * 10))"
           done
