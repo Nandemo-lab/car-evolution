@@ -38,7 +38,7 @@ jobs:
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
           test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
-      - name: Verify current 661 and reconstruct the exact historical 261 baseline
+      - name: Verify current 856 and reconstruct the exact historical 261 baseline
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-current.xml
           node --input-type=module <<'NODE'
@@ -48,22 +48,28 @@ jobs:
           const wave2 = JSON.parse(readFileSync('gate/docs/operations/phase-n-wave2-urls.json'))
           const wave3 = JSON.parse(readFileSync('gate/docs/operations/phase-o-wave3-urls.json'))
           const baseline = JSON.parse(readFileSync('gate/docs/operations/production-baseline.json')).lastOwnerConfirmedProduction
+          const wave4 = JSON.parse(readFileSync('gate/docs/operations/phase-q-wave4-refresh-urls.json'))
           const live = sitemapPaths(readFileSync('/tmp/carvista-wave2-current.xml', 'utf8'))
           const approved = wave2.selected.map(row => row.path)
           const expected = wave3.baselinePaths
-          const published = [...expected, ...wave3.selected.map(row => row.path)]
+          const thirdWave = [...expected, ...wave3.selected.map(row => row.path)]
+          const published = [...wave4.baselinePaths, ...wave4.selected.map(row => row.path)]
           const digest = paths => createHash('sha256').update([...paths].sort().join('\n') + '\n').digest('hex')
           if (wave2.sourceCandidateSha !== '8aec0800be174c069050e08f37b9ab34279119e4' ||
               wave2.baselineUrlCount !== 261 || approved.length !== 200 || new Set(approved).size !== 200 ||
               wave3.wave2SourceSha !== wave2.sourceCandidateSha || wave3.baselineUrlCount !== 461 ||
               wave3.targetCount !== 200 || expected.length !== 461 || new Set(expected).size !== 461 ||
-              published.length !== 661 || new Set(published).size !== 661 || live.length !== 661 ||
-              baseline.urlCount !== 661 || baseline.sourceSha !== '93b7bf20dbf4048979774110070f5df0f81db896' ||
-              baseline.workerVersion !== '4da469c5-d5b0-4d78-9922-c87dad789d62' ||
-              baseline.fixedSelectionSha !== '4bffe3a54c59919d4543da112962942e5e7190b3' ||
+              thirdWave.length !== 661 || new Set(thirdWave).size !== 661 ||
+              wave4.sourceCandidateSha !== '40c45197353abae230e0759cb54047fff115a7e8' ||
+              wave4.baselineUrlCount !== 661 || wave4.targetCount !== 195 ||
+              wave4.baselinePaths.length !== 661 || digest(wave4.baselinePaths) !== digest(thirdWave) ||
+              published.length !== 856 || new Set(published).size !== 856 || live.length !== 856 ||
+              baseline.urlCount !== 856 || baseline.sourceSha !== wave4.sourceCandidateSha ||
+              baseline.workerVersion !== '3db7b9b9-09b3-4eab-9be2-79e3364fa031' ||
+              baseline.fixedSelectionSha !== 'a1d5ce8b03e3fda1d01ab2b642785d43cb628451' ||
               digest(published) !== baseline.publishedPathsSha256 || digest(live) !== baseline.publishedPathsSha256 ||
               approved.some(path => !expected.includes(path)))
-            throw new Error('Current 661 sitemap or frozen second-wave history changed')
+            throw new Error('Current 856 sitemap or frozen second-wave history changed')
           const original = expected.filter(path => !approved.includes(path))
           if (original.length !== 261 || new Set(original).size !== 261)
             throw new Error('Cannot reconstruct original 261 URL baseline')

@@ -150,7 +150,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   } else if (productionRepair) {
     const baseline = selection.productionBaseline
     const expected = baseline?.urlCount ?? 461
-    if (![461, 661].includes(expected) || livePaths.length !== expected ||
+    if (![461, 661, 856].includes(expected) || livePaths.length !== expected ||
         selectedRows.length || selection.targetCount !== 0)
       throw new Error(`production repair must retain exactly ${expected} published URLs`)
     const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
@@ -160,18 +160,36 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
         new Set(wave2Paths).size !== 200 || wave2Paths.some(path => !live.has(path))) {
       throw new Error('live 461 URL sitemap differs from the fixed second wave')
     }
-    if (expected === 661) {
+    if (expected >= 661) {
       const wave3 = JSON.parse(await readFile(new URL('../docs/operations/phase-o-wave3-urls.json', import.meta.url), 'utf8'))
-      const approved = [...wave3.baselinePaths, ...wave3.selected.map(row => row.path)]
-      if (baseline.sourceSha !== '93b7bf20dbf4048979774110070f5df0f81db896' ||
-          baseline.workerVersion !== '4da469c5-d5b0-4d78-9922-c87dad789d62' ||
-          baseline.fixedSelectionSha !== '4bffe3a54c59919d4543da112962942e5e7190b3' ||
-          wave3.baselineUrlCount !== 461 || wave3.targetCount !== 200 ||
+      const thirdWave = [...wave3.baselinePaths, ...wave3.selected.map(row => row.path)]
+      if (wave3.baselineUrlCount !== 461 || wave3.targetCount !== 200 ||
           wave3.wave2SourceSha !== fixed.sourceCandidateSha ||
-          approved.length !== 661 || new Set(approved).size !== 661 ||
-          pathDigest(approved) !== baseline.publishedPathsSha256 ||
-          pathDigest(livePaths) !== baseline.publishedPathsSha256)
-        throw new Error('live 661 URL sitemap differs from the confirmed third-wave baseline')
+          thirdWave.length !== 661 || new Set(thirdWave).size !== 661 ||
+          wave2Paths.some(path => !thirdWave.includes(path)))
+        throw new Error('confirmed third-wave lineage changed')
+      if (expected === 661) {
+        if (baseline.sourceSha !== '93b7bf20dbf4048979774110070f5df0f81db896' ||
+            baseline.workerVersion !== '4da469c5-d5b0-4d78-9922-c87dad789d62' ||
+            baseline.fixedSelectionSha !== '4bffe3a54c59919d4543da112962942e5e7190b3' ||
+            pathDigest(thirdWave) !== baseline.publishedPathsSha256 ||
+            pathDigest(livePaths) !== baseline.publishedPathsSha256)
+          throw new Error('live 661 URL sitemap differs from the confirmed third-wave baseline')
+      } else {
+        const wave4 = JSON.parse(await readFile(new URL('../docs/operations/phase-q-wave4-refresh-urls.json', import.meta.url), 'utf8'))
+        const fourthWave = [...wave4.baselinePaths, ...wave4.selected.map(row => row.path)]
+        if (baseline.sourceSha !== '40c45197353abae230e0759cb54047fff115a7e8' ||
+            baseline.workerVersion !== '3db7b9b9-09b3-4eab-9be2-79e3364fa031' ||
+            baseline.fixedSelectionSha !== 'a1d5ce8b03e3fda1d01ab2b642785d43cb628451' ||
+            wave4.sourceCandidateSha !== baseline.sourceSha ||
+            wave4.baselineUrlCount !== 661 || wave4.targetCount !== 195 ||
+            wave4.baselinePaths.length !== 661 ||
+            pathDigest(wave4.baselinePaths) !== pathDigest(thirdWave) ||
+            fourthWave.length !== 856 || new Set(fourthWave).size !== 856 ||
+            pathDigest(fourthWave) !== baseline.publishedPathsSha256 ||
+            pathDigest(livePaths) !== baseline.publishedPathsSha256)
+          throw new Error('live 856 URL sitemap differs from the confirmed fourth-wave baseline')
+      }
     }
   } else if (thousandRefresh) {
     if (livePaths.length !== 1000 || selectedRows.length || selection.targetCount !== 0)
