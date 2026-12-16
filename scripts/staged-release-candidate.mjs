@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
 import { stageCandidates } from './phase-t-1010-candidate-gate.mjs'
+import { verifyNextEvidence } from './phase-v-1018-candidate-gate.mjs'
 
 const origin = 'https://carvista.jp'
 const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|newsroom\.mazda\.com|mitsubishi-motors\.(?:co\.jp|com))$/
@@ -147,6 +148,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   const productionRepair = selection.releaseType === 'production-repair'
   const thousandRefresh = selection.releaseType === 'production-refresh-1000'
   const tenExpansion = selection.releaseType === 'staged-expansion-1010'
+  const nextExpansion = selection.releaseType === 'staged-expansion-1018'
   let tenPlan
   if (repair) {
     if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
@@ -252,6 +254,8 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
         staged.selectedCount !== 10 || staged.excludedCount !== 29 ||
         JSON.stringify(selectedRows.map(row => row.path)) !== JSON.stringify(plan.selectedPaths))
       throw new Error('1010 URL expansion differs from the fixed ten-page evidence review')
+  } else if (nextExpansion) {
+    await verifyNextEvidence({dist,livePaths,candidatePaths,selection,candidateSha})
   } else if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
   const selectedPaths = selectedRows.map(row => row.path)
   if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
@@ -321,7 +325,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
   await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
   const report = {
-    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : productionRepair ? 'production-repair' : thousandRefresh ? 'production-refresh-1000' : tenExpansion ? 'staged-expansion-1010' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
+    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : productionRepair ? 'production-repair' : thousandRefresh ? 'production-refresh-1000' : tenExpansion ? 'staged-expansion-1010' : nextExpansion ? 'staged-expansion-1018' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
     publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
     selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,

@@ -28,6 +28,11 @@ if (manifest.releaseType === 'stage1-repair') {
   assert.equal(manifest.addedUrlCount, 10)
   assert.equal(manifest.stagedUrlCount, 1010)
   assert.equal(manifest.deferredUrlCount, 29)
+} else if (manifest.releaseType === 'staged-expansion-1018') {
+  assert.equal(manifest.liveUrlCount, 1010)
+  assert.equal(manifest.addedUrlCount, 8)
+  assert.equal(manifest.stagedUrlCount, 1018)
+  assert.equal(manifest.deferredUrlCount, 23)
 } else {
   assert.ok(manifest.addedUrlCount >= 100 && manifest.addedUrlCount <= 200)
   assert.equal(manifest.stagedUrlCount, manifest.liveUrlCount + manifest.addedUrlCount)
