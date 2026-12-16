@@ -167,3 +167,13 @@ test('same completed revision is suppressed, missing or revised facts and deferr
   assert.equal(isProcessedRevision({status:'published',evidenceRevision:null,proof:'missing'},null),false)
   assert.equal(isProcessedRevision({status:'published',evidenceRevision:revision},revision),false)
 })
+
+test('Mitsubishi CHAMONIX special edition in official archive becomes a domestic review candidate',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Mitsubishi');
+  const url='https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261119_1.html'
+  const title='三菱自動車、『デリカD:5』の特別仕様車「CHAMONIX（シャモニー）」を発売'
+  const html='<a href="'+url+'">'+title+'</a>';
+  assert.equal(discoverLinks(html,source,config).length,1);
+  const row=verifyDetail('<h1>'+title+'</h1><p>全国の系列販売会社で販売を開始します。メーカー希望小売価格。</p>',url,source,{...config,lookbackDays:28},new Date('2026-12-16')).items[0];
+  assert.equal(row.model,'DELICA');assert.ok(row.priceTablePresent);assert.ok(row.categories.includes('グレード・装備・諸元'));
+});

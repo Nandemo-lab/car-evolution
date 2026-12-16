@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { normalize, verifyDetail, discoverLinks, listingCoverage, dateFromUrl, officialUrl } from './trend-radar-evidence.mjs';
+import { normalize, verifyDetail, discoverLinks, listingCoverage, dateFromUrl, officialUrl, parseDate, dateJst } from './trend-radar-evidence.mjs';
 
 const root = process.cwd();
 const args = new Set(process.argv.slice(2));
@@ -172,18 +172,47 @@ if (fixture) {
       }
       let coverage = listingCoverage(html,source,now,config.lookbackDays);
       if (coverage && !coverage.complete && source.manualFullListing) {
-        // The main newsroom exposes only the newest entries. Try its official searchable archive once.
+        // The official product-news search sends result links through its explicitly
+        // delegated search provider. Only that HTTPS host can resolve a search
+        // result; the final destination MUST be the maker's own release URL.
         try {
           if (!officialUrl(source.manualFullListing,source.url) || !process.env.RADAR_PLAYWRIGHT_MODULE) throw Error('Official archive unavailable');
+          if (source.maker !== 'Mitsubishi') throw Error('No verified archive adapter');
+          const listing = new URL(source.manualFullListing);
+          for (const [key,value] of Object.entries({kw:'',page:'1',ie:'u',target:'all','newstag[]':'商品・技術情報',newsyear:'',newsmonth:'',ord:'d',disp_num:'20'})) listing.searchParams.set(key,value);
+          const delegated = 'search-mmc.dga.jp';
           const { chromium }=await import(process.env.RADAR_PLAYWRIGHT_MODULE);
           const browser=await chromium.launch({headless:true});
           try {
             const page=await browser.newPage();
-            await page.route('**/*', route=>officialUrl(route.request().url(),source.url)?route.continue():route.abort());
-            await page.goto(source.manualFullListing,{waitUntil:'domcontentloaded',timeout:30000});
-            await page.locator('a[href*="/newsroom/newsrelease/20"]').first().waitFor({timeout:15000});
-            html += await page.content();
-            coverage=listingCoverage(html,source,now,config.lookbackDays);
+            await page.route('**/*', route=>{
+              const request = new URL(route.request().url());
+              return officialUrl(request.href,source.url) || (request.protocol==='https:' && request.hostname===delegated && !request.port && !request.username && !request.password) ? route.continue():route.abort();
+            });
+            await page.goto(listing.href,{waitUntil:'domcontentloaded',timeout:30000});
+            const links=page.locator('a[href^="https://search-mmc.dga.jp/api/search_result_api.php?go="]');
+            await links.first().waitFor({timeout:30000});
+            const rows=await links.evaluateAll(nodes=>nodes.map(n=>({href:n.href,text:n.textContent})));
+            const dated=rows.map(row=>({...row,date:parseDate(row.text)})).filter(r=>r.date);
+            if (!dated.length) throw Error('No dated official archive results');
+            const oldest=dated.reduce((a,b)=>a.date<b.date?a:b).date;
+            const requestedCutoff=new Date(now.getTime()-config.lookbackDays*86400000);
+            const inWindow=dated.filter(r=>dateJst(r.date)>=dateJst(requestedCutoff) && dateJst(r.date)<=dateJst(now));
+            if (inWindow.length>20) throw Error('Archive discovery limit reached');
+            const safeLinks=[];
+            for (const row of inWindow) {
+              // The delegated links originate in the maker's actual rendered UI.
+              const tracker=new URL(row.href);
+              if (tracker.protocol!=='https:' || tracker.hostname!==delegated || tracker.pathname!=='/api/search_result_api.php' || tracker.username || tracker.password || tracker.port) throw Error('Unapproved archive link');
+              const response=await fetch(tracker.href,{redirect:'manual',signal:AbortSignal.timeout(10000)});
+              const target=officialUrl(response.headers.get('location'),source.url);
+              if (![301,302,303,307,308].includes(response.status) || !target || !new URL(target).pathname.startsWith(source.detailPathPrefix) || !dateFromUrl(target)) throw Error('Archive result did not resolve to official release');
+              if (dateJst(dateFromUrl(target))!==dateJst(row.date)) throw Error('Archive and release dates differ');
+              const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+              safeLinks.push('<a href="'+escape(target)+'">'+escape(row.text)+'</a>');
+            }
+            html += safeLinks.join('');
+            coverage={oldest:dateJst(oldest),complete:dateJst(oldest)<=dateJst(requestedCutoff)};
           } finally { await browser.close(); }
         } catch(error) {
           status.holds.push({maker:source.maker,url:source.manualFullListing,reason:'official-archive-fetch-failed',detail:error.message});
@@ -328,4 +357,5 @@ if (!fixture && (healthyOfficialSources !== config.officialSources.length || sta
   console.error(`Source health degraded: ${healthyOfficialSources}/${config.officialSources.length}`);
   process.exitCode = 2;
 }
+
 

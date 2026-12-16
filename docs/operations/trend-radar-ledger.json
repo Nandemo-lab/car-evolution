@@ -111,6 +111,16 @@
       "evidenceRevision": null,
       "proof": "Official 2026-11-19 modified-model release",
       "note": "No existing model route; distinct buyer-intent page prepared separately"
+    },
+    {
+      "id": "9e4a0145919b3c13",
+      "maker": "Mitsubishi",
+      "model": "DELICA",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261119_1.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "Official 2026-11-19 CHAMONIX release and product archive",
+      "note": "Recovered from archive; special edition introduced domestically, editorial update required"
     }
   ]
 }
