@@ -54,16 +54,12 @@ jobs:
           python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1010-refresh-stage > /tmp/carvista-1010-refresh-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
           node gate/scripts/staged-release-http-gate.mjs /tmp/carvista-1010-refresh-stage http://127.0.0.1:4184
-      - name: Audit every rendered page, mobile and six approved ads
+      - name: Install Chromium for targeted and full browser audits
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           mkdir -p gate/node_modules
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" gate/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
-          node gate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1010-refresh-stage http://127.0.0.1:4184
-          ln -s /tmp/carvista-1010-refresh-stage gate/dist
-          cd gate
-          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
       - name: Check the exact edited pages on all three mobile widths
         working-directory: gate
         run: |
@@ -76,7 +72,7 @@ jobs:
               for(const path of ['/cars/roox.html','/roox-b4-vs-bb.html']) {
                 const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
                 await page.waitForFunction(()=>window.__carvistaStageGuardReady===true)
-                if(path==='/cars/roox.html') {await page.locator('#generation-guide-summary').click()}
+                if(path==='/cars/roox.html') {await page.locator('#generation-guide-summary').click()} else {await page.getByText('装備差・公式根拠・注意事項',{exact:true}).click()}
                 const result=await page.evaluate(async()=>{const images=[...document.images];for(const image of images) image.loading='eager';await Promise.allSettled(images.map(image=>image.decode()));return {text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:images.filter(x=>!x.complete||!x.naturalWidth).length}})
                 if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width+' '+JSON.stringify({status:response.status(),price:result.text.includes('198万2,200円'),model:result.text.includes('ROCK CREEK'),overflow:result.overflow,broken:result.broken}))
               }
@@ -85,6 +81,12 @@ jobs:
             console.log('ROOX 2 pages x 3 widths passed')
           } finally { await browser.close() }
           NODE
+      - name: Audit every rendered page, mobile and six approved ads
+        run: |
+          node gate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1010-refresh-stage http://127.0.0.1:4184
+          ln -s /tmp/carvista-1010-refresh-stage gate/dist
+          cd gate
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
       - name: Save isolated review evidence
         if: always()
         uses: actions/upload-artifact@v5
