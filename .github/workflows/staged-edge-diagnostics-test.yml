@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - scripts/diagnose-staged-edge.mjs
+      - scripts/assess-transient-edge-404.mjs
+      - scripts/verify-live-release.mjs
+      - tests/assess-transient-edge-404.test.js
+      - tests/verify-live-release.test.js
       - tests/staged-edge-diagnostics.test.js
       - scripts/verify-wave5-baseline.mjs
       - tests/wave5-baseline.test.js
@@ -14,6 +18,10 @@ on:
       - main
     paths:
       - scripts/diagnose-staged-edge.mjs
+      - scripts/assess-transient-edge-404.mjs
+      - scripts/verify-live-release.mjs
+      - tests/assess-transient-edge-404.test.js
+      - tests/verify-live-release.test.js
       - tests/staged-edge-diagnostics.test.js
       - scripts/verify-wave5-baseline.mjs
       - tests/wave5-baseline.test.js
@@ -31,4 +39,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/staged-edge-diagnostics.test.js tests/wave5-baseline.test.js
+      - run: node --test tests/staged-edge-diagnostics.test.js tests/wave5-baseline.test.js tests/assess-transient-edge-404.test.js tests/verify-live-release.test.js
