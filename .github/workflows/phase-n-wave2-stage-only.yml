@@ -70,9 +70,9 @@ jobs:
               wave5.baselineUrlCount !== 856 || wave5.targetCount !== 144 ||
               wave5.baselinePaths.length !== 856 || digest(wave5.baselinePaths) !== digest(fourthWave) ||
               published.length !== 1000 || new Set(published).size !== 1000 || live.length !== 1000 ||
-              baseline.urlCount !== 1000 || baseline.sourceSha !== wave5.sourceCandidateSha ||
-              baseline.workerVersion !== 'f9d99055-806e-4957-a545-c63c1c146358' ||
-              baseline.fixedSelectionSha !== '2a4205ff85c75faaf079b2e64dd885635b2bc87d' ||
+              baseline.urlCount !== 1000 || baseline.sourceSha !== 'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5' ||
+              baseline.workerVersion !== '1980523a-06c2-44ab-80e2-a20865bfed5a' ||
+              baseline.fixedSelectionSha !== '8314e97d1cb66cb8826764e0c4fece3ca92cc69f' ||
               digest(published) !== baseline.publishedPathsSha256 || digest(live) !== baseline.publishedPathsSha256 ||
               approved.some(path => !expected.includes(path)))
             throw new Error('Current 1000 sitemap or frozen second-wave history changed')

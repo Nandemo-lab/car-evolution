@@ -201,12 +201,12 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
               wave5.baselineUrlCount !== 856 || wave5.targetCount !== 144 ||
               wave5.baselinePaths.length !== 856 || pathDigest(wave5.baselinePaths) !== pathDigest(fourthWave) ||
               fifthWave.length !== 1000 || new Set(fifthWave).size !== 1000 ||
-              baseline.sourceSha !== wave5.sourceCandidateSha ||
-              baseline.workerVersion !== 'f9d99055-806e-4957-a545-c63c1c146358' ||
-              baseline.fixedSelectionSha !== '2a4205ff85c75faaf079b2e64dd885635b2bc87d' ||
+              baseline.sourceSha !== 'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5' ||
+              baseline.workerVersion !== '1980523a-06c2-44ab-80e2-a20865bfed5a' ||
+              baseline.fixedSelectionSha !== '8314e97d1cb66cb8826764e0c4fece3ca92cc69f' ||
               pathDigest(fifthWave) !== baseline.publishedPathsSha256 ||
               pathDigest(livePaths) !== baseline.publishedPathsSha256)
-            throw new Error('live 1000 URL sitemap differs from the confirmed fifth-wave baseline')
+            throw new Error('live 1000 URL sitemap differs from the confirmed refresh baseline')
         }
       }
     }

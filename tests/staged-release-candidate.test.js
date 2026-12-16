@@ -314,9 +314,9 @@ test('1000 URL repair preserves the fifth-wave path set and rejects a substitute
     liveXml: sitemap(published), candidateXml: sitemap([...live, '/future.html', '/replacement.html']),
     selection: chosen, candidateSha: 'c'.repeat(40) })
   await assert.rejects(packageAt(fixed.baselinePaths), /exactly 1000/)
-  await assert.rejects(packageAt([...live.slice(0, -1), '/replacement.html']), /confirmed fifth-wave baseline/)
+  await assert.rejects(packageAt([...live.slice(0, -1), '/replacement.html']), /confirmed refresh baseline/)
   await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, workerVersion: 'old-worker' } }),
-    /confirmed fifth-wave baseline/)
+    /confirmed refresh baseline/)
   for (const path of [...live, '/future.html', '/replacement.html']) {
     const file = join(root, path === '/' ? 'index.html' : path.slice(1))
     await mkdir(dirname(file), { recursive: true })
