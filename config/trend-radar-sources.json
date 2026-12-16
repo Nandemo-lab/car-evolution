@@ -30,11 +30,15 @@
     },
     {
       "maker": "Subaru",
-      "url": "https://www.subaru.co.jp/news/"
+      "url": "https://www.subaru.co.jp/news/",
+      "detailPathPrefix": "/news/"
     },
     {
       "maker": "Mitsubishi",
-      "url": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/"
+      "url": "https://www.mitsubishi-motors.com/jp/newsroom/",
+      "detailPathPrefix": "/jp/newsroom/newsrelease/",
+      "limitedListing": true,
+      "manualFullListing": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/"
     }
   ],
   "trendSources": [
@@ -75,7 +79,13 @@
     "先行情報",
     "仕様向上",
     "受注を開始",
-    "注文受付"
+    "注文受付",
+    "市場に導入",
+    "限定で導入",
+    "国内導入",
+    "導入を",
+    "販売を開始",
+    "発売を開始"
   ],
   "models": [
     {
@@ -603,6 +613,45 @@
       ],
       "makers": [
         "Honda"
+      ]
+    },
+    {
+      "name": "ASCENT",
+      "aliases": [
+        "ASCENT",
+        "アセント"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "REX",
+      "aliases": [
+        "REX",
+        "レックス"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "EK SPACE",
+      "aliases": [
+        "eKスペース",
+        "eK SPACE"
+      ],
+      "makers": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "name": "ASX VR-e",
+      "aliases": [
+        "ASX VR-e"
+      ],
+      "makers": [
+        "Mitsubishi"
       ]
     }
   ]

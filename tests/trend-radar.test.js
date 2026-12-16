@@ -45,7 +45,7 @@ test('Wednesday 00:17 JST is due on the planned alternate week, even without sch
 });
 
 
-import { verifyDetail, discoverLinks, dateFromUrl, dateJst, detectModels } from '../scripts/trend-radar-evidence.mjs'
+import { verifyDetail, discoverLinks, dateFromUrl, dateJst, detectModels, listingCoverage } from '../scripts/trend-radar-evidence.mjs'
 const config = JSON.parse(await readFile('config/trend-radar-sources.json','utf8'))
 const honda = config.officialSources.find(s=>s.maker==='Honda')
 const nissan = config.officialSources.find(s=>s.maker==='Nissan')
@@ -119,4 +119,28 @@ test('explicit Japanese market among international markets is accepted without i
   const r=verifyDetail('<h1>新型SUV「AVANCIER」を世界初公開</h1><p>日本やタイ、中国など、アジアを中心に順次発売を予定しています。</p>','https://global.honda/jp/news/2026/4261120.html',honda,{...config,lookbackDays:28},new Date('2026-12-16'))
   assert.equal(r.items[0].model,'AVANCIER')
   assert.equal('releaseDate' in r.items[0],false)
+})
+
+test('Mitsubishi direct official listing catches both changed models and flags limited windows',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Mitsubishi')
+  const title='三菱自動車、軽スーパーハイトワゴン『デリカミニ』『eKスペース』を一部改良'
+  const url='https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html'
+  const html='<a href="'+url+'">'+title+'</a>'
+  assert.equal(discoverLinks(html,source,config).length,1)
+  assert.deepEqual(verifyDetail('<h1>'+title+'</h1>',url,source,config,new Date('2026-12-16')).items.map(x=>x.model).sort(),['DELICA MINI','EK SPACE'])
+  assert.equal(listingCoverage(html,source,new Date('2026-12-16'),28).complete,false)
+  assert.equal(listingCoverage(html,source,new Date('2026-12-16'),28).oldest,'2026-12-03')
+})
+test('Subaru limited Japan introduction and unquoted REX model are identified',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Subaru')
+  const title='SUBARU 米国生産 3列SUV「アセント」を日本市場に150台限定で導入'
+  const url='https://www.subaru.co.jp/news/2026_11_19_153939/'
+  assert.equal(discoverLinks('<a href="'+url+'">'+title+'</a>',source,config).length,1)
+  assert.equal(verifyDetail('<h1>'+title+'</h1>',url,source,{...config,lookbackDays:28},new Date('2026-12-16')).items[0].model,'ASCENT')
+  assert.equal(detectModels('SUBARU REX改良モデルを発表','Subaru',config.models)[0].name,'REX')
+})
+test('Mitsubishi Australian launch does not become a Japanese release',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Mitsubishi')
+  const r=verifyDetail('<h1>三菱自動車、新型『パジェロ』をオーストラリア・ニュージーランドで発売</h1>','https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261215_1.html',source,config,new Date('2026-12-16'))
+  assert.equal(r.reason,'overseas')
 })

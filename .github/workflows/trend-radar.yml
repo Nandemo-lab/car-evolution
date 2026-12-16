@@ -48,7 +48,7 @@ jobs:
           TREND_RADAR_OUTPUT: outputs/trend-radar
         run: |
           set +e
-          node scripts/trend-radar.mjs --force
+          node scripts/trend-radar.mjs --force --catch-up
           result=$?
           set -e
           node scripts/trend-radar-editorial.mjs
