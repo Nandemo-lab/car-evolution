@@ -47,12 +47,3 @@ if (browserWindow) document.addEventListener('click', event => {
     browserWindow.location.origin)
   if (details) trackEvent(details.name, details.parameters)
 })
-
-
-// Use the normal Vite module graph, not an unbundled source URL inserted by
-// the post-build HTML transformer. Only eligible pages load the ad module.
-if (browserWindow && document.querySelector('[data-managed-affiliate-root], [data-referral="usedCarSearch"]')) {
-  void import('./purchase-referral.js').then(({ mountPurchaseReferral }) => {
-    mountPurchaseReferral(trackEvent, browserWindow.location.pathname)
-  }).catch(() => console.warn('CarVista purchase referral unavailable'))
-}

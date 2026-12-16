@@ -1669,6 +1669,25 @@ function buildComparisonTags(filename) {
 // aggregating every vehicle instead of describing just one. Runs in
 // both `vite` (dev) and `vite build`, so dev and production always
 // show the same tags.
+// Entry modules must be inserted before Vite processes HTML. The later SEO
+// pass owns only the inert placement and disclosure, not a raw source URL.
+function managedReferralEntryPlugin() {
+  return {
+    name: 'carvista-managed-referral-entry',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const filename = ctx.filename.split(/[\\/]/).pop()
+        if (!EDITORIAL_GUIDES[filename]) return html
+        const pagePath = '/' + filename
+        if (!vehicleDecisionHtml(undefined, { pagePath }) && !managedAffiliatePlaceholder(pagePath, { pageKind: 'guide' })) return html
+        if (!html.includes('</body>') || html.includes('/src/purchase-referral.js')) throw new Error('Unexpected managed entry: ' + filename)
+        return html.replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>')
+      },
+    },
+  }
+}
+
 function seoInjectPlugin() {
   return {
     name: 'car-evolution-seo-inject',
@@ -1835,7 +1854,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root),seoInjectPlugin(), sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes
