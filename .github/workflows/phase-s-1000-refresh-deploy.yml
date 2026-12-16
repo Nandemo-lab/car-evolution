@@ -209,7 +209,7 @@ jobs:
         run: |
           set -o pipefail
           timeout 300s npx --yes wrangler@4.169.0 deploy --config wrangler.staged.deploy.jsonc | tee /tmp/carvista-refresh-deploy.log
-          version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{39\}\).*/\1/p' /tmp/carvista-refresh-deploy.log | tail -1)"
+          version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{36\}\).*/\1/p' /tmp/carvista-refresh-deploy.log | tail -1)"
           [[ "$version" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Require new 1000 Worker at 100 percent
