@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { auditWave3, fixedPaths } from '../scripts/audit-postrelease-wave3.mjs'
+import { verifyProtectedRun } from '../scripts/verify-wave3-delayed-trigger.mjs'
 
 const failed = '/legacy-bl-2006-20i-vs-20r-at-running-cost.html'
 const historical = [failed, '/legacy-bl-2006-20gt-vs-specb-5at.html',
@@ -110,12 +111,31 @@ test('a different selection cannot silently run as the protected third wave', ()
   assert.throws(() => fixedPaths({ ...manifest, selected: manifest.selected.slice(1) }), /Frozen third-wave selection/)
 })
 
-test('delayed audit only runs after the exact reviewed production run succeeds', async () => {
+test('delayed audit can be manually dispatched only for the exact successful run on main', async () => {
   const text = await readFile(new URL('../.github/workflows/phase-p-wave3-delayed-live-audit.yml', import.meta.url), 'utf8')
+  assert.match(text, /workflow_dispatch:\s+inputs:/)
+  assert.match(text, /github\.ref == 'refs\/heads\/main'/)
+  assert.match(text, /inputs\.expected_release_run_id == '49162104678'/)
   assert.match(text, /workflow_run\.id == 49162104678/)
   assert.match(text, /workflow_run\.conclusion == 'success'/)
   assert.match(text, /workflow_run\.head_sha == 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f'/)
   assert.match(text, /workflow_run\.path == '\.github\/workflows\/phase-p-wave3-deploy\.yml'/)
-  assert.match(text, /run: sleep 300/)
+  assert.match(text, /actions: read/)
+  assert.match(text, /verify-wave3-delayed-trigger\.mjs 49162104678/)
+  assert.match(text, /run: sleep '\$\{\{ steps\.release\.outputs\.wait_seconds \}\}'/)
   assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
+})
+
+test('manual fallback verifies the frozen release and waits only until five minutes after completion', () => {
+  const run = { id: 49162104678, head_sha: 'e4138f0ee19963ea64b2f2e8fec404fdb2f0950f',
+    head_branch: 'main', event: 'workflow_dispatch', path: '.github/workflows/phase-p-wave3-deploy.yml',
+    workflow_id: 444756179, status: 'completed', conclusion: 'success',
+    updated_at: '2026-12-13T23:51:22Z' }
+  const completedAt = Date.parse(run.updated_at)
+  assert.equal(verifyProtectedRun(run, completedAt + 60000), 240)
+  assert.equal(verifyProtectedRun(run, completedAt + 300000), 0)
+  for (const patch of [{ conclusion: 'failure' }, { head_sha: 'wrong' }, { id: 49162101155 },
+    { workflow_id: 0 }, { updated_at: 'not-a-date' }]) {
+    assert.throws(() => verifyProtectedRun({ ...run, ...patch }, completedAt + 60000))
+  }
 })
