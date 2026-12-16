@@ -16,7 +16,7 @@ if (manifest.releaseType === 'stage1-repair') {
   assert.equal(manifest.addedUrlCount, 0)
   assert.equal(manifest.stagedUrlCount, 261)
 } else if (manifest.releaseType === 'production-repair') {
-  assert.ok([461, 661].includes(manifest.liveUrlCount), 'unexpected confirmed production repair baseline')
+  assert.ok([461, 661, 856].includes(manifest.liveUrlCount), 'unexpected confirmed production repair baseline')
   assert.equal(manifest.addedUrlCount, 0)
   assert.equal(manifest.stagedUrlCount, manifest.liveUrlCount)
 } else {

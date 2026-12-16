@@ -1,13 +1,13 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "93b7bf20dbf4048979774110070f5df0f81db896",
-    "workerVersion": "4da469c5-d5b0-4d78-9922-c87dad789d62",
-    "urlCount": 661,
-    "fixedSelectionSha": "4bffe3a54c59919d4543da112962942e5e7190b3",
-    "publishedPathsSha256": "816f1e86bdfdeec4164e30fd069566e35df0a18e8c6efdc1d2dd69aab044a1a8",
-    "confirmedAt": "2026-12-14",
-    "evidence": "OWNER-approved protected third-wave run 49162104678 completed/success at 2026-12-14 08:51 JST; independent read-only check 2026-12-14 08:56-08:57 JST verified exact 661 sitemap and every HTTP 200/self-canonical including the prior five 404s. Protected run checked images, fonts and 334 deferred 404s. Prior 461 Worker b11d79b3-ac18-466e-85e6-d66fcc258fa4 was the captured rollback target."
+    "sourceSha": "40c45197353abae230e0759cb54047fff115a7e8",
+    "workerVersion": "3db7b9b9-09b3-4eab-9be2-79e3364fa031",
+    "urlCount": 856,
+    "fixedSelectionSha": "a1d5ce8b03e3fda1d01ab2b642785d43cb628451",
+    "publishedPathsSha256": "8195fb1df49742decad3cfffe891c8cf6efb465b34c4e4d538af61c52815ac1c",
+    "confirmedAt": "2026-12-16",
+    "evidence": "OWNER-approved protected fourth-wave run 49182457338 completed/success; fixed 661+195 selection, live 856 HTTP 200/self-canonical, 143 deferred 404s and six advertising placements verified. Independent read-only postrelease HTTP audit verified exact 856 sitemap, all 856 HTTP 200/self-canonical, old 661 retained, five formerly failing paths 200, and no removed paths. Prior 661 Worker 4da469c5-d5b0-4d78-9922-c87dad789d62 captured for rollback; rollback was skipped after success."
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",
