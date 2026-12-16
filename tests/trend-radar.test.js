@@ -109,3 +109,14 @@ test('ZR-V prior reservation is not treated as actual launch',()=>{
   assert.equal(r.items[0].model,'ZR-V')
   assert.deepEqual(r.items[0].categories,['発表・先行公開'])
 })
+
+test('world premiere in Europe does not inherit domestic sales from donor vehicle',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Suzuki')
+  const r=verifyDetail('<h1>スズキ、初のコンパクトEV新型「イグニス」を世界初公開</h1><p>2027年夏頃より、欧州をはじめ各国で順次販売を開始します。2026年11月に日本で発売を開始した「e SKY」の車体をベースに開発した自動車です。</p>','https://www.suzuki.co.jp/release/d/2026/1125/',source,{...config,lookbackDays:28},new Date('2026-12-16'))
+  assert.equal(r.reason,'model-or-domestic-scope-unverified')
+})
+test('explicit Japanese market among international markets is accepted without inventing a launch date',()=>{
+  const r=verifyDetail('<h1>新型SUV「AVANCIER」を世界初公開</h1><p>日本やタイ、中国など、アジアを中心に順次発売を予定しています。</p>','https://global.honda/jp/news/2026/4261120.html',honda,{...config,lookbackDays:28},new Date('2026-12-16'))
+  assert.equal(r.items[0].model,'AVANCIER')
+  assert.equal('releaseDate' in r.items[0],false)
+})
