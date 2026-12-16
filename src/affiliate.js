@@ -2,14 +2,16 @@
 // until the authenticated partner account and publication scope are verified.
 export const managedCampaigns = Object.freeze({
   usedCarSearch: Object.freeze({
-    state: 'authorization-required', partner: 'a8_idom_stock_inquiry_04_0916',
-    evidence: null, verifiedAt: null, reviewBy: null, expiresAt: null,
-    approvedMat: null, creativeHtml: null, scope: null,
+    state: 'verified-active', partner: 'a8_idom_stock_inquiry_04_0916',
+    evidence: 'a8-20261217-carvista-approved-material', verifiedAt: '2026-12-16T23:09:00Z', reviewBy: '2026-12-30T23:09:00Z', expiresAt: null,
+    approvedMat: '4BGVY4 36B8XE 9QU NVP2Q', creativeHtml: "<A href=\"https://px.a8.net/svt/ejp?a8mat=4BGVY4+36B8XE+9QU+NVP2Q\" rel=\"nofollow\">ガリバーの中古車探しのエージェント</A> <img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BGVY4+36B8XE+9QU+NVP2Q\" alt=\"\">",
+    scope: Object.freeze({paths: Object.freeze(["/noah-80-used-check.html", "/voxy-80-used-check.html", "/n-box-jf1-used-check.html", "/n-box-jf3-used-check.html", "/serena-c27-powertrain-used-check.html", "/serena-c28-seats-check.html", "/noah-voxy-80-used-compare.html", "/sienta-freed-family-compare.html", "/roomy-solio-family-compare.html", "/voxy80-serena-c27-family-compare.html", "/sienta-170-funbase-used-check.html", "/n-box-jf5-used-check.html", "/voxy-90-grade-seats-check.html"]), autoIntents: Object.freeze([])}),
   }),
   valuation: Object.freeze({
-    state: 'authorization-required', partner: 'a8_s00000014380003',
-    evidence: null, verifiedAt: null, reviewBy: null, expiresAt: null,
-    approvedMat: null, creativeHtml: null, scope: null,
+    state: 'verified-active', partner: 'a8_s00000014380003',
+    evidence: 'a8-20261217-carvista-approved-material', verifiedAt: '2026-12-16T23:09:00Z', reviewBy: '2026-12-30T23:09:00Z', expiresAt: null,
+    approvedMat: '4BGVY4 36WOJ6 32YG HYFLU', creativeHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU\" rel=\"nofollow\">カーネクスト</a> <img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BGVY4+36WOJ6+32YG+HYFLU\" alt=\"\">",
+    scope: Object.freeze({paths: Object.freeze(["/n-box-jf1-used-check.html", "/serena-c27-powertrain-used-check.html", "/sienta-10-seats-used-check.html", "/freed-gb5-used-check.html", "/noah-70-used-check.html"]), autoIntents: Object.freeze([])}),
   }),
 })
 

@@ -63,12 +63,12 @@ export function inspectManagedCampaign(key, record, now = Date.now()) {
       !scope.autoIntents.every(intent => intent===spec.intent) ||
       new Set(scope.autoIntents).size !== scope.autoIntents.length ||
       !scope.paths.length && !scope.autoIntents.length) return {state:'invalid-approved-scope',active:false}
-  // Retain the exact existing tag for Carnext, but never treat the old tag
-  // itself as proof of current authorization for a new placement.
-  const creative = key==='valuation' ? affiliateDestinations.valuation.creativeHtml : record.creativeHtml
+  // Use the current authenticated console material for each new placement.
+  // Keep the six legacy approved creatives untouched.
+  const creative = record.creativeHtml
   const urls = parsedCreative(creative)
   if (!urls || typeof record.approvedMat !== 'string' || record.approvedMat!==urls.mat ||
-      key==='valuation' && record.creativeHtml!==null) return {state:'invalid-creative',active:false}
+      key==='valuation' && urls.mat!==new URL(affiliateDestinations.valuation.creativeHtml.match(/href=["']([^"']+)["']/i)[1]).searchParams.get('a8mat')) return {state:'invalid-creative',active:false}
   return { state:'verified-active',active:true,cutoff,creative,urls,scope,spec }
 }
 

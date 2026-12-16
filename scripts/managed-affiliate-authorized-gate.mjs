@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright'
+import { managedCampaigns, selectManagedAffiliate } from '../src/managed-affiliate.js'
+import { approvedValuationPages } from '../src/affiliate.js'
+
+// Read-only local/staged or live DOM audit. Block every third-party request,
+// including the pixels and analytics; never activate an advertiser link.
+const origin=process.argv[2]||'http://127.0.0.1:4184'
+const sitemap=await readFile((process.argv[3]||'dist')+'/sitemap.xml','utf8')
+const paths=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))
+const candidates=[...new Set(Object.values(managedCampaigns).flatMap(c=>c.scope?.paths??[]))]
+const offers=candidates.map(path=>selectManagedAffiliate(path,{pageKind:'guide'}))
+assert.equal(offers.filter(o=>o?.key==='usedCarSearch').length,13,'authorized stock guides')
+assert.equal(offers.filter(o=>o?.key==='valuation').length,3,'authorized nonoverlap sale guides')
+assert.ok(candidates.every(path=>paths.has(path)),'all authorized paths are in this package')
+const browser=await chromium.launch({headless:true})
+let mobile=0,blocked=0
+try{
+  for(const width of [375,390,430]){
+    const context=await browser.newContext({viewport:{width,height:844}})
+    await context.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();blocked++;return r.abort()})
+    const page=await context.newPage()
+    for(const offer of offers){
+      assert.ok(offer)
+      const response=await page.goto(origin+offer.pagePath,{waitUntil:'load',timeout:30000})
+      assert.equal(response?.status(),200,offer.pagePath)
+      await page.waitForFunction(()=>document.querySelectorAll('[data-managed-program]').length===1,{timeout:10000})
+      const state=await page.evaluate(()=>{
+        const notice=document.querySelector('[data-affiliate-page-disclosure]')
+        const ad=document.querySelector('[data-managed-program]')
+        const link=ad.querySelector('a[href]')
+        const disclosure=ad.previousElementSibling
+        const events=[]
+        window.addEventListener('carvista:analytics',event=>events.push(event.detail))
+        link.addEventListener('click',event=>event.preventDefault(),{capture:true})
+        link.click() // preventDefault plus network interception: no real click.
+        return {notice:notice?.innerText,noticeY:notice?.getBoundingClientRect().top,count:document.querySelectorAll('[data-managed-program]').length,
+          label:disclosure?.innerText,href:link.href,pixel:ad.querySelector('img[src]').src,
+          program:ad.dataset.managedProgram,event:events[0],height:link.getBoundingClientRect().height,
+          overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href}
+      })
+      assert.ok(state.notice?.includes('PR・広告')&&state.noticeY>=0&&state.noticeY<844,offer.pagePath)
+      assert.ok(state.label?.includes('PR・広告'),offer.pagePath)
+      assert.equal(state.count,1); assert.equal(state.program,offer.key)
+      assert.equal(state.href,offer.urls.link); assert.equal(state.pixel,offer.urls.pixel)
+      assert.equal(state.event?.name,offer.spec.event)
+      assert.equal(state.event?.parameters?.page_path,offer.pagePath)
+      assert.equal(state.event?.parameters?.placement_slot,'guide-decision')
+      assert.doesNotMatch(JSON.stringify(state.event),/a8mat|https:\/\//)
+      assert.ok(state.height>=44);assert.equal(state.overflow,false,offer.pagePath)
+      assert.equal(state.canonical,'https://carvista.jp'+offer.pagePath)
+      mobile++
+    }
+    for(const path of approvedValuationPages()){
+      const response=await page.goto(origin+path,{waitUntil:'load'})
+      assert.equal(response?.status(),200,path)
+      const state=await page.evaluate(()=>({notice:document.querySelector('[data-affiliate-page-disclosure]')?.innerText,y:document.querySelector('[data-affiliate-page-disclosure]')?.getBoundingClientRect().top,
+        managed:document.querySelectorAll('[data-managed-program]').length,overflow:document.documentElement.scrollWidth>innerWidth+1}))
+      assert.ok(state.notice?.includes('PR・広告')&&state.y>=0&&state.y<844,path)
+      assert.equal(state.managed,0);assert.equal(state.overflow,false,path)
+      mobile++
+    }
+    await context.close()
+  }
+  console.log(JSON.stringify({authorizedStockPages:13,authorizedAdditionalValuationPages:3,legacyValuationPages:6,mobileConditions:mobile,blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0}))
+}finally{await browser.close()}

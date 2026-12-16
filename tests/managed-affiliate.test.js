@@ -14,16 +14,19 @@ const buy={state:'verified-active',partner:'a8_idom_stock_inquiry_04_0916',evide
   verifiedAt:'2026-12-16T00:00:00Z',reviewBy:future,expiresAt:null,approvedMat:'fixture',creativeHtml:purchaseCreative,
   scope:{paths:[path,overlap],autoIntents:[]}}
 const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixture-only',
-  verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:null,
+  verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('default production candidate adds zero new ads; six approved existing placements are unchanged',()=>{
-  assert.equal(selectManagedAffiliate(path,{now}),null)
-  assert.equal(managedAffiliatePlaceholder(path,{now}), '')
-  assert.equal(managedAffiliateHtml(path,{now}),null)
-  assert.equal(managedCampaigns.usedCarSearch.creativeHtml,null)
+test('authenticated candidate activates 13 stock and 3 non-overlapping sale guides; six legacy placements remain',()=>{
+  const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
+  const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,13)
+  assert.equal(selected.filter(c=>c?.key==='valuation').length,3)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
+  const disabled={...managedCampaigns.usedCarSearch,state:'authorization-required'}
+  assert.equal(managedAffiliatePlaceholder(path,{now,campaigns:{usedCarSearch:disabled}}),'')
+  assert.equal(managedAffiliateHtml(path,{now:Date.parse('2026-12-31T00:00:00Z')}),null)
 })
 test('verified official code on specific scope renders one contextual ad, static HTML only inert marker',()=>{
   const p=managedAffiliatePlaceholder(path,opts)

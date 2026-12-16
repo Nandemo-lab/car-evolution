@@ -451,6 +451,14 @@ function genericComparisonHtml(data) {
   <a class="comparison-more" href="/#all-cars">ほかの車種の進化を見る</a><footer class="comparison-trust"><nav><a href="/about.html">運営情報</a><a href="/editorial-policy.html">制作方針</a><a href="/contact.html">お問い合わせ</a></nav></footer>`
 }
 
+// Disclose commercial content at the beginning of the page, independently
+// of the contextual disclosure immediately beside the affiliate creative.
+function affiliatePageNotice(html) {
+  const body = /<body\b[^>]*>/i
+  if (!body.test(html) || html.includes('data-affiliate-page-disclosure')) throw new Error('Unexpected affiliate disclosure insertion')
+  return html.replace(body, 'function injectStaticFallback(html, fallback) {<p data-affiliate-page-disclosure="true" class="affiliate-page-disclosure" style="margin:0;padding:0.4rem 1rem;font-size:0.875rem;line-height:1.5">PR・広告を含みます</p>')
+}
+
 function injectStaticFallback(html, fallback) {
   return html.replace(/(<main id="[^"]+">)/, `$1${fallback}`)
 }
@@ -1720,7 +1728,7 @@ function seoInjectPlugin() {
         const decision = vehicleDecisionHtml(undefined, { pagePath }) || managedAffiliatePlaceholder(pagePath, { pageKind: 'guide' })
         if (decision) {
           if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"') || html.includes('data-managed-affiliate-root')) throw new Error(`Unexpected purchase placement in ${filename}`)
-          html = html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>')
+          html = affiliatePageNotice(html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>'))
         }
         return { html, tags: withAdSenseVerification(buildEditorialGuideTags(filename)) }
       }
@@ -1743,7 +1751,7 @@ function seoInjectPlugin() {
           if (!body.includes(marker) || body.includes('data-vehicle-intent="valuation"')) throw new Error(`Unexpected referral placement in ${filename}`)
           body = body.replace(marker, `${decision}${marker}`)
         }
-        const rendered = injectStaticFallback(html, body)
+        const rendered = injectStaticFallback(decision ? affiliatePageNotice(html) : html, body)
         const preserveReferral = ['voxy-80-zenki-kouki.html', 'tanto-la600s-vs-la650s.html'].includes(filename)
         return {
           html: comparisonData || preserveReferral
@@ -1790,7 +1798,7 @@ function seoInjectPlugin() {
         { tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(breadcrumbJsonLd), injectTo: 'head' },
       ]
       return {
-        html: condenseVehiclePolicy(html).replace(/<img[^>]*id="hero-image"[^>]*>/, tag => car.heroImage ? tag.replace(/\s*\/?>$/, ` src="${escapeHtml(car.heroImage)}" />`) : tag).replace('<h1 id="hero-title"></h1>', `<h1 id="hero-title">${escapeHtml(car.vehicleName)}</h1>`).replace(/<\/header>/, `</header>${buildStaticVehicleFallback(car, slug, relatedCars[slug] ? await loadAllCars() : [])}`),
+        html: condenseVehiclePolicy(vehicleDecisionHtml(undefined, {pagePath:path}) ? affiliatePageNotice(html) : html).replace(/<img[^>]*id="hero-image"[^>]*>/, tag => car.heroImage ? tag.replace(/\s*\/?>$/, ` src="${escapeHtml(car.heroImage)}" />`) : tag).replace('<h1 id="hero-title"></h1>', `<h1 id="hero-title">${escapeHtml(car.vehicleName)}</h1>`).replace(/<\/header>/, `</header>${buildStaticVehicleFallback(car, slug, relatedCars[slug] ? await loadAllCars() : [])}`),
         tags: withAdSenseVerification(tags),
       }
     },

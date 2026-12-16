@@ -94,6 +94,9 @@ for (const path of builtPages) {
   const explicitlyScoped=Object.values(managedCampaigns).some(c=>c.scope?.paths?.includes(path))
   if (managedCount > 1 || managedCount && (!managed || partners.length)) errors.push(`${path}: unauthorized/duplicate managed placement marker`)
   if (explicitlyScoped && managed && managedCount!==1) errors.push(`${path}: managed approved scope missing marker`)
+  const disclosureCount=(html.match(/data-affiliate-page-disclosure="true"/g)??[]).length
+  const expectNotice=managedCount || (valuationEnabled && expected.has(path))
+  if (disclosureCount !== (expectNotice ? 1 : 0)) errors.push(`${path}: missing or unexpected first-view advertising disclosure`)
   if (managedCount) managedPlacements.push(path)
 
 }
