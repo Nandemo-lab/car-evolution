@@ -16,8 +16,8 @@
 - 残39 URL = 第5弾固定源1,036候補からの繰延36 + 最新dev追加Spacia 3。繰延36には編集HOLD 5、選定基準を満たすが枠外8、基準未達23。適格8件のURLは固定manifestに列挙されず未特定。第5弾成功・同数refresh後の隔離ビルドで出典/重複/画像/内部リンクを再判定し、HOLDと未達を自動公開しない。
 
 ## 次の操作
-- [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。新ジョブの起動は自動承認審査が拒否（前回承認は失敗run限定）したため、**未起動・未承認**。回避しない。
-1. OWNERが[修正版第5弾workflow](https://github.com/Nandemo-lab/car-evolution/actions/workflows/phase-r-wave5-1000-deploy.yml)の「Run workflow」で branch `main`、`expected_sha=20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`、`successful_fourth_wave_run_id=49182457338`、`expected_previous_worker_version=3db7b9b9-09b3-4eab-9be2-79e3364fa031` を入力し新ジョブ起動。保護environment `carvista-production` の待機ジョブを、その直接URLで別途Review deployments→Approve and deploy。起動も承認もOWNER操作で、現時点では実行しない。
+- [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。修正版[run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)をOWNERが起動（main 20bffa8）。2026-12-16 10:44 JST時点でGitHubは**waiting / carvista-production Review deployments待ち**。OWNERが承認済みとの申告と画面状態に差がある。配信・1,000公開は未開始、承認を迂回しない。
+1. OWNERが[修正版run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)の「Review deployments」で `carvista-production` を選び「Approve and deploy」。同runの保護環境承認が反映されるまで待つ。以前の別runを承認してもこのrunには反映されない。
 2. OWNER操作後、事前856保全と新1,000隔離/全件実HTTP・canonical・画像・広告、後続独立監査、切り戻しの成否を確認。新しい一時的404が発生し得るが、証拠不一致・持続404なら856へ自動復旧。公開前の本番は856。
 3. 成功後のみ1,000全件HTTP/canonical/画像、既存856、広告6枠、ブラウザと独立監査を確認し、開発CI基準を1,000へ更新。次いで1,000同数refresh（#697/#710/#705/#706）と残39を品質ゲートで準備。
 
