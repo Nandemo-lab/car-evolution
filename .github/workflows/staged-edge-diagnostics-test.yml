@@ -7,6 +7,10 @@ on:
       - scripts/verify-live-release.mjs
       - tests/assess-transient-edge-404.test.js
       - tests/verify-live-release.test.js
+      - scripts/assess-transient-edge-404.mjs
+      - scripts/verify-live-release.mjs
+      - tests/assess-transient-edge-404.test.js
+      - tests/verify-live-release.test.js
       - tests/staged-edge-diagnostics.test.js
       - scripts/verify-wave5-baseline.mjs
       - tests/wave5-baseline.test.js
