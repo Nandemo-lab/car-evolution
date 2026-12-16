@@ -62,6 +62,10 @@ const withheldImageGuides = new Set([
 // Old model years have no exterior-matched illustration. Only these exact
 // articles may use an explicit manufacturer photo link in place of art.
 const officialPhotoFallbackGuides = new Set([
+  // Two source-verified domestic SUBARU product decisions; no licensed illustration yet.
+  // Each still requires the official photo link, >=2 sources and every existing content-quality floor.
+  '/rex-2026-g-z-hybrid-4wd-choice.html',
+  '/ascent-2026-japan-touring-parking.html',
   ...phaseRSubaruPurchaseGuides.map(guide => `/${guide.slug}.html`),
   ...phaseSToyotaFamilyBuyers.map(guide => `/${guide.slug}.html`),
   ...phaseUCrossBrandBuyers.map(guide => `/${guide.slug}.html`),
