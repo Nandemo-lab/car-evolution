@@ -20,6 +20,7 @@ export default {
     { title: '購入前に確認すること', description: '車検証の型式、2WD／4WD、ガソリン／ハイブリッド、グレード、純正外装を順に確認します。Zの17インチや専用加飾を全グレード標準と考えないでください。', meta: '型式 → 駆動 → 動力 → グレード' },
   ] },
   guides: [
+    { href: '/rex-raize-2026-hybrid-grade-price.html', label: 'レックスとライズ 2026年ハイブリッド価格比較', description: 'GとZで本体価格の関係が逆転するため、同じ2WDと欲しい装備を揃えて比較。' },
     { href: '/rex-2026-g-z-hybrid-4wd-choice.html', label: 'スバルREX 2026年改良の価格と駆動', description: 'ライズの兄弟車でも別車名・別グレードとして、REXの公式価格と装備を確認。' },
     { href: '/raize-a202-vezel-rv-city-suv-choice.html', label: 'ライズとヴェゼルの街乗りSUV比較', description: '2021年ライズHEVと改良ヴェゼルの駆動・後席を分ける。', image: '/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png' },
     { href: '/cars/rav4.html', label: 'RAV4の歴代を見る', title: 'RAV4 歴代・型式', description: 'より大きいToyota SUVを比較。', image: '/images/cars/rav4/top-card-front-right-v1.png' },

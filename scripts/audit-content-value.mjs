@@ -65,6 +65,7 @@ const officialPhotoFallbackGuides = new Set([
   // Two source-verified domestic SUBARU product decisions; no licensed illustration yet.
   // Each still requires the official photo link, >=2 sources and every existing content-quality floor.
   '/rex-2026-g-z-hybrid-4wd-choice.html',
+  '/rex-raize-2026-hybrid-grade-price.html',
   '/ascent-2026-japan-touring-parking.html',
   ...phaseRSubaruPurchaseGuides.map(guide => `/${guide.slug}.html`),
   ...phaseSToyotaFamilyBuyers.map(guide => `/${guide.slug}.html`),
