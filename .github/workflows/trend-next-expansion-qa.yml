@@ -4,6 +4,9 @@ on:
     branches: ['codex/phase-v-1018-affiliate-stage-20261217']
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 concurrency:
   group: carvista-1018-affiliate-isolated-qa
   cancel-in-progress: false
@@ -18,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 36592af5e3b780bff9a9673b32055a09d9b9ce45
+          ref: 35502746b7a4e3cea25e16dbd587f112d67f8f8e
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -27,7 +30,7 @@ jobs:
       - name: Build fixed 1043 source routes and check protected assets
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 36592af5e3b780bff9a9673b32055a09d9b9ce45
+          test "$(git rev-parse HEAD)" = 35502746b7a4e3cea25e16dbd587f112d67f8f8e
           npm ci
           npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-next-build.log | head -100 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -60 || true; tail -10 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -53,10 +56,10 @@ jobs:
             ['candidatePaths.length!==1041','candidatePaths.length!==1043'],
             ['new Set(candidatePaths).size!==1041','new Set(candidatePaths).size!==1043'],
             ['"/tanto-2022-funcross-vs-custom.html"','"/tanto-2022-funcross-vs-custom.html",\n  "/rex-raize-2026-hybrid-grade-price.html",\n  "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"'],
-            ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||','if (candidateSha!==\'36592af5e3b780bff9a9673b32055a09d9b9ce45\' || !/^[a-f0-9]{40}$/.test(candidateSha) ||']
+            ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||','if (candidateSha!==\'35502746b7a4e3cea25e16dbd587f112d67f8f8e\' || !/^[a-f0-9]{40}$/.test(candidateSha) ||']
           ])
           patch('scripts/staged-release-browser-gate.mjs',[
-            ['assert.equal(manifest.deferredUrlCount, 23)','assert.equal(manifest.deferredUrlCount, 25)\n  assert.equal(manifest.candidateSha, \'36592af5e3b780bff9a9673b32055a09d9b9ce45\')']
+            ['assert.equal(manifest.deferredUrlCount, 23)','assert.equal(manifest.deferredUrlCount, 25)\n  assert.equal(manifest.candidateSha, \'35502746b7a4e3cea25e16dbd587f112d67f8f8e\')']
           ])
           // Block GA4 and every other external request during simulated affiliate events, not only A8.
           patch('scripts/affiliate-dom-gate.mjs',[
@@ -66,13 +69,13 @@ jobs:
       - name: Package only eight reviewed additions; preserve 1010 live paths
         run: |
           curl --fail --location --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1010.xml
-          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-night-fixed-selection.json 36592af5e3b780bff9a9673b32055a09d9b9ce45
+          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-night-fixed-selection.json 35502746b7a4e3cea25e16dbd587f112d67f8f8e
           RELEASE_DIST=/tmp/carvista-1018-stage node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1010.xml /tmp/carvista-1018-stage/sitemap.xml /tmp/carvista-1018-evidence
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m=JSON.parse(readFileSync('/tmp/carvista-1018-stage/phase-n-release-manifest.json'))
-          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='36592af5e3b780bff9a9673b32055a09d9b9ce45'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
+          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='35502746b7a4e3cea25e16dbd587f112d67f8f8e'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
           console.log(JSON.stringify({buildSource:1043,isolatedPackage:1018,added:8,held:25,publicationPerformed:false}))
           NODE
       - name: Full local HTTP/canonical gate with real 25 withheld 404s
@@ -94,6 +97,7 @@ jobs:
           node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184 | tee /tmp/carvista-1018-evidence/affiliate-dom-audit.json
           node scripts/managed-affiliate-dom-gate.mjs | tee /tmp/carvista-1018-evidence/managed-fixture-audit.json
           node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4184 /tmp/carvista-1018-stage | tee /tmp/carvista-1018-evidence/managed-authorized-audit.json
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("/tmp/carvista-1018-evidence/managed-authorized-audit.json","utf8")); if(r.mobileConditions!==66 || r.authorizedStockPages!==13 || r.authorizedAdditionalValuationPages!==3 || r.legacyValuationPages!==6 || r.realAdClicks!==0 || r.realImpressions!==0) process.exit(1)'
           node scripts/managed-affiliate-review.mjs /tmp/carvista-1018-stage/sitemap.xml | tee /tmp/carvista-1018-evidence/managed-inventory.json
           sha256sum /tmp/carvista-1018-stage/sitemap.xml ../gate/docs/operations/phase-v-1018-night-fixed-selection.json
           node --input-type=module <<'NODE'
