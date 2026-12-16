@@ -456,7 +456,7 @@ function genericComparisonHtml(data) {
 function affiliatePageNotice(html) {
   const body = /<body\b[^>]*>/i
   if (!body.test(html) || html.includes('data-affiliate-page-disclosure')) throw new Error('Unexpected affiliate disclosure insertion')
-  return html.replace(body, 'function injectStaticFallback(html, fallback) {<p data-affiliate-page-disclosure="true" class="affiliate-page-disclosure" style="margin:0;padding:0.4rem 1rem;font-size:0.875rem;line-height:1.5">PR・広告を含みます</p>')
+  return html.replace(body, match => match + '<p data-affiliate-page-disclosure="true" class="affiliate-page-disclosure" style="margin:0;padding:0.4rem 1rem;font-size:0.875rem;line-height:1.5">PR・広告を含みます</p>')
 }
 
 function injectStaticFallback(html, fallback) {
