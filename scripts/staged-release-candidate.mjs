@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
+import { stageCandidates } from './phase-t-1010-candidate-gate.mjs'
 
 const origin = 'https://carvista.jp'
 const officialHosts = /(?:^|\.)(?:toyota\.jp|global\.toyota|honda\.co\.jp|global\.honda|nissan\.co\.jp|nissannews\.com|subaru\.jp|subaru\.co\.jp|suzuki\.co\.jp|daihatsu\.co\.jp|mazda\.co\.jp|newsroom\.mazda\.com|mitsubishi-motors\.(?:co\.jp|com))$/
@@ -145,6 +146,8 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   const repair = selection.releaseType === 'stage1-repair'
   const productionRepair = selection.releaseType === 'production-repair'
   const thousandRefresh = selection.releaseType === 'production-refresh-1000'
+  const tenExpansion = selection.releaseType === 'staged-expansion-1010'
+  let tenPlan
   if (repair) {
     if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
   } else if (productionRepair) {
@@ -216,6 +219,20 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
         !Array.isArray(selection.baselinePaths) ||
         JSON.stringify(livePaths) !== JSON.stringify(selection.baselinePaths))
       throw new Error('1000 URL refresh source or exact published baseline differs from the frozen selection')
+  } else if (tenExpansion) {
+    const [wave5, plan] = await Promise.all([
+      readFile(new URL('../docs/operations/phase-r-wave5-1000-urls.json', import.meta.url), 'utf8').then(JSON.parse),
+      readFile(new URL('../docs/operations/phase-t-1010-candidates.json', import.meta.url), 'utf8').then(JSON.parse),
+    ])
+    tenPlan = plan
+    const staged = await stageCandidates({ liveXml, candidateXml, dist, wave5, plan })
+    if (candidateSha !== plan.sourceCandidateSha || selection.version !== 1 ||
+        selection.sourceCandidateSha !== candidateSha || selection.baselineUrlCount !== 1000 ||
+        livePaths.length !== 1000 || candidatePaths.length !== 1039 ||
+        selection.targetCount !== 10 || selectedRows.length !== 10 ||
+        staged.selectedCount !== 10 || staged.excludedCount !== 29 ||
+        JSON.stringify(selectedRows.map(row => row.path)) !== JSON.stringify(plan.selectedPaths))
+      throw new Error('1010 URL expansion differs from the fixed ten-page evidence review')
   } else if (selection.targetCount !== selectedRows.length || selectedRows.length < 100 || selectedRows.length > 200) throw new Error('selection must fix 100-200 URLs')
   const selectedPaths = selectedRows.map(row => row.path)
   if (new Set(selectedPaths).size !== selectedPaths.length) throw new Error('duplicate staged URL')
@@ -228,6 +245,10 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
       JSON.stringify(selection.deferred) !== JSON.stringify(omitted))) {
     throw new Error('1000 URL refresh candidate or withheld URLs differ from the frozen selection')
   }
+  if (tenExpansion && (omitted.length !== 29 ||
+      JSON.stringify(omitted.slice().sort()) !== JSON.stringify([
+        ...tenPlan.editorialHolds, ...tenPlan.duplicatePaths, ...tenPlan.belowEvidenceGate,
+      ].sort()))) throw new Error('1010 URL expansion leaks a deferred or held URL')
   const deferredWithoutRedirect = [...omitted]
   const deferred = new Set(omitted)
   const errors = []
@@ -281,7 +302,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   if (unsafeRules.length) throw new Error(`Existing redirect rules expose deferred URLs: ${unsafeRules.slice(0, 5).join(', ')}`)
   await writeFile(join(output, '_redirects'), `${baseRedirects.trim()}\n`)
   const report = {
-    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : productionRepair ? 'production-repair' : thousandRefresh ? 'production-refresh-1000' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
+    generatedAt: new Date().toISOString(), candidateSha, releaseType: repair ? 'stage1-repair' : productionRepair ? 'production-repair' : thousandRefresh ? 'production-refresh-1000' : tenExpansion ? 'staged-expansion-1010' : 'staged-expansion', approvalState: 'OWNER_APPROVAL_REQUIRED',
     publicationPerformed: false, indexingPerformed: false, liveUrlCount: livePaths.length,
     addedUrlCount: selectedPaths.length, stagedUrlCount: included.size, deferredUrlCount: omitted.length,
     selectedPaths, deferredRedirects: 0, deferredWithoutRedirect,

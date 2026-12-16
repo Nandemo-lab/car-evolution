@@ -1,0 +1,96 @@
+name: CarVista 1010 URL isolated release package
+on:
+  push:
+    branches: ['codex/phase-t-1010-package-20261216']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 60ed3d828cc8e270ec90e876da65a7dd820b97ca
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build frozen 1039 URL source and protect approved images
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = 60ed3d828cc8e270ec90e876da65a7dd820b97ca
+          cd candidate
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-1010-build.log 2>&1 || { tail -80 /tmp/carvista-1010-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Recheck exact 1000 live paths and package only the ten fixed additions
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-1000.xml
+          node gate/scripts/staged-release-candidate.mjs package \
+            /tmp/carvista-live-1000.xml candidate/dist/sitemap.xml candidate/dist \
+            /tmp/carvista-1010-stage gate/docs/operations/phase-t-1010-fixed-selection.json \
+            60ed3d828cc8e270ec90e876da65a7dd820b97ca
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const manifest = JSON.parse(readFileSync('/tmp/carvista-1010-stage/phase-n-release-manifest.json'))
+          if (manifest.releaseType !== 'staged-expansion-1010' || manifest.liveUrlCount !== 1000 ||
+              manifest.addedUrlCount !== 10 || manifest.stagedUrlCount !== 1010 ||
+              manifest.deferredUrlCount !== 29 || manifest.deferredRedirects !== 0 ||
+              manifest.publicationPerformed || manifest.indexingPerformed ||
+              manifest.approvalState !== 'OWNER_APPROVAL_REQUIRED') throw Error('1010 stage manifest changed')
+          console.log(JSON.stringify({ baseline: 1000, selected: 10, held: 29,
+            publicationPerformed: false, refreshDependency: 'pending protected success' }))
+          NODE
+      - name: Full local HTTP and canonical audit with 29 withheld 404s
+        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1010-stage > /tmp/carvista-1010-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
+          node gate/scripts/staged-release-http-gate.mjs /tmp/carvista-1010-stage http://127.0.0.1:4184
+      - name: Full browser, mobile, images and approved affiliate slots
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          mkdir -p gate/node_modules
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" gate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          node gate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1010-stage http://127.0.0.1:4184
+          node gate/scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
+          cd gate
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright'
+          import { readFileSync } from 'node:fs'
+          const paths = JSON.parse(readFileSync('docs/operations/phase-t-1010-fixed-selection.json')).selected.map(row => row.path)
+          const browser = await chromium.launch({ headless: true })
+          try {
+            for (const width of [375, 430]) {
+              const page = await browser.newPage({ viewport: { width, height: 844 } })
+              for (const path of paths) {
+                const response = await page.goto(`http://127.0.0.1:4184${path}`, { waitUntil: 'load' })
+                if (response?.status() !== 200) throw Error(`${path}: HTTP ${response?.status()}`)
+                const issue = await page.evaluate(() => ({
+                  overflow: document.documentElement.scrollWidth > innerWidth + 1,
+                  brokenImages: [...document.images].filter(img => !img.complete || img.naturalWidth === 0).length,
+                }))
+                if (issue.overflow || issue.brokenImages) throw Error(`${path}: ${width}px ${JSON.stringify(issue)}`)
+              }
+              await page.close()
+            }
+            console.log(JSON.stringify({ selectedMobilePages: paths.length, widths: [375, 430], failures: 0 }))
+          } finally { await browser.close() }
+          NODE
+      - name: Save isolated review manifest only
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: carvista-1010-package-review
+          path: |
+            /tmp/carvista-1010-stage/phase-n-release-manifest.json
+            gate/docs/operations/phase-t-1010-fixed-selection.json
+          if-no-files-found: ignore
+          retention-days: 7
