@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "releaseType": "stage-only-addition-candidate",
+  "sourceCandidateSha": "60ed3d828cc8e270ec90e876da65a7dd820b97ca",
+  "wave5SourceSha": "b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4",
+  "baselineUrlCount": 1000,
+  "candidateCount": 1039,
+  "selectedPaths": [
+    "/crv-rs-2026-black-edition-sensing360.html",
+    "/noah-90-2026-welcab-type1-type2-seating.html",
+    "/sienta-10-2026-welcab-type1-type2-child.html",
+    "/super-one-2026-city-vs-boost-drive-modes.html",
+    "/cx-5-kf-2021-sports-appearance-25s-vs-xd-ff.html",
+    "/cx5-km-2026-dea-sd-card-service.html",
+    "/cx5-km-2026-google-gemini-update.html",
+    "/spacia-mk42s-2015-t-ff-vs-4wd-winter-cost.html",
+    "/spacia-mk42s-2015-x-vs-t-ff-turbo-family.html",
+    "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html"
+  ],
+  "editorialHolds": [
+    "/vezel-rv-cx5-kf-stroller-cargo.html",
+    "/nbox-jf5-delicamini-ba-daytrip.html",
+    "/nbox-jf5-spacia-mk94-family-cargo.html",
+    "/spacia-mk94-wagonr-smile-parking.html",
+    "/wagonrsmile-none-jg3-door-choice.html"
+  ],
+  "duplicatePaths": [
+    "/cx5-kf-2017-feb-aug-safety.html"
+  ],
+  "belowEvidenceGate": [
+    "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+    "/noah90-sienta10-efour-seven-garage-family.html",
+    "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+    "/tanto-la650-2019-l-safety-vs-delete.html",
+    "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+    "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+    "/move-la850-2025-x-vs-g-parking-hold.html",
+    "/tanto-la650-2025-x-limited-dual-power-door.html",
+    "/replacement-sale-offer-range.html",
+    "/sale-loan-balance-purchase-cash.html",
+    "/first-year-car-cash-calendar.html",
+    "/car-insurance-deductible-compare.html",
+    "/new-vs-used-ownership-cost.html",
+    "/used-car-repair-history-display-check.html",
+    "/used-car-mileage-meter-replacement-check.html",
+    "/used-car-recall-status-before-purchase.html",
+    "/used-car-contract-cancellation-timing.html",
+    "/used-car-recycling-fee-estimate-check.html",
+    "/move-la850-2025-l-vs-x-slide-door.html",
+    "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+    "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+    "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+    "/tanto-2022-funcross-vs-custom.html"
+  ],
+  "reviewState": "Candidate only; no production approval or selection freeze",
+  "dependency": "Protected same-count refresh must succeed and the live 1000 URL baseline must pass full HTTP/canonical/sitemap verification before any expansion publication",
+  "evidence": "The 10 pages have official source links, self-canonical, purchase decision content, and no new local images in the frozen source. Stage gate must re-evaluate the built pages, their links and images; official source freshness and legal claims require final editorial review.",
+  "officialSources": {
+    "crv-rs-2026-black-edition-sensing360.html": [
+      "https://www.honda.co.jp/CR-V/"
+    ],
+    "noah-90-2026-welcab-type1-type2-seating.html": [
+      "https://toyota.jp/noah/welcab/w_chair_slope/",
+      "https://toyota.jp/welcab/use/"
+    ],
+    "sienta-10-2026-welcab-type1-type2-child.html": [
+      "https://toyota.jp/sienta/welcab/w_chair_slope/",
+      "https://toyota.jp/welcab/choose/carlineup/"
+    ],
+    "super-one-2026-city-vs-boost-drive-modes.html": [
+      "https://www.honda.co.jp/ownersmanual/webom/jpn/super-one/2026/"
+    ],
+    "cx-5-kf-2021-sports-appearance-25s-vs-xd-ff.html": [
+      "https://newsroom.mazda.com/ja/publicity/release/2021/202111/211108a.html",
+      "https://newsroom.mazda.com/ja/publicity/release/2023/202309/230904a.html"
+    ],
+    "cx5-km-2026-dea-sd-card-service.html": [
+      "https://newsroom.mazda.com/ja/publicity/release/2026/202605/260521a.html"
+    ],
+    "cx5-km-2026-google-gemini-update.html": [
+      "https://newsroom.mazda.com/ja/publicity/release/2026/202610/261027a.html"
+    ],
+    "spacia-mk42s-2015-t-ff-vs-4wd-winter-cost.html": [
+      "https://www.suzuki.co.jp/release/a/2015/0818b/index.html",
+      "https://www.suzuki.co.jp/release/a/2015/0519/pdf/0519.pdf#page=2"
+    ],
+    "spacia-mk42s-2015-x-vs-t-ff-turbo-family.html": [
+      "https://www.suzuki.co.jp/release/a/2015/0519/",
+      "https://www.suzuki.co.jp/release/a/2015/0818b/index.html"
+    ],
+    "spacia-mk54s-vs-mk94s-2023-custom-xs-used.html": [
+      "https://www.suzuki.co.jp/release/a/2023/1109/",
+      "https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/palette/215.pdf#page=1"
+    ]
+  }
+}
