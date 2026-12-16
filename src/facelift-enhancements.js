@@ -16,7 +16,7 @@ const nbox = {
     { label: '安全装備', status: 'unverified', text: '今回の公式改良資料だけでは前後差を断定しません。' },
     { label: '内装', status: 'conditional', text: '合皮コンビシートはCustom／Plus Customのターボ車。標準車全体の変更ではありません。' },
     { label: 'パワートレイン', status: 'changed', text: '対象FF車のJC08燃費25.6km/Lへの向上を確認。機構差は断定しません。' },
-    { label: 'グレード例外', status: 'conditional', text: '後席スライド、IR／UVカットガラス等はタイプ別・メーカーオプションです。' },
+    { label: 'グレード例外', status: 'conditional', text: '後席スライドとシートバックテーブルはセットのメーカーオプション。IR／UVカットガラス等はタイプ別の設定です。' },
   ],
   detailCompare: {
     images: [
@@ -58,8 +58,8 @@ export function withFaceliftEnhancement(data) {
     ...data,
     ...nbox,
     answer: {
-      title: '後期はグリルとバンパーを刷新。Custom系とは別に見る。',
-      text: '2015年2月5日改良。後席スライドやガラス装備はタイプ別です。',
+      title: 'JF1の前期と後期は2015年2月5日改良が境目。',
+      text: '標準車はグリル・バンパーの意匠を刷新。後席スライドとシートバックテーブルはセットのメーカーオプションで、後期全車に付くわけではありません。CustomやN-BOX+は別仕様です。',
     },
     cars: data.cars.map(car => ({ ...car, imageLabels: ['ヘッドライト', 'グリル', 'バンパー'], presentation: { scale: 1.08, x: 0, y: 0 } })),
     links: data.links.map((link, index) => ({
