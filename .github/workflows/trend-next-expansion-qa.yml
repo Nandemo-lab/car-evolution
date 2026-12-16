@@ -1,77 +1,90 @@
-name: CarVista isolated new domestic guides and held-page quality
+name: CarVista exact 1018 URL isolated candidate (1041 source)
 on:
   push:
     branches: ['codex/trend-next-expansion-qa-20261216']
 permissions:
   contents: read
+concurrency:
+  group: carvista-1018-isolated-qa
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2a6769ee172f0e1f8789ead291f89cf857ef18ae
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8290c61966d011cdca450df3537a3e028e0f33c6
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build isolated 1041 source paths; no production package
+      - name: Build fixed 1041 source routes and check protected assets
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 2a6769ee172f0e1f8789ead291f89cf857ef18ae
+          test "$(git rev-parse HEAD)" = 8290c61966d011cdca450df3537a3e028e0f33c6
           npm ci
-          npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A30 -B2 '^not ok' /tmp/carvista-next-build.log | head -180 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -100 || true; tail -12 /tmp/carvista-next-build.log; exit 1; }
+          npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-next-build.log | head -100 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -60 || true; tail -10 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Package only eight reviewed additions; preserve 1010 live paths
+        run: |
+          curl --fail --location --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1010.xml
+          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-fixed-selection.json 8290c61966d011cdca450df3537a3e028e0f33c6
+          RELEASE_DIST=/tmp/carvista-1018-stage node candidate/scripts/audit-adsense-ownership.mjs
+          node candidate/scripts/release-diff.mjs /tmp/carvista-1010.xml /tmp/carvista-1018-stage/sitemap.xml /tmp/carvista-1018-evidence
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
-          const xml=readFileSync('dist/sitemap.xml','utf8')
-          const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1])
-          if(urls.length!==1041||new Set(urls).size!==1041) throw Error('Unexpected source route count '+urls.length)
-          for(const p of ['rex-2026-g-z-hybrid-4wd-choice.html','ascent-2026-japan-touring-parking.html','noah90-sienta10-efour-seven-garage-family.html','nbox-jf5-spacia-mk94-family-cargo.html','vezel-rv-cx5-kf-stroller-cargo.html']) {
-            if(!urls.includes('https://carvista.jp/'+p)) throw Error('Missing source route '+p)
-            const doc=readFileSync('dist/'+p,'utf8')
-            if(!doc.includes('https://carvista.jp/'+p)||!doc.includes('メーカー')&&!doc.includes('公式資料')) throw Error('Missing page/source '+p)
-          }
-          console.log(JSON.stringify({sourceUrls:urls.length,newPages:2,heldPageQuality:3,published:false}))
+          const m=JSON.parse(readFileSync('/tmp/carvista-1018-stage/phase-n-release-manifest.json'))
+          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='8290c61966d011cdca450df3537a3e028e0f33c6'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==23||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
+          console.log(JSON.stringify({buildSource:1041,isolatedPackage:1018,added:8,held:23,publicationPerformed:false}))
           NODE
-      - name: Test rendered pages and inbound links without external ads
+      - name: Full local HTTP/canonical gate with real 23 withheld 404s
+        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1018-stage >/tmp/carvista-next-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-http-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
+      - name: Full hydrated browser gate, eight additions at three mobile widths and approved ads
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
-          mkdir -p candidate/node_modules
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
-          python3 -m http.server 4185 --bind 127.0.0.1 --directory candidate/dist >/tmp/carvista-next-preview.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4185/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
           cd candidate
+          mv dist dist-source
+          ln -s /tmp/carvista-1018-stage dist
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright'
+          import {reviewedTerms} from './scripts/phase-v-1018-candidate-gate.mjs'
           const browser=await chromium.launch({headless:true})
-          const items={
-            '/rex-2026-g-z-hybrid-4wd-choice.html':['2,006,400円','2,654,300円','291,500円'],
-            '/ascent-2026-japan-touring-parking.html':['7,700,000円','1,930','2,060kg','申込期間を終了'],
-            '/noah90-sienta10-efour-seven-garage-family.html':['722,000円','高さ25mm超過','1.04万円'],
-            '/nbox-jf5-spacia-mk94-family-cargo.html':['440〜630 mm','174,900円','HYBRID X'],
-            '/vezel-rv-cx5-kf-stroller-cargo.html':['110,000円','3,234,000円','3,553,000円']
-          }
           try {
-            for(const width of [375,390,430]){
+            for(const width of [375,390,430]) {
               const page=await browser.newPage({viewport:{width,height:844}})
-              await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4185/')?route.continue():route.abort())
-              for(const [path,terms] of Object.entries(items)){
-                const resp=await page.goto('http://127.0.0.1:4185'+path,{waitUntil:'load'})
-                const result=await page.evaluate(()=>({body:document.body.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth>innerWidth+1,images:document.querySelectorAll('main img').length}))
-                if(resp.status()!==200 || result.overflow || !terms.every(t=>result.body.includes(t)) || result.canonical!=='https://carvista.jp'+path) throw Error(path+' '+width+' '+JSON.stringify({overflow:result.overflow,terms:terms.filter(t=>result.body.includes(t)),canonical:result.canonical}))
-              }
-              for(const [path,link] of [['/cars/raize.html','/rex-2026-g-z-hybrid-4wd-choice.html'],['/cars/forester.html','/ascent-2026-japan-touring-parking.html']]){
-                await page.goto('http://127.0.0.1:4185'+path,{waitUntil:'load'})
-                await page.locator('a[href="'+link+'"]').first().waitFor({state:'attached',timeout:15000})
+              await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4184/')?route.continue():route.abort())
+              for(const [path,terms] of Object.entries(reviewedTerms)){
+                const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
+                const state=await page.evaluate(()=>({body:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(img=>img.complete&&img.naturalWidth===0).length}))
+                if(response.status()!==200||state.overflow||state.broken||state.canonical!=='https://carvista.jp'+path||!terms.every(t=>state.body.includes(t))) throw Error(path+' '+width+' '+JSON.stringify({overflow:state.overflow,broken:state.broken,missing:terms.filter(t=>!state.body.includes(t)),canonical:state.canonical}))
               }
               await page.close()
             }
-            console.log('5 guides x 3 mobile sizes; 2 inbound links x 3; no production traffic')
+            console.log('8 additions x 3 mobile sizes; source facts; no external traffic')
           } finally {await browser.close()}
           NODE
+      - name: Save isolated stage evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-1018-isolated-review
+          path: |
+            /tmp/carvista-1018-stage/phase-n-release-manifest.json
+            /tmp/carvista-1018-evidence/
+            gate/docs/operations/phase-v-1018-fixed-selection.json
+          retention-days: 30
