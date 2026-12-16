@@ -11,15 +11,15 @@
 - [PR #714](https://github.com/Nandemo-lab/car-evolution/pull/714)を4/4 CI成功後devに統合。隔離390pxブラウザで承認済み広告6枠のPR表記可視性とクリック計測を確認。固定第5弾source/mainは不変更。同数refreshで取り込む。
 - [PR #712](https://github.com/Nandemo-lab/car-evolution/pull/712)を4/4 CI成功後devへ統合。読み取り専用全URL監査の初回HTTP/canonical異常で時刻、cf-ray、キャッシュ、応答SHAを記録しfail-closed。固定第5弾candidateの公開監査には単独では反映されないため、mainの保護workflow側を別PRで変更する。
 - 一般開発CIは[PR #711](https://github.com/Nandemo-lab/car-evolution/pull/711)で固定856 path digest/Worker/source/selectionへ更新し、Content・歴史的wave2・staged browser・TOP・Mobileの5/5 GitHub Actions success後に開発本線へ統合。661へのrollback、同件数別path、Worker不一致を拒否。公開workflowは変更なし。
-- 第4・第5弾固定sourceは開発本線の新しい#697計測・#710 SEO・#705仕様・#706ガイドをすべて含まない。第5弾成功後、既存1,000 URLを保全する同数source refreshで取り込む。#695のpackagerと `phase-s-1000-source-refresh-design.md` は準備済みだが、本番1,000の成功Workerと固定refresh源がまだなく、配信workflow未実装。件数だけの拡大を優先しない。
+- 第4・第5弾固定sourceは開発本線の新しい#697計測・#710 SEO・#705仕様・#706ガイドをすべて含まない。既存1,000 URLを保全する同数source refreshで取り込む。#695のpackagerと `phase-s-1000-source-refresh-design.md` は準備済みだが、本番1,000の成功Workerと固定refresh源がまだなく、配信workflow未実装。件数だけの拡大を優先しない。
 - 旧Workの [PR #680](https://github.com/Nandemo-lab/car-evolution/pull/680) は未統合。重複と出典を確認するまで統合しない。
 
 - 残39 URL = 第5弾固定源1,036候補からの繰延36 + 最新dev追加Spacia 3。繰延36には編集HOLD 5、選定基準を満たすが枠外8、基準未達23。適格8件は固定sourceの既存 `hasIndividualEvidence` gateで特定: `/crv-rs-2026-black-edition-sensing360.html`, `/noah-90-2026-welcab-type1-type2-seating.html`, `/sienta-10-2026-welcab-type1-type2-child.html`, `/super-one-2026-city-vs-boost-drive-modes.html`, `/cx-5-kf-2021-sports-appearance-25s-vs-xd-ff.html`, `/cx5-km-2026-dea-sd-card-service.html`, `/cx5-km-2026-google-gemini-update.html`, `/cx5-kf-2017-feb-aug-safety.html`。これは公開確定ではない。後者のローカル画像を含め画像現物/権利、出典現行性、canonical/重複を隔離ビルドで再確認し、HOLD5/基準未達23を自動公開しない。Spacia3も別判定。
 
 ## 次の操作
-- [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。修正版[run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)をOWNERが起動（main 20bffa8）。2026-12-16 10:58 JSTに同runへのOWNER承認が反映され **in_progress**。本番1,000公開・全件監査は未確定。成功までは本番856、CI基準856を維持。
-1. [修正版run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)はOWNER承認反映済みで進行中。完了と固定SHA、Worker版、856保全、1,000全件HTTP/canonical/sitemap、画像/広告、再404・切り戻しを確認。失敗時は本番856保全と証拠を優先、無計画再実行しない。
-2. OWNER操作後、事前856保全と新1,000隔離/全件実HTTP・canonical・画像・広告、後続独立監査、切り戻しの成否を確認。新しい一時的404が発生し得るが、証拠不一致・持続404なら856へ自動復旧。公開前の本番は856。
+- [PR #713](https://github.com/Nandemo-lab/car-evolution/pull/713)を専用CI+Mobile CI成功後mainに統合、最新main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`。固定source/selectionは不変。修正版保護workflowは20秒待機、初回404の時刻/POP/応答ハッシュ保存と厳密な証拠照合、全1,000件再監査を追加。再異常なら856版へ自動切り戻し。根因未確定のため残存リスクあり。修正版[run 49695070488](https://github.com/Nandemo-lab/car-evolution/actions/runs/49695070488)はOWNER承認後 completed/success。main `20bffa81d5b086bc8fd5e622dcd1cc3394996b0a`、固定source `b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4`、selection `2a4205ff85c75faaf079b2e64dd885635b2bc87d`、新Worker `f9d99055-806e-4957-a545-c63c1c146358` が本番。旧856 URL保全/144追加/削除0、全1,000 HTTP+self canonical+画像364/フォント3 audit attempt1 success、ブラウザ1,000/保留36件404/375・390・430px/広告6枠 success。rollback skipped。公開1000 URL、開発CI基準は更新PR待ちで856のまま。
+1. 修正版第5弾は成功。公開済み1,000 Worker `f9d99055-806e-4957-a545-c63c1c146358` を独立read-only監査し、公開後CIの856→1,000基準更新を必要CI通過後に統合。
+2. 固定dev `ffd62339e6b99f6ab4e3db842cfe26650c5f32b5` から#697/#710/#705/#706/#714の同数refresh候補を隔離1,000検証し、保護ジョブを別途準備。固定source/selection、後戻り先、OWNER承認を守る。
 3. 成功後のみ1,000全件HTTP/canonical/画像、既存856、広告6枠、ブラウザと独立監査を確認し、開発CI基準を1,000へ更新。次いで1,000同数refresh（#697/#710/#705/#706）と残39を品質ゲートで準備。
 
 ## 計測・制約
