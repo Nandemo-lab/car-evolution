@@ -50,3 +50,6 @@ jobs:
       - name: Check every hydrated published page, canonical, and deferred 404
         if: steps.scope.outputs.run == 'true'
         run: node scripts/staged-release-browser-gate.mjs /tmp/carvista-phase-n-staged
+      - name: Preserve six approved ads, visible PR disclosure, and first-party click events
+        if: steps.scope.outputs.run == 'true'
+        run: node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4174
