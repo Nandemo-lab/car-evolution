@@ -129,8 +129,8 @@ export default {
     { href: '/vezel-2024-vs-2026.html', label: '2024年仕様・2026年改良の違い', description: 'e:HEV Z・FFを固定し、外装色と装備差を公式資料で確認する。', image: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png' },
   ],
   seo: {
-    title: 'ヴェゼルRU系・RV系の違い｜RV5・RV6の駆動と型式・年式 | CarVista',
-    description: 'ヴェゼルのRUは初代、RVは2代目。RV5はe:HEVのFF、RV6は4WD。ガソリンのRV3・RV4とも分け、2013〜2026年の改良年と型式を公式資料で確認します。',
+    title: 'ヴェゼルRV系とは？ RU系との違い・RV5/RV6の型式と年式 | CarVista',
+    description: 'ヴェゼルRV系は2代目、RU系は初代。RV5はe:HEVのFF、RV6は4WD。RV3・RV4との違いと改良年の調べ方を公式資料で確認し、購入候補の型式・装備を照合します。',
   },
   defaultIndex: 1,
   generations,
