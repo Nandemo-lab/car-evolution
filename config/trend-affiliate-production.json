@@ -1,0 +1,16 @@
+{
+  "sourceSha": "fbd034ae9f60942de9f6c121b798ec57366a3406",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/49794625484/attempts/2",
+  "confirmedAt": "2026-12-16T23:01:00+09:00",
+  "urlCount": 1010,
+  "publishedPathsSha256": "99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e",
+  "approvedValuationPaths": [
+    "/cars/noah.html",
+    "/cars/voxy.html",
+    "/cars/tanto.html",
+    "/noah-80-vs-90.html",
+    "/voxy-80-zenki-kouki.html",
+    "/tanto-la600s-vs-la650s.html"
+  ],
+  "approvedPurchasePaths": []
+}
