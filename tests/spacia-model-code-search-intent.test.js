@@ -24,3 +24,20 @@ test('linked model-code guide lists all five codes and separates turbo from 4WD'
   assert.match(guide, /href="\/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html"/)
   assert.doesNotMatch(guide, /4つの型式を3世代/)
 })
+
+
+test('Spacia model-code guide lets used-car buyers jump to the relevant type and then compare like-for-like', async () => {
+  const guide = await readFile(new URL('../spacia-model-code-years.html', import.meta.url), 'utf8')
+  for (const code of ['mk32s', 'mk42s', 'mk53s', 'mk94s']) {
+    assert.match(guide, new RegExp('href="#' + code + '"'))
+    assert.equal((guide.match(new RegExp('id="' + code + '"', 'g')) ?? []).length, 1)
+  }
+  const first = guide.match(/<article id="mk42s">([\s\S]*?)<\/article>/)[1]
+  assert.match(first, /2015年5月は自然吸気車が先行し、ターボ車は同年8月/)
+  assert.match(first, /初度登録月だけで改良前後を決めず/)
+  const second = guide.match(/<article id="mk53s">([\s\S]*?)<\/article>/)[1]
+  assert.match(second, /href="\/spacia-mk53s-used-check\.html"/)
+  const third = guide.match(/<article id="mk94s">([\s\S]*?)<\/article>/)[1]
+  assert.match(third, /href="\/spacia-mk54s-vs-mk94s-2023-custom-xs-used\.html"/)
+  assert.match(third, /href="\/spacia-mk94-hybrid-g-vs-x-2023\.html"/)
+})
