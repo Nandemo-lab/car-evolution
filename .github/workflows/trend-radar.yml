@@ -47,14 +47,18 @@ jobs:
         if: steps.radar.outputs.due == 'true'
         run: cat outputs/trend-radar/report.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Save candidate evidence for 30 days
-        if: steps.radar.outputs.candidate_count != '0'
+      - name: Save due-run source evidence for 30 days
+        if: steps.radar.outputs.due == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: trend-radar-${{ steps.radar.outputs.fingerprint }}
           path: outputs/trend-radar/
           retention-days: 30
           if-no-files-found: error
+
+      - name: Note next regular research window
+        if: steps.radar.outputs.due == 'false'
+        run: echo '14-day gate closed; no official source was fetched. Next planned window is the following Wednesday.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Notify only for a new evidence-backed candidate
         if: steps.radar.outputs.candidate_count != '0'
