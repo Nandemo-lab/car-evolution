@@ -10,6 +10,9 @@ test('Spacia model-code landing page answers the observed model-year queries wit
     assert.ok(spacia.generationGuide.intro.includes(code), code)
   }
   assert.equal(spacia.generations.length, 3)
+  assert.match(spacia.seo.title, /MK54SとMK94Sの違い/)
+  assert.match(spacia.seo.description, /MK54SとMK94Sは同じ3代目、MK53Sは2代目/)
+  assert.match(spacia.seo.description, /2015年改良とターボの違い、中古車の年式・型式の調べ方/)
   assert.match(spacia.generationGuide.intro, /MK54SとMK94Sは別世代という意味ではありません/)
   assert.ok(spacia.references.items.some(item => item.url === 'https://www.suzuki.co.jp/about/csr/environmental_info/pdf/spacia.pdf'))
   assert.ok(spacia.quickGuide.links.some(link => link.href === '/spacia-model-code-years.html'))
