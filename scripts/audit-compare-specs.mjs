@@ -46,6 +46,19 @@ export function validateExactSpec(spec, generation, label) {
   if (spec.source) {
     const catalog = /^https:\/\/toyota\.jp\/ucar\/catalog\/brand-TOYOTA\/car-([A-Z0-9_]+)\/(\d{4})(\d{2})\/\d+\/?$/.exec(spec.source)
     const slug = label.split(':')[0]
+    if (slug === 'stepwgn' && spec.id === 'honda-202610-stepwgn-air-gas-ff-seven-phase-q') {
+      if (spec.grade !== '2026年10月 AIR・1.5Lガソリン・FF・7人乗り' ||
+          spec.code !== '5BA-RP6' || spec.drive !== 'FF' || spec.seats !== 7 ||
+          spec.length !== 4800 || spec.width !== 1750 || spec.height !== 1840 ||
+          spec.wheelbase !== 2890 || spec.weight !== 1710 ||
+          spec.powertrain !== 'L15C 1.496L ガソリン・CVT' ||
+          spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 13.2 ||
+          spec.source !== 'https://www.honda.co.jp/STEPWGN/common/pdf/stepwgn_spec_list.pdf#page=1' ||
+          spec.releaseSource !== 'https://www.honda.co.jp/STEPWGN/catalog/' ||
+          spec.sourceTableColumn !== 'AIR / 2WD / 5BA-RP6 / 7 / 1710kg / WLTC13.2') {
+        report('Honda STEP WGN 2026 gasoline AIR FF official column differs')
+      }
+    }
     if (slug === 'serena' && spec.id === 'nissan-202602-serena-c28-x-gas-awd-eight') {
       if (spec.grade !== '2026年2月 X MR20DDガソリン・4WD・8人乗り（改良後標準仕様）' ||
           spec.code !== '5BA-NC28' || spec.drive !== '4WD' || spec.seats !== 8 ||
