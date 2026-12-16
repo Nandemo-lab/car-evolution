@@ -11,12 +11,12 @@
 - 自動の5分後 `workflow_run` が発火しなかった。GitHub Actions bot/GITHUB_TOKEN抑止が有力な推定だが原因未確定。読み取り専用の手動監査fallback [PR #709](https://github.com/Nandemo-lab/car-evolution/pull/709) はmain向け未統合。第4弾固定SHA保全のため統合保留。
 - 開発CIを本番661件の固定パスdigestとWorker/選定SHAへ更新した [PR #708](https://github.com/Nandemo-lab/car-evolution/pull/708) は、Content、Mobile、TOP、隔離ブラウザ、歴史的wave2の5検査すべて成功後に開発本線へ統合。461への切り戻しや同件数の別パスは失敗する。
 - [PR #710](https://github.com/Nandemo-lab/car-evolution/pull/710)（RAV4 Adventureの公式寸法と車庫判断）、[PR #705](https://github.com/Nandemo-lab/car-evolution/pull/705)（STEP WGN公式仕様1件）、[PR #706](https://github.com/Nandemo-lab/car-evolution/pull/706)（既存VOXY座席ガイド）はそれぞれ新headのContent/Mobile/TOP/隔離ブラウザCI 4/4成功後に開発本線へ統合。#705/#706は旧461基準の失敗を#708に追従して解消。旧Workの [PR #680](https://github.com/Nandemo-lab/car-evolution/pull/680) は未統合、重複を確認して扱う。
-- #697の売却導線2ページのクリック計測は開発本線統合済みだが固定第3弾本番源には未反映。第4弾固定源への含有も未確認。広告6枠・一括停止・PR表記は第3弾保護ゲートで確認済み。
+- #697の売却導線2ページのクリック計測は開発本線統合済みだが本番未反映。第4弾固定源 `40c45197353abae230e0759cb54047fff115a7e8` と現開発本線のblobを比較し、#697の計測3ファイル、#710のRAV4、#706のVOXYガイドはいずれも異なる。#705の新規STEP WGN仕様ファイルは固定源に存在しない。第4弾成功だけではこれらは公開されない。広告6枠・一括停止・PR表記は第3弾保護ゲートで確認済み。
 
 ## OWNER操作と次の順序
 1. 第4弾 [49182457338](https://github.com/Nandemo-lab/car-evolution/actions/runs/49182457338) の `Review deployments` → `carvista-production` → `Approve and deploy`。必要性は開発済み195件の公開。過去5件の404原因未確定で再発の残存リスクがある。配信失敗時はゲートが自動切り戻しし、失敗URLの診断証拠を保存する。OWNER承認は迂回しない。
 2. 承認後、ジョブの856全件HTTP/canonical/画像/ブラウザ検査、既存661件保全、現行Worker、切り戻し有無を確認。失敗なら証拠とWorker/assetを照合し原因を修正。成功後のみ第5弾1,000の固定候補と承認を準備。
-3. 開発本線に統合済みの#697計測・#710 SEO・#705仕様・#706ガイドが固定第4弾源へ含まれるか照合し、未反映は第5弾以降の承認済み公開候補に載せる。mainへの#707/#709統合は第4弾終了後。
+3. 第4弾源に欠ける#697計測・#710 SEO・#705仕様・#706ガイドを、第5弾後の同数source refresh等の隔離候補に取り込む。既存公開件数の保全・差分CI・OWNER保護・直前Workerへの切り戻しを満たすまで配信しない。mainへの#707/#709統合は第4弾終了後。
 4. GSC/GA4/AdSense/A8の最新値は未取得。保存済み12/14時点のGSC7日201クリック/7,532表示、28日430クリック/約15,800表示、GA4直近28日1,512PV/923ユーザーは過去期間の値で、現在値として扱わない。A8クリック・報酬、広告収益、費用、純利益は未取得。GSC Wizardはsubscription_requiredで追加課金せず。ソコカラ申込は12/13通知で解除。
 
 ## 保全と運用
