@@ -1,90 +1,67 @@
-name: CarVista exact 1018 URL isolated candidate (1041 source)
+name: CarVista 1042 source follow-up isolated QA (no production)
 on:
   push:
-    branches: ['codex/trend-next-expansion-qa-20261216']
+    branches: ['codex/followup-1042-qa-20261216']
 permissions:
   contents: read
 concurrency:
-  group: carvista-1018-isolated-qa
+  group: carvista-1042-followup-qa
   cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          path: gate
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 8290c61966d011cdca450df3537a3e028e0f33c6
-          path: candidate
+          ref: 5e91c96746e626c037a92fc8a278b40f3f7eafe6
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build fixed 1041 source routes and check protected assets
+      - name: Build unchanged quality gate plus follow-up regression
         run: |
-          cd candidate
-          test "$(git rev-parse HEAD)" = 8290c61966d011cdca450df3537a3e028e0f33c6
+          test "$(git rev-parse HEAD)" = 5e91c96746e626c037a92fc8a278b40f3f7eafe6
           npm ci
-          npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-next-build.log | head -100 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -60 || true; tail -10 /tmp/carvista-next-build.log; exit 1; }
+          npm run build:cloudflare > /tmp/carvista-followup.log 2>&1 || { grep -A12 -B2 '^not ok' /tmp/carvista-followup.log | head -80 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-followup.log | head -60 || true; tail -10 /tmp/carvista-followup.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
-      - name: Package only eight reviewed additions; preserve 1010 live paths
-        run: |
-          curl --fail --location --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1010.xml
-          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-fixed-selection.json 8290c61966d011cdca450df3537a3e028e0f33c6
-          RELEASE_DIST=/tmp/carvista-1018-stage node candidate/scripts/audit-adsense-ownership.mjs
-          node candidate/scripts/release-diff.mjs /tmp/carvista-1010.xml /tmp/carvista-1018-stage/sitemap.xml /tmp/carvista-1018-evidence
           node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs'
-          const m=JSON.parse(readFileSync('/tmp/carvista-1018-stage/phase-n-release-manifest.json'))
-          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='8290c61966d011cdca450df3537a3e028e0f33c6'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==23||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
-          console.log(JSON.stringify({buildSource:1041,isolatedPackage:1018,added:8,held:23,publicationPerformed:false}))
+          import {readFileSync} from 'node:fs'
+          const sitemap=readFileSync('dist/sitemap.xml','utf8'), locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+          if(locs.length!==1042||new Set(locs).size!==1042||!locs.includes('https://carvista.jp/rex-raize-2026-hybrid-grade-price.html')) throw Error('unexpected source route inventory '+locs.length)
+          console.log(JSON.stringify({source:1042,publicationPerformed:false,indexingPerformed:false}))
           NODE
-      - name: Full local HTTP/canonical gate with real 23 withheld 404s
+      - name: Verify changed pages at 375 390 430 px without external traffic
         run: |
-          python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1018-stage >/tmp/carvista-next-preview.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
-          node candidate/scripts/staged-release-http-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
-      - name: Full hydrated browser gate, eight additions at three mobile widths and approved ads
-        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory dist >/tmp/carvista-followup-preview.log 2>&1 &
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
-          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
-          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
-          cd candidate
-          mv dist dist-source
-          ln -s /tmp/carvista-1018-stage dist
-          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright'
-          import {reviewedTerms} from './scripts/phase-v-1018-candidate-gate.mjs'
           const browser=await chromium.launch({headless:true})
+          const pages={
+            '/rex-raize-2026-hybrid-grade-price.html':['113,300円','93,500円','28.7km/L'],
+            '/n-box-jf1-zenki-kouki.html':['2015','2011'],
+            '/new-vs-used-ownership-cost.html':['新車','中古車'],
+            '/rex-2026-g-z-hybrid-4wd-choice.html':['ライズ'],
+            '/cars/raize.html':['レックス']
+          }
           try {
-            for(const width of [375,390,430]) {
+            for(const width of [375,390,430]){
               const page=await browser.newPage({viewport:{width,height:844}})
-              await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4184/')?route.continue():route.abort())
-              for(const [path,terms] of Object.entries(reviewedTerms)){
+              await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:4184/')?r.continue():r.abort())
+              for(const [path,terms] of Object.entries(pages)){
                 const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
-                const state=await page.evaluate(()=>({body:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(img=>img.complete&&img.naturalWidth===0).length}))
-                if(response.status()!==200||state.overflow||state.broken||state.canonical!=='https://carvista.jp'+path||!terms.every(t=>state.body.includes(t))) throw Error(path+' '+width+' '+JSON.stringify({overflow:state.overflow,broken:state.broken,missing:terms.filter(t=>!state.body.includes(t)),canonical:state.canonical}))
+                await page.waitForFunction(()=>document.querySelector('main')?.innerText.length>30)
+                const state=await page.evaluate(()=>({body:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(img=>img.complete&&img.naturalWidth===0).length,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}))
+                const inbound=['/rex-2026-g-z-hybrid-4wd-choice.html','/cars/raize.html'].includes(path)
+                if(response.status()!==200||state.overflow||state.broken||state.canonical!=='https://carvista.jp'+path||!terms.every(t=>state.body.includes(t))||(inbound&&!state.links.includes('/rex-raize-2026-hybrid-grade-price.html'))) throw Error(path+' '+width+' '+JSON.stringify({overflow:state.overflow,broken:state.broken,canonical:state.canonical,missing:terms.filter(t=>!state.body.includes(t)),inbound}))
               }
               await page.close()
             }
-            console.log('8 additions x 3 mobile sizes; source facts; no external traffic')
+            console.log('5 modified/linked pages x 3 mobile widths; verified canonical, text and inbound links; no external traffic')
           } finally {await browser.close()}
           NODE
-      - name: Save isolated stage evidence only
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: carvista-1018-isolated-review
-          path: |
-            /tmp/carvista-1018-stage/phase-n-release-manifest.json
-            /tmp/carvista-1018-evidence/
-            gate/docs/operations/phase-v-1018-fixed-selection.json
-          retention-days: 30
