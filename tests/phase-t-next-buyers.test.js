@@ -5,9 +5,9 @@ import { execFileSync } from 'node:child_process'
 import { phaseTNextBuyers } from '../src/data/phase-t-next-buyers.js'
 import { gradeDecisionGuides } from '../src/data/grade-decision-guides.js'
 
-test('eight distinct manufacturer-backed purchase decisions render and are reachable from their models', async () => {
-  assert.equal(phaseTNextBuyers.length, 8)
-  assert.equal(new Set(phaseTNextBuyers.map(page => page.slug)).size, 8)
+test('nine distinct manufacturer-backed purchase decisions render and are reachable from their models', async () => {
+  assert.equal(phaseTNextBuyers.length, 9)
+  assert.equal(new Set(phaseTNextBuyers.map(page => page.slug)).size, 9)
   assert.equal(new Set(gradeDecisionGuides.map(page => page.slug)).size, gradeDecisionGuides.length)
   for (const page of phaseTNextBuyers) {
     assert.ok(page.sources.length >= 3)

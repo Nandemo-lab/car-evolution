@@ -129,6 +129,12 @@ export default {
       "image": "/images/cars/rav4/axah54-2019-hybrid-g.webp"
     },
     {
+      "title": "50系の純正タイヤと交換見積",
+      "text": "2019年ガソリン4WDのX・17インチとG Zパッケージ・19インチを同条件の書面見積で比べる。60系の指定サイズではない。",
+      "href": "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html",
+      "image": null
+    },
+    {
       "title": "50系の三つの4WDを中古車で識別",
       "text": "ガソリン二方式とHYBRID E-Fourはグレードと整備条件を分ける。",
       "href": "/rav4-50-2019-three-awd-systems-used-choice.html",
