@@ -1,10 +1,10 @@
 {
   "version": 1,
   "releaseType": "staged-expansion-1018",
-  "sourceCandidateSha": "138fcf32f19ddd4adf8adf91e4b2b81b30010330",
+  "sourceCandidateSha": "3759c1361d332617f7fe4ac71e476f406e7bfb0b",
   "baselineUrlCount": 1010,
   "baselineSha256": "99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e",
-  "candidateCount": 1042,
+  "candidateCount": 1043,
   "targetCount": 8,
   "selected": [
     {
@@ -56,9 +56,10 @@
     "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
     "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
     "/tanto-2022-funcross-vs-custom.html",
-    "/rex-raize-2026-hybrid-grade-price.html"
+    "/rex-raize-2026-hybrid-grade-price.html",
+    "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"
   ],
   "approvalState": "OWNER_APPROVAL_REQUIRED",
   "publicationPerformed": false,
-  "policy": "Exact eight individually reviewed additions from prior fixed 1018 scope, same live baseline hash. All other 24 source routes (including Rex/Raize and sale funding) withheld; no deployment privileges. Dist-only isolated stage on latest fixed source."
+  "policy": "Exact eight previously reviewed additions; all 1010 baseline routes preserved, 25 remaining source routes withheld. Current authenticated affiliate implementation on isolated source; approval still required. No deployment privileges."
 }
