@@ -10,7 +10,8 @@ const fixture = args.has('--fixture');
 const outputDir = path.resolve(root, process.env.TREND_RADAR_OUTPUT || 'outputs/trend-radar');
 const config = JSON.parse(await readFile(path.join(root, 'config/trend-radar-sources.json'), 'utf8'));
 const now = process.env.TREND_RADAR_NOW ? new Date(process.env.TREND_RADAR_NOW) : new Date();
-const anchor = Date.parse('2026-10-28T00:17:00Z');
+// The schedule is Wednesday 00:17 Asia/Tokyo, not Wednesday 00:17 UTC.
+const anchor = Date.parse('2026-10-27T15:17:00Z');
 const elapsedWeeks = Math.floor((now.getTime() - anchor) / (7 * 86400000));
 const due = force || fixture || (elapsedWeeks >= 0 && elapsedWeeks % 2 === 0);
 
@@ -66,6 +67,16 @@ function detectModel(text) {
   return { name: quoted, aliases: [quoted], discovered: true };
 }
 
+function isPassengerCarAnnouncement(title, model) {
+  // Official newsrooms also cover motorcycles, simulators, awards and overseas-only launches.
+  // A new model must have an explicit passenger-car context before entering the review queue.
+  if (/二輪|バイク|ライディング|シミュレーター|ジャーナリスト|研究者|RJC/.test(title)) return false;
+  if (/中国合弁|中国市場|欧州市場|米国市場|インド市場|タイ市場|海外専用/.test(title)) return false;
+  if (config.models.some((known) => known.name === model.name)) return true;
+  return /乗用車|軽乗用車|SUV|ミニバン|セダン|乗用EV|PHEV/.test(title)
+    && /日本|国内|発売/.test(title);
+}
+
 function isRecent(date) {
   if (!date) return false;
   const age = now.getTime() - date.getTime();
@@ -94,7 +105,7 @@ function extractOfficialItems(html, source) {
     const title = decodeHtml(match[2]);
     if (title.length < 4 || !config.announcementTerms.some((term) => title.includes(term))) continue;
     const model = detectModel(title);
-    if (!model) continue;
+    if (!model || !isPassengerCarAnnouncement(title, model)) continue;
     // Several official newsroom cards keep the date in a sibling block hundreds
     // of characters before the title link, so inspect the complete card-sized area.
     const date = parseNearestDate(html, match.index) || parseDate(match[1]);
@@ -136,7 +147,11 @@ async function repositoryCorpus() {
 
 function fixtureData() {
   return {
-    official: [{ maker: 'Honda', title: '新型「TEST CAR」を発売', url: 'https://example.invalid/test-car', date: now.toISOString().slice(0, 10), model: 'VEZEL' }],
+    official: [
+      { maker: 'Honda', title: '新型「TEST CAR」を発売', url: 'https://example.invalid/test-car', date: now.toISOString().slice(0, 10), model: 'VEZEL' },
+      { maker: 'Honda', title: '大型二輪車「TEST BIKE」を発売', url: 'https://example.invalid/test-bike', date: now.toISOString().slice(0, 10), model: 'TEST BIKE' },
+      { maker: 'Nissan', title: '中国合弁会社が新型PHEV SUV「NX7」を発売', url: 'https://example.invalid/nx7', date: now.toISOString().slice(0, 10), model: 'NX7' },
+    ],
     trends: [{ model: 'VEZEL', title: '新型ヴェゼル', traffic: '1,000+', published: now.toUTCString() }],
   };
 }
@@ -194,6 +209,7 @@ if (fixture) {
 const corpus = await repositoryCorpus();
 for (const item of official) {
   const model = config.models.find((entry) => entry.name === item.model) || { name: item.model, aliases: [item.model] };
+  if (!isPassengerCarAnnouncement(item.title, model)) continue;
   const trendMatches = trends.filter((trend) => trend.model === item.model);
   const overlap = model.aliases.some((alias) => corpus.includes(normalize(alias)));
   const score = {
