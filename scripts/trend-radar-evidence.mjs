@@ -42,7 +42,7 @@ export function officialUrl(href, base) {
     return url.href
   } catch { return null }
 }
-const overseas = /中国合弁|東風日産|(?:中国|欧州|米国|インド|タイ|ラテンアメリカ|北米|豪州|中東|海外)(?:の)?(?:市場|向け|専用)|広州モーターショー|海外専用/
+const overseas = /中国合弁|東風日産|(?:中国|欧州|米国|インド|タイ|ラテンアメリカ|北米|豪州|オーストラリア|ニュージーランド|中東|海外)(?:の)?(?:市場|向け|専用)|広州モーターショー|海外専用|(?:オーストラリア|ニュージーランド|豪州)(?:・|、|と|および)?(?:ニュージーランド)?で(?:発売|販売)/
 const nonCar = /B-Roll|走行動画|純正アクセサリー|用品|ボディキット|イベント|出展|二輪|バイク|ライディング|シミュレーター|ジャーナリスト|研究者|RJC|受賞|周年|スーパースポーツ|スポーツツアラー|EICMA/i
 const domestic = /日本(?:の)?(?:市場|国内|で発売|向け|導入|のお客様)|国内(?:市場|発売|向け|導入|仕様)|全国メーカー希望小売価格|全国の販売店|全国のHonda Cars/
 // A Japanese-language release about a global model is not proof of domestic sales.
@@ -56,11 +56,12 @@ export function categories(title) {
     ['フルモデルチェンジ', /フルモデルチェンジ/],
     ['新型（変更範囲要確認）', /新型/],
     ['一部改良・仕様変更', /一部改良|マイナーチェンジ|仕様変更|仕様向上|仕様を変更|改良/],
-    ['発売・受注', /発売|受注開始|受注を開始|注文受付/],
+    ['発売・受注', /発売|受注開始|受注を開始|注文受付|販売を開始/],
     ['価格改定', /価格改定|価格変更|価格を改定|価格を変更/],
     ['グレード・装備・諸元', /グレード|装備|諸元|特別仕様車/],
     ['販売・生産終了', /販売終了|販売を終了|生産終了|生産を終了|受注を終了/],
     ['発表・先行公開', /発表|先行公開|先行情報/],
+    ['国内導入・台数限定', /日本市場に.*導入|国内導入|限定で導入|導入を発表/],
   ].filter(([,p]) => p.test(title)).map(([label]) => label)
 }
 export function detectModels(title, maker, models) {
@@ -109,6 +110,20 @@ export function verifyDetail(html, url, source, config, now) {
   const ageDays = (Date.parse(dateJst(now)) - Date.parse(dateJst(date))) / 86400000
   if (ageDays < 0 || ageDays > config.lookbackDays) return {reason:'outside-window'}
   return {items: models.map(m=>({maker:source.maker, model:m.name, title:title.slice(0,160), date:dateJst(date), url, categories:cats, evidence:'official-detail', discovered:!!m.discovered}))}
+}
+
+export function listingCoverage(html,source,now,lookbackDays) {
+  if (!source.limitedListing) return null
+  const dates=[]
+  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)) {
+    const url=officialUrl(m[1],source.url)
+    if(!url || !new URL(url).pathname.startsWith(source.detailPathPrefix)) continue
+    const date=dateFromUrl(url)
+    if(date) dates.push(date)
+  }
+  const oldest=dates.length ? new Date(Math.min(...dates.map(d=>d.getTime()))) : null
+  const cutoff=new Date(now.getTime()-lookbackDays*86400000)
+  return {oldest:oldest ? dateJst(oldest) : null,complete:!!oldest && dateJst(oldest)<=dateJst(cutoff)}
 }
 
 export function discoverLinks(html, source, config) {

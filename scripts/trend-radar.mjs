@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { normalize, verifyDetail, discoverLinks, dateFromUrl, officialUrl } from './trend-radar-evidence.mjs';
+import { normalize, verifyDetail, discoverLinks, listingCoverage, dateFromUrl, officialUrl } from './trend-radar-evidence.mjs';
 
 const root = process.cwd();
 const args = new Set(process.argv.slice(2));
@@ -170,6 +170,8 @@ if (fixture) {
           html = await page.content();
         } finally { await browser.close(); }
       }
+      const coverage = listingCoverage(html,source,now,config.lookbackDays);
+      if (coverage && !coverage.complete) status.holds.push({maker:source.maker,url:source.manualFullListing,reason:'limited-newsroom-listing-window-manual-review-required',oldest:coverage.oldest});
       const discovered = discoverLinks(html, source, config).filter(item => {
         const date = dateFromUrl(item.url);
         const oldYear = new URL(item.url).pathname.match(/\/(20\d{2})\//)?.[1];
@@ -198,7 +200,7 @@ if (fixture) {
       }
       status.holds.push(...holds.map(h => ({...h,maker:source.maker})));
       official.push(...items);
-      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: true, discovered: discovered.length, checked:queue.length, matches: items.length, holdCount:holds.length });
+      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: true, discovered: discovered.length, checked:queue.length, matches: items.length, holdCount:holds.length, ...(coverage ? {listingCoverage:coverage} : {}) });
     } catch (error) {
       status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: false, matches: 0 });
       status.errors.push(`${source.maker}: ${error.message}`);
