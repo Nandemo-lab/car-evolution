@@ -3,7 +3,7 @@
 ## 固定点
 - 開発本線 `codex/phase-n-cont-integrated-20261204`、直近統合head `76976be6b7977fcbd7142cc50247e509e7119b2c`。候補1,039 URL、公式比較仕様3,169件（再集計未実施）。旧Work同時書込は未確認。変更は隔離ブランチで扱う。
 - 本番**1,010 URL**。[OWNER承認済みrun 49726456829](https://github.com/Nandemo-lab/car-evolution/actions/runs/49726456829) completed/success。source `60ed3d828cc8e270ec90e876da65a7dd820b97ca`、選定 `81921f0f6cfeed41ecccc94a3b734b71d4e06320`、新Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`、path SHA256 `99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e`。
-- 旧1,000 URL全保全・新規10・削除0。前後全件HTTP200/self canonical、画像364・フォント3エラー0、ブラウザ1,010件、保留29件404、広告6枠、追加10件の375/390/430px検査成功。初回成功、切り戻し未実行。RAV4、STEP WGN、VOXYおよび広告クリック計測は先行の同数更新で配信済み。GA4イベント受信実測は未取得。
+- 旧1,000 URL全保全・新規10・削除0。前後全件HTTP200/self canonical、画像364・フォント3エラー0、ブラウザ1,010件、保留29件404、広告6枠、追加10件の375/390/430px検査成功。初回成功、切り戻し未実行。RAV4、STEP WGN、VOXYおよび広告クリック計測は先行の同数更新で配信済み。GA4の専用広告クリックイベント受信は期間指定のイベント一覧で未確認（計測実クリック未実施）。
 - 第3弾5件404・第5弾初回Sienta404は再現せず、失敗時の元応答証拠不足で根因未確定。異常応答保存、有限再検査、旧Worker自動切り戻しを維持。
 
 ## 進行中と次操作
@@ -19,4 +19,4 @@
 
 ## 復旧・制約
 - 次回の公開では現行Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`を切り戻し先として固定し、保護環境のOWNER承認、全件HTTP/canonical/画像/sitemap/ブラウザ検査を維持する。今回のrunは旧1,000 Worker `1980523a-06c2-44ab-80e2-a20865bfed5a`へのrollbackをskipした。
-- Cloudflare Free/Workers Free、既存画像、SERENA C26 HOLD、カーネクスト6枠、広告一括停止、canonical/sitemap、保護環境/OWNER承認を維持。追加課金、DNS変更、保護環境迂回、他2サイト変更は禁止。GSC、報酬、運用費、純利益は未取得。
+- Cloudflare Free/Workers Free、既存画像、SERENA C26 HOLD、カーネクスト6枠、広告一括停止、canonical/sitemap、保護環境/OWNER承認を維持。追加課金、DNS変更、保護環境迂回、他2サイト変更は禁止。GSC/GA4の期間指定値は上記実測。A8/AdSense報酬、運用費、純利益は未取得。
