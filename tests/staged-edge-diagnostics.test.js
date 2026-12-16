@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -87,4 +88,38 @@ test('both protected release workflows preserve full verification and rollback a
     assert.ok(text.slice(rollback).includes(`timeout ${auditBound}s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs`))
     assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
   }
+})
+
+
+test('protected same-count refresh preserves exact 1000 URLs and rollback', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/phase-s-1000-refresh-deploy.yml', import.meta.url), 'utf8')
+  for (const required of [
+    'environment: carvista-production',
+    'group: carvista-static-production',
+    'test "$GITHUB_SHA" = "$EXPECTED_SHA"',
+    'f9d99055-806e-4957-a545-c63c1c146358',
+    'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5',
+    '8314e97d1cb66cb8826764e0c4fece3ca92cc69f',
+    'm.deferredUrlCount !== 39',
+    'm.addedUrlCount !== 0',
+    'timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node ../review/scripts/verify-live-release.mjs',
+    'node ../review/scripts/assess-transient-edge-404.mjs',
+    'timeout 120s npx --yes wrangler@4.169.0 rollback',
+    'RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs',
+  ]) assert.ok(workflow.includes(required), required)
+  assert.ok(workflow.indexOf('Capture final edge evidence before source-refresh rollback') <
+    workflow.indexOf('Restore captured 1000 Worker after any postdeployment failure'))
+  assert.match(workflow, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
+})
+
+
+test('source-refresh deploy extracts the exact Worker UUID', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/phase-s-1000-refresh-deploy.yml', import.meta.url), 'utf8')
+  const expression = workflow.split('version="$(sed -n \'')[1]?.split("'")[0]
+  assert.ok(expression, 'Worker version extraction command exists')
+  const version = 'f9d99055-806e-4957-a545-c63c1c146358'
+  const extracted = execFileSync('sed', ['-n', expression], {
+    input: `Current Version ID: ${version}\\n`, encoding: 'utf8',
+  }).trim()
+  assert.equal(extracted, version)
 })
