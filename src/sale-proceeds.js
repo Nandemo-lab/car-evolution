@@ -25,15 +25,18 @@ export function saleProceeds({ offerMan, payoffMan, feeMan, purchaseMan, cashMan
   if (purchaseMan !== undefined && String(purchaseMan).trim() !== '') {
     const purchase = amountYen(purchaseMan, '購入支払総額')
     const hasBorrowing = borrowingMan !== undefined && String(borrowingMan).trim() !== ''
-    const borrowing = hasBorrowing ? amountYen(borrowingMan, '購入日の借入実行額') : 0
-    if (borrowing > purchase) throw new RangeError('購入日の借入実行額が購入支払総額を超えています')
     result.purchaseAfterSaleYen = Math.max(0, purchase - net)
     result.surplusAfterPurchaseYen = Math.max(0, net - purchase)
-    result.purchaseDayPaymentYen = purchase - borrowing
-    if (hasBorrowing) result.purchaseDayBorrowingYen = borrowing
-    if (cashMan !== undefined && String(cashMan).trim() !== '') {
-      const cash = amountYen(cashMan, '購入日に使える現金')
-      result.purchaseDayShortfallYen = Math.max(0, purchase - borrowing - cash)
+    const hasCash = cashMan !== undefined && String(cashMan).trim() !== ''
+    const cash = hasCash ? amountYen(cashMan, '購入日に使える現金') : null
+    // An unknown loan disbursement must not become an assumed 0-yen loan.
+    // The sale and eventual net purchase cost remain calculable independently.
+    if (hasBorrowing) {
+      const borrowing = amountYen(borrowingMan, '購入日の借入実行額')
+      if (borrowing > purchase) throw new RangeError('購入日の借入実行額が購入支払総額を超えています')
+      result.purchaseDayBorrowingYen = borrowing
+      result.purchaseDayPaymentYen = purchase - borrowing
+      if (cash !== null) result.purchaseDayShortfallYen = Math.max(0, purchase - borrowing - cash)
     }
   } else if ([cashMan, borrowingMan].some(value => value !== undefined && String(value).trim() !== '')) {
     throw new RangeError('購入日の現金や借入を比較するには購入支払総額も入力してください')

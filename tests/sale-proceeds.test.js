@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises'
 import { saleProceeds } from '../src/sale-proceeds.js'
 
 test('payoff deficit and delayed sale are separate from purchase-day liquidity', () => {
-  const positive = saleProceeds({ offerMan: '250', payoffMan: '190', feeMan: '2', purchaseMan: '300', cashMan: '200' })
+  const positive = saleProceeds({ offerMan: '250', payoffMan: '190', feeMan: '2', purchaseMan: '300', cashMan: '200', borrowingMan: '0' })
   assert.deepEqual(positive, { netYen: 580000, settlementShortfallYen: 0, payoffYen: 1920000,
-    purchaseAfterSaleYen: 2420000, surplusAfterPurchaseYen: 0, purchaseDayPaymentYen: 3000000, purchaseDayShortfallYen: 1000000 })
+    purchaseAfterSaleYen: 2420000, surplusAfterPurchaseYen: 0, purchaseDayBorrowingYen: 0, purchaseDayPaymentYen: 3000000, purchaseDayShortfallYen: 1000000 })
   const deficit = saleProceeds({ offerMan: '150', payoffMan: '190', feeMan: '2', purchaseMan: '300' })
   assert.equal(deficit.settlementShortfallYen, 420000)
   assert.equal(deficit.purchaseAfterSaleYen, 3420000)
@@ -46,4 +46,34 @@ test('new calculator has source and paths from both purchasing decisions', async
     const html = await readFile(new URL(`../${slug}.html`, import.meta.url), 'utf8')
     assert.match(html, /href="\/sale-loan-balance-purchase-cash\.html"/)
   }
+})
+
+
+test('unknown borrowing differs from an explicitly confirmed zero and never invents purchase-day liquidity', () => {
+  const quote = { offerMan: '250', payoffMan: '190', feeMan: '2', purchaseMan: '300', cashMan: '200' }
+  for (const borrowingMan of [undefined, '', '  ']) {
+    const unknown = saleProceeds({ ...quote, borrowingMan })
+    assert.equal(unknown.netYen, 580000)
+    assert.equal(unknown.purchaseAfterSaleYen, 2420000)
+    assert.equal(unknown.purchaseDayBorrowingYen, undefined)
+    assert.equal(unknown.purchaseDayPaymentYen, undefined)
+    assert.equal(unknown.purchaseDayShortfallYen, undefined)
+  }
+  const noLoan = saleProceeds({ ...quote, borrowingMan: '0' })
+  assert.equal(noLoan.purchaseDayBorrowingYen, 0)
+  assert.equal(noLoan.purchaseDayPaymentYen, 3000000)
+  assert.equal(noLoan.purchaseDayShortfallYen, 1000000)
+  const noCashFigure = saleProceeds({ ...quote, cashMan: '', borrowingMan: '200' })
+  assert.equal(noCashFigure.purchaseDayPaymentYen, 1000000)
+  assert.equal(noCashFigure.purchaseDayShortfallYen, undefined)
+  assert.throws(() => saleProceeds({ ...quote, cashMan: '-1' }), /購入日に使える現金/)
+})
+
+test('calculator explains the unknown-loan boundary without implying a zero-yen disbursement', async () => {
+  const page = await readFile(new URL('../sale-loan-balance-purchase-cash.html', import.meta.url), 'utf8')
+  assert.match(page, /借入実行額が未確認の場合、購入日の支払額と不足額は計算しません/)
+  const binding = await readFile(new URL('../src/sale-proceeds-page.js', import.meta.url), 'utf8')
+  assert.match(binding, /購入日の借入実行額は未確認のため/)
+  assert.match(binding, /借入なしが確定している場合は0万円/)
+  assert.doesNotMatch(binding, /purchaseDayBorrowingYen\s*\?\?\s*0/)
 })
