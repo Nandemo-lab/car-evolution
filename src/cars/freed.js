@@ -86,6 +86,7 @@ export default {
     { generations: '2代目', label: 'Honda 2016年FREED発売資料', url: 'https://global.honda/jp/news/2016/4160916-freed.html' },
     { generations: '2代目・2019年改良', label: 'Honda 2019年FREED改良資料', url: 'https://global.honda/jp/news/2019/4191018-freed.html' },
     { generations: '3代目', label: 'Honda 2024年FREED発売資料', url: 'https://global.honda/jp/news/2024/4240627-freed.html' },
+    { generations: '3代目・2026年改良', label: 'Honda 2026年11月20日改良と価格', url: 'https://global.honda/jp/news/2026/4261119-freed.html' },
   ] },
   brand: 'ホンダ', // used only for JSON-LD ("ホンダ FREED GT5型" etc.)
   maker: 'Honda', // English, for grouping cards on the Home page (see src/home.js) -- CSS uppercases it for display
@@ -145,19 +146,22 @@ export default {
     items: [
       { title: '初代・GB3/GB4/GP3', description: '直立した箱型シルエットと太いクロームバーが特徴。ガソリンのGB3/GB4に加え、後からハイブリッドのGP3が加わりました。', meta: '2008年〜2016年 · GB3 / GB4 / GP3' },
       { title: '2代目・GB5〜GB8', description: '丸みのある顔と水平グリルへ進化。ガソリンとハイブリッド、FFと4WDで型式が分かれ、2019年改良後も同じ2代目です。', meta: '2016年〜2024年 · GB5 / GB6 / GB7 / GB8' },
-      { title: '3代目・GT1〜GT8', description: '薄い水平ランプとすっきりした面構成に転換。AIRとCROSSTARは外装の方向性が異なるため、掲載する標準系AIRと分けて確認します。', meta: '2024年〜現在 · GT1〜GT8' },
+      { title: '3代目・GT1〜GT8', description: '薄い水平ランプとすっきりした面構成に転換。AIRとCROSSTARは外装の方向性が異なるため、掲載する標準系AIRと分けて確認します。2026年11月20日の一部改良は同じ3代目で、AIR EXに2列5人仕様が加わりました。', meta: '2024年〜現在 · GT1〜GT8' },
     ],
   },
   quickGuide: {
     title: '中古フリードは型式・改良年・仕様を順に確認',
     intro: 'GB系からGT系への世代交代、GB系内の2019年改良、GT系のAIR／CROSSTARを別の条件で確認します。チャイルドシートと荷物を持って現車の後席へ進みます。',
     items: [
+      { title: '2026年11月改良｜AIR EXの5人乗り', text: 'e:HEV AIR EX（FF）は5人・6人ともメーカー希望価格344万4,100円、BLACK STYLEは335万6,100円（2026年11月20日発売時、税込・諸費用別）。通常AIR EX／CROSSTARには9インチナビとETC2.0が標準、BLACK STYLEはその対象外。5人乗りの後席冷房や6・7人乗りの荷物固定ベルトを用途に合わせ、ナビ・ETC・定員を見積書で揃えます。' },
       { title: 'GB5〜GB8｜2019年改良', text: 'グリルの印象だけで判定せず、車検証の型式と初度登録、現車の外装を照合。2019年改良ではCROSSTARが追加され、Honda SENSINGは全タイプ標準となり後方誤発進抑制機能も加わりました。改良前の個体にも同じ装備があると決めつけないでください。' },
       { title: 'GT1〜GT8｜座席と動力', text: '2024年3代目のAIRとCROSSTARは専用外装だけでなく定員設定も異なります。ガソリン／e:HEV、FF／4WD、5・6・7人の組み合わせを車検証と装備表で固定し、車庫寸法と燃料費の前提を揃えます。' },
       { title: '現車と支払総額', text: 'チャイルドシートを置いた状態で2列目通路、3列目への乗降、ベビーカーの積み下ろし、電動スライドドアを試します。後席を使う日と荷物が多い日を分け、タイヤ、保証、車検残、納車整備と下取り手取りを同じ見積りで比較します。' },
     ],
     links: [
       { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
+      { href: '/freed-2026-air-ex-five-vs-crosstar.html', label: '2026年AIR EX 5人乗りとCROSSTAR' },
+      { href: '/freed-2026-air-ex-black-style-vs-standard.html', label: '2026年BLACK STYLEと通常仕様の総額' },
       { href: '/freed-2024-seats-used-check.html', label: '2024年型の座席と現車確認' },
       { href: '/freed-gt-2024-air-ex-six-seven-seat-price.html', label: 'AIR EXの6人・7人と発売時価格' },
       { href: '/freed-gt-2024-air-ex-crosstar-4wd-width-seats.html', label: '4WDのAIR EXとCROSSTARの車庫寸法' },
