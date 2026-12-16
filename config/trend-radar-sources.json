@@ -2,51 +2,571 @@
   "lookbackDays": 14,
   "candidateThreshold": 60,
   "officialSources": [
-    { "maker": "Toyota", "url": "https://global.toyota/jp/newsroom/toyota/" },
-    { "maker": "Honda", "url": "https://global.honda/jp/news/" },
-    { "maker": "Nissan", "url": "https://global.nissannews.com/ja-JP" },
-    { "maker": "Suzuki", "url": "https://www.suzuki.co.jp/release/a/" },
-    { "maker": "Daihatsu", "url": "https://www.daihatsu.com/jp/news/" },
-    { "maker": "Mazda", "url": "https://newsroom.mazda.com/ja/publicity/release/" },
-    { "maker": "Subaru", "url": "https://www.subaru.co.jp/news/" },
-    { "maker": "Mitsubishi", "url": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/" }
+    {
+      "maker": "Toyota",
+      "url": "https://global.toyota/jp/newsroom/toyota/"
+    },
+    {
+      "maker": "Honda",
+      "url": "https://global.honda/jp/news/"
+    },
+    {
+      "maker": "Nissan",
+      "url": "https://global.nissannews.com/ja-JP"
+    },
+    {
+      "maker": "Suzuki",
+      "url": "https://www.suzuki.co.jp/release/a/"
+    },
+    {
+      "maker": "Daihatsu",
+      "url": "https://www.daihatsu.com/jp/news/"
+    },
+    {
+      "maker": "Mazda",
+      "url": "https://newsroom.mazda.com/ja/publicity/release/"
+    },
+    {
+      "maker": "Subaru",
+      "url": "https://www.subaru.co.jp/news/"
+    },
+    {
+      "maker": "Mitsubishi",
+      "url": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/"
+    }
   ],
   "trendSources": [
-    { "name": "Google Trends Japan RSS", "url": "https://trends.google.com/trending/rss?geo=JP" }
+    {
+      "name": "Google Trends Japan RSS",
+      "url": "https://trends.google.com/trending/rss?geo=JP"
+    }
   ],
   "announcementTerms": [
-    "新型", "発売", "発表", "一部改良", "仕様変更", "マイナーチェンジ",
-    "フルモデルチェンジ", "モデルチェンジ", "特別仕様車", "先行公開", "受注開始",
-    "価格改定", "価格変更", "生産終了", "販売終了", "グレード追加", "装備変更"
+    "新型",
+    "発売",
+    "発表",
+    "一部改良",
+    "仕様変更",
+    "マイナーチェンジ",
+    "フルモデルチェンジ",
+    "モデルチェンジ",
+    "特別仕様車",
+    "先行公開",
+    "受注開始",
+    "価格改定",
+    "価格変更",
+    "生産終了",
+    "販売終了",
+    "グレード追加",
+    "装備変更",
+    "改良",
+    "価格を改定",
+    "価格を変更",
+    "販売を終了",
+    "生産を終了",
+    "グレードを追加",
+    "装備を変更",
+    "諸元",
+    "仕様を変更",
+    "受注を終了"
   ],
   "models": [
-    { "name": "N-BOX", "aliases": ["n-box", "nbox", "エヌボックス"] },
-    { "name": "VEZEL", "aliases": ["vezel", "ヴェゼル", "ベゼル"] },
-    { "name": "STEP WGN", "aliases": ["step wgn", "ステップワゴン"] },
-    { "name": "FREED", "aliases": ["freed", "フリード"] },
-    { "name": "VOXY", "aliases": ["voxy", "ヴォクシー", "ボクシー"] },
-    { "name": "NOAH", "aliases": ["noah", "ノア"] },
-    { "name": "VELLFIRE", "aliases": ["vellfire", "ヴェルファイア", "ベルファイア"] },
-    { "name": "ALPHARD", "aliases": ["alphard", "アルファード"] },
-    { "name": "PRIUS", "aliases": ["prius", "プリウス"] },
-    { "name": "HARRIER", "aliases": ["harrier", "ハリアー"] },
-    { "name": "SIENTA", "aliases": ["sienta", "シエンタ"] },
-    { "name": "SERENA", "aliases": ["serena", "セレナ"] },
-    { "name": "ROOX", "aliases": ["roox", "ルークス"] },
-    { "name": "TANTO", "aliases": ["tanto", "タント"] },
-    { "name": "SOLIO", "aliases": ["solio", "ソリオ"] },
-    { "name": "SPACIA", "aliases": ["spacia", "スペーシア"] },
-    { "name": "CX-5", "aliases": ["cx-5", "cx5"] },
-    { "name": "RAV4", "aliases": ["rav4"] },
-    { "name": "DELICA", "aliases": ["delica", "デリカ"] },
-    { "name": "LAND CRUISER", "aliases": ["land cruiser", "ランドクルーザー", "ランクル"] }
-    ,{ "name": "PAJERO", "aliases": ["pajero", "パジェロ"] }
-    ,{ "name": "ROOMY", "aliases": ["roomy", "ルーミー"] }
-    ,{ "name": "HUSTLER", "aliases": ["hustler", "ハスラー"] }
-    ,{ "name": "JIMNY", "aliases": ["jimny", "ジムニー", "シエラ", "ノマド"] }
-    ,{ "name": "MOVE", "aliases": ["move", "ムーヴ", "ムーブ"] }
-    ,{ "name": "YARIS / VITZ", "aliases": ["yaris", "vitz", "ヤリス", "ヴィッツ"] }
-    ,{ "name": "RAIZE / ROCKY", "aliases": ["raize", "rocky", "ライズ", "ロッキー"] }
-    ,{ "name": "SUZUKI e SKY", "aliases": ["e sky", "e-sky", "イースカイ"] }
+    {
+      "name": "N-BOX",
+      "aliases": [
+        "n-box",
+        "nbox",
+        "エヌボックス"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "VEZEL",
+      "aliases": [
+        "vezel",
+        "ヴェゼル",
+        "ベゼル"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "STEP WGN",
+      "aliases": [
+        "step wgn",
+        "ステップワゴン"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "FREED",
+      "aliases": [
+        "freed",
+        "フリード"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "VOXY",
+      "aliases": [
+        "voxy",
+        "ヴォクシー",
+        "ボクシー"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "NOAH",
+      "aliases": [
+        "noah",
+        "ノア"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "VELLFIRE",
+      "aliases": [
+        "vellfire",
+        "ヴェルファイア",
+        "ベルファイア"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "ALPHARD",
+      "aliases": [
+        "alphard",
+        "アルファード"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "PRIUS",
+      "aliases": [
+        "prius",
+        "プリウス"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "HARRIER",
+      "aliases": [
+        "harrier",
+        "ハリアー"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "SIENTA",
+      "aliases": [
+        "sienta",
+        "シエンタ"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "SERENA",
+      "aliases": [
+        "serena",
+        "セレナ"
+      ],
+      "makers": [
+        "Nissan"
+      ]
+    },
+    {
+      "name": "ROOX",
+      "aliases": [
+        "roox",
+        "ルークス"
+      ],
+      "makers": [
+        "Nissan"
+      ]
+    },
+    {
+      "name": "TANTO",
+      "aliases": [
+        "tanto",
+        "タント"
+      ],
+      "makers": [
+        "Daihatsu"
+      ]
+    },
+    {
+      "name": "SOLIO",
+      "aliases": [
+        "solio",
+        "ソリオ"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "SPACIA",
+      "aliases": [
+        "spacia",
+        "スペーシア"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "CX-5",
+      "aliases": [
+        "cx-5",
+        "cx5"
+      ],
+      "makers": [
+        "Mazda"
+      ]
+    },
+    {
+      "name": "RAV4",
+      "aliases": [
+        "rav4"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "DELICA",
+      "aliases": [
+        "delica",
+        "デリカ"
+      ],
+      "makers": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "name": "LAND CRUISER",
+      "aliases": [
+        "land cruiser",
+        "ランドクルーザー",
+        "ランクル"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "PAJERO",
+      "aliases": [
+        "pajero",
+        "パジェロ"
+      ],
+      "makers": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "name": "ROOMY",
+      "aliases": [
+        "roomy",
+        "ルーミー"
+      ],
+      "makers": [
+        "Toyota",
+        "Daihatsu"
+      ]
+    },
+    {
+      "name": "HUSTLER",
+      "aliases": [
+        "hustler",
+        "ハスラー"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "JIMNY",
+      "aliases": [
+        "jimny",
+        "ジムニー",
+        "シエラ",
+        "ノマド"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "MOVE",
+      "aliases": [
+        "move",
+        "ムーヴ",
+        "ムーブ"
+      ],
+      "makers": [
+        "Daihatsu"
+      ]
+    },
+    {
+      "name": "YARIS / VITZ",
+      "aliases": [
+        "yaris",
+        "vitz",
+        "ヤリス",
+        "ヴィッツ"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "RAIZE / ROCKY",
+      "aliases": [
+        "raize",
+        "rocky",
+        "ライズ",
+        "ロッキー"
+      ],
+      "makers": [
+        "Toyota",
+        "Daihatsu"
+      ]
+    },
+    {
+      "name": "SUZUKI e SKY",
+      "aliases": [
+        "e sky",
+        "e-sky",
+        "イースカイ"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "AQUA",
+      "aliases": [
+        "AQUA",
+        "アクア"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "COROLLA CROSS",
+      "aliases": [
+        "COROLLA CROSS",
+        "カローラ クロス",
+        "カローラクロス"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "LAND CRUISER FJ",
+      "aliases": [
+        "LAND CRUISER FJ",
+        "ランドクルーザーFJ"
+      ],
+      "makers": [
+        "Toyota"
+      ]
+    },
+    {
+      "name": "CR-V",
+      "aliases": [
+        "CR-V",
+        "CRV"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "INSIGHT",
+      "aliases": [
+        "INSIGHT",
+        "インサイト"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "N-ONE",
+      "aliases": [
+        "N-ONE",
+        "エヌワン"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "SUPER-ONE",
+      "aliases": [
+        "SUPER-ONE",
+        "Super-ONE",
+        "スーパーONE"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "ACURA INTEGRA TYPE S",
+      "aliases": [
+        "ACURA INTEGRA TYPE S",
+        "Acura INTEGRA Type S",
+        "アキュラ インテグラ"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "PASSPORT",
+      "aliases": [
+        "PASSPORT",
+        "パスポート"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "ELGRAND",
+      "aliases": [
+        "ELGRAND",
+        "エルグランド"
+      ],
+      "makers": [
+        "Nissan"
+      ]
+    },
+    {
+      "name": "KICKS",
+      "aliases": [
+        "KICKS",
+        "キックス"
+      ],
+      "makers": [
+        "Nissan"
+      ]
+    },
+    {
+      "name": "WAGON R SMILE",
+      "aliases": [
+        "WAGON R SMILE",
+        "ワゴンRスマイル"
+      ],
+      "makers": [
+        "Suzuki"
+      ]
+    },
+    {
+      "name": "CROSSTREK",
+      "aliases": [
+        "CROSSTREK",
+        "クロストレック"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "FORESTER",
+      "aliases": [
+        "FORESTER",
+        "フォレスター"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "LEGACY",
+      "aliases": [
+        "LEGACY",
+        "レガシィ",
+        "レガシー"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "LEVORG",
+      "aliases": [
+        "LEVORG",
+        "レヴォーグ"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "WRX",
+      "aliases": [
+        "WRX"
+      ],
+      "makers": [
+        "Subaru"
+      ]
+    },
+    {
+      "name": "DELICA MINI",
+      "aliases": [
+        "DELICA MINI",
+        "デリカミニ"
+      ],
+      "makers": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "name": "ATRAI",
+      "aliases": [
+        "ATRAI",
+        "アトレー"
+      ],
+      "makers": [
+        "Daihatsu"
+      ]
+    },
+    {
+      "name": "HIJET",
+      "aliases": [
+        "HIJET",
+        "ハイゼット"
+      ],
+      "makers": [
+        "Daihatsu"
+      ]
+    }
   ]
 }

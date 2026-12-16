@@ -43,3 +43,54 @@ test('Wednesday 00:17 JST is due on the planned alternate week, even without sch
   assert.equal(result.due, true);
   assert.equal(result.candidates.length, 1);
 });
+
+
+import { verifyDetail, discoverLinks, dateFromUrl, dateJst, detectModels } from '../scripts/trend-radar-evidence.mjs'
+const config = JSON.parse(await readFile('config/trend-radar-sources.json','utf8'))
+const honda = config.officialSources.find(s=>s.maker==='Honda')
+const nissan = config.officialSources.find(s=>s.maker==='Nissan')
+const dec9 = new Date('2026-12-09T01:18:00Z')
+test('Honda release URL preserves Japanese announcement date',()=>{
+  assert.equal(dateJst(dateFromUrl('https://global.honda/jp/news/2026/4261126-integra.html')), '2026-11-26')
+})
+test('domestic price change accepted without a search trend',()=>{
+  const r = verifyDetail('<h1>「N-BOX」の価格改定を発表</h1><p>国内仕様</p>','https://global.honda/jp/news/2026/4261201.html',honda,config,dec9)
+  assert.equal(r.items[0].date,'2026-12-01')
+  assert.ok(r.items[0].categories.includes('価格改定'))
+})
+test('overseas-only NX7 and Latin America cannot become domestic candidates',()=>{
+  for(const title of ['中国合弁会社が新型PHEV SUV「NX7」を発売','ラテンアメリカ市場向けの新型EVセダン「プリメーラ」を発表']){
+    assert.equal(verifyDetail('<h1>'+title+'</h1>','https://global.nissannews.com/ja-JP/releases/261201-01-j',nissan,config,dec9).reason,'overseas')
+  }
+})
+test('Acura produced in America but explicitly launched in Japan is accepted',()=>{
+  const r = verifyDetail('<h1>「Acura INTEGRA Type S」を2026年12月に発売</h1><p>米国で生産する乗用車を日本で発売します。米国向け仕様です。</p>','https://global.honda/jp/news/2026/4261126-integra.html',honda,config,dec9)
+  assert.equal(r.items[0].model,'ACURA INTEGRA TYPE S')
+})
+test('motorcycles and awards cannot be candidates; unverified publication dates are held',()=>{
+  assert.equal(verifyDetail('<h1>大型スポーツツアラー「CB1000GT」を発売</h1>','https://global.honda/jp/news/2026/2261201-x.html',honda,config,dec9).reason,'not-vehicle-change')
+  assert.equal(verifyDetail('<h1>N-BOXの新型を発表</h1>','https://global.honda/jp/news/unknown.html',honda,config,dec9).reason,'publication-date-unverified')
+})
+test('official link allowlist and maker scoping reject foreign links and ambiguous names',()=>{
+  const links=discoverLinks('<a href="https://other.invalid/a">N-BOX発売</a><a href="/jp/news/2026/4261201.html">N-BOXの価格改定</a>',honda,config)
+  assert.equal(links.length,1)
+  assert.equal(detectModels('N-BOX発売','Toyota',config.models).length,0)
+})
+test('different actual launch date is not inferred from URL publication date',()=>{
+  const r=verifyDetail('<h1>N-BOXを発売</h1><p>2027年1月15日発売予定</p>','https://global.honda/jp/news/2026/4261202.html',honda,config,dec9)
+  assert.equal(r.items[0].date,'2026-12-02')
+  assert.equal('releaseDate' in r.items[0],false)
+})
+test('editorial packet holds unverified fixture data and creates only verified non-public drafts',async()=>{
+  const {writeFile}=await import('node:fs/promises')
+  const output=await mkdtemp(path.join(tmpdir(),'carvista-packet-'))
+  await writeFile(path.join(output,'result.json'),JSON.stringify({due:true,mode:'live',generatedAt:dec9.toISOString(),errors:[],candidates:[
+    {model:'N-BOX',maker:'Honda',url:'https://global.honda/jp/news/2026/4261201.html',date:'2026-12-01',categories:['価格改定'],evidence:'official-detail'},
+    {model:'UNKNOWN',maker:'Honda',url:'https://global.honda/jp/news/unknown.html',date:'2026-12-01',categories:['発売']}
+  ]}))
+  await execFileAsync(process.execPath,['scripts/trend-radar-editorial.mjs'],{env:{...process.env,TREND_RADAR_OUTPUT:output}})
+  const packet=JSON.parse(await readFile(path.join(output,'review-packet.json'),'utf8'))
+  assert.equal(packet.rows.length,1)
+  assert.equal(packet.rows[0].productionStatus,'NOT_PUBLISHED')
+  assert.match(await readFile(path.join(output,'drafts',packet.rows[0].id+'.md'),'utf8'),/公開不可/)
+})

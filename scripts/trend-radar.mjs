@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { normalize, verifyDetail, discoverLinks, dateFromUrl, officialUrl } from './trend-radar-evidence.mjs';
 
 const root = process.cwd();
 const args = new Set(process.argv.slice(2));
@@ -9,17 +10,14 @@ const force = args.has('--force');
 const fixture = args.has('--fixture');
 const outputDir = path.resolve(root, process.env.TREND_RADAR_OUTPUT || 'outputs/trend-radar');
 const config = JSON.parse(await readFile(path.join(root, 'config/trend-radar-sources.json'), 'utf8'));
+if (args.has('--catch-up')) config.lookbackDays = Math.max(config.lookbackDays, 28);
 const now = process.env.TREND_RADAR_NOW ? new Date(process.env.TREND_RADAR_NOW) : new Date();
 // The schedule is Wednesday 00:17 Asia/Tokyo, not Wednesday 00:17 UTC.
 const anchor = Date.parse('2026-10-27T15:17:00Z');
 const elapsedWeeks = Math.floor((now.getTime() - anchor) / (7 * 86400000));
-const due = force || fixture || (elapsedWeeks >= 0 && elapsedWeeks % 2 === 0);
+const due = force || fixture || args.has('--catch-up') || (elapsedWeeks >= 0 && elapsedWeeks % 2 === 0);
 
 await mkdir(outputDir, { recursive: true });
-
-function normalize(value = '') {
-  return value.normalize('NFKC').toLowerCase().replace(/[\s・_/—–―‐-]+/g, '');
-}
 
 function decodeHtml(value = '') {
   return value
@@ -30,32 +28,6 @@ function decodeHtml(value = '') {
     .replace(/&#(?:39|x27);/gi, "'")
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-function absoluteUrl(href, base) {
-  try {
-    const url = new URL(href, base);
-    if (!['http:', 'https:'].includes(url.protocol)) return null;
-    return url.href.split('#')[0];
-  } catch {
-    return null;
-  }
-}
-
-function parseDate(text) {
-  const match = text.match(/(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})日?/);
-  if (!match) return null;
-  const date = new Date(`${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}T00:00:00+09:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
-}
-
-function parseNearestDate(html, position) {
-  const start = Math.max(0, position - 1400);
-  const slice = decodeHtml(html.slice(start, Math.min(html.length, position + 600)));
-  const matches = [...slice.matchAll(/(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})日?/g)];
-  if (!matches.length) return null;
-  const nearest = matches[matches.length - 1];
-  return parseDate(nearest[0]);
 }
 
 function detectModel(text) {
@@ -83,38 +55,32 @@ function isRecent(date) {
   return age >= -86400000 && age <= config.lookbackDays * 86400000;
 }
 
-async function fetchText(url) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(url, {
-      headers: { 'user-agent': 'CarVista-Trend-Radar/1.0 (+https://carvista.jp/)' },
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.text();
-  } finally {
-    clearTimeout(timeout);
+async function fetchText(url, officialBase) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      let current = url;
+      for (let redirect = 0; redirect < 4; redirect++) {
+        const response = await fetch(current, {
+          headers: { 'user-agent': 'CarVista-Trend-Radar/1.0 (+https://carvista.jp/)' },
+          signal: AbortSignal.timeout(12000),
+          redirect: officialBase ? 'manual' : 'follow',
+        });
+        if ([301,302,303,307,308].includes(response.status) && officialBase) {
+          current = officialUrl(response.headers.get('location'), officialBase);
+          if (!current) throw new Error('Redirect outside official source');
+          continue;
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const content = await response.text();
+        if (content.length > 5_000_000) throw new Error('Response exceeds source size limit');
+        return content;
+      }
+      throw new Error('Too many redirects');
+    } catch (error) {
+      if (attempt) throw error;
+      await new Promise(r => setTimeout(r, 500));
+    }
   }
-}
-
-function extractOfficialItems(html, source) {
-  const items = [];
-  const linkPattern = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-  for (const match of html.matchAll(linkPattern)) {
-    const title = decodeHtml(match[2]);
-    if (title.length < 4 || !config.announcementTerms.some((term) => title.includes(term))) continue;
-    const model = detectModel(title);
-    if (!model || !isPassengerCarAnnouncement(title, model)) continue;
-    // Several official newsroom cards keep the date in a sibling block hundreds
-    // of characters before the title link, so inspect the complete card-sized area.
-    const date = parseNearestDate(html, match.index) || parseDate(match[1]);
-    if (!isRecent(date)) continue;
-    const url = absoluteUrl(match[1], source.url);
-    if (!url || new URL(url).hostname !== new URL(source.url).hostname) continue;
-    items.push({ maker: source.maker, title, url, date: date.toISOString().slice(0, 10), model: model.name });
-  }
-  return [...new Map(items.map((item) => [item.url, item])).values()];
 }
 
 function extractTrendItems(xml) {
@@ -168,6 +134,7 @@ const status = {
     youtube: '取得なし（APIキー不要の横断検索を使用しないため）',
   },
   candidates: [],
+  holds: [],
   errors: [],
 };
 
@@ -184,10 +151,34 @@ if (fixture) {
 } else {
   for (const source of config.officialSources) {
     try {
-      const html = await fetchText(source.url);
-      const items = extractOfficialItems(html, source);
+      const html = await fetchText(source.url, source.url);
+      const discovered = discoverLinks(html, source, config).filter(item => {
+        const date = dateFromUrl(item.url);
+        return !date || isRecent(date) || now - date <= (config.lookbackDays + 1) * 86400000;
+      });
+      const queue = discovered.slice(0, 12);
+      if (!/<a\b/i.test(html)) throw new Error('No links in official newsroom response');
+      if (discovered.length > queue.length) status.errors.push(`${source.maker}: detail discovery limit reached; manual coverage review needed`);
+      const items = [];
+      const holds = [];
+      // Bounded parallelism; respect official hosts, never fetch arbitrary linked domains.
+      for (let i = 0; i < queue.length; i += 3) {
+        const checks = await Promise.all(queue.slice(i, i + 3).map(async candidate => {
+          try {
+            return { candidate, ...verifyDetail(await fetchText(candidate.url, source.url), candidate.url, source, config, now) };
+          } catch (error) {
+            status.errors.push(`${source.maker}: official detail fetch failed: ${candidate.url} ${error.message}`);
+            return { candidate, reason: 'detail-fetch-failed' };
+          }
+        }));
+        for (const check of checks) {
+          if (check.items) items.push(...check.items);
+          else if (!['outside-window', 'not-vehicle-change', 'overseas'].includes(check.reason)) holds.push({url:check.candidate.url, reason:check.reason});
+        }
+      }
+      status.holds.push(...holds.map(h => ({...h,maker:source.maker})));
       official.push(...items);
-      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: true, matches: items.length });
+      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: true, discovered: discovered.length, checked:queue.length, matches: items.length, holdCount:holds.length });
     } catch (error) {
       status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: false, matches: 0 });
       status.errors.push(`${source.maker}: ${error.message}`);
@@ -209,7 +200,8 @@ if (fixture) {
 const corpus = await repositoryCorpus();
 for (const item of official) {
   const model = config.models.find((entry) => entry.name === item.model) || { name: item.model, aliases: [item.model] };
-  if (!isPassengerCarAnnouncement(item.title, model)) continue;
+  if (fixture && !isPassengerCarAnnouncement(item.title, model)) continue;
+  if (!fixture && item.evidence !== 'official-detail') continue;
   const trendMatches = trends.filter((trend) => trend.model === item.model);
   const overlap = model.aliases.some((alias) => corpus.includes(normalize(alias)));
   const score = {
@@ -221,10 +213,12 @@ for (const item of official) {
     assetEfficiency: overlap ? 5 : 2,
   };
   const total = Object.values(score).reduce((sum, value) => sum + value, 0);
-  if (total < config.candidateThreshold) continue;
+  // Official changes must be reviewed even when an existing model is not trending.
+  // Popularity ranks the queue; it must never suppress maintenance.
   status.candidates.push({
     ...item,
     total,
+    priority: total >= config.candidateThreshold ? 'high' : 'maintenance',
     score,
     existingCoverage: overlap ? 'あり（既存ページとの差分確認が必要）' : '明確な一致なし',
     searchTrendEvidence: trendMatches,
@@ -263,6 +257,7 @@ const report = [
     '',
     `- 公式発表: [${candidate.title}](${candidate.url})`,
     `- 発表日: ${candidate.date}`,
+    `- 変更分類: ${candidate.categories?.join(' / ') || '要確認'}`,
     `- 既存重複: ${candidate.existingCoverage}`,
     `- 検索トレンド: ${candidate.searchTrendEvidence.length ? candidate.searchTrendEvidence.map((item) => item.title).join(' / ') : '確認なし'}`,
     `- SNS: ${candidate.socialEvidence}`,
@@ -270,6 +265,9 @@ const report = [
     '- 公開: 本人承認まで行わない',
     '',
   ]) : ['## 結果', '', '有力候補なし。Issue・画像・ページ制作は行わない。', '']),
+  '## 確認保留（公式詳細の証拠不足）',
+  ...status.holds.map(h => `- ${h.maker}: ${h.reason} — ${h.url}`),
+  '',
   '## 取得エラー',
   '',
   ...(status.errors.length ? status.errors.map((error) => `- ${error}`) : ['- なし']),
@@ -283,7 +281,8 @@ await Promise.all([
 console.log(JSON.stringify({ due: true, candidateCount: status.candidates.length, fingerprint, errors: status.errors.length }));
 
 const healthyOfficialSources = status.sources.filter((source) => source.type === 'official' && source.ok).length;
-if (!fixture && healthyOfficialSources < Math.ceil(config.officialSources.length / 2)) {
-  console.error(`Official source health below threshold: ${healthyOfficialSources}/${config.officialSources.length}`);
+if (!fixture && (healthyOfficialSources !== config.officialSources.length || status.errors.length)) {
+  console.error(`Source health degraded: ${healthyOfficialSources}/${config.officialSources.length}`);
   process.exitCode = 2;
 }
+
