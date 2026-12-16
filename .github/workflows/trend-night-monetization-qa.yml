@@ -1,0 +1,80 @@
+name: CarVista 1042 monetization and SEO isolated QA (no production)
+on:
+  push:
+    branches: ['codex/monetization-night-1042-qa-20261216']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-1042-monetization-qa
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf6d1e56f68b27843253a4876f9114fde9fd82bb
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build unchanged quality gate plus follow-up regression
+        run: |
+          test "$(git rev-parse HEAD)" = bf6d1e56f68b27843253a4876f9114fde9fd82bb
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-followup.log 2>&1 || { grep -A12 -B2 '^not ok' /tmp/carvista-followup.log | head -80 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-followup.log | head -60 || true; tail -10 /tmp/carvista-followup.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          const sitemap=readFileSync('dist/sitemap.xml','utf8'), locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+          if(locs.length!==1042||new Set(locs).size!==1042||!locs.includes('https://carvista.jp/rex-raize-2026-hybrid-grade-price.html')) throw Error('unexpected source route inventory '+locs.length)
+          console.log(JSON.stringify({source:1042,publicationPerformed:false,indexingPerformed:false}))
+          NODE
+          node scripts/monetization-review.mjs dist/sitemap.xml >/tmp/carvista-monetization.json
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          const r=JSON.parse(readFileSync('/tmp/carvista-monetization.json'))
+          if(r.urlCount!==1042||r.existing.length!==6||r.knownPurchase.length!==13||r.pendingValuationAll.length!==5||!r.programs.valuation.renderingEnabled||r.programs.usedCarSearch.renderingEnabled||r.outboundRequests!==0) throw Error('Monetization allowlist or inventory mismatch')
+          console.log(JSON.stringify({routeCount:r.urlCount,existing:r.existing.length,purchaseCandidates:r.knownPurchase.length,pendingValuation:r.pendingValuationAll.length,classification:r.reviewCandidateCounts,publicationPerformed:false,outboundRequests:0}))
+          NODE
+      - name: Verify changed pages at 375 390 430 px without external traffic
+        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory dist >/tmp/carvista-followup-preview.log 2>&1 &
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright'
+          const browser=await chromium.launch({headless:true})
+          const pages={
+            '/rex-raize-2026-hybrid-grade-price.html':['113,300円','93,500円','28.7km/L'],
+            '/n-box-jf1-zenki-kouki.html':['2015','2011'],
+            '/new-vs-used-ownership-cost.html':['新車','中古車'],
+            '/rex-2026-g-z-hybrid-4wd-choice.html':['ライズ'],
+            '/cars/raize.html':['レックス'],
+            '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html':['110,000円','220,000円','330,000円'],
+            '/cars/spacia.html':['MK54S','MK94S','MK53S'],
+            '/spacia-model-code-years.html':['MK54S','MK94S','2015'],
+            '/cars/n-box.html':['JF1','JF3','前期','後期']
+          }
+          try {
+            for(const width of [375,390,430]){
+              const page=await browser.newPage({viewport:{width,height:844}})
+              await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:4184/')?r.continue():r.abort())
+              for(const [path,terms] of Object.entries(pages)){
+                const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
+                await page.waitForFunction(()=>document.querySelector('main')?.innerText.length>30)
+                const state=await page.evaluate(()=>({body:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(img=>img.complete&&img.naturalWidth===0).length,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))}))
+                const inbound=['/rex-2026-g-z-hybrid-4wd-choice.html','/cars/raize.html'].includes(path)
+                if(response.status()!==200||state.overflow||state.broken||state.canonical!=='https://carvista.jp'+path||!terms.every(t=>state.body.includes(t))||(inbound&&!state.links.includes('/rex-raize-2026-hybrid-grade-price.html'))) throw Error(path+' '+width+' '+JSON.stringify({overflow:state.overflow,broken:state.broken,canonical:state.canonical,missing:terms.filter(t=>!state.body.includes(t)),inbound}))
+              }
+              await page.close()
+            }
+            console.log('9 modified/linked pages x 3 mobile widths; verified canonical, text and inbound links; no external traffic')
+          } finally {await browser.close()}
+          NODE
+      - name: Verify existing advertisements and safe synthetic click dispatch
+        run: node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
