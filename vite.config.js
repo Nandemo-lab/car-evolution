@@ -1728,7 +1728,7 @@ function seoInjectPlugin() {
         const decision = vehicleDecisionHtml(undefined, { pagePath }) || managedAffiliatePlaceholder(pagePath, { pageKind: 'guide' })
         if (decision) {
           if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"') || html.includes('data-managed-affiliate-root')) throw new Error(`Unexpected purchase placement in ${filename}`)
-          html = affiliatePageNotice(html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>'))
+          html = affiliatePageNotice(html.replace('</main>', `${decision}</main>`))
         }
         return { html, tags: withAdSenseVerification(buildEditorialGuideTags(filename)) }
       }

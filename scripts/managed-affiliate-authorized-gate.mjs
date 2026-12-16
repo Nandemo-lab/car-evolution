@@ -25,7 +25,12 @@ try{
       assert.ok(offer)
       const response=await page.goto(origin+offer.pagePath,{waitUntil:'load',timeout:30000})
       assert.equal(response?.status(),200,offer.pagePath)
-      await page.waitForFunction(()=>document.querySelectorAll('[data-managed-program]').length===1,{timeout:10000})
+      try {
+        await page.waitForFunction(()=>document.querySelectorAll('[data-managed-program]').length===1,null,{timeout:10000})
+      } catch (error) {
+        const diagnostic=await page.evaluate(()=>({markers:document.querySelectorAll('[data-managed-affiliate-root]').length,slots:document.querySelectorAll('[data-managed-program]').length,unbundledSource:[...document.scripts].some(s=>s.getAttribute('src')?.startsWith('/src/'))}))
+        throw new Error('Managed advertisement failed to mount on '+offer.pagePath+' at '+width+'px: '+JSON.stringify(diagnostic),{cause:error})
+      }
       const state=await page.evaluate(()=>{
         const notice=document.querySelector('[data-affiliate-page-disclosure]')
         const ad=document.querySelector('[data-managed-program]')
