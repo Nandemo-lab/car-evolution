@@ -7,7 +7,7 @@ export default {
   "intro": "2019年発売の5代目HYBRID Gと、2025年12月発売の6代目HEV Zを比較。国内仕様の2.5Lハイブリッド・E-Fourを基準に、顔つき、サイズ、購入時の確認条件を整理します。",
   "answer": {
     "title": "全長と全幅は同じ。車庫では回転半径も確認。",
-    "text": "旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。ただし2019年HYBRID Gの最小回転半径5.5mと2025年HEV Zの5.7mは異なります。AdventureとGR SPORTを混ぜると寸法も外観も変わります。"
+    "text": "旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。ただし2019年HYBRID Gの最小回転半径5.5mと2025年HEV Zの5.7mは異なります。2025年HEV AdventureはZより全長20mm・全幅25mm大きいため、駐車場の条件が厳しい場合はグレードを固定して確認してください。GR SPORTとPHEVの寸法は別に確認します。"
   },
   "imageNote": "左は2019年HYBRID G・AXAH54、右は2025年発売時HEV Z・AXAN64。ともにE-Four。ボディ色・ホイール・装備等級は異なり、色やホイールだけを世代の判別材料にしません。",
   "cars": [
@@ -104,7 +104,7 @@ export default {
     },
     {
       "title": "Adventureの写真でZの幅を判断しない",
-      "text": "新型Adventureは全幅1,880mmで、ここに掲載したZの1,855mmとは25mm違います。販売店へ「型式・グレード・タイヤ・用品を含めた実車仕様」を伝え、駐車場の管理条件と照合してください。"
+      "text": "2025年HEV Adventureは全長4,620mm・全幅1,880mm・全高1,680mm。ここで比較した2025年HEV Zより全長20mm、全幅25mm大きく、全高は同じです。車庫の奥行きと入口幅をそれぞれ測り、販売店へ「型式・グレード・タイヤ・用品を含めた実車仕様」を伝え、駐車場の管理条件と照合してください。"
     },
     {
       "title": "在庫の登録年と発売年を分ける",
@@ -153,6 +153,10 @@ export default {
     {
       "label": "Toyota 2025年HEV Zの個別諸元",
       "href": "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161352/"
+    },
+    {
+      "label": "Toyota 2025年RAV4 Z・Adventure主要諸元",
+      "href": "https://toyota.jp/pages/contents/request/webcatalog/rav4/rav4_main_202512A.pdf"
     },
     {
       "label": "Toyota 2025年新型HEV発売",
