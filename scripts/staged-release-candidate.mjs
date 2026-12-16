@@ -150,7 +150,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   } else if (productionRepair) {
     const baseline = selection.productionBaseline
     const expected = baseline?.urlCount ?? 461
-    if (![461, 661, 856].includes(expected) || livePaths.length !== expected ||
+    if (![461, 661, 856, 1000].includes(expected) || livePaths.length !== expected ||
         selectedRows.length || selection.targetCount !== 0)
       throw new Error(`production repair must retain exactly ${expected} published URLs`)
     const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
@@ -178,17 +178,33 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
       } else {
         const wave4 = JSON.parse(await readFile(new URL('../docs/operations/phase-q-wave4-refresh-urls.json', import.meta.url), 'utf8'))
         const fourthWave = [...wave4.baselinePaths, ...wave4.selected.map(row => row.path)]
-        if (baseline.sourceSha !== '40c45197353abae230e0759cb54047fff115a7e8' ||
-            baseline.workerVersion !== '3db7b9b9-09b3-4eab-9be2-79e3364fa031' ||
-            baseline.fixedSelectionSha !== 'a1d5ce8b03e3fda1d01ab2b642785d43cb628451' ||
-            wave4.sourceCandidateSha !== baseline.sourceSha ||
+        if (wave4.sourceCandidateSha !== '40c45197353abae230e0759cb54047fff115a7e8' ||
             wave4.baselineUrlCount !== 661 || wave4.targetCount !== 195 ||
             wave4.baselinePaths.length !== 661 ||
             pathDigest(wave4.baselinePaths) !== pathDigest(thirdWave) ||
-            fourthWave.length !== 856 || new Set(fourthWave).size !== 856 ||
-            pathDigest(fourthWave) !== baseline.publishedPathsSha256 ||
-            pathDigest(livePaths) !== baseline.publishedPathsSha256)
-          throw new Error('live 856 URL sitemap differs from the confirmed fourth-wave baseline')
+            fourthWave.length !== 856 || new Set(fourthWave).size !== 856)
+          throw new Error('confirmed fourth-wave lineage changed')
+        if (expected === 856) {
+          if (baseline.sourceSha !== wave4.sourceCandidateSha ||
+              baseline.workerVersion !== '3db7b9b9-09b3-4eab-9be2-79e3364fa031' ||
+              baseline.fixedSelectionSha !== 'a1d5ce8b03e3fda1d01ab2b642785d43cb628451' ||
+              pathDigest(fourthWave) !== baseline.publishedPathsSha256 ||
+              pathDigest(livePaths) !== baseline.publishedPathsSha256)
+            throw new Error('live 856 URL sitemap differs from the confirmed fourth-wave baseline')
+        } else {
+          const wave5 = JSON.parse(await readFile(new URL('../docs/operations/phase-r-wave5-1000-urls.json', import.meta.url), 'utf8'))
+          const fifthWave = [...wave5.baselinePaths, ...wave5.selected.map(row => row.path)]
+          if (wave5.sourceCandidateSha !== 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4' ||
+              wave5.baselineUrlCount !== 856 || wave5.targetCount !== 144 ||
+              wave5.baselinePaths.length !== 856 || pathDigest(wave5.baselinePaths) !== pathDigest(fourthWave) ||
+              fifthWave.length !== 1000 || new Set(fifthWave).size !== 1000 ||
+              baseline.sourceSha !== wave5.sourceCandidateSha ||
+              baseline.workerVersion !== 'f9d99055-806e-4957-a545-c63c1c146358' ||
+              baseline.fixedSelectionSha !== '2a4205ff85c75faaf079b2e64dd885635b2bc87d' ||
+              pathDigest(fifthWave) !== baseline.publishedPathsSha256 ||
+              pathDigest(livePaths) !== baseline.publishedPathsSha256)
+            throw new Error('live 1000 URL sitemap differs from the confirmed fifth-wave baseline')
+        }
       }
     }
   } else if (thousandRefresh) {
