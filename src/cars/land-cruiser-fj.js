@@ -26,7 +26,7 @@ export default {
     {title:'オプション注意',text:'丸目ヘッドランプとアドベンチャーバンパーは2027年1月上旬以降の発売予定。標準VXと混同しません。',meta:'別外装'},
   ],
   guides:[
-    {href:'/land-cruiser-300-vs-250.html',label:'300・250比較を見る',description:'既存ランドクルーザー2車の位置づけを確認。',image:'/images/cars/land-cruiser/250-2024-gdj250w-vx.png'},
+    {href:'/land-cruiser-300-vs-250.html',label:'300・250比較を見る',description:'既存ランドクルーザー2車の位置づけを確認。',image:'/images/cars/land-cruiser/250-2024-trj250w-vx.png'},
     {href:'/cars/pajero.html',label:'PAJEROを見る',description:'本格4WDの歴代系譜を確認。',image:'/images/top-cards/pajero.webp'},
     {href:'/cars/forester.html',label:'FORESTERを見る',description:'SUBARU SUVの世代を確認。',image:'/images/top-cards/forester.webp'},
   ],

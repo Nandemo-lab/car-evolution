@@ -171,9 +171,11 @@ export const phase19Round2SpecsA = {
     releaseSource: 'https://www.suzuki.co.jp/release/a/2026/0130/',
   }))],
   'freed:2': [
-    // November 2026 release and current Honda grade table; rows with merged
-    // weight/economy cells deliberately leave those measurements absent.
+    // November 2026 release and current Honda grade table. Only the first
+    // e:HEV AIR FF/4WD columns have a separately verified weight/WLTC mapping.
+    // Other merged grade cells remain unassigned.
     ...[
+      ['e:HEV AIR', 'FF', '6AA-GT5', 1695, 1755, 6, 'LEB 1.496L ガソリン＋H5モーター・電気式無段変速機'],
       ['e:HEV AIR', '4WD', '6AA-GT7', 1695, 1780, 6, 'LEB 1.496L ガソリン＋H5モーター・電気式無段変速機'],
       ['AIR', '4WD', '5BA-GT3', 1695, 1780, 6, 'L15D 1.496L ガソリン・CVT'],
       ['e:HEV CROSSTAR', 'FF', '6AA-GT6', 1720, 1755, 5, 'LEB 1.496L ガソリン＋H5モーター・電気式無段変速機'],
@@ -189,6 +191,12 @@ export const phase19Round2SpecsA = {
       grade: `2026年11月 ${trim}・${drive}・${seats}人乗り`,
       code, length: 4310, width, height, wheelbase: 2740,
       turningRadius: 5.2, seats, drive, powertrain,
+      ...(trim === 'e:HEV AIR' ? {
+        weight: drive === 'FF' ? 1460 : 1550,
+        fuelEconomy: { cycle: 'WLTC', kmPerL: drive === 'FF' ? 25.6 : 21.3 },
+        sourceCatalog: `https://toyota.jp/ucar/catalog/brand-HONDA/car-FREED/202611/${drive === 'FF' ? '10165789' : '10165790'}/`,
+        sourceCondition: `Honda2026年11月改良のe:HEV AIR・${drive}・6人乗り。現行主要諸元PDFの先頭AIR ${drive}列の標準車重量とWLTC値。トヨタ認定中古車の同月個別票で型式・寸法・重量・WLTCを二次照合。AIR EXや5人／7人乗り、メーカーオプション装着車には流用しない。`,
+      } : {}),
       source: 'https://www.honda.co.jp/FREED/common/pdf/freed_spec_list.pdf#page=1',
       sourceColumn: `${trim} / ${drive} / ${code} / ${seats}`,
       releaseSource: 'https://global.honda/jp/news/2026/4261119-freed.html',

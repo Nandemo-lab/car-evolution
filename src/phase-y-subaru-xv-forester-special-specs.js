@@ -1,0 +1,35 @@
+// XVの実在する特別仕様とForesterの撥水荷室仕様。通常車の装備を転用しない。
+export const phaseYSubaruXvForesterSpecialSpecs = {
+  'crosstrek:1': [{
+    id: 'subaru-phase-y-202112-xv-advance-style',
+    grade: '2021年12月 SUBARU XV Advance Style Edition・2.0L e-BOXER・AWD・CVT・5人乗り',
+    code: '5AA-GTE', length: 4485, width: 1800, height: 1575,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1550,
+    drive: 'AWD', powertrain: 'FB20 1.995L ガソリン＋モーター・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 19.2 }, tireSize: '225/55R18',
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10141514',
+    releaseSource: 'https://www.subaru.co.jp/news/2021_12_16_172030/',
+    sourceCondition: 'SUBARU公式U-Car 2021年12月Style Edition個別表。通常Advanceの1550mmと異なる全高1575mmはルーフ条件を現車確認。10周年特別仕様の装備を通常車に拡張しない。',
+  }, {
+    id: 'subaru-phase-y-202112-xv-smart-edition',
+    grade: '2021年12月 SUBARU XV 2.0e-L EyeSight Smart Edition・2.0L e-BOXER・AWD・CVT・5人乗り',
+    code: '5AA-GTE', length: 4485, width: 1800, height: 1550,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1530,
+    drive: 'AWD', powertrain: 'FB20 1.995L ガソリン＋モーター・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 19.2 }, tireSize: '225/60R17',
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10141511',
+    releaseSource: 'https://www.subaru.co.jp/press/news/2021_06_17_9937/',
+    sourceCondition: 'SUBARU公式U-Car 2021年12月Smart Edition個別表。発売時発表の専用17インチ塗装・LED灯・クリアビューパックは通常2.0e-L標準装備と混同しない。',
+  }],
+  'forester:4': [{
+    id: 'subaru-phase-y-202310-forester-x-edition',
+    grade: '2023年10月 フォレスター X-EDITION・2.0L e-BOXER・AWD・CVT・5人乗り',
+    code: '5AA-SKE', length: 4640, width: 1815, height: 1730,
+    wheelbase: 2670, turningRadius: 5.4, seats: 5, weight: 1630,
+    drive: 'AWD', powertrain: 'FB20 1.995L ガソリン＋モーター・CVT',
+    fuelEconomy: { cycle: 'JC08', kmPerL: 18.6 }, tireSize: '225/55R18',
+    source: 'https://ucar.subaru.jp/php/catalog/grade.php?cat_id=10150965',
+    releaseSource: 'https://www.subaru.co.jp/news/2023_10_25_153648/',
+    sourceCondition: 'SUBARU公式U-Car 2023年10月X-EDITION個別表。Touringベースで撥水シート・カーゴフロアを採用。X-BREAKの17インチ・1640kgと区別する。',
+  }],
+}

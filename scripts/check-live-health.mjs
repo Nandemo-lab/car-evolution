@@ -84,8 +84,12 @@ export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvist
   const sitemapPaths = await check('/sitemap.xml')
   if (sitemapPaths) {
     const extra = incidentPaths.filter(path => path === '/sitemap.xml' || sitemapPaths.has(path))
-    for (const path of [...new Set([...dailySample(sitemapPaths, date), ...extra])]) {
-      if (!checkedPaths.includes(path)) await check(path)
+    // A weekly full pass catches isolated 404s that the four-page daily sample can miss.
+    // Bound concurrent requests so a large sitemap cannot create a traffic spike.
+    const candidates = date.getUTCDay() === 0 ? [...sitemapPaths] : dailySample(sitemapPaths, date)
+    const paths = [...new Set([...candidates, ...extra])].filter(path => !checkedPaths.includes(path))
+    for (let index = 0; index < paths.length; index += 8) {
+      await Promise.all(paths.slice(index, index + 8).map(check))
     }
     for (const path of incidentPaths.filter(path => path !== '/sitemap.xml' && !sitemapPaths.has(path))) {
       errors.push(`${path}: previously failed URL absent from current sitemap`)
@@ -96,10 +100,12 @@ export async function checkLiveHealth(fetcher = fetch, origin = 'https://carvist
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let result
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // A full pass is expensive; the daily follow-up already rechecks failed URLs.
+  const attempts = new Date().getUTCDay() === 0 ? 1 : 3
+  for (let attempt = 0; attempt < attempts; attempt++) {
     result = await checkLiveHealth()
     if (!result.errors.length) break
-    if (attempt < 2) await new Promise(done => setTimeout(done, 3000))
+    if (attempt + 1 < attempts) await new Promise(done => setTimeout(done, 3000))
   }
   console.log(JSON.stringify(result))
   if (process.env.HEALTH_REPORT_PATH) await writeFile(process.env.HEALTH_REPORT_PATH, JSON.stringify(result))

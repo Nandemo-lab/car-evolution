@@ -12,6 +12,7 @@ export default {
     { generations: '初代・2代目・3代目', label: 'Mazda CX-5累計500万台・沿革', url: 'https://newsroom.mazda.com/ja/publicity/release/2026/202601/260129a.html' },
     { generations: '初代KE系・2012年発売', label: 'Mazda CX-5発売資料・主要諸元', url: 'https://newsroom.mazda.com/ja/publicity/release/2012/201202/120216a.html' },
     { generations: '初代KE系・登録型式', label: 'Mazda KE型式の公式届出資料', url: 'https://www2.mazda.co.jp/service/recall/ima/20151203113/' },
+    { generations: '初代KE系・2代目KF系の車台番号', label: 'Mazda CX-5公式取扱説明書・対象車台番号', url: 'https://www.mazda.co.jp/owner_support/manual/cx-5/' },
     { generations: '2代目KF系', label: 'Mazda 2021年商品改良資料', url: 'https://newsroom.mazda.com/ja/publicity/release/2021/202111/211108a.html' },
     { generations: '3代目KM系', label: 'Mazda 新型CX-5国内発売資料', url: 'https://newsroom.mazda.com/ja/publicity/release/2026/202605/260521a.html' },
   ] },
@@ -23,6 +24,19 @@ export default {
     { title: '写真で迷う条件', description: 'KF後期のSports Appearanceは黒い外装部品が特徴ですが、それ自体は世代判定ではなくグレード条件です。グリル、灯火、車体寸法候補を見た後に型式を確認します。', meta: '世代差とグレード差を分離' },
     { title: '中古車の確認順', description: '型式、初度登録、燃料、駆動方式、グレード、商品改良時期を車両情報と整備記録で照合。ディーゼルとガソリンの維持条件も同じ表に混ぜません。', meta: '型式 → 燃料 → 駆動 → 改良時期' },
   ] },
+  quickGuide: {
+    title: 'CX-5のKEとKFは型式で分け、改良年と混同しない',
+    intro: '「CX-5 KE・KFの違い」を調べるときは、年式や顔つきだけで決めず、車検証の型式と車台番号を確認します。マツダの取扱説明書一覧は対象車台番号をKE系・KF系で分けています。',
+    items: [
+      { title: 'KE系：初代', text: '2012年発売の初代。公式取扱説明書にはKEEFW・KE2FW・KE2AWなどの対象車台番号が載っています。2015年の商品改良車もKE系なので、2015年式というだけでKFとは判断しません。' },
+      { title: 'KF系：2代目', text: '2017年2月発売の2代目。公式取扱説明書にはKFEP・KF5P・KF2Pの対象車台番号が載っています。2017年式は登録月だけで世代を推定せず、車検証と現車の番号を照合します。' },
+      { title: '写真で比べる前に', text: 'KEの2015年改良、KFの2021年改良はそれぞれ同じ世代内の変更です。外観や装備を比べるときは、KE／KFの世代を特定した後に発売時期・グレードをそろえます。' },
+    ],
+    links: [
+      { href: '/cx5-ke-2012-vs-2015-front-face.html', label: 'KE系の2012年型と2015年改良を確認' },
+      { href: '/cx5-kf-2017-vs-2021-face.html', label: 'KF系の2017年型と2021年改良を確認' },
+    ],
+  },
   guides: [{ href: '/cx5-km-2026-g-2wd-4wd-cost-parking.html', label: '新型GのFFと4WD', title: '2026年CX-5 Gの駐車・燃料費', description: '同じGで駆動だけを変え、全幅・重量・WLTCの条件を比較。掲載カード画像はLの制作画像でGの外装証拠ではありません。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }, { href: '/rav4-60-cx5-km-2026-new-suv.html', label: '新型RAV4 60系とCX-5 KM', description: '2025〜26年の新型SUVで後席・動力と車庫を比べる。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }, { href: '/cx5-kf-gas-vs-diesel-2020.html', label: 'KF系ガソリンとディーゼル', description: '2020年Smart Edition・FF・6ATを固定し、WLTCと燃料を比較。', image: '/images/cars/cx-5/kf5p-sports-appearance.webp' }, { href: '/cx-5-kf-vs-km.html', label: 'CX-5 KF系・KM系の違い', title: 'CX-5 KF系とKM系の違い', description: '2.5L・4WDでそろえ、サイズと装備を比較。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }],
   seo: { title: 'CX-5 歴代・型式｜KE・KF・KM系の違い | CarVista', description: 'マツダCX-5の初代KE、2代目KF、3代目KMを整理。改良境界、外観、動力・グレード差、中古車確認順を公式資料で解説します。' }, defaultIndex: 1, generations,
 }

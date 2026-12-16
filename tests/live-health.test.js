@@ -53,6 +53,18 @@ test('daily sample rotates through sitemap pages and detects a broken article', 
   assert.deepEqual(result.errors, [`${sampled[0]}: canonical missing`])
 })
 
+test('Sunday pass inspects every sitemap URL and detects a failure outside daily samples', async () => {
+  const paths = Array.from({ length: 33 }, (_, index) => `/cars/model-${index}.html`)
+  const xml = `<urlset>${['/', '/cars/voxy.html', ...paths].map(path => `<url><loc>https://carvista.jp${path}</loc></url>`).join('')}</urlset>`
+  const sunday = new Date('2026-12-20T00:23:00Z')
+  const missed = paths.find(path => !dailySample(paths, sunday).includes(path))
+  const result = await checkLiveHealth(fake(200, {
+    '/sitemap.xml': { body: xml }, [missed]: { status: 404 },
+  }), 'https://carvista.jp', sunday)
+  assert.equal(result.checkedPaths.length, paths.length + 3)
+  assert.deepEqual(result.errors, [`${missed}: HTTP 404`])
+})
+
 test('duplicate and foreign sitemap entries fail before sampling', async () => {
   const duplicate = '<urlset><loc>https://carvista.jp/</loc><loc>https://carvista.jp/</loc></urlset>'
   const result = await checkLiveHealth(fake(200, { '/sitemap.xml': { body: duplicate } }))

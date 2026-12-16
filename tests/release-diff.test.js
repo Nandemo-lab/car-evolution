@@ -33,3 +33,45 @@ test('release evidence binds one exact candidate to the confirmed live baseline'
   assert.match(approvalMarkdown(evidence), /Production deployment: not performed/)
   assert.throws(() => approvalEvidence(report, { ...baseline, lastOwnerConfirmedProduction: { ...baseline.lastOwnerConfirmedProduction, urlCount: 3 } }, 'b'.repeat(40)), /differs from confirmed baseline/)
 })
+
+test('661 confirmed baseline refuses release evidence after a 461 URL rollback', () => {
+  const live = Array.from({ length: 661 }, (_, i) => i ? `/published-${i}.html` : '/')
+  const baseline = {
+    site: 'https://carvista.jp',
+    lastOwnerConfirmedProduction: { sourceSha: '93b7bf20dbf4048979774110070f5df0f81db896',
+      workerVersion: '4da469c5-d5b0-4d78-9922-c87dad789d62', urlCount: 661 },
+    protectedInvariants: [], forbiddenWithoutOwnerApproval: [],
+  }
+  const candidate = sitemap(...live, '/future.html')
+  assert.equal(approvalEvidence(compareSitemaps(sitemap(...live), candidate), baseline, 'b'.repeat(40)).candidate.newUrlCount, 1)
+  assert.throws(() => approvalEvidence(compareSitemaps(sitemap(...live.slice(0, 461)), candidate), baseline, 'b'.repeat(40)),
+    /live URL count 461 differs from confirmed baseline 661/)
+})
+
+test('856 confirmed baseline rejects a 661 URL rollback', () => {
+  const live = Array.from({ length: 856 }, (_, i) => i ? `/published-${i}.html` : '/')
+  const baseline = {
+    site: 'https://carvista.jp',
+    lastOwnerConfirmedProduction: { sourceSha: '40c45197353abae230e0759cb54047fff115a7e8',
+      workerVersion: '3db7b9b9-09b3-4eab-9be2-79e3364fa031', urlCount: 856 },
+    protectedInvariants: [], forbiddenWithoutOwnerApproval: [],
+  }
+  const candidate = sitemap(...live, '/future.html')
+  assert.equal(approvalEvidence(compareSitemaps(sitemap(...live), candidate), baseline, 'b'.repeat(40)).candidate.newUrlCount, 1)
+  assert.throws(() => approvalEvidence(compareSitemaps(sitemap(...live.slice(0, 661)), candidate), baseline, 'b'.repeat(40)),
+    /live URL count 661 differs from confirmed baseline 856/)
+})
+
+test('1000 confirmed baseline rejects a return to 856 URLs', () => {
+  const live = Array.from({ length: 1000 }, (_, i) => i ? `/published-${i}.html` : '/')
+  const baseline = {
+    site: 'https://carvista.jp',
+    lastOwnerConfirmedProduction: { sourceSha: 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4',
+      workerVersion: 'f9d99055-806e-4957-a545-c63c1c146358', urlCount: 1000 },
+    protectedInvariants: [], forbiddenWithoutOwnerApproval: [],
+  }
+  const candidate = sitemap(...live, '/future.html')
+  assert.equal(approvalEvidence(compareSitemaps(sitemap(...live), candidate), baseline, 'b'.repeat(40)).candidate.newUrlCount, 1)
+  assert.throws(() => approvalEvidence(compareSitemaps(sitemap(...live.slice(0, 856)), candidate), baseline, 'b'.repeat(40)),
+    /live URL count 856 differs from confirmed baseline 1000/)
+})

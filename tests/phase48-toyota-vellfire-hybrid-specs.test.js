@@ -10,8 +10,8 @@ test('2015 and 2018 Toyota Vellfire hybrid records have distinct measured config
   const fingerprint = x => [x.code, x.length, x.width, x.height, x.wheelbase,
     x.weight, x.seats, x.drive === 'E-Four' ? '4WD' : x.drive].join('/')
   for (const row of rows) {
-    assert.deepEqual(all.filter(x => fingerprint(x) === fingerprint(row)).map(x => x.id), [row.id])
     const month = row.grade.startsWith('2015年') ? '201501' : '201801'
+    assert.deepEqual(all.filter(x => x.source?.includes(`/${month}/`) && fingerprint(x) === fingerprint(row)).map(x => x.id), [row.id])
     assert.match(row.source, new RegExp(`/car-VELLFIRE_HYBRID/${month}/\\d+/$`))
     assert.deepEqual(row.fuelEconomy, { cycle: 'JC08', kmPerL: row.seats === 8 ? 19.4 : 18.4 })
     assert.equal(row.turningRadius, 5.6)

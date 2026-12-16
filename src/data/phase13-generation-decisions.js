@@ -44,7 +44,7 @@ export const phase13GenerationDecisions = {
   'SIENTA:gen1-vs-gen2': {
     left: ['sienta', 0, 'representative'], right: ['sienta', 1, 'representative'],
     title: '7人のFF同士でも全長135mm差',
-    decision: '2003年Xと2015年Gは両方ガソリン・2WD・7人、幅1695mmで、全長は4100mmから4235mmへ伸びます。狭い車庫の奥行きと後部ゲート、三列目を使った日の荷物を実車で試します。2003年Xの燃費をこの登録資料で確認できないため、2015年GのJC08 20.2km/Lとの差額を作らず、整備と保証を別に見積もります。',
+    decision: '2003年Xと2015年Gは両方ガソリン・2WD・7人、幅1695mmで、全長は4100mmから4235mmへ伸びます。狭い車庫の奥行きと後部ゲート、三列目を使った日の荷物を実車で試します。個別諸元の2003年Xは10・15モード19.0km/L、2015年GはJC08 20.2km/Lで測定方式が異なります。数値を直接引き算せず、整備と保証を別に見積もります。',
   },
   'SIENTA:gen2-vs-gen3': {
     left: ['sienta', 1, 'representative'], right: ['sienta', 2, 'representative'],

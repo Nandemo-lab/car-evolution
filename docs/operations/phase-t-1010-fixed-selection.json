@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "releaseType": "staged-expansion-1010",
+  "sourceCandidateSha": "60ed3d828cc8e270ec90e876da65a7dd820b97ca",
+  "baselineUrlCount": 1000,
+  "targetCount": 10,
+  "selected": [
+    {
+      "path": "/crv-rs-2026-black-edition-sensing360.html"
+    },
+    {
+      "path": "/noah-90-2026-welcab-type1-type2-seating.html"
+    },
+    {
+      "path": "/sienta-10-2026-welcab-type1-type2-child.html"
+    },
+    {
+      "path": "/super-one-2026-city-vs-boost-drive-modes.html"
+    },
+    {
+      "path": "/cx-5-kf-2021-sports-appearance-25s-vs-xd-ff.html"
+    },
+    {
+      "path": "/cx5-km-2026-dea-sd-card-service.html"
+    },
+    {
+      "path": "/cx5-km-2026-google-gemini-update.html"
+    },
+    {
+      "path": "/spacia-mk42s-2015-t-ff-vs-4wd-winter-cost.html"
+    },
+    {
+      "path": "/spacia-mk42s-2015-x-vs-t-ff-turbo-family.html"
+    },
+    {
+      "path": "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html"
+    }
+  ],
+  "publicationDependency": "Protected 1000 URL same-count refresh must succeed; recheck all live baseline URLs and fix refresh Worker before production approval",
+  "publicationPerformed": false,
+  "approvalState": "NOT_APPROVED",
+  "policy": "Exact ten source-backed reviewed pages only; exclude 5 editorial holds, 1 semantic duplicate and 23 below evidence gate"
+}

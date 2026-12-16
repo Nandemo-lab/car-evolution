@@ -14,6 +14,7 @@ export default {
   references:{checkedAt:'2026年11月7日',items:[
     {generations:'4代目',label:'日産 新型ELGRAND公式サイト（デザイン・技術）',url:'https://www2.nissan.co.jp/SP/ELGRAND/'},
     {generations:'4代目',label:'日産FAQ E53型（2026年7月〜）',url:'https://faq2.nissan.co.jp/faq/show/82671'},
+    {generations:'4代目',label:'日産 2026年新型エルグランド発売資料',url:'https://global.nissannews.com/ja-JP/releases/260716-01-j'},
     {generations:'初代',label:'日産ヘリテージ 1997年E50型',url:'https://www.nissan-global.com/JP/COMPANY/PROFILE/HERITAGE/1990/'},
     {generations:'2代目',label:'日産2000年代ヘリテージ',url:'https://www.nissan-global.com/JP/COMPANY/PROFILE/HERITAGE/2000/'},
     {generations:'3代目',label:'日産2010年代ヘリテージ E52型',url:'https://www.nissan-global.com/JP/COMPANY/PROFILE/HERITAGE/2010/'},
@@ -21,6 +22,19 @@ export default {
   tagline:'E50から新型E53まで4世代。型式とフロント意匠で見分ける。',
   heroImage:'/images/cars/elgrand/elgrand-2026-studio-v1.webp',homeCardImage:'/images/top-cards/elgrand.webp',
   generationGuide:{title:'ELGRANDの4世代',intro:'世代を選び、型式と発売時期、フロント意匠を照合します。旧世代は画像を推測で補いません。',layout:'chronology',items:generations.map(g=>({title:`${g.era} ${g.title}`,description:g.facelift.note,meta:`${g.code} · ${g.period}`}))},
+  quickGuide: {
+    title: 'エルグランドはE52とE53、席と装備を現車で比べる',
+    intro: 'E50／E51の後輪駆動系、2010年E52の前輪駆動系、2026年E53のe-POWER・e-4ORCEは別の世代です。掲載E53画像はG代表で、Xの運転支援を一律に示しません。',
+    items: [
+      { title: 'E52の年次と整備', text: 'E52は2010年から長く販売されたため、2014年・2020年改良と個体の型式、駆動方式を確認。スライドドア、足回り、タイヤ、3列目の作動と修理履歴を販売店で確認し、車両代へ整備費と保証を足します。' },
+      { title: 'E53のXとG', text: '2026年日産発売資料ではXとGでプロパイロットの標準・オプション条件が異なります。写真のG e-4ORCEをXの装備とせず、見積書と個別装備表で支援機能、IDS、タイヤを照合します。' },
+      { title: '乗り換えの実質負担', text: '7人が乗る日の荷物と3列目乗降、車庫の高さ・ドア余地を同じ条件で試します。燃料・保険・タイヤ、充電不要のe-POWERの使い方、納車整備と旧車の売却手取りを含めて比較します。' },
+    ],
+    links: [
+      { href: '/serena-c28-elgrand-e53-third-row.html', label: 'E53とセレナC28の3列目' },
+      { href: '/cars/serena.html', label: 'セレナの世代と型式' },
+    ],
+  },
   evolutionNotes:[
     {title:'E50・E51',text:'初代E50は1997年、2代目E51は2002年登場。型式と前後の改良年を車検証・記録簿で確認します。',meta:'後輪駆動系'},
     {title:'E52',text:'2010年に低床・前輪駆動系へ転換。販売期間が長く、外観改良と特別仕様の確認が重要です。',meta:'3代目'},
@@ -31,6 +45,6 @@ export default {
     {href:'/cars/vellfire.html',label:'VELLFIREを見る',description:'個性を強めた兄弟ミニバン。',image:'/images/top-cards/vellfire.webp'},
     {href:'/cars/serena.html',label:'SERENAを見る',description:'日産Mクラスミニバンの6世代。',image:'/images/top-cards/serena.webp'},
   ],
-  seo:{title:'エルグランド歴代・型式｜E50・E51・E52・新型E53の違い | CarVista',description:'日産ELGRANDの初代E50から2026年新型E53まで、発売時期、型式、外観、e-POWER・e-4ORCEを公式資料で整理。'},
+  seo:{title:'エルグランド歴代E50〜E53｜新型e-4ORCEと中古車 | CarVista',description:'エルグランドE50〜E53の型式と駆動を確認。E52の改良・整備、E53のX/G運転支援、3列目と下取り後の実質負担を日産公式資料で比較します。'},
   defaultIndex:3,generations,
 }

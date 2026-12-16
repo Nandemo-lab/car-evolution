@@ -6,13 +6,16 @@ import { phase12VitzSpecs } from '../src/phase12-vitz-specs.js'
 import { phase12ToyotaFaceliftSpecs } from '../src/phase12-toyota-facelift-specs.js'
 import { phase12ToyotaLegacySpecs } from '../src/phase12-toyota-legacy-specs.js'
 import { phase12AlphardLaunchSpecs } from '../src/phase12-alphard-launch-specs.js'
-import { availableComparisonSpecs } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
+import { fuelCostEligibility } from '../src/vehicle-running-cost.js'
+import rav4 from '../src/cars/rav4.js'
+import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
 const entries = Object.entries(phase12ToyotaSpecs).flatMap(([key, values]) => values.map(spec => ({ key, ...spec })))
 const more = Object.entries(phase12ToyotaMoreSpecs).flatMap(([key, values]) => values.map(spec => ({ key, ...spec })))
 
 test('each reviewed Toyota grade has its own model, release month and source page', () => {
-  assert.equal(entries.length, 40)
+  assert.equal(entries.length, 41)
   const urls = new Set()
   for (const spec of entries) {
     const [slug, index] = spec.key.split(':')
@@ -29,13 +32,34 @@ test('each reviewed Toyota grade has its own model, release month and source pag
 })
 
 test('new PHEV generations and five-seat utility cabins retain their distinct conditions', () => {
-  assert.equal(more.length, 12)
+  assert.equal(more.length, 13)
   const byId = Object.fromEntries(more.map(spec => [spec.id, spec]))
   const four = byId['toyota-201702-prius-10108737']
   const five = byId['toyota-201905-prius-10121287']
   assert.deepEqual([four.code, four.seats, five.code, five.seats], ['DLA-ZVW52', 4, 'DLA-ZVW52', 5])
   assert.equal(four.fuelEconomy, undefined, 'PHV hybrid-mode mileage must not masquerade as petrol-only economy')
-  assert.equal(byId['toyota-202603-rav4-10162154'].fuelEconomy, undefined)
+  const rav4Phev = byId['toyota-202603-rav4-10162154']
+  assert.equal(rav4Phev.fuelEconomy, undefined, 'PHEV WLTC must not enter generic HEV fuel arithmetic')
+  assert.deepEqual(rav4Phev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 21.5 })
+  assert.deepEqual([rav4Phev.code, rav4Phev.drive, rav4Phev.source], [
+    '6LA-AXAP64', '4WD', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202603/10162154/',
+  ])
+  const hev = { powertrain: 'A25A-FXS ハイブリッド', fuelEconomy: { cycle: 'WLTC', kmPerL: 22.5 } }
+  assert.equal(comparableFuelEconomy(rav4Phev, hev), null)
+  assert.match(fuelCostEligibility([rav4Phev, hev]), /プラグイン車/)
+  const adventure = byId['toyota-202611-rav4-adventure-10165499']
+  assert.deepEqual([adventure.code, adventure.length, adventure.width, adventure.height,
+    adventure.wheelbase, adventure.turningRadius, adventure.seats, adventure.weight,
+    adventure.drive, adventure.fuelEconomy], [
+    '6AA-AXAN64', 4620, 1880, 1680, 2690, 5.7, 5, 1710,
+    '4WD', { cycle: 'WLTC', kmPerL: 22.9 },
+  ])
+  assert.match(adventure.powertrain, /A25A-FXS.*ハイブリッド.*無鉛レギュラー/)
+  assert.equal(adventure.source, 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202611/10165499/')
+  assert.equal(adventure.launchSource, 'https://global.toyota/jp/newsroom/toyota/44936457.html')
+  assert.match(adventure.sourceCondition, /2025年12月.*2026年11月.*マルチテレインセレクト/)
+  assert.deepEqual(validateExactSpec(adventure, rav4.generations[1], 'rav4:1'), [])
+  assert.equal(availableComparisonSpecs('rav4', 1).filter(row => row.source === adventure.source).length, 1)
   assert.deepEqual([byId['toyota-202605-noah-10163230'].seats, byId['toyota-202605-voxy-10163231'].seats], [5, 5])
   for (const spec of more) assert.ok(availableComparisonSpecs(...[spec.key.split(':')[0], +spec.key.split(':')[1]]).some(row => row.id === spec.id))
 })
@@ -89,5 +113,6 @@ test('early minivans and later hybrid seating use their correct body and drive',
   assert.deepEqual([byId['toyota-200111-noah-1010490'].code, byId['toyota-200111-noah-1010490'].height, byId['toyota-200111-noah-1010490'].drive], ['TA-AZR65G', 1875, '4WD'])
   assert.deepEqual([byId['toyota-200706-noah-10041837'].seats, byId['toyota-200706-noah-10041837'].code], [5, 'DBA-ZRR75G'])
   assert.deepEqual([byId['toyota-201809-sienta-10117744'].seats, byId['toyota-201809-sienta-10117744'].fuelEconomy], [5, { cycle: 'JC08', kmPerL: 28.8 }])
+  assert.deepEqual([byId['toyota-201809-sienta-10117737'].code, byId['toyota-201809-sienta-10117737'].seats, byId['toyota-201809-sienta-10117737'].drive], ['DBA-NSP170G', 7, 'FF'])
   assert.deepEqual([byId['toyota-201501-vellfire-10095388'].drive, byId['toyota-201501-vellfire-10095388'].height], ['4WD', 1950])
 })

@@ -69,6 +69,19 @@ export default {
       { title: '80系', description: 'L字発光の薄型ランプと低くワイドなスタンス、ファストバック調の後姿が特徴です。', meta: '2020年〜現在 · MXUA80' },
     ],
   },
+  quickGuide: {
+    title: 'ハリアーは世代を決めてから動力と車庫を照合',
+    intro: '10・30・60・80系の世代と、60系の2017年改良、80系の2022年PHEV追加は別の境界です。80系の制作画像は外観不一致で保留中のため、写真だけで候補の装備を確定しません。',
+    items: [
+      { title: '30系から60系', text: '2003年発売30系と2013年発売60系は別世代。30系240G・2WDと60系PREMIUM Advanced Package・2WDの公式寸法を比べる際も、販売車の型式と動力を揃えます。' },
+      { title: '60系の2017年改良', text: '同じ60系内で前後のランプ・バンパーとターボ設定が変化。年式と外装だけでパワートレインを決めず、車検証・装備表、整備記録と修理見積を確認します。' },
+      { title: '80系と購入総額', text: 'HEVとPHEVを分け、充電環境、後席と荷室、車庫のミラー・ドア開閉を現車で試します。タイヤ、保証、車検残と下取り手取りを車両価格から分けて比較します。' },
+    ],
+    links: [
+      { href: '/harrier-30-vs-60.html', label: '30系と60系の世代差' },
+      { href: '/harrier-80-hev-vs-phev-2022.html', label: '80系HEVとPHEVを比較' },
+    ],
+  },
   guides: [
     { href: '/harrier-80-hev-vs-phev-2022.html', label: '80系HEVと2022年PHEV', description: '改良発売時期、給電と専用外装を分ける。', image: null },
     { href: '/harrier80-rav4-50-use-compare.html', label: 'ハリアー80系とRAV4 50系', title: 'ハリアーとRAV4の外観・荷室比較', description: '同年代のSUVを外観だけでなく荷物と後席で比べる。', image: null },
@@ -92,8 +105,8 @@ export default {
     },
   ],
   seo: {
-    title: 'HARRIER 歴代モデル・10系/30系/60系/80系の違い — CarVista',
-    description: 'トヨタ ハリアー歴代4世代を公式資料と型式で比較。初代10系から30系、60系、現行80系まで、販売期間、代表型式、見分け方とデザインの進化が一目でわかります。',
+    title: 'ハリアー歴代10・30・60・80系の違い｜型式と改良年 | CarVista',
+    description: 'ハリアー4世代の型式、60系2017年改良と80系2022年PHEVを分けます。画像保留の範囲を示し、車庫、整備、保証と支払総額の確認へ進めます。',
   },
   defaultIndex: 3,
   generations,

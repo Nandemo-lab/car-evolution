@@ -343,7 +343,9 @@ if (form) {
     }
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
     const fuelCostReason = fuelCostEligibility(compared.map(item => item.spec))
-    const economyDifference = economy
+    const economyDifference = compared.some(item => item.spec?.phevWltcFuelEconomy)
+      ? 'PHEVの公表値は電気代を含む費用条件が異なるため、HEVなどとの燃費差を計算しません'
+      : economy
       ? economy.difference === 0 ? `${economy.cycle}モードでは同じ数値`
         : `${economy.cycle}モードでは${economy.difference > 0 ? '左' : '右'}が${Math.abs(economy.difference).toFixed(1)} km/L高い`
       : '両車とも同じ測定モードで確認できた数値がそろっていません'
@@ -380,7 +382,8 @@ if (form) {
       <tr><th scope="row">車両重量の差</th><td colspan="2">${numericDifference('weight', 'kg')}</td></tr>
       ${row('駆動方式', compared.map(item => safe(item.spec?.drive || '未確認')))}
       ${row('パワートレーン', compared.map(item => safe(item.spec?.powertrain || '未確認')))}
-      ${row('カタログ燃費', compared.map(item => item.spec?.fuelEconomy ? `${item.spec.fuelEconomy.kmPerL.toFixed(1)} km/L（${safe(item.spec.fuelEconomy.cycle)}モード）` : '未確認'))}
+      ${row('カタログ燃費', compared.map(item => item.spec?.fuelEconomy ? `${item.spec.fuelEconomy.kmPerL.toFixed(1)} km/L（${safe(item.spec.fuelEconomy.cycle)}モード）` : item.spec?.phevWltcFuelEconomy?.cycle === 'WLTC' ? 'PHEVの公式WLTC値は下段（費用計算対象外）' : '未確認'))}
+      ${compared.some(item => item.spec?.phevWltcFuelEconomy?.cycle === 'WLTC') ? row('PHEV個別票のWLTC公表値', compared.map(item => item.spec?.phevWltcFuelEconomy?.cycle === 'WLTC' && Number.isFinite(item.spec.phevWltcFuelEconomy.kmPerL) ? `${item.spec.phevWltcFuelEconomy.kmPerL.toFixed(1)} km/L（HEVとの差・電気代を含む費用を自動計算しません）` : '対象外')) : ''}
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}

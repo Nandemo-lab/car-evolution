@@ -103,6 +103,19 @@ export default {
       },
     ],
   },
+  quickGuide: {
+    title: 'エスクァイアは前後期・定員・動力を別々に確認',
+    intro: '2014〜2021年の1世代でも2017年7月の改良前後で顔と装備が異なります。2014年のガソリンXiなら7人と8人、ハイブリッドXiなら7人という発売時の条件を中古個体に照合します。',
+    items: [
+      { title: '7人と8人', text: 'ガソリンXiの8人乗りは2列目中央席を使い、7人乗りはキャプテンシートと最大810mmスライドの発売時仕様です。家族のチャイルドシートと3列目乗降を実車で試し、車検証の定員と一致させます。' },
+      { title: '2017年改良', text: 'ランプ・グリルの変更と新設定Gi Premium Packageを全車共通の装備とみなしません。前後写真、装備表、修理・交換部品の記録を同じ個体で確認します。' },
+      { title: '売却を含む支払総額', text: '同時期のノア・ヴォクシーと比べる際は、定員・動力・駆動を揃え、車検残・保証・納車整備・下取り手取りを別欄にします。JC08発売時燃費と後年のWLTC値をそのまま費用差に換算しません。' },
+    ],
+    links: [
+      { href: '/esquire-2014-xi-seven-eight-seats.html', label: 'Xiの7人・8人を比較' },
+      { href: '/esquire-2014-vs-2017-face-premium.html', label: '2017年改良の前後を確認' },
+    ],
+  },
   evolutionNotes: [
     {
       title: '2017年7月：薄型LEDランプとグリル意匠を変更',
@@ -127,7 +140,7 @@ export default {
   // CarVista vehicle page and the Japanese search intent for this model.
   seo: {
     title: 'エスクァイアは1世代｜80系の2017年改良と見分け方 | CarVista',
-    description: '歴代は2014〜2021年の1世代。2017年7月のランプ・グリル変更、Xi/Giとハイブリッドの見分け、中古車の型式・装備確認をトヨタ公式資料で整理。',
+    description: 'エスクァイアは2014〜2021年の1世代。2017年改良とXiのガソリン7・8人／HEV7人を分け、後席・保証・支払総額を中古個体で確認します。',
   },
   defaultIndex: 0,
   generations,

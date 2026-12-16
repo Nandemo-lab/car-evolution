@@ -1,0 +1,8 @@
+.mechanical-parking-worksheet{border:1px solid #45484d;padding:clamp(1rem,3vw,1.5rem);border-radius:4px}
+.mechanical-parking-worksheet form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1rem 0}
+.mechanical-parking-worksheet label{display:grid;gap:.35rem;font-weight:600}
+.mechanical-parking-worksheet input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem .65rem;border-radius:4px}
+.mechanical-parking-worksheet button{min-height:44px;padding:.45rem .8rem;border:0;border-radius:4px;background:#d8b56a;color:#171b20;font-weight:700;cursor:pointer}
+.mechanical-parking-worksheet button:focus-visible,.mechanical-parking-worksheet input:focus-visible{outline:3px solid #f6d78e;outline-offset:2px}
+.mechanical-parking-worksheet [role="status"] p{font-weight:600;margin:.65rem 0}
+.mechanical-parking-worksheet a{text-decoration:underline;text-underline-offset:.2em}

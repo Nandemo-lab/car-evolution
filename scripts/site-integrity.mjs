@@ -44,6 +44,37 @@ export function toolSpecLinkFailure(href, publishedKeys) {
   return values.length === 1 && publishedKeys.has(values[0]) ? null : { type: 'tool-spec-unpublished', href }
 }
 
+// Comparison links may use either the current compact `left=slug:index`
+// parameters or the legacy split car/generation parameters.  When a grade is
+// supplied it must resolve to the same published car and generation; otherwise
+// the comparison UI silently falls back and the guide no longer compares the
+// manufacturer grade stated in its text.
+export function comparisonSpecLinkFailure(href, publishedKeys) {
+  let url
+  try { url = new URL(href.replaceAll('&amp;', '&'), 'https://carvista.jp/') }
+  catch { return null }
+  if (url.origin !== 'https://carvista.jp' || url.pathname !== '/choose-two-vehicles.html') return null
+
+  for (const side of ['left', 'right']) {
+    const gradeValues = url.searchParams.getAll(`${side}Grade`)
+    if (!gradeValues.length) continue
+    if (gradeValues.length !== 1) return { type: 'comparison-spec-unpublished', href, side }
+
+    const compactValues = url.searchParams.getAll(side)
+    const carValues = url.searchParams.getAll(`${side}Car`)
+    const generationValues = url.searchParams.getAll(`${side}Generation`)
+    let key
+    if (compactValues.length === 1 && /^[-a-z0-9]+:\d+$/.test(compactValues[0])) {
+      key = `${compactValues[0]}:${gradeValues[0]}`
+    } else if (carValues.length === 1 && generationValues.length === 1 &&
+      /^[-a-z0-9]+$/.test(carValues[0]) && /^\d+$/.test(generationValues[0])) {
+      key = `${carValues[0]}:${generationValues[0]}:${gradeValues[0]}`
+    }
+    if (!key || !publishedKeys.has(key)) return { type: 'comparison-spec-unpublished', href, side }
+  }
+  return null
+}
+
 export function staticFragmentFailure(targetHtml, href) {
   const encoded = href.includes('#') ? href.slice(href.indexOf('#') + 1) : ''
   if (!encoded) return null

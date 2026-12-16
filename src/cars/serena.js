@@ -189,6 +189,12 @@ export default {
   referenceLengthMm: 4765,
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/serena/hero-gen6-3q.webp',
+  references: { checkedAt: '2026年12月7日', items: [
+    { generations: '5代目C27', label: '日産 2016年新型セレナのプロパイロット', url: 'https://global.nissannews.com/ja-JP/releases/160713-02-j' },
+    { generations: '5代目C27', label: '日産 2018年セレナ e-POWER発売', url: 'https://global.nissannews.com/ja-JP/releases/180228-01-j' },
+    { generations: '5代目C27', label: '日産 2019年セレナ改良', url: 'https://global.nissannews.com/ja-JP/releases/190801-02-j' },
+    { generations: '6代目C28', label: '日産 2022年新型セレナ発表', url: 'https://global.nissannews.com/ja-JP/releases/221128-01-j' },
+  ] },
   generationGuide: {
     title: 'C23〜C28型を見分ける代表ポイント',
     intro: 'C27は2018年追加のe-POWERと2019年改良、C28は8人乗りとLUXIONをそれぞれ別の条件として確認する。SERENAの歴代を調べるときは、ボディの箱らしさとヘッドライトの位置を見てから、型式・販売期間で確定します。C27の制作画像には2018年追加のe-POWERを示す側面意匠があり、2016年発売時の装備を示しません。制作画像は年式・グレード・エンブレムの発光装備を証明しません。TimelineとCompareでは、各世代の顔つきの変化を同じ視点で確認できます。',
@@ -199,6 +205,19 @@ export default {
       { title: 'C26型', description: 'ヘッドライトからグリルへ横方向の流れを作った、より柔らかな表情。', meta: '2010年〜2016年 · C26' },
       { title: 'C27型', description: 'Vモーションのグリルと、前へ伸びるヘッドライトで見分ける。', meta: '2016年〜2022年 · C27' },
       { title: 'C28型', description: '薄型灯火と水平のラインが手掛かり。グリルはグレード別の資料で確認する6代目です。', meta: '2022年〜現在 · C28' },
+    ],
+  },
+  quickGuide: {
+    title: 'セレナ中古車はC27とC28、動力と席数から選ぶ',
+    intro: 'C27の2018年e-POWER追加、2019年改良と、2022年C28への世代交代を別々に確認します。型式・年式・動力を販売車両の資料に揃えて選びます。',
+    items: [
+      { title: 'C27の年次と運転支援', text: '日産の2016年資料にプロパイロット、2018年にe-POWER、2019年に顔の改良が登場。C27という型式だけで全装備を断定せず、車両の年式・グレードと装備表、作動状態を確認します。' },
+      { title: 'C28のガソリンとe-POWER', text: '2022年発表時、ガソリンとe-POWERは発売時期が異なります。標準X、ハイウェイスターV、LUXIONを同条件として扱わず、定員、駆動、運転支援と保証を候補ごとに照合します。' },
+      { title: '家族で現車を試す', text: '3列目を使う人数、2列目の通路、スライドドアと荷室を現車で確認。燃料代は同じ走行距離と燃費測定方式で見積もり、タイヤ、車検、納車整備、下取り手取りを支払総額に含めます。' },
+    ],
+    links: [
+      { href: '/serena-c27-vs-c28.html', label: 'C27とC28の世代差を確認' },
+      { href: '/serena-c28-gas-vs-epower-choice.html', label: 'C28のガソリンとe-POWER' },
     ],
   },
   // Drives <title>/description/canonical/OGP/Twitter -- see the
@@ -217,8 +236,8 @@ export default {
     { href: '/compare-noah-serena-stepwgn.html', label: 'NOAH・SERENA・STEP WGNを見比べる', description: 'Mクラスミニバン3台の個性を同じ視点で比較する。' },
   ],
   seo: {
-    title: 'SERENA 歴代モデル・C23〜C28型の違い — CarVista',
-    description: '日産 セレナ全6世代を統一画像で比較。C23〜C28型の型式、販売期間、見分け方とデザイン進化が一目でわかる。',
+    title: 'セレナ歴代C23〜C28型｜C27・C28の年式と選び方 | CarVista',
+    description: 'セレナ6世代の型式を確認。C27のe-POWER追加・2019年改良、C28の動力と席数を分け、公式資料と現車で保証・3列目・購入総額を照合します。',
   },
   defaultIndex: 5,
   generations,

@@ -1,11 +1,13 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "8573baf161e99f1cd02734d5acd06cdafa38d997",
-    "workerVersion": "0369868e-637d-4241-a02b-156312e4f098",
-    "urlCount": 111,
-    "confirmedAt": "2026-12-02",
-    "evidence": "OWNER-confirmed production release report; the release workflow re-fetches the live sitemap before every candidate comparison"
+    "sourceSha": "60ed3d828cc8e270ec90e876da65a7dd820b97ca",
+    "workerVersion": "c6f8e03b-87bc-4813-8032-2c9c023379bc",
+    "urlCount": 1010,
+    "fixedSelectionSha": "81921f0f6cfeed41ecccc94a3b734b71d4e06320",
+    "publishedPathsSha256": "99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e",
+    "confirmedAt": "2026-12-16",
+    "evidence": "OWNER-approved protected 1010 run 49726456829 completed/success. Existing 1000 paths retained and ten reviewed paths added; 29 withheld 404s. Full pre/post HTTP 200/self-canonical, 364 protected images and 3 fonts passed on first attempt. Hydrated browser verified 1010/1010 and all 29 withheld, approved ads, 375/390/430px on ten new pages. New Worker c6f8e03b-87bc-4813-8032-2c9c023379bc at 100 percent; rollback to prior 1000 Worker 1980523a-06c2-44ab-80e2-a20865bfed5a skipped."
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",

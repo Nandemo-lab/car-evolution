@@ -53,6 +53,9 @@ export const phase11ToyotaFifthSpecs = {
       code: '6LA-AAHP45W', length: 4995, width: 1850, height: 1945,
       wheelbase: 3000, turningRadius: 5.9, seats: 6, weight: 2470,
       drive: '4WD', powertrain: 'A25A-FXS 2.5L プラグインハイブリッド（PHEV）・E-Four・CVT',
+      // Toyota's individual 2025-01 PHEV page lists 16.7 km/L under WLTC;
+      // the separate field never feeds HEV fuel differences or shared-price costs.
+      phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: 16.7 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_PHEV/202501/10155726/',
     },
   ],
@@ -63,6 +66,9 @@ export const phase11ToyotaFifthSpecs = {
       code: '6LA-AAHP45W', length: 4995, width: 1850, height: 1945,
       wheelbase: 3000, turningRadius: 5.9, seats: 6, weight: 2470,
       drive: '4WD', powertrain: 'A25A-FXS 2.5L プラグインハイブリッド（PHEV）・E-Four・CVT',
+      // The individual 2025-01 Alphard PHEV page lists WLTC 16.7 km/L;
+      // this PHEV-specific figure is not a shared-price fuel-cost input.
+      phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: 16.7 },
       source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_PHEV/202501/10155736/',
     },
     {

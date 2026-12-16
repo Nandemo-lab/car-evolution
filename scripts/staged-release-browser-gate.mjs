@@ -10,19 +10,39 @@ const sitemap = await readFile(releaseDir + '/sitemap.xml', 'utf8')
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, href]) => new URL(href).pathname)
 const omitted = new Set(manifest.deferredWithoutRedirect)
 const publicGuard = await readFile(releaseDir + '/phase-n-visibility.js', 'utf8')
-assert.equal(manifest.liveUrlCount, 111)
-assert.equal(manifest.addedUrlCount, 150)
-assert.equal(manifest.stagedUrlCount, 261)
-assert.equal(manifest.deferredUrlCount, 728)
+assert.ok([261, 461, 661, 856, 1000, 1010].includes(manifest.liveUrlCount), 'unexpected staged baseline')
+if (manifest.releaseType === 'stage1-repair') {
+  assert.equal(manifest.liveUrlCount, 261)
+  assert.equal(manifest.addedUrlCount, 0)
+  assert.equal(manifest.stagedUrlCount, 261)
+} else if (manifest.releaseType === 'production-repair') {
+  assert.ok([461, 661, 856, 1000, 1010].includes(manifest.liveUrlCount), 'unexpected confirmed production repair baseline')
+  assert.equal(manifest.addedUrlCount, 0)
+  assert.equal(manifest.stagedUrlCount, manifest.liveUrlCount)
+} else if (manifest.releaseType === 'production-refresh-1000') {
+  assert.equal(manifest.liveUrlCount, 1000)
+  assert.equal(manifest.addedUrlCount, 0)
+  assert.equal(manifest.stagedUrlCount, 1000)
+} else if (manifest.releaseType === 'staged-expansion-1010') {
+  assert.equal(manifest.liveUrlCount, 1000)
+  assert.equal(manifest.addedUrlCount, 10)
+  assert.equal(manifest.stagedUrlCount, 1010)
+  assert.equal(manifest.deferredUrlCount, 29)
+} else {
+  assert.ok(manifest.addedUrlCount >= 100 && manifest.addedUrlCount <= 200)
+  assert.equal(manifest.stagedUrlCount, manifest.liveUrlCount + manifest.addedUrlCount)
+}
+assert.ok(manifest.deferredUrlCount >= 0)
 assert.equal(manifest.deferredRedirects, 0)
-assert.equal(paths.length, 261)
-assert.equal(new Set(paths).size, 261)
-assert.equal(omitted.size, 728)
+assert.equal(paths.length, manifest.stagedUrlCount)
+assert.equal(new Set(paths).size, manifest.stagedUrlCount)
+assert.equal(omitted.size, manifest.deferredUrlCount)
 assert.ok(paths.every(path => !omitted.has(path)))
 for (const path of omitted) assert.ok(!publicGuard.includes(JSON.stringify(path)), 'unpublished slug leaked into public JS: ' + path)
 assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true,
+  ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) })
 const failures = []
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -48,7 +68,7 @@ try {
       }
     } catch (error) { failures.push(path + ': ' + error.message) }
   }
-  for (const path of [manifest.deferredWithoutRedirect[0], manifest.deferredWithoutRedirect[364], manifest.deferredWithoutRedirect[727]]) {
+  for (const path of manifest.deferredWithoutRedirect) {
     const response = await page.request.get(new URL(path, origin).href, { maxRedirects: 0 })
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
   }

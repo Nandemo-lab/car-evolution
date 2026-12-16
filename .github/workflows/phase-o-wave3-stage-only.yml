@@ -1,0 +1,75 @@
+name: Phase O wave 3 isolated candidate
+on:
+  push:
+    branches: ['codex/phase-o-wave3-candidate-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build frozen source and verify approved assets
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          npm ci
+          npm run build:cloudflare
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+      - name: Check third-wave selection and prepare simulated 461 baseline
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave3-live.xml
+          cp gate/scripts/phase-o-wave3-select.mjs candidate/scripts/
+          node candidate/scripts/phase-o-wave3-select.mjs /tmp/carvista-wave3-live.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-wave3-selected.json /tmp/carvista-wave3-baseline.xml 37ba1da18c3207631598c660cc6dddba5d49ed9f 200
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-o-wave3-urls.json'))
+          const actual = JSON.parse(readFileSync('/tmp/carvista-wave3-selected.json'))
+          for (const field of ['sourceCandidateSha', 'wave2SourceSha', 'baselineUrlCount', 'targetCount', 'candidateCount', 'eligibleCount', 'deferredCount', 'baselinePaths', 'selected', 'deferred']) {
+            if (JSON.stringify(fixed[field]) !== JSON.stringify(actual[field]))
+              throw new Error(`Third-wave fixed selection drift: ${field}`)
+          }
+          if (fixed.baselineUrlCount !== 461 || fixed.targetCount !== 200 || fixed.deferredCount !== 334)
+            throw new Error('Unexpected third-wave scope')
+          NODE
+      - name: Package 461 baseline and 200 third-wave URLs without deployment
+        working-directory: candidate
+        run: |
+          node scripts/staged-release-candidate.mjs package /tmp/carvista-wave3-baseline.xml dist/sitemap.xml dist /tmp/carvista-wave3-stage ../gate/docs/operations/phase-o-wave3-urls.json 37ba1da18c3207631598c660cc6dddba5d49ed9f
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const m = JSON.parse(readFileSync('/tmp/carvista-wave3-stage/phase-n-release-manifest.json'))
+          const fixed = JSON.parse(readFileSync('../gate/docs/operations/phase-o-wave3-urls.json'))
+          if (m.liveUrlCount !== 461 || m.addedUrlCount !== 200 || m.stagedUrlCount !== 661 ||
+              m.deferredUrlCount !== 334 || m.deferredRedirects !== 0 || m.publicationPerformed ||
+              m.indexingPerformed || m.approvalState !== 'OWNER_APPROVAL_REQUIRED' ||
+              JSON.stringify(m.selectedPaths) !== JSON.stringify(fixed.selected.map(row => row.path)))
+            throw new Error('Unsafe third-wave candidate')
+          NODE
+      - name: Install isolated Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser audit all 661 isolated URLs and deferred 404s
+        run: |
+          cp gate/scripts/staged-release-browser-gate.mjs candidate/scripts/
+          python3 -m http.server 4177 --bind 127.0.0.1 --directory /tmp/carvista-wave3-stage > /tmp/carvista-wave3-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4177/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-wave3-stage http://127.0.0.1:4177

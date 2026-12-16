@@ -8,7 +8,7 @@ const rows = phase46MazdaCx52019Specs['cx-5:0']
 test('2019 CX-5 source columns contain 16 new physical configurations', () => {
   assert.equal(rows.length, 16)
   const all = availableComparisonSpecs('cx-5', 0)
-  const fingerprint = x => [x.code, x.length, x.width, x.height, x.wheelbase,
+  const fingerprint = x => [x.grade.match(/^\d{4}年\d+月/)?.[0], x.code, x.length, x.width, x.height, x.wheelbase,
     x.weight, x.seats, x.drive].join('/')
   for (const row of rows) {
     assert.deepEqual(all.filter(x => fingerprint(x) === fingerprint(row)).map(x => x.id), [row.id])

@@ -3,7 +3,7 @@ import './sienta-10-model-codes.css'
 import './used-offer-compare.css'
 import { compareUsedOffers, borrowableOfferDifference, describeUsedOfferNet } from './used-offer-compare.js'
 import { estimateAutoLoan, estimateAutoLoanYen } from './auto-loan-estimate.js'
-import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot } from './auto-loan-scenarios.js'
+import { compareAutoLoanTerms, compareAutoLoanPrincipalTerms, loanInputMode, loanSaleSnapshot, assessLoanPaymentCap } from './auto-loan-scenarios.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, clearGradeFinanceForUnboundOffer, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { verifiedVehicleRows } from './verified-vehicle-filter.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
@@ -100,7 +100,7 @@ if (loanForm) {
   guidance.textContent = budget != null ? `比較画面で入力した購入予算の上限：${budget.toLocaleString('ja-JP')}万円。これは見積価格ではありません。` : '借入額だけでも返済期間ごとの違いを比較できます。支払総額と頭金があれば、その差額で試算します。'
   loanForm.prepend(guidance)
   const fields = document.createElement('div')
-  fields.innerHTML = `<label>支払総額（万円・任意、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（支払総額入力時のみ反映、万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label><label>途中で売る場合の保有月数（任意）<input name="saleAfterMonths" type="number" min="1" max="180" step="1" inputmode="numeric"></label><label>その時点の売却想定額（万円・任意、1円単位可）<input name="salePriceMan" type="number" min="0" max="10000" step="0.0001" inputmode="decimal"></label>`
+  fields.innerHTML = `<label>支払総額（万円・任意、1円単位可）<input name="purchaseMan" type="number" min="0.0001" max="10000" step="0.0001" inputmode="decimal"></label><label>頭金・売却充当額（支払総額入力時のみ反映、万円・1円単位可）<input name="downMan" type="number" min="0" max="9999.9999" step="0.0001" inputmode="decimal"></label><label>毎月の返済へ使える現金（任意・維持費と生活費を除いた額、円）<input name="monthlyPaymentCapYen" type="number" min="0" max="100000000" step="1" inputmode="numeric"></label><label>途中で売る場合の保有月数（任意）<input name="saleAfterMonths" type="number" min="1" max="180" step="1" inputmode="numeric"></label><label>その時点の売却想定額（万円・任意、1円単位可）<input name="salePriceMan" type="number" min="0" max="10000" step="0.0001" inputmode="decimal"></label><label>一括返済時の事務手数料等（万円・任意、1円単位可）<input name="payoffFeeMan" type="number" min="0" max="10000" step="0.0001" inputmode="decimal"></label>`
   loanForm.insertBefore(fields, loanForm.querySelector('button'))
   if (price != null) loanForm.elements.purchaseMan.value = price / 10000
   const cost = selected && saved.costByGrade?.[selected]
@@ -168,22 +168,27 @@ loanForm?.addEventListener('submit', event => {
     const yen = value => value.toLocaleString('ja-JP')
     const schedule = estimate.months === 1 ? `1回の返済は約${yen(estimate.finalPayment)}円。`
       : `初回から${estimate.months - 1}回は約${yen(estimate.regularPayment)}円、最終回は約${yen(estimate.finalPayment)}円。`
+    const cap = assessLoanPaymentCap(estimate, values.monthlyPaymentCapYen)
+    const capText = cap === null ? '' : cap.shortfallYen > 0
+      ? ` 入力した月々の返済原資${yen(cap.capYen)}円に対し、最終回を含む最大返済額との差が${yen(cap.shortfallYen)}円あります。期間や借入額、見積条件を見直してください。`
+      : ` 入力した月々の返済原資${yen(cap.capYen)}円以内に、最終回を含むこの返済額は収まります。想定外の維持費や収入変化への余裕を保証するものではありません。`
     const atSale = loanSaleSnapshot({ principalYen: comparison.principalYen,
       annualRatePercent: values.annualRatePercent, months: values.months,
-      saleAfterMonths: values.saleAfterMonths, salePriceMan: values.salePriceMan })
+      saleAfterMonths: values.saleAfterMonths, salePriceMan: values.salePriceMan,
+      payoffFeeMan: values.payoffFeeMan })
     const settlement = atSale?.salePriceYen == null ? '' : atSale.settlementShortfallYen > 0
       ? ` 入力した売却想定額${yen(atSale.salePriceYen)}円を全額充当しても、残債精算に追加で${yen(atSale.settlementShortfallYen)}円が必要です。`
       : ` 入力した売却想定額${yen(atSale.salePriceYen)}円から残債を精算した後に${yen(atSale.saleProceedsAfterLoanYen)}円残る試算です。`
-    const saleNote = atSale ? ` ${atSale.elapsedMonths}か月後に売却し残債を一括返済する場合、売却時残債は${yen(atSale.balanceYen)}円、それまでに支払った利息は${yen(atSale.interestYen)}円です。${settlement}査定変動・繰上返済手数料は含めません。` : ''
-    loanResult.textContent = `${schedule}総返済額は約${yen(estimate.total)}円、うち利息は約${yen(estimate.interest)}円です。入力金利が全期間固定という仮定です。${saleNote}`
+    const saleNote = atSale ? ` ${atSale.elapsedMonths}か月後に売却し残債を一括返済する場合、売却時残債は${yen(atSale.balanceYen)}円、入力した一括返済費用は${yen(atSale.payoffFeeYen)}円、精算合計は${yen(atSale.totalPayoffYen)}円です。それまでに支払った利息は${yen(atSale.interestYen)}円です。${settlement}査定変動と入力していない費用は含めません。` : ''
+    loanResult.textContent = `${schedule}総返済額は約${yen(estimate.total)}円、うち利息は約${yen(estimate.interest)}円です。入力金利が全期間固定という仮定です。${capText}${saleNote}`
     const availableTerms = comparison.terms
-      .map(item => `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円`)
+      .map(item => { const capacity = assessLoanPaymentCap(item, values.monthlyPaymentCapYen); return `${item.months / 12}年：月々約${yen(item.regularPayment)}円（最終回${yen(item.finalPayment)}円）、利息合計約${yen(item.interest)}円${capacity ? `、返済原資との差${yen(capacity.shortfallYen)}円` : ''}` })
       .join('／')
     const unavailable = comparison.unavailableMonths.length
       ? `${comparison.unavailableMonths.map(months => `${months / 12}年`).join('・')}は円単位では指定期間の元利均等返済が成立しないため参考比較から除外しました。` : ''
     termsResult.textContent = [availableTerms, unavailable].filter(Boolean).join('／')
     trackEvent('estimate_vehicle_loan', { mode: hasTerms ? 'purchase-total' : 'principal', selected_spec: Boolean(selectedRow) })
   } catch {
-    loanResult.textContent = '借入額、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月、途中売却の保有月数1〜180か月です。売却想定額を使う場合は保有月数も入力し、0〜10000万円を1円単位で指定してください。少額・長期で円単位の元利均等返済が成立しない場合は返済回数を短くしてください。'
+    loanResult.textContent = '借入額、または支払総額と頭金を1円単位まで入力してください。年利0〜30%、返済回数1〜180か月、途中売却の保有月数1〜180か月です。売却想定額や一括返済費用を使う場合は保有月数も入力し、0〜10000万円を1円単位で指定してください。少額・長期で円単位の元利均等返済が成立しない場合は返済回数を短くしてください。'
   }
 })

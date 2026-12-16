@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { phase11ToyotaFifthSpecs } from '../src/phase11-toyota-fifth-specs.js'
-import { availableComparisonSpecs } from '../src/compare-selection.js'
+import { availableComparisonSpecs, comparableFuelEconomy } from '../src/compare-selection.js'
 import { fuelCostEligibility } from '../src/vehicle-running-cost.js'
 import { validateExactSpec } from '../scripts/audit-compare-specs.mjs'
 
@@ -39,6 +39,9 @@ test('Vellfire historical engine and current electrified seating choices stay di
   assert.deepEqual([modern[0].code, modern[0].fuelEconomy, modern[1].code, modern[1].seats],
     ['6AA-AAHH45W', { cycle: 'WLTC', kmPerL: 16.7 }, '6LA-AAHP45W', 6])
   assert.equal(modern[1].fuelEconomy, undefined)
+  assert.deepEqual(modern[1].phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 16.7 })
+  assert.equal(modern[1].source, 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VELLFIRE_PHEV/202501/10155726/')
+  assert.equal(comparableFuelEconomy(modern[0], modern[1]), null)
   assert.match(fuelCostEligibility(modern), /対象外/)
 })
 
@@ -47,4 +50,8 @@ test('Alphard six-seat PHEV and four-seat Spacious Lounge do not inherit seven-s
   assert.deepEqual([phev.seats, spacious.seats], [6, 4])
   assert.deepEqual([phev.code, spacious.code], ['6LA-AAHP45W', '6AA-AAHH45W'])
   assert.equal(phev.fuelEconomy, undefined)
+  assert.deepEqual(phev.phevWltcFuelEconomy, { cycle: 'WLTC', kmPerL: 16.7 })
+  assert.equal(phev.source, 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD_PHEV/202501/10155736/')
+  assert.equal(comparableFuelEconomy(phev, spacious), null)
+  assert.match(fuelCostEligibility([phev, spacious]), /対象外/)
 })

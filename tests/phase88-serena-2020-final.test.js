@@ -10,8 +10,9 @@ test('2020 C27 final official columns preserve drive and ProPILOT standard bound
     ['6AA-HC27', 4685, 1695, 1865, 1760, 7, 5.5, 'WLTC', 18.0],
     ['5AA-GNC27', 4685, 1695, 1875, 1770, 8, 5.5, 'WLTC', 11.8],
   ])
-  assert.equal(rows.filter(row => row.grade.startsWith('2020年8月')).length, 17)
-  assert.equal(new Set(rows.filter(row => row.grade.startsWith('2020年8月')).map(row => `${row.grade}/${row.code}/${row.drive}/${row.seats}`)).size, 17)
+  const originalColumns = rows.filter(row => row.grade.startsWith('2020年8月') && !row.id.startsWith('nissan-phase-p-202008-'))
+  assert.equal(originalColumns.length, 17)
+  assert.equal(new Set(originalColumns.map(row => `${row.grade}/${row.code}/${row.drive}/${row.seats}`)).size, 17)
   assert.match(added[0].sourceCondition, /16インチアルミ.*WLTC17.2km\/L/)
   assert.match(added[1].sourceCondition, /Gを含まず/)
   const html = await readFile(new URL('../serena-c27-c28-propilot-used-check.html', import.meta.url), 'utf8')

@@ -33,7 +33,10 @@ test('published guides match their durable source and link to existing decisions
   for (const guide of familyFourWheelGuides) {
     const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
     assert.ok(html.includes(guide.answer) && html.includes(guide.decision))
+    assert.ok(html.includes(`<h2>${guide.caseTitle}</h2>`))
     assert.ok(html.includes('table-scroll') && !html.includes('<img '))
     for (const [href] of guide.related) await access(new URL(`..${href}`, import.meta.url))
   }
+  assert.match(familyFourWheelGuides[0].caseText, /8人なら7人仕様は候補から外れます/)
+  assert.match(familyFourWheelGuides[1].caseText, /1925mmは数値上超過/)
 })

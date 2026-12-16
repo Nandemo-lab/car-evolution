@@ -11,8 +11,8 @@ export const newModelPages = {
   },
   "vezel-ru-vs-rv.html": {
     "name": "ヴェゼルRU系とRV系の違い",
-    "title": "ヴェゼルRU系とRV系の違い｜初代・2代目をZ・FFで比較 | CarVista",
-    "description": "初代HYBRID Zと2代目e:HEV Zを、発売時のハイブリッド・FF同士で比較。型式の読み方から、駐車場と試乗で確かめることまで整理します。顔つきだけでなくハイブリッドの仕組みが変わりました。比較するZ・FFではRVが35mm長く20mm広く、15mm低くなります。2024・2026年の改良もRV系の中の変更です。",
+    "title": "ヴェゼルRU系とRV系の違い｜発売時Z・FFの寸法とi-DCD／e:HEV | CarVista",
+    "description": "2013年RU3 HYBRID Z・FFと2021年RV5 e:HEV Z・FFに固定して比較。全長35mm、全幅20mm、全高15mmの差と、車庫・試乗・中古個体の確認順を整理。全型式と改良年表は歴代ページへ。",
     "image": "/images/cars/vezel/rv5-2021-ehev-z.webp",
     "models": [
       {
@@ -27,8 +27,8 @@ export const newModelPages = {
   },
   "rav4-50-vs-60.html": {
     "name": "RAV4 50系と60系の違い",
-    "title": "RAV4 50系と60系の違い｜HEV・E-Fourのサイズと選び方 | CarVista",
-    "description": "2019年発売の5代目HYBRID Gと、2025年12月発売の6代目HEV Zを比較。国内仕様の2.5Lハイブリッド・E-Fourを基準に、顔つき、サイズ、購入時の確認条件を整理します。旧HYBRID Gと新HEV Zは全長4,600mm・全幅1,855mm・軸距2,690mmが共通。新型だから一律に大型化したとはいえません。AdventureとGR SPORTを混ぜると寸法も外観も変わります。",
+    "title": "RAV4 50系と60系の違い｜サイズは同じ？HEV E-Fourの公式諸元 | CarVista",
+    "description": "RAV4 50系HYBRID G（2019年）と60系HEV Z（2025年）のサイズを公式諸元で比較。全長4,600mm・全幅1,855mmは同じ、最小回転半径は5.5mと5.7m。顔つき、車庫と購入判断も整理します。AdventureやPHEVは別仕様です。",
     "image": "/images/cars/rav4/axan64-2025-hev-z.webp",
     "models": [
       {
@@ -75,8 +75,8 @@ export const newModelPages = {
   },
   "delica-mini-b3-vs-ba.html": {
     "name": "デリカミニ初代と新型の違い",
-    "title": "デリカミニ初代と新型の違い｜B3系・BA系ターボ4WD比較 | CarVista",
-    "description": "2023年発売のT Premiumと、2025年10月発売のT Premium DELIMARU Packageを比較。ターボ・4WDでそろえ、外観の世代差とパッケージ装備の差を分けます。2代目は角ばったボディと大きな半円形の灯火が目印。Google搭載画面などはDELIMARU Packageの装備です。「新型なら全部付く」と考えず、グレードを確認してください。",
+    "title": "デリカミニBA系とは？B3系との違い・型式・装備を比較 | CarVista",
+    "description": "デリカミニBA系は2025年発売の2代目。BA6A T Premium DELIMARU Package・4WDと初代B38A T Premium・4WDを比較。2025年6月の初代Limitedと10月の新型を型式で分け、Google搭載画面などパッケージ装備の条件を確認。",
     "image": "/images/cars/delica-mini/ba6a-2025-t-premium.webp",
     "models": [
       {

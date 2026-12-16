@@ -82,8 +82,8 @@ export const familyPurchaseFollowup = {
     href: '/freed-2026-air-ex-five-vs-crosstar.html', label: '2026年の5人仕様を確認',
   },
   'nbox-jf5-delicamini-ba-daytrip': {
-    heading: '送迎の4席と週末の荷物を同時に確認',
-    body: 'JF5 N-BOXとBA系デリカミニへ家族4人を乗せる状態を作り、ベビーカーと外遊びの荷物を積みます。後席位置を動かした場合は乗員の足元も再確認し、左右スライドドアと駆動方式は年式・グレード別資料に照らしてください。4人を超える同乗日は別の交通手段を決めておきます。',
+    heading: '4人乗車のまま荷室を測る',
+    body: 'Honda公式FAQの24モデルN-BOX/N-BOX CUSTOMの後席使用時荷室長は、後席最後端～最前端で440～630mm。三菱公式FAQのBA系デリカミニの約355mmは後席最後端から1ノッチ前の条件で、後席位置に応じた下部長は約355～675mmです。測定条件が違う数値だけで優劣を決めず、後席に子どもを座らせる位置を固定し、同じベビーカーと泥付き道具の収納方法を現車で試してください。4人乗車時に後席を格納した寸法は使えません。',
     href: '/kei-car-or-compact-family-five.html', label: '5人以上が乗る日の判断へ',
   },
   'delicamini-b3-hustler-mr92-outdoor': {
@@ -142,8 +142,8 @@ export const familyPurchaseFollowup = {
     href: '/third-row-everyday-or-occasional.html', label: '3列目の利用頻度から選ぶ',
   },
   'spacia-mk94-wagonr-smile-parking': {
-    heading: '立体駐車場では全高と人の通路を別に確認',
-    body: 'スペーシアMK94SとワゴンRスマイルの対象グレードの全高を公式諸元と駐車場規約に照らします。入庫できても後席のスライドドアを開ける側に子どもと荷物を持つ人が立てるかは現車で試してください。ルーフ用品やタイヤの変更がある個体は寸法を再確認します。',
+    heading: '高さ制限を通過しても、後席で荷物と子どもを試す',
+    body: '公表全高1,785mmのスペーシアHYBRID Xと1,695mmのスマイルHYBRID Xでは、1,800mm制限で数値上の余裕が15mmと105mmです。これを入庫可能の保証とせず、管理者の重量・パレット幅・アンテナ条件と購入個体の用品を確認。後席へ子どもを乗せる側に立ち、スライドドアと荷物の順を両車で試します。',
     href: '/high-roof-kei-parking-height.html', label: '軽ハイト車の高さ制限を確認',
   },
   'serena-c28-stepwgn-rp6-third-row': {

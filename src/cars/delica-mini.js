@@ -11,11 +11,13 @@ export default {
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発表資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250918_3.html' },
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発売資料（2025年10月29日）', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20251029_3.html' },
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発売資料', url: 'https://www.mitsubishi-motors.com/file.jsp?id=234592' },
+    { generations: '2代目BA系', label: '三菱 2代目主要諸元（型式・駆動）', url: 'https://www.mitsubishi-motors.co.jp/lineup/delica_mini/spec/pdf/delica_mini_spec.pdf' },
   ] },
   evolutionNotes: [
     { title: '初代の特別仕様と2代目', text: '2025年6月のPremium Limitedは初代B3系。2025年10月発売のBA系とは型式が異なるため、同じ2025年登録車でも顔と型式を合わせます。', meta: 'B3系／BA系' },
     { title: 'DELIMARU Package', text: '掲載の2代目T Premium DELIMARU Packageは、Google搭載12.3インチ画面、3Dマルチアラウンドモニター、デジタルルームミラー等を含む装備条件。通常のT Premiumでも同一装備とは限りません。', meta: 'パッケージ明細を確認' },
     { title: '4WDの選択', text: '2代目4WDでは専用のサスペンション調整を採用。ターボTか自然吸気Gかに加え、2WD／4WDと必要な走行環境を分けて比較します。', meta: '動力と駆動を固定' },
+    { title: 'BA系とは2025年発売の2代目', text: '公式主要諸元では自然吸気GがBA1A（2WD）／BA5A（4WD）、ターボTがBA2A（2WD）／BA6A（4WD）。初代B34A／B35A／B37A／B38Aと似た英数字を販売票で取り違えず、車検証で世代・過給・駆動を照合します。', meta: '型式で世代と駆動を確定' },
   ],
   tagline: '2025年の特別仕様とフルモデルチェンジを取り違えない。', heroImage: '/images/cars/delica-mini/ba6a-2025-t-premium.webp', homeCardImage: null,
   generationGuide: { title: 'デリカミニは2023年初代、2025年2代目', intro: 'デリカミニは2023年に独立車名として登場し、2025年10月に2代目へフルモデルチェンジしました。掲載画像は初代T Premiumと2代目T Premium DELIMARU Packageの4WD代表。パッケージ装備を世代差に含めません。', layout: 'chronology', items: [
@@ -26,5 +28,5 @@ export default {
     { title: '中古車の確認順', description: 'B3／BAの型式、G／T、2WD／4WD、Premium系、パッケージ、製造時期を確認。車高はルーフレールやキャリアも含め実測します。', meta: '型式 → 過給 → 駆動 → 装備' },
   ] },
   guides: [{ href: '/delica-mini-2023-g-vs-t-turbo.html', label: '2023年GとターボTの選び方', description: 'グレード・駆動・装備を分けて中古車を確認。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp' }, { href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
-  seo: { title: 'デリカミニ 歴代・型式｜B3系・BA系の違い | CarVista', description: '三菱デリカミニの初代B3系と2代目BA系、2025年特別仕様と世代交代、グレード・駆動差、中古車確認順を公式資料で整理します。' }, defaultIndex: 1, generations,
+  seo: { title: 'デリカミニ歴代・型式一覧｜2025年初代Limitedと2代目BA系 | CarVista', description: 'デリカミニの初代B3系・2代目BA系の歴代年表と型式一覧。2025年6月の初代Premium Limitedと10月の全面改良を区別し、グレード・駆動・パッケージを確認。BA6AとB38Aのターボ4WD比較は専用記事へ。' }, defaultIndex: 1, generations,
 }

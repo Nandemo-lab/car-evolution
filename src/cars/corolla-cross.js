@@ -82,6 +82,19 @@ export default {
     ],
     layout: 'chronology',
   },
+  quickGuide: {
+    title: 'カローラ クロスは改良年と駆動を揃えて見積もる',
+    intro: '2021年・2023年・2025年は国内同一世代の発売と改良です。写真のグリルだけで年次・エンジン・駆動をまとめて決めず、車検証と個別仕様を先に固定します。',
+    items: [
+      { title: '2023年の動力差', text: 'トヨタの改良資料ではガソリンが1.8Lから2.0Lへ変わり、ハイブリッドも電動モジュールを刷新。2021年型の燃費・税負担や販売価格を2023年型に転用せず、同じグレードと駆動の見積書で比べます。' },
+      { title: '2025年の顔と用品', text: '2025年のパンチング状グリルを持つ標準Zと専用外装のGR SPORTは別仕様。ホイール径、タイヤ交換、欲しい運転支援、2WD／E-Fourを在庫票・装備表・現車で揃えます。' },
+      { title: '車庫と荷物', text: '改良前後の掲載写真だけで駐車の可否を判断せず、ミラーと開扉余地を実測。後席を使う人数、荷物の大きさ、車検・保証と支払総額を候補ごとに記録します。' },
+    ],
+    links: [
+      { href: '/corolla-cross-2023-vs-2025.html', label: '2023年と2025年の改良差' },
+      { href: '/corolla-cross-2025-z-vs-gr-sport.html', label: 'ZとGR SPORTの装備差' },
+    ],
+  },
   guides: [
     { href: '/crv-rs-corollacross-2025-family-suv.html', label: 'CR-V RSとカローラクロスの後席', description: '2026年CR-Vと2025年改良SUVを荷物・車庫で比べる。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/corolla-cross-2025-z-vs-gr-sport.html', label: '2025年ZとGR SPORT', description: '5月Z・FFと8月GR SPORT・4WDの外観、全高、WLTCを分ける。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },

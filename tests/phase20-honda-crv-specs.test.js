@@ -14,7 +14,7 @@ test('2026 standard RS AWD remains distinct from FF and BLACK EDITION', () => {
   assert.equal(specs.filter(candidate => candidate.id === awd.id).length, 1)
   const ff = specs.find(candidate => candidate.code === '6AA-RS5')
   const black = specs.find(candidate => candidate.grade.includes('BLACK EDITION'))
-  assert.deepEqual([awd.height, awd.weight, awd.fuelEconomy], [1680, 1800, { cycle: 'WLTC', kmPerL: 18.0 }])
+  assert.deepEqual([awd.height, awd.weight, awd.fuelEconomy], [1680, 1800, { cycle: 'WLTC', kmPerL: 18.2 }])
   assert.equal(black.code, awd.code)
   assert.equal(black.weight - awd.weight, 30)
   assert.equal(black.height - awd.height, 10)

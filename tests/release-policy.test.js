@@ -32,7 +32,7 @@ test('candidate workflows can prepare an indexing queue but cannot publish or su
   const workflow = await read('.github/workflows/content-candidate-integrity.yml')
 
   assert.match(workflow, /release-diff\.mjs/)
-  assert.match(workflow, /staged-release-candidate\.mjs package/)
+  assert.match(workflow, /staged-release-candidate\.mjs repair/)
   assert.match(workflow, /candidate-release-diff/)
   assert.doesNotMatch(workflow, /\bwrangler(?:@[^\s]+)?\s+deploy\b/)
   assert.doesNotMatch(workflow, /submit-indexnow|indexing api|search console|url inspection|indexing request/i)

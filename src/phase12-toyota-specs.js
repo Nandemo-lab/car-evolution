@@ -399,6 +399,22 @@ export const phase12ToyotaSpecs = {
   ],
   'sienta:1': [
     {
+      id: "toyota-201809-sienta-10117737",
+      grade: "2018年9月 G 2NR-FKE 1.5L ガソリン・FF・7人乗り",
+      code: "DBA-NSP170G",
+      length: 4260,
+      width: 1695,
+      height: 1675,
+      wheelbase: 2750,
+      turningRadius: 5.2,
+      seats: 7,
+      weight: 1320,
+      drive: "FF",
+      powertrain: "2NR-FKE 1.5L ガソリン",
+      source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/201809/10117737/",
+      fuelEconomy: { cycle: 'JC08', kmPerL: 20.2 },
+    },
+    {
       id: "toyota-201809-sienta-10117733",
       grade: "2018年9月 ハイブリッドG クエロ 1NZ-FXE 1.5L ハイブリッド・FF・7人乗り",
       code: "6AA-NHP170G",

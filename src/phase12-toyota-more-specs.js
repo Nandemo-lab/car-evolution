@@ -182,7 +182,21 @@ export const phase12ToyotaMoreSpecs = {
       weight: 1990,
       drive: "4WD",
       powertrain: "A25A-FXS 2.5L PHEV",
+      // The 2026-03 individual grade page explicitly identifies this WLTC result.
+      // Keep PHEV data separate from fuelEconomy, which drives pairwise fuel-cost arithmetic.
+      phevWltcFuelEconomy: { cycle: 'WLTC', kmPerL: 21.5 },
       source: "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202603/10162154/",
+    },
+    {
+      id: 'toyota-202611-rav4-adventure-10165499',
+      grade: '2026年11月 アドベンチャー 2.5L ハイブリッド・E-Four・5人乗り',
+      code: '6AA-AXAN64', length: 4620, width: 1880, height: 1680,
+      wheelbase: 2690, turningRadius: 5.7, seats: 5, weight: 1710,
+      drive: '4WD', powertrain: 'A25A-FXS 2.487L ハイブリッド・E-Four・電気式CVT・無鉛レギュラーガソリン',
+      fuelEconomy: { cycle: 'WLTC', kmPerL: 22.9 },
+      source: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202611/10165499/',
+      launchSource: 'https://global.toyota/jp/newsroom/toyota/44936457.html',
+      sourceCondition: 'トヨタ2026年11月個別票のAdventure。2025年12月の同型式と寸法・WLTC値が同じでも、2026年11月一部改良でマルチテレインセレクトが新設。対象個体の装備と発売時期を確認する。',
     },
   ],
   'voxy:3': [

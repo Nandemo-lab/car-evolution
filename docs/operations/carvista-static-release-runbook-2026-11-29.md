@@ -36,3 +36,4 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 - `deploy-cloudflare-static.yml` はmainの完全SHA、111→261 URL、追加150・削除0、画像台帳・TOP CSSを公開前に検査し、`carvista-production` のRequired reviewerによる実行ごとの承認後にだけ既存Workerへ配信する。Cloudflare Secretは版取得、配信、復旧の各ステップに限定する。
 - 配信直前に実際のWorker versionを取得し、公開後の261 URL、canonical、フォント、画像、VOXY主画像の実HTTP照合に失敗した場合は直前versionへ自動復旧する。索引申請の成功は配信成功とは別に記録する。
 - Cloudflareブラウザの再ログイン、DNS変更、広告の有効化、課金を行わない。GitHub環境Secret `CARVISTA_CF_DEPLOY_TOKEN` と `CARVISTA_CF_ACCOUNT_ID` は設定済みとの過去確認を前提とし、値をログやチャットに出さない。
+- OWNER承認後の保護環境ジョブ `47252960541` は固定source `46c3849dde0dbe1be5d07c5798c0f9fe91d70f79` を配信し、261 URL、canonical、フォント、画像の本番照合に成功した。現行Worker versionは `69214fa6-fb9a-4ff2-ac3b-cd56a64e5ea5`。これを次回公開前の基準とし、旧111 URL基準へ戻さない。

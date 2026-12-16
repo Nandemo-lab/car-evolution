@@ -1,0 +1,76 @@
+name: CarVista 1010 URL candidate stage only
+on:
+  push:
+    branches: ['codex/phase-t-1010-stage-20261216']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 60ed3d828cc8e270ec90e876da65a7dd820b97ca
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build frozen candidate and preserve approved assets
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = 60ed3d828cc8e270ec90e876da65a7dd820b97ca
+          cd candidate
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-1010-build.log 2>&1 || { tail -80 /tmp/carvista-1010-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Fix 1000 baseline, partition 39 and validate 10 pages
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-1000.xml
+          node gate/scripts/phase-t-1010-candidate-gate.mjs \
+            /tmp/carvista-live-1000.xml candidate/dist/sitemap.xml candidate/dist \
+            gate/docs/operations/phase-r-wave5-1000-urls.json \
+            gate/docs/operations/phase-t-1010-candidates.json \
+            /tmp/carvista-1010-review.json 60ed3d828cc8e270ec90e876da65a7dd820b97ca
+      - name: Check local HTTP and canonical for the 1010 candidate paths
+        run: |
+          python3 -m http.server 4183 --bind 127.0.0.1 --directory candidate/dist > /tmp/carvista-1010-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4183/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const fixed = JSON.parse(readFileSync('gate/docs/operations/phase-r-wave5-1000-urls.json'))
+          const plan = JSON.parse(readFileSync('gate/docs/operations/phase-t-1010-candidates.json'))
+          const paths = [...fixed.baselinePaths, ...fixed.selected.map(row => row.path), ...plan.selectedPaths]
+          let next = 0
+          const failures = []
+          await Promise.all(Array.from({ length: 8 }, async () => {
+            while (next < paths.length) {
+              const path = paths[next++]
+              try {
+                const response = await fetch(`http://127.0.0.1:4183${path}`)
+                if (response.status !== 200) throw Error(`HTTP ${response.status}`)
+                const html = await response.text()
+                const canonical = `https://carvista.jp${path}`
+                if (!html.includes(`rel="canonical" href="${canonical}"`) &&
+                    !html.includes(`href="${canonical}" rel="canonical"`)) throw Error('canonical')
+              } catch (error) { failures.push(`${path}: ${error.message}`) }
+            }
+          }))
+          if (failures.length) throw Error(failures.slice(0, 10).join('\n'))
+          console.log(JSON.stringify({ localHttpAndCanonical: paths.length, failures: 0,
+            publicationPerformed: false, refreshDependency: 'pending independent protected success' }))
+          NODE
+      - name: Save candidate review evidence only
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: carvista-1010-candidate-review
+          path: /tmp/carvista-1010-review.json
+          if-no-files-found: ignore
+          retention-days: 7
