@@ -1,0 +1,67 @@
+name: CarVista 1043 corrected official RAV4 tire decision QA (no production)
+on:
+  push:
+    branches: ['codex/rav4-1043-final-qa-20261216']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-1043-rav4-final-isolated
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f383b6ba5fbc4cef8cc484b665a657475668b055
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build fixed 1043 source and unchanged quality gate
+        run: |
+          test "$(git rev-parse HEAD)" = f383b6ba5fbc4cef8cc484b665a657475668b055
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-1043-build.log 2>&1 || { grep -A9 -B2 '^not ok' /tmp/carvista-1043-build.log | head -60 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-1043-build.log | head -55 || true; tail -12 /tmp/carvista-1043-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          const sitemap=readFileSync('dist/sitemap.xml','utf8')
+          const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+          const slug='https://carvista.jp/rav4-50-2019-x-vs-gz-tire-replacement-cost.html'
+          if(urls.length!==1043||new Set(urls).size!==1043||!urls.includes(slug)) throw Error('Unexpected source inventory '+urls.length)
+          console.log(JSON.stringify({sourceRoutes:urls.length,publicationPerformed:false,indexingPerformed:false}))
+          NODE
+      - name: Inspect new decision article and two inbound pages at 375 390 430 px
+        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory dist >/tmp/carvista-1043-preview.log 2>&1 &
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright'
+          const origin='http://127.0.0.1:4184'
+          const article='/rav4-50-2019-x-vs-gz-tire-replacement-cost.html'
+          const pages=[article,'/cars/rav4.html','/rav4-50-vs-60.html']
+          const browser=await chromium.launch({headless:true})
+          try{
+            for(const width of [375,390,430]){
+              const page=await browser.newPage({viewport:{width,height:844}})
+              await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort())
+              for(const path of pages){
+                const response=await page.goto(origin+path,{waitUntil:'load'})
+                await page.waitForFunction(()=>document.querySelector('main')?.innerText.length>30)
+                const state=await page.evaluate(()=>({text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(i=>i.complete&&i.naturalWidth===0).length,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')),ads:document.querySelectorAll('[data-referral]').length,images:[...document.querySelectorAll('main img')].map(i=>i.getAttribute('src')??'')}))
+                if(response.status()!==200||state.overflow||state.broken||state.canonical!=='https://carvista.jp'+path) throw Error('HTTP/canonical/image/overflow: '+path+' '+width)
+                if(path===article){
+                  if(!['225/65R17','225/60R18','235/55R19','2019','HYBRID G','制作'].every(t=>state.text.includes(t))||state.ads!==0||!state.images.some(p=>p.includes('axah54-2019-hybrid-g.webp'))||!state.links.some(h=>h.includes('rav4_main_s_201904.pdf'))) throw Error('Official data or ad policy missing '+width)
+                }else if(!state.links.includes(article)) throw Error('Missing incoming link: '+path+' '+width)
+              }
+              await page.close()
+            }
+            console.log('9 mobile conditions: verified new article and both inbound pages, no external traffic or advertisements on new article')
+          }finally{await browser.close()}
+          NODE
