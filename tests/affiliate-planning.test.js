@@ -19,6 +19,8 @@ test('review of candidate sitemap preserves the 6 live placement policy and keep
   const report = opportunityReport(paths)
   assert.equal(report.existing.length, 6)
   assert.equal(report.knownPurchase.length, 13)
+  assert.deepEqual(report.purchaseAndValuationOverlap.sort(), ['/n-box-jf1-used-check.html','/serena-c27-powertrain-used-check.html'])
+  assert.equal(report.pendingValuationAll.length, 2)
   assert.equal(report.programs.valuation.renderingEnabled, true)
   assert.equal(report.programs.usedCarSearch.renderingEnabled, false)
   assert.equal(report.programs.valuation.currentContractVerified, false)

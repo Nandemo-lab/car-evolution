@@ -81,7 +81,9 @@ export function opportunityReport(paths) {
       currentContractVerified: false, // No authenticated current contract status supplied.
     }]
   }))
-  return { urlCount: paths.length, programs, existing, knownPurchase, pendingValuation,
+  const pendingValuationAll = paths.filter(path => pendingValuationPages.includes(path))
+  const purchaseAndValuationOverlap = pendingValuationAll.filter(path => purchasePages.has(path))
+  return { urlCount: paths.length, programs, existing, knownPurchase, pendingValuation, pendingValuationAll, purchaseAndValuationOverlap,
     reviewCandidateCounts: counts, candidateSamples: Object.fromEntries(Object.entries(candidates).map(([key, rows]) => [key, rows.slice(0, 5)])),
     unclassified: paths.length - Object.values(counts).reduce((a,b) => a+b, 0),
     publicationPerformed: false, outboundRequests: 0 }

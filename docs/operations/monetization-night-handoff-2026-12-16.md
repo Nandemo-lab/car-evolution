@@ -53,7 +53,7 @@
 node scripts/monthly-monetization-kpi.mjs month.json previous-month.json
 ```
 
-JSONは site=carvista.jp, period=YYYY-MM, pageViews, gscClicks, ga4AffiliateRows（partner/event/pagePath/slot/device/clicksの集計）, a8Programs（partner/a8Clicks/generated/confirmed/denied/pending/confirmedYen）, adsenseConfirmedYen, operatingCostYen。**未取得値はnull、取得した全体集計でゼロと確認した場合のみ0または空配列**。GA4計測とA8クリックを同一指標にせず、広告主報酬は確定額のみ純利益へ含める。ページ・案件・位置・デバイスを集計、個別クリックの成果対応は主張しない。個人情報・URLクエリ・生イベントを保存しない。月次データは対象サイト/期間の一致、欠損、重複を確認して入力すること。
+JSONは site=carvista.jp, period=YYYY-MM, pageViews, gscClicks, ga4ExportComplete（完全な集計確認時のみtrue）, ga4AffiliateRows（partner/event/pagePath/slot/device/clicksの集計）, a8ExportComplete（完全な集計確認時のみtrue）, a8Programs（partner/a8Clicks/generated/confirmed/denied/pending/confirmedYen）, adsenseConfirmedYen, operatingCostYen。**未取得値はnull、取得した全体集計でゼロと確認した場合のみ0または空配列**。完全フラグがtrueでない場合は部分的な案件行を合計実績・純利益に変換しない。GA4計測とA8クリックを同一指標にせず、広告主報酬は確定額のみ純利益へ含める。ページ・案件・位置・デバイスを集計、個別クリックの成果対応は主張しない。個人情報・URLクエリ・生イベントを保存しない。月次データは対象サイト/期間の一致、欠損、重複を確認して入力すること。
 
 ## SEO実測の差分（12/8〜14、公式GSC画面確認）
 
@@ -70,3 +70,8 @@ RAV4「50系 60系 違い」40表示1クリック、「50系 サイズ」12表�
 ## 12/16 GA4実測（11/18〜12/15、公式イベントレポート）
 
 1,609 page_view、総ユーザー1,000、全イベント7,734（37種）。広告専用の click_vehicle_valuation / affiliate_click は一覧に出現せず、観測0件。汎用 click 27件/22ユーザーには広告以外も含み、広告クリック実績に算入しない。open_vehicle_intent 135件/102ユーザー、view_generation_comparison 359件/291ユーザー。GA4上の収益0円はA8の確定収益ではない。期間内に公開されたクリック実装の範囲が異なる場合は、公開後の通常訪問と比較する。特定ページ・配置・デバイス別の広告専用イベントは実測0件のため分解不能。A8のクリック/発生/確定は新方式認証待ち。
+
+## 12/16夜の本番sitemap読取り・分類結果
+
+HTTPSでsitemapだけを取得（85,399 bytes、SHA256 `005703a19ddeeaf38f1e47fca79bd9be4cb1f302115a70385ef9ea34d27d5589`）。公開1,010 URL・重複0。広告リンク、掲載ページ、計測ピクセルへの通信なし。
+一次分類333面（既存6枠、購入13候補、売却候補5面のうち購入と重複2面を二重計上せず、その他の編集審査候補を含む）、未分類677面。ジャンル別（一次分類）：家族/用品137、中古車84、維持費70、買取14、タイヤ12、メンテナンス5、バッテリー3、チャイルドシート3、保険2、用品2、ローン1。分類は承認・掲載・適合を意味しない。既存6枠のみ表示可能な設定、ガリバーは非表示。既存13購入候補は全件公開sitemapに存在。重複2面は中古車意図を一次分類とし、売却位置は個別審査待ち。

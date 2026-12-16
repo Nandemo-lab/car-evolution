@@ -21,10 +21,15 @@ function sumKnown(rows, key) {
   return rows.reduce((sum,row) => sum+row[key],0)
 }
 export function summarizeMonthlyKpi(data) {
-  validateKeys(data, ['period','site','pageViews','gscClicks','ga4AffiliateRows','a8Programs','adsenseConfirmedYen','operatingCostYen'], 'report')
+  validateKeys(data, ['period','site','pageViews','gscClicks','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen'], 'report')
   if (!periodPattern.test(data.period) || data.site !== 'carvista.jp') throw new Error('Invalid report period or site')
   const ga4 = data.ga4AffiliateRows
   const a8 = data.a8Programs
+  for (const key of ['ga4ExportComplete','a8ExportComplete']) {
+    if (data[key] != null && typeof data[key] !== 'boolean') throw new Error('Invalid completeness flag: '+key)
+  }
+  const ga4Complete = data.ga4ExportComplete === true && Array.isArray(ga4)
+  const a8Complete = data.a8ExportComplete === true && Array.isArray(a8)
   if (ga4 != null && !Array.isArray(ga4)) throw new Error('Invalid GA4 aggregate')
   if (a8 != null && !Array.isArray(a8)) throw new Error('Invalid A8 aggregate')
   const ga4Seen = new Set(), a8Seen = new Set()
@@ -54,18 +59,19 @@ export function summarizeMonthlyKpi(data) {
   })
   const breakdown = field => ga4 == null ? null : Object.fromEntries([...new Set(ga4.map(r => r[field]))].sort().map(value =>
     [value, ga4.filter(r=>r[field]===value).reduce((sum,r)=>sum+r.clicks,0)]))
-  const a8ConfirmedYen = sumKnown(a8,'confirmedYen')
+  const a8ConfirmedYen = a8Complete ? sumKnown(a8,'confirmedYen') : null
   const adsenseConfirmedYen = money(data.adsenseConfirmedYen,'AdSense confirmed')
   const operatingCostYen = money(data.operatingCostYen,'cost')
   const pageViews = count(data.pageViews,'page views')
   const gscClicks = count(data.gscClicks,'GSC clicks')
   return { period:data.period, site:data.site, pageViews, gscClicks,
-    ga4ClickEvents:sumKnown(ga4,'clicks'), a8Clicks:sumKnown(a8,'a8Clicks'),
-    a8Generated:sumKnown(a8,'generated'), a8Confirmed:sumKnown(a8,'confirmed'), a8Denied:sumKnown(a8,'denied'),
-    a8Pending:sumKnown(a8,'pending'), a8ConfirmedYen, adsenseConfirmedYen, operatingCostYen,
+    ga4ExportComplete:ga4Complete, a8ExportComplete:a8Complete,
+    ga4ClickEvents:ga4Complete ? sumKnown(ga4,'clicks') : null, a8Clicks:a8Complete ? sumKnown(a8,'a8Clicks') : null,
+    a8Generated:a8Complete ? sumKnown(a8,'generated') : null, a8Confirmed:a8Complete ? sumKnown(a8,'confirmed') : null, a8Denied:a8Complete ? sumKnown(a8,'denied') : null,
+    a8Pending:a8Complete ? sumKnown(a8,'pending') : null, a8ConfirmedYen, adsenseConfirmedYen, operatingCostYen,
     netConfirmedYen:[a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen].every(v=>v!=null) ?
       a8ConfirmedYen+adsenseConfirmedYen-operatingCostYen : null,
-    partnerAggregates:partners, ga4ByPage:breakdown('pagePath'), ga4BySlot:breakdown('slot'), ga4ByDevice:breakdown('device'),
+    partnerAggregates:partners, ga4ByPage:ga4Complete ? breakdown('pagePath') : null, ga4BySlot:ga4Complete ? breakdown('slot') : null, ga4ByDevice:ga4Complete ? breakdown('device') : null,
     scope:'aggregate only; no individual click-to-conversion attribution', outboundRequests:0 }
 }
 export function compareMonthlyKpi(current, prior) {

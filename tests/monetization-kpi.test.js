@@ -12,7 +12,7 @@ test('unavailable metrics stay null and never become zero earnings', () => {
   assert.equal(result.outboundRequests,0)
 })
 test('GA4 and A8 aggregated counts stay separate and summarize by page slot and device',() => {
-  const result = summarizeMonthlyKpi({...base,pageViews:100,gscClicks:50,ga4AffiliateRows:[row,{...row,device:'desktop',clicks:1}],
+  const result = summarizeMonthlyKpi({...base,pageViews:100,gscClicks:50,ga4ExportComplete:true,a8ExportComplete:true,ga4AffiliateRows:[row,{...row,device:'desktop',clicks:1}],
     a8Programs:[{partner:'a8_test',a8Clicks:4,generated:2,confirmed:1,denied:0,pending:1,confirmedYen:3300}],
     adsenseConfirmedYen:0,operatingCostYen:100})
   assert.equal(result.ga4ClickEvents,3)
@@ -32,8 +32,12 @@ test('no raw URL, PII, duplicate aggregate rows, or negative/fractional counts a
   assert.throws(()=>summarizeMonthlyKpi({...base,site:'wrong-site.test'}))
 })
 test('only explicit empty aggregate is zero; absent rows for a partner stay unknown and comparisons propagate unknowns',() => {
-  const result = summarizeMonthlyKpi({...base,ga4AffiliateRows:[row],a8Programs:[]})
+  const result = summarizeMonthlyKpi({...base,ga4ExportComplete:true,a8ExportComplete:true,ga4AffiliateRows:[row],a8Programs:[]})
   assert.equal(result.a8ConfirmedYen,0)
+  const partial=summarizeMonthlyKpi({...base,ga4AffiliateRows:[row],a8Programs:[]})
+  assert.equal(partial.ga4ClickEvents,null)
+  assert.equal(partial.a8ConfirmedYen,null)
+  assert.equal(partial.partnerAggregates[0].ga4ClickEvents,2)
   assert.equal(result.partnerAggregates[0].confirmedYen,null)
   const prior=summarizeMonthlyKpi({...base,period:'2026-11',pageViews:10})
   assert.equal(compareMonthlyKpi(result,prior).pageViews,null)
