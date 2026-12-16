@@ -28,6 +28,12 @@ try {
       const state = await page.evaluate(() => ({
         placements: [...document.querySelectorAll('[data-referral="valuation"]')].map(node => ({
           partner: node.dataset.partner,
+          disclosureVisible: (() => {
+            const label = node.previousElementSibling
+            return Boolean(label?.matches('.comparison-referral') &&
+              label.textContent.trim().startsWith('PR・広告。') &&
+              label.getClientRects().length && getComputedStyle(label).visibility !== 'hidden')
+          })(),
           links: [...node.querySelectorAll('a[href]')].map(link => link.getAttribute('href')),
           pixels: [...node.querySelectorAll('img[src]')].map(img => img.getAttribute('src')),
         })),
@@ -36,6 +42,7 @@ try {
       assert.equal(state.placements.length, 1, `${path}: exactly one hydrated valuation placement`)
       assert.equal(state.gulliver, 0, `${path}: disabled Gulliver placement`)
       assert.equal(state.placements[0].partner, 'a8_s00000014380003', `${path}: approved partner`)
+      assert.equal(state.placements[0].disclosureVisible, true, `${path}: visible PR disclosure beside ad`)
       assert.deepEqual(state.placements[0].links, [`https://px.a8.net/svt/ejp?a8mat=${creative}`], `${path}: exact A8 anchor`)
       assert.deepEqual(state.placements[0].pixels, [`https://www19.a8.net/0.gif?a8mat=${creative}`], `${path}: exact impression pixel`)
       if (standalone.has(path)) {
