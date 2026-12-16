@@ -1,0 +1,72 @@
+name: CarVista 1043 managed affiliate and purchase intent QA (no production)
+on:
+  push:
+    branches: ['codex/phase-v-managed-affiliate-1043-qa-20261217']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-1043-managed-affiliate-qa
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf0e8705df044fc88c6d138381b436a10c0074fd
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build pinned source and run unchanged full quality gate
+        run: |
+          test "$(git rev-parse HEAD)" = bf0e8705df044fc88c6d138381b436a10c0074fd
+          npm ci
+          npm run build:cloudflare >/tmp/qa.log 2>&1 || { grep -A9 -B2 '^not ok' /tmp/qa.log | head -60 || true; tail -20 /tmp/qa.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          const urls=[...readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+          if(urls.length!==1043 || new Set(urls).size!==1043) throw Error('Unexpected route inventory')
+          console.log(JSON.stringify({sourceRoutes:urls.length,publicationPerformed:false,indexingPerformed:false}))
+          NODE
+          node scripts/managed-affiliate-review.mjs dist/sitemap.xml
+      - name: Block ad and analytics traffic; verify fixture and editorial pages
+        run: |
+          python3 -m http.server 4184 --bind 127.0.0.1 --directory dist >/tmp/preview.log 2>&1 &
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          node scripts/managed-affiliate-dom-gate.mjs
+          # Preserve existing placement gate; locally prevent all non-preview requests.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/affiliate-dom-gate.mjs')
+          s=p.read_text()
+          s=s.replace("  // The test inspects", "  await context.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())\n  // The test inspects")
+          p.write_text(s)
+          PY
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright'
+          const origin='http://127.0.0.1:4184'
+          const targets=[['/cars/cx-5.html',['KMYSDP','KM系']],['/cars/levorg.html',['VN5','VNH']]]
+          const browser=await chromium.launch({headless:true})
+          try{
+            for(const width of [375,390,430]){
+              const page=await browser.newPage({viewport:{width,height:844}})
+              await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort())
+              for(const [path,terms] of targets){
+                const response=await page.goto(origin+path,{waitUntil:'load'})
+                await page.waitForFunction(()=>document.querySelector('main')?.innerText.length>30)
+                const state=await page.evaluate(()=>({text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,canonical:document.querySelector('link[rel=canonical]')?.href,broken:[...document.querySelectorAll('main img')].filter(i=>i.complete&&i.naturalWidth===0).length,managed:document.querySelectorAll('[data-managed-program]').length}))
+                if(response.status()!==200 || state.overflow || state.broken || state.canonical!=='https://carvista.jp'+path || state.managed || !terms.every(t=>state.text.includes(t))) throw Error('Purchase guide quality: '+path+' '+width)
+              }
+              await page.close()
+            }
+            console.log('6 editorial mobile conditions; no new advertising traffic')
+          }finally{await browser.close()}
+          NODE
