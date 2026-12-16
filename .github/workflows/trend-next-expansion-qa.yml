@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 912ebe058bd2bc35b092891d538f33fdf0518838
+          ref: 2a6769ee172f0e1f8789ead291f89cf857ef18ae
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -20,7 +20,7 @@ jobs:
       - name: Build isolated 1041 source paths; no production package
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 912ebe058bd2bc35b092891d538f33fdf0518838
+          test "$(git rev-parse HEAD)" = 2a6769ee172f0e1f8789ead291f89cf857ef18ae
           npm ci
           npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A30 -B2 '^not ok' /tmp/carvista-next-build.log | head -180 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -100 || true; tail -12 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -31,12 +31,12 @@ jobs:
           const xml=readFileSync('dist/sitemap.xml','utf8')
           const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1])
           if(urls.length!==1041||new Set(urls).size!==1041) throw Error('Unexpected source route count '+urls.length)
-          for(const p of ['rex-2026-g-z-hybrid-4wd-choice.html','ascent-2026-japan-touring-parking.html','noah90-sienta10-efour-seven-garage-family.html']) {
+          for(const p of ['rex-2026-g-z-hybrid-4wd-choice.html','ascent-2026-japan-touring-parking.html','noah90-sienta10-efour-seven-garage-family.html','nbox-jf5-spacia-mk94-family-cargo.html','vezel-rv-cx5-kf-stroller-cargo.html']) {
             if(!urls.includes('https://carvista.jp/'+p)) throw Error('Missing source route '+p)
             const doc=readFileSync('dist/'+p,'utf8')
             if(!doc.includes('https://carvista.jp/'+p)||!doc.includes('メーカー')&&!doc.includes('公式資料')) throw Error('Missing page/source '+p)
           }
-          console.log(JSON.stringify({sourceUrls:urls.length,newPages:2,heldPageQuality:1,published:false}))
+          console.log(JSON.stringify({sourceUrls:urls.length,newPages:2,heldPageQuality:3,published:false}))
           NODE
       - name: Test rendered pages and inbound links without external ads
         run: |
@@ -53,7 +53,9 @@ jobs:
           const items={
             '/rex-2026-g-z-hybrid-4wd-choice.html':['2,006,400円','2,654,300円','291,500円'],
             '/ascent-2026-japan-touring-parking.html':['7,700,000円','1,930','2,060kg','申込期間を終了'],
-            '/noah90-sienta10-efour-seven-garage-family.html':['722,000円','高さ25mm超過','1.04万円']
+            '/noah90-sienta10-efour-seven-garage-family.html':['722,000円','高さ25mm超過','1.04万円'],
+            '/nbox-jf5-spacia-mk94-family-cargo.html':['440〜630 mm','174,900円','HYBRID X'],
+            '/vezel-rv-cx5-kf-stroller-cargo.html':['110,000円','3,234,000円','3,553,000円']
           }
           try {
             for(const width of [375,390,430]){
@@ -70,6 +72,6 @@ jobs:
               }
               await page.close()
             }
-            console.log('3 guides x 3 mobile sizes; 2 inbound links x 3; no production traffic')
+            console.log('5 guides x 3 mobile sizes; 2 inbound links x 3; no production traffic')
           } finally {await browser.close()}
           NODE
