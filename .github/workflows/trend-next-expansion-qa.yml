@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 3759c1361d332617f7fe4ac71e476f406e7bfb0b
+          ref: 36592af5e3b780bff9a9673b32055a09d9b9ce45
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -27,7 +27,7 @@ jobs:
       - name: Build fixed 1043 source routes and check protected assets
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 3759c1361d332617f7fe4ac71e476f406e7bfb0b
+          test "$(git rev-parse HEAD)" = 36592af5e3b780bff9a9673b32055a09d9b9ce45
           npm ci
           npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-next-build.log | head -100 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -60 || true; tail -10 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -53,10 +53,10 @@ jobs:
             ['candidatePaths.length!==1041','candidatePaths.length!==1043'],
             ['new Set(candidatePaths).size!==1041','new Set(candidatePaths).size!==1043'],
             ['"/tanto-2022-funcross-vs-custom.html"','"/tanto-2022-funcross-vs-custom.html",\n  "/rex-raize-2026-hybrid-grade-price.html",\n  "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"'],
-            ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||','if (candidateSha!==\'3759c1361d332617f7fe4ac71e476f406e7bfb0b\' || !/^[a-f0-9]{40}$/.test(candidateSha) ||']
+            ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||','if (candidateSha!==\'36592af5e3b780bff9a9673b32055a09d9b9ce45\' || !/^[a-f0-9]{40}$/.test(candidateSha) ||']
           ])
           patch('scripts/staged-release-browser-gate.mjs',[
-            ['assert.equal(manifest.deferredUrlCount, 23)','assert.equal(manifest.deferredUrlCount, 25)\n  assert.equal(manifest.candidateSha, \'3759c1361d332617f7fe4ac71e476f406e7bfb0b\')']
+            ['assert.equal(manifest.deferredUrlCount, 23)','assert.equal(manifest.deferredUrlCount, 25)\n  assert.equal(manifest.candidateSha, \'36592af5e3b780bff9a9673b32055a09d9b9ce45\')']
           ])
           // Block GA4 and every other external request during simulated affiliate events, not only A8.
           patch('scripts/affiliate-dom-gate.mjs',[
@@ -66,13 +66,13 @@ jobs:
       - name: Package only eight reviewed additions; preserve 1010 live paths
         run: |
           curl --fail --location --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1010.xml
-          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-night-fixed-selection.json 3759c1361d332617f7fe4ac71e476f406e7bfb0b
+          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-night-fixed-selection.json 36592af5e3b780bff9a9673b32055a09d9b9ce45
           RELEASE_DIST=/tmp/carvista-1018-stage node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1010.xml /tmp/carvista-1018-stage/sitemap.xml /tmp/carvista-1018-evidence
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m=JSON.parse(readFileSync('/tmp/carvista-1018-stage/phase-n-release-manifest.json'))
-          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='3759c1361d332617f7fe4ac71e476f406e7bfb0b'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
+          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='36592af5e3b780bff9a9673b32055a09d9b9ce45'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
           console.log(JSON.stringify({buildSource:1043,isolatedPackage:1018,added:8,held:25,publicationPerformed:false}))
           NODE
       - name: Full local HTTP/canonical gate with real 25 withheld 404s
