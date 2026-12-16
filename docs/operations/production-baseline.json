@@ -1,13 +1,13 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4",
-    "workerVersion": "f9d99055-806e-4957-a545-c63c1c146358",
+    "sourceSha": "ffd62339e6b99f6ab4e3db842cfe26650c5f32b5",
+    "workerVersion": "1980523a-06c2-44ab-80e2-a20865bfed5a",
     "urlCount": 1000,
-    "fixedSelectionSha": "2a4205ff85c75faaf079b2e64dd885635b2bc87d",
+    "fixedSelectionSha": "8314e97d1cb66cb8826764e0c4fece3ca92cc69f",
     "publishedPathsSha256": "1a5e5f5e70faa4f987a3d9d6574b3eda2e2b3eec9658d31d190be678289b3804",
     "confirmedAt": "2026-12-16",
-    "evidence": "OWNER-approved protected fifth-wave run 49695070488 completed/success; fixed 856+144 selection, live 1000 HTTP 200/self-canonical, all 36 deferred paths and six advertising placements verified. Existing 856 paths retained. New Worker f9d99055-806e-4957-a545-c63c1c146358 at 100 percent; captured 856 Worker 3db7b9b9-09b3-4eab-9be2-79e3364fa031 was not rolled back."
+    "evidence": "OWNER-approved protected same-count refresh run 49722397902 completed/success. Existing 1000 paths retained, 39 unpublished; full live HTTP 200/self-canonical, 364 protected images and 3 fonts passed on first attempt. Hydrated browser verified 1000 URLs and 39 deferred 404s, PR disclosure, first-party affiliate click events and mobile widths 375/390/430. New Worker 1980523a-06c2-44ab-80e2-a20865bfed5a at 100 percent; rollback to previous 1000 Worker f9d99055-806e-4957-a545-c63c1c146358 skipped."
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",
