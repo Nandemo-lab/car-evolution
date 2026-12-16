@@ -4,6 +4,7 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { normalize } from './trend-radar-evidence.mjs'
+import { isProcessedRevision } from './trend-radar-ledger.mjs'
 
 const output = path.resolve(process.env.TREND_RADAR_OUTPUT || 'outputs/trend-radar')
 const result = JSON.parse(await readFile(path.join(output,'result.json'),'utf8'))
@@ -17,7 +18,9 @@ for (const dir of ['.', 'src/cars', 'src/data/comparisons', 'cars']) {
     }
   } catch (e) { if(e.code !== 'ENOENT') throw e }
 }
+const ledger = JSON.parse(await readFile('docs/operations/trend-radar-ledger.json','utf8'))
 const rows = []
+const unchanged = []
 for (const candidate of result.candidates) {
   if (candidate.evidence !== 'official-detail') continue
   const official = config.officialSources.find(s => s.maker === candidate.maker)
@@ -31,9 +34,15 @@ for (const candidate of result.candidates) {
     if ((await readFile(f,'utf8')).includes(candidate.url)) covered.push(f)
   }
   const id = createHash('sha256').update(candidate.maker+'|'+candidate.model+'|'+candidate.url).digest('hex').slice(0,16)
+  const revision = candidate.evidenceRevision || null
+  const prior = ledger.items.find(item=>item.id===id)
+  if (isProcessedRevision(prior,revision)) {
+    unchanged.push({id,revision,status:prior.status,sourceUrl:candidate.url,proof:prior.proof})
+    continue
+  }
   const action = targets.length ? 'existing-article-and-data-review' : 'new-model-draft'
   rows.push({id,model:candidate.model,maker:candidate.maker,sourceUrl:candidate.url,announcementDate:candidate.date,
-    categories:candidate.categories,action,targets,alreadyReferenced:covered,
+    categories:candidate.categories,priceTablePresent:!!candidate.priceTablePresent,revision,priorStatus:prior?.status||null,priorProof:prior?.proof||null,action,targets,alreadyReferenced:covered,
     status:'EDITORIAL_VERIFICATION_REQUIRED',
     unresolved:['国内の適用グレード・型式・販売時期','改定前後の価格（税込・条件）','装備・諸元の適用範囲','既存URLとの重複・画像権利'],
     productionStatus:'NOT_PUBLISHED'})
@@ -53,8 +62,8 @@ for (const row of rows) {
   ].join('\n'))
 }
 await writeFile(path.join(output,'review-packet.json'), JSON.stringify({
-  schemaVersion:1,generatedAt:result.generatedAt,mode:result.mode,rows,
+  schemaVersion:2,generatedAt:result.generatedAt,mode:result.mode,rows,unchanged,backlog:ledger.items.filter(i=>!['published','excluded'].includes(i.status)),
   holds:result.holds||[],errors:result.errors,productionStatus:'NOT_PUBLISHED',
   next:'Verify facts, create isolated reviewed PR; run existing QA and fixed-SHA staging; use official protected deployment only.'
 },null,2))
-console.log(JSON.stringify({editorialDrafts:rows.length,existing:rows.filter(r=>r.targets.length).length,newModels:rows.filter(r=>!r.targets.length).length,productionStatus:'NOT_PUBLISHED'}))
+console.log(JSON.stringify({editorialDrafts:rows.length,unchanged:unchanged.length,existing:rows.filter(r=>r.targets.length).length,newModels:rows.filter(r=>!r.targets.length).length,productionStatus:'NOT_PUBLISHED'}))

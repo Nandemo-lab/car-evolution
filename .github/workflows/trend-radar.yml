@@ -17,6 +17,7 @@ on:
       - 'scripts/trend-radar*.mjs'
       - 'config/trend-radar-sources.json'
       - 'tests/trend-radar.test.js'
+      - 'docs/operations/trend-radar-ledger.json'
 
 permissions:
   contents: read
@@ -34,11 +35,176 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test tests/trend-radar.test.js
+      - name: Check acquisition code changed before a live scan
+        id: acquisition
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA"
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(config/trend-radar-sources.json|scripts/trend-radar(-evidence)?\.mjs|\.github/workflows/trend-radar.yml)$'; then
+            echo 'live=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'live=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install Chromium for official dynamic listings
+        if: steps.acquisition.outputs.live == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-radar" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-radar/node_modules/.bin/playwright" install chromium
+          echo "RADAR_PLAYWRIGHT_MODULE=file://$RUNNER_TEMP/carvista-radar/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Read-only live research and editorial packet (never creates issues or deploys)
+        if: steps.acquisition.outputs.live == 'true'
+        env:
+          TREND_RADAR_OUTPUT: outputs/trend-radar
+        run: |
+          set +e
+          node scripts/trend-radar.mjs --force --catch-up
+          result=$?
+          set -e
+          node scripts/trend-radar-editorial.mjs
+          test "$result" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.acquisition.outputs.live == 'true'
+        with:
+          name: trend-radar-pr-evidence
+          path: outputs/trend-radar/
+          retention-days: 7
+          if-no-files-found: error
+
+  radar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check last completed research for missed-window recovery
+        id: recovery
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const anchor = Date.parse('2026-10-27T15:17:00Z');
+            const week = Math.floor((Date.now() - anchor) / (7 * 86400000));
+            const dueWindow = anchor + Math.floor(week / 2) * 14 * 86400000;
+            const runs = await github.rest.actions.listWorkflowRuns({ ...context.repo, workflow_id:'trend-radar.yml', status:'success', created: '>='+new Date(dueWindow).toISOString().split('T')[0], per_page: 30 });
+            const artifacts = [];
+            for (const run of runs.data.workflow_runs) {
+              const response = await github.rest.actions.listWorkflowRunArtifacts({...context.repo,run_id:run.id,per_page:30});
+              artifacts.push(...response.data.artifacts);
+            }
+            const completed = artifacts.some(a => a.name.startsWith('trend-radar-complete-') && !a.expired &&
+              Date.parse(a.created_at) >= dueWindow);
+            core.setOutput('catchup', week % 2 === 1 && !completed);
+            core.setOutput('due', week >= 0 && week % 2 === 0);
+      - name: Install Chromium for official dynamic listings
+        if: steps.recovery.outputs.catchup == 'true' || inputs.force == true || steps.recovery.outputs.due == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-radar" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-radar/node_modules/.bin/playwright" install chromium
+          echo "RADAR_PLAYWRIGHT_MODULE=file://$RUNNER_TEMP/carvista-radar/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Run radar and generate editorial review packet
+        id: radar
+        env:
+          TREND_RADAR_OUTPUT: outputs/trend-radar
+          FORCE: ${{ inputs.force }}
+          CATCHUP: ${{ steps.recovery.outputs.catchup }}
+        run: |
+          set +e
+          flags=()
+          if [ "$FORCE" = 'true' ]; then flags+=(--force); fi
+          if [ "$CATCHUP" = 'true' ]; then flags+=(--catch-up); fi
+          node scripts/trend-radar.mjs "${flags[@]}"
+          status=$?
+          set -e
+          node scripts/trend-radar-editorial.mjs
+          node scripts/trend-radar-output.mjs
+          echo "research_exit=$status" >> "$GITHUB_OUTPUT"
+      - name: Add concise run summary
+        if: steps.radar.outputs.due == 'true'
+        run: |
+          cat outputs/trend-radar/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo '編集用JSON・非公開下書きはartifactに保存。公開や数値変更はまだ未実施。' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save completed or degraded evidence
+        if: steps.radar.outputs.due == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trend-radar-${{ steps.radar.outputs.research_exit == '0' && 'complete' || 'degraded' }}-${{ github.run_id }}
+          path: outputs/trend-radar/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Note next regular research window
+        if: steps.radar.outputs.due == 'false'
+        run: echo '14-day gate closed; no official source was fetched. Next planned window is the following Wednesday.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Notify new evidence and held candidates without duplicate issues
+        if: steps.radar.outputs.due == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const packet = JSON.parse(fs.readFileSync('outputs/trend-radar/review-packet.json','utf8'));
+            const existing = await github.paginate(github.rest.issues.listForRepo, {...context.repo,labels:'trend-radar',state:'all',per_page:100});
+            const marker = row => `<!-- trend-radar-item:${row.id}:${row.revision || 'unversioned'} -->`;
+            const legacy = row => `<!-- trend-radar-item:${row.id} -->`;
+            // Prior batch issues are not sufficient evidence of editorial adoption.
+            // Use stable model/source IDs for new packets, including previously untriaged sources.
+            const rows = packet.rows.filter(row=>!existing.some(i=>(i.body||'').includes(marker(row))) && !(row.priorStatus === 'pending-release' && existing.some(i=>i.state === 'open' && (i.body||'').includes(legacy(row)))));
+            if (!rows.length) return;
+            try { await github.rest.issues.getLabel({...context.repo,name:'trend-radar'}); }
+            catch(error) {
+              if(error.status!==404) throw error;
+              await github.rest.issues.createLabel({...context.repo,name:'trend-radar',color:'1d76db',description:'CarVistaの隔週公式情報・編集候補'});
+            }
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              ...rows.map(marker),'# 公式情報確認・編集待ち',
+              `調査・非公開下書き・更新対象候補: ${run} (review-packet.json / drafts/)`,
+              ...rows.flatMap(r=>['',`## ${r.model}`,`- 公式発表日: ${r.announcementDate}`,`- 公式資料: ${r.sourceUrl}`,`- 分類: ${r.categories.join(' / ')}`,`- 対象候補: ${r.targets.join(', ') || '新規ページ候補'}`,`- 状態: ${r.status}（前回: ${r.priorStatus || '未登録'}）`]),
+              '', '数値・装備・国内適用範囲は未確定。公式資料を精査し、隔離PRと既存CI・固定SHAの公開候補を作成してください。',
+              '本番反映は既存の保護環境とOWNER承認を必須とし、未公開URLを混入させないこと。',
+            ].join('\n');
+            await github.rest.issues.create({...context.repo,title:`[Trend Radar] 編集確認 ${rows.map(r=>r.model).join(' / ')}`.slice(0,200),body,labels:['trend-radar']});
+      - name: Fail visibly on incomplete source coverage
+        if: steps.radar.outputs.due == 'true' && steps.radar.outputs.research_exit != '0'
+        run: exit 1
+      - name: Open or update a deduplicated failure issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = '[Trend Radar] 定期調査の実行失敗';
+            const existing = await github.paginate(github.rest.issues.listForRepo,{...context.repo,state:'open',per_page:100});
+            const body = `調査失敗または取得欠損: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n次回の週次起動で未完了期間を再調査します。承認なしの公開はしません。`;
+            const incident=existing.find(i=>i.title===title);
+            if(incident) await github.rest.issues.update({...context.repo,issue_number:incident.number,body});
+            else await github.rest.issues.create({...context.repo,title,body});
+      - name: Close recovered incident only after successful due research
+        if: success() && steps.radar.outputs.due == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = '[Trend Radar] 定期調査の実行失敗';
+            const issues = await github.paginate(github.rest.issues.listForRepo,{...context.repo,state:'open',per_page:100});
+            for(const issue of issues.filter(i=>i.title===title)) await github.rest.issues.update({...context.repo,issue_number:issue.number,state:'closed'});
+; then
+            echo 'live=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'live=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Chromium for official dynamic listings
+        if: steps.acquisition.outputs.live == 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-radar" --no-save --package-lock=false playwright@1.64.1
           "$RUNNER_TEMP/carvista-radar/node_modules/.bin/playwright" install chromium
@@ -141,10 +307,11 @@ jobs:
             const fs = require('fs');
             const packet = JSON.parse(fs.readFileSync('outputs/trend-radar/review-packet.json','utf8'));
             const existing = await github.paginate(github.rest.issues.listForRepo, {...context.repo,labels:'trend-radar',state:'all',per_page:100});
-            const marker = row => `<!-- trend-radar-item:${row.id} -->`;
+            const marker = row => `<!-- trend-radar-item:${row.id}:${row.revision || 'unversioned'} -->`;
+            const legacy = row => `<!-- trend-radar-item:${row.id} -->`;
             // Prior batch issues are not sufficient evidence of editorial adoption.
             // Use stable model/source IDs for new packets, including previously untriaged sources.
-            const rows = packet.rows.filter(row=>!existing.some(i=>(i.body||'').includes(marker(row))));
+            const rows = packet.rows.filter(row=>!existing.some(i=>(i.body||'').includes(marker(row))) && !(row.priorStatus === 'pending-release' && existing.some(i=>i.state === 'open' && (i.body||'').includes(legacy(row)))));
             if (!rows.length) return;
             try { await github.rest.issues.getLabel({...context.repo,name:'trend-radar'}); }
             catch(error) {
@@ -155,7 +322,7 @@ jobs:
             const body = [
               ...rows.map(marker),'# 公式情報確認・編集待ち',
               `調査・非公開下書き・更新対象候補: ${run} (review-packet.json / drafts/)`,
-              ...rows.flatMap(r=>['',`## ${r.model}`,`- 公式発表日: ${r.announcementDate}`,`- 公式資料: ${r.sourceUrl}`,`- 分類: ${r.categories.join(' / ')}`,`- 対象候補: ${r.targets.join(', ') || '新規ページ候補'}`,`- 状態: ${r.status}`]),
+              ...rows.flatMap(r=>['',`## ${r.model}`,`- 公式発表日: ${r.announcementDate}`,`- 公式資料: ${r.sourceUrl}`,`- 分類: ${r.categories.join(' / ')}`,`- 対象候補: ${r.targets.join(', ') || '新規ページ候補'}`,`- 状態: ${r.status}（前回: ${r.priorStatus || '未登録'}）`]),
               '', '数値・装備・国内適用範囲は未確定。公式資料を精査し、隔離PRと既存CI・固定SHAの公開候補を作成してください。',
               '本番反映は既存の保護環境とOWNER承認を必須とし、未公開URLを混入させないこと。',
             ].join('\n');

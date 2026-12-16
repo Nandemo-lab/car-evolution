@@ -170,15 +170,36 @@ if (fixture) {
           html = await page.content();
         } finally { await browser.close(); }
       }
-      const coverage = listingCoverage(html,source,now,config.lookbackDays);
-      if (coverage && !coverage.complete) status.holds.push({maker:source.maker,url:source.manualFullListing,reason:'limited-newsroom-listing-window-manual-review-required',oldest:coverage.oldest});
+      let coverage = listingCoverage(html,source,now,config.lookbackDays);
+      if (coverage && !coverage.complete && source.manualFullListing) {
+        // The main newsroom exposes only the newest entries. Try its official searchable archive once.
+        try {
+          if (!officialUrl(source.manualFullListing,source.url) || !process.env.RADAR_PLAYWRIGHT_MODULE) throw Error('Official archive unavailable');
+          const { chromium }=await import(process.env.RADAR_PLAYWRIGHT_MODULE);
+          const browser=await chromium.launch({headless:true});
+          try {
+            const page=await browser.newPage();
+            await page.route('**/*', route=>officialUrl(route.request().url(),source.url)?route.continue():route.abort());
+            await page.goto(source.manualFullListing,{waitUntil:'domcontentloaded',timeout:30000});
+            await page.locator('a[href*="/newsroom/newsrelease/20"]').first().waitFor({timeout:15000});
+            html += await page.content();
+            coverage=listingCoverage(html,source,now,config.lookbackDays);
+          } finally { await browser.close(); }
+        } catch(error) {
+          status.holds.push({maker:source.maker,url:source.manualFullListing,reason:'official-archive-fetch-failed',detail:error.message});
+        }
+      }
+      if (coverage && !coverage.complete) {
+        status.holds.push({maker:source.maker,url:source.manualFullListing,reason:'limited-newsroom-listing-window-manual-review-required',oldest:coverage.oldest});
+        status.errors.push(source.maker+': entire lookback window not proven; recovery required');
+      }
       const discovered = discoverLinks(html, source, config).filter(item => {
         const date = dateFromUrl(item.url);
         const oldYear = new URL(item.url).pathname.match(/\/(20\d{2})\//)?.[1];
         if (oldYear && Number(oldYear) < now.getFullYear()-1) return false;
         return !date || isRecent(date) || now - date <= (config.lookbackDays + 1) * 86400000;
       });
-      const queue = discovered.slice(0, 12);
+      const queue = discovered.slice(0, 20);
       if (!/<a\b/i.test(html)) throw new Error('No links in official newsroom response');
       if (discovered.length > queue.length) status.errors.push(`${source.maker}: detail discovery limit reached; manual coverage review needed`);
       const items = [];
@@ -255,7 +276,7 @@ for (const item of official) {
 
 status.candidates.sort((a, b) => b.total - a.total || a.model.localeCompare(b.model, 'ja'));
 const fingerprint = createHash('sha256')
-  .update(status.candidates.map((candidate) => `${candidate.model}|${candidate.url}|${candidate.date}`).join('\n'))
+  .update(status.candidates.map((candidate) => `${candidate.model}|${candidate.url}|${candidate.date}|${candidate.evidenceRevision || 'fixture'}`).join('\n'))
   .digest('hex')
   .slice(0, 16);
 status.fingerprint = fingerprint;

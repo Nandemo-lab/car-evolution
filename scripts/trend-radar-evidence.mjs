@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 // Official source evidence is not an editorial approval. Never copy source bodies
 // into production data, and never infer individual grades, prices or dimensions.
 export function normalize(value = '') {
@@ -43,7 +44,7 @@ export function officialUrl(href, base) {
   } catch { return null }
 }
 const overseas = /中国合弁|東風日産|(?:中国|欧州|米国|インド|タイ|ラテンアメリカ|北米|豪州|オーストラリア|ニュージーランド|中東|海外)(?:の)?(?:市場|向け|専用)|広州モーターショー|海外専用|(?:オーストラリア|ニュージーランド|豪州)(?:・|、|と|および)?(?:ニュージーランド)?で(?:発売|販売)/
-const nonCar = /B-Roll|走行動画|純正アクセサリー|用品|ボディキット|イベント|出展|二輪|バイク|ライディング|シミュレーター|ジャーナリスト|研究者|RJC|受賞|周年|スーパースポーツ|スポーツツアラー|EICMA/i
+const nonCar = /B-Roll|原付|モーターサイクル|スクーター|二輪免許|走行動画|純正アクセサリー|用品|ボディキット|イベント|出展|二輪|バイク|ライディング|シミュレーター|ジャーナリスト|研究者|RJC|受賞|周年|スーパースポーツ|スポーツツアラー|EICMA/i
 const domestic = /日本(?:の)?(?:市場|国内|で発売|向け|導入|のお客様)|国内(?:市場|発売|向け|導入|仕様)|全国メーカー希望小売価格|全国の販売店|全国のHonda Cars/
 // A Japanese-language release about a global model is not proof of domestic sales.
 // Match the market and planned sale in the same sentence; a reference to an
@@ -90,7 +91,10 @@ export function verifyDetail(html, url, source, config, now) {
   const title = h1.find(t=>categories(t).length) || textOf(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1])
   const cats = categories(title)
   if (!cats.length || nonCar.test(title)) return {reason:'not-vehicle-change'}
-  const article = body.slice(0,7000)
+  const headingIndex = html.search(/<h1\b/i)
+  const candidateText = headingIndex >= 0 ? textOf(html.slice(headingIndex).split(/<footer\b/i)[0]) : body
+  const article = candidateText.slice(0,7000)
+  if (/(?:日本|国内)(?:への|での|における|の)?(?:導入|販売|発売)(?:時期|予定)?(?:は|については|が)?(?:現時点では)?(?:未定|未発表|予定なし|予定はない)/.test(article)) return {reason:'model-or-domestic-scope-unverified'}
   const explicitJapan = explicitDomesticLaunch.test(article)
   if (overseas.test(title) || (overseas.test(article.slice(0,4500)) && !domestic.test(article.slice(0,4500)) && !explicitJapan)) return {reason:'overseas'}
   if (internationalLaunch.test(title+' '+article.slice(0,4500)) && !explicitJapan) return {reason:'model-or-domestic-scope-unverified'}
@@ -109,7 +113,11 @@ export function verifyDetail(html, url, source, config, now) {
   if (!date) return {reason:'publication-date-unverified'}
   const ageDays = (Date.parse(dateJst(now)) - Date.parse(dateJst(date))) / 86400000
   if (ageDays < 0 || ageDays > config.lookbackDays) return {reason:'outside-window'}
-  return {items: models.map(m=>({maker:source.maker, model:m.name, title:title.slice(0,160), date:dateJst(date), url, categories:cats, evidence:'official-detail', discovered:!!m.discovered}))}
+  // Detail facts are not copied to the site: only change categories and a revision digest.
+  // Prices printed in release tables are evidence to inspect, not proof of a price increase.
+  const factualCategories = [...new Set([...cats, ...categories(article).filter(c=>c === '価格改定' || c === 'グレード・装備・諸元' || c === '販売・生産終了')])]
+  const evidenceRevision = createHash('sha256').update(normalize(candidateText.slice(0,40000))).digest('hex')
+  return {items: models.map(m=>({maker:source.maker, model:m.name, title:title.slice(0,160), date:dateJst(date), url, categories:factualCategories, priceTablePresent:/希望小売価格|車両本体価格|税込価格/.test(candidateText), evidenceRevision, evidence:'official-detail', discovered:!!m.discovered}))}
 }
 
 export function listingCoverage(html,source,now,lookbackDays) {
