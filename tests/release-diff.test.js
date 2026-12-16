@@ -33,3 +33,17 @@ test('release evidence binds one exact candidate to the confirmed live baseline'
   assert.match(approvalMarkdown(evidence), /Production deployment: not performed/)
   assert.throws(() => approvalEvidence(report, { ...baseline, lastOwnerConfirmedProduction: { ...baseline.lastOwnerConfirmedProduction, urlCount: 3 } }, 'b'.repeat(40)), /differs from confirmed baseline/)
 })
+
+test('661 confirmed baseline refuses release evidence after a 461 URL rollback', () => {
+  const live = Array.from({ length: 661 }, (_, i) => i ? `/published-${i}.html` : '/')
+  const baseline = {
+    site: 'https://carvista.jp',
+    lastOwnerConfirmedProduction: { sourceSha: '93b7bf20dbf4048979774110070f5df0f81db896',
+      workerVersion: '4da469c5-d5b0-4d78-9922-c87dad789d62', urlCount: 661 },
+    protectedInvariants: [], forbiddenWithoutOwnerApproval: [],
+  }
+  const candidate = sitemap(...live, '/future.html')
+  assert.equal(approvalEvidence(compareSitemaps(sitemap(...live), candidate), baseline, 'b'.repeat(40)).candidate.newUrlCount, 1)
+  assert.throws(() => approvalEvidence(compareSitemaps(sitemap(...live.slice(0, 461)), candidate), baseline, 'b'.repeat(40)),
+    /live URL count 461 differs from confirmed baseline 661/)
+})

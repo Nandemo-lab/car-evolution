@@ -37,16 +37,16 @@ jobs:
       - name: Build candidate and run all static quality gates
         if: steps.scope.outputs.run == 'true'
         run: npm run build:cloudflare
-      - name: Package the published 461 URLs as a repair-only regression
+      - name: Package the confirmed published URLs as a repair-only regression
         if: steps.scope.outputs.run == 'true'
         run: |
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
-          node scripts/staged-release-candidate.mjs repair /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged "$GITHUB_SHA"
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged "$GITHUB_SHA" docs/operations/production-baseline.json
       - name: Start isolated stage preview
         if: steps.scope.outputs.run == 'true'
         run: |
           python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/carvista-phase-n-staged > /tmp/carvista-stage-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
-      - name: Check 461 hydrated pages, canonicals, and deferred 404s
+      - name: Check every hydrated published page, canonical, and deferred 404
         if: steps.scope.outputs.run == 'true'
         run: node scripts/staged-release-browser-gate.mjs /tmp/carvista-phase-n-staged

@@ -29,8 +29,8 @@ jobs:
       - name: Compare candidate URLs with current published sitemap
         run: |
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-sitemap.xml
+          node scripts/staged-release-candidate.mjs repair /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged "${{ github.event.pull_request.head.sha || github.sha }}" docs/operations/production-baseline.json
           node scripts/release-diff.mjs /tmp/carvista-live-sitemap.xml dist/sitemap.xml release-evidence docs/operations/production-baseline.json "${{ github.event.pull_request.head.sha || github.sha }}"
-          node scripts/staged-release-candidate.mjs repair /tmp/carvista-live-sitemap.xml dist/sitemap.xml dist /tmp/carvista-phase-n-staged "${{ github.event.pull_request.head.sha || github.sha }}"
           cp /tmp/carvista-phase-n-staged/phase-n-release-manifest.json release-evidence/
           cp /tmp/carvista-phase-n-staged/sitemap.xml release-evidence/phase-n-staged-sitemap.xml
       - name: Preserve publication and indexing review files
