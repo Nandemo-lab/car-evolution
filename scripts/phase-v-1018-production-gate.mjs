@@ -23,16 +23,18 @@ export function validatePin(pin, requireWorker = true) {
   for (const name of ['stageSelectionSha256','stageSitemapSha256','baselinePathsSha256']) assert(HASH.test(pin[name]), name)
   for (const name of ['stageRunId','stageArtifactId','baselineReleaseRunId','baselineReleaseAttempt']) assert(Number.isSafeInteger(pin[name]) && pin[name] > 0, name)
   assert.equal(pin.baselineUrlCount, 1010)
-  assert.equal(pin.sourceUrlCount, 1042)
+  assert.equal(pin.sourceUrlCount, 1043)
   assert.equal(pin.stageUrlCount, 1018)
   assert.equal(pin.selectedUrlCount, 8)
-  assert.equal(pin.deferredUrlCount, 24)
-  assert.equal(pin.stageArtifactName, 'carvista-1018-night-isolated-review')
-  assert.equal(pin.stageBranch, 'codex/trend-1018-night-stage-20261216')
+  assert.equal(pin.deferredUrlCount, 25)
+  assert.equal(pin.stageArtifactName, 'carvista-1018-affiliate-isolated-review')
+  assert.equal(pin.stageBranch, 'codex/phase-v-1018-affiliate-stage-20261217')
   assert.equal(pin.stageWorkflow, 'trend-next-expansion-qa.yml')
   assert.equal(pin.stageSelectionPath, 'docs/operations/phase-v-1018-night-fixed-selection.json')
   if (requireWorker) assert(UUID.test(pin.baselineWorkerVersion ?? ''), 'Unconfirmed rollback Worker: do not dispatch')
   else assert(pin.baselineWorkerVersion === null || UUID.test(pin.baselineWorkerVersion), 'Invalid Worker pin')
+  assert.equal(typeof pin.mediaRegistrationVerified, 'boolean', 'Missing A8 media verification state')
+  if (requireWorker) assert.equal(pin.mediaRegistrationVerified, true, 'Unconfirmed A8 registered media: do not dispatch')
   return pin
 }
 
@@ -74,6 +76,7 @@ export function validateSelection(pin, bytes) {
   assert(selected.every(path => !withheld.includes(path)), 'Selection leaks withheld path')
   assert(withheld.includes('/sale-loan-balance-purchase-cash.html'), 'Sale funding page must remain withheld')
   assert(withheld.includes('/rex-raize-2026-hybrid-grade-price.html'), 'Rex/Raize page must remain withheld')
+  assert(withheld.includes('/rav4-50-2019-x-vs-gz-tire-replacement-cost.html'), 'RAV4 tire comparison must remain withheld')
   return {selected, withheld}
 }
 
@@ -126,14 +129,14 @@ export function prepareReviewers(pin, candidate) {
   }
   // Exactly the reviewed isolated recipe; no built HTML/assets are rewritten by these audit overlays.
   patch('phase-v-1018-candidate-gate.mjs', [
-    ['selection.candidateCount!==1041','selection.candidateCount!==1042'],
-    ['candidatePaths.length!==1041','candidatePaths.length!==1042'],
-    ['new Set(candidatePaths).size!==1041','new Set(candidatePaths).size!==1042'],
-    ['"/tanto-2022-funcross-vs-custom.html"','"/tanto-2022-funcross-vs-custom.html",\n  "/rex-raize-2026-hybrid-grade-price.html"'],
+    ['selection.candidateCount!==1041','selection.candidateCount!==1043'],
+    ['candidatePaths.length!==1041','candidatePaths.length!==1043'],
+    ['new Set(candidatePaths).size!==1041','new Set(candidatePaths).size!==1043'],
+    ['"/tanto-2022-funcross-vs-custom.html"','"/tanto-2022-funcross-vs-custom.html",\n  "/rex-raize-2026-hybrid-grade-price.html",\n  "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"'],
     ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||',`if (candidateSha!=='${pin.sourceSha}' || !/^[a-f0-9]{40}$/.test(candidateSha) ||`],
   ])
   patch('staged-release-browser-gate.mjs', [
-    ['assert.equal(manifest.deferredUrlCount, 23)',`assert.equal(manifest.deferredUrlCount, 24)\n  assert.equal(manifest.candidateSha, '${pin.sourceSha}')`],
+    ['assert.equal(manifest.deferredUrlCount, 23)',`assert.equal(manifest.deferredUrlCount, 25)\n  assert.equal(manifest.candidateSha, '${pin.sourceSha}')`],
     ["if (origin.startsWith('http://127.0.0.1:')) await page.route", "await page.route"],
   ])
   patch('affiliate-dom-gate.mjs', [

@@ -1,54 +1,10 @@
-# CarVista 1018 protected release preparation (2026-12-16)
-This is a draft-only implementation. Do not dispatch or merge until the exact active
-fbd034a Worker version, reviewed workflow SHA and existing protected environment
-have been independently confirmed. A null baselineWorkerVersion in the pin file
-is intentionally fail-closed.
+# CarVista 1018 protected release preparation (2026-12-17)
 
-Reviewed evidence:
-- Current protected production: fbd034ae9f60942de9f6c121b798ec57366a3406,
-  run 49794625484 attempt 2 success, 1010 paths.
-- Candidate source 138fcf32f19ddd4adf8adf91e4b2b81b30010330;
-  isolation gate a9dff245d942cd0776b728ac325c221191bc80c2,
-  successful run 49817531473, artifact 17010436102.
-- Exact 1010 baseline path digest, 1018 staged sitemap bytes digest, selection bytes
-  digest and prior/stage run IDs are in phase-v-1018-production-pin.json.
-  The only eight candidate additions are those in the reviewed fixed selection.
-  All 24 others, including sale funding and Rex/Raize, must remain withheld.
-- Do not merge the old source workflow or overwrite either pinned candidate.
-  Only this release preparation concerns the eventual 1018 publish.
-
-Before an OWNER approval:
-1. Read Cloudflare carvista-static Deployments; verify the active deployment is one
-   version with 100% traffic, correlates to the successful fbd034a release, and
-   is recorded as the exact rollback UUID in the reviewed pin. Never use a
-   previous deployment's rollback UUID. If the source correlation, UUID or
-   protection cannot be established, stop.
-2. Review this implementation and all CI/checks; only integrate this isolated
-   release workflow if the existing review and deployment protections are intact.
-   Verify there are no concurrent production jobs. Existing Workflow SHA,
-   stage run and rollback UUID inputs are mandatory.
-3. Use the main-only manual workflow phase-v-1018-deploy.yml with the exact
-   reviewed main SHA, stage run 49817531473 and exact current Worker UUID.
-   OWNER approves the existing carvista-production deployment environment.
-   Do not bypass approval or configure automatic publishing.
-
-The workflow checks the pinned GitHub source/stage/previous production run,
-the exact live baseline and staged sitemap, every selected and withheld URL,
-approved images and fonts, browser layout, six existing advertisements, seven
-prior edited official facts, and the local Worker runtime. Browser audits block
-all third-party traffic, including advertisement and analytics requests. The
-published package excludes the audit manifest. The active Worker version is
-checked twice before deployment and again after audit. Bounded transport
-retries never excuse HTTP/canonical/hash errors; only the existing exact edge
-test admits one initial transient 404 retry. Any deploy or post-deploy error
-triggers rollback to the captured 1010 Worker and restoration checks. A
-runner disappearance or forced cancellation may prevent automatic recovery;
-the rollback UUID and protected manual restoration procedure must remain
-available. Do not report publication before the protected job passes.
-
-Pre-draft verification: eight node:test safety cases; actual artifact 17010436102
-manifest, 1018 sitemap, diff and selection matched the new verifier against the
-exact 1010 baseline; reviewer overlays applied to the pinned source scripts;
-YAML, bash and Node syntax validated. No production dispatch, deployment or
-Cloudflare changes were performed by this preparation. Real protected runtime
-and Cloudflare credentials are only verified during the future approved job.
+- Existing protected production: fbd034ae9f60942de9f6c121b798ec57366a3406, run 49794625484 attempt 2 success; 1010 paths. Cloudflare Dashboard confirms current single 100% version bb618044-54fc-4efc-bd8a-42b617352151 and release timestamp correlation. The workflow independently checks the version before deployment. No production settings changed.
+- Fixed source fda53b802c242b32d4abc0fde8de3f7c460ac88c, review gate c71255f5b5817ab9a6f8faffbddb744d86b00751, stage run 49932145448. The fixed selected eight paths add to the existing 1010. All 25 other source routes remain withheld (including RAV4 tire, sale funding, Rex/Raize). The source is 1043 routes, the package 1018.
+- Two existing approved A8 programs; official materials selected under the CarVista media. The source retains six existing valuation slots and introduces 13 stock-search and three independent additional valuation placements. Two overlap candidates resolve to stock search, not duplicate ads. No unapproved advertising or new application; no ad clicks/requests from tests. Final check of the registered live media domain requires A8 additional authentication before scheduling the production deployment. The verified stage evidence is now complete, but the additional registered-domain check is still outstanding. The pin has mediaRegistrationVerified=false and dispatch fails closed. Keep this draft until the check is complete.
+- Public deployment must remain main-only and manually approved by the existing protected carvista-production environment. No bypass or changes to the existing policy. Verify that no concurrent production job is active.
+- Existing reviewer overlays enforce the immutable selection, full staged sitemap bytes, exact 1010 baseline, HTTP/canonical/404, images, fonts, seven previously edited official facts, selected eight at three mobile widths, and prior six ads. The release also verifies the actual new official material DOM and event metadata at three widths before and after deployment, never sending any advertising/analytics requests. The preflight baseline is still tested against its previous six published placements.
+- Any post-deployment failure triggers rollback and verifies the baseline. Forced cancellation or runner disappearance may prevent automatic recovery, so retain the exact rollback UUID and ordinary protected restoration procedure. Never report production success until the protected run passes.
+- The existing Trend Radar and 12/23,12/24 tasks are preserved. Once a release is verified, update the production inventory pin and full managed-campaign scope check; do not describe the current six-slot pin as evidence for the new source. A8 current agreement and live destination monitoring require authenticated official console confirmation, not a real advertising click.
+- Local safety tests 8/8 passed; corrected disclosure HTML regression passed. Prior nominal success 49930314017 is NOT valid release evidence (zero-byte managed audit). The intermediate shared analytics dynamic import failed Vite config bundling. It was discarded; the corrected source uses a scoped Vite pre-transform module entry and restores shared analytics. Corrected gate uses pipefail, validates no unbundled source paths, and requires nonempty exact 66-condition JSON. Corrected run 49932145448 succeeded; independently downloaded artifact 17060332907 contains nonempty 66/66 managed ad conditions, 13 stock + 3 new valuation + 6 legacy, zero real advertiser clicks/impressions, 1018 HTTP/canonical and 25 withheld 404s, 364 images and zero browser/asset failures. Exact source, gate, artifact and selection/sitemap digests are pinned. No dispatch performed.

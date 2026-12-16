@@ -16,6 +16,9 @@ on:
         type: string
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
   actions: read
 concurrency:
   group: carvista-static-production
@@ -46,20 +49,20 @@ jobs:
           node --test review/tests/phase-v-1018-production-gate.test.js
       - uses: actions/checkout@v4
         with:
-          ref: 138fcf32f19ddd4adf8adf91e4b2b81b30010330
+          ref: fda53b802c242b32d4abc0fde8de3f7c460ac88c
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: a9dff245d942cd0776b728ac325c221191bc80c2
+          ref: c71255f5b5817ab9a6f8faffbddb744d86b00751
           path: gate
           persist-credentials: false
       - name: Require exact successful isolated stage and previous protected release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 138fcf32f19ddd4adf8adf91e4b2b81b30010330
-          test "$(git -C gate rev-parse HEAD)" = a9dff245d942cd0776b728ac325c221191bc80c2
+          test "$(git -C candidate rev-parse HEAD)" = fda53b802c242b32d4abc0fde8de3f7c460ac88c
+          test "$(git -C gate rev-parse HEAD)" = c71255f5b5817ab9a6f8faffbddb744d86b00751
           node review/scripts/phase-v-1018-production-gate.mjs dependencies
       - name: Confirm live Worker matches reviewed 100 percent rollback version
         env:
@@ -67,7 +70,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
           EXPECTED_WORKER: ${{ inputs.expected_previous_worker_version }}
         run: node review/scripts/phase-v-1018-production-gate.mjs active
-      - name: Build fixed 1042 source and preserve all approved assets
+      - name: Build fixed 1043 source and preserve all approved assets
         working-directory: candidate
         run: |
           npm ci
@@ -87,7 +90,7 @@ jobs:
           node candidate/scripts/staged-release-candidate.mjs package \
             /tmp/carvista-1010-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
             candidate/release-staged gate/docs/operations/phase-v-1018-night-fixed-selection.json \
-            138fcf32f19ddd4adf8adf91e4b2b81b30010330
+            fda53b802c242b32d4abc0fde8de3f7c460ac88c
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1010-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
           node review/scripts/phase-v-1018-production-gate.mjs package \
@@ -153,6 +156,8 @@ jobs:
           mv dist dist-source
           ln -s release-staged dist
           timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-ads.json
+          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged | tee ../release-evidence/staged-managed-ads.json
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==66 || r.authorizedStockPages!==13 || r.authorizedAdditionalValuationPages!==3 || r.legacyValuationPages!==6 || r.realAdClicks!==0 || r.realImpressions!==0) process.exit(1)' ../release-evidence/staged-managed-ads.json
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/preflight-ads.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs http://127.0.0.1:4182 all | tee ../release-evidence/staged-selected-official.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/preflight-official.json
@@ -235,7 +240,7 @@ jobs:
             sleep 20
           done
           exit 1
-      - name: Verify live browser, 24 withheld paths, prior seven facts and selected eight at three widths
+      - name: Verify live browser, 25 withheld paths, prior seven facts and selected eight at three widths
         run: |
           set -o pipefail
           cp /tmp/carvista-1018-manifest.json candidate/release-staged/phase-n-release-manifest.json
@@ -243,6 +248,8 @@ jobs:
           node review/scripts/phase-v-1018-production-gate.mjs absent gate/docs/operations/phase-v-1018-night-fixed-selection.json https://carvista.jp post
           cd candidate
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
+          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged | tee ../release-evidence/live-managed-ads.json
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==66 || r.authorizedStockPages!==13 || r.authorizedAdditionalValuationPages!==3 || r.legacyValuationPages!==6 || r.realAdClicks!==0 || r.realImpressions!==0) process.exit(1)' ../release-evidence/live-managed-ads.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp all | tee ../release-evidence/live-selected-official.json
       - name: Reconfirm reviewed new Worker remains the only active version
         env:

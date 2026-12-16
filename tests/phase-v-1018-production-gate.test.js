@@ -7,23 +7,23 @@ import { validatePin,verifyDispatch,validateSelection,verifyPackage,verifyRunEvi
 const approvedPin=JSON.parse(readFileSync(new URL('../docs/operations/phase-v-1018-production-pin.json',import.meta.url),'utf8'))
 const worker='a1b2c3d4-1234-1234-1234-123456789abc'
 const workflowSha='1'.repeat(40)
-const base={...approvedPin,baselineWorkerVersion:worker}
+const base={...approvedPin,baselineWorkerVersion:worker,mediaRegistrationVerified:true}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const xml=paths=>Buffer.from('<urlset>'+paths.map(p=>'<url><loc>https://carvista.jp'+p+'</loc></url>').join('')+'</urlset>')
 function packageFixture() {
   const baseline=Array.from({length:1010},(_,i)=>'/live-'+i+'.html')
   const selected=Array.from({length:8},(_,i)=>'/new-'+i+'.html')
-  const withheld=['/sale-loan-balance-purchase-cash.html','/rex-raize-2026-hybrid-grade-price.html',
+  const withheld=['/sale-loan-balance-purchase-cash.html','/rex-raize-2026-hybrid-grade-price.html','/rav4-50-2019-x-vs-gz-tire-replacement-cost.html',
     ...Array.from({length:22},(_,i)=>'/held-'+i+'.html')]
   const staged=[...baseline,...selected]
   const baselinePathsSha256=sha(Buffer.from([...baseline].sort().join('\n')+'\n'))
   const selectionBytes=Buffer.from(JSON.stringify({version:1,releaseType:'staged-expansion-1018',sourceCandidateSha:base.sourceSha,
-    baselineUrlCount:1010,baselineSha256:baselinePathsSha256,candidateCount:1042,targetCount:8,
+    baselineUrlCount:1010,baselineSha256:baselinePathsSha256,candidateCount:1043,targetCount:8,
     selected:selected.map(path=>({path})),deferred:withheld,approvalState:'OWNER_APPROVAL_REQUIRED',publicationPerformed:false}))
   const baselineXml=xml(baseline),stagedXml=xml(staged)
   const pin={...base,baselinePathsSha256,stageSelectionSha256:sha(selectionBytes),stageSitemapSha256:sha(stagedXml)}
   const manifest={releaseType:'staged-expansion-1018',candidateSha:pin.sourceSha,approvalState:'OWNER_APPROVAL_REQUIRED',
-    publicationPerformed:false,indexingPerformed:false,liveUrlCount:1010,addedUrlCount:8,stagedUrlCount:1018,deferredUrlCount:24,
+    publicationPerformed:false,indexingPerformed:false,liveUrlCount:1010,addedUrlCount:8,stagedUrlCount:1018,deferredUrlCount:25,
     deferredRedirects:0,selectedPaths:selected,deferredWithoutRedirect:withheld,evidence:staged.map(path=>({path})),
     checks:{liveUrlsPreserved:true,selfCanonical:true,noNoindex:true,localImagesPresent:true,runtimeDeferredLinksFiltered:true}}
   const diff={previousUrlCount:1010,candidateUrlCount:1018,newUrlCount:8,removed:[],indexingQueue:selected.map(path=>'https://carvista.jp'+path)}
@@ -32,17 +32,18 @@ function packageFixture() {
 const dispatch={ref:'refs/heads/main',githubSha:workflowSha,expectedSha:workflowSha,expectedWorker:worker,stageRunId:String(base.stageRunId)}
 test('unconfirmed pin cannot dispatch; complete reviewed input is required',()=>{
   assert.throws(()=>verifyDispatch({...base,baselineWorkerVersion:null},dispatch),/Unconfirmed/)
+  assert.throws(()=>verifyDispatch({...base,mediaRegistrationVerified:false},dispatch),/Unconfirmed A8/)
   assert.doesNotThrow(()=>verifyDispatch(base,dispatch))
   for(const changes of [{ref:'refs/heads/codex/draft'},{expectedSha:'2'.repeat(40)},{stageRunId:'999'},{expectedWorker:'ffffffff-ffff-ffff-ffff-ffffffffffff'}]) assert.throws(()=>verifyDispatch(base,{...dispatch,...changes}))
   assert.doesNotThrow(()=>validatePin(approvedPin,false))
 })
-test('exact fixed 1010 + 8 succeeds; 24 withheld and baseline stable',()=>{
+test('exact fixed 1010 + 8 succeeds; 25 withheld and baseline stable',()=>{
   const f=packageFixture(), result=verifyPackage(f.pin,f)
   assert.equal(result.baseline.length,1010)
   assert.equal(result.staged.length,1018)
-  assert.equal(result.withheld.length,24)
+  assert.equal(result.withheld.length,25)
   const manifest=baselineManifest(f.pin,f.baselineXml,f.selectionBytes)
-  assert.equal(manifest.deferredWithoutRedirect.length,32)
+  assert.equal(manifest.deferredWithoutRedirect.length,33)
   assert.equal(manifest.publicationPerformed,false)
 })
 test('wrong baseline, stage bytes, missing URL or leaked held URL cannot deploy',()=>{
