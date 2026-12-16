@@ -1,7 +1,7 @@
-name: CarVista 1010 URL same-count source refresh isolated
+name: CarVista ROOX 1010 URL official editorial refresh isolated
 on:
   push:
-    branches: ['codex/phase-u-1010-source-refresh-stage-20261216']
+    branches: ['codex/roox-1010-trend-refresh-stage-20261216']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 4d17de4099efd30e708dcc7ad1b09d8900f643d4
+          ref: e057dae2ffe2550eddb641502d3833ceec139c9c
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,7 +23,7 @@ jobs:
           node-version: '22'
       - name: Build frozen candidate and protect approved images
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 4d17de4099efd30e708dcc7ad1b09d8900f643d4
+          test "$(git -C candidate rev-parse HEAD)" = e057dae2ffe2550eddb641502d3833ceec139c9c
           cd candidate
           npm ci
           npm run build:cloudflare > /tmp/carvista-1010-refresh-build.log 2>&1 || { tail -80 /tmp/carvista-1010-refresh-build.log; exit 1; }
@@ -33,9 +33,9 @@ jobs:
       - name: Freeze actual 1010 URL baseline and package content-only update
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-1010.xml
-          node candidate/scripts/staged-release-candidate.mjs repair \
+          node gate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-live-1010.xml candidate/dist/sitemap.xml candidate/dist \
-            /tmp/carvista-1010-refresh-stage 4d17de4099efd30e708dcc7ad1b09d8900f643d4 \
+            /tmp/carvista-1010-refresh-stage e057dae2ffe2550eddb641502d3833ceec139c9c \
             gate/docs/operations/phase-u-1010-refresh-baseline.json
           cmp /tmp/carvista-live-1010.xml /tmp/carvista-1010-refresh-stage/sitemap.xml
           node --input-type=module <<'NODE'
@@ -64,6 +64,25 @@ jobs:
           ln -s /tmp/carvista-1010-refresh-stage gate/dist
           cd gate
           node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
+      - name: Check the exact edited pages on all three mobile widths
+        working-directory: gate
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright'
+          const browser = await chromium.launch({headless:true})
+          try {
+            for(const width of [375,390,430]) {
+              const page=await browser.newPage({viewport:{width,height:844}})
+              for(const path of ['/cars/roox.html','/roox-b4-vs-bb.html']) {
+                const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
+                const result=await page.evaluate(()=>({text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:[...document.images].filter(x=>!x.complete||!x.naturalWidth).length}))
+                if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width)
+              }
+              await page.close()
+            }
+            console.log('ROOX 2 pages x 3 widths passed')
+          } finally { await browser.close() }
+          NODE
       - name: Save isolated review evidence
         if: always()
         uses: actions/upload-artifact@v5
