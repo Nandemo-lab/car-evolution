@@ -75,8 +75,10 @@ jobs:
               const page=await browser.newPage({viewport:{width,height:844}})
               for(const path of ['/cars/roox.html','/roox-b4-vs-bb.html']) {
                 const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
+                await page.waitForFunction(()=>window.__carvistaStageGuardReady===true)
+                if(path==='/cars/roox.html') {await page.locator('#generation-guide-summary').click()}
                 const result=await page.evaluate(async()=>{const images=[...document.images];for(const image of images) image.loading='eager';await Promise.allSettled(images.map(image=>image.decode()));return {text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:images.filter(x=>!x.complete||!x.naturalWidth).length}})
-                if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width)
+                if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width+' '+JSON.stringify({status:response.status(),price:result.text.includes('198万2,200円'),model:result.text.includes('ROCK CREEK'),overflow:result.overflow,broken:result.broken}))
               }
               await page.close()
             }
