@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { sitemapPaths } from './release-diff.mjs'
@@ -11,6 +12,7 @@ const essentialDecisionPaths = [
 ]
 const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const htmlFile = (dist, pathname) => join(dist, pathname === '/' ? 'index.html' : pathname.endsWith('/') ? `${pathname.slice(1)}index.html` : pathname.slice(1))
+const pathDigest = paths => createHash('sha256').update([...paths].sort().join('\n') + '\n').digest('hex')
 
 export function scoreReleasePage(pathname, html) {
   const official = [...html.matchAll(/href=["'](https:\/\/[^"']+)["']/g)]
@@ -146,13 +148,30 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   if (repair) {
     if (livePaths.length !== 261 || selectedRows.length || selection.targetCount !== 0) throw new Error('repair must retain exactly the 261 published URLs')
   } else if (productionRepair) {
-    if (livePaths.length !== 461 || selectedRows.length || selection.targetCount !== 0) throw new Error('production repair must retain exactly 461 published URLs')
+    const baseline = selection.productionBaseline
+    const expected = baseline?.urlCount ?? 461
+    if (![461, 661].includes(expected) || livePaths.length !== expected ||
+        selectedRows.length || selection.targetCount !== 0)
+      throw new Error(`production repair must retain exactly ${expected} published URLs`)
     const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
     const wave2Paths = fixed.selected.map(row => row.path)
     if (fixed.baselineUrlCount !== 261 || fixed.targetCount !== 200 ||
         fixed.sourceCandidateSha !== '8aec0800be174c069050e08f37b9ab34279119e4' ||
         new Set(wave2Paths).size !== 200 || wave2Paths.some(path => !live.has(path))) {
       throw new Error('live 461 URL sitemap differs from the fixed second wave')
+    }
+    if (expected === 661) {
+      const wave3 = JSON.parse(await readFile(new URL('../docs/operations/phase-o-wave3-urls.json', import.meta.url), 'utf8'))
+      const approved = [...wave3.baselinePaths, ...wave3.selected.map(row => row.path)]
+      if (baseline.sourceSha !== '93b7bf20dbf4048979774110070f5df0f81db896' ||
+          baseline.workerVersion !== '4da469c5-d5b0-4d78-9922-c87dad789d62' ||
+          baseline.fixedSelectionSha !== '4bffe3a54c59919d4543da112962942e5e7190b3' ||
+          wave3.baselineUrlCount !== 461 || wave3.targetCount !== 200 ||
+          wave3.wave2SourceSha !== fixed.sourceCandidateSha ||
+          approved.length !== 661 || new Set(approved).size !== 661 ||
+          pathDigest(approved) !== baseline.publishedPathsSha256 ||
+          pathDigest(livePaths) !== baseline.publishedPathsSha256)
+        throw new Error('live 661 URL sitemap differs from the confirmed third-wave baseline')
     }
   } else if (thousandRefresh) {
     if (livePaths.length !== 1000 || selectedRows.length || selection.targetCount !== 0)
@@ -241,7 +260,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
 
 async function cli() {
   const [command, liveFile, candidateFile, dist, output, fifth, sixth] = process.argv.slice(2)
-  if (!['select', 'package', 'repair', 'refresh'].includes(command)) throw new Error('usage: select LIVE CANDIDATE DIST OUTPUT TARGET SOURCE_SHA | package LIVE CANDIDATE DIST OUTPUT SELECTION SHA | repair LIVE CANDIDATE DIST OUTPUT SOURCE_SHA | refresh LIVE CANDIDATE DIST OUTPUT FROZEN_SELECTION SOURCE_SHA')
+  if (!['select', 'package', 'repair', 'refresh'].includes(command)) throw new Error('usage: select LIVE CANDIDATE DIST OUTPUT TARGET SOURCE_SHA | package LIVE CANDIDATE DIST OUTPUT SELECTION SHA | repair LIVE CANDIDATE DIST OUTPUT SOURCE_SHA BASELINE_JSON | refresh LIVE CANDIDATE DIST OUTPUT FROZEN_SELECTION SOURCE_SHA')
   const liveXml = await readFile(liveFile, 'utf8')
   const candidateXml = await readFile(candidateFile, 'utf8')
   if (command === 'select') {
@@ -252,7 +271,11 @@ async function cli() {
     await writeFile(output, JSON.stringify({ version: 1, sourceCandidateSha, policy: 'source-backed purchase and comparison pages; fixed before OWNER approval', targetCount, selected }, null, 2) + '\n')
     console.log(JSON.stringify({ targetCount, selected: selected.length, first: selected.slice(0, 5).map(row => row.path) }))
   } else {
-    const selection = command === 'repair' ? { releaseType: 'production-repair', targetCount: 0, selected: [] } : JSON.parse(await readFile(fifth, 'utf8'))
+    if (command === 'repair' && !sixth) throw new Error('repair requires confirmed production baseline JSON')
+    const selection = command === 'repair' ? {
+      releaseType: 'production-repair', targetCount: 0, selected: [],
+      productionBaseline: JSON.parse(await readFile(sixth, 'utf8')).lastOwnerConfirmedProduction,
+    } : JSON.parse(await readFile(fifth, 'utf8'))
     if (command === 'refresh' && selection.releaseType !== 'production-refresh-1000') throw new Error('refresh requires a frozen 1000 URL selection')
     const report = await auditAndPackageStage({ dist, output, liveXml, candidateXml, selection, candidateSha: command === 'repair' ? fifth : sixth })
     console.log(JSON.stringify({ candidateSha: report.candidateSha, live: report.liveUrlCount, added: report.addedUrlCount, staged: report.stagedUrlCount, deferred: report.deferredUrlCount, redirects: report.deferredRedirects, removedDeferredLinks: report.removedDeferredLinks }))
