@@ -20,5 +20,6 @@
 - 次：GSCの高表示・CTR低の既存車種ページを検索意図と内部リンクで改善。GA4で12/16に本番VOXYの承認済みカーネクスト広告を実クリックし、リアルタイムで `click_vehicle_valuation` 1件受信を確認。`usedCarSearch` は提携承認メールがある一方、正確なA8クリエイティブ・現行条件が未取得でコード上 `enabled:false`、実クリック検証不可。A8は12/8から新ログイン方式。新方式のメール/パスワード欄への安全な認証試行1回が拒否され、管理画面未アクセス。移行済みか・正しいログイン用メールアドレスかはOWNER確認が必要。成果との突合、期間別の広告クリック実数・確定報酬・維持費・純利益は未取得。[PR #725](https://github.com/Nandemo-lab/car-evolution/pull/725)はGSC実測（ヴェゼル車種ページ11クリック/535表示、CTR2.1%、順位8.2）に基づくタイトル・説明改善。4/4 CI成功後 `76976be6b7977fcbd7142cc50247e509e7119b2c` で統合済み。本番反映には別途保護同数更新とOWNER承認が必要。
 
 ## 復旧・制約
+- 1010同数更新の隔離準備：[PR #727](https://github.com/Nandemo-lab/car-evolution/pull/727)で確定1,010パス/旧Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`を固定。source `4d17de4099efd30e708dcc7ad1b09d8900f643d4`にPR #725/#726を含む。隔離run [49746424750](https://github.com/Nandemo-lab/car-evolution/actions/runs/49746424750)成功：全1,010 HTTP/canonical/ブラウザ、保留29件、ads.txtと所有権タグ1,010件、広告6枠エラー0。PR本体4系統CIのうちスマホ実行中。本番更新は未実施。次はCI後統合、保護用workflowをmainへレビュー統合、OWNER承認付きジョブで実配信/全件監査/切戻し。
 - 次回の公開では現行Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`を切り戻し先として固定し、保護環境のOWNER承認、全件HTTP/canonical/画像/sitemap/ブラウザ検査を維持する。今回のrunは旧1,000 Worker `1980523a-06c2-44ab-80e2-a20865bfed5a`へのrollbackをskipした。
 - Cloudflare Free/Workers Free、既存画像、SERENA C26 HOLD、カーネクスト6枠、広告一括停止、canonical/sitemap、保護環境/OWNER承認を維持。追加課金、DNS変更、保護環境迂回、他2サイト変更は禁止。GSC/GA4の期間指定値は上記実測。A8/AdSense報酬、運用費、純利益は未取得。
