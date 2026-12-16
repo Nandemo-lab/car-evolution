@@ -14,14 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5e91c96746e626c037a92fc8a278b40f3f7eafe6
+          ref: a0a82c0019ce0ebb1d44355d8b4dde236e865db8
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Build unchanged quality gate plus follow-up regression
         run: |
-          test "$(git rev-parse HEAD)" = 5e91c96746e626c037a92fc8a278b40f3f7eafe6
+          test "$(git rev-parse HEAD)" = a0a82c0019ce0ebb1d44355d8b4dde236e865db8
           npm ci
           npm run build:cloudflare > /tmp/carvista-followup.log 2>&1 || { grep -A12 -B2 '^not ok' /tmp/carvista-followup.log | head -80 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-followup.log | head -60 || true; tail -10 /tmp/carvista-followup.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -47,7 +47,8 @@ jobs:
             '/n-box-jf1-zenki-kouki.html':['2015','2011'],
             '/new-vs-used-ownership-cost.html':['新車','中古車'],
             '/rex-2026-g-z-hybrid-4wd-choice.html':['ライズ'],
-            '/cars/raize.html':['レックス']
+            '/cars/raize.html':['レックス'],
+            '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html':['110,000円','220,000円','330,000円']
           }
           try {
             for(const width of [375,390,430]){
@@ -62,6 +63,6 @@ jobs:
               }
               await page.close()
             }
-            console.log('5 modified/linked pages x 3 mobile widths; verified canonical, text and inbound links; no external traffic')
+            console.log('6 modified/linked pages x 3 mobile widths; verified canonical, text and inbound links; no external traffic')
           } finally {await browser.close()}
           NODE
