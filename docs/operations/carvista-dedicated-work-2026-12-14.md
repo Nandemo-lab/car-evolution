@@ -1,7 +1,7 @@
 # CarVista 専属Work 引き継ぎ（2026-12-16 JST）
 
 ## 固定点
-- 開発本線 `codex/phase-n-cont-integrated-20261204`、直近統合head `76976be6b7977fcbd7142cc50247e509e7119b2c`。候補1,039 URL、公式比較仕様3,169件（再集計未実施）。旧Work同時書込は未確認。変更は隔離ブランチで扱う。
+- 開発本線 `codex/phase-n-cont-integrated-20261204`、直近のコンテンツ統合head `c9979f6a225787d4e747300573ac5a1197f0e8c9`。候補1,039 URL、公式比較仕様3,169件（再集計未実施）。旧Work同時書込は未確認。変更は隔離ブランチで扱う。
 - 本番**1,010 URL**。[OWNER承認済みrun 49726456829](https://github.com/Nandemo-lab/car-evolution/actions/runs/49726456829) completed/success。source `60ed3d828cc8e270ec90e876da65a7dd820b97ca`、選定 `81921f0f6cfeed41ecccc94a3b734b71d4e06320`、新Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`、path SHA256 `99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e`。
 - 旧1,000 URL全保全・新規10・削除0。前後全件HTTP200/self canonical、画像364・フォント3エラー0、ブラウザ1,010件、保留29件404、広告6枠、追加10件の375/390/430px検査成功。初回成功、切り戻し未実行。RAV4、STEP WGN、VOXYおよび広告クリック計測は先行の同数更新で配信済み。GA4の専用広告クリックイベント受信は期間指定のイベント一覧で未確認（計測実クリック未実施）。
 - 第3弾5件404・第5弾初回Sienta404は再現せず、失敗時の元応答証拠不足で根因未確定。異常応答保存、有限再検査、旧Worker自動切り戻しを維持。
@@ -25,6 +25,11 @@
 - 月3万円純利益の仮定試算：費用0円、1成約報酬5,000円、広告クリック→成約5%、ユーザー→広告クリック2%なら6成約・120クリック・6,000ユーザー/月。報酬1万円なら3成約・60クリック・3,000ユーザー/月。いずれも未確認の条件で、現行28日GA4総ユーザー1,000との差を示すだけ。現状収益・不足額・必要流入の確定値はA8成果と運用費確認後に算定する。
 
 - GSCインデックス404一覧37件は最終更新12/11、表示された最終クロールは12/6–12/12。固定1,010公開リストと照合すると33件は現在公開済み、2件は品質保留中、残る2件は旧 `/voxy-generations.html` と不審な `/upload/*.m3u8`。この37件を現行404と断定しない。公開済み33件は12/16の本番全件HTTP検査に合格済みで、GSCの再クロール後に再分類する。保留URLへ無理に転送しない。
+
+## 隔週公式調査（2026-12-16確認）
+- [Trend Radar](https://github.com/Nandemo-lab/car-evolution/actions/workflows/trend-radar.yml) はactive。12/9の定期run [48203591898](https://github.com/Nandemo-lab/car-evolution/actions/runs/48203591898) は公式ソース取得エラー0・候補3件のIssue生成に成功。12/16の定期run [49743151496](https://github.com/Nandemo-lab/car-evolution/actions/runs/49743151496) は成功だが隔週gateで調査スキップ。次の予定は12/23水曜00:17 JST（GitHub Actionsの実起動は遅延し得る）。
+- 現状は公式発表から候補Issueまで。**諸元・価格の照合、既存記事/比較表/DBの更新、新車ページ生成、品質テスト、本番反映は自動化されていない**。候補Issueには二輪・非車両・海外市場案件が混入した。[PR #730](https://github.com/Nandemo-lab/car-evolution/pull/730) はJST隔週境界、車両候補フィルタ、候補0件でも実行証拠保存を修正するmain向け隔離PR。ローカル対象テスト3/3成功、CI・統合待ち。公開環境への自動配信権限は与えない。後続は公式変更の人手照合→既存コンテンツ差分のレビュー可能なPR→CI→保護環境OWNER承認で段階設計する。
+- GSC「クロール済み・未登録」3件は12/11時点の古い分類：`/favicon.ico`、公開済み`/serena-c28-2026-black-edition.html`、`/roomy-tank-thor-justy.html`。記事2件は現行配信/本文を確認し、重大な現行不具合の証拠なし。12/16 sitemap読込後の再クロール推移を見る。
 
 ## 復旧・制約
 - 1010同数更新の隔離準備：[PR #727](https://github.com/Nandemo-lab/car-evolution/pull/727)で確定1,010パス/旧Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`を固定。source `4d17de4099efd30e708dcc7ad1b09d8900f643d4`にPR #725/#726を含む。隔離run [49746424750](https://github.com/Nandemo-lab/car-evolution/actions/runs/49746424750)成功：全1,010 HTTP/canonical/ブラウザ、保留29件、ads.txtと所有権タグ1,010件、広告6枠エラー0。PR本体4/4 CI成功後 `39d48bae59980985b20deefd5078f75d03f6a96b` に統合。[保護workflow PR #728](https://github.com/Nandemo-lab/car-evolution/pull/728)をmain `3f21f7f8176178504d25c0abfb65d8ea118f0023`へ統合済み。YAML構造と全17 shell stepの構文検証成功。本番更新未実施。[保護ジョブ #49748452933](https://github.com/Nandemo-lab/car-evolution/actions/runs/49748452933)をmain SHA `3f21f7f8176178504d25c0abfb65d8ea118f0023`、隔離成功run `49746424750`、旧Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`で起動。現在 `carvista-production` のOWNER承認待ち。OWNERは直接実行画面で「Review deployments」→「carvista-production」→「Approve and deploy」。承認後にジョブの配信・1,010件のHTTP/canonical/sitemap/画像/スマホ/広告導線、旧URL維持、異常時旧Workerへの切り戻しを確認し、公開SHA/Workerを更新する。承認がない限り本番Workerは旧版のまま。
