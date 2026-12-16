@@ -592,6 +592,8 @@ function buildHomeTags(cars) {
 // no JSON-LD list to generate; just title/description/canonical/OGP
 // like any other static page.
 const EDITORIAL_GUIDES = {
+  'rex-2026-g-z-hybrid-4wd-choice.html': { name: 'スバル REX 2026年改良｜G・Zの2WD・4WD・ハイブリッドを比較', title: 'スバル REX 2026年改良｜G・Zの2WD・4WD・ハイブリッドを比較 | CarVista', description: '2026年11月改良のREXを6仕様の公式価格・駆動・装備で比較。Gの4WDとハイブリッドの同額、Z系ACCと黒いパックの違いを確認。', image: '/favicon.ico', models: [{ name: 'SUBARU REX', url: '/rex-2026-g-z-hybrid-4wd-choice.html' }] },
+  'ascent-2026-japan-touring-parking.html': { name: 'スバル アセント日本限定Touring｜左ハンドル7人乗りと車庫の確認', title: 'スバル アセント日本限定Touring｜左ハンドル7人乗りと車庫の確認 | CarVista', description: '国内導入150台のアセントTouringについて、7人・左ハンドル・全幅1930mm・重量2060kg・抽選期間・価格を確認。', image: '/favicon.ico', models: [{ name: 'SUBARU ASCENT Touring', url: '/ascent-2026-japan-touring-parking.html' }] },
   ...Object.fromEntries(phase134SubaruLegacy2006Guides.map(guide => [`${guide.slug}.html`, {
     name: guide.title,
     title: `${guide.title} | CarVista`,
