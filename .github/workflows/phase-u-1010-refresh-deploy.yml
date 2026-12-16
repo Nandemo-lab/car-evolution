@@ -44,12 +44,12 @@ jobs:
           test "$EXPECTED_WORKER" = c6f8e03b-87bc-4813-8032-2c9c023379bc
       - uses: actions/checkout@v4
         with:
-          ref: 4d17de4099efd30e708dcc7ad1b09d8900f643d4
+          ref: fbd034ae9f60942de9f6c121b798ec57366a3406
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 39d48bae59980985b20deefd5078f75d03f6a96b
+          ref: b0c64ea6e195cb4e088232219202c8c7eaedc614
           path: gate
           persist-credentials: false
       - name: Require successful isolated 1010 refresh package
@@ -57,12 +57,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STAGE_RUN_ID: ${{ inputs.successful_stage_run_id }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 4d17de4099efd30e708dcc7ad1b09d8900f643d4
-          test "$(git -C gate rev-parse HEAD)" = 39d48bae59980985b20deefd5078f75d03f6a96b
-          test "$STAGE_RUN_ID" = 49746424750
+          test "$(git -C candidate rev-parse HEAD)" = fbd034ae9f60942de9f6c121b798ec57366a3406
+          test "$(git -C gate rev-parse HEAD)" = b0c64ea6e195cb4e088232219202c8c7eaedc614
+          test "$STAGE_RUN_ID" = 49790079302
           node --input-type=module <<'NODE'
           for (const [id, sha, workflow, event] of [
-            [49746424750, 'a1830cb990802c28fb717e05ca32d7eeacdc4dd9', 'phase-u-1010-refresh-stage-only.yml', 'push'],
+            [49790079302, 'b0c64ea6e195cb4e088232219202c8c7eaedc614', 'phase-u-1010-refresh-stage-only.yml', 'push'],
           ]) {
             const response = await fetch(`https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/${id}`, {
               headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
@@ -101,7 +101,7 @@ jobs:
           NODE
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1010-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged 4d17de4099efd30e708dcc7ad1b09d8900f643d4 \
+            candidate/release-staged fbd034ae9f60942de9f6c121b798ec57366a3406 \
             gate/docs/operations/phase-u-1010-refresh-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1010-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -282,6 +282,39 @@ jobs:
             }
             console.log(JSON.stringify({ selectedMobilePages: paths.length, widths: [375, 390, 430], failures: 0 }))
           } finally { await browser.close() }
+          NODE
+      - name: Confirm actual rendered official editorial facts after deployment
+        working-directory: candidate
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright'
+          const expected={
+            '/cars/roox.html':['198万2,200円','ROCK CREEK'],
+            '/roox-b4-vs-bb.html':['198万2,200円','ROCK CREEK'],
+            '/cars/freed.html':['344万4,100円','BLACK STYLE'],
+            '/freed-gen2-vs-gen3.html':['344万4,100円','BLACK STYLE'],
+            '/cars/delica-mini.html':['2026年12月','200万9,700円'],
+            '/delica-mini-b3-vs-ba.html':['200万9,700円','非装着'],
+            '/delica-mini-ba-ek-space-2025-five-vs-three-modes.html':['1,843,600円','1,895,300円']
+          }
+          const browser=await chromium.launch({headless:true})
+          try {
+            const page=await browser.newPage({viewport:{width:390,height:844}})
+            for(const [path,terms] of Object.entries(expected)) {
+              const response=await page.goto('https://carvista.jp'+path,{waitUntil:'load'})
+              if(path.startsWith('/cars/')) {
+                const guide=page.locator('#generation-guide-summary')
+                if(await guide.count()) await guide.click()
+                for(const details of await page.locator('details:not([open]) > summary').all()) if(await details.isVisible()) await details.click()
+              } else {
+                const more=page.getByText('装備差・公式根拠・注意事項',{exact:true})
+                if(await more.count()) await more.click()
+              }
+              const rendered=await page.evaluate(()=>({text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1}))
+              if(response?.status()!==200 || rendered.overflow || !terms.every(t=>rendered.text.includes(t))) throw Error('Official update absent on live '+path)
+            }
+            console.log('7 exact edited live pages verified')
+          } finally {await browser.close()}
           NODE
       - name: Capture final edge evidence before 1010 rollback
         if: ${{ failure() && (steps.deploy.outcome == 'success' || steps.deploy.outcome == 'failure') && steps.baseline.outputs.version != '' }}
