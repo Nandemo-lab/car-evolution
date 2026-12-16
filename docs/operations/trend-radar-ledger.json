@@ -8,8 +8,8 @@
       "model": "ROOX",
       "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261119-01-j",
       "status": "pending-release",
-      "evidenceRevision": null,
-      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "evidenceRevision": "b69ecbdec6dfa04d821e15e565b47ad83238ba68efff4b20ec36bee7e1d9e93a",
+      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
       "note": "2 existing pages"
     },
     {
@@ -18,8 +18,8 @@
       "model": "FREED",
       "sourceUrl": "https://global.honda/jp/news/2026/4261119-freed.html",
       "status": "pending-release",
-      "evidenceRevision": null,
-      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "evidenceRevision": "b84eed421ae7dd0e31e92249c907e075795c11642967ef20fdad6ed03dd1ce8e",
+      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
       "note": "2 existing pages; already released dedicated 2026 guides preserved"
     },
     {
@@ -28,8 +28,8 @@
       "model": "DELICA MINI",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
       "status": "pending-release",
-      "evidenceRevision": null,
-      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "evidenceRevision": "6690471bad068bc86d635fd7851bb142b2f0ba6149de4db24d0e9adb118158b9",
+      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
       "note": "2 pages + dated eK comparison"
     },
     {
@@ -38,8 +38,8 @@
       "model": "EK SPACE",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
       "status": "pending-release",
-      "evidenceRevision": null,
-      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "evidenceRevision": "6690471bad068bc86d635fd7851bb142b2f0ba6149de4db24d0e9adb118158b9",
+      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
       "note": "dated eK comparison"
     },
     {
@@ -48,7 +48,7 @@
       "model": "SKYLINE",
       "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261214-01-j",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "aa5889f6ef913ce39ebdb0a500d6c3c3bdc016641c18c052ef23d6d1334a9a5d",
       "proof": "docs/operations/trend-radar-editorial-20261216.md",
       "note": "formal release planned spring 2027; no confirmed price"
     },
@@ -58,7 +58,7 @@
       "model": "ZR-V",
       "sourceUrl": "https://global.honda/jp/news/2026/4261210.html",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "9109e4b4727c0cca2b0fc1988f62431057e993a3537efd670a2a77752e28781b",
       "proof": "docs/operations/trend-radar-editorial-20261216.md",
       "note": "2027 January RS planned; formal price pending"
     },
@@ -68,17 +68,17 @@
       "model": "ACURA INTEGRA TYPE S",
       "sourceUrl": "https://global.honda/jp/news/2026/4261126-integra.html",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "190367de5fda7f4d0ed67b92c32bb278024f112c018dfc068368e3d57f4a68c6",
       "proof": "docs/operations/trend-radar-editorial-20261216.md",
       "note": "announced 12/18 launch not yet reached"
     },
     {
-      "id": "682a060c69bb2e4b",
+      "id": "74660bad357dd9cb",
       "maker": "Subaru",
       "model": "ASCENT",
-      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_153939/",
+      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_153939",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "c64db17db8a8ce84a0f9df441d631f6ebb8cf69b4ad1cdfb3c696d54c477f307",
       "proof": "docs/operations/trend-radar-editorial-20261216.md",
       "note": "limited domestic introduction; editorial page candidate"
     },
@@ -88,7 +88,7 @@
       "model": "AVANCIER",
       "sourceUrl": "https://global.honda/jp/news/2026/4261120.html",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "99ac054c196263dadcf9c61eb879caf36bcf9e715e0068a5d837962758aa55bc",
       "proof": "docs/operations/trend-radar-editorial-20261216.md",
       "note": "domestic planned without confirmed date or grade"
     },
@@ -103,12 +103,12 @@
       "note": "Japanese sales not confirmed; only revisit on new official domestic evidence"
     },
     {
-      "id": "3222408b2487d667",
+      "id": "9315a3914e4af7be",
       "maker": "Subaru",
       "model": "REX",
-      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_115633/",
+      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_115633",
       "status": "deferred",
-      "evidenceRevision": null,
+      "evidenceRevision": "0b84b11cdb2463438e72c0c7e235896db8dd28e4bfb79536d234ab94bfd834a9",
       "proof": "Official 2026-11-19 modified-model release",
       "note": "No existing model route; distinct buyer-intent page prepared separately"
     },
@@ -117,10 +117,10 @@
       "maker": "Mitsubishi",
       "model": "DELICA",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261119_1.html",
-      "status": "deferred",
-      "evidenceRevision": null,
-      "proof": "Official 2026-11-19 CHAMONIX release and product archive",
-      "note": "Recovered from archive; special edition introduced domestically, editorial update required"
+      "status": "pending-release",
+      "evidenceRevision": "f3e9a772964bec8a2bd1b72122d690907f4e90bfafaf92d510e7a7d2e36c96a5",
+      "proof": "Existing delica-d5-2026-chamonix-vs-p-options.html source directly cites release and matches the official price; retained in the 1010 stage manifest 49790079302; recheck actual production before published",
+      "note": "Existing article already covers CHAMONIX. Do not create a duplicate. Confirm actual production and source revision."
     }
   ]
 }
