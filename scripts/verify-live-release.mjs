@@ -6,6 +6,7 @@ const releaseDist = process.env.RELEASE_DIST || 'dist'
 const expected = [...(await readFile(`${releaseDist}/sitemap.xml`, 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(([, url]) => new URL(url).pathname)
 const errors = []
+const edgeFailures = []
 
 if (expected.length < 121 || new Set(expected).size !== expected.length) {
   throw new Error(`Unexpected sitemap URL count: ${expected.length}`)
@@ -13,7 +14,9 @@ if (expected.length < 121 || new Set(expected).size !== expected.length) {
 
 const fetchText = async (path) => {
   const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) })
-  return { status: response.status, body: await response.text() }
+  return { status: response.status, body: await response.text(), url: response.url,
+    headers: Object.fromEntries(['cf-ray', 'cf-cache-status', 'cache-control', 'content-type', 'server']
+      .map(name => [name, response.headers.get(name)]).filter(([, value]) => value)) }
 }
 
 // Deploys are atomic, but an edge can briefly serve the previous sitemap.
@@ -33,11 +36,16 @@ if (expected.length !== livePaths.length || expected.some((path, i) => path !== 
 for (let i = 0; i < expected.length; i += 8) {
   await Promise.all(expected.slice(i, i + 8).map(async path => {
     try {
-      const { status, body } = await fetchText(path)
+      const { status, body, url, headers } = await fetchText(path)
       const canonical = new URL(path, 'https://carvista.jp').href
+      const selfCanonical = body.includes(`rel="canonical" href="${canonical}"`) ||
+        body.includes(`href="${canonical}" rel="canonical"`)
       if (status !== 200) errors.push(`${path}: HTTP ${status}`)
-      if (!body.includes(`rel="canonical" href="${canonical}"`) &&
-        !body.includes(`href="${canonical}" rel="canonical"`)) errors.push(`${path}: canonical`)
+      if (!selfCanonical) errors.push(`${path}: canonical`)
+      if (status !== 200 || !selfCanonical) edgeFailures.push({
+        path, status, selfCanonical, observedAt: new Date().toISOString(), url, headers,
+        responseSha256: createHash('sha256').update(body).digest('hex'),
+      })
     } catch (error) { errors.push(`${path}: ${error.message}`) }
   }))
 }
@@ -96,5 +104,5 @@ if (process.env.VERIFY_LIVE_IMAGES === '1' && checkedImages === 364) {
   }
 }
 
-console.log(JSON.stringify({ origin, releaseDist, urls: expected.length, fontFiles: 3, checkedImages, errors }))
+console.log(JSON.stringify({ origin, releaseDist, urls: expected.length, fontFiles: 3, checkedImages, errors, edgeFailures }))
 if (errors.length) process.exitCode = 1
