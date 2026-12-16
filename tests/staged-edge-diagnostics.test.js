@@ -88,3 +88,25 @@ test('both protected release workflows preserve full verification and rollback a
     assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
   }
 })
+
+
+test('protected same-count refresh preserves exact 1000 URLs and rollback', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/phase-s-1000-refresh-deploy.yml', import.meta.url), 'utf8')
+  for (const required of [
+    'environment: carvista-production',
+    'group: carvista-static-production',
+    'test "$GITHUB_SHA" = "$EXPECTED_SHA"',
+    'f9d99055-806e-4957-a545-c63c1c146358',
+    'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5',
+    'fb24bfd51cde0f438d93a63d187857bd0e12f90c',
+    'm.deferredUrlCount !== 39',
+    'm.addedUrlCount !== 0',
+    'timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node ../review/scripts/verify-live-release.mjs',
+    'node ../review/scripts/assess-transient-edge-404.mjs',
+    'timeout 120s npx --yes wrangler@4.169.0 rollback',
+    'RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs',
+  ]) assert.ok(workflow.includes(required), required)
+  assert.ok(workflow.indexOf('Capture final edge evidence before source-refresh rollback') <
+    workflow.indexOf('Restore captured 1000 Worker after any postdeployment failure'))
+  assert.match(workflow, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
+})
