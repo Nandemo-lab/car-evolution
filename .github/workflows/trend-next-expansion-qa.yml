@@ -1,11 +1,11 @@
-name: CarVista exact 1018 URL isolated candidate (1041 source)
+name: CarVista exact 1018 URL night-stage review (1042 source)
 on:
   push:
-    branches: ['codex/trend-next-expansion-qa-20261216']
+    branches: ['codex/trend-1018-night-stage-20261216']
 permissions:
   contents: read
 concurrency:
-  group: carvista-1018-isolated-qa
+  group: carvista-1018-night-isolated-qa
   cancel-in-progress: false
 jobs:
   verify:
@@ -18,48 +18,80 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 8290c61966d011cdca450df3537a3e028e0f33c6
+          ref: 138fcf32f19ddd4adf8adf91e4b2b81b30010330
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build fixed 1041 source routes and check protected assets
+      - name: Build fixed 1042 source routes and check protected assets
         run: |
           cd candidate
-          test "$(git rev-parse HEAD)" = 8290c61966d011cdca450df3537a3e028e0f33c6
+          test "$(git rev-parse HEAD)" = 138fcf32f19ddd4adf8adf91e4b2b81b30010330
           npm ci
           npm run build:cloudflare > /tmp/carvista-next-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-next-build.log | head -100 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-next-build.log | head -60 || true; tail -10 /tmp/carvista-next-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Freeze isolated reviewer scope without changing source or live assets
+        working-directory: candidate
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          function patch(path, pairs) {
+            let body=readFileSync(path,'utf8')
+            for(const [previous,next] of pairs) {
+              if(body.split(previous).length!==2) throw Error('Unexpected reviewer code for '+path)
+              body=body.replace(previous,next)
+            }
+            writeFileSync(path,body)
+          }
+          // These are audit utilities only, patched after successful exact-source build.
+          // Retain the original eight reviewed paths and baseline digest, add one explicitly held route.
+          patch('scripts/phase-v-1018-candidate-gate.mjs',[
+            ['selection.candidateCount!==1041','selection.candidateCount!==1042'],
+            ['candidatePaths.length!==1041','candidatePaths.length!==1042'],
+            ['new Set(candidatePaths).size!==1041','new Set(candidatePaths).size!==1042'],
+            ['"/tanto-2022-funcross-vs-custom.html"','"/tanto-2022-funcross-vs-custom.html",\n  "/rex-raize-2026-hybrid-grade-price.html"'],
+            ['if (!/^[a-f0-9]{40}$/.test(candidateSha) ||','if (candidateSha!==\'138fcf32f19ddd4adf8adf91e4b2b81b30010330\' || !/^[a-f0-9]{40}$/.test(candidateSha) ||']
+          ])
+          patch('scripts/staged-release-browser-gate.mjs',[
+            ['assert.equal(manifest.deferredUrlCount, 23)','assert.equal(manifest.deferredUrlCount, 24)\n  assert.equal(manifest.candidateSha, \'138fcf32f19ddd4adf8adf91e4b2b81b30010330\')']
+          ])
+          // Block GA4 and every other external request during simulated affiliate events, not only A8.
+          patch('scripts/affiliate-dom-gate.mjs',[
+            ['  // The test inspects the approved markup','  await context.route(\'**/*\', route => route.request().url().startsWith(origin+\'/\') ? route.continue() : route.abort())\n  // The test inspects the approved markup']
+          ])
+          NODE
       - name: Package only eight reviewed additions; preserve 1010 live paths
         run: |
           curl --fail --location --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1010.xml
-          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-fixed-selection.json 8290c61966d011cdca450df3537a3e028e0f33c6
+          node candidate/scripts/staged-release-candidate.mjs package /tmp/carvista-1010.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-1018-stage gate/docs/operations/phase-v-1018-night-fixed-selection.json 138fcf32f19ddd4adf8adf91e4b2b81b30010330
           RELEASE_DIST=/tmp/carvista-1018-stage node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1010.xml /tmp/carvista-1018-stage/sitemap.xml /tmp/carvista-1018-evidence
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs'
           const m=JSON.parse(readFileSync('/tmp/carvista-1018-stage/phase-n-release-manifest.json'))
-          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='8290c61966d011cdca450df3537a3e028e0f33c6'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==23||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
-          console.log(JSON.stringify({buildSource:1041,isolatedPackage:1018,added:8,held:23,publicationPerformed:false}))
+          if(m.releaseType!=='staged-expansion-1018'||m.candidateSha!=='138fcf32f19ddd4adf8adf91e4b2b81b30010330'||m.liveUrlCount!==1010||m.addedUrlCount!==8||m.stagedUrlCount!==1018||m.deferredUrlCount!==24||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED') throw Error('fixed package manifest mismatch')
+          console.log(JSON.stringify({buildSource:1042,isolatedPackage:1018,added:8,held:24,publicationPerformed:false}))
           NODE
-      - name: Full local HTTP/canonical gate with real 23 withheld 404s
+      - name: Full local HTTP/canonical gate with real 24 withheld 404s
         run: |
           python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1018-stage >/tmp/carvista-next-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
-          node candidate/scripts/staged-release-http-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
+          node candidate/scripts/staged-release-http-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184 | tee /tmp/carvista-1018-evidence/http-audit.json
+          cd candidate
+          VERIFY_LIVE_IMAGES=1 RELEASE_ORIGIN=http://127.0.0.1:4184 RELEASE_DIST=/tmp/carvista-1018-stage node scripts/verify-live-release.mjs | tee /tmp/carvista-1018-evidence/local-asset-audit.json
       - name: Full hydrated browser gate, eight additions at three mobile widths and approved ads
         run: |
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
-          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184
+          node candidate/scripts/staged-release-browser-gate.mjs /tmp/carvista-1018-stage http://127.0.0.1:4184 | tee /tmp/carvista-1018-evidence/browser-audit.json
           cd candidate
           mv dist dist-source
           ln -s /tmp/carvista-1018-stage dist
-          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4184 | tee /tmp/carvista-1018-evidence/affiliate-dom-audit.json
           node --input-type=module <<'NODE'
           import {chromium} from 'playwright'
           import {reviewedTerms} from './scripts/phase-v-1018-candidate-gate.mjs'
@@ -82,9 +114,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-1018-isolated-review
+          name: carvista-1018-night-isolated-review
           path: |
             /tmp/carvista-1018-stage/phase-n-release-manifest.json
+            /tmp/carvista-1018-stage/sitemap.xml
             /tmp/carvista-1018-evidence/
-            gate/docs/operations/phase-v-1018-fixed-selection.json
+            gate/docs/operations/phase-v-1018-night-fixed-selection.json
           retention-days: 30
