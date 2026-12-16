@@ -25,18 +25,20 @@ export default {
     { title: '中古車の確認順', description: '型式、初度登録、燃料、駆動方式、グレード、商品改良時期を車両情報と整備記録で照合。ディーゼルとガソリンの維持条件も同じ表に混ぜません。', meta: '型式 → 燃料 → 駆動 → 改良時期' },
   ] },
   quickGuide: {
-    title: 'CX-5のKEとKFは型式で分け、改良年と混同しない',
-    intro: '「CX-5 KE・KFの違い」を調べるときは、年式や顔つきだけで決めず、車検証の型式と車台番号を確認します。マツダの取扱説明書一覧は対象車台番号をKE系・KF系で分けています。',
+    title: 'CX-5のKE・KF・KMの違いは型式と改良年で確認',
+    intro: 'KEは2012年発売の初代、KFは2017年発売の2代目、KMは2026年発売の3代目です。マツダの取扱説明書一覧は対象車台番号をKE系・KF系で分けています。中古車では年式や顔だけで世代を確定せず、車検証の型式と車台番号を照合してください。',
     items: [
       { title: 'KE系：初代', text: '2012年発売の初代。公式取扱説明書にはKEEFW・KE2FW・KE2AWなどの対象車台番号が載っています。2015年の商品改良車もKE系なので、2015年式というだけでKFとは判断しません。' },
       { title: 'KF系：2代目', text: '2017年2月発売の2代目。公式取扱説明書にはKFEP・KF5P・KF2Pの対象車台番号が載っています。2017年式は登録月だけで世代を推定せず、車検証と現車の番号を照合します。' },
-      { title: '写真で比べる前に', text: 'KEの2015年改良、KFの2021年改良はそれぞれ同じ世代内の変更です。外観や装備を比べるときは、KE／KFの世代を特定した後に発売時期・グレードをそろえます。' },
+      { title: 'KM系：2026年発売の3代目', text: '国内の2026年5月発売車はKMYSDPを確認します。2.5Lマイルドハイブリッドの新型KMと、2021年改良後のKFは別世代です。2026年登録だけを理由にKMとみなさず、型式とグレードを先に確定します。' },
+      { title: '写真で比べる前に', text: 'KEの2015年改良、KFの2021年改良はそれぞれ同じ世代内の変更です。外観や装備を比べるときは、KE／KF／KMの世代を特定した後に発売時期・グレードをそろえます。' },
     ],
     links: [
       { href: '/cx5-ke-2012-vs-2015-front-face.html', label: 'KE系の2012年型と2015年改良を確認' },
       { href: '/cx5-kf-2017-vs-2021-face.html', label: 'KF系の2017年型と2021年改良を確認' },
+      { href: '/cx-5-kf-vs-km.html', label: 'KF後期と新型KMの世代差・車庫条件を比較' },
     ],
   },
   guides: [{ href: '/cx5-km-2026-g-2wd-4wd-cost-parking.html', label: '新型GのFFと4WD', title: '2026年CX-5 Gの駐車・燃料費', description: '同じGで駆動だけを変え、全幅・重量・WLTCの条件を比較。掲載カード画像はLの制作画像でGの外装証拠ではありません。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }, { href: '/rav4-60-cx5-km-2026-new-suv.html', label: '新型RAV4 60系とCX-5 KM', description: '2025〜26年の新型SUVで後席・動力と車庫を比べる。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }, { href: '/cx5-kf-gas-vs-diesel-2020.html', label: 'KF系ガソリンとディーゼル', description: '2020年Smart Edition・FF・6ATを固定し、WLTCと燃料を比較。', image: '/images/cars/cx-5/kf5p-sports-appearance.webp' }, { href: '/cx-5-kf-vs-km.html', label: 'CX-5 KF系・KM系の違い', title: 'CX-5 KF系とKM系の違い', description: '2.5L・4WDでそろえ、サイズと装備を比較。', image: '/images/cars/cx-5/kmysdp-2026-l.webp' }],
-  seo: { title: 'CX-5 歴代・型式｜KE・KF・KM系の違い | CarVista', description: 'マツダCX-5の初代KE、2代目KF、3代目KMを整理。改良境界、外観、動力・グレード差、中古車確認順を公式資料で解説します。' }, defaultIndex: 1, generations,
+  seo: { title: 'CX-5 歴代・型式一覧｜KE・KF・KM系の違い・改良年 | CarVista', description: 'マツダCX-5は初代KE（2012年）、2代目KF（2017年）、3代目KM（2026年・KMYSDP）。2015年KE改良と2021年KF改良を世代交代と分け、型式、外観、動力・駆動、中古車での確認順を整理します。' }, defaultIndex: 1, generations,
 }
