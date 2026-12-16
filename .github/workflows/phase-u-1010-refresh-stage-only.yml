@@ -50,7 +50,7 @@ jobs:
           NODE
       - name: Audit ownership, HTTP, canonical and withheld URLs locally
         run: |
-          RELEASE_DIST=/tmp/carvista-1010-refresh-stage node candidate/scripts/audit-adsense-ownership.mjs
+          RELEASE_DIST=/tmp/carvista-1010-refresh-stage node gate/scripts/audit-adsense-ownership.mjs
           python3 -m http.server 4184 --bind 127.0.0.1 --directory /tmp/carvista-1010-refresh-stage > /tmp/carvista-1010-refresh-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4184/ >/dev/null && break; sleep 1; done
           node gate/scripts/staged-release-http-gate.mjs /tmp/carvista-1010-refresh-stage http://127.0.0.1:4184
@@ -75,7 +75,7 @@ jobs:
               const page=await browser.newPage({viewport:{width,height:844}})
               for(const path of ['/cars/roox.html','/roox-b4-vs-bb.html']) {
                 const response=await page.goto('http://127.0.0.1:4184'+path,{waitUntil:'load'})
-                const result=await page.evaluate(()=>({text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:[...document.images].filter(x=>!x.complete||!x.naturalWidth).length}))
+                const result=await page.evaluate(async()=>{const images=[...document.images];for(const image of images) image.loading='eager';await Promise.allSettled(images.map(image=>image.decode()));return {text:document.body.innerText,overflow:document.documentElement.scrollWidth>innerWidth+1,broken:images.filter(x=>!x.complete||!x.naturalWidth).length}})
                 if(response.status()!==200||!result.text.includes('198万2,200円')||!result.text.includes('ROCK CREEK')||result.overflow||result.broken) throw Error(path+' failed '+width)
               }
               await page.close()
