@@ -47,6 +47,27 @@ jobs:
         if: steps.radar.outputs.due == 'true'
         run: cat outputs/trend-radar/report.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Read-only affiliate configuration and live sitemap review (no ad transport)
+        if: steps.radar.outputs.due == 'true'
+        run: |
+          SITEMAP="$(mktemp)"
+          trap 'rm -f "$SITEMAP"' EXIT
+          if curl --fail --silent --show-error --proto '=https' --max-time 18 --retry 1 https://carvista.jp/sitemap.xml -o "$SITEMAP" &&
+             node scripts/monetization-review.mjs "$SITEMAP" > outputs/trend-radar/monetization-review.json; then
+            node --input-type=module <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          import { readFileSync } from 'node:fs'
+          const r=JSON.parse(readFileSync('outputs/trend-radar/monetization-review.json','utf8'))
+          console.log('\n### 広告構成のオフライン確認')
+          console.log(`公開URL ${r.urlCount}、既存許可面 ${r.existing.length}、購入候補 ${r.knownPurchase.length}、売却候補 ${r.pendingValuationAll.length}（重複 ${r.purchaseAndValuationOverlap.length}）。分類候補は掲載未承認。`)
+          for (const [key,p] of Object.entries(r.programs)) console.log(`- ${key}: configured=${p.renderingEnabled}, tagStructure=${p.creativeStructureValid}, currentContractVerified=false`)
+          console.log('広告の遷移・ピクセル・計測は実行しない。提携終了・素材更新は認証済み管理画面で別途確認。')
+          NODE
+          else
+            rm -f outputs/trend-radar/monetization-review.json
+            echo "::warning::Live sitemap or offline affiliate review unavailable; no advertising action taken."
+            echo "広告構成確認は未取得。既存の調査・候補・公開判断を変更していません。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Save candidate evidence for 30 days
         if: steps.radar.outputs.candidate_count != '0'
         uses: actions/upload-artifact@v4
