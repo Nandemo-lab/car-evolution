@@ -14,14 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a0a82c0019ce0ebb1d44355d8b4dde236e865db8
+          ref: 7ac92949215f4373e5f7a3109a70d2c7f3f591a9
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Build unchanged quality gate plus follow-up regression
         run: |
-          test "$(git rev-parse HEAD)" = a0a82c0019ce0ebb1d44355d8b4dde236e865db8
+          test "$(git rev-parse HEAD)" = 7ac92949215f4373e5f7a3109a70d2c7f3f591a9
           npm ci
           npm run build:cloudflare > /tmp/carvista-followup.log 2>&1 || { grep -A12 -B2 '^not ok' /tmp/carvista-followup.log | head -80 || true; sed -n '/"failures": \[/,/"weakest": \[/p' /tmp/carvista-followup.log | head -60 || true; tail -10 /tmp/carvista-followup.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
