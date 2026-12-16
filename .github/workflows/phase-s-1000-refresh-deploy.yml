@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: fb24bfd51cde0f438d93a63d187857bd0e12f90c
+          ref: 8314e97d1cb66cb8826764e0c4fece3ca92cc69f
           path: selection
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -75,13 +75,13 @@ jobs:
           test "$(git -C candidate rev-parse HEAD)" = ffd62339e6b99f6ab4e3db842cfe26650c5f32b5
           test "$(git -C wave5 rev-parse HEAD)" = b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
           test "$(git -C wave5-selection rev-parse HEAD)" = 2a4205ff85c75faaf079b2e64dd885635b2bc87d
-          test "$(git -C selection rev-parse HEAD)" = fb24bfd51cde0f438d93a63d187857bd0e12f90c
+          test "$(git -C selection rev-parse HEAD)" = 8314e97d1cb66cb8826764e0c4fece3ca92cc69f
           test "$(git -C browser-qa rev-parse HEAD)" = c874e0ca95b1a332ff67bac79b2f09c551b8617d
           test "$FIFTH_WAVE_RUN_ID" = 49695070488
           node --input-type=module <<'NODE'
           for (const [id, sha, workflow, event] of [
             [49695070488, '20bffa81d5b086bc8fd5e622dcd1cc3394996b0a', 'phase-r-wave5-1000-deploy.yml', 'workflow_dispatch'],
-            [49701932293, 'fb24bfd51cde0f438d93a63d187857bd0e12f90c', 'phase-s-1000-refresh-stage-only.yml', 'push'],
+            [49702824339, '8314e97d1cb66cb8826764e0c4fece3ca92cc69f', 'phase-s-1000-refresh-stage-only.yml', 'push'],
           ]) {
             const response = await fetch(`https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/${id}`, {
               headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },

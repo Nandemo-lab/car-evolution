@@ -99,7 +99,7 @@ test('protected same-count refresh preserves exact 1000 URLs and rollback', asyn
     'test "$GITHUB_SHA" = "$EXPECTED_SHA"',
     'f9d99055-806e-4957-a545-c63c1c146358',
     'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5',
-    'fb24bfd51cde0f438d93a63d187857bd0e12f90c',
+    '8314e97d1cb66cb8826764e0c4fece3ca92cc69f',
     'm.deferredUrlCount !== 39',
     'm.addedUrlCount !== 0',
     'timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node ../review/scripts/verify-live-release.mjs',
