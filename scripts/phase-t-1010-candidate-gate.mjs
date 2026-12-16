@@ -1,12 +1,15 @@
 import { readFile, stat, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 import { sitemapPaths } from './release-diff.mjs'
 import { assessWave2Page, assertSelectionBoundary } from './phase-n-wave2-select.mjs'
 import { hasIndividualEvidence } from './phase-q-wave5-select.mjs'
 
 const sourceSha = '60ed3d828cc8e270ec90e876da65a7dd820b97ca'
 const wave5Sha = 'b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4'
+// Exact production order independently frozen by the reviewed 1000 URL refresh manifest.
+const liveOrderSha256 = 'ff1c32a2a1b3487ef1235fe932f272230f919f13abac98b02bc1c70683b9decf'
 const unique = paths => new Set(paths).size === paths.length
 
 export function verifyScope({ livePaths, candidatePaths, wave5, plan }) {
@@ -16,8 +19,9 @@ export function verifyScope({ livePaths, candidatePaths, wave5, plan }) {
       wave5.targetCount !== 144 || wave5.baselinePaths?.length !== 856 ||
       wave5.selected?.length !== 144) throw new Error('Frozen release lineage changed')
   const expected = [...wave5.baselinePaths, ...wave5.selected.map(row => row.path)]
-  if (expected.length !== 1000 || !unique(expected) || !unique(livePaths) ||
-      JSON.stringify(livePaths) !== JSON.stringify(expected))
+  if (expected.length !== 1000 || livePaths.length !== 1000 ||
+      !unique(expected) || !unique(livePaths) ||
+      expected.some(path => !livePaths.includes(path)))
     throw new Error('Live 1000 URL baseline differs from the approved fifth wave')
   if (candidatePaths.length !== 1039 || !unique(candidatePaths) ||
       expected.some(path => !candidatePaths.includes(path)))
@@ -40,6 +44,9 @@ export async function stageCandidates({ liveXml, candidateXml, dist, wave5, plan
   const livePaths = sitemapPaths(liveXml)
   const candidatePaths = sitemapPaths(candidateXml)
   const { expected, selected, excluded } = verifyScope({ livePaths, candidatePaths, wave5, plan })
+  const actualOrderSha256 = createHash('sha256').update(livePaths.join('\n') + '\n').digest('hex')
+  if (plan.liveBaselineOrderSha256 !== liveOrderSha256 || actualOrderSha256 !== liveOrderSha256)
+    throw new Error('Live sitemap order differs from the separately reviewed 1000 URL refresh baseline')
   const included = new Set([...expected, ...selected])
   const rows = []
   for (const path of selected) {

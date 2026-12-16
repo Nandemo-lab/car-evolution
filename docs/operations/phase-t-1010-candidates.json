@@ -4,6 +4,7 @@
   "sourceCandidateSha": "60ed3d828cc8e270ec90e876da65a7dd820b97ca",
   "wave5SourceSha": "b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4",
   "baselineUrlCount": 1000,
+  "liveBaselineOrderSha256": "ff1c32a2a1b3487ef1235fe932f272230f919f13abac98b02bc1c70683b9decf",
   "candidateCount": 1039,
   "selectedPaths": [
     "/crv-rs-2026-black-edition-sensing360.html",
