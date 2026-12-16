@@ -58,7 +58,7 @@ export function withFaceliftEnhancement(data) {
     ...data,
     ...nbox,
     answer: {
-      title: 'JF1の前期と後期は2015年2月5日改良が境目。',
+      title: 'JF1の前期と後期は2015年2月5日の改良境界で区別。',
       text: '標準車はグリル・バンパーの意匠を刷新。後席スライドとシートバックテーブルはセットのメーカーオプションで、後期全車に付くわけではありません。CustomやN-BOX+は別仕様です。',
     },
     cars: data.cars.map(car => ({ ...car, imageLabels: ['ヘッドライト', 'グリル', 'バンパー'], presentation: { scale: 1.08, x: 0, y: 0 } })),
