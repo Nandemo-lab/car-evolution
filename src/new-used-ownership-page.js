@@ -20,12 +20,16 @@ if (form && result) {
     }
     try {
       const comparison = compareNewUsedOwnership(Object.fromEntries(new FormData(form).entries()))
-      const { newer, used, years, differenceYen } = comparison
+      const { newer, used, years, differenceYen, newBreakEvenResaleYen, usedBreakEvenResaleYen } = comparison
       const summary = document.createElement('p')
       const winner = differenceYen === 0 ? '同額です' : differenceYen > 0
         ? `中古車の方が${yen(differenceYen)}少ない試算です` : `新車の方が${yen(-differenceYen)}少ない試算です`
       summary.textContent = `同じ${years}年保有して売る仮定では、新車${yen(newer.totalYen)}、中古車${yen(used.totalYen)}。${winner}。売却額と年間費用の予測が変われば逆転します。`
       result.append(summary)
+      const threshold = document.createElement('p')
+      const required = (label, value) => value < 0 ? `${label}は売却額0円でも少ない負担です` : value > 100000000 ? `${label}の同額になる売却想定額は入力上限1億円を超えます` : `${label}の同額になる売却想定額は${yen(value)}です`
+      threshold.textContent = `片方の売却想定額以外を固定した境界：${required('新車', newBreakEvenResaleYen)}。${required('中古車', usedBreakEvenResaleYen)}。売却時費用を含めない査定額の計算上の目安であり、将来の査定額を予測しません。`
+      result.append(threshold)
       const scroll = document.createElement('div'); scroll.className = 'table-scroll'
       const table = document.createElement('table')
       const head = document.createElement('thead')

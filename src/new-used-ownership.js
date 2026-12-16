@@ -16,8 +16,7 @@ function oneCandidate(input, prefix, label, years) {
   const annualYen = amount(input[`${prefix}AnnualYen`], `${label}の年間費用`)
   const financeYen = amount(input[`${prefix}FinanceYen`], `${label}の借入利息・別途費用`)
   const resaleYen = amount(input[`${prefix}ResaleYen`], `${label}の売却想定額`)
-  const saleFeesRaw = input[`${prefix}SaleFeesYen`]
-  const saleFeesYen = saleFeesRaw === undefined ? 0 : amount(saleFeesRaw, `${label}の売却時の確定費用`)
+  const saleFeesYen = amount(input[`${prefix}SaleFeesYen`], `${label}の売却時の確定費用`)
   // The loan principal is already in purchaseYen. No down payment or loan
   // principal input is accepted here, and a resale amount is subtracted once.
   const purchaseLessResaleYen = purchaseYen - resaleYen
@@ -37,7 +36,12 @@ export function compareNewUsedOwnership(input) {
   const years = Number(input.years)
   const newer = oneCandidate(input, 'new', '新車', years)
   const used = oneCandidate(input, 'used', '中古車', years)
+  // Gross resale required to tie when the other candidate and all costs stay fixed.
+  // A negative threshold means this candidate is cheaper even with zero gross resale.
+  const newBreakEvenResaleYen = newer.totalYen + newer.resaleYen - used.totalYen
+  const usedBreakEvenResaleYen = used.totalYen + used.resaleYen - newer.totalYen
   return { years, newer, used, differenceYen: newer.totalYen - used.totalYen,
+    newBreakEvenResaleYen, usedBreakEvenResaleYen,
     purchaseDifferenceYen: newer.purchaseYen - used.purchaseYen,
     resaleDifferenceYen: newer.resaleYen - used.resaleYen }
 }

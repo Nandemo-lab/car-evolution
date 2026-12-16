@@ -5,8 +5,8 @@ import { compareNewUsedOwnership } from '../src/new-used-ownership.js'
 
 const example = {
   years: '5', newPurchaseYen: '3000000', newExtraYen: '0', newAnnualYen: '150000',
-  newFinanceYen: '100000', newResaleYen: '1800000', usedPurchaseYen: '2000000',
-  usedExtraYen: '200000', usedAnnualYen: '200000', usedFinanceYen: '80000', usedResaleYen: '800000',
+  newFinanceYen: '100000', newResaleYen: '1800000', newSaleFeesYen: '0', usedPurchaseYen: '2000000',
+  usedExtraYen: '200000', usedAnnualYen: '200000', usedFinanceYen: '80000', usedResaleYen: '800000', usedSaleFeesYen: '0',
 }
 
 test('same term, separate interest and one resale subtraction can reverse the purchase-only ranking', () => {
@@ -60,4 +60,18 @@ test('page requires matching ownership horizon and no double counting before sho
   assert.match(html, /205万円/)
   assert.match(html, /248万円/)
   assert.match(html, /差引負担額/)
+})
+
+test('gross resale break-even is exact to the yen and no missing sale fee is assumed zero', () => {
+ const r=compareNewUsedOwnership(example)
+ assert.equal(r.newBreakEvenResaleYen,1370000)
+ assert.equal(r.usedBreakEvenResaleYen,1230000)
+ assert.equal(compareNewUsedOwnership({...example,newResaleYen:String(r.newBreakEvenResaleYen)}).differenceYen,0)
+ assert.equal(compareNewUsedOwnership({...example,newResaleYen:String(r.newBreakEvenResaleYen-1)}).differenceYen,1)
+ assert.equal(compareNewUsedOwnership({...example,usedResaleYen:String(r.usedBreakEvenResaleYen)}).differenceYen,0)
+ const zero=compareNewUsedOwnership({...example,newPurchaseYen:'1000000'})
+ assert.ok(zero.newBreakEvenResaleYen<0)
+ assert.throws(()=>compareNewUsedOwnership({...example,newSaleFeesYen:undefined}),/売却時/)
+ const fee=compareNewUsedOwnership({...example,newSaleFeesYen:'50000'})
+ assert.equal(fee.newBreakEvenResaleYen,1420000)
 })
