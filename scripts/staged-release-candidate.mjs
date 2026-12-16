@@ -153,7 +153,7 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
   } else if (productionRepair) {
     const baseline = selection.productionBaseline
     const expected = baseline?.urlCount ?? 461
-    if (![461, 661, 856, 1000].includes(expected) || livePaths.length !== expected ||
+    if (![461, 661, 856, 1000, 1010].includes(expected) || livePaths.length !== expected ||
         selectedRows.length || selection.targetCount !== 0)
       throw new Error(`production repair must retain exactly ${expected} published URLs`)
     const fixed = JSON.parse(await readFile(new URL('../docs/operations/phase-n-wave2-urls.json', import.meta.url), 'utf8'))
@@ -201,12 +201,31 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
               wave5.baselineUrlCount !== 856 || wave5.targetCount !== 144 ||
               wave5.baselinePaths.length !== 856 || pathDigest(wave5.baselinePaths) !== pathDigest(fourthWave) ||
               fifthWave.length !== 1000 || new Set(fifthWave).size !== 1000 ||
-              baseline.sourceSha !== 'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5' ||
-              baseline.workerVersion !== '1980523a-06c2-44ab-80e2-a20865bfed5a' ||
-              baseline.fixedSelectionSha !== '8314e97d1cb66cb8826764e0c4fece3ca92cc69f' ||
-              pathDigest(fifthWave) !== baseline.publishedPathsSha256 ||
-              pathDigest(livePaths) !== baseline.publishedPathsSha256)
-            throw new Error('live 1000 URL sitemap differs from the confirmed refresh baseline')
+              pathDigest(fifthWave) !== '1a5e5f5e70faa4f987a3d9d6574b3eda2e2b3eec9658d31d190be678289b3804')
+            throw new Error('confirmed fifth-wave lineage changed')
+          if (expected === 1000) {
+            if (baseline.sourceSha !== 'ffd62339e6b99f6ab4e3db842cfe26650c5f32b5' ||
+                baseline.workerVersion !== '1980523a-06c2-44ab-80e2-a20865bfed5a' ||
+                baseline.fixedSelectionSha !== '8314e97d1cb66cb8826764e0c4fece3ca92cc69f' ||
+                pathDigest(livePaths) !== baseline.publishedPathsSha256 ||
+                pathDigest(fifthWave) !== baseline.publishedPathsSha256)
+              throw new Error('live 1000 URL sitemap differs from the confirmed refresh baseline')
+          } else {
+            const ten = JSON.parse(await readFile(new URL('../docs/operations/phase-t-1010-fixed-selection.json', import.meta.url), 'utf8'))
+            const selected = ten.selected.map(row => row.path)
+            const sixthWave = [...fifthWave, ...selected]
+            if (ten.version !== 1 || ten.releaseType !== 'staged-expansion-1010' ||
+                ten.sourceCandidateSha !== '60ed3d828cc8e270ec90e876da65a7dd820b97ca' ||
+                ten.baselineUrlCount !== 1000 || ten.targetCount !== 10 || selected.length !== 10 ||
+                new Set(sixthWave).size !== 1010 || sixthWave.length !== 1010 ||
+                pathDigest(sixthWave) !== '99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e' ||
+                baseline.sourceSha !== ten.sourceCandidateSha ||
+                baseline.workerVersion !== 'c6f8e03b-87bc-4813-8032-2c9c023379bc' ||
+                baseline.fixedSelectionSha !== '81921f0f6cfeed41ecccc94a3b734b71d4e06320' ||
+                pathDigest(livePaths) !== baseline.publishedPathsSha256 ||
+                pathDigest(sixthWave) !== baseline.publishedPathsSha256)
+              throw new Error('live 1010 URL sitemap differs from the confirmed sixth-wave baseline')
+          }
         }
       }
     }
