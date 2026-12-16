@@ -48,8 +48,23 @@ export function reviewInventory(xml, pin, source) {
     if(configuredEnabled && !structureValid) errors.push('Configured advertisement structure invalid: '+key)
     return [key,{configuredEnabled,structureValid,currentContractVerified:false}]
   }))
+  // Future managed campaigns are independent from the six legacy slots.
+  // No current ASP contract is inferred from checked-in source. The full
+  // managed module and exact published page scope must be audited before
+  // treating an active managed configuration as matched to the pin.
+  const managed = Object.fromEntries(Object.entries(source.managedCampaigns ?? {}).map(([key,p])=>{
+    const review=Date.parse(p.reviewBy ?? '')
+    const expiry=p.expiresAt===null?Infinity:Date.parse(p.expiresAt ?? '')
+    const now=Date.now()
+    const state=p.state==='verified-active'
+      ? (!Number.isFinite(review)||!(Number.isFinite(expiry)||expiry===Infinity) ? 'invalid-review-window'
+        : now>=Math.min(review,expiry) ? 'expired' : 'active-managed-scope-review-required')
+      : ['authorization-required','ended','suspended'].includes(p.state)?p.state:'unknown'
+    if(['invalid-review-window','expired','active-managed-scope-review-required','unknown'].includes(state)) errors.push('Managed program requires scope or deadline review: '+key+' ('+state+')')
+    return [key,{state,currentContractVerified:false}]
+  }))
   return {sourceSha:pin.sourceSha,releaseEvidence:pin.releaseEvidence,urlCount:paths.length,inventoryMatchesPin:true,
-    status:errors.length?'configuration-review-required':'pinned-configuration-match',observed,programs,errors,
+    status:errors.length?'configuration-review-required':'pinned-configuration-match',observed,programs,managed,errors,
     currentContractVerified:false,outboundAdvertisingRequests:0,
     note:'Pinned last OWNER-confirmed source configuration, not a live rendered check or current affiliate contract.'}
 }

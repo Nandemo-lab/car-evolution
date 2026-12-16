@@ -30,3 +30,16 @@ test('duplicate ad, wrong placement or missing notice is detected by configurati
 test('malformed, off-site, query and duplicate locs are rejected',()=>{
   for(const xml of ['',sitemap.replace('carvista.jp','example.test'),sitemap.replace('b.html','a.html'),sitemap.replace('b.html','b.html?a=1')]) assert.throws(()=>pathsFromSitemap(xml))
 })
+
+test('future managed campaign state is not silently treated as approved legacy configuration',()=>{
+  const pending=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'authorization-required'}}})
+  assert.equal(pending.status,'pinned-configuration-match')
+  assert.equal(pending.managed.usedCarSearch.state,'authorization-required')
+  const expired=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'verified-active',reviewBy:'2025-01-01T00:00:00Z',expiresAt:null}}})
+  assert.equal(expired.status,'configuration-review-required')
+  assert.equal(expired.managed.usedCarSearch.state,'expired')
+  const active=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'verified-active',reviewBy:'2099-01-01T00:00:00Z',expiresAt:null}}})
+  assert.equal(active.status,'configuration-review-required')
+  assert.equal(active.managed.usedCarSearch.state,'active-managed-scope-review-required')
+  assert.equal(active.outboundAdvertisingRequests,0)
+})
