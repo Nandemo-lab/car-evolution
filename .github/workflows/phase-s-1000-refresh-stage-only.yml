@@ -1,0 +1,119 @@
+name: CarVista 1000 URL same-count source refresh isolated
+on:
+  push:
+    branches: ['codex/phase-s-1000-refresh-stage-20261216']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ffd62339e6b99f6ab4e3db842cfe26650c5f32b5
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
+          path: wave5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2a4205ff85c75faaf079b2e64dd885635b2bc87d
+          path: selection
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c874e0ca95b1a332ff67bac79b2f09c551b8617d
+          path: browser-qa
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 88d904c5f3030331970c0162ac2190aabe147e70
+          path: visual-qa
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require successful protected fifth wave, fixed source and selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = ffd62339e6b99f6ab4e3db842cfe26650c5f32b5
+          test "$(git -C wave5 rev-parse HEAD)" = b31727ecfa388ef861c2f3b3c5be039e8f9c7bd4
+          test "$(git -C selection rev-parse HEAD)" = 2a4205ff85c75faaf079b2e64dd885635b2bc87d
+          test "$(git -C browser-qa rev-parse HEAD)" = c874e0ca95b1a332ff67bac79b2f09c551b8617d
+          test "$(git -C visual-qa rev-parse HEAD)" = 88d904c5f3030331970c0162ac2190aabe147e70
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://api.github.com/repos/Nandemo-lab/car-evolution/actions/runs/49695070488', {
+            headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json' },
+            signal: AbortSignal.timeout(15000),
+          })
+          const run = await response.json()
+          if (!response.ok || run.conclusion !== 'success' || run.event !== 'workflow_dispatch' ||
+              run.head_branch !== 'main' || run.head_sha !== '20bffa81d5b086bc8fd5e622dcd1cc3394996b0a' ||
+              !run.path?.endsWith('/phase-r-wave5-1000-deploy.yml'))
+            throw new Error('Reviewed fifth-wave production publication did not succeed')
+          NODE
+      - name: Build fixed fifth-wave and new candidate, preserve approved images
+        run: |
+          cd wave5
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-wave5-build.log 2>&1 || { tail -80 /tmp/carvista-wave5-build.log; exit 1; }
+          cd ../candidate
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-refresh-build.log 2>&1 || { tail -80 /tmp/carvista-refresh-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Compare live ordered 1000 paths and freeze every deferred candidate
+        run: |
+          curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live-1000.xml
+          node gate/scripts/verify-thousand-refresh-baseline.mjs /tmp/carvista-live-1000.xml wave5/dist/sitemap.xml selection/docs/operations/phase-r-wave5-1000-urls.json
+          node gate/scripts/prepare-thousand-refresh-selection.mjs /tmp/carvista-live-1000.xml wave5/dist/sitemap.xml selection/docs/operations/phase-r-wave5-1000-urls.json candidate/dist/sitemap.xml ffd62339e6b99f6ab4e3db842cfe26650c5f32b5 /tmp/carvista-refresh-selection.json
+          cmp /tmp/carvista-refresh-selection.json gate/docs/operations/phase-s-1000-refresh-urls.json
+          node candidate/scripts/staged-release-candidate.mjs refresh /tmp/carvista-live-1000.xml candidate/dist/sitemap.xml candidate/dist /tmp/carvista-refresh-stage /tmp/carvista-refresh-selection.json ffd62339e6b99f6ab4e3db842cfe26650c5f32b5
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const selection = JSON.parse(readFileSync('/tmp/carvista-refresh-selection.json'))
+          const manifest = JSON.parse(readFileSync('/tmp/carvista-refresh-stage/phase-n-release-manifest.json'))
+          if (selection.baselineUrlCount !== 1000 || selection.candidateCount !== 1039 || selection.deferredCount !== 39 ||
+              manifest.liveUrlCount !== 1000 || manifest.addedUrlCount !== 0 || manifest.stagedUrlCount !== 1000 ||
+              manifest.deferredUrlCount !== 39 || manifest.deferredRedirects || manifest.publicationPerformed ||
+              manifest.indexingPerformed || manifest.approvalState !== 'OWNER_APPROVAL_REQUIRED')
+            throw new Error('Unsafe same-count refresh manifest')
+          NODE
+      - name: Audit all packaged HTTP, canonical and held paths
+        run: |
+          python3 -m http.server 4182 --bind 127.0.0.1 --directory /tmp/carvista-refresh-stage > /tmp/carvista-refresh-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4182/ >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-http-gate.mjs /tmp/carvista-refresh-stage http://127.0.0.1:4182
+      - name: Browser-check 1000 pages, mobile and six approved ads
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          cp browser-qa/scripts/staged-release-browser-gate.mjs candidate/scripts/staged-release-browser-gate.mjs
+          cp visual-qa/scripts/phase-s-1000-refresh-visual.mjs candidate/scripts/phase-s-1000-refresh-visual.mjs
+          cd candidate
+          node scripts/staged-release-browser-gate.mjs /tmp/carvista-refresh-stage http://127.0.0.1:4182
+          node scripts/phase-s-1000-refresh-visual.mjs /tmp/carvista-refresh-stage http://127.0.0.1:4182
+          node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182
+      - name: Save frozen selection and audit manifest for review
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: carvista-1000-refresh-review
+          path: |
+            /tmp/carvista-refresh-selection.json
+            /tmp/carvista-refresh-stage/phase-n-release-manifest.json
+          if-no-files-found: ignore
+          retention-days: 7
