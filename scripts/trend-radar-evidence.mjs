@@ -45,6 +45,11 @@ export function officialUrl(href, base) {
 const overseas = /中国合弁|東風日産|(?:中国|欧州|米国|インド|タイ|ラテンアメリカ|北米|豪州|中東|海外)(?:の)?(?:市場|向け|専用)|広州モーターショー|海外専用/
 const nonCar = /B-Roll|走行動画|純正アクセサリー|用品|ボディキット|イベント|出展|二輪|バイク|ライディング|シミュレーター|ジャーナリスト|研究者|RJC|受賞|周年|スーパースポーツ|スポーツツアラー|EICMA/i
 const domestic = /日本(?:の)?(?:市場|国内|で発売|向け|導入|のお客様)|国内(?:市場|発売|向け|導入|仕様)|全国メーカー希望小売価格|全国の販売店|全国のHonda Cars/
+// A Japanese-language release about a global model is not proof of domestic sales.
+// Match the market and planned sale in the same sentence; a reference to an
+// already-sold Japanese donor vehicle does not establish the new model's market.
+const internationalLaunch = /(?:世界初公開|ワールドプレミア|世界初披露)|(?:欧州|米国|北米|中国|タイ|海外)(?:をはじめ|など|から|で).{0,45}(?:順次販売|順次発売|販売を開始|発売を開始)/
+const explicitDomesticLaunch = /(?:日本|国内)(?:や[^。]{0,65}|、[^。]{0,65}|を含む[^。]{0,50}|をはじめ[^。]{0,50}|など[^。]{0,50}|で|に|向けに)[^。]{0,60}(?:発売|販売|導入)(?:を)?(?:予定|開始します|開始する|開始予定|します|する|いたします)|(?:日本|国内)(?:の)?(?:市場|向け|導入)/
 const passenger = /乗用車|軽乗用車|SUV|ミニバン|セダン|乗用EV|PHEV|ハッチバック|自動車/
 export function categories(title) {
   return [
@@ -84,8 +89,11 @@ export function verifyDetail(html, url, source, config, now) {
   const title = h1.find(t=>categories(t).length) || textOf(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1])
   const cats = categories(title)
   if (!cats.length || nonCar.test(title)) return {reason:'not-vehicle-change'}
-  if (overseas.test(title) || (overseas.test(body.slice(0,4500)) && !domestic.test(body.slice(0,4500)))) return {reason:'overseas'}
-  const models = detectModels(title, source.maker, config.models).filter(m=>!m.discovered || (domestic.test(body.slice(0,7000)) && passenger.test(body.slice(0,7000))))
+  const article = body.slice(0,7000)
+  const explicitJapan = explicitDomesticLaunch.test(article)
+  if (overseas.test(title) || (overseas.test(article.slice(0,4500)) && !domestic.test(article.slice(0,4500)) && !explicitJapan)) return {reason:'overseas'}
+  if (internationalLaunch.test(title+' '+article.slice(0,4500)) && !explicitJapan) return {reason:'model-or-domestic-scope-unverified'}
+  const models = detectModels(title, source.maker, config.models).filter(m=>!m.discovered || ((domestic.test(article) || explicitJapan) && passenger.test(article)))
   if (!models.length) return {reason:'model-or-domestic-scope-unverified'}
   const meta = [...html.matchAll(/<meta\b[^>]*>/gi)].find(m=>/article:published_time|datePublished/i.test(m[0]))?.[0] || ''
   const stamped = meta.match(/content=["']([^"']+)/i)?.[1] || html.match(/<time\b[^>]*datetime=["']([^"']+)/i)?.[1] || ''
