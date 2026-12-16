@@ -229,7 +229,7 @@ jobs:
           for attempt in 1 2 3 4; do
             audit_log="../release-evidence/wave5-live-attempt-$attempt.log"
             audit_status=0
-            if timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs > "$audit_log" 2>&1; then
+            if timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node ../review/scripts/verify-live-release.mjs > "$audit_log" 2>&1; then
               cat "$audit_log"
               echo "Complete 1000 live audit passed on attempt $attempt"
               exit 0
