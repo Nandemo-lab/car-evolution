@@ -123,3 +123,32 @@ test('source-refresh deploy extracts the exact Worker UUID', async () => {
   }).trim()
   assert.equal(extracted, version)
 })
+
+
+test('protected 1010 expansion keeps the reviewed 1000 baseline and rollback', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/phase-t-1010-deploy.yml', import.meta.url), 'utf8')
+  for (const required of [
+    'environment: carvista-production',
+    'group: carvista-static-production',
+    'test "$GITHUB_SHA" = "$EXPECTED_SHA"',
+    '1980523a-06c2-44ab-80e2-a20865bfed5a',
+    '49722397902',
+    '49706678372',
+    '60ed3d828cc8e270ec90e876da65a7dd820b97ca',
+    '81921f0f6cfeed41ecccc94a3b734b71d4e06320',
+    'm.addedUrlCount !== 10',
+    'm.stagedUrlCount !== 1010',
+    'm.deferredUrlCount !== 29',
+    'd.removed.length',
+    'RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs',
+    'VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs',
+    'staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp',
+    'scripts/affiliate-dom-gate.mjs https://carvista.jp',
+    'node ../review/scripts/assess-transient-edge-404.mjs',
+    'timeout 120s npx --yes wrangler@4.169.0 rollback',
+    'cmp /tmp/carvista-1010-live-baseline.xml /tmp/carvista-1010-restored.xml',
+  ]) assert.ok(workflow.includes(required), required)
+  assert.ok(workflow.indexOf('Capture final edge evidence before 1010 rollback') <
+    workflow.indexOf('Restore captured 1000 Worker after any 1010 failure'))
+  assert.match(workflow, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
+})
