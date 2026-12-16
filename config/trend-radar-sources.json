@@ -12,11 +12,13 @@
     },
     {
       "maker": "Nissan",
-      "url": "https://global.nissannews.com/ja-JP"
+      "url": "https://global.nissannews.com/ja-JP",
+      "detailPathPrefix": "/ja-JP/releases/"
     },
     {
       "maker": "Suzuki",
-      "url": "https://www.suzuki.co.jp/release/a/"
+      "url": "https://www.suzuki.co.jp/release/",
+      "renderedListing": true
     },
     {
       "maker": "Daihatsu",
@@ -68,7 +70,12 @@
     "装備を変更",
     "諸元",
     "仕様を変更",
-    "受注を終了"
+    "受注を終了",
+    "新しい",
+    "先行情報",
+    "仕様向上",
+    "受注を開始",
+    "注文受付"
   ],
   "models": [
     {
@@ -566,6 +573,26 @@
       ],
       "makers": [
         "Daihatsu"
+      ]
+    },
+    {
+      "name": "ZR-V",
+      "aliases": [
+        "ZR-V",
+        "ゼットアールブイ"
+      ],
+      "makers": [
+        "Honda"
+      ]
+    },
+    {
+      "name": "SKYLINE",
+      "aliases": [
+        "Skyline",
+        "スカイライン"
+      ],
+      "makers": [
+        "Nissan"
       ]
     }
   ]

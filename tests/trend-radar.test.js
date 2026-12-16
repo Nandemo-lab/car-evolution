@@ -94,3 +94,18 @@ test('editorial packet holds unverified fixture data and creates only verified n
   assert.equal(packet.rows[0].productionStatus,'NOT_PUBLISHED')
   assert.match(await readFile(path.join(output,'drafts',packet.rows[0].id+'.md'),'utf8'),/公開不可/)
 })
+
+test('reject video and historic links; detect Mazda YYMMDD dates',()=>{
+  assert.equal(discoverLinks('<a href="/ja-JP/videos/old">新型エルグランド</a>',nissan,config).length,0)
+  assert.equal(dateJst(dateFromUrl('https://newsroom.mazda.com/ja/publicity/release/2026/202606/260626a.html')),'2026-06-26')
+})
+test('Toyota numerical URL uses date next to headline, not todays date',()=>{
+  const source=config.officialSources.find(s=>s.maker==='Toyota')
+  const r=verifyDetail('<div>2026年05月14日</div><h1>ランドクルーザー、新型車を発売</h1>','https://global.toyota/jp/newsroom/toyota/44331089.html',source,config,dec9)
+  assert.equal(r.reason,'outside-window')
+})
+test('ZR-V prior reservation is not treated as actual launch',()=>{
+  const r=verifyDetail('<h1>「ZR-V e:HEV RS」をホームページで先行公開</h1><p>2027年1月に追加予定。全国のHonda Carsで先行予約。</p>','https://global.honda/jp/news/2026/4261210.html',honda,config,new Date('2026-12-16'))
+  assert.equal(r.items[0].model,'ZR-V')
+  assert.deepEqual(r.items[0].categories,['発表・先行公開'])
+})

@@ -151,9 +151,29 @@ if (fixture) {
 } else {
   for (const source of config.officialSources) {
     try {
-      const html = await fetchText(source.url, source.url);
+      let html = await fetchText(source.url, source.url);
+      if (source.renderedListing) {
+        // The public Suzuki listing loads release links dynamically. Use an
+        // ordinary Chromium render on the same official origin; do not treat
+        // the static navigation shell as an empty successful research run.
+        if (!process.env.RADAR_PLAYWRIGHT_MODULE) throw new Error('Rendered newsroom requires installed Chromium');
+        const { chromium } = await import(process.env.RADAR_PLAYWRIGHT_MODULE);
+        const browser = await chromium.launch({headless:true});
+        try {
+          const page = await browser.newPage();
+          await page.route('**/*', route => {
+            const url = route.request().url();
+            return officialUrl(url,source.url) ? route.continue() : route.abort();
+          });
+          await page.goto(source.url,{waitUntil:'domcontentloaded',timeout:30000});
+          await page.locator('dl a[href*="/release/"]').first().waitFor({ timeout: 20000 });
+          html = await page.content();
+        } finally { await browser.close(); }
+      }
       const discovered = discoverLinks(html, source, config).filter(item => {
         const date = dateFromUrl(item.url);
+        const oldYear = new URL(item.url).pathname.match(/\/(20\d{2})\//)?.[1];
+        if (oldYear && Number(oldYear) < now.getFullYear()-1) return false;
         return !date || isRecent(date) || now - date <= (config.lookbackDays + 1) * 86400000;
       });
       const queue = discovered.slice(0, 12);

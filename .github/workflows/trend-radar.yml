@@ -38,6 +38,11 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/trend-radar.test.js
+      - name: Install Chromium for official dynamic listings
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-radar" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-radar/node_modules/.bin/playwright" install chromium
+          echo "RADAR_PLAYWRIGHT_MODULE=file://$RUNNER_TEMP/carvista-radar/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
       - name: Read-only live research and editorial packet (never creates issues or deploys)
         env:
           TREND_RADAR_OUTPUT: outputs/trend-radar
@@ -88,7 +93,14 @@ jobs:
             const completed = artifacts.some(a => a.name.startsWith('trend-radar-complete-') && !a.expired &&
               Date.parse(a.created_at) >= dueWindow);
             core.setOutput('catchup', week % 2 === 1 && !completed);
-      - name: Run dependency-free radar and generate editorial review packet
+            core.setOutput('due', week >= 0 && week % 2 === 0);
+      - name: Install Chromium for official dynamic listings
+        if: steps.recovery.outputs.catchup == 'true' || inputs.force == true || steps.recovery.outputs.due == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-radar" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-radar/node_modules/.bin/playwright" install chromium
+          echo "RADAR_PLAYWRIGHT_MODULE=file://$RUNNER_TEMP/carvista-radar/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+      - name: Run radar and generate editorial review packet
         id: radar
         env:
           TREND_RADAR_OUTPUT: outputs/trend-radar
