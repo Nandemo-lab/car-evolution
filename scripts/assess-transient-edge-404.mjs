@@ -11,6 +11,12 @@ export function assessTransientEdge404(audit, diagnostic, expectedVersion) {
       [...failed].some(path => !errors.includes(`${path}: HTTP 404`) || !errors.includes(`${path}: canonical`)) ||
       errors.some(error => ![...failed].some(path => error === `${path}: HTTP 404` || error === `${path}: canonical`)))
     throw new Error('First audit contains another error or does not match failed URLs')
+  if (audit.edgeFailures?.length !== failed.size || [...failed].some(path => {
+    const row = audit.edgeFailures.find(row => row.path === path)
+    return row?.status !== 404 || row.selfCanonical !== false ||
+      !/^[0-9a-f]{64}$/.test(row.responseSha256 ?? '') ||
+      !row.headers?.['cf-ray'] || !row.observedAt
+  })) throw new Error('Initial 404 edge response evidence is missing')
   const versions = diagnostic.activeWorker?.versions
   if (diagnostic.activeWorker?.apiStatus !== 200 ||
       diagnostic.activeWorker.expectedVersion !== expectedVersion ||
