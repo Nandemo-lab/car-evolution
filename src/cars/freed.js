@@ -85,6 +85,7 @@ export default {
     { generations: '2代目', label: 'Honda 2016年FREED発売資料', url: 'https://global.honda/jp/news/2016/4160916-freed.html' },
     { generations: '2代目・2019年改良', label: 'Honda 2019年FREED改良資料', url: 'https://global.honda/jp/news/2019/4191018-freed.html' },
     { generations: '3代目', label: 'Honda 2024年FREED発売資料', url: 'https://global.honda/jp/news/2024/4240627-freed.html' },
+    { generations: '3代目・2026年改良', label: 'Honda 2026年11月20日改良と価格', url: 'https://global.honda/jp/news/2026/4261119-freed.html' },
   ] },
   brand: 'ホンダ', // used only for JSON-LD ("ホンダ FREED GT5型" etc.)
   maker: 'Honda', // English, for grouping cards on the Home page (see src/home.js) -- CSS uppercases it for display
@@ -144,13 +145,14 @@ export default {
     items: [
       { title: '初代・GB3/GB4/GP3', description: '直立した箱型シルエットと太いクロームバーが特徴。ガソリンのGB3/GB4に加え、後からハイブリッドのGP3が加わりました。', meta: '2008年〜2016年 · GB3 / GB4 / GP3' },
       { title: '2代目・GB5〜GB8', description: '丸みのある顔と水平グリルへ進化。ガソリンとハイブリッド、FFと4WDで型式が分かれ、2019年改良後も同じ2代目です。', meta: '2016年〜2024年 · GB5 / GB6 / GB7 / GB8' },
-      { title: '3代目・GT1〜GT8', description: '薄い水平ランプとすっきりした面構成に転換。AIRとCROSSTARは外装の方向性が異なるため、掲載する標準系AIRと分けて確認します。', meta: '2024年〜現在 · GT1〜GT8' },
+      { title: '3代目・GT1〜GT8', description: '薄い水平ランプとすっきりした面構成に転換。AIRとCROSSTARは外装の方向性が異なるため、掲載する標準系AIRと分けて確認します。2026年11月20日の一部改良は同じ3代目で、AIR EXに2列5人仕様が加わりました。', meta: '2024年〜現在 · GT1〜GT8' },
     ],
   },
   quickGuide: {
     title: '中古フリードは型式・改良年・仕様を順に確認',
     intro: '外観の印象だけでAIR／CROSSTARや前後期を判定せず、掲載画像の代表仕様と照合します。',
     items: [
+      { title: '2026年11月改良｜AIR EXの5人乗り', text: 'e:HEV AIR EX（FF）は5人・6人ともメーカー希望価格344万4,100円、BLACK STYLEは335万6,100円（2026年11月20日発売時、税込・諸費用別）。通常AIR EX／CROSSTARには9インチナビとETC2.0が標準、BLACK STYLEはその対象外。5人乗りの後席冷房や6・7人乗りの荷物固定ベルトを用途に合わせ、ナビ・ETC・定員を見積書で揃えます。' },
       { title: 'GB5〜GB8｜2019年改良', text: 'グリルの印象だけで判定せず、車検証の型式と初度登録、現車の外装を照合。2019年改良ではCROSSTARが追加され、Honda SENSINGは全タイプ標準となり後方誤発進抑制機能も加わりました。改良前の個体にも同じ装備があると決めつけないでください。' },
       { title: 'GT1〜GT8｜AIRとCROSSTAR', text: '2024年登場の3代目。CROSSTAR専用のフロントグリル・バンパーとホイールアーチプロテクターを、2代目からの世代差と混同しないでください。' },
       { title: '中古車で確認', text: '車検証の型式・グレードと、3列車か2列のFREED+かを照合。乗車定員、スライドドアの実動作、安全装備を現車と装備表で確認します。' },

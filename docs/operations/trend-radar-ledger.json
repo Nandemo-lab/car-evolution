@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16",
+  "items": [
+    {
+      "id": "7bc0db8860dcc9a8",
+      "maker": "Nissan",
+      "model": "ROOX",
+      "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261119-01-j",
+      "status": "pending-release",
+      "evidenceRevision": null,
+      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "note": "2 existing pages"
+    },
+    {
+      "id": "0747ce90b214f349",
+      "maker": "Honda",
+      "model": "FREED",
+      "sourceUrl": "https://global.honda/jp/news/2026/4261119-freed.html",
+      "status": "pending-release",
+      "evidenceRevision": null,
+      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "note": "2 existing pages; already released dedicated 2026 guides preserved"
+    },
+    {
+      "id": "0ced20dd7f56948a",
+      "maker": "Mitsubishi",
+      "model": "DELICA MINI",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
+      "status": "pending-release",
+      "evidenceRevision": null,
+      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "note": "2 pages + dated eK comparison"
+    },
+    {
+      "id": "a1d8791267eff139",
+      "maker": "Mitsubishi",
+      "model": "EK SPACE",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
+      "status": "pending-release",
+      "evidenceRevision": null,
+      "proof": "candidate:fbd034ae9f60942de9f6c121b798ec57366a3406",
+      "note": "dated eK comparison"
+    },
+    {
+      "id": "b8de819a3fc828a8",
+      "maker": "Nissan",
+      "model": "SKYLINE",
+      "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261214-01-j",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "docs/operations/trend-radar-editorial-20261216.md",
+      "note": "formal release planned spring 2027; no confirmed price"
+    },
+    {
+      "id": "c1c5af9ca504e860",
+      "maker": "Honda",
+      "model": "ZR-V",
+      "sourceUrl": "https://global.honda/jp/news/2026/4261210.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "docs/operations/trend-radar-editorial-20261216.md",
+      "note": "2027 January RS planned; formal price pending"
+    },
+    {
+      "id": "c43d879e189fcf9d",
+      "maker": "Honda",
+      "model": "ACURA INTEGRA TYPE S",
+      "sourceUrl": "https://global.honda/jp/news/2026/4261126-integra.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "docs/operations/trend-radar-editorial-20261216.md",
+      "note": "announced 12/18 launch not yet reached"
+    },
+    {
+      "id": "682a060c69bb2e4b",
+      "maker": "Subaru",
+      "model": "ASCENT",
+      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_153939/",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "docs/operations/trend-radar-editorial-20261216.md",
+      "note": "limited domestic introduction; editorial page candidate"
+    },
+    {
+      "id": "079e8c1ee0983ec3",
+      "maker": "Honda",
+      "model": "AVANCIER",
+      "sourceUrl": "https://global.honda/jp/news/2026/4261120.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "docs/operations/trend-radar-editorial-20261216.md",
+      "note": "domestic planned without confirmed date or grade"
+    },
+    {
+      "id": "0ad55a0f778d09ab",
+      "maker": "Suzuki",
+      "model": "イグニス",
+      "sourceUrl": "https://www.suzuki.co.jp/release/d/2026/1125/",
+      "status": "excluded",
+      "evidenceRevision": null,
+      "proof": "Issue #733; PR #735 international-market exclusion",
+      "note": "Japanese sales not confirmed; only revisit on new official domestic evidence"
+    },
+    {
+      "id": "3222408b2487d667",
+      "maker": "Subaru",
+      "model": "REX",
+      "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_115633/",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "Official 2026-11-19 modified-model release",
+      "note": "No existing model route; distinct buyer-intent page prepared separately"
+    },
+    {
+      "id": "9e4a0145919b3c13",
+      "maker": "Mitsubishi",
+      "model": "DELICA",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261119_1.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "Official 2026-11-19 CHAMONIX release and product archive",
+      "note": "Recovered from archive; special edition introduced domestically, editorial update required"
+    }
+  ]
+}

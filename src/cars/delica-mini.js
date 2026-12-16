@@ -5,7 +5,8 @@ const generations = [
 
 export default {
   eyebrow: 'CARVISTA', vehicleName: 'DELICA MINI', brand: '三菱', maker: 'Mitsubishi', order: 21, aliases: ['デリカミニ'], designRole: 'A compact Delica-themed kei wagon.', designIdentity: ['Active', 'Tall cabin', '4WD option'], designAvoid: ['Delica D:5', 'Dealer decals', 'Custom parts'], representativeGrade: '2025年 T Premium DELIMARU Package・4WD', representativeColor: 'Ash Green Metallic', heroScrim: '8, 12, 14', referenceLengthMm: 3395,
-  references: { checkedAt: '2026年10月29日', items: [
+  references: { checkedAt: '2026年12月16日', items: [
+    { generations: '2代目BA系・2026年改良', label: '三菱 2026年12月3日改良と価格', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html' },
     { generations: '初代B3系', label: '三菱 初代デリカミニ発売資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2023/20230525_1.html' },
     { generations: '初代B3系', label: '三菱 2025年Premium Limited資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250403_1.html' },
     { generations: '2代目BA系', label: '三菱 2代目デリカミニ発表資料', url: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2025/20250918_3.html' },
@@ -16,6 +17,7 @@ export default {
     { title: '2023年5月：初代B3系', description: 'G／T、Premium、2WD／4WDを設定。Tはターボを示しますが、駆動方式やPremium装備までは決まりません。', meta: 'B34A／B35A／B37A／B38A' },
     { title: '2025年6月：初代Premium Limited', description: '装備をまとめた特別仕様車で、初代のままです。同年10月発売の2代目と登録年だけで混同しないようにします。', meta: '特別仕様 · 世代交代ではない' },
     { title: '2025年10月：2代目BA系', description: '四つの開口と大きな灯火、角張ったボディへ刷新。DELIMARU PackageのGoogle搭載画面等はパッケージ条件です。', meta: 'BA1A／BA2A／BA5A／BA6A' },
+    { title: '2026年12月3日：BA系一部改良', description: 'ルーフレールを標準化しましたが、非装着の選択肢も残ります。Gは2WD 200万9,700円、4WD 222万4,200円（改良時の税込希望価格、諸費用別）。2025年発売仕様と混同せず、見積書のレール有無と全高を確認してください。', meta: '同じ2代目 · 年次と装備が変更' },
     { title: '外観で迷う条件', description: '用品のサイドデカール、DELICA文字、ルーフレールは装着条件があります。グリルと灯火、型式、グレード、用品明細を合わせます。', meta: '純正標準外装と用品を分離' },
     { title: '中古車の確認順', description: 'B3／BAの型式、G／T、2WD／4WD、Premium系、パッケージ、製造時期を確認。車高はルーフレールやキャリアも含め実測します。', meta: '型式 → 過給 → 駆動 → 装備' },
   ] },
