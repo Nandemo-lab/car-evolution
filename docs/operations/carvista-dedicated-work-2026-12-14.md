@@ -9,7 +9,13 @@
 ## 進行中と次操作
 1. 隔離 `codex/phase-t-1010-production-baseline-20261216` に本番baseline、packager、歴史的公開CI、回帰テストを更新済み。[PR #723](https://github.com/Nandemo-lab/car-evolution/pull/723)は5/5 CI成功後、`9150ca8f05ced3b9f1f6e47f6b97045ee7d3dad0`で統合済み。保護ジョブの再実行は不要。
 2. 残29 URLはHOLD5、検索意図重複1、個別根拠ゲート未達23。[PR #724](https://github.com/Nandemo-lab/car-evolution/pull/724)は4/4 CI成功後、`799fa8fc37f5153527ce16df33b414c5161c5344`で統合。ノア90系4WDの記事と生成HTMLをトヨタ2022年公式諸元に基づき改善したが公開は保留。`docs/operations/phase-t-1010-candidates.json`を起点に、事実と出典の改善後のみ隔離検証と追加公開候補へ。品質基準を緩和しない。[PR #680](https://github.com/Nandemo-lab/car-evolution/pull/680)は未統合で重複確認が必要。
-3. GSC/GA4/AdSense/A8の流入・報酬の数値は未取得。GA4ブラウザはGoogleログアウト状態。GSC Wizardはsubscription_required（再試行・課金しない）。正規Gmail通知では11/19のCarVista AdSense不承認が最新で詳細理由は管理画面未取得。11/28カーネクスト、11/30ガリバー在庫照会の提携承認、12/12ソコカラ申請解除。現在の報酬条件と成果は管理画面未取得。
+3. GSC/GA4実測は下記。AdSense/A8の報酬、GA4の専用広告クリックイベント受信は未取得。GoogleログインはOWNERが実施済み。GSC Wizardはsubscription_required（再試行・課金しない）。正規Gmail通知では11/19のCarVista AdSense不承認が最新で詳細理由は管理画面未取得。11/28カーネクスト、11/30ガリバー在庫照会の提携承認、12/12ソコカラ申請解除。現在の報酬条件と成果は管理画面未取得。
+
+## 検索・利用実測（2026-12-16取得）
+- GSC https://carvista.jp/：7日（12/8–14）220クリック・7,373表示・CTR3.0%・平均順位9.5、28日（11/17–12/14）508・約1.82万・2.8%・8.7、3か月（9/15–12/14）676・約2.34万・2.9%・8.9。28日上位はノア車種80/898、VOXY62/868クリック/表示。ヴェゼル車種11/535・CTR2.1%・順位8.2、RU/RVと型式の検索意図を確認。指標はGSC画面の丸め値。
+- GSCインデックス：登録済み459、未登録944。うち901は比較・見積ツールのクエリ付きURLが正規URLへ集約された「適切なcanonical」例。404は37で保留候補を含む。残件の公開リスト照合は未完了。/sitemap.xmlは12/16に再送信し、GSCで成功・最終読込12/16・検出1,010ページを実確認。登録459は公開1,010の即時インデックス数ではない。
+- GA4 CarVista：7日（12/9–15）page_view 540・総ユーザー385・session_start 421、28日（11/18–12/15）page_view 1,609・総ユーザー1,000。12/16本日途中はpage_view 26・総ユーザー25、専用広告クリックイベントは一覧に未表示。通常のclickイベントとは区別する。GA4ホームのカード値はイベントレポート値と不一致のため採用せず、イベントレポートの期間指定値を記録。GA4収益¥0表示はA8/AdSense報酬の確認値ではない。
+- 次：GSCの高表示・CTR低の既存車種ページを検索意図と内部リンクで改善。GA4で `click_vehicle_valuation`/`click_used_car_search` の受信を実クリック後に確認し、提携管理画面の成果と突合。現在の広告クリック実数・確定報酬・維持費・純利益は未取得。
 
 ## 復旧・制約
 - 次回の公開では現行Worker `c6f8e03b-87bc-4813-8032-2c9c023379bc`を切り戻し先として固定し、保護環境のOWNER承認、全件HTTP/canonical/画像/sitemap/ブラウザ検査を維持する。今回のrunは旧1,000 Worker `1980523a-06c2-44ab-80e2-a20865bfed5a`へのrollbackをskipした。
