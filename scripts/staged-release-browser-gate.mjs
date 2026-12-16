@@ -49,8 +49,10 @@ assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 const browser = await chromium.launch({ headless: true,
   ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) })
 const failures = []
+const selectedInbound = new Map((manifest.releaseType === 'staged-expansion-1018' ? manifest.selectedPaths : []).map(path=>[path,0]))
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  if (origin.startsWith('http://127.0.0.1:')) await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
   for (const path of paths) {
     try {
       const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded', timeout: 20000 })
@@ -68,6 +70,7 @@ try {
       if (state.noindex) throw new Error('noindex')
       for (const href of state.hrefs) {
         const url = new URL(href, new URL(path, origin))
+        if ((url.origin === origin || url.origin === 'https://carvista.jp') && url.pathname !== path && selectedInbound.has(url.pathname) && !selectedInbound.has(path)) selectedInbound.set(url.pathname,selectedInbound.get(url.pathname)+1)
         if ((url.origin === origin || url.origin === 'https://carvista.jp') && omitted.has(url.pathname))
           throw new Error('deferred href: ' + href)
       }
@@ -78,5 +81,6 @@ try {
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
   }
 } finally { await browser.close() }
-console.log(JSON.stringify({ stagedPages: paths.length, deferredPages: omitted.size, browserFailures: failures.slice(0, 20), failureCount: failures.length }))
+for (const [path,count] of selectedInbound) if (!count) failures.push(path+': no hydrated inbound link from baseline')
+console.log(JSON.stringify({ stagedPages: paths.length, deferredPages: omitted.size, selectedInbound: Object.fromEntries(selectedInbound), browserFailures: failures.slice(0, 20), failureCount: failures.length }))
 if (failures.length) process.exitCode = 1
