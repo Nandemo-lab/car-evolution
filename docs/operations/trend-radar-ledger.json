@@ -7,9 +7,9 @@
       "maker": "Nissan",
       "model": "ROOX",
       "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261119-01-j",
-      "status": "pending-release",
+      "status": "published",
       "evidenceRevision": "b69ecbdec6dfa04d821e15e565b47ad83238ba68efff4b20ec36bee7e1d9e93a",
-      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
+      "proof": "Published fixed source fbd034ae9f60942de9f6c121b798ec57366a3406; protected release 49794625484 attempt 2 succeeded; exact rendered official facts verified on seven edited live pages; artifact 17009110181; docs/operations/phase-u-batched-1010-release-20261216.md",
       "note": "2 existing pages"
     },
     {
@@ -17,9 +17,9 @@
       "maker": "Honda",
       "model": "FREED",
       "sourceUrl": "https://global.honda/jp/news/2026/4261119-freed.html",
-      "status": "pending-release",
+      "status": "published",
       "evidenceRevision": "b84eed421ae7dd0e31e92249c907e075795c11642967ef20fdad6ed03dd1ce8e",
-      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
+      "proof": "Published fixed source fbd034ae9f60942de9f6c121b798ec57366a3406; protected release 49794625484 attempt 2 succeeded; exact rendered official facts verified on seven edited live pages; artifact 17009110181; docs/operations/phase-u-batched-1010-release-20261216.md",
       "note": "2 existing pages; already released dedicated 2026 guides preserved"
     },
     {
@@ -27,9 +27,9 @@
       "maker": "Mitsubishi",
       "model": "DELICA MINI",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
-      "status": "pending-release",
+      "status": "published",
       "evidenceRevision": "6690471bad068bc86d635fd7851bb142b2f0ba6149de4db24d0e9adb118158b9",
-      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
+      "proof": "Published fixed source fbd034ae9f60942de9f6c121b798ec57366a3406; protected release 49794625484 attempt 2 succeeded; exact rendered official facts verified on seven edited live pages; artifact 17009110181; docs/operations/phase-u-batched-1010-release-20261216.md",
       "note": "2 pages + dated eK comparison"
     },
     {
@@ -37,9 +37,9 @@
       "maker": "Mitsubishi",
       "model": "EK SPACE",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261203_1.html",
-      "status": "pending-release",
+      "status": "published",
       "evidenceRevision": "6690471bad068bc86d635fd7851bb142b2f0ba6149de4db24d0e9adb118158b9",
-      "proof": "Fixed integrated candidate fbd034ae9f60942de9f6c121b798ec57366a3406; full staging run 49790079302; OWNER production approval not yet recorded",
+      "proof": "Published fixed source fbd034ae9f60942de9f6c121b798ec57366a3406; protected release 49794625484 attempt 2 succeeded; exact rendered official facts verified on seven edited live pages; artifact 17009110181; docs/operations/phase-u-batched-1010-release-20261216.md",
       "note": "dated eK comparison"
     },
     {
