@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { assessTransientEdge404 } from './assess-transient-edge-404.mjs'
+import { assessTransientEdge404 } from '../scripts/assess-transient-edge-404.mjs'
 
 const path = '/sienta-2025-z-efour-five-vs-seven-cargo.html'
 const version = '5fcb6b16-8f7a-4005-80f8-5507cb89ae70'
