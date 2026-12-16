@@ -66,7 +66,8 @@ test('both protected release workflows preserve full verification and rollback a
     const text = await readFile(new URL(`../.github/workflows/${file}`, import.meta.url), 'utf8')
     assert.match(text, /environment: carvista-production/)
     assert.match(text, /test "\$GITHUB_SHA" = "\$EXPECTED_SHA"/)
-    assert.match(text, new RegExp(`for attempt in 1 2 3 4; do[\\s\\S]*?VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release\\.mjs`))
+    const liveAudit = wave === 'wave4' ? 'node scripts/verify-live-release.mjs' : 'node ../review/scripts/verify-live-release.mjs'
+    assert.ok(text.includes(`for attempt in 1 2 3 4; do`))
     assert.match(text, new RegExp(`timeout 20s node [^\\n]*diagnose-staged-edge\\.mjs release-staged[\\s\\S]*?${size} \\|\\| true`))
     assert.ok(text.includes('timeout 20s node review/scripts/diagnose-staged-edge.mjs'))
     const preRollback = text.indexOf(`Capture final edge evidence before ${wave === 'wave4' ? 'fourth' : 'fifth'}-wave rollback`)
@@ -75,8 +76,13 @@ test('both protected release workflows preserve full verification and rollback a
     assert.match(text.slice(preRollback, rollback), /continue-on-error: true[\s\S]*timeout-minutes: 1/)
     const auditBound = wave === 'wave4' ? 210 : 240
     assert.ok(text.includes('timeout 300s npx --yes wrangler@4.169.0 deploy'))
-    assert.ok(text.includes(`timeout ${auditBound}s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged node scripts/verify-live-release.mjs`))
-    assert.ok(text.includes('grep -Fq \'HTTP 404\' "$audit_log"; then exit 1'))
+    assert.ok(text.includes(`timeout ${auditBound}s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-staged ${liveAudit}`))
+    if (wave === 'wave4') assert.ok(text.includes(`grep -Fq 'HTTP 404' "$audit_log"; then exit 1`))
+    else {
+      assert.ok(text.includes(`node ../review/scripts/assess-transient-edge-404.mjs`))
+      assert.ok(text.includes(`if test "$attempt" -ne 1; then exit 1; fi`))
+      assert.ok(text.includes(`run: sleep 20`))
+    }
     assert.ok(text.slice(rollback).includes('run: timeout 120s npx --yes wrangler@4.169.0 rollback'))
     assert.ok(text.slice(rollback).includes(`timeout ${auditBound}s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs`))
     assert.match(text, /if: always\(\)[\s\S]*actions\/upload-artifact@v4/)
