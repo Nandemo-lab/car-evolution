@@ -1,3 +1,4 @@
+import { isProgramStopped } from './affiliate.js'
 // Measurement allowlist for the six OWNER-approved Carnext placements.
 // It does not render or enable an ad. A new creative or placement requires
 // separate review before its clicks can be attributed to this campaign.
@@ -14,7 +15,7 @@ export const approvedCarnextSlots = Object.freeze({
 })
 
 export function isApprovedCarnextAttribution({ pagePath, partner, placement, slot, mat }) {
-  return Object.hasOwn(approvedCarnextSlots, pagePath) &&
+  return !isProgramStopped('valuation') && Object.hasOwn(approvedCarnextSlots, pagePath) &&
     approvedCarnextSlots[pagePath] === slot &&
     partner === approvedCarnextPartner &&
     placement === 'replacement-decision' &&

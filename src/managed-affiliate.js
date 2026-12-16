@@ -1,0 +1,140 @@
+// New guide placements are independent of the six already approved legacy
+// placements. No new ad may load until account, creative and scope have
+// been verified against the registered CarVista media. All records fail
+// closed after their review deadline, even in cached static deployments.
+import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, purchasePages, pendingValuationPages, managedCampaigns, isProgramStopped } from './affiliate.js'
+
+export { managedCampaigns } from './affiliate.js'
+
+const reviewWindowMs = 14 * 24 * 60 * 60 * 1000
+const known = Object.freeze({
+  usedCarSearch: new Set(purchasePages),
+  valuation: new Set(pendingValuationPages),
+})
+const expected = Object.freeze({
+  usedCarSearch: { partner: 'a8_idom_stock_inquiry_04_0916', offer: 'used-car-stock-inquiry',
+    placement: 'purchase-decision', event: 'click_used_car_search', intent: 'used-car-check',
+    title: '中古車の在庫を確認する前に', advice: '型式、年式、定員と装備を絞り、修復歴・保証・支払総額を同条件で確認しましょう。' },
+  valuation: { partner: 'a8_s00000014380003', offer: 'vehicle-valuation',
+    placement: 'replacement-decision', event: 'click_vehicle_valuation', intent: 'replacement-check',
+    title: '乗り換え前に売却の条件を確認', advice: '今の車の型式、走行距離、引渡日を整理し、売却額の有効期限と手取り額を下取り見積もりと比べましょう。' },
+})
+const excluded = new Set(['/about.html','/privacy.html','/contact.html','/editorial-policy.html','/index.html',
+  '/trade-in-vs-separate-sale.html','/sale-loan-balance-purchase-cash.html','/first-year-car-cash-calendar.html',
+  '/used-car-estimate-compare.html','/new-vs-used-ownership-cost.html','/car-insurance-deductible-compare.html',
+  '/choose-two-vehicles.html','/parking-clearance.html','/used-car-condition-checklist.html'])
+const guidePath = path => typeof path === 'string' && /^\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path) && !excluded.has(path)
+
+function isoTime(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return NaN
+  const time=Date.parse(value)
+  if (!Number.isFinite(time)) return NaN
+  const normalized=value.includes('.')?value:value.replace('Z','.000Z')
+  return new Date(time).toISOString()===normalized ? time : NaN
+}
+function parsedCreative(creative) {
+  if (!isAuthenticA8Creative(creative)) return null
+  const link = new URL(creative.match(/<a\b[^>]*href=["']([^"']+)["']/i)[1])
+  const pixel = new URL(creative.match(/<img\b[^>]*src=["']([^"']+)["']/i)[1])
+  return { link:link.href, pixel:pixel.href, mat:link.searchParams.get('a8mat') }
+}
+function autoIntent(pagePath) {
+  if (/(?:-used-check|-used-compare|-used-value)\.html$/.test(pagePath)) return 'used-car-check'
+  if (/(?:-replacement-check|-trade-in-check|-resale-check)\.html$/.test(pagePath)) return 'replacement-check'
+  return null
+}
+
+export function inspectManagedCampaign(key, record, now = Date.now()) {
+  const spec = expected[key]
+  if (!spec || !record) return { state:'unconfigured', active:false }
+  if (record.state !== 'verified-active') return { state:record.state === 'ended' || record.state === 'suspended' ? record.state : 'authorization-required', active:false }
+  const verified = isoTime(record.verifiedAt), deadline = isoTime(record.reviewBy)
+  const expiry = record.expiresAt === null ? Infinity : isoTime(record.expiresAt)
+  if (!Number.isFinite(now) || !Number.isFinite(verified) || !Number.isFinite(deadline) ||
+      !(Number.isFinite(expiry) || expiry === Infinity) || verified > now || deadline <= verified ||
+      deadline - verified > reviewWindowMs || expiry <= verified) return {state:'invalid-review-window', active:false}
+  const cutoff = Math.min(deadline,expiry)
+  if (now >= cutoff) return {state:'expired', active:false}
+  const scope = record.scope
+  if (record.partner !== spec.partner || !/^[a-zA-Z0-9:_-]{1,100}$/.test(record.evidence??'') ||
+      !scope || !Array.isArray(scope.paths) || !Array.isArray(scope.autoIntents) ||
+      !scope.paths.every(path => guidePath(path) && known[key].has(path)) ||
+      new Set(scope.paths).size !== scope.paths.length ||
+      !scope.autoIntents.every(intent => intent===spec.intent) ||
+      new Set(scope.autoIntents).size !== scope.autoIntents.length ||
+      !scope.paths.length && !scope.autoIntents.length) return {state:'invalid-approved-scope',active:false}
+  // Retain the exact existing tag for Carnext, but never treat the old tag
+  // itself as proof of current authorization for a new placement.
+  const creative = key==='valuation' ? affiliateDestinations.valuation.creativeHtml : record.creativeHtml
+  const urls = parsedCreative(creative)
+  if (!urls || typeof record.approvedMat !== 'string' || record.approvedMat!==urls.mat ||
+      key==='valuation' && record.creativeHtml!==null) return {state:'invalid-creative',active:false}
+  return { state:'verified-active',active:true,cutoff,creative,urls,scope,spec }
+}
+
+export function selectManagedAffiliate(pagePath, { pageKind='guide', campaigns=managedCampaigns, now=Date.now(),
+  publicationEnabled=affiliatePublication.enabled }={}) {
+  if (publicationEnabled!==true || pageKind!=='guide' || !guidePath(pagePath)) return null
+  // One contextual placement maximum. Prioritize purchase intent on the two
+  // overlapping reviewed guides, not the highest payout.
+  for (const key of ['usedCarSearch','valuation']) {
+    if (isProgramStopped(key,now,campaigns)) continue
+    const result = inspectManagedCampaign(key,campaigns[key],now)
+    if (!result.active) continue
+    if (!result.scope.paths.includes(pagePath) && !result.scope.autoIntents.includes(autoIntent(pagePath))) continue
+    return { key,...result,pagePath,partner:result.spec.partner,slot:'guide-decision' }
+  }
+  return null
+}
+
+// Static HTML contains only an inert marker, never a partner link or pixel.
+// The exact creative is rendered client-side only when still authorized.
+export function managedAffiliatePlaceholder(pagePath, options) {
+  return selectManagedAffiliate(pagePath,options) ? '<div data-managed-affiliate-root></div>' : ''
+}
+
+export function managedAffiliateHtml(pagePath, options) {
+  const offer=selectManagedAffiliate(pagePath,options)
+  if (!offer) return null
+  const { key, spec, partner, slot, creative, cutoff } = offer
+  const html = `<aside class="comparison-cta comparison-vehicle-decision managed-affiliate" aria-labelledby="managed-affiliate-heading"><h2 id="managed-affiliate-heading">${spec.title}</h2><p>${spec.advice}</p><p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-managed-program="${key}" data-offer="${spec.offer}" data-partner="${partner}" data-placement="${spec.placement}" data-slot="${slot}">${creative}</div></aside>`
+  return { html,cutoff }
+}
+
+export function managedAffiliateClickDetails(wrapper, target, pagePath, options) {
+  const offer=selectManagedAffiliate(pagePath,options)
+  const a=target?.closest?.('a[href]')
+  const ds=wrapper?.dataset
+  if(!offer || !a || !wrapper.contains(a) || !ds ||
+     ds.managedProgram!==offer.key || ds.offer!==offer.spec.offer || ds.partner!==offer.partner ||
+     ds.placement!==offer.spec.placement || ds.slot!==offer.slot) return null
+  try {
+    if (new URL(a.href).href!==offer.urls.link || new URL(wrapper.querySelector('img[src]')?.src).href!==offer.urls.pixel) return null
+  } catch { return null }
+  return {name:offer.spec.event,parameters:{offer:offer.spec.offer,partner:offer.partner,page_path:pagePath,
+    placement:offer.spec.placement,placement_slot:offer.slot}}
+}
+
+// A closed tab, hard refresh, cached build or suspended browser cannot show a
+// new campaign past the verified window: check before mount and navigation.
+export function mountManagedAffiliate(root, pagePath, track, {now=()=>Date.now(), schedule=setTimeout,
+  cancel=clearTimeout, ...options}={}) {
+  if (!root || typeof root.addEventListener!=='function') return false
+  const offer=managedAffiliateHtml(pagePath,{...options,now:now()})
+  if (!offer) return false
+  root.innerHTML=offer.html
+  let timer
+  const disable=()=>{ root.replaceChildren(); if(timer!==undefined) cancel(timer) }
+  root.addEventListener('click', event=>{
+    const wrapper=event.target?.closest?.('[data-managed-program]')
+    if (!wrapper) return
+    const current=selectManagedAffiliate(pagePath,{...options,now:now()})
+    if (!current) { event.preventDefault(); event.stopImmediatePropagation(); disable(); return }
+    const details=managedAffiliateClickDetails(wrapper,event.target,pagePath,{...options,now:now()})
+    if (details) track(details.name,details.parameters)
+    else if (event.target?.closest?.('a[href]')) { event.preventDefault(); event.stopImmediatePropagation() }
+  },true)
+  const delay=Math.max(0,offer.cutoff-now())
+  timer=schedule(disable,delay)
+  return true
+}

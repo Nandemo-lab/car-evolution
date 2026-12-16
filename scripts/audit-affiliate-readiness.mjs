@@ -1,12 +1,14 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { managedCampaigns, selectManagedAffiliate } from '../src/managed-affiliate.js'
 import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, purchasePages, vehicleDecisionHtml } from '../src/affiliate.js'
 
 // Read-only audit of existing approved placements. Never follow or click an A8 link.
 const carPages = ['/cars/noah.html', '/cars/voxy.html', '/cars/tanto.html']
 const comparisonPages = ['/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html']
 const expected = new Set([...carPages, ...comparisonPages])
-const expectedStatic = new Set(affiliatePublication.enabled ? comparisonPages : [])
+const valuationEnabled = affiliatePublication.enabled && affiliateDestinations.valuation.enabled
+const expectedStatic = new Set(valuationEnabled ? comparisonPages : [])
 const errors = []
 const rows = []
 const partner = 'a8_s00000014380003'
@@ -14,7 +16,7 @@ const partner = 'a8_s00000014380003'
 for (const path of carPages) {
   const html = vehicleDecisionHtml(undefined, { pagePath: path })
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
-  if (affiliatePublication.enabled) {
+  if (valuationEnabled) {
     if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from renderer`)
     if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
     if (!html.includes('data-slot="car-before-back-home"')) errors.push(`${path}: position event dimension missing`)
@@ -30,7 +32,7 @@ for (const path of carPages) {
 for (const path of comparisonPages) {
   const html = await readFile(`dist${path}`, 'utf8')
   rows.push({ path, hasCreative: html.includes(`data-partner="${partner}"`) })
-  if (affiliatePublication.enabled) {
+  if (valuationEnabled) {
     if (!rows.at(-1).hasCreative) errors.push(`${path}: approved creative missing from built HTML`)
     if (!html.includes('PR・広告') || !html.includes('https://px.a8.net/')) errors.push(`${path}: label or A8 link missing`)
     if (!html.includes('data-slot="comparison-before-more"')) errors.push(`${path}: position event dimension missing`)
@@ -78,6 +80,7 @@ const allStaticPages = async (dir = 'dist', prefix = '') => {
   return paths
 }
 const builtPages = await allStaticPages()
+const managedPlacements=[]
 for (const path of builtPages) {
   const file = path === '/' ? 'dist/index.html' : `dist${path}`
   const html = await readFile(file, 'utf8')
@@ -86,6 +89,13 @@ for (const path of builtPages) {
   if (JSON.stringify(partners) !== JSON.stringify(allowed)) errors.push(`${path}: unexpected built ad placement`)
   if (!expectedStatic.has(path) && /https:\/\/px\.a8\.net\//.test(html)) errors.push(`${path}: unexpected A8 creative`)
   if (html.includes('a8_idom_stock_inquiry_04_0916')) errors.push(`${path}: inactive IDOM campaign leaked`)
+  const managedCount=(html.match(/data-managed-affiliate-root(?=[=>\s])/g)??[]).length
+  const managed = selectManagedAffiliate(path,{pageKind:'guide'})
+  const explicitlyScoped=Object.values(managedCampaigns).some(c=>c.scope?.paths?.includes(path))
+  if (managedCount > 1 || managedCount && (!managed || partners.length)) errors.push(`${path}: unauthorized/duplicate managed placement marker`)
+  if (explicitlyScoped && managed && managedCount!==1) errors.push(`${path}: managed approved scope missing marker`)
+  if (managedCount) managedPlacements.push(path)
+
 }
 const eventSources = await Promise.all(['src/car-page.js', 'src/comparison-page.js', 'src/referral-events.js', 'src/purchase-referral.js'].map(path => readFile(path, 'utf8')))
 if (eventSources.slice(0, 2).some(source => !source.includes('referralClickDetails') || !source.includes('data-referral')) ||
@@ -96,5 +106,5 @@ if (eventSources.slice(0, 2).some(source => !source.includes('referralClickDetai
   errors.push('Referral click event handler or page/partner/placement dimensions missing')
 }
 
-console.log(JSON.stringify({ placements: rows, builtPagesChecked: builtPages.length, observedConversions: null, confirmedRewardYen: null, errors }, null, 2))
+console.log(JSON.stringify({ placements: rows, builtPagesChecked: builtPages.length, managedPlacements, observedConversions: null, confirmedRewardYen: null, errors }, null, 2))
 if (errors.length) process.exitCode = 1

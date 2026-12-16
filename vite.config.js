@@ -15,6 +15,7 @@ import { chronologicalGenerationEntries } from './src/generation-order.js'
 import { faceliftChangeMatrixHtml, faceliftDetailCompareHtml } from './src/facelift-detail-tools.js'
 import { voxy80Enhancement } from './src/facelift-enhancements.js'
 import { vehicleDecisionHtml } from './src/affiliate.js'
+import { managedAffiliatePlaceholder } from './src/managed-affiliate.js'
 import { historyGuides } from './src/data/history-guide-data.js'
 import { gradeVisualGuides } from './src/data/grade-visual-guides.js'
 import { practicalGuides, cars as practicalCars } from './src/data/practical-guides.js'
@@ -1715,9 +1716,10 @@ function seoInjectPlugin() {
       }
 
       if (EDITORIAL_GUIDES[filename]) {
-        const decision = vehicleDecisionHtml(undefined, { pagePath: `/${filename}` })
+        const pagePath = `/${filename}`
+        const decision = vehicleDecisionHtml(undefined, { pagePath }) || managedAffiliatePlaceholder(pagePath, { pageKind: 'guide' })
         if (decision) {
-          if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"')) throw new Error(`Unexpected purchase placement in ${filename}`)
+          if (!html.includes('</main>') || html.includes('data-referral="usedCarSearch"') || html.includes('data-managed-affiliate-root')) throw new Error(`Unexpected purchase placement in ${filename}`)
           html = html.replace('</main>', `${decision}</main>`).replace('</body>', '<script type="module" src="/src/purchase-referral.js"></script></body>')
         }
         return { html, tags: withAdSenseVerification(buildEditorialGuideTags(filename)) }

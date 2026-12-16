@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { affiliateDestinations, approvedValuationPages, vehicleDecisionHtml, isProgramStopped, managedCampaigns } from '../src/affiliate.js'
+import { inspectManagedCampaign, selectManagedAffiliate, managedAffiliatePlaceholder, managedAffiliateHtml,
+  managedAffiliateClickDetails, mountManagedAffiliate } from '../src/managed-affiliate.js'
+
+const now=Date.parse('2026-12-17T00:00:00Z')
+const future='2026-12-25T00:00:00Z'
+const path='/noah-80-used-check.html'
+const overlap='/n-box-jf1-used-check.html'
+const purchaseCreative='<a href="https://px.a8.net/svt/ejp?a8mat=fixture" rel="nofollow">TEST</a><img width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=fixture" alt="">'
+const valMat=new URL(affiliateDestinations.valuation.creativeHtml.match(/href="([^"]+)"/)[1]).searchParams.get('a8mat')
+const buy={state:'verified-active',partner:'a8_idom_stock_inquiry_04_0916',evidence:'fixture-only',
+  verifiedAt:'2026-12-16T00:00:00Z',reviewBy:future,expiresAt:null,approvedMat:'fixture',creativeHtml:purchaseCreative,
+  scope:{paths:[path,overlap],autoIntents:[]}}
+const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixture-only',
+  verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:null,
+  scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
+const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
+test('default production candidate adds zero new ads; six approved existing placements are unchanged',()=>{
+  assert.equal(selectManagedAffiliate(path,{now}),null)
+  assert.equal(managedAffiliatePlaceholder(path,{now}), '')
+  assert.equal(managedAffiliateHtml(path,{now}),null)
+  assert.equal(managedCampaigns.usedCarSearch.creativeHtml,null)
+  assert.equal(approvedValuationPages().length,6)
+  for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
+})
+test('verified official code on specific scope renders one contextual ad, static HTML only inert marker',()=>{
+  const p=managedAffiliatePlaceholder(path,opts)
+  assert.equal(p,'<div data-managed-affiliate-root></div>')
+  assert.doesNotMatch(p,/a8\.net|href=|<img/)
+  const html=managedAffiliateHtml(overlap,opts).html
+  assert.ok(html.includes(purchaseCreative))
+  assert.match(html,/PR・広告/)
+  assert.match(html,/data-managed-program="usedCarSearch"/)
+  assert.doesNotMatch(html,/data-managed-program="valuation"/)
+  assert.equal(selectManagedAffiliate('/noah-70-used-check.html',opts).key,'valuation')
+  assert.equal(selectManagedAffiliate(path,{...opts,publicationEnabled:false}),null)
+})
+test('verified scope still rejects arbitrary, blocked, utility and non-guide pages',()=>{
+  const broad={...buy,scope:{paths:[path],autoIntents:['used-car-check']}}
+  const a={campaigns:{usedCarSearch:broad},now}
+  assert.equal(selectManagedAffiliate('/new-model-2027-used-check.html',a).key,'usedCarSearch')
+  assert.equal(selectManagedAffiliate('/new-model-2027-fuel-cost.html',a),null)
+  assert.equal(selectManagedAffiliate('/new-model-2027-used-check.html',{...a,pageKind:'comparison'}),null)
+  for(const p of ['/privacy.html','/cars/noah.html','/used-car-condition-checklist.html','/sale-loan-balance-purchase-cash.html','/new-model-used-check.html?x=1']) assert.equal(selectManagedAffiliate(p,a),null)
+  assert.equal(inspectManagedCampaign('usedCarSearch',{...buy,scope:{paths:['/unknown.html'],autoIntents:[]}},now).active,false)
+})
+test('bad evidence, dates, wrong partner/material and malformed advertisement fail closed',()=>{
+  for(const patch of [{state:'authorization-required'},{state:'ended'},{state:'suspended'},{evidence:null},
+    {verifiedAt:'2026-12-18T00:00:00Z'},{reviewBy:'2027-01-01T00:00:00Z'},{reviewBy:'2026-02-31T00:00:00Z'},
+    {partner:'a8_fake'},{creativeHtml:null},{approvedMat:'different'},
+    {creativeHtml:purchaseCreative.replace('a8mat=fixture','a8mat=fixture&extra=1')}]) {
+      assert.equal(inspectManagedCampaign('usedCarSearch',{...buy,...patch},now).active,false,JSON.stringify(patch))
+  }
+  assert.equal(isProgramStopped('valuation',now,{valuation:{state:'ended'}}),true)
+  assert.equal(isProgramStopped('valuation',now,{valuation:{state:'suspended'}}),true)
+  assert.equal(isProgramStopped('valuation',now,{valuation:{state:'verified-active',expiresAt:'2026-12-16T00:00:00Z'}}),true)
+  assert.equal(isProgramStopped('valuation',now,managedCampaigns),false)
+})
+test('review deadline or known expiration stops creative, even if a published marker remains',()=>{
+  const expires='2026-12-18T00:00:00Z'
+  const record={...buy,expiresAt:expires}
+  const o={campaigns:{usedCarSearch:record},now}
+  assert.equal(managedAffiliateHtml(path,o).cutoff,Date.parse(expires))
+  assert.equal(managedAffiliateHtml(path,{...o,now:Date.parse(expires)}),null)
+  assert.equal(managedAffiliateHtml(path,{...opts,now:Date.parse(future)}),null)
+})
+function mockClick(overrides={}) {
+  const anchor={href:overrides.href??'https://px.a8.net/svt/ejp?a8mat=fixture'}
+  const wrapper={dataset:{managedProgram:'usedCarSearch',offer:'used-car-stock-inquiry',partner:buy.partner,
+      placement:'purchase-decision',slot:'guide-decision',...overrides.dataset},
+    contains:a=>a===anchor,querySelector:()=>({src:overrides.pixel??'https://www19.a8.net/0.gif?a8mat=fixture'})}
+  const target={closest:s=>s==='a[href]'?anchor:s==='[data-managed-program]'?wrapper:null}
+  return {wrapper,target}
+}
+test('click analytics validate exact source anchor/pixel/approved scope and emit no query or PII',()=>{
+  const {wrapper,target}=mockClick()
+  const detail=managedAffiliateClickDetails(wrapper,target,path,opts)
+  assert.deepEqual(detail,{name:'click_used_car_search',parameters:{offer:'used-car-stock-inquiry',partner:buy.partner,
+    page_path:path,placement:'purchase-decision',placement_slot:'guide-decision'}})
+  assert.doesNotMatch(JSON.stringify(detail),/a8mat|https:\/\//)
+  for(const overrides of [{href:'https://example.test/'},{pixel:'https://www19.a8.net/0.gif?a8mat=other'},{dataset:{slot:'other'}}]) {
+    const m=mockClick(overrides)
+    assert.equal(managedAffiliateClickDetails(m.wrapper,m.target,path,opts),null)
+  }
+  assert.equal(managedAffiliateClickDetails(wrapper,target,'/unreviewed.html',opts),null)
+})
+test('mounted creative auto-removes at deadline and blocks stale browser navigation before timer',()=>{
+  let callback,listener,html='',current=now,prevented=0,tracked=0
+  const root={set innerHTML(v){html=v},replaceChildren(){html=''},addEventListener:(_,fn)=>{listener=fn}}
+  const mounted=mountManagedAffiliate(root,path,()=>tracked++,{campaigns:opts.campaigns,now:()=>current,
+    schedule:(fn,delay)=>{callback=fn;assert.equal(delay,Date.parse(future)-now);return 1},cancel:()=>{}})
+  assert.equal(mounted,true);assert.match(html,/data-managed-program="usedCarSearch"/)
+  const {target}=mockClick()
+  const e={target,preventDefault:()=>prevented++,stopImmediatePropagation:()=>{}}
+  listener(e);assert.equal(tracked,1)
+  current=Date.parse(future);listener(e)
+  assert.equal(prevented,1);assert.equal(html,'');assert.equal(tracked,1)
+  callback();assert.equal(html,'')
+})

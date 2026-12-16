@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
+import { affiliateDestinations, affiliatePublication } from '../src/affiliate.js'
 
 const origin = process.argv[2] || 'http://127.0.0.1:4173'
 const pages = [
@@ -8,6 +9,7 @@ const pages = [
   '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html',
 ]
 const standalone = new Set(['/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html'])
+const expectedValuation = Boolean(affiliatePublication.enabled && affiliateDestinations.valuation.enabled)
 const creative = '4BGVY4+36WOJ6+32YG+HYFLU'
 const browser = await chromium.launch({ headless: true, ...(process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE
   ? { executablePath: process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE } : {}) })
@@ -18,7 +20,7 @@ try {
   for (const path of pages) {
     if (standalone.has(path)) {
       const html = await readFile('dist' + path, 'utf8')
-      assert.equal((html.match(/data-referral="valuation"/g) ?? []).length, 1, `${path}: initial creative`)
+      assert.equal((html.match(/data-referral="valuation"/g) ?? []).length, expectedValuation ? 1 : 0, `${path}: initial creative`)
       assert.match(html, /data-prerendered="true"/, `${path}: static render flag`)
     }
     const page = await context.newPage()
@@ -39,8 +41,9 @@ try {
         })),
         gulliver: document.querySelectorAll('[data-referral="usedCarSearch"]').length,
       }))
-      assert.equal(state.placements.length, 1, `${path}: exactly one hydrated valuation placement`)
+      assert.equal(state.placements.length, expectedValuation ? 1 : 0, `${path}: correct hydrated valuation placement`)
       assert.equal(state.gulliver, 0, `${path}: disabled Gulliver placement`)
+      if (!expectedValuation) continue
       assert.equal(state.placements[0].partner, 'a8_s00000014380003', `${path}: approved partner`)
       assert.equal(state.placements[0].disclosureVisible, true, `${path}: visible PR disclosure beside ad`)
       assert.deepEqual(state.placements[0].links, [`https://px.a8.net/svt/ejp?a8mat=${creative}`], `${path}: exact A8 anchor`)
@@ -66,5 +69,5 @@ try {
       }
     } finally { await page.close() }
   }
-  console.log(JSON.stringify({ hydratedApprovedPlacements: pages.length, duplicatePlacements: 0, gulliverPlacements: 0 }))
+  console.log(JSON.stringify({ hydratedApprovedPlacements: expectedValuation ? pages.length : 0, duplicatePlacements: 0, gulliverPlacements: 0 }))
 } finally { await browser.close() }

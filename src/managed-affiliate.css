@@ -1,0 +1,7 @@
+/* Scope the new guide placement only; existing six placements are unchanged. */
+[data-managed-affiliate-root]:empty { display: none; }
+[data-managed-affiliate-root] .managed-affiliate { margin-block: 1.5rem; padding: 1rem; border: 1px solid currentColor; border-radius: 4px; overflow-wrap: anywhere; }
+[data-managed-affiliate-root] .managed-affiliate h2 { margin: 0 0 .75rem; font-size: 1.125rem; line-height: 1.4; }
+[data-managed-affiliate-root] .managed-affiliate p { margin: .6rem 0; line-height: 1.7; }
+[data-managed-affiliate-root] .managed-affiliate a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+[data-managed-affiliate-root] .managed-affiliate a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
