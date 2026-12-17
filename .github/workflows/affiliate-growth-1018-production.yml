@@ -27,7 +27,7 @@ jobs:
   preapproval:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,11 @@ jobs:
         with:
           ref: d01db3e0060a82982bfdd339106739d451473478
           path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: aa8d507aeabefc3369767f179f21037f254c2432
+          path: previous
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -78,16 +83,33 @@ jobs:
           NODE
           node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee evidence/legacy-baseline.json
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
+          node review/scripts/affiliate-growth-production-gate.mjs managed-navigation previous
+          node --check previous/scripts/managed-affiliate-authorized-gate.mjs
           node --check candidate/scripts/staged-release-browser-gate.mjs
+          test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
+          cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
       - name: Read-only full browser preflight with strict origin blocking
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
-          mkdir -p candidate/node_modules
+          mkdir -p candidate/node_modules previous/node_modules
           ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" previous/node_modules/playwright
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
           timeout 600s node candidate/scripts/staged-release-browser-gate.mjs baseline https://carvista.jp | tee evidence/preflight-browser.json
-          node review/scripts/affiliate-growth-production-gate.mjs preapproval-write evidence/preflight-browser.json baseline/sitemap.xml evidence/proof.json
+      - name: Verify old live 60 placements and official facts before approval
+        run: |
+          set -euo pipefail
+          # Fetch only first-party standalone HTML for the legacy static check.
+          # Browser routes block every external ad/impression/analytics request.
+          mkdir -p candidate/dist
+          for path in voxy-80-zenki-kouki.html tanto-la600s-vs-la650s.html; do
+            curl -fsSL --retry 2 --max-time 20 "https://carvista.jp/$path" -o "candidate/dist/$path"
+          done
+          (cd previous && timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../baseline 48) | tee evidence/preflight-managed.json
+          (cd candidate && timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp) | tee evidence/preflight-legacy.json
+          (cd candidate && timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official) | tee evidence/preflight-official.json
+          node review/scripts/affiliate-growth-production-gate.mjs preapproval-write evidence/preflight-browser.json baseline/sitemap.xml evidence/proof.json evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -167,6 +189,10 @@ jobs:
       - name: Apply exact isolated reviewer scope and block all external browser traffic
         run: |
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
+          node review/scripts/affiliate-growth-production-gate.mjs managed-navigation candidate
+          node review/scripts/affiliate-growth-production-gate.mjs managed-navigation previous
+          node --check candidate/scripts/managed-affiliate-authorized-gate.mjs
+          node --check previous/scripts/managed-affiliate-authorized-gate.mjs
           node review/scripts/affiliate-growth-production-gate.mjs live-reviewers candidate
           for file in candidate/scripts/live-staged-*.mjs candidate/scripts/staged-release-browser-gate.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
@@ -230,10 +256,13 @@ jobs:
           path: preapproval
       - name: Bind preapproval browser evidence to this exact protected workflow and live inventory
         run: |
-          node review/scripts/affiliate-growth-production-gate.mjs preapproval-verify preapproval/preflight-browser.json /tmp/carvista-1018-live-baseline.xml preapproval/proof.json
+          node review/scripts/affiliate-growth-production-gate.mjs preapproval-verify preapproval/preflight-browser.json /tmp/carvista-1018-live-baseline.xml preapproval/proof.json preapproval
           cp preapproval/preflight-browser.json release-evidence/preflight-browser.json
+          cp preapproval/preflight-managed.json release-evidence/preflight-managed-ads.json
+          cp preapproval/preflight-legacy.json release-evidence/preflight-ads.json
+          cp preapproval/preflight-official.json release-evidence/preflight-official.json
           cp preapproval/proof.json release-evidence/preapproval-proof.json
-      - name: Test actual staged runtime and both live and packaged browser boundaries
+      - name: Test actual staged runtime and packaged browser boundaries
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
@@ -265,11 +294,7 @@ jobs:
           node ../review/scripts/affiliate-growth-production-gate.mjs funding ../release-evidence/staged-funding-interactions.json
           timeout 120s node scripts/staged-affiliate-visibility-gate.mjs | tee ../release-evidence/staged-affiliate-visibility.json
           node ../review/scripts/affiliate-growth-production-gate.mjs visibility ../release-evidence/staged-affiliate-visibility.json
-          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/preflight-managed-ads.json
-          node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/preflight-managed-ads.json 48 6
-          timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/preflight-ads.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs http://127.0.0.1:4182 all | tee ../release-evidence/staged-selected-official.json
-          timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/preflight-official.json
       - name: Exclude audit manifest from published assets
         working-directory: candidate
         run: rm release-staged/phase-n-release-manifest.json
@@ -360,7 +385,7 @@ jobs:
           node review/scripts/affiliate-growth-production-gate.mjs alias-http https://carvista.jp | tee release-evidence/live-legacy-redirects.json
           cd candidate
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
-          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged 48 | tee ../release-evidence/live-managed-ads.json
+          timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged 48 | tee ../release-evidence/live-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/live-managed-ads.json 48 6
           timeout 240s node scripts/live-staged-decision-interactions.mjs | tee ../release-evidence/live-decision-interactions.json
           node ../review/scripts/affiliate-growth-production-gate.mjs decisions ../release-evidence/live-decision-interactions.json
@@ -415,7 +440,7 @@ jobs:
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/restored-1018.json
           timeout 600s node scripts/staged-release-browser-gate.mjs release-baseline https://carvista.jp | tee ../release-evidence/restored-browser.json
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/restored-ads.json
-          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/restored-managed-ads.json
+          (cd ../previous && timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/restored-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/restored-managed-ads.json 48 6
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/restored-official.json
       - name: Save release evidence

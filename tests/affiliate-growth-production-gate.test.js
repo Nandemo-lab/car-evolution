@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -226,4 +226,64 @@ test('read-only job precedes protected review; matching proof is verified before
   assert.match(deploy.slice(cut),/staged-release-browser-gate\.mjs candidate\/release-staged https:\/\/carvista\.jp/)
   assert.match(deploy.slice(cut),/wrangler@4\.169\.0 rollback/)
   assert.doesNotMatch(deploy.slice(0,cut),/staged-release-browser-gate\.mjs candidate\/release-baseline https:\/\/carvista\.jp/)
+})
+
+test('managed navigation waits for DOM, retries only the live navigation timeout on a fresh page, and never masks HTTP status',async()=>{
+  const err=Object.assign(new Error('page.goto: Timeout 30000ms exceeded.\nCall log:'),{name:'TimeoutError'})
+  const retries=[];let closed=0,opened=0
+  const bad={goto:async(url,opts)=>{assert.equal(url,'https://carvista.jp/spacia-mk53s-used-check.html');assert.equal(opts.waitUntil,'domcontentloaded');throw err},close:async()=>{closed++}}
+  const fresh={goto:async()=>({status:()=>200}),close:async()=>{closed++}}
+  const context={newPage:async()=>{opened++;return fresh}}
+  const args={origin:'https://carvista.jp',path:'/spacia-mk53s-used-check.html',width:390,page:bad,context,retries}
+  const result=await openManagedPage(args)
+  assert.equal(result.page,fresh);assert.equal(result.response.status(),200)
+  assert.deepEqual(retries,[{path:args.path,width:390,reason:'navigation-timeout',passed:true}])
+  assert.equal(opened,1);assert.equal(closed,1)
+  await assert.rejects(openManagedPage(args),/Timeout/)
+  await assert.rejects(openManagedPage({...args,width:430,origin:'http://127.0.0.1:4182',page:{goto:async()=>{throw err}}}),/Timeout/)
+  await assert.rejects(openManagedPage({...args,width:430,page:{goto:async()=>{throw Error('wrong canonical')}}}),/canonical/)
+  const missing=await openManagedPage({...args,width:430,page:{goto:async()=>({status:()=>404})}})
+  assert.equal(missing.response.status(),404);assert.equal(opened,1)
+  const repeated={...args,width:430,retries:[],context:{newPage:async()=>({goto:async()=>{throw err},close:async()=>{closed++}})}}
+  await assert.rejects(openManagedPage(repeated),/Timeout/)
+  assert.equal(repeated.retries[0].passed,false)
+  assert.equal(closed,3)
+})
+
+test('complete preapproval cannot omit or tamper with the 180-case ad, six legacy, and seven live fact reports',()=>{
+  const sitemap='<urlset><url><loc>https://carvista.jp/</loc></url><url><loc>https://carvista.jp/cars/voxy.html</loc></url></urlset>'
+  const pathHash=createHash('sha256').update('/\n/cars/voxy.html\n').digest('hex')
+  const pin={...PIN,published:2,held:1,pathHash}
+  const context={workflowSha:'b'.repeat(40),runId:'12345'}
+  const browser=JSON.stringify({stagedPages:2,deferredPages:1,selectedInbound:{},browserFailures:[],failureCount:0,browserRetries:[]})
+  const managed={authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:180,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
+  const legacy={hydratedApprovedPlacements:6,duplicatePlacements:0,gulliverPlacements:0}
+  const official={origin:'https://carvista.jp',selectedMobileConditions:0,officialRenderedPages:7,failures:0,externalRequestsBlocked:true}
+  const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official)}
+  const proof=makeCompletePreapprovalProof(browser,sitemap,extra,context,pin)
+  verifyCompletePreapprovalProof(browser,sitemap,extra,proof,context,pin)
+  assert.equal(proof.preflightVersion,2)
+  for(const patch of [{mobileConditions:179},{realAdClicks:1},{realImpressions:1},{externalRequestsAllowed:1},{navigationRetries:[] , authorizedStockPages:47},{navigationRetries:[{path:'/missing.html',width:390,reason:'navigation-timeout',passed:true}]}]) {
+    assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,...patch})},context,pin))
+  }
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,legacy:JSON.stringify({...legacy,hydratedApprovedPlacements:5})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,officialRenderedPages:6})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{managed:extra.managed},context,pin))
+  assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,blockedExternalRequests:180})},proof,context,pin))
+  assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,extra,proof,{...context,runId:'54321'},pin))
+})
+
+test('new complete proof is written only after live affiliate and official checks, and protected path still checks rollback',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/affiliate-growth-1018-production.yml',import.meta.url),'utf8')
+  const [pre,deploy]=workflow.split('  deploy:\n')
+  const write=pre.indexOf('preapproval-write')
+  for(const name of ['preflight-managed.json','preflight-legacy.json','preflight-official.json']) {
+    assert(pre.indexOf(name)>0&&pre.indexOf(name)<write)
+    assert.match(deploy,new RegExp('preapproval/'+name.replace('.','\\.')))
+  }
+  assert.match(pre,/managed-navigation previous/)
+  assert.match(deploy,/managed-navigation candidate/)
+  assert.match(deploy,/managed-navigation previous/)
+  assert.match(deploy,/restore|Restore captured/)
+  assert.doesNotMatch(deploy.split('      - name: Deploy fixed 1018 URL package')[0],/https:\/\/carvista\.jp [^\n]*\| tee [^\n]*preflight-managed-ads\.json/)
 })

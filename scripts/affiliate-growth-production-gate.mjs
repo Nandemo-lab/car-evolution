@@ -215,6 +215,73 @@ export async function retryHydrationOnce({origin,path,error,inspect,freshPage,re
     throw retryError
   }finally{if(retryPage)await retryPage.close()}
 }
+// A load event is not a reliable readiness signal for live advertising
+// layouts. Navigate to DOMContentLoaded and then run every original mount,
+// exact-link, disclosure, analytics, size, and canonical assertion. Only an
+// actual navigation timeout on the exact live host merits one fresh page.
+export async function openManagedPage({origin,path,width,page,context,retries}) {
+  const navigate=target=>target.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})
+  try {return {page,response:await navigate(page)}}
+  catch(error) {
+    if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||
+      !/^page\.goto: Timeout 30000ms exceeded\.?(?:\n|$)/.test(error.message)||
+      retries.length>=3||retries.some(row=>row.path===path&&row.width===width)) throw error
+    const entry={path,width,reason:'navigation-timeout',passed:false}
+    retries.push(entry)
+    await page.close()
+    const fresh=await context.newPage()
+    try {
+      const response=await navigate(fresh)
+      entry.passed=true
+      return {page:fresh,response}
+    } catch(retryError) {await fresh.close();throw retryError}
+  }
+}
+export function prepareManagedNavigation(candidate) {
+  const path=join(candidate,'scripts','managed-affiliate-authorized-gate.mjs')
+  let source=readFileSync(path,'utf8')
+  // Both reviewed old and candidate copies are the exact same blob. Refuse
+  // any unreviewed script shape before modifying the temporary audit copy.
+  const blobHash=createHash('sha1').update('blob '+Buffer.byteLength(source)+'\0').update(source).digest('hex')
+  assert.equal(blobHash,'6bbe58cfcbd2d0938fb2243fa201c5f3194b1dc0','Unexpected managed reviewer blob')
+  source=replaceOnce(source,'let mobile=0,blocked=0','let mobile=0,blocked=0\nconst navigationRetries=[]\n'+openManagedPage.toString())
+  source=replaceOnce(source,'    const page=await context.newPage()','    let page=await context.newPage()')
+  source=replaceOnce(source,"      const response=await page.goto(origin+offer.pagePath,{waitUntil:'load',timeout:30000})", "      const opened=await openManagedPage({origin,path:offer.pagePath,width,page,context,retries:navigationRetries});page=opened.page;const response=opened.response")
+  source=replaceOnce(source,"      const response=await page.goto(origin+path,{waitUntil:'load'})", "      const opened=await openManagedPage({origin,path,width,page,context,retries:navigationRetries});page=opened.page;const response=opened.response\n      await page.waitForFunction(()=>Boolean(document.querySelector('[data-affiliate-page-disclosure]'))&&window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded',null,{timeout:10000})")
+  source=replaceOnce(source,"()=>document.querySelectorAll('[data-managed-program]').length===1", "()=>document.querySelectorAll('[data-managed-program]').length===1&&window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded'")
+  source=replaceOnce(source,'blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0','blockedExternalRequests:blocked,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries')
+  writeFileSync(path,source)
+}
+function validateManagedPreflight(report,paths) {
+  validateAdReport(report,48,6)
+  assert.equal(report.externalRequestsAllowed,0)
+  assert(Array.isArray(report.navigationRetries)&&report.navigationRetries.length<=3)
+  const keys=new Set()
+  for(const row of report.navigationRetries) {
+    assert(paths.includes(row.path));assert([375,390,430].includes(row.width))
+    assert.equal(row.reason,'navigation-timeout');assert.equal(row.passed,true)
+    assert(!keys.has(row.path+'|'+row.width));keys.add(row.path+'|'+row.width)
+  }
+}
+// Bind the advertising and prior official-fact checks as well as the entire
+// public browser inventory. A report from another run or a partial check
+// cannot satisfy the protected step, even if the page-count proof is valid.
+export function makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin=PIN) {
+  const proof=makePreapprovalProof(reportBytes,sitemap,context,pin)
+  assert.deepEqual(Object.keys(extra).sort(),['legacy','managed','official'])
+  const paths=sitemapPaths(sitemap)
+  validateManagedPreflight(JSON.parse(extra.managed),paths)
+  const legacy=JSON.parse(extra.legacy),official=JSON.parse(extra.official)
+  assert.equal(legacy.hydratedApprovedPlacements,6);assert.equal(legacy.duplicatePlacements,0);assert.equal(legacy.gulliverPlacements,0)
+  assert.equal(official.origin,'https://carvista.jp');assert.equal(official.selectedMobileConditions,0)
+  assert.equal(official.officialRenderedPages,7);assert.equal(official.failures,0);assert.equal(official.externalRequestsBlocked,true)
+  return {...proof,preflightVersion:2,extraSha256:Object.fromEntries(Object.entries(extra).map(([key,bytes])=>[key,createHash('sha256').update(bytes).digest('hex')]))}
+}
+export function verifyCompletePreapprovalProof(reportBytes,sitemap,extra,proof,context,pin=PIN) {
+  assert.deepEqual(proof,makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin),'Complete preapproval proof does not match this protected run')
+}
+const preflightExtra=dir=>Object.fromEntries(['managed','legacy','official'].map(name=>[name,readFileSync(join(dir,'preflight-'+name+'.json'))]))
+
 // The read-only browser proof is bound to this workflow run, source, old Worker
 // and exact public paths. The protected job revalidates the active Worker and
 // current sitemap before trusting the proof; unrelated/failed runs cannot pass.
@@ -305,8 +372,9 @@ async function main(){
   else if(command==='alias-config')validateLegacyRedirectReport(json(args[0]))
   else if(command==='alias-baseline')console.log(JSON.stringify(await verifyLegacyBaseline(args[0])))
   else if(command==='alias-http')console.log(JSON.stringify(await verifyLegacyAliases(args[0])))
-  else if(command==='preapproval-write')writeFileSync(args[2],JSON.stringify(makePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})))
-  else if(command==='preapproval-verify')verifyPreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),json(args[2]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})
+  else if(command==='preapproval-write')writeFileSync(args[2],JSON.stringify(makeCompletePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),preflightExtra(args[3]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})))
+  else if(command==='preapproval-verify')verifyCompletePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),preflightExtra(args[3]),json(args[2]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})
+  else if(command==='managed-navigation')prepareManagedNavigation(args[0])
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
