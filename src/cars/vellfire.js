@@ -142,17 +142,21 @@ export default {
       { title: '3代目・40系', description: '逆スラント基調の立体的な顔とワイドなグリルが目印。掲載車はZ Premier・2.4Lターボガソリン・2WD・ブラックです。', meta: '2023年6月〜現在 · TAHA40W / AAHH40W ほか' },
     ],
   },
+  references: { checkedAt: '2026年12月18日', items: [
+    { generations: '40系', label: 'トヨタ 2025年9月ヴェルファイア主要諸元（型式・定員）', url: 'https://toyota.jp/pages/contents/request/webcatalog/vellfire/vellfire_main_202509.pdf' },
+    { generations: '40系', label: 'トヨタ 2025年1月PHEV発売資料', url: 'https://global.toyota/jp/newsroom/toyota/41970409.html' },
+  ] },
   quickGuide: {
-    title: '20・30・40系の中古候補をどう分けるか',
+    title: '20・30・40系の年式と40系の動力・定員で買い分ける',
     intro: '2023年発売の40系にはZ Premierの2.4LターボガソリンとHEVがあり、外観だけで動力を決められません。2025年追加のPHEVも発売年と定員を別に確認します。',
     items: [
       { title: '20系と30系', text: '初代20系は2008年、2代目30系は2015年発売。各世代の改良前後を別記事で確認し、年式と車検証の型式、2列目・3列目の実車動作を照合します。' },
-      { title: '40系の動力', text: 'トヨタの2023年発売資料ではZ Premierの2.4Lターボガソリンとハイブリッドを設定。ターボ車の写真を40系HEV全体の装備・走りの根拠にせず、候補個体の動力と駆動を揃えて比べます。' },
+      { title: '40系｜ターボ・HEV・PHEVを見分ける', text: '40系の型式は2.4LターボがTAHA40W・TAHA45W、HEVがAAHH40W・AAHH45W、2025年1月発売の6人乗りPHEVがAAHP45W。7人乗りが必要なら定員を先に確認し、Z Premierの中古候補では購入額、燃料費、必要整備と売却見込みを同じ5年で比較します。PHEVの電気代は充電環境・走行距離次第で、HEVと同じと仮定しません。' },
       { title: '送迎と駐車', text: '後席で過ごす時間と運転する時間を分けて試乗。車庫では全幅だけでなくミラー、左右の開扉、3列目を使ったときの荷物を測り、保証と支払総額を同じ見積書で比較します。' },
     ],
     links: [
       { href: '/vellfire-30-zenki-kouki.html', label: '30系の改良前後を確認' },
-      { href: '/compare-alphard-vellfire.html', label: 'アルファードとの選び方を比較' },
+      { href: '/vellfire-40-z-premier-turbo-hybrid-five-year-cost.html', label: '40系ターボ・HEVの5年費用を比較' },
     ],
   },
   guides: [
@@ -178,9 +182,10 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   seo: {
-    title: 'ヴェルファイア歴代20・30・40系の違い｜型式と年式 | CarVista',
-    description: 'ヴェルファイア全3世代の型式・年式と改良前後を整理。40系Z Premierの2.4LターボとHEVを区別し、後席・駐車場・保証を中古車ごとに確認します。',
+    title: 'ヴェルファイア歴代20・30・40系｜型式・ターボ・HEV・PHEVの違い | CarVista',
+    description: 'ヴェルファイア20・30・40系の型式・年式と改良前後、40系のTAHA・AAHH・AAHPを整理。ターボ・HEVの5年費用と6人乗りPHEV、後席・駐車場条件から購入候補を比較します。',
   },
   defaultIndex: 2,
   generations,
 }
+
