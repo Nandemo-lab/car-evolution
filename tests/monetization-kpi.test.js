@@ -132,10 +132,12 @@ test('managed view dwell diagnostics do not mix A8 impressions, pre-instrumentat
   assert.equal(r.managedVisibility.clicks,3)
   assert.equal(r.managedVisibility.clickEventsPerDwellEvent,.15)
   assert.equal(r.managedVisibility.byPage['/second.html'].clickEventsPerDwellEvent,null)
+  assert.deepEqual(r.managedVisibility.bySlot['guide-decision'],{views:20,clicks:3,clickEventsPerDwellEvent:.15})
+  assert.equal(r.managedVisibility.byDevice.mobile.clickEventsPerDwellEvent,.1)
   assert.match(r.managedVisibility.caveat,/not A8 impression or view-through CTR/)
   for(const patch of [{complete:false},{start:'2026-12-17'},{settledThrough:'2026-12-23'}]) {
     const m=summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,...patch}}).managedVisibility
-    assert.equal(m.ready,false);assert.equal(m.views,null);assert.equal(m.byDevice,null)
+    assert.equal(m.ready,false);assert.equal(m.views,null);assert.equal(m.byDevice,null);assert.equal(m.bySlot,null)
   }
   assert.equal(summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[{...managedVisibility.rows[0],clicks:null}]}}).managedVisibility.clicks,null)
   assert.throws(()=>summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[...managedVisibility.rows,managedVisibility.rows[0]]}}),/Duplicate/)

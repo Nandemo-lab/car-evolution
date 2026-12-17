@@ -31,8 +31,8 @@ export function summarizeManagedVisibility(input, period) {
   const window={start:input.start,end:input.end,timezone:input.timezone}
   const caveat='GA4 managed-link dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
   if(!input.complete || input.start<=input.eventLiveOn || input.settledThrough<input.end) {
-    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,byDevice:null,caveat}
+    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,caveat}
   }
   const by=key=>Object.fromEntries([...new Set(input.rows.map(r=>r[key]))].sort().map(v=>[v,metrics(input.rows.filter(r=>r[key]===v))]))
-  return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),byDevice:by('device'),caveat}
+  return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),bySlot:by('slot'),byDevice:by('device'),caveat}
 }
