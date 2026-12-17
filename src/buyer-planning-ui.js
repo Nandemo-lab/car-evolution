@@ -62,6 +62,9 @@ export function planningEligibility(selected, filterWarning = null) {
 export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () => null) {
   const section = document.createElement('details')
   section.className = 'comparison-notebook'
+  section.id = 'buyer-planning'
+  const enteredFromOwnership = typeof location !== 'undefined' && location.hash === '#buyer-planning'
+  if (enteredFromOwnership) section.open = true
   section.innerHTML = `<summary>候補の条件を引き継いで、入力した保有期間の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
     <form data-planning-form><div class="vehicle-filter-controls">
@@ -76,6 +79,12 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     <div data-planning-result role="status" aria-live="polite"></div>
     <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、借入がある候補の固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。全額を頭金で支払う現金購入なら年利は空欄で計算できます。年間駐車場代は任意ですが、計算に加える場合は全候補分を入力してください。空欄なら計算対象外です。3・5・7・10年のうち売却想定額を全候補に入力した期間だけ計算します。未確認の期間は推定しません。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
+  if (enteredFromOwnership) {
+    const note = document.createElement('p')
+    note.textContent = '上の確認済み仕様一覧から比較する2～3台を選択してください。個別試算から引き継いだ場合は年間走行距離・燃料単価を下の共通条件で確認できます。車種ごとの見積・売却額は自動転記しません。'
+    section.querySelector('summary').after(note)
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }))
+  }
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
   const result = section.querySelector('[data-planning-result]')
