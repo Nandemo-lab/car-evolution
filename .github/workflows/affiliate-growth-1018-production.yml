@@ -24,7 +24,79 @@ concurrency:
   group: carvista-static-production
   cancel-in-progress: false
 jobs:
+  preapproval:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate reviewed main dispatch before OWNER approval
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_WORKER: ${{ inputs.expected_previous_worker_version }}
+          STAGE_RUN_ID: ${{ inputs.successful_stage_run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C review rev-parse HEAD)" = "$EXPECTED_SHA"
+          node review/scripts/affiliate-growth-production-gate.mjs dispatch
+          node review/scripts/affiliate-growth-production-gate.mjs dependencies
+          node --test review/tests/affiliate-growth-production-gate.test.js
+      - uses: actions/checkout@v4
+        with:
+          ref: d01db3e0060a82982bfdd339106739d451473478
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: carvista-1018-60-final-value-alias-evidence
+          run-id: 50057689710
+          github-token: ${{ github.token }}
+          path: reviewed-stage
+      - name: Confirm identical fixed source and current path inventory, without ads
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = d01db3e0060a82982bfdd339106739d451473478
+          mkdir -p baseline evidence
+          cp reviewed-stage/phase-n-release-manifest.json baseline/
+          curl -fsSL --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o baseline/sitemap.xml
+          curl -fsSL --retry 3 --max-time 20 https://carvista.jp/phase-n-visibility.js -o baseline/phase-n-visibility.js
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          import {createHash} from 'node:crypto'
+          const paths=[...readFileSync('baseline/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+          assert.equal(paths.length,1018)
+          assert.equal(new Set(paths).size,1018)
+          assert.equal(createHash('sha256').update(paths.sort().join('\n')+'\n').digest('hex'),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
+          assert.equal(JSON.parse(readFileSync('baseline/phase-n-release-manifest.json','utf8')).candidateSha,'d01db3e0060a82982bfdd339106739d451473478')
+          NODE
+          node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee evidence/legacy-baseline.json
+          node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
+          node --check candidate/scripts/staged-release-browser-gate.mjs
+      - name: Read-only full browser preflight with strict origin blocking
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          mkdir -p candidate/node_modules
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs baseline https://carvista.jp | tee evidence/preflight-browser.json
+          node review/scripts/affiliate-growth-production-gate.mjs preapproval-write evidence/preflight-browser.json baseline/sitemap.xml evidence/proof.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-1018-preapproval-browser
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 7
   deploy:
+    needs: preapproval
     if: github.ref == 'refs/heads/main'
     environment: carvista-production
     runs-on: ubuntu-24.04
@@ -96,7 +168,7 @@ jobs:
         run: |
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
           node review/scripts/affiliate-growth-production-gate.mjs live-reviewers candidate
-          for file in candidate/scripts/live-staged-*.mjs; do node --check "$file"; done
+          for file in candidate/scripts/live-staged-*.mjs candidate/scripts/staged-release-browser-gate.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
       - name: Require exact 1018 paths, withheld 25 and isolated reviewed evidence
         run: |
@@ -151,6 +223,16 @@ jobs:
           node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee release-evidence/preflight-legacy-redirects.json
           cd candidate
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/preflight-1018.json
+      - name: Obtain this run’s verified read-only browser preapproval
+        uses: actions/download-artifact@v4
+        with:
+          name: carvista-1018-preapproval-browser
+          path: preapproval
+      - name: Bind preapproval browser evidence to this exact protected workflow and live inventory
+        run: |
+          node review/scripts/affiliate-growth-production-gate.mjs preapproval-verify preapproval/preflight-browser.json /tmp/carvista-1018-live-baseline.xml preapproval/proof.json
+          cp preapproval/preflight-browser.json release-evidence/preflight-browser.json
+          cp preapproval/proof.json release-evidence/preapproval-proof.json
       - name: Test actual staged runtime and both live and packaged browser boundaries
         run: |
           set -o pipefail
@@ -171,7 +253,6 @@ jobs:
           test "$ready" = 1
           node candidate/scripts/staged-release-http-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-http.json
           timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-browser.json
-          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-baseline https://carvista.jp | tee release-evidence/preflight-browser.json
           cd candidate
           mv dist dist-source
           ln -s release-staged dist

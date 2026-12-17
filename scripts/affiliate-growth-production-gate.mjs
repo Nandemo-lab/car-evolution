@@ -198,6 +198,77 @@ export function prepareLiveReviewers(candidate){
     writeFileSync(join(candidate,'scripts','live-'+base+'.mjs'),live)
   }
 }
+// One fresh, fully checked browser attempt only for a live hydration-wait timeout.
+// HTTP failures, bad canonicals, noindex, deferred links and systemic timeouts never pass.
+export async function retryHydrationOnce({origin,path,error,inspect,freshPage,retries}){
+  if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||
+    !/^page\.waitForFunction: Timeout 10000ms exceeded\.?$/.test(error.message)||retries.length>=3) throw error
+  const entry={path,reason:'guard-readiness-timeout',passed:false}
+  retries.push(entry)
+  let retryPage
+  try{
+    retryPage=await freshPage()
+    await inspect(retryPage)
+    entry.passed=true
+  }catch(retryError){
+    entry.retryFailure=String(retryError?.message??retryError).slice(0,240)
+    throw retryError
+  }finally{if(retryPage)await retryPage.close()}
+}
+// The read-only browser proof is bound to this workflow run, source, old Worker
+// and exact public paths. The protected job revalidates the active Worker and
+// current sitemap before trusting the proof; unrelated/failed runs cannot pass.
+export function makePreapprovalProof(reportBytes,sitemap,{workflowSha,runId},pin=PIN){
+  assert.match(workflowSha??'',/^[a-f0-9]{40}$/)
+  assert.match(runId??'',/^[0-9]+$/)
+  const paths=sitemapPaths(sitemap)
+  assert.equal(paths.length,pin.published)
+  assert.equal(new Set(paths).size,pin.published)
+  assert.equal(hash(paths),pin.pathHash)
+  const report=JSON.parse(reportBytes)
+  assert.equal(report.stagedPages,pin.published)
+  assert.equal(report.deferredPages,pin.held)
+  assert.equal(report.failureCount,0)
+  assert.deepEqual(report.browserFailures,[])
+  assert.deepEqual(report.selectedInbound,{})
+  assert(Array.isArray(report.browserRetries)&&report.browserRetries.length<=3)
+  assert.equal(new Set(report.browserRetries.map(row=>row.path)).size,report.browserRetries.length)
+  for(const row of report.browserRetries){
+    assert(paths.includes(row.path));assert.equal(row.reason,'guard-readiness-timeout');assert.equal(row.passed,true)
+    assert(!('retryFailure' in row))
+  }
+  return {workflowSha,runId,candidateSha:pin.source,previousWorker:pin.previousWorker,pathHash:pin.pathHash,
+    reportSha256:createHash('sha256').update(reportBytes).digest('hex')}
+}
+export function verifyPreapprovalProof(reportBytes,sitemap,proof,context,pin=PIN){
+  assert.deepEqual(proof,makePreapprovalProof(reportBytes,sitemap,context,pin),'Preapproval proof does not match this protected run')
+}
+export function prepareBrowserHydrationRetry(candidate){
+  const path=join(candidate,'scripts','staged-release-browser-gate.mjs')
+  let source=readFileSync(path,'utf8')
+  source=replaceOnce(source,'const failures = []','const failures = []\nconst browserRetries = []\n'+retryHydrationOnce.toString())
+  source=replaceOnce(source,`  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+  for (const path of paths) {
+    try {`,`  const freshPage = async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    try {
+      await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+      return page
+    } catch (error) { await page.close(); throw error }
+  }
+  const page = await freshPage()
+  for (const path of paths) {
+    const inspect = async page => {`)
+  source=replaceOnce(source,"    } catch (error) { failures.push(path + ': ' + error.message) }",`    }
+    try { await inspect(page) }
+    catch (error) {
+      try { await retryHydrationOnce({origin,path,error,inspect,freshPage,retries:browserRetries}) }
+      catch (retryError) { failures.push(path + ': ' + retryError.message) }
+    }`)
+  source=replaceOnce(source,'browserFailures: failures.slice(0, 20), failureCount: failures.length','browserFailures: failures.slice(0, 20), failureCount: failures.length, browserRetries')
+  writeFileSync(path,source)
+}
 export function blockExternal(candidate){
   const edits=[
     ['staged-release-browser-gate.mjs',"if (origin.startsWith('http://127.0.0.1:')) await page.route","await page.route"],
@@ -224,7 +295,7 @@ async function main(){
   const [command,...args]=process.argv.slice(2)
   if(command==='dispatch')validateDispatch({ref:process.env.GITHUB_REF,sha:process.env.GITHUB_SHA,expectedSha:process.env.EXPECTED_SHA,worker:process.env.EXPECTED_WORKER,run:process.env.STAGE_RUN_ID})
   else if(command==='dependencies')await dependencies()
-  else if(command==='reviewers')blockExternal(args[0])
+  else if(command==='reviewers'){blockExternal(args[0]);prepareBrowserHydrationRetry(args[0])}
   else if(command==='package'){
     const [live,staged,manifest,selection,diff,reviewed,reviewedManifest]=args
     checkPackage(readFileSync(live,'utf8'),readFileSync(staged,'utf8'),json(manifest),json(selection),json(diff),readFileSync(reviewed,'utf8'),json(reviewedManifest))
@@ -234,6 +305,8 @@ async function main(){
   else if(command==='alias-config')validateLegacyRedirectReport(json(args[0]))
   else if(command==='alias-baseline')console.log(JSON.stringify(await verifyLegacyBaseline(args[0])))
   else if(command==='alias-http')console.log(JSON.stringify(await verifyLegacyAliases(args[0])))
+  else if(command==='preapproval-write')writeFileSync(args[2],JSON.stringify(makePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})))
+  else if(command==='preapproval-verify')verifyPreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),json(args[2]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
