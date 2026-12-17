@@ -1,13 +1,13 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "bb8ad3d632b83510bacb57f08a64813a070b3257",
-    "workerVersion": "0c9a14f5-e957-4128-b311-c1632d07dbdf",
+    "sourceSha": "88c1287c1b91318eec80d944b88bdbb11b8fae10",
+    "workerVersion": "69c07c5f-cd93-4634-830f-5f87fddb02e3",
     "urlCount": 1018,
     "fixedSelectionSha": "c71255f5b5817ab9a6f8faffbddb744d86b00751",
     "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
     "confirmedAt": "2026-12-17",
-    "evidence": "OWNER-approved protected 33-slot same-count run 49966343509 completed/success; artifact 17078343939 read and verified. All 1018 preserved; zero URL changes, 25 deferred 404, HTTP/canonical 1018/1018, 364 images, 3 fonts, 1018 hydrated, 24 selected mobile and seven official pages, 21 Gulliver + 6 managed Carnext + 6 legacy Carnext placements, 99 managed ad/mobile/PR/events, 297 external requests intercepted, 0 real ad clicks/impressions. Worker active 100%; rollback to 45df0459-d8b4-422c-b8c5-35f046f5598e skipped. A8 URL submission completed: 21 Gulliver and 12 Carnext (8 and 3 new)."
+    "evidence": "OWNER-approved protected 37-slot same-count run 49972293179 completed/success; artifact 17081015213 read and verified. All 1018 retained; URL additions/removals 0, 25 deferred, HTTP/canonical 1018/1018, 364 images, 3 fonts, 1018 hydrated, 24 selected mobile and seven official pages, 25 Gulliver + 6 managed Carnext + 6 legacy Carnext placements, 111 smart-phone/ad conditions, 333 external requests intercepted, 0 real ad clicks/impressions. Worker active 100%; rollback to 0c9a14f5-e957-4128-b311-c1632d07dbdf skipped. A8 URL submission completed: 25 Gulliver and 12 Carnext (4 new Gulliver)."
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",

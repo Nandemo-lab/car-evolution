@@ -240,8 +240,8 @@ export async function auditAndPackageStage({ dist, output, liveXml, candidateXml
                   next.candidateCount !== 1043 || next.targetCount !== 8 || added.length !== 8 ||
                   next.deferred.length !== 25 || new Set(seventhWave).size !== 1018 || seventhWave.length !== 1018 ||
                   next.deferred.some(path => seventhWave.includes(path)) ||
-                  baseline.sourceSha !== next.sourceCandidateSha ||
-                  baseline.workerVersion !== '45df0459-d8b4-422c-b8c5-35f046f5598e' ||
+                  baseline.sourceSha !== '88c1287c1b91318eec80d944b88bdbb11b8fae10' ||
+                  baseline.workerVersion !== '69c07c5f-cd93-4634-830f-5f87fddb02e3' ||
                   baseline.fixedSelectionSha !== 'c71255f5b5817ab9a6f8faffbddb744d86b00751' ||
                   baseline.publishedPathsSha256 !== '98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6' ||
                   pathDigest(seventhWave) !== baseline.publishedPathsSha256 ||

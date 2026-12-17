@@ -39,11 +39,16 @@ test('Levorg entry separates engine variants, launch-era and later equipment', (
   assert.ok(levorg.references.items.some(ref => ref.url === 'https://www.subaru.co.jp/news/2021_11_25_133106/'))
 })
 
-test('Levorg guide retains purchase references and adds verified 2021 comparison target', async () => {
+test('Levorg guide retains prior purchase references and adds checked cargo, parking and quote targets', async () => {
   assert.deepEqual(levorg.quickGuide.links.map(link => link.href), [
     '/levorg-vm-vn-eyesight-x-used.html',
     '/levorg-vm-2014-16gt-vs-20gt-cost.html',
     '/levorg-vn-2021-gth-vs-sti-sport-r.html',
+    '/levorg-vm-2014-vs-2017-rear-424-seat-cargo.html',
+    '/levorg-vn-2023-vs-layback-limited-ex-parking.html',
+    '/used-car-estimate-compare.html',
   ])
-  await access(new URL('../levorg-vn-2021-gth-vs-sti-sport-r.html', import.meta.url))
+  for (const {href} of levorg.quickGuide.links) await access(new URL('..' + href, import.meta.url))
+  assert.match(levorg.quickGuide.items[2].text, /2017年8月改良のVM.*4:2:4/)
+  assert.match(levorg.quickGuide.items[3].text, /仮に.*30万円.*60か月.*月5,000円.*相場やローン返済額ではありません/)
 })
