@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "id": "7bc0db8860dcc9a8",
@@ -77,10 +77,10 @@
       "maker": "Subaru",
       "model": "ASCENT",
       "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_153939",
-      "status": "deferred",
+      "status": "published",
       "evidenceRevision": "c64db17db8a8ce84a0f9df441d631f6ebb8cf69b4ad1cdfb3c696d54c477f307",
-      "proof": "docs/operations/trend-radar-editorial-20261216.md",
-      "note": "limited domestic introduction; editorial page candidate"
+      "proof": "OWNER-approved fixed source fda53b802c242b32d4abc0fde8de3f7c460ac88c protected release 49954208610 completed/success; evidence artifact 17072980228. /ascent-2026-japan-touring-parking.html in exact 1018 sitemap; official source URL matches fixed source article, HTTP/self canonical and hydrated browser passed. No duplicate article. ",
+      "note": "Reviewed domestic buyer-intent article published; exact path/official source verified; no duplicate."
     },
     {
       "id": "079e8c1ee0983ec3",
@@ -107,20 +107,20 @@
       "maker": "Subaru",
       "model": "REX",
       "sourceUrl": "https://www.subaru.co.jp/news/2026_11_19_115633",
-      "status": "deferred",
+      "status": "published",
       "evidenceRevision": "0b84b11cdb2463438e72c0c7e235896db8dd28e4bfb79536d234ab94bfd834a9",
-      "proof": "Official 2026-11-19 modified-model release",
-      "note": "No existing model route; distinct buyer-intent page prepared separately"
+      "proof": "OWNER-approved fixed source fda53b802c242b32d4abc0fde8de3f7c460ac88c protected release 49954208610 completed/success; evidence artifact 17072980228. /rex-2026-g-z-hybrid-4wd-choice.html in exact 1018 sitemap; official source URL matches fixed source article, HTTP/self canonical and hydrated browser passed. No duplicate article. ",
+      "note": "Reviewed domestic buyer-intent article published; exact path/official source verified; no duplicate."
     },
     {
       "id": "9e4a0145919b3c13",
       "maker": "Mitsubishi",
       "model": "DELICA",
       "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261119_1.html",
-      "status": "pending-release",
+      "status": "published",
       "evidenceRevision": "f3e9a772964bec8a2bd1b72122d690907f4e90bfafaf92d510e7a7d2e36c96a5",
-      "proof": "Existing delica-d5-2026-chamonix-vs-p-options.html source directly cites release and matches the official price; retained in the 1010 stage manifest 49790079302; recheck actual production before published",
-      "note": "Existing article already covers CHAMONIX. Do not create a duplicate. Confirm actual production and source revision."
+      "proof": "OWNER-approved fixed source fda53b802c242b32d4abc0fde8de3f7c460ac88c protected release 49954208610 completed/success; evidence artifact 17072980228. /delica-d5-2026-chamonix-vs-p-options.html in exact 1018 sitemap; official source URL matches fixed source article, HTTP/self canonical and hydrated browser passed. No duplicate article. ",
+      "note": "Existing CHAMONIX article retained; source citation and released route verified. No separate independent live price comparison beyond the fixed-source render."
     }
   ]
 }

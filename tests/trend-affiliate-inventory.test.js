@@ -31,15 +31,33 @@ test('malformed, off-site, query and duplicate locs are rejected',()=>{
   for(const xml of ['',sitemap.replace('carvista.jp','example.test'),sitemap.replace('b.html','a.html'),sitemap.replace('b.html','b.html?a=1')]) assert.throws(()=>pathsFromSitemap(xml))
 })
 
-test('future managed campaign state is not silently treated as approved legacy configuration',()=>{
-  const pending=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'authorization-required'}}})
-  assert.equal(pending.status,'pinned-configuration-match')
-  assert.equal(pending.managed.usedCarSearch.state,'authorization-required')
-  const expired=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'verified-active',reviewBy:'2025-01-01T00:00:00Z',expiresAt:null}}})
-  assert.equal(expired.status,'configuration-review-required')
-  assert.equal(expired.managed.usedCarSearch.state,'expired')
-  const active=reviewInventory(sitemap,pin,{...source,managedCampaigns:{usedCarSearch:{state:'verified-active',reviewBy:'2099-01-01T00:00:00Z',expiresAt:null}}})
-  assert.equal(active.status,'configuration-review-required')
-  assert.equal(active.managed.usedCarSearch.state,'active-managed-scope-review-required')
-  assert.equal(active.outboundAdvertisingRequests,0)
+const confirmedAt='2026-12-17T10:00:00+09:00', reviewBy='2026-12-30T08:09:00+09:00'
+const managedPin={...pin,confirmedAt,managedAffiliate:true,approvedPurchasePaths:['/b.html']}
+const managed={managedCampaigns:{usedCarSearch:{reviewBy,expiresAt:null}},
+  inspectManagedCampaign:(_,__,now)=>({state:now<Date.parse(reviewBy)?'verified-active':'expired',active:now<Date.parse(reviewBy)}),
+  selectManagedAffiliate:(path,{now})=>path==='/b.html'&&now<Date.parse(reviewBy)?{key:'usedCarSearch'}:null,
+  managedAffiliateHtml:(path,{now})=>path==='/b.html'&&now<Date.parse(reviewBy)?{html:'PR・広告 <div data-managed-program="usedCarSearch"></div>'}:null}
+test('legacy and dynamic placements are checked at release time with zero outbound requests',()=>{
+  const result=reviewInventory(sitemap,managedPin,source,managed,Date.parse(confirmedAt))
+  assert.equal(result.status,'campaign-review-required') // Active now, but deadline precedes the next biweekly scan.
+  assert.deepEqual(result.observed,{valuation:['/a.html'],usedCarSearch:['/b.html']})
+  assert.deepEqual(result.effective,result.observed)
+  assert.equal(result.outboundAdvertisingRequests,0)
+  assert.throws(()=>reviewInventory(sitemap,managedPin,source),/Missing reviewed managed/)
+})
+test('expired or due-soon managed campaigns prompt review without treating the released scope as drift',()=>{
+  const near=reviewInventory(sitemap,managedPin,source,managed,Date.parse(reviewBy)-86400000)
+  assert.equal(near.status,'campaign-review-required')
+  assert.equal(near.campaignReview.usedCarSearch.reviewDueSoon,true)
+  const expired=reviewInventory(sitemap,managedPin,source,managed,Date.parse(reviewBy))
+  assert.equal(expired.status,'campaign-review-required')
+  assert.deepEqual(expired.observed.usedCarSearch,['/b.html'])
+  assert.deepEqual(expired.effective.usedCarSearch,[])
+})
+test('managed and legacy overlap and missing managed PR are rejected',()=>{
+  const other={...managed,selectManagedAffiliate:()=>({key:'usedCarSearch'}),managedAffiliateHtml:()=>({html:'<div data-managed-program="usedCarSearch"></div>'})}
+  const result=reviewInventory(sitemap,managedPin,source,other,Date.parse(confirmedAt))
+  assert.equal(result.status,'configuration-review-required')
+  assert.ok(result.errors.some(x=>x.includes('Duplicate placement')))
+  assert.ok(result.errors.some(x=>x.includes('Managed renderer or PR')))
 })

@@ -151,23 +151,42 @@ jobs:
             const path = require('path');
             const pin = JSON.parse(fs.readFileSync('config/trend-affiliate-production.json','utf8'));
             if (!/^[a-f0-9]{40}$/.test(pin.sourceSha)) throw Error('Invalid immutable source pin');
-            const result = await github.rest.repos.getContent({...context.repo,path:'src/affiliate.js',ref:pin.sourceSha});
-            if (Array.isArray(result.data) || result.data.encoding !== 'base64' || typeof result.data.content !== 'string') throw Error('Pinned source unavailable');
-            fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'carvista-pinned-affiliate.mjs'),Buffer.from(result.data.content,'base64'),{mode:0o600});
+            const dir=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP,'carvista-pinned-affiliate-'));
+            core.setOutput('source_dir',dir);
+            fs.writeFileSync(path.join(dir,'package.json'),'{"type":"module"}',{mode:0o600});
+            const files=pin.managedAffiliate===true?['affiliate.js','managed-affiliate.js']:['affiliate.js'];
+            for(const name of files){
+              const result=await github.rest.repos.getContent({...context.repo,path:`src/${name}`,ref:pin.sourceSha});
+              if(Array.isArray(result.data)||result.data.encoding!=='base64'||typeof result.data.content!=='string') throw Error('Pinned source unavailable');
+              fs.writeFileSync(path.join(dir,name),Buffer.from(result.data.content,'base64'),{mode:0o600});
+            }
       - name: Review live sitemap and pinned affiliate configuration offline
         if: steps.radar.outputs.due == 'true'
+        env:
+          SOURCE_DIR: ${{ steps.affiliate_source.outputs.source_dir }}
         run: |
           SITEMAP="$(mktemp)"
-          trap 'rm -f "$SITEMAP" "$RUNNER_TEMP/carvista-pinned-affiliate.mjs"' EXIT
-          if [ -s "$RUNNER_TEMP/carvista-pinned-affiliate.mjs" ] &&
+          cleanup() {
+            rm -f "$SITEMAP"
+            if [[ "$SOURCE_DIR" == "$RUNNER_TEMP"/carvista-pinned-affiliate-* ]]; then
+              rm -f "$SOURCE_DIR/affiliate.js" "$SOURCE_DIR/managed-affiliate.js" "$SOURCE_DIR/package.json"
+              rmdir "$SOURCE_DIR" 2>/dev/null || true
+            fi
+          }
+          trap cleanup EXIT
+          args=()
+          if [ -s "$SOURCE_DIR/managed-affiliate.js" ]; then args+=("$SOURCE_DIR/managed-affiliate.js"); fi
+          if [[ "$SOURCE_DIR" == "$RUNNER_TEMP"/carvista-pinned-affiliate-* ]] && [ -s "$SOURCE_DIR/affiliate.js" ] &&
              curl --fail --silent --show-error --proto '=https' --max-time 18 --retry 1 https://carvista.jp/sitemap.xml -o "$SITEMAP" &&
-             node scripts/trend-affiliate-inventory.mjs "$SITEMAP" config/trend-affiliate-production.json "$RUNNER_TEMP/carvista-pinned-affiliate.mjs" > outputs/trend-radar/affiliate-inventory.json; then
+             node scripts/trend-affiliate-inventory.mjs "$SITEMAP" config/trend-affiliate-production.json "$SOURCE_DIR/affiliate.js" "${args[@]}" > outputs/trend-radar/affiliate-inventory.json; then
             node --input-type=module <<'NODE'
           import {appendFileSync,readFileSync} from 'node:fs'
           const r=JSON.parse(readFileSync('outputs/trend-radar/affiliate-inventory.json','utf8'))
           const summary=['\n### 隔週広告設定の読取り検査',`- 固定source: ${r.sourceSha}`,`- 公開sitemap: ${r.urlCount} URL / pin一致: ${r.inventoryMatchesPin}`,`- 状態: ${r.status}`]
-          if(r.observed) summary.push(`- 固定source掲載面: 売却${r.observed.valuation.length}、購入${r.observed.usedCarSearch.length}`)
-          if(r.status!=='pinned-configuration-match') console.log('::warning::Affiliate source pin or configuration needs review; no ad action taken.')
+          if(r.observed) summary.push(`- 公開時の固定source掲載面: 売却${r.observed.valuation.length}、購入${r.observed.usedCarSearch.length}`)
+          if(r.effective) summary.push(`- 現時点で有効な固定source掲載面: 売却${r.effective.valuation.length}、購入${r.effective.usedCarSearch.length}`)
+          for(const [key,p] of Object.entries(r.campaignReview??{})) summary.push(`- ${key}: ${p.state} / 次回確認期限 ${p.reviewBy??'未設定'}${p.reviewDueSoon?'（次回隔週調査までに再確認）':''}`)
+          if(r.status!=='pinned-configuration-match') console.log('::warning::Affiliate source pin, configuration or campaign review deadline needs attention; no ad action taken.')
           summary.push('- A8の現契約・実際の配信・成約は未確認。広告通信は行わない。')
           appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join('\n')+'\n')
           NODE
