@@ -64,7 +64,19 @@ export function compareOwnership(input) {
     const second = input.hybridTotal + years * (fuel.hybridAnnualFuel + (includeAnnualCosts ? hybridNonFuelAnnual : 0))
     return { years, first, second, gap: second - first }
   })
+  // Mileage sensitivity only: do not assume that a resale quote, purchase
+  // price or mileage-dependent maintenance is valid at a different distance.
+  // Where both annual non-fuel values were supplied, show their fixed-input
+  // subtotal separately from the fuel-only estimate.
+  const mileageScenarios = [5000, 10000, 15000, 20000].map(distance => {
+    const scenario = compareFuelChoice({ ...input, distance })
+    const first = scenario.gasAnnualFuel + (includeAnnualCosts ? gasNonFuelAnnual : 0)
+    const second = scenario.hybridAnnualFuel + (includeAnnualCosts ? hybridNonFuelAnnual : 0)
+    return { distance, first, second, gap: second - first }
+  })
   return { ...fuel, holdingYears, gasFuelSubtotal, hybridFuelSubtotal, fuelIncludedGap,
     breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs: supplied > 0 && supplied < optional.length,
-    horizons: { includeAnnualCosts, excludesResale: true, rows: horizonScenarios } }
+    horizons: { includeAnnualCosts, excludesResale: true, rows: horizonScenarios },
+    mileage: { includeAnnualCosts, excludesPurchaseAndResale: true, rows: mileageScenarios } }
 }
+

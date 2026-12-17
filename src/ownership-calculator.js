@@ -14,7 +14,7 @@ export function ownershipInputFromFields(fields) {
 export function formatOwnershipResult(input, { first = 'ガソリン車', second = 'ハイブリッド車' } = {}) {
   const { gasAnnualFuel, hybridAnnualFuel, annualSaving, purchaseGap, fuelOnlyYears,
     holdingYears, gasFuelSubtotal, hybridFuelSubtotal, fuelIncludedGap,
-    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs, horizons } = compareOwnership(input)
+    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs, horizons, mileage } = compareOwnership(input)
   const yen = value => `${Math.round(value).toLocaleString('ja-JP')}円`
   const difference = value => Math.round(value) > 0
     ? `${second}が${yen(value)}高い`
@@ -68,6 +68,11 @@ export function formatOwnershipResult(input, { first = 'ガソリン車', second
     '。年距離・燃料単価・年額費用を一定と仮定します。')
   for (const row of horizons.rows) lines.push(`${row.years}年：${first}${yen(row.first)}、${second}${yen(row.second)}（${difference(row.gap)}）。`)
   lines.push('売却見込額は保有年数で異なるため、この期間別比較には流用しません。実質負担を比べる場合は各年数の見込額を入力し直してください。')
+  lines.push('年間走行距離別の年額試算（購入費・売却額を除く）：' +
+    (mileage.includeAnnualCosts ? '燃料費＋入力した燃料以外の年額費用' : '燃料費のみ（未入力の費用は含めない）') +
+    '。燃費・燃料単価・入力した年額費用を固定した仮定です。')
+  for (const row of mileage.rows) lines.push(`年${row.distance.toLocaleString('ja-JP')}km：${first}${yen(row.first)}、${second}${yen(row.second)}（${difference(row.gap)}）。`)
+  lines.push('距離によって整備費等も変わるため、各距離の実際の見積もりで再計算してください。')
   return lines.join('\n')
 }
 
@@ -140,3 +145,4 @@ export function initOwnershipCalculators(root = document, track = () => {}) {
     })
   }
 }
+
