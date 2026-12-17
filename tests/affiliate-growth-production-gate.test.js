@@ -4,13 +4,13 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
 test('fixed reviewed main dispatch and deadline',()=>{
   validateDispatch(dispatch)
-  for(const patch of [{ref:'refs/heads/test'},{sha:'b'.repeat(40)},{expectedSha:'abc'},{worker:'wrong'},{run:'12'},{now:Date.parse(PIN.reviewUntil)}]){
+  for(const patch of [{ref:'refs/heads/test'},{sha:'b'.repeat(40)},{expectedSha:'abc'},{worker:'wrong'},{run:'12'},{attempt:'2'},{now:Date.parse(PIN.reviewUntil)}]){
     assert.throws(()=>validateDispatch({...dispatch,...patch}))
   }
 })
@@ -259,7 +259,7 @@ test('complete preapproval cannot omit or tamper with the 180-case ad, six legac
   const managed={authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:180,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
   const legacy={hydratedApprovedPlacements:6,duplicatePlacements:0,gulliverPlacements:0}
   const official={origin:'https://carvista.jp',selectedMobileConditions:0,officialRenderedPages:7,failures:0,externalRequestsBlocked:true}
-  const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official)}
+  const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official),stage:JSON.stringify({sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})}
   const proof=makeCompletePreapprovalProof(browser,sitemap,extra,context,pin)
   verifyCompletePreapprovalProof(browser,sitemap,extra,proof,context,pin)
   assert.equal(proof.preflightVersion,2)
@@ -269,6 +269,7 @@ test('complete preapproval cannot omit or tamper with the 180-case ad, six legac
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,legacy:JSON.stringify({...legacy,hydratedApprovedPlacements:5})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,officialRenderedPages:6})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{managed:extra.managed},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,stage:JSON.stringify({sourceSha:'wrong',keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})},context,pin))
   assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,blockedExternalRequests:180})},proof,context,pin))
   assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,extra,proof,{...context,runId:'54321'},pin))
 })
@@ -286,4 +287,24 @@ test('new complete proof is written only after live affiliate and official check
   assert.match(deploy,/managed-navigation previous/)
   assert.match(deploy,/restore|Restore captured/)
   assert.doesNotMatch(deploy.split('      - name: Deploy fixed 1018 URL package')[0],/https:\/\/carvista\.jp [^\n]*\| tee [^\n]*preflight-managed-ads\.json/)
+})
+
+test('new purchase evidence fails closed for missing, altered or unsafe fixture',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'carvista-stage-purchase-'))
+  try {
+    writeFileSync(join(dir,'phase-n-release-manifest.json'),JSON.stringify({candidateSha:'unreviewed'}))
+    assert.throws(()=>validateStagePurchaseEvidence(dir))
+    writeFileSync(join(dir,'phase-n-release-manifest.json'),JSON.stringify({candidateSha:PIN.source}))
+    assert.throws(()=>validateStagePurchaseEvidence(dir))
+  }finally{rmSync(dir,{recursive:true,force:true})}
+  const keep={path:'/inspection-before-replacement-repair-or-sell.html',externalRequestsAllowed:0,realAdClicks:0,checked:[375,390,430,1440].map(width=>({width,valid:true,priorCashForm:true,staleCleared:true,emptyBlocked:true,noOverflow:true,touchTargets:true,formTransfers:0}))}
+  validateKeepReplaceReport(keep)
+  assert.throws(()=>validateKeepReplaceReport({...keep,checked:keep.checked.slice(1)}))
+  assert.throws(()=>validateKeepReplaceReport({...keep,realAdClicks:1}))
+  assert.throws(()=>validateKeepReplaceReport({...keep,checked:[{...keep.checked[0],formTransfers:1},...keep.checked.slice(1)]}))
+  const handoff={externalRequestsAllowed:0,realAdClicks:0,checked:['/cars/sienta.html','/cars/vezel.html'].flatMap(path=>[390,1440].map(width=>({path,width,links:2,noOverflow:true})))}
+  validateHandoffReport(handoff)
+  assert.throws(()=>validateHandoffReport({...handoff,checked:handoff.checked.slice(1)}))
+  assert.throws(()=>validateHandoffReport({...handoff,externalRequestsAllowed:1}))
+  assert.throws(()=>validateHandoffReport({...handoff,checked:[{...handoff.checked[0],links:1},...handoff.checked.slice(1)]}))
 })

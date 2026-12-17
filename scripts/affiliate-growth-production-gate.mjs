@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'d01db3e0060a82982bfdd339106739d451473478',
+  source:'5008598adba461efeaa478cd6579669c906ddf2f',
   previousSource:'aa8d507aeabefc3369767f179f21037f254c2432',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
   previousHead:'3755cb41a0d8ec36f2bbcb330e91bf4994cff209',
-  gate:'fba7c8b42f1206cfdcd35a3ceb6f043fd5394963',
-  stageRun:50057689710, stageArtifact:17118777610,
+  gate:'945ac72309eaaf26967d4b9aa4b095f07d208920',
+  stageRun:50088116552, stageArtifact:17132052540,
   previousRun:50033161767, previousArtifact:17108352359,
   previousWorker:'9a7c8a98-398f-4bfe-8a55-b3bcc9621ad4',
   stageBranch:'codex/carvista-60-value-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
-  artifactName:'carvista-1018-60-final-value-alias-evidence',
+  artifactName:'carvista-1018-60-batched-value-kpi-seo-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
   reviewUntil:'2026-12-30T23:09:00Z',
   published:1018, held:25,
@@ -25,8 +25,9 @@ export const PIN=Object.freeze({
 const hash=paths=>createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
 const exact=(a,b)=>assert.deepEqual([...a].sort(),[...b].sort())
 const json=path=>JSON.parse(readFileSync(path,'utf8'))
-export function validateDispatch({ref,sha,expectedSha,worker,run,now=Date.now()}){
+export function validateDispatch({ref,sha,expectedSha,worker,run,attempt='1',now=Date.now()}){
   assert.equal(ref,'refs/heads/main')
+  assert.equal(attempt,'1','Do not rerun an old protected workflow; dispatch a new reviewed run')
   assert.match(expectedSha??'',/^[0-9a-f]{40}$/)
   assert.equal(sha,expectedSha)
   assert.equal(worker,PIN.previousWorker)
@@ -184,6 +185,75 @@ export function validateVisibilityReport(report){
   exact(report.checked.map(r=>[r.path,r.width,r.eventName,r.slot].join('|')),expected)
   for(const row of report.checked){assert.equal(row.localDwellEvents,1);assert.equal(row.localClickEvents,0)}
 }
+export function validateKeepReplaceReport(report) {
+  assert.equal(report.path,'/inspection-before-replacement-repair-or-sell.html')
+  assert.equal(report.externalRequestsAllowed,0);assert.equal(report.realAdClicks,0)
+  assert.equal(report.checked.length,4)
+  exact(report.checked.map(row=>row.width),[375,390,430,1440])
+  for(const row of report.checked){
+    for(const key of ['valid','priorCashForm','staleCleared','emptyBlocked','noOverflow','touchTargets'])assert.equal(row[key],true,key)
+    assert.equal(row.formTransfers,0)
+  }
+}
+export function validateHandoffReport(report) {
+  assert.equal(report.externalRequestsAllowed,0);assert.equal(report.realAdClicks,0)
+  assert.equal(report.checked.length,4)
+  exact(report.checked.map(row=>row.path+'|'+row.width),['/cars/sienta.html','/cars/vezel.html'].flatMap(path=>[390,1440].map(width=>path+'|'+width)))
+  for(const row of report.checked) {
+    assert.equal(row.links,2);assert.equal(row.noOverflow,true)
+  }
+}
+export function validateStagePurchaseEvidence(dir,pin=PIN) {
+  const manifest=json(join(dir,'phase-n-release-manifest.json'))
+  assert.equal(manifest.candidateSha,pin.source)
+  const xml=readFileSync(join(dir,'staged-sitemap.xml'),'utf8')
+  const paths=sitemapPaths(xml),diff=json(join(dir,'release-diff.json'))
+  assert.equal(paths.length,pin.published);assert.equal(new Set(paths).size,pin.published)
+  assert.equal(hash(paths),pin.pathHash)
+  assert.equal(manifest.releaseType,'production-repair');assert.equal(manifest.approvalState,'OWNER_APPROVAL_REQUIRED')
+  assert.equal(manifest.publicationPerformed,false);assert.equal(manifest.indexingPerformed,false)
+  assert.equal(manifest.liveUrlCount,pin.published);assert.equal(manifest.stagedUrlCount,pin.published)
+  assert.equal(manifest.deferredUrlCount,pin.held);assert.equal(manifest.addedUrlCount,0)
+  assert.equal(manifest.deferredWithoutRedirect.length,pin.held)
+  assert.equal(new Set(manifest.deferredWithoutRedirect).size,pin.held)
+  assert(manifest.deferredWithoutRedirect.every(path=>!paths.includes(path)))
+  exact(manifest.evidence.map(row=>row.path),paths)
+  for(const k of ['liveUrlsPreserved','selfCanonical','noNoindex','localImagesPresent','runtimeDeferredLinksFiltered'])assert.equal(manifest.checks[k],true,k)
+  assert.equal(diff.previousPathsSha256,pin.pathHash);assert.equal(diff.previousUrlCount,pin.published)
+  assert.equal(diff.candidateUrlCount,pin.published);assert.equal(diff.newUrlCount,0);exact(diff.removed,[]);exact(diff.indexingQueue,[])
+  const http=json(join(dir,'staged-http.json')),browser=json(join(dir,'staged-browser.json'))
+  assert.equal(http.published,pin.published);assert.equal(http.excluded,pin.held);assert.equal(http.checked,pin.published+pin.held)
+  assert.equal(http.failureCount,0);exact(http.failures,[])
+  assert.equal(browser.stagedPages,pin.published);assert.equal(browser.deferredPages,pin.held)
+  assert.equal(browser.failureCount,0);exact(browser.browserFailures,[])
+  validateAdReport(json(join(dir,'staged-managed-ads.json')),48,6)
+  const legacy=json(join(dir,'staged-legacy-ads.json'))
+  assert.equal(legacy.hydratedApprovedPlacements,6);assert.equal(legacy.duplicatePlacements,0);assert.equal(legacy.gulliverPlacements,0)
+  validateDecisionReport(json(join(dir,'staged-decision-interactions.json')))
+  validateVisibilityReport(json(join(dir,'staged-affiliate-visibility.json')))
+  validateFundingReport(json(join(dir,'staged-funding-interactions.json')))
+  validateLegacyRedirectReport(json(join(dir,'staged-legacy-redirects.json')))
+  const keep=json(join(dir,'staged-keep-replace-interactions.json'))
+  validateKeepReplaceReport(keep)
+  const vezel=json(join(dir,'staged-vezel-purchase-links.json'))
+  assert.equal(vezel.path,'/cars/vezel.html');assert.equal(vezel.realAdClicks,0);assert.equal(vezel.externalRequestsAllowed,0)
+  assert.equal(vezel.checked.length,2);exact(vezel.checked.map(row=>row.width),[390,1440])
+  for(const row of vezel.checked){assert.equal(row.links,2);assert.equal(row.noOverflow,true)}
+  const sienta=json(join(dir,'staged-sienta-withheld-annual.json'))
+  assert.equal(sienta.withheldStillExcluded,true);assert.equal(sienta.realAdClicks,0);assert.equal(sienta.externalRequestsAllowed,0)
+  assert.equal(sienta.checked.length,2);exact(sienta.checked.map(row=>row.width),[390,1440])
+  for(const row of sienta.checked){
+    assert.equal(row.sientaLinks,2)
+    for(const k of ['withheld404','sourceOnlyAnnualBoundary','noOverflow','staleCleared'])assert.equal(row[k],true,k)
+  }
+  return {sourceSha:pin.source,keepReplaceWidths:keep.checked.length,hubWidths:vezel.checked.length+sienta.checked.length,withheldStillExcluded:true}
+}
+export function prepareLiveKeepReplace(candidate) {
+  const script='staged-keep-replace-interactions.mjs'
+  const original=readFileSync(join(candidate,'scripts',script),'utf8')
+  const live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+  writeFileSync(join(candidate,'scripts','live-'+script),live)
+}
 export function prepareLiveReviewers(candidate){
   for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions']){
     const original=readFileSync(join(candidate,'scripts',base+'.mjs'),'utf8')
@@ -268,10 +338,12 @@ function validateManagedPreflight(report,paths) {
 // cannot satisfy the protected step, even if the page-count proof is valid.
 export function makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin=PIN) {
   const proof=makePreapprovalProof(reportBytes,sitemap,context,pin)
-  assert.deepEqual(Object.keys(extra).sort(),['legacy','managed','official'])
+  assert.deepEqual(Object.keys(extra).sort(),['legacy','managed','official','stage'])
   const paths=sitemapPaths(sitemap)
   validateManagedPreflight(JSON.parse(extra.managed),paths)
   const legacy=JSON.parse(extra.legacy),official=JSON.parse(extra.official)
+  const stage=JSON.parse(extra.stage)
+  assert.deepEqual(stage,{sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})
   assert.equal(legacy.hydratedApprovedPlacements,6);assert.equal(legacy.duplicatePlacements,0);assert.equal(legacy.gulliverPlacements,0)
   assert.equal(official.origin,'https://carvista.jp');assert.equal(official.selectedMobileConditions,0)
   assert.equal(official.officialRenderedPages,7);assert.equal(official.failures,0);assert.equal(official.externalRequestsBlocked,true)
@@ -280,7 +352,7 @@ export function makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,p
 export function verifyCompletePreapprovalProof(reportBytes,sitemap,extra,proof,context,pin=PIN) {
   assert.deepEqual(proof,makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin),'Complete preapproval proof does not match this protected run')
 }
-const preflightExtra=dir=>Object.fromEntries(['managed','legacy','official'].map(name=>[name,readFileSync(join(dir,'preflight-'+name+'.json'))]))
+const preflightExtra=dir=>Object.fromEntries(['managed','legacy','official','stage'].map(name=>[name,readFileSync(join(dir,'preflight-'+name+'.json'))]))
 
 // The read-only browser proof is bound to this workflow run, source, old Worker
 // and exact public paths. The protected job revalidates the active Worker and
@@ -355,12 +427,13 @@ async function dependencies(){
     assert(res.ok,'Unable to read reviewed GitHub evidence')
     return res.json()
   }
-  const rows=await Promise.all([get('/actions/runs/'+PIN.stageRun),get('/actions/runs/'+PIN.previousRun),get('/actions/artifacts/'+PIN.stageArtifact),get('/actions/artifacts/'+PIN.previousArtifact)])
+  const [head,...rows]=await Promise.all([get('/git/ref/heads/main'),get('/actions/runs/'+PIN.stageRun),get('/actions/runs/'+PIN.previousRun),get('/actions/artifacts/'+PIN.stageArtifact),get('/actions/artifacts/'+PIN.previousArtifact)])
+  assert.equal(head.object?.sha,process.env.GITHUB_SHA,'Workflow is not the latest main head; use a new reviewed dispatch')
   checkRuns(...rows)
 }
 async function main(){
   const [command,...args]=process.argv.slice(2)
-  if(command==='dispatch')validateDispatch({ref:process.env.GITHUB_REF,sha:process.env.GITHUB_SHA,expectedSha:process.env.EXPECTED_SHA,worker:process.env.EXPECTED_WORKER,run:process.env.STAGE_RUN_ID})
+  if(command==='dispatch')validateDispatch({ref:process.env.GITHUB_REF,sha:process.env.GITHUB_SHA,expectedSha:process.env.EXPECTED_SHA,worker:process.env.EXPECTED_WORKER,run:process.env.STAGE_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT??''})
   else if(command==='dependencies')await dependencies()
   else if(command==='reviewers'){blockExternal(args[0]);prepareBrowserHydrationRetry(args[0])}
   else if(command==='package'){
@@ -377,6 +450,10 @@ async function main(){
   else if(command==='managed-navigation')prepareManagedNavigation(args[0])
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
+  else if(command==='live-keep-replace')prepareLiveKeepReplace(args[0])
+  else if(command==='keep-replace')validateKeepReplaceReport(json(args[0]))
+  else if(command==='handoff')validateHandoffReport(json(args[0]))
+  else if(command==='stage-purchase')console.log(JSON.stringify(validateStagePurchaseEvidence(args[0])))
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
   else throw new Error('Unknown protected affiliate release command')
 }
