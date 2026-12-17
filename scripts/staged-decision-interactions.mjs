@@ -10,9 +10,9 @@ try{
     const page=await browser.newPage({viewport:{width,height:900}})
     await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue(); externalRequestsBlocked++; return r.abort()})
     await page.addInitScript(()=>{window.__ownershipQA=[];window.addEventListener('carvista:analytics',e=>{if(e.detail.name==='use_ownership_calculator') window.__ownershipQA.push(e.detail.parameters)})})
-    for(const [path,gasEconomy,hybridEconomy,hub] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23,'voxy'],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2,'sienta'],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6,'stepwgn'],['/serena-c28-gas-vs-epower-choice.html',13,19.3,'serena'],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3,'n-box'],['/freed-2024-gas-vs-ehev-choice.html',16.5,25.6,'freed'],['/yaris-2020-gas-vs-hybrid-choice.html',21.4,35.8,'yaris']]){
+    for(const [path,gasEconomy,hybridEconomy,hub] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23,'voxy'],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2,'sienta'],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6,'stepwgn'],['/serena-c28-gas-vs-epower-choice.html',13,19.3,'serena'],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3,'n-box'],['/freed-2024-gas-vs-ehev-choice.html',16.5,25.6,'freed'],['/yaris-2020-gas-vs-hybrid-choice.html',21.4,35.8,'yaris'],['/corolla-cross-2025-z-vs-gr-sport.html',26.4,23.3,'corolla-cross']]){
       await page.goto(origin+'/cars/'+hub+'.html')
-      const decisionLink=page.locator('section[aria-label="購入費・維持費の比較"] a')
+      const decisionLink=hub==='corolla-cross' ? page.locator('section[aria-label="カローラクロスの購入費と維持費"] a[href="'+path+'"]') : page.locator('section[aria-label="購入費・維持費の比較"] a')
       assert.equal(await decisionLink.count(),1)
       assert.equal(await decisionLink.getAttribute('href'),path)
       assert.equal(await decisionLink.isVisible(),true)
