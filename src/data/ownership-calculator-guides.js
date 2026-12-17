@@ -49,6 +49,14 @@ const configs = Object.freeze({
     context: '1.0LのG、6MT、4WD、E-Fourおよび後年改良型とは異なります。短距離の市街地通勤と高速道路中心では燃料費差が変わります。中古車では整備記録、保証内容、車両状態と実際の見積りを照合してください。',
     modulePath: '/src/ownership-calculator-entry.js'
   },
+  'corolla-cross-2025-z-vs-gr-sport': {
+    prefix: 'corollacross', firstLabel: 'Z・FF', secondLabel: 'GR SPORT・4WD',
+    firstEconomy: 26.4, secondEconomy: 23.3, economyRow: 'WLTCモード',
+    sourceUrls: ['https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158206/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202508/10158205/'],
+    intro: '2025年5月ハイブリッドZ・FF（6AA-ZVG13）と8月GR SPORT・4WD（6AA-MXGH15）の公表WLTC 26.4／23.3km/Lが初期値です。両車ともハイブリッドですが駆動・動力・装備が異なります。購入候補の支払総額と給油単価を入力してください。',
+    context: 'GR SPORTは全高が20mm低い一方、掲載例の車両重量は100kg重くなります。車庫の高さだけでなく重量制限とタイヤ外幅も管理者に確認してください。高い燃費値が雪道・坂道や走行性能の有利さを意味するわけではありません。タイヤ交換・保険・整備の年額は各候補の見積りで比較し、GR SPORTの価格差を燃料費で回収できるとは扱いません。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'sienta-10-gas-vs-hybrid-choice': {
     prefix: 'sienta', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
     firstEconomy: 18.3, secondEconomy: 28.2,
@@ -65,7 +73,7 @@ export function ownershipCalculatorFor(guide) {
   const config = configs[guide.slug]
   if (!config) return null
   // Fail generation instead of silently using another trim or missing source.
-  const row = guide.rows.find(([name]) => name === 'WLTC公表燃費')
+  const row = guide.rows.find(([name]) => name === (config.economyRow ?? 'WLTC公表燃費'))
   if (!row || row[1] !== `${config.firstEconomy.toFixed(1)} km/L` || row[2] !== `${config.secondEconomy.toFixed(1)} km/L` ||
       !config.sourceUrls.every(url => guide.sources.some(source => source.url === url))) {
     throw Error(`Ownership calculator defaults do not match the published sources: ${guide.slug}`)
