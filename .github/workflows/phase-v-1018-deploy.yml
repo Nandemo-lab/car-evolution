@@ -16,10 +16,10 @@ on:
         type: string
 permissions:
   contents: read
+  actions: read
 defaults:
   run:
     shell: bash
-  actions: read
 concurrency:
   group: carvista-static-production
   cancel-in-progress: false
