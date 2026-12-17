@@ -1,0 +1,38 @@
+// Same-source GA4 aggregate only: a viewport-dwell event is not an A8 impression.
+// Clicks may occur before the dwell threshold or be repeated; never label their
+// quotient a view-through CTR. No visitor IDs or advertiser URLs are accepted.
+const date = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+  Number.isFinite(Date.parse(s+'T00:00:00Z')) && new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s
+const count = n => n==null || Number.isSafeInteger(n) && n>=0
+function object(value,keys) {
+  if (!value || typeof value!=='object' || Array.isArray(value) || Object.keys(value).some(k=>!keys.includes(k))) throw Error('Invalid managed visibility fields')
+}
+const sum = (rows,key) => rows.some(r=>r[key]==null) ? null : rows.reduce((a,r)=>a+r[key],0)
+const metrics = rows => {
+  const views=sum(rows,'views'), clicks=sum(rows,'clicks')
+  return {views,clicks,clickEventsPerDwellEvent:views>0&&clicks!=null?clicks/views:null}
+}
+export function summarizeManagedVisibility(input, period) {
+  if (input==null) return null
+  object(input,['start','end','timezone','eventLiveOn','settledThrough','complete','rows'])
+  if (input.timezone!=='Asia/Tokyo' || ![input.start,input.end,input.eventLiveOn,input.settledThrough].every(date) ||
+      !input.start.startsWith(period+'-') || !input.end.startsWith(period+'-') || input.start>input.end ||
+      typeof input.complete!=='boolean' || !Array.isArray(input.rows)) throw Error('Invalid managed visibility window')
+  const seen=new Set()
+  for(const row of input.rows) {
+    object(row,['partner','pagePath','slot','device','views','clicks'])
+    if (!/^[a-z0-9_-]{1,40}$/.test(row.partner??'') || !/^\/[a-z0-9/-]+\.html$/.test(row.pagePath??'') ||
+        row.slot!=='guide-decision' || !['mobile','desktop','tablet','unknown'].includes(row.device) ||
+        !count(row.views) || !count(row.clicks)) throw Error('Invalid managed visibility row')
+    const key=[row.partner,row.pagePath,row.slot,row.device].join('|')
+    if(seen.has(key)) throw Error('Duplicate managed visibility row')
+    seen.add(key)
+  }
+  const window={start:input.start,end:input.end,timezone:input.timezone}
+  const caveat='GA4 managed-link dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
+  if(!input.complete || input.start<=input.eventLiveOn || input.settledThrough<input.end) {
+    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,byDevice:null,caveat}
+  }
+  const by=key=>Object.fromEntries([...new Set(input.rows.map(r=>r[key]))].sort().map(v=>[v,metrics(input.rows.filter(r=>r[key]===v))]))
+  return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),byDevice:by('device'),caveat}
+}

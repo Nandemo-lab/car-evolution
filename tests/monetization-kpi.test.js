@@ -119,3 +119,25 @@ test('rates and source-settled metrics support release-window and monthly deltas
     assert.equal(result.changes[key],null,key)
   }
 })
+
+test('managed view dwell diagnostics do not mix A8 impressions, pre-instrumentation dates, or incomplete GA4 data',()=>{
+  const managedVisibility={start:'2026-12-18',end:'2026-12-24',timezone:'Asia/Tokyo',eventLiveOn:'2026-12-17',settledThrough:'2026-12-25',complete:true,rows:[
+    {partner:'a8_gulliver',pagePath:'/test.html',slot:'guide-decision',device:'mobile',views:20,clicks:2},
+    {partner:'a8_gulliver',pagePath:'/second.html',slot:'guide-decision',device:'desktop',views:0,clicks:1},
+  ]}
+  const base={site:'carvista.jp',period:'2026-12',managedVisibility}
+  const r=summarizeMonthlyKpi(base)
+  assert.equal(r.a8Impressions,null)
+  assert.equal(r.managedVisibility.views,20)
+  assert.equal(r.managedVisibility.clicks,3)
+  assert.equal(r.managedVisibility.clickEventsPerDwellEvent,.15)
+  assert.equal(r.managedVisibility.byPage['/second.html'].clickEventsPerDwellEvent,null)
+  assert.match(r.managedVisibility.caveat,/not A8 impression or view-through CTR/)
+  for(const patch of [{complete:false},{start:'2026-12-17'},{settledThrough:'2026-12-23'}]) {
+    const m=summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,...patch}}).managedVisibility
+    assert.equal(m.ready,false);assert.equal(m.views,null);assert.equal(m.byDevice,null)
+  }
+  assert.equal(summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[{...managedVisibility.rows[0],clicks:null}]}}).managedVisibility.clicks,null)
+  assert.throws(()=>summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[...managedVisibility.rows,managedVisibility.rows[0]]}}),/Duplicate/)
+  assert.throws(()=>summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[{...managedVisibility.rows[0],pagePath:'/test.html?vin=no'}]}}),/Invalid/)
+})
