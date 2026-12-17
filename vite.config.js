@@ -108,7 +108,7 @@ const COMPARISON_PAGES = {
     name: 'NOAH 80系・90系の違い', title: 'ノア80系と90系の違い｜車幅35mm・7人／8人と中古車の確認 | CarVista', description: 'ノア80系と90系の違いを標準ボディで比較。90系は代表全幅が35mm広い。7人キャプテン・8人ベンチ、80系の低床と90系のメーカーオプションのステップを分け、車庫・装着明細・総額を現車で確認します。', image: '/images/cars/noah/gen4-2022.webp', models: [{ name: 'トヨタ NOAH 80系', url: '/noah-80-vs-90.html#noah80' }, { name: 'トヨタ NOAH 90系', url: '/noah-80-vs-90.html#noah90' }],
   },
   'n-box-jf3-vs-jf5.html': {
-    name: 'N-BOX JF3・JF5の違い', title: 'N-BOX JF3とJF5の違い｜2代目・3代目の見分け方 | CarVista', description: 'ホンダN-BOX標準車のJF3/JF4とJF5/JF6を画像で比較。型式、装備、中古車の見分け方を解説します。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'ホンダ N-BOX JF3/JF4', url: '/n-box-jf3-vs-jf5.html#jf3' }, { name: 'ホンダ N-BOX JF5/JF6', url: '/n-box-jf3-vs-jf5.html#jf5' }],
+    name: 'N-BOX JF3・JF5の違い', title: 'N-BOX JF3とJF5の違い｜見分け方・中古の選び方 | CarVista', description: '標準N-BOXのJF3/JF4とJF5/JF6を画像で比較。代表FFの車幅は同じ1,475mm。安全装備の確認、車庫寸法、3年間の総費用の計算例から中古購入を判断します。', image: '/images/cars/n-box/gen3-2023.webp', models: [{ name: 'ホンダ N-BOX JF3/JF4', url: '/n-box-jf3-vs-jf5.html#jf3' }, { name: 'ホンダ N-BOX JF5/JF6', url: '/n-box-jf3-vs-jf5.html#jf5' }],
   },
   'sienta-gen2-vs-gen3.html': {
     name: 'SIENTA 2代目・3代目の違い', title: 'シエンタ170系と10系の違い｜5人・7人乗りを確認 | CarVista', description: 'シエンタ170系と10系を型式・画像で比較。10系の5人乗りと7人乗り、荷室と後席を購入候補車で確かめる手順へ。', image: '/images/cars/sienta/gen3-2022.webp', models: [{ name: 'トヨタ SIENTA 2代目', url: '/sienta-gen2-vs-gen3.html#sienta2' }, { name: 'トヨタ SIENTA 3代目', url: '/sienta-gen2-vs-gen3.html#sienta3' }],
