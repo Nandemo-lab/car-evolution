@@ -20,5 +20,7 @@ test('Prius model codes and powertrains are distinguished on the first three act
  assert.match(items[2].text,/2025年7月.*MXWH60は2.0L HEV、ZVW60は1.8L HEV、MXWH61は2.0L PHEV/)
  assert.match(items[2].text,/同じ60系/)
  assert.match(prius.seo.title,/MXWH60とZVW60/)
+ assert.equal(prius.quickGuide.links[0].href,'/prius-60-hev-vs-phev-choice.html')
  assert(prius.generationSources?.some?.(s=>s.url.includes('prius_spec_202507.pdf')) || JSON.stringify(prius).includes('prius_spec_202507.pdf'))
 })
+

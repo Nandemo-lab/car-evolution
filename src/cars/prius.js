@@ -93,7 +93,7 @@ export default {
       { title: '60系｜HEVとPHEVを分ける', text: '2023年発売時のHEVは1月、PHEVは3月に登場し、PHEVはZグレードに設定。薄いハンマーヘッドランプだけでは動力を見分けられません。2025年7月のトヨタ主要諸元表では2WDのMXWH60は2.0L HEV、ZVW60は1.8L HEV、MXWH61は2.0L PHEVです。3型式は同じ60系で、型式の差を世代や改良の差とみなしません。実車は発売・改良時期、型式、グレード、充電口、装備表を照合し、自宅・外出先の充電可否と支払総額を比べます。' },
     ],
     links: [
-      { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後と公式後方写真の確認' },
+      { href: '/prius-60-hev-vs-phev-choice.html', label: '60系HEVとPHEVの充電・購入条件を比較' },
       { href: '/prius-30-vs-50.html', label: '30系と50系の世代比較' },
       { href: '/prius-30-50-used-check.html', label: '30系・50系の中古車確認順' },
       { href: '/prius-50-vs-60.html', label: '50系と60系の世代比較' },
@@ -132,4 +132,5 @@ export default {
   defaultIndex: 4,
   generations,
 }
+
 
