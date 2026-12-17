@@ -1,7 +1,7 @@
 name: CarVista 1018 same-count affiliate growth isolated review
 on:
   push:
-    branches: ['codex/affiliate-growth-1018-stage-20261217']
+    branches: ['codex/affiliate-growth-37-stage-20261217']
     paths: ['.github/workflows/affiliate-growth-1018-stage-only.yml']
   workflow_dispatch:
 permissions:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bb8ad3d632b83510bacb57f08a64813a070b3257
+          ref: c67525823eb70d9a915c40bdb61278224a45ca97
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 'bb8ad3d632b83510bacb57f08a64813a070b3257'
+          test "$(git rev-parse HEAD)" = 'c67525823eb70d9a915c40bdb61278224a45ca97'
           npm ci
           npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged bb8ad3d632b83510bacb57f08a64813a070b3257 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged c67525823eb70d9a915c40bdb61278224a45ca97 candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -42,12 +42,12 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='bb8ad3d632b83510bacb57f08a64813a070b3257'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='c67525823eb70d9a915c40bdb61278224a45ca97'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
           cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
-      - name: Local safe HTTP, hydrated pages and 33 placement mobile checks
+      - name: Local safe HTTP, hydrated pages and 37 placement mobile checks
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
@@ -70,7 +70,9 @@ jobs:
           ln -s release-staged dist
           timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
           timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged | tee ../release-evidence/staged-managed-ads.json
-          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==99||r.authorizedStockPages!==21||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==111||r.authorizedStockPages!==25||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
+      - name: Offline editorial decision-depth review (informational, not approval)
+        run: node candidate/scripts/decision-depth-review.mjs candidate/release-staged > release-evidence/decision-depth-review.json
       - name: Keep exact evidence, never upload source or advertiser credentials
         if: always()
         uses: actions/upload-artifact@v4
