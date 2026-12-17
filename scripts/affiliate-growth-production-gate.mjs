@@ -198,6 +198,49 @@ export function prepareLiveReviewers(candidate){
     writeFileSync(join(candidate,'scripts','live-'+base+'.mjs'),live)
   }
 }
+// One fresh, fully checked browser attempt only for a live hydration-wait timeout.
+// HTTP failures, bad canonicals, noindex, deferred links and systemic timeouts never pass.
+export async function retryHydrationOnce({origin,path,error,inspect,freshPage,retries}){
+  if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||
+    !/^page\.waitForFunction: Timeout 10000ms exceeded\.?$/.test(error.message)||retries.length>=3) throw error
+  const entry={path,reason:'guard-readiness-timeout',passed:false}
+  retries.push(entry)
+  let retryPage
+  try{
+    retryPage=await freshPage()
+    await inspect(retryPage)
+    entry.passed=true
+  }catch(retryError){
+    entry.retryFailure=String(retryError?.message??retryError).slice(0,240)
+    throw retryError
+  }finally{if(retryPage)await retryPage.close()}
+}
+export function prepareBrowserHydrationRetry(candidate){
+  const path=join(candidate,'scripts','staged-release-browser-gate.mjs')
+  let source=readFileSync(path,'utf8')
+  source=replaceOnce(source,'const failures = []','const failures = []\nconst browserRetries = []\n'+retryHydrationOnce.toString())
+  source=replaceOnce(source,`  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+  for (const path of paths) {
+    try {`,`  const freshPage = async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    try {
+      await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+      return page
+    } catch (error) { await page.close(); throw error }
+  }
+  const page = await freshPage()
+  for (const path of paths) {
+    const inspect = async page => {`)
+  source=replaceOnce(source,"    } catch (error) { failures.push(path + ': ' + error.message) }",`    }
+    try { await inspect(page) }
+    catch (error) {
+      try { await retryHydrationOnce({origin,path,error,inspect,freshPage,retries:browserRetries}) }
+      catch (retryError) { failures.push(path + ': ' + retryError.message) }
+    }`)
+  source=replaceOnce(source,'browserFailures: failures.slice(0, 20), failureCount: failures.length','browserFailures: failures.slice(0, 20), failureCount: failures.length, browserRetries')
+  writeFileSync(path,source)
+}
 export function blockExternal(candidate){
   const edits=[
     ['staged-release-browser-gate.mjs',"if (origin.startsWith('http://127.0.0.1:')) await page.route","await page.route"],
@@ -224,7 +267,7 @@ async function main(){
   const [command,...args]=process.argv.slice(2)
   if(command==='dispatch')validateDispatch({ref:process.env.GITHUB_REF,sha:process.env.GITHUB_SHA,expectedSha:process.env.EXPECTED_SHA,worker:process.env.EXPECTED_WORKER,run:process.env.STAGE_RUN_ID})
   else if(command==='dependencies')await dependencies()
-  else if(command==='reviewers')blockExternal(args[0])
+  else if(command==='reviewers'){blockExternal(args[0]);prepareBrowserHydrationRetry(args[0])}
   else if(command==='package'){
     const [live,staged,manifest,selection,diff,reviewed,reviewedManifest]=args
     checkPackage(readFileSync(live,'utf8'),readFileSync(staged,'utf8'),json(manifest),json(selection),json(diff),readFileSync(reviewed,'utf8'),json(reviewedManifest))

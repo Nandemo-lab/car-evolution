@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -148,4 +148,49 @@ test('production workflow applies baseline before deployment and after rollback,
   assert.match(local,/alias-http http:\/\/127\.0\.0\.1:4183/);assert.doesNotMatch(local,/alias-baseline/)
   assert.match(after,/alias-http https:\/\/carvista\.jp/);assert.doesNotMatch(after,/alias-baseline/)
   assert.match(rollback,/alias-baseline https:\/\/carvista\.jp/);assert.doesNotMatch(rollback,/alias-http/)
+})
+
+
+test('only one fresh full inspection on the exact live hydration timeout; hard failures fail closed',async()=>{
+  const error=Object.assign(new Error('page.waitForFunction: Timeout 10000ms exceeded.'),{name:'TimeoutError'})
+  const retries=[];let opens=0,checks=0,closes=0
+  const freshPage=async()=>{opens++;return {close:async()=>{closes++}}}
+  const input={origin:'https://carvista.jp',path:'/noah-80-zenki-kouki.html',error,inspect:async page=>{assert.equal(typeof page.close,'function');checks++},freshPage,retries}
+  await retryHydrationOnce(input)
+  assert.deepEqual({opens,checks,closes},{opens:1,checks:1,closes:1})
+  assert.deepEqual(retries,[{path:input.path,reason:'guard-readiness-timeout',passed:true}])
+  await assert.rejects(retryHydrationOnce({...input,origin:'http://127.0.0.1:4182'}),/Timeout/)
+  for(const message of ['HTTP 404','canonical: wrong','noindex','deferred href: x','page.goto: Timeout 20000ms exceeded.'])
+    await assert.rejects(retryHydrationOnce({...input,error:Object.assign(new Error(message),{name:'TimeoutError'})}),new RegExp(message.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))
+  assert.equal(opens,1)
+  await assert.rejects(retryHydrationOnce({...input,inspect:async()=>{throw new Error('canonical: wrong')}}),/canonical/)
+  assert.equal(retries[1].passed,false);assert.equal(retries[1].retryFailure,'canonical: wrong');assert.equal(closes,2)
+  await assert.rejects(retryHydrationOnce({...input,inspect:async()=>{throw error}}),/Timeout/)
+  assert.equal(retries[2].passed,false)
+  await assert.rejects(retryHydrationOnce(input),/Timeout/);assert.equal(opens,3)
+})
+test('retry wiring requires exact already-blocked browser script; never broadens origin or strips inspection',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'carvista-hydration-retry-'))
+  try{
+    mkdirSync(join(dir,'scripts'))
+    const path=join(dir,'scripts','staged-release-browser-gate.mjs')
+    const original=`const failures = []
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+  for (const path of paths) {
+    try {
+      await unchangedExactInspection()
+    } catch (error) { failures.push(path + ': ' + error.message) }
+  }
+const report = { browserFailures: failures.slice(0, 20), failureCount: failures.length }`
+    writeFileSync(path,original)
+    prepareBrowserHydrationRetry(dir)
+    const after=readFileSync(path,'utf8')
+    assert.match(after,/const freshPage = async/);assert.match(after,/await unchangedExactInspection\(\)/)
+    assert.match(after,/route\.abort\(\)/);assert.match(after,/await retryHydrationOnce\(/)
+    assert.match(after,/failureCount: failures.length, browserRetries/)
+    assert.throws(()=>prepareBrowserHydrationRetry(dir))
+    writeFileSync(path,original.replace('await page.route','if (false) await page.route'))
+    assert.throws(()=>prepareBrowserHydrationRetry(dir))
+  }finally{rmSync(dir,{recursive:true,force:true})}
 })

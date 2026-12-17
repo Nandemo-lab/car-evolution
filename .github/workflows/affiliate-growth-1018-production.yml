@@ -96,7 +96,7 @@ jobs:
         run: |
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
           node review/scripts/affiliate-growth-production-gate.mjs live-reviewers candidate
-          for file in candidate/scripts/live-staged-*.mjs; do node --check "$file"; done
+          for file in candidate/scripts/live-staged-*.mjs candidate/scripts/staged-release-browser-gate.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
       - name: Require exact 1018 paths, withheld 25 and isolated reviewed evidence
         run: |
