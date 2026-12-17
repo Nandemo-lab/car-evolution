@@ -39,6 +39,13 @@ if (form && result) {
       }
       annual.textContent = `片方の年間費用だけが変わる場合の境界：${annualLimit('新車', comparison.newAnnualBoundary)}。${annualLimit('中古車', comparison.usedAnnualBoundary)}。将来の整備・保険料などを予測するものではなく、安全に必要な整備費を減らす目標ではありません。`
       result.append(annual)
+      const oneOff = document.createElement('p')
+      const { lower, tieYen } = comparison.oneOffBoundary
+      oneOff.textContent = lower === null
+        ? '現状の試算は同額です。一方だけに未計上の追加費用が発生すると、その候補の負担が増えます。'
+        : `他の入力をすべて固定した場合、負担が少ない${lower === 'new' ? '新車' : '中古車'}だけに一度限りの未計上費用が${yen(tieYen)}発生すると同額、これを超えると逆転します。`
+      oneOff.textContent += ' 購入見積りや年間費用に既に含めた整備費は再加算しません。故障の発生や金額を予測するものではなく、必要な整備を省く判断には使わないでください。'
+      result.append(oneOff)
       const scroll = document.createElement('div'); scroll.className = 'table-scroll'
       const table = document.createElement('table')
       const head = document.createElement('thead')
@@ -69,3 +76,4 @@ if (form && result) {
     }
   })
 }
+

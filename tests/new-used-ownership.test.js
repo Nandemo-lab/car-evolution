@@ -92,3 +92,16 @@ test('annual cost boundaries fix other terms and handle integer thresholds witho
   assert.match(html,/23万6,000円/)
   assert.match(html,/11万4,000円/)
 })
+
+
+test('one-off cost boundary uses the actual lower-cost candidate and never changes base totals', () => {
+  const original = compareNewUsedOwnership(example)
+  assert.deepEqual(original.oneOffBoundary, {lower:'new',tieYen:430000})
+  const alternate = {...example, usedResaleYen:'1400000'}
+  const result = compareNewUsedOwnership(alternate)
+  assert.equal(result.newer.totalYen,2050000)
+  assert.equal(result.used.totalYen,1880000)
+  assert.deepEqual(result.oneOffBoundary,{lower:'used',tieYen:170000})
+  assert.deepEqual(compareNewUsedOwnership({...alternate,usedExtraYen:'370000'}).oneOffBoundary,{lower:null,tieYen:0})
+  assert.deepEqual(compareNewUsedOwnership({...alternate,usedExtraYen:'370001'}).oneOffBoundary,{lower:'new',tieYen:1})
+})

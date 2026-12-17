@@ -51,10 +51,18 @@ export function compareNewUsedOwnership(input) {
   // A negative threshold means this candidate is cheaper even with zero gross resale.
   const newBreakEvenResaleYen = newer.totalYen + newer.resaleYen - used.totalYen
   const usedBreakEvenResaleYen = used.totalYen + used.resaleYen - newer.totalYen
-  return { years, newer, used, differenceYen: newer.totalYen - used.totalYen,
+  const differenceYen = newer.totalYen - used.totalYen
+  // Not an estimated repair bill: if all existing inputs are fixed, a one-off
+  // extra expense on the lower-cost option alone would remove this advantage.
+  // A cost already included in the annual estimate or purchase quote must not
+  // be counted a second time.
+  const oneOffBoundary = differenceYen === 0 ? { lower: null, tieYen: 0 }
+    : { lower: differenceYen > 0 ? 'used' : 'new', tieYen: Math.abs(differenceYen) }
+  return { years, newer, used, differenceYen, oneOffBoundary,
     newBreakEvenResaleYen, usedBreakEvenResaleYen,
     newAnnualBoundary: annualCostBoundary(newer, used, years),
     usedAnnualBoundary: annualCostBoundary(used, newer, years),
     purchaseDifferenceYen: newer.purchaseYen - used.purchaseYen,
     resaleDifferenceYen: newer.resaleYen - used.resaleYen }
 }
+
