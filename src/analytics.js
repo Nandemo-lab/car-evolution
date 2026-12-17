@@ -3,6 +3,7 @@
 // any visitor data is collected.
 import { purchaseToolClickDetails } from './referral-events.js'
 import { bindLegacyAffiliateVisibility } from './legacy-affiliate-visibility.js'
+import { decisionContextForEvent } from './decision-click-context.js'
 const measurementId = import.meta.env?.VITE_GA_MEASUREMENT_ID
 const browserWindow = typeof window === 'undefined' ? null : window
 // Isolated Cloudflare previews retain the production build's measurement ID.
@@ -35,7 +36,13 @@ if (analyticsEnabled && !browserWindow.gtag) {
 
 export function trackEvent(name, parameters = {}) {
   if (!browserWindow) return
+  let storage
+  try { storage=browserWindow.sessionStorage } catch { storage=null }
+  const context=decisionContextForEvent(name,storage)
   const payload = { page_path: browserWindow.location.pathname, ...sanitizeAnalyticsParameters(parameters) }
+  // Never accept caller-provided context; only the bounded local marker may set it.
+  delete payload.decision_context
+  if(context!==null)payload.decision_context=context
   browserWindow.dispatchEvent(new CustomEvent('carvista:analytics', { detail: { name, parameters: payload } }))
   if (analyticsEnabled && typeof browserWindow.gtag === 'function') browserWindow.gtag('event', name, payload)
 }
