@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { test } from 'node:test'
+import { compareFuelChoice, compareOwnership } from '../src/ownership-comparison-math.js'
+import { ownershipInputFromFields, formatOwnershipResult } from '../src/ownership-calculator.js'
+import { ownershipCalculatorFor } from '../src/data/ownership-calculator-guides.js'
+import { powertrainGuides } from '../src/data/powertrain-guides.js'
+
+const input = { distance: 10000, fuelPrice: 170, gasTotal: 2560000, hybridTotal: 2910000, gasEconomy: 18.3, hybridEconomy: 28.2, holdingYears: 5 }
+const sienta = powertrainGuides.find(guide => guide.slug === 'sienta-10-gas-vs-hybrid-choice')
+const voxy = powertrainGuides.find(guide => guide.slug === 'voxy-90-gas-vs-hybrid-choice')
+
+test('2022 Sienta Z FF 7-seat official WLTC and historical MSRP example matches independently calculated savings', () => {
+  const result = compareOwnership(input)
+  assert.equal(Math.round(result.annualSaving), 32612)
+  assert.equal(Math.round(result.fuelIncludedGap), 186938)
+  assert.equal(Math.ceil(result.breakEvenAnnualDistance), 21465)
+  assert.equal(result.fuelOnlyYears.toFixed(1), '10.7')
+  assert.equal(result.adjusted, null)
+  assert.equal(Math.round(compareOwnership({ ...input, holdingYears: 10 }).fuelIncludedGap), 23875)
+  assert.equal(Math.round(compareFuelChoice({ ...input, distance: 5000 }).annualSaving * 5), 81531)
+  assert.equal(Math.round(compareFuelChoice({ ...input, distance: 15000 }).annualSaving * 5), 244594)
+})
+
+test('fuel-only and user-entered full scenario are distinct, and no purchase or resale is counted twice', () => {
+  const result = compareOwnership({ ...input, gasNonFuelAnnual: 120000, hybridNonFuelAnnual: 100000, gasResale: 800000, hybridResale: 1000000 })
+  assert.equal(Math.round(result.adjusted.gasOwnershipNet), 2824481)
+  assert.equal(Math.round(result.adjusted.hybridOwnershipNet), 2711418)
+  assert.equal(Math.round(result.adjusted.ownershipNetGap), -113062)
+  assert.equal(Math.round(result.fuelIncludedGap), 186938)
+  assert.equal(compareOwnership({ ...input, gasNonFuelAnnual: 0 }).adjusted, null)
+  assert.equal(compareOwnership({ ...input, gasNonFuelAnnual: 0 }).incompleteOwnershipInputs, true)
+})
+
+test('shared form parser does not interpret missing required or optional values as real zero', () => {
+  const fields = new Map(Object.entries(input).map(([k, v]) => [k, String(v)]))
+  fields.delete('gasTotal')
+  fields.set('gasNonFuelAnnual', '0')
+  fields.set('gasResale', ' ')
+  const parsed = ownershipInputFromFields(fields)
+  assert.ok(Number.isNaN(parsed.gasTotal))
+  assert.equal(parsed.gasNonFuelAnnual, 0)
+  assert.equal(parsed.hybridNonFuelAnnual, null)
+  assert.equal(parsed.gasResale, null)
+  assert.throws(() => compareOwnership(parsed), RangeError)
+})
+
+test('finite range validation matches visible minimum fuel economy and fuel price', () => {
+  for (const change of [{ gasEconomy: 1e-300 }, { hybridEconomy: 0.09 }, { fuelPrice: 0.9 }, { fuelPrice: Infinity }, { distance: -1 }]) {
+    assert.throws(() => compareOwnership({ ...input, ...change }), RangeError)
+  }
+  for (const fuelEconomy of [0.1, 100]) assert.ok(Number.isFinite(compareOwnership({ ...input, gasEconomy: fuelEconomy }).gasFuelSubtotal))
+})
+
+test('result language follows configured candidate names, reports unknowns, and never invents a recovery period', () => {
+  const formatted = formatOwnershipResult(input, { first: 'Zガソリン', second: 'Zハイブリッド' })
+  assert.match(formatted, /Zガソリン92,896円、Zハイブリッド60,284円/)
+  assert.match(formatted, /購入費と燃料費のみ/)
+  assert.doesNotMatch(formatted, /実質負担額：/)
+  assert.match(formatOwnershipResult({ ...input, gasNonFuelAnnual: 0 }), /一部が未入力/)
+  assert.match(formatOwnershipResult({ ...input, hybridTotal: 2000000 }), /回収する年数は算出しません/)
+  assert.match(formatOwnershipResult({ ...input, distance: 0 }), /年間燃料費は同額/)
+})
+
+test('published-source mismatch fails generation instead of silently copying another grade', () => {
+  assert.match(ownershipCalculatorFor(sienta).html, /value="18\.3"[^>]*required/)
+  assert.match(ownershipCalculatorFor(voxy).html, /value="15\.0"[^>]*required/)
+  assert.equal(ownershipCalculatorFor({ slug: 'not-approved' }), null)
+  assert.throws(() => ownershipCalculatorFor({ ...sienta, sources: [] }), /do not match/)
+  assert.throws(() => ownershipCalculatorFor({ ...sienta, rows: voxy.rows }), /do not match/)
+})
+
+test('both existing articles render their own documented trim defaults without prefilled payment, fuel price, or future costs', () => {
+  const root = new URL('../', import.meta.url)
+  for (const [slug,prefix,gas,hybrid] of [[sienta.slug,'sienta','18.3','28.2'],[voxy.slug,'voxy','15.0','23.0']]) {
+    execFileSync(process.execPath,['scripts/render-powertrain-guides.mjs',`--slug=${slug}`,'--check'],{cwd:root})
+    const html = readFileSync(new URL(`../${slug}.html`,import.meta.url),'utf8')
+    assert.match(html,new RegExp(`id="${prefix}-fuel-choice-form" data-ownership-calculator`))
+    assert.match(html,new RegExp(`name="gasEconomy"[^>]*value="${gas.replace('.','\\.')}"`))
+    assert.match(html,new RegExp(`name="hybridEconomy"[^>]*value="${hybrid.replace('.','\\.')}"`))
+    assert.match(html,/data-ownership-result aria-live="polite"/)
+    for (const key of ['fuelPrice','gasTotal','hybridTotal','gasNonFuelAnnual','hybridNonFuelAnnual','gasResale','hybridResale']) {
+      const field = html.match(new RegExp(`<input name="${key}"[^>]*>`))?.[0]
+      assert.ok(field, key)
+      assert.doesNotMatch(field,/\bvalue=/)
+    }
+    assert.match(html,/自動車税種別割、保有中に支払う重量税や自賠責・任意保険、車検/)
+    assert.match(html,/購入時にすでに計上した費用や借入元金は加えません/)
+  }
+  const html = readFileSync(new URL(`../${sienta.slug}.html`,import.meta.url),'utf8')
+  assert.match(html,/2,560,000円/)
+  assert.match(html,/2,910,000円/)
+  assert.match(html,/約18\.7万円/)
+  assert.match(html,/メーカー公式資料/)
+  assert.match(html,/\/src\/ownership-calculator-entry\.js/)
+})
