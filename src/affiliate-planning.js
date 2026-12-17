@@ -2,6 +2,7 @@
 // The actual publisher-approved allowlists and creatives remain in affiliate.js.
 import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pendingValuationPages, purchasePages, approvedValuationPages } from './affiliate.js'
 import { selectManagedAffiliate } from './managed-affiliate.js'
+import { accessoryReviewReport } from './accessory-fitment-review.js'
 
 export const programReview = Object.freeze({
   valuation: { category: 'vehicle-sale', name: 'カーネクスト', approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）',
@@ -111,7 +112,7 @@ export function opportunityReport(paths, {now=Date.now()}={}) {
     legacyCount:programs.valuation.renderingEnabled?existing.length:0,
     totalEligible:managed.usedCarSearch.length+managed.valuation.length+(programs.valuation.renderingEnabled?existing.length:0)}
   return { urlCount: paths.length, programs, existing, knownPurchase, pendingValuation, pendingValuationAll, purchaseAndValuationOverlap, managedInventory,
-    reviewCandidateCounts: counts, candidateSamples: Object.fromEntries(Object.entries(candidates).map(([key, rows]) => [key, rows.slice(0, 5)])),
+    accessoryReview: accessoryReviewReport(paths), reviewCandidateCounts: counts, candidateSamples: Object.fromEntries(Object.entries(candidates).map(([key, rows]) => [key, rows.slice(0, 5)])),
     unclassified: paths.length - Object.values(counts).reduce((a,b) => a+b, 0),
     publicationPerformed: false, outboundRequests: 0 }
 }
@@ -134,3 +135,4 @@ export function revenueScenario({ targetNetYen = 30000, monthlyCostYen = 0, rewa
     requiredTotalPV: Math.ceil(requiredEligiblePV / eligibleShare), estimatedClicks, estimatedConfirmed,
     expectedNetYen: estimatedConfirmed * rewardYen - monthlyCostYen, observedConfirmedYen: null }
 }
+
