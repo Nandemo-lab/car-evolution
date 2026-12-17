@@ -132,6 +132,20 @@ export function validateLegacyRedirectReport(report){
   assert.equal(report.canonicalInSitemap,true)
   assert.equal(report.aliasesOutsideSitemap,true)
 }
+// The previous reviewed Worker deliberately lacks the newly repaired alias.
+// Keep old-state checks and new-state checks distinct: neither permits drift.
+export async function verifyLegacyBaseline(origin,fetcher=fetch){
+  assert.equal(origin,'https://carvista.jp','Unsafe legacy baseline origin')
+  const existing=legacySources[0], newlyRepaired=legacySources[1]
+  const prior=await fetcher(new URL(existing,origin),{redirect:'manual',signal:AbortSignal.timeout(15000)})
+  assert.equal(prior.status,308,existing)
+  const location=prior.headers.get('location')
+  assert(location,existing+' missing location')
+  assert.equal(new URL(location,origin).href,new URL(legacyTarget,origin).href,existing+' wrong redirect destination')
+  const absent=await fetcher(new URL(newlyRepaired,origin),{redirect:'manual',signal:AbortSignal.timeout(15000)})
+  assert.equal(absent.status,404,newlyRepaired+' must be absent on reviewed previous Worker')
+  return {existing,existingStatus:308,target:legacyTarget,newlyRepaired,previousStatus:404,origin,verifiedHttp:true}
+}
 export async function verifyLegacyAliases(origin,fetcher=fetch){
   assert(['http://127.0.0.1:4183','https://carvista.jp'].includes(origin),'Unsafe legacy redirect origin')
   const target=new URL(legacyTarget,origin).href
@@ -218,6 +232,7 @@ async function main(){
   else if(command==='decisions')validateDecisionReport(json(args[0]))
   else if(command==='funding')validateFundingReport(json(args[0]))
   else if(command==='alias-config')validateLegacyRedirectReport(json(args[0]))
+  else if(command==='alias-baseline')console.log(JSON.stringify(await verifyLegacyBaseline(args[0])))
   else if(command==='alias-http')console.log(JSON.stringify(await verifyLegacyAliases(args[0])))
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])

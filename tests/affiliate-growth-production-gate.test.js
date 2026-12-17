@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -121,4 +121,31 @@ test('legacy alias checks are exact, prohibit arbitrary origin and reject wrong 
   await assert.rejects(verifyLegacyAliases('https://wrong.example',()=>{throw Error('must not fetch')}),/Unsafe legacy redirect origin/)
   await assert.rejects(verifyLegacyAliases(origin,async()=>new Response(null,{status:308,headers:{location:'https://wrong.example/cars/voxy.html'}})))
   await assert.rejects(verifyLegacyAliases(origin,async()=>new Response(null,{status:404})))
+})
+
+
+test('legacy baseline verifies old 308 and new 404, while candidate requires both 308',async()=>{
+  const origin='https://carvista.jp', existing='/voxy-70-80-90.html', next='/voxy-generations.html'
+  const redir=()=>new Response(null,{status:308,headers:{location:'/cars/voxy.html'}})
+  const old=async(u,opts)=>{assert.equal(opts.redirect,'manual');return u.pathname===existing?redir():new Response(null,{status:404})}
+  const result=await verifyLegacyBaseline(origin,old)
+  assert.equal(result.existing,existing);assert.equal(result.newlyRepaired,next);assert.equal(result.previousStatus,404)
+  await assert.rejects(verifyLegacyAliases(origin,old),/voxy-generations/)
+  await verifyLegacyAliases(origin,async()=>redir())
+  await assert.rejects(verifyLegacyBaseline(origin,async()=>redir()),/voxy-generations/)
+  await assert.rejects(verifyLegacyBaseline(origin,async()=>new Response(null,{status:404})),/voxy-70-80-90/)
+  await assert.rejects(verifyLegacyBaseline(origin,async()=>new Response(null,{status:308,headers:{location:'https://wrong.example/cars/voxy.html'}})),/wrong redirect/)
+  await assert.rejects(verifyLegacyBaseline(origin,async u=>u.pathname===existing?redir():new Response(null,{status:503})),/voxy-generations/)
+  await assert.rejects(verifyLegacyBaseline('http://127.0.0.1:4183',()=>{throw Error('must not fetch')}),/Unsafe legacy baseline/)
+})
+test('production workflow applies baseline before deployment and after rollback, strict aliases on candidate and live',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/affiliate-growth-1018-production.yml',import.meta.url),'utf8')
+  const before=workflow.split('      - name: Capture and verify current live 1018 URLs before deployment')[1].split('      - name:')[0]
+  const local=workflow.split('      - name: Verify all 1018 URLs and withheld paths through local Worker asset runtime')[1].split('      - name:')[0]
+  const after=workflow.split('      - name: Verify live browser, 25 withheld paths, prior seven facts and selected eight at three widths')[1].split('      - name:')[0]
+  const rollback=workflow.split('      - name: Verify restored 1018 URLs, assets, sitemap, hydrated pages and Worker')[1].split('      - name:')[0]
+  assert.match(before,/alias-baseline https:\/\/carvista\.jp/);assert.doesNotMatch(before,/alias-http/)
+  assert.match(local,/alias-http http:\/\/127\.0\.0\.1:4183/);assert.doesNotMatch(local,/alias-baseline/)
+  assert.match(after,/alias-http https:\/\/carvista\.jp/);assert.doesNotMatch(after,/alias-baseline/)
+  assert.match(rollback,/alias-baseline https:\/\/carvista\.jp/);assert.doesNotMatch(rollback,/alias-http/)
 })
