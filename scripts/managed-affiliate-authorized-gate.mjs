@@ -68,5 +68,5 @@ try{
     }
     await context.close()
   }
-  console.log(JSON.stringify({authorizedStockPages:13,authorizedAdditionalValuationPages:3,legacyValuationPages:6,mobileConditions:mobile,blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0}))
+  console.log(JSON.stringify({authorizedStockPages:offers.filter(o=>o?.key==='usedCarSearch').length,authorizedAdditionalValuationPages:offers.filter(o=>o?.key==='valuation').length,legacyValuationPages:approvedValuationPages().length,mobileConditions:mobile,blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0}))
 }finally{await browser.close()}
