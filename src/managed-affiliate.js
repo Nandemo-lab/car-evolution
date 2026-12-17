@@ -22,6 +22,16 @@ const expected = Object.freeze({
 })
 // Editorially reviewed, decision-specific guidance; no compensation-based ranking.
 const decisionAdvice = Object.freeze({
+  "/rav4-50-x-gas-ff-vs-4wd-used.html": "2019年XのFF・4WDを販売票で区別し、普段の路面条件、駆動方式、整備履歴と支払総額を比べましょう。",
+  "/roomy-2016-gs-ff-4wd-used-choice.html": "2016年G SのFFと4WDを混同せず、駆動と安全装備、後席と整備履歴を条件として在庫を比較しましょう。",
+  "/tanto-la650-delicamini-b3-used-family.html": "家族の乗降を確かめたら、年式・駆動・スライドドア装備を指定して、保証と総額を揃えて比較しましょう。",
+  "/yaris-2020-g-15-six-mt-vs-cvt-used.html": "1.5L Gの6MTとCVTは型式・変速機を販売票で確認し、試乗と整備記録、保証を含めて見積もりましょう。",
+  "/stepwgn-rp3-2020-modulox-seven-eight-seat-used.html": "Modulo Xの7人・8人乗りは車検証と実際の2列目で確認し、座席仕様を揃えた見積りを比較しましょう。",
+  "/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html": "煌IIと煌Zは年次と正式な装備を販売票で区別し、ドアの作動、整備と保証を含めた支払総額を確認しましょう。",
+  "/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html": "2017年ヴィッツHV Fと2020年ヤリスHV Gの安全装備を現車で確認し、電池・整備記録と保証、支払総額を比べましょう。",
+  "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html": "カスタムXSの自然吸気・ターボ、型式と駆動を確認し、過給機や安全装備、保証と支払総額で比較しましょう。",
+  "/noah-70-2010-x-l-selection-hid-4wd-used.html": "2010年ノアのX LセレクションはHID装備と駆動方式を現車で識別し、年式相応の整備・修復歴、保証と総額を確認しましょう。",
+  "/nbox-jf1-2015-turbo-slide-rear-seat-used.html": "2015年N-BOXのターボと後席スライドは正式仕様と現車で照合し、4WDの条件、整備記録、保証と総額を比べましょう。",
   "/alphard-40-z-2025-gas-hev-used-five-year-cost.html": "2025年1月のZ・FF・7人乗り同士でガソリンとHEVの中古見積りを揃え、電池・整備履歴、保証範囲と支払総額を確認しましょう。",
   "/stepwgn-rp-2015-turbo-vs-2017-spada-hybrid-used.html": "2015年型RPターボと2017年型SPADAハイブリッドを混同せず、駆動・装備、電装や過給機の点検記録、保証と支払総額を比べましょう。",
   "/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html": "2017年JF3のG・EXのNAとターボは、正式グレードと整備記録、CVT・後席の現車確認、保証と支払総額で比べましょう。",

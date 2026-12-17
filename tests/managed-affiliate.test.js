@@ -17,10 +17,10 @@ const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixtu
   verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('authenticated candidate activates 38 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
+test('authenticated candidate activates 48 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
   const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
   const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
-  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,38)
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,48)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
@@ -213,4 +213,33 @@ test('managed visibility reports only the authorized active creative dimensions 
   anchor.href=legitimateHref;current=Date.parse(future)
   view();assert.equal(messages.length,1)
   expiry();assert.equal(stopped,1)
+})
+
+
+test('ten reviewed purchase guides retain exact material, placement, PR and expiry; no automatic scope widening',()=>{
+  const candidates={
+  "/rav4-50-x-gas-ff-vs-4wd-used.html": "2019年XのFF・4WDを販売票で区別し、普段の路面条件、駆動方式、整備履歴と支払総額を比べましょう。",
+  "/roomy-2016-gs-ff-4wd-used-choice.html": "2016年G SのFFと4WDを混同せず、駆動と安全装備、後席と整備履歴を条件として在庫を比較しましょう。",
+  "/tanto-la650-delicamini-b3-used-family.html": "家族の乗降を確かめたら、年式・駆動・スライドドア装備を指定して、保証と総額を揃えて比較しましょう。",
+  "/yaris-2020-g-15-six-mt-vs-cvt-used.html": "1.5L Gの6MTとCVTは型式・変速機を販売票で確認し、試乗と整備記録、保証を含めて見積もりましょう。",
+  "/stepwgn-rp3-2020-modulox-seven-eight-seat-used.html": "Modulo Xの7人・8人乗りは車検証と実際の2列目で確認し、座席仕様を揃えた見積りを比較しましょう。",
+  "/voxy-70-2011-kirameki2-vs-2013-kiramekiz-used.html": "煌IIと煌Zは年次と正式な装備を販売票で区別し、ドアの作動、整備と保証を含めた支払総額を確認しましょう。",
+  "/vitz-130-2017-hybrid-f-vs-yaris-210-2020-hybrid-g-used.html": "2017年ヴィッツHV Fと2020年ヤリスHV Gの安全装備を現車で確認し、電池・整備記録と保証、支払総額を比べましょう。",
+  "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html": "カスタムXSの自然吸気・ターボ、型式と駆動を確認し、過給機や安全装備、保証と支払総額で比較しましょう。",
+  "/noah-70-2010-x-l-selection-hid-4wd-used.html": "2010年ノアのX LセレクションはHID装備と駆動方式を現車で識別し、年式相応の整備・修復歴、保証と総額を確認しましょう。",
+  "/nbox-jf1-2015-turbo-slide-rear-seat-used.html": "2015年N-BOXのターボと後席スライドは正式仕様と現車で照合し、4WDの条件、整備記録、保証と総額を比べましょう。"
+}
+  for(const [path,advice] of Object.entries(candidates)) {
+    const selected=selectManagedAffiliate(path,{now})
+    assert.equal(selected?.key,'usedCarSearch',path)
+    assert.equal(selected.creative,managedCampaigns.usedCarSearch.creativeHtml)
+    assert.equal(selected.slot,'guide-decision')
+    assert.deepEqual(selected.scope.autoIntents,[])
+    const html=managedAffiliateHtml(path,{now})
+    assert.ok(html.html.includes(advice),path)
+    assert.match(html.html,/PR・広告/)
+    assert.equal((html.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(managedAffiliateHtml(path,{now:html.cutoff}),null)
+  }
+  for(const path of ['/aqua-mxpk-auxiliary-battery-ln0-used-check.html','/yaris-2020-turn-tilt-seat-type-one-two-used.html','/noah-voxy-2026-efour-sx-sg-seven-used.html']) assert.equal(selectManagedAffiliate(path,{now}),null)
 })
