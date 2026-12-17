@@ -67,10 +67,10 @@ function fixture() {
   const base={programId,site:'https://carvista.jp/',evidenceId:'synthetic-fixture-only',checkedAt:at}
   return {key:'rakutenCarInspection',
     approval:{...base,source:'authenticated-a8-program-status',status:'approved'},
-    terms:{...base,source:'authenticated-a8-program-details',rewardConditionsReviewed:true,placementConditionsReviewed:true,exactIssuedMaterialReviewed:true},
+    terms:{...base,source:'authenticated-a8-program-details',rewardConditionsReviewed:true,placementConditionsReviewed:true,exactIssuedMaterialReviewed:true,urlSubmissionTiming:'before-publication'},
     scope:{...base,source:'editorial-path-review',path:'/car-inspection-budget.html',category:'maintenance',
       status:'exact-intent-reviewed',alreadyOccupied:false,excluded:false},
-    submission:{...base,source:'authenticated-a8-url-submission',status:'accepted',url:'https://carvista.jp/car-inspection-budget.html'},
+    submission:{...base,source:'authenticated-a8-url-submission',status:'accepted',url:'https://carvista.jp/car-inspection-budget.html',acceptedAt:'2026-12-17T00:00:00Z'},
   }
 }
 test('pending, missing, stale, wrong program/site/URL or incomplete terms cannot pass evidence precheck',()=>{
@@ -87,6 +87,8 @@ test('pending, missing, stale, wrong program/site/URL or incomplete terms cannot
     r=>r.terms.rewardConditionsReviewed=false,
     r=>r.terms.placementConditionsReviewed=false,
     r=>r.terms.exactIssuedMaterialReviewed=false,
+    r=>delete r.terms.urlSubmissionTiming,
+    r=>r.terms.urlSubmissionTiming='unknown',
     r=>r.scope.status='slug-only',
     r=>r.scope.path='/adblue-maintenance-guide.html',
     r=>r.scope.category='tire',
@@ -98,6 +100,8 @@ test('pending, missing, stale, wrong program/site/URL or incomplete terms cannot
     r=>r.submission.url+='?tracker=example',
     r=>r.submission.programId='other-id',
     r=>delete r.submission,
+    r=>delete r.submission.acceptedAt,
+    r=>r.submission.acceptedAt='2026-12-17T02:00:00Z',
   ]) {
     const r=fixture()
     change(r)
@@ -115,4 +119,59 @@ test('complete synthetic evidence is only ready for separate manual scope review
   assert.equal(result.outboundRequests,0)
   assert.deepEqual(result.blockers,[])
   assert.doesNotMatch(JSON.stringify(result),/https:|a8mat=|synthetic-fixture-only/)
+})
+
+
+test('after-publication and no-report terms do not require submission of a nonexistent placement',()=>{
+  for(const timing of ['after-publication','not-required']) {
+    const r=fixture()
+    r.terms.urlSubmissionTiming=timing
+    delete r.submission
+    const result=reviewA8ApplicationEvidence(r,{now})
+    assert.equal(result.status,'ready-for-separate-scope-review')
+    assert.equal(result.publicationAllowed,false)
+    assert.equal(result.postflightObligation,timing==='after-publication'?
+      'verify-live-placement-and-submit-exact-a8-url-after-publication':'verify-live-placement-after-publication')
+  }
+})
+function withLive(timing='after-publication') {
+  const r=fixture()
+  r.terms.urlSubmissionTiming=timing
+  r.liveScope={programId:r.approval.programId,site:'https://carvista.jp/',
+    source:'live-publication-verification',evidenceId:'live-synthetic',checkedAt:at,
+    path:r.scope.path,url:'https://carvista.jp'+r.scope.path,status:'live-verified',placementCount:1,
+    publishedAt:'2026-12-17T00:30:00Z'}
+  if(timing==='after-publication') r.submission.acceptedAt='2026-12-17T00:45:00Z'
+  if(timing==='not-required') delete r.submission
+  return r
+}
+
+test('postpublication evidence requires the exact live placement and accepted URL for required timing',()=>{
+  for(const timing of ['before-publication','after-publication','not-required']) {
+    const result=reviewA8ApplicationEvidence(withLive(timing),{now,phase:'postpublication'})
+    assert.equal(result.status,'ready-for-separate-compliance-review')
+    assert.equal(result.postflightObligation,null)
+    assert.equal(result.publicationAllowed,false)
+    assert.equal(result.outboundRequests,0)
+  }
+  for(const change of [
+    r=>delete r.liveScope,
+    r=>delete r.submission,
+    r=>r.liveScope.status='staged-not-live',
+    r=>r.liveScope.url='https://carvista.jp/other.html',
+    r=>r.liveScope.path='/other.html',
+    r=>r.liveScope.placementCount=2,
+    r=>r.liveScope.publishedAt='2026-12-17T02:00:00Z',
+    r=>r.submission.url='https://carvista.jp/other.html',
+    r=>r.submission.acceptedAt='2026-12-17T00:00:00Z',
+    r=>r.terms.urlSubmissionTiming='before-publication',
+    r=>delete r.terms.urlSubmissionTiming,
+  ]) {
+    const r=withLive()
+    change(r)
+    const result=reviewA8ApplicationEvidence(r,{now,phase:'postpublication'})
+    assert.equal(result.status,'blocked',String(change))
+    assert.equal(result.publicationAllowed,false)
+  }
+  assert.equal(reviewA8ApplicationEvidence(fixture(),{now,phase:'other'}).status,'blocked')
 })

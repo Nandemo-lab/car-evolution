@@ -73,10 +73,14 @@ export function a8ApplicationReport(intentRows, occupiedPaths, {now=Date.now()}=
 }
 
 const nonempty = value => typeof value==='string' && value.trim().length>0
-function recent(value, now) {
-  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)||!Number.isFinite(now)) return false
+function timestamp(value) {
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)) return NaN
   const time=Date.parse(value)
-  return Number.isFinite(time)&&new Date(time).toISOString()===value.replace('Z','.000Z')&&time<=now&&now-time<14*dayMs
+  return Number.isFinite(time)&&new Date(time).toISOString()===value.replace('Z','.000Z')?time:NaN
+}
+function recent(value, now) {
+  const time=timestamp(value)
+  return Number.isFinite(time)&&Number.isFinite(now)&&time<=now&&now-time<14*dayMs
 }
 function reviewedEvidence(evidence, record, source, now) {
   return evidence && evidence.programId===record.programId &&
@@ -87,26 +91,57 @@ function reviewedEvidence(evidence, record, source, now) {
 // Future evidence record structure check. This never proves that evidence was
 // actually authenticated; an editor must inspect the original account screen.
 // No output enables a campaign, creates links, or approves publication.
-export function reviewA8ApplicationEvidence(candidate, {now=Date.now()}={}) {
-  const {key,approval,terms,scope,submission}=candidate??{}
+// A8 URL reporting usually follows actual publication. An explicit timing from
+// authenticated terms is required so we neither submit an unplaced URL early
+// nor accidentally treat a required postpublication report as optional.
+export function reviewA8ApplicationEvidence(candidate, {now=Date.now(),phase='prepublication'}={}) {
+  const {key,approval,terms,scope,submission,liveScope}=candidate??{}
   const record=a8ApplicationRegistry[key]
   const blockers=[]
   if(!record || !Object.hasOwn(a8ApplicationRegistry,key)) return {
     status:'blocked',blockers:['unknown-program'],publicationAllowed:false,outboundRequests:0,
   }
+  if(!['prepublication','postpublication'].includes(phase)) blockers.push('unknown-review-phase')
   if(!reviewedEvidence(approval,record,'authenticated-a8-program-status',now) || approval.status!=='approved') blockers.push('current-authenticated-approval-required')
   if(!reviewedEvidence(terms,record,'authenticated-a8-program-details',now) ||
     terms.rewardConditionsReviewed!==true || terms.placementConditionsReviewed!==true ||
     terms.exactIssuedMaterialReviewed!==true) blockers.push('current-terms-and-original-material-review-required')
+  const timing=terms?.urlSubmissionTiming
+  const timingKnown=['before-publication','after-publication','not-required'].includes(timing)
+  if(!timingKnown) blockers.push('authenticated-url-submission-timing-required')
+  // The scope record always describes the PRE-publication editorial review.
   if(!reviewedEvidence(scope,record,'editorial-path-review',now) ||
     !categoryIntent(record,scope) || scope.status!=='exact-intent-reviewed' ||
     scope.alreadyOccupied!==false || scope.excluded!==false) blockers.push('exact-unoccupied-page-review-required')
-  if(!reviewedEvidence(submission,record,'authenticated-a8-url-submission',now) ||
+
+  const acceptedAt=timestamp(submission?.acceptedAt)
+  const publishedAt=timestamp(liveScope?.publishedAt)
+  const url='https://carvista.jp'+scope?.path
+  // At prepublication require submission ONLY when authenticated terms demand
+  // prior acceptance. At postpublication every required submission is checked.
+  const submissionRequired=timing==='before-publication' ||
+    (phase==='postpublication'&&timing==='after-publication')
+  if(submissionRequired&&(
+    !reviewedEvidence(submission,record,'authenticated-a8-url-submission',now) ||
     !scopedGuidePath(scope?.path) || submission.status!=='accepted' ||
-    submission.url!=='https://carvista.jp'+scope.path) blockers.push('exact-a8-url-submission-evidence-required')
+    submission.url!==url || !Number.isFinite(acceptedAt) ||
+    acceptedAt>timestamp(submission.checkedAt))) blockers.push('exact-a8-url-submission-evidence-required')
+
+  if(phase==='postpublication') {
+    if(!reviewedEvidence(liveScope,record,'live-publication-verification',now) ||
+      !scopedGuidePath(scope?.path) || liveScope.status!=='live-verified' ||
+      liveScope.url!==url || liveScope.path!==scope.path || liveScope.placementCount!==1 ||
+      !Number.isFinite(publishedAt)||publishedAt>timestamp(liveScope.checkedAt)) blockers.push('exact-live-placement-evidence-required')
+    if(Number.isFinite(acceptedAt)&&Number.isFinite(publishedAt)&&
+      (timing==='before-publication'&&acceptedAt>publishedAt ||
+       timing==='after-publication'&&acceptedAt<publishedAt)) blockers.push('url-submission-timing-mismatch')
+  }
   return {
-    status:blockers.length?'blocked':'ready-for-separate-scope-review',
+    status:blockers.length?'blocked':phase==='prepublication'?'ready-for-separate-scope-review':'ready-for-separate-compliance-review',
     basis:'record-structure-only-not-contract-or-publication-approval',
+    phase, urlSubmissionTiming:timingKnown?timing:'unconfirmed',
+    postflightObligation:phase!=='prepublication'||!timingKnown?null:
+      timing==='after-publication'?'verify-live-placement-and-submit-exact-a8-url-after-publication':'verify-live-placement-after-publication',
     blockers,publicationAllowed:false,outboundRequests:0,
   }
 }
