@@ -1,9 +1,6 @@
 import './used-offer-compare.css'
-import { compareRepairWarrantyQuotes, secondCarCashPaths, inspectionSaleCashPaths } from './existing-cash-decisions.js'
+import { compareRepairWarrantyQuotes, secondCarCashPaths, inspectionSaleCashPaths, compareKeepOrReplace } from './existing-cash-decisions.js'
 
-const root = document.querySelector('[data-existing-cash-decision]')
-const form = root?.querySelector('form')
-const output = root?.querySelector('[role="status"]')
 const format = amount => `${Math.abs(amount).toLocaleString('ja-JP')}円`
 const signed = amount => amount < 0 ? `不足 ${format(amount)}` : `残り ${format(amount)}`
 const result = {
@@ -19,8 +16,24 @@ const result = {
     const cash = inspectionSaleCashPaths(values)
     return `車検前に売る案：売却金から代替交通 ${format(cash.earlierTransitYen)}を引き ${signed(cash.earlyNetCashYen)}。車検後に売る案：車検と使用中の維持費 ${format(cash.laterHoldingYen)}を引き ${signed(cash.laterNetCashYen)}。受取時期が異なるため、将来の査定保証と納車日を照合してください。`
   },
+  'inspection-before-replacement-repair-or-sell-horizon': values => {
+    const comparison = compareKeepOrReplace(values)
+    const f = n => n < 0 ? `−${format(n)}` : format(n)
+    const side = s => `価値減少 ${f(s.valueChangeYen)}＋維持費 ${format(s.recurringYen)}＋一時費用 ${format(s.oneOffYen)}＋利息等 ${format(s.financingYen)}＝${f(s.totalYen)}`
+    const difference = comparison.differenceYen === 0 ? '費用は同額' : `${comparison.differenceYen > 0 ? '現車継続' : '買替'}の入力上の費用が${format(comparison.differenceYen)}少ない`
+    const threshold = comparison.keepOneOffBreakEvenYen < 0 ?
+      '他の条件が固定なら、現車の追加車検・修理等が0円の場合も買替の費用が少なくなる入力です。' :
+      `他の条件を固定した現車の一時費用の境目は${format(comparison.keepOneOffBreakEvenYen)}（その額で同額）。`
+    return `${comparison.years}年の比較。現車継続：${side(comparison.keep)}。買替：${side(comparison.replace)}。${difference}。${threshold} 売却・維持費は入力仮定です。必要な整備の省略やローン返済可能性を判定しません。`
+  },
 }
-if (form && output && result[root.dataset.existingCashDecision]) {
+for (const root of document.querySelectorAll('[data-existing-cash-decision]')) {
+  const form = root.querySelector('form')
+  const output = root.querySelector('[role="status"]')
+  if (!form || !output || !result[root.dataset.existingCashDecision]) continue
+  if (root.dataset.existingCashDecision === 'inspection-before-replacement-repair-or-sell-horizon') {
+    form.addEventListener('input', () => { output.textContent = '入力を変更しました。再計算してください。' })
+  }
   form.addEventListener('submit', event => {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(form))

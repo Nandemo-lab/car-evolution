@@ -8,6 +8,45 @@ const pagePattern = /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/
 const slots = new Set(['car-before-back-home','comparison-before-more','guide-decision'])
 const devices = new Set(['mobile','desktop','tablet','unknown'])
 const events = new Set(['click_vehicle_valuation','click_used_car_search'])
+const monthlySources = ['ga4','gsc','a8','adsense','operatingCost']
+const netSources = ['a8','adsense','operatingCost']
+const definitionIdPattern = /^[a-z0-9][a-z0-9_.-]{0,79}$/
+const monthlyMetricSources = {
+  pageViews:['ga4'], ga4Users:['ga4'], ga4ClickEvents:['ga4'], ga4AffiliateEventsPerPageView:['ga4'],
+  gscClicks:['gsc'], gscImpressions:['gsc'], gscAveragePosition:['gsc'], gscCtr:['gsc'],
+  a8Clicks:['a8'], a8Impressions:['a8'], a8ReportedCtr:['a8'], a8PeriodConfirmedYenPerClick:['a8'],
+  a8Generated:['a8'], a8Confirmed:['a8'], a8GeneratedYen:['a8'], a8ConfirmedYen:['a8'],
+  operatingCostYen:['operatingCost'], adsenseConfirmedYen:['adsense'], netConfirmedYen:netSources
+}
+// A period label is not evidence of matching windows: GA4 28-day, GSC
+// 7-day and A8 month-to-date observations may all have the same month label.
+// Only explicitly verified, settled full calendar-month windows may be
+// compared. A changed definition ID prevents a misleading delta.
+function summarizeMonthlyCoverage(input, period) {
+  if (input != null) validateKeys(input,monthlySources,'monthly source coverage')
+  const start = period+'-01'
+  const last = new Date(start+'T00:00:00Z')
+  last.setUTCMonth(last.getUTCMonth()+1)
+  last.setUTCDate(0)
+  const end = last.toISOString().slice(0,10)
+  const sources = Object.fromEntries(monthlySources.map(source=>{
+    const row=input?.[source]
+    if(row==null) return [source,{status:'not-verified',definitionId:null}]
+    validateKeys(row,['start','end','timezone','asOfDate','settledThrough','definitionId'],'monthly '+source+' coverage')
+    if (!validDay(row.start) || !validDay(row.end) || row.start>row.end ||
+        !validDay(row.asOfDate) || (row.timezone!=null && (typeof row.timezone!=='string'||!/^[A-Za-z_]+(?:\/[A-Za-z_+-]+)*$/.test(row.timezone))) || (row.settledThrough!=null && (!validDay(row.settledThrough)||row.settledThrough>=row.asOfDate)) ||
+        (row.definitionId!=null && (typeof row.definitionId!=='string'||!definitionIdPattern.test(row.definitionId)))) throw Error('Invalid monthly source coverage: '+source)
+    const definitionId=row.definitionId??null
+    const status = row.start!==start || row.end!==end || row.timezone!=='Asia/Tokyo' ? 'window-mismatch' :
+      row.asOfDate<=end ? 'window-not-closed' : row.settledThrough==null || row.settledThrough<end ? 'not-settled' :
+      definitionId==null ? 'definition-unverified' : 'complete'
+    return [source,{status,definitionId,start:row.start,end:row.end,timezone:row.timezone??null,asOfDate:row.asOfDate,settledThrough:row.settledThrough??null}]
+  }))
+  return {start,end,timezone:'Asia/Tokyo',sources}
+}
+function confirmedNet(a8,adsense,cost) {
+  return [a8,adsense,cost].every(value=>value!=null) ? a8+adsense-cost : null
+}
 function validateKeys(row, keys, label) {
   if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).some(k => !keys.includes(k))) throw new Error('Unexpected fields: '+label)
 }
@@ -35,7 +74,7 @@ function sumKnown(rows, key) {
   return rows.reduce((sum,row) => sum+row[key],0)
 }
 export function summarizeMonthlyKpi(data) {
-  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','expectedA8Partners','adsenseConfirmedYen','operatingCostYen','managedVisibility','legacyVisibility'], 'report')
+  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','expectedA8Partners','adsenseConfirmedYen','operatingCostYen','managedVisibility','legacyVisibility','monthlyCoverage'], 'report')
   if (!periodPattern.test(data.period) || data.site !== 'carvista.jp') throw new Error('Invalid report period or site')
   const ga4 = data.ga4AffiliateRows
   const a8 = data.a8Programs
@@ -101,6 +140,7 @@ export function summarizeMonthlyKpi(data) {
   const gscClicks = count(data.gscClicks,'GSC clicks')
   const gscImpressions = count(data.gscImpressions,'GSC impressions')
   const gscAveragePosition = averagePosition(data.gscAveragePosition)
+  const monthlyCoverage=summarizeMonthlyCoverage(data.monthlyCoverage,data.period)
   const qualityWarnings = []
   if (data.a8ExportComplete === true && a8ScopeStatus !== 'scope-match') qualityWarnings.push('a8-program-scope-unverified')
   if (a8CtrInconsistent) qualityWarnings.push('a8-reported-clicks-exceed-impressions')
@@ -115,8 +155,8 @@ export function summarizeMonthlyKpi(data) {
     a8Generated, a8Confirmed:a8Complete ? sumKnown(a8,'confirmed') : null, a8Denied:a8Complete ? sumKnown(a8,'denied') : null,
     a8Pending:a8Complete ? sumKnown(a8,'pending') : null, a8GeneratedYen, a8ConfirmedYen,
     a8PeriodGeneratedPerClick:a8Clicks>0 && a8Generated!=null ? a8Generated/a8Clicks : null, adsenseConfirmedYen, operatingCostYen,
-    netConfirmedYen:[a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen].every(v=>v!=null) ?
-      a8ConfirmedYen+adsenseConfirmedYen-operatingCostYen : null,
+    monthlyCoverage, netConfirmedYen:netSources.every(source=>monthlyCoverage.sources[source].status==='complete') ?
+      confirmedNet(a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen) : null,
     partnerAggregates:partners, ga4ByPage:ga4Complete ? breakdown('pagePath') : null, ga4BySlot:ga4Complete ? breakdown('slot') : null, ga4ByDevice:ga4Complete ? breakdown('device') : null,
     managedVisibility:summarizeManagedVisibility(data.managedVisibility,data.period),
     legacyVisibility:summarizeLegacyVisibility(data.legacyVisibility,data.period),
@@ -131,8 +171,13 @@ export function summarizeMonthlyKpi(data) {
 }
 export function compareMonthlyKpi(current, prior) {
   if (current.site !== prior.site || current.period <= prior.period) throw new Error('Prior period must precede current period')
-  const keys = ['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8Confirmed','a8GeneratedYen','a8ConfirmedYen','netConfirmedYen']
-  return Object.fromEntries(keys.map(key => [key, current[key] == null || prior[key] == null ? null : current[key]-prior[key]]))
+  return Object.fromEntries(Object.entries(monthlyMetricSources).map(([key,sources]) => {
+    const comparable = sources.every(source=>{
+      const a=current.monthlyCoverage?.sources?.[source], b=prior.monthlyCoverage?.sources?.[source]
+      return a?.status==='complete' && b?.status==='complete' && a.definitionId!=null && a.definitionId===b.definitionId
+    })
+    return [key, !comparable || current[key] == null || prior[key] == null ? null : current[key]-prior[key]]
+  }))
 }
 
 // Compare equal full JST calendar windows, deliberately excluding the
@@ -153,10 +198,10 @@ export function summarizeAffiliateReleaseComparison(data) {
   const parse=(key)=>{
     const input=data[key], window=affiliateReleaseWindows[key]
     if(input==null) return {window,report:null,reason:'not-collected'}
-    validateKeys(input,['start','end','timezone','asOfDate','ga4SettledThrough','a8SettledThrough','gscSettledThrough','report'],'release window')
+    validateKeys(input,['start','end','timezone','asOfDate','ga4SettledThrough','a8SettledThrough','gscSettledThrough','adsenseSettledThrough','operatingCostSettledThrough','report'],'release window')
     if(input.start!==window.start || input.end!==window.end || input.timezone!=='Asia/Tokyo' || !validDay(input.asOfDate)) throw new Error('Unexpected window or timezone')
     if(input.asOfDate<=window.end) return {window,report:null,reason:'window-not-complete'}
-    for(const field of ['ga4SettledThrough','a8SettledThrough','gscSettledThrough']) {
+    for(const field of ['ga4SettledThrough','a8SettledThrough','gscSettledThrough','adsenseSettledThrough','operatingCostSettledThrough']) {
       if(input[field]!=null && (!validDay(input[field]) || input[field]>=input.asOfDate)) throw new Error('Invalid source settlement date')
     }
     if(input.report?.site!=='carvista.jp'||input.report?.period!=='2026-12') throw new Error('Unexpected report scope')
@@ -164,6 +209,8 @@ export function summarizeAffiliateReleaseComparison(data) {
     // Discard unsettled source rows, not merely the aggregate, so incomplete
     // partner totals cannot be mistaken for measured results in the breakdown.
     const ga4Ready=settled('ga4SettledThrough'), a8Ready=settled('a8SettledThrough'), gscReady=settled('gscSettledThrough')
+    const adsenseReady=settled('adsenseSettledThrough'), operatingCostReady=settled('operatingCostSettledThrough')
+    if(input.report.monthlyCoverage!=null) throw Error('Calendar month coverage cannot establish a release window')
     for(const field of ['managedVisibility','legacyVisibility']) if (input.report[field] && (input.report[field].start!==window.start || input.report[field].end!==window.end)) throw Error(field+' window mismatch')
     const report=summarizeMonthlyKpi({...input.report,
       managedVisibility:ga4Ready?input.report.managedVisibility:null,
@@ -176,11 +223,16 @@ export function summarizeAffiliateReleaseComparison(data) {
       ga4AffiliateRows:ga4Ready?input.report.ga4AffiliateRows:null,
       ga4ExportComplete:ga4Ready&&input.report.ga4ExportComplete===true,
       a8Programs:a8Ready?input.report.a8Programs:null,
-      a8ExportComplete:a8Ready&&input.report.a8ExportComplete===true})
-    return {window,report,reason:null,settled:{ga4:ga4Ready,a8:a8Ready,gsc:gscReady}}
+      a8ExportComplete:a8Ready&&input.report.a8ExportComplete===true,
+      adsenseConfirmedYen:adsenseReady?input.report.adsenseConfirmedYen:null,
+      operatingCostYen:operatingCostReady?input.report.operatingCostYen:null})
+    // This is an equal-length release window, not a calendar-month report.
+    delete report.monthlyCoverage
+    report.netConfirmedYen=confirmedNet(report.a8ConfirmedYen,report.adsenseConfirmedYen,report.operatingCostYen)
+    return {window,report,reason:null,settled:{ga4:ga4Ready,a8:a8Ready,gsc:gscReady,adsense:adsenseReady,operatingCost:operatingCostReady}}
   }
   const before=parse('before'), after=parse('after')
-  const keys=['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8GeneratedYen','a8Confirmed','a8ConfirmedYen','operatingCostYen','netConfirmedYen']
+  const keys=['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8GeneratedYen','a8Confirmed','a8ConfirmedYen','adsenseConfirmedYen','operatingCostYen','netConfirmedYen']
   const changes=Object.fromEntries(keys.map(key=>[key,before.report?.[key]==null||after.report?.[key]==null?null:after.report[key]-before.report[key]]))
   return {site:'carvista.jp',releaseDay:'2026-12-17',timezone:'Asia/Tokyo',before,after,changes,
     caveat:'Equal full-day periods; date-of-confirmation differs from date-of-click and no causal or cohort attribution is implied.',outboundRequests:0}

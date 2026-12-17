@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { compareRepairWarrantyQuotes, secondCarCashPaths, inspectionSaleCashPaths } from '../src/existing-cash-decisions.js'
+import { compareRepairWarrantyQuotes, secondCarCashPaths, inspectionSaleCashPaths, compareKeepOrReplace } from '../src/existing-cash-decisions.js'
 import { existingCashGuideSection } from '../src/existing-cash-guide-html.js'
 
 test('repair and warranty bills already inside a dealer quote are never added again', () => {
@@ -48,4 +48,63 @@ test('only the three intended existing URLs contain their own accessible decisio
     assert.match(html, /src="\/src\/existing-cash-guide-page\.js"/)
   }
   assert.equal(existingCashGuideSection('car-loan-three-five-ten-year-ownership'), '')
+})
+
+const keepReplaceExample = { years: '3', currentValueNowYen: '1000000', keepEndValueYen: '600000',
+  keepAnnualYen: '250000', keepOneOffYen: '200000', keepFinancingYen: '0',
+  replacementPurchaseYen: '2500000', replaceEndValueYen: '1600000', replaceAnnualYen: '200000',
+  replaceOneOffYen: '0', replaceFinancingYen: '0' }
+
+test('same holding period compares opportunity cost, running expense and terminal values, without historical purchase or financing principal', () => {
+  const result = compareKeepOrReplace({...keepReplaceExample, currentHistoricalPurchaseYen:'9999999', oldLoanPrincipalYen:'9999999'})
+  assert.equal(result.keep.valueChangeYen,400000)
+  assert.equal(result.keep.recurringYen,750000)
+  assert.equal(result.keep.totalYen,1350000)
+  assert.equal(result.replace.totalYen,1500000)
+  assert.equal(result.differenceYen,150000)
+  assert.equal(result.keepOneOffBreakEvenYen,350000)
+  const equal = compareKeepOrReplace({...keepReplaceExample,keepOneOffYen:'350000'})
+  assert.equal(equal.differenceYen,0)
+  assert.equal(compareKeepOrReplace({...keepReplaceExample,keepOneOffYen:'400000'}).differenceYen,-50000)
+})
+
+test('both financing fees and one-off expenses counted once; horizon and negative threshold retained', () => {
+  const result=compareKeepOrReplace({...keepReplaceExample,keepFinancingYen:'15000',replaceFinancingYen:'40000',replaceOneOffYen:'60000'})
+  assert.equal(result.keep.totalYen,1365000)
+  assert.equal(result.replace.totalYen,1600000)
+  assert.equal(result.differenceYen,235000)
+  assert.equal(result.keepOneOffBreakEvenYen,435000)
+  assert.equal(compareKeepOrReplace({...keepReplaceExample, keepAnnualYen:'400000'}).keepOneOffBreakEvenYen,-100000)
+  assert.equal(compareKeepOrReplace({...keepReplaceExample, years:'7'}).keep.recurringYen,1750000)
+  assert.equal(compareKeepOrReplace({...keepReplaceExample,currentValueNowYen:'0',keepEndValueYen:'0',keepAnnualYen:'0',keepOneOffYen:'0'}).keep.totalYen,0)
+  // A user's explicit uncertain sale assumption may produce a negative value change;
+  // do not silently clamp it or pretend to forecast resale.
+  assert.equal(compareKeepOrReplace({...keepReplaceExample,keepEndValueYen:'1100000'}).keep.valueChangeYen,-100000)
+})
+
+test('empty estimates, absurd values, fractional years, and missing replacement quote are rejected', () => {
+  for (const key of Object.keys(keepReplaceExample)) {
+    for (const invalid of ['',null,'-1','1.5','100000001','Infinity','1e5']) {
+      assert.throws(() => compareKeepOrReplace({...keepReplaceExample,[key]:invalid}), RangeError, key+': '+invalid)
+    }
+    const missing={...keepReplaceExample}; delete missing[key]
+    assert.throws(() => compareKeepOrReplace(missing), RangeError,key)
+  }
+  for (const patch of [{years:'0'},{years:'11'},{keepAnnualYen:'10000001'},{replaceAnnualYen:'10000001'},{replacementPurchaseYen:'0'}])
+    assert.throws(() => compareKeepOrReplace({...keepReplaceExample,...patch}), RangeError)
+})
+
+test('same horizon form is generated on the single intended route, all 11 fields required and both result regions accessible', () => {
+  const slug='inspection-before-replacement-repair-or-sell', generated=existingCashGuideSection(slug)
+  const html=readFileSync(new URL('../'+slug+'.html',import.meta.url),'utf8')
+  assert.ok(html.includes(generated))
+  assert.equal((generated.match(/data-existing-cash-decision=/g)||[]).length,2)
+  const section=generated.split('data-existing-cash-decision="inspection-before-replacement-repair-or-sell-horizon"')[1]
+  assert.equal((section.match(/<input /g)||[]).length,11)
+  for (const key of Object.keys(keepReplaceExample)) assert.match(section,new RegExp('name="'+key+'"[^>]*required'))
+  assert.match(section,/aria-live="polite"/)
+  assert.match(section,/現車の現在価値と各期間末の売却手取り/)
+  assert.match(section,/入力値は保存・送信しません/)
+  assert.match(section,/必要な整備を省略してよいという意味ではありません/)
+  assert.doesNotMatch(existingCashGuideSection('used-car-estimate-repair-warranty-total'),/same horizon|id="keep-replace-horizon-title"/)
 })

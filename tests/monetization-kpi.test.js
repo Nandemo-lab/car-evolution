@@ -1,6 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseComparison } from '../src/monetization-kpi.js'
+// Synthetic date coverage for unit fixtures only; never actual data.
+function fullCoverage(period) {
+  const start=period+'-01'
+  const last=new Date(start+'T00:00:00Z')
+  last.setUTCMonth(last.getUTCMonth()+1);last.setUTCDate(0)
+  const end=last.toISOString().slice(0,10)
+  last.setUTCDate(last.getUTCDate()+3)
+  const asOfDate=last.toISOString().slice(0,10)
+  return Object.fromEntries(['ga4','gsc','a8','adsense','operatingCost'].map(source=>[source,
+    {start,end,asOfDate,settledThrough:end,timezone:'Asia/Tokyo',definitionId:source.toLowerCase()+'-test-v1'}]))
+}
 const base = {site:'carvista.jp',period:'2026-12',expectedA8Partners:['a8_test']}
 const row = {partner:'a8_test',event:'click_vehicle_valuation',pagePath:'/cars/noah.html',slot:'car-before-back-home',device:'mobile',clicks:2}
 test('unavailable metrics stay null and never become zero earnings', () => {
@@ -14,7 +25,7 @@ test('unavailable metrics stay null and never become zero earnings', () => {
 test('GA4 and A8 aggregated counts stay separate and summarize by page slot and device',() => {
   const result = summarizeMonthlyKpi({...base,pageViews:100,gscClicks:50,ga4ExportComplete:true,a8ExportComplete:true,ga4AffiliateRows:[row,{...row,device:'desktop',clicks:1}],
     a8Programs:[{partner:'a8_test',a8Clicks:4,generated:2,confirmed:1,denied:0,pending:1,confirmedYen:3300}],
-    adsenseConfirmedYen:0,operatingCostYen:100})
+    adsenseConfirmedYen:0,operatingCostYen:100,monthlyCoverage:fullCoverage(base.period)})
   assert.equal(result.ga4ClickEvents,3)
   assert.equal(result.a8Clicks,4)
   assert.equal(result.a8Confirmed,1)
@@ -105,8 +116,8 @@ test('zero exposure or conflicting reported clicks suppresses rate, preserves ra
 test('rates and source-settled metrics support release-window and monthly deltas safely',()=>{
   const data={...base,pageViews:100,ga4Users:75,gscClicks:15,gscImpressions:500,gscAveragePosition:8.5,ga4ExportComplete:true,
     ga4AffiliateRows:[row],a8ExportComplete:true,a8Programs:[{partner:'a8_test',a8Impressions:200,a8Clicks:4,confirmedYen:100}]}
-  const earlier=summarizeMonthlyKpi({...data,period:'2026-11',gscClicks:10})
-  const later=summarizeMonthlyKpi(data)
+  const earlier=summarizeMonthlyKpi({...data,period:'2026-11',gscClicks:10,monthlyCoverage:fullCoverage('2026-11')})
+  const later=summarizeMonthlyKpi({...data,monthlyCoverage:fullCoverage(data.period)})
   assert(Math.abs(compareMonthlyKpi(later,earlier).gscCtr-.01)<1e-10)
   const before={start:'2026-12-10',end:'2026-12-16',asOfDate:'2026-12-20',timezone:'Asia/Tokyo',
     ga4SettledThrough:'2026-12-16',a8SettledThrough:'2026-12-16',gscSettledThrough:'2026-12-16',report:data}
@@ -146,7 +157,7 @@ test('managed view dwell diagnostics do not mix A8 impressions, pre-instrumentat
 
 test('two-program scope must be verified before claiming total earnings or net profit',()=>{
  const known={...base,expectedA8Partners:['a8_carnext','a8_gulliver'],a8ExportComplete:true,adsenseConfirmedYen:0,operatingCostYen:0,
-  a8Programs:[{partner:'a8_carnext',a8Impressions:14080,a8Clicks:2,generated:0,confirmedYen:0}]}
+  a8Programs:[{partner:'a8_carnext',a8Impressions:14080,a8Clicks:2,generated:0,confirmedYen:0}],monthlyCoverage:fullCoverage(base.period)}
  const partial=summarizeMonthlyKpi(known)
  assert.equal(partial.a8ScopeStatus,'program-scope-mismatch')
  assert.deepEqual(partial.missingA8Partners,['a8_gulliver'])
@@ -161,4 +172,67 @@ test('two-program scope must be verified before claiming total earnings or net p
  assert.deepEqual(unexpected.unexpectedA8Partners,['a8_carnext']);assert.equal(unexpected.netConfirmedYen,null)
  assert.equal(summarizeMonthlyKpi({...known,expectedA8Partners:null}).a8ScopeStatus,'inventory-unverified')
  assert.throws(()=>summarizeMonthlyKpi({...known,expectedA8Partners:['a8_carnext','a8_carnext']}),/Invalid A8 expected/)
+})
+
+test('monthly label does not establish comparable data coverage, or measured calendar-month net income',()=>{
+  const data={...base,pageViews:1635,gscClicks:190,gscImpressions:6250,a8ExportComplete:true,
+    a8Programs:[{partner:'a8_test',a8Impressions:14080,a8Clicks:2,generatedYen:0,confirmedYen:0}],
+    adsenseConfirmedYen:0,operatingCostYen:0}
+  const prior=summarizeMonthlyKpi({...data,period:'2026-11',monthlyCoverage:fullCoverage('2026-11')})
+  const unverified=summarizeMonthlyKpi(data)
+  assert.equal(unverified.pageViews,1635)
+  assert.equal(unverified.a8Clicks,2)
+  assert.equal(unverified.a8ConfirmedYen,0)
+  assert.equal(unverified.netConfirmedYen,null)
+  assert.equal(unverified.monthlyCoverage.sources.ga4.status,'not-verified')
+  assert(Object.values(compareMonthlyKpi(unverified,prior)).every(v=>v===null))
+  const coverage=fullCoverage('2026-12')
+  const complete=summarizeMonthlyKpi({...data,pageViews:1800,gscClicks:200,monthlyCoverage:coverage})
+  assert.equal(complete.monthlyCoverage.sources.ga4.status,'complete')
+  assert.equal(compareMonthlyKpi(complete,prior).pageViews,165)
+  assert.equal(compareMonthlyKpi(complete,prior).gscClicks,10)
+  assert.equal(complete.netConfirmedYen,0)
+  for(const [patch,status] of [
+    [{start:'2026-12-04'},'window-mismatch'],[{end:'2026-12-16'},'window-mismatch'],
+    [{timezone:'UTC'},'window-mismatch'],[{asOfDate:'2026-12-18',settledThrough:'2026-12-16'},'window-not-closed'],
+    [{settledThrough:'2026-12-30'},'not-settled'],[{settledThrough:null},'not-settled'],
+    [{definitionId:null},'definition-unverified'],[{definitionId:'ga4-v2'},'complete']
+  ]) {
+    const changed=summarizeMonthlyKpi({...data,monthlyCoverage:{...coverage,ga4:{...coverage.ga4,...patch}}})
+    assert.equal(changed.monthlyCoverage.sources.ga4.status,status)
+    assert.equal(compareMonthlyKpi(changed,prior).pageViews,null)
+    assert.equal(compareMonthlyKpi(changed,prior).gscClicks,0)
+  }
+  for(const source of ['a8','adsense','operatingCost']) {
+    const incomplete=summarizeMonthlyKpi({...data,monthlyCoverage:{...coverage,[source]:{...coverage[source],settledThrough:'2026-12-16'}}})
+    assert.equal(incomplete.netConfirmedYen,null)
+    assert.equal(compareMonthlyKpi(incomplete,prior).netConfirmedYen,null)
+  }
+  assert.throws(()=>summarizeMonthlyKpi({...data,monthlyCoverage:{...coverage,ga4:{...coverage.ga4,start:'2026-02-30'}}}),/Invalid monthly source coverage/)
+  assert.throws(()=>summarizeMonthlyKpi({...data,monthlyCoverage:{...coverage,ga4:{...coverage.ga4,settledThrough:coverage.ga4.asOfDate}}}),/Invalid monthly source coverage/)
+})
+
+test('equal release windows also require verified AdSense and operating-cost settlement before net deltas',()=>{
+  const report={...base,a8ExportComplete:true,
+    a8Programs:[{partner:'a8_test',a8Clicks:2,confirmedYen:100}],
+    adsenseConfirmedYen:0,operatingCostYen:25}
+  const before={start:'2026-12-10',end:'2026-12-16',timezone:'Asia/Tokyo',asOfDate:'2026-12-19',a8SettledThrough:'2026-12-16',
+    adsenseSettledThrough:'2026-12-16',operatingCostSettledThrough:'2026-12-16',report}
+  const after={start:'2026-12-18',end:'2026-12-24',timezone:'Asia/Tokyo',asOfDate:'2026-12-28',a8SettledThrough:'2026-12-24',report:{...report,operatingCostYen:35}}
+  const pending=summarizeAffiliateReleaseComparison({before,after})
+  assert.equal(pending.before.report.netConfirmedYen,75)
+  assert.equal(pending.after.report.operatingCostYen,null)
+  assert.equal(pending.after.report.adsenseConfirmedYen,null)
+  assert.equal(pending.changes.netConfirmedYen,null)
+  const verified={...after,adsenseSettledThrough:'2026-12-24',operatingCostSettledThrough:'2026-12-24'}
+  const result=summarizeAffiliateReleaseComparison({before,after:verified})
+  assert.equal(result.after.report.netConfirmedYen,65)
+  assert.equal(result.changes.netConfirmedYen,-10)
+  assert.equal(result.changes.adsenseConfirmedYen,0)
+  assert.equal(result.changes.operatingCostYen,10)
+  for(const field of ['adsenseSettledThrough','operatingCostSettledThrough']) {
+    assert.equal(summarizeAffiliateReleaseComparison({before,after:{...verified,[field]:'2026-12-23'}}).changes.netConfirmedYen,null)
+    assert.throws(()=>summarizeAffiliateReleaseComparison({before,after:{...verified,[field]:verified.asOfDate}}),/Invalid source settlement date/)
+  }
+  assert.throws(()=>summarizeAffiliateReleaseComparison({before,after:{...verified,report:{...report,monthlyCoverage:fullCoverage('2026-12')}}}),/Calendar month coverage/)
 })

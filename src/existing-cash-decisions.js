@@ -61,3 +61,32 @@ export function inspectionSaleCashPaths(input) {
     earlierTransitYen: transitMonthlyYen * transitMonths,
     laterHoldingYen: inspectionYen + oldRunningMonthlyYen * delayedMonths }
 }
+
+// Economic cost from today over the SAME holding horizon, not purchase-day
+// cash or a forecast. The current vehicle's value today is an opportunity
+// cost if kept; its historical purchase price and outstanding principal
+// are not new costs. Loan interest and incremental fees only belong here.
+export function compareKeepOrReplace(input) {
+  const years = yen(input.years, '比較する年数')
+  if (years < 1 || years > 10) throw new RangeError('比較する年数は1〜10年で入力してください')
+  const currentValueNowYen = yen(input.currentValueNowYen, '現車の現在売却手取り見込み')
+  const replacementPurchaseYen = yen(input.replacementPurchaseYen, '買替候補の支払総額')
+  if (replacementPurchaseYen < 1) throw new RangeError('買替候補の支払総額は1円以上で入力してください')
+  const scenario = (side, title, startValueYen) => {
+    const endValueYen = yen(input[`${side}EndValueYen`], `${title}の期間末手取り見込み`)
+    const annualYen = yen(input[`${side}AnnualYen`], `${title}の年額維持費`)
+    if (annualYen > 10000000) throw new RangeError(`${title}の年額維持費は0〜1000万円で入力してください`)
+    const oneOffYen = yen(input[`${side}OneOffYen`], `${title}の一時費用`)
+    const financingYen = yen(input[`${side}FinancingYen`], `${title}の利息と別料金`)
+    const valueChangeYen = startValueYen - endValueYen
+    const recurringYen = annualYen * years
+    const totalYen = valueChangeYen + recurringYen + oneOffYen + financingYen
+    return { startValueYen, endValueYen, valueChangeYen, annualYen, recurringYen, oneOffYen, financingYen, totalYen }
+  }
+  const keep = scenario('keep', '現車継続', currentValueNowYen)
+  const replace = scenario('replace', '買替', replacementPurchaseYen)
+  // Potential repairs/inspection can cross zero or exceed the threshold;
+  // never silently clamp the signed limit or predict a future repair bill.
+  return { years, keep, replace, differenceYen: replace.totalYen - keep.totalYen,
+    keepOneOffBreakEvenYen: replace.totalYen - (keep.totalYen - keep.oneOffYen) }
+}
