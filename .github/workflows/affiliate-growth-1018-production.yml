@@ -89,6 +89,7 @@ jobs:
           node --check candidate/scripts/staged-release-browser-gate.mjs
           test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
+          node review/scripts/affiliate-growth-production-gate.mjs official-navigation candidate
       - name: Read-only full browser preflight with strict origin blocking
         run: |
           set -euo pipefail
@@ -108,8 +109,8 @@ jobs:
             curl -fsSL --retry 2 --max-time 20 "https://carvista.jp/$path" -o "candidate/dist/$path"
           done
           (cd previous && timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../baseline 48) | tee evidence/preflight-managed.json
-          (cd candidate && timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp) | tee evidence/preflight-legacy.json
-          (cd candidate && timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official) | tee evidence/preflight-official.json
+          (cd candidate && timeout 180s node scripts/affiliate-dom-gate.mjs https://carvista.jp) | tee evidence/preflight-legacy.json
+          (cd candidate && timeout 180s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official) | tee evidence/preflight-official.json
           node review/scripts/affiliate-growth-production-gate.mjs preapproval-write evidence/preflight-browser.json baseline/sitemap.xml evidence/proof.json evidence
       - uses: actions/upload-artifact@v4
         if: always()
@@ -199,6 +200,7 @@ jobs:
           cp review/scripts/carvista-purchase-handoff-review.mjs candidate/scripts/
           for file in candidate/scripts/live-staged-*.mjs candidate/scripts/staged-release-browser-gate.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
+          node review/scripts/affiliate-growth-production-gate.mjs official-navigation candidate
       - name: Require exact 1018 paths, withheld 25 and isolated reviewed evidence
         run: |
           mkdir -p release-evidence
@@ -392,7 +394,7 @@ jobs:
           node review/scripts/affiliate-growth-production-gate.mjs absent gate/docs/operations/phase-v-1018-night-fixed-selection.json https://carvista.jp
           node review/scripts/affiliate-growth-production-gate.mjs alias-http https://carvista.jp | tee release-evidence/live-legacy-redirects.json
           cd candidate
-          timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
+          timeout 180s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
           timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged 48 | tee ../release-evidence/live-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/live-managed-ads.json 48 6
           timeout 240s node scripts/live-staged-decision-interactions.mjs | tee ../release-evidence/live-decision-interactions.json
@@ -451,10 +453,10 @@ jobs:
           cd candidate
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/restored-1018.json
           timeout 600s node scripts/staged-release-browser-gate.mjs release-baseline https://carvista.jp | tee ../release-evidence/restored-browser.json
-          timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/restored-ads.json
+          timeout 180s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/restored-ads.json
           (cd ../previous && timeout 360s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/restored-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/restored-managed-ads.json 48 6
-          timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/restored-official.json
+          timeout 180s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/restored-official.json
       - name: Save release evidence
         if: always()
         uses: actions/upload-artifact@v4

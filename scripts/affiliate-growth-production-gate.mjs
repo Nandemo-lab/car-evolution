@@ -325,6 +325,41 @@ export function prepareManagedNavigation(candidate) {
   source=replaceOnce(source,'blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0','blockedExternalRequests:blocked,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries')
   writeFileSync(path,source)
 }
+// The remaining six-placement check previously waited for networkidle on
+// the live Noah hub. Use explicit runtime readiness while retaining every
+// original placement, disclosure, exact-link and event assertion.
+export function prepareLegacyNavigation(candidate) {
+  const path=join(candidate,'scripts','affiliate-dom-gate.mjs')
+  let source=readFileSync(path,'utf8')
+  source=replaceOnce(source,'const browser = await chromium.launch','const navigationRetries=[]\n'+openManagedPage.toString()+'\nconst browser = await chromium.launch')
+  source=replaceOnce(source,'    const page = await context.newPage()','    let page = await context.newPage()')
+  source=replaceOnce(source,"      const response = await page.goto(new URL(path, origin).href, { waitUntil: 'networkidle', timeout: 30000 })",`      const opened=await openManagedPage({origin,path,width:390,page,context,retries:navigationRetries});page=opened.page;const response=opened.response
+      await page.waitForFunction(expected=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded'&&document.querySelectorAll('[data-referral="valuation"]').length===Number(expected),expectedValuation,{timeout:10000})`)
+  source=replaceOnce(source,'duplicatePlacements: 0, gulliverPlacements: 0','duplicatePlacements: 0, gulliverPlacements: 0, externalRequestsAllowed:0, realAdClicks:0, realImpressions:0, navigationRetries')
+  writeFileSync(path,source)
+}
+export function prepareOfficialNavigation(candidate) {
+  const path=join(candidate,'scripts','phase-v-1018-release-browser.mjs')
+  let source=readFileSync(path,'utf8')
+  source=replaceOnce(source,'const browser = await chromium.launch','const navigationRetries=[]\n'+openManagedPage.toString()+'\nconst browser = await chromium.launch')
+  source=replaceOnce(source,"  const page=await browser.newPage({viewport:{width,height:844}})","  const context=await browser.newContext({viewport:{width,height:844}});let page=await context.newPage()")
+  source=replaceOnce(source,"await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())","await context.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())")
+  source=replaceOnce(source,"      const response=await page.goto(origin+path,{waitUntil:'load'})",`      const opened=await openManagedPage({origin,path,width,page,context,retries:navigationRetries});page=opened.page;const response=opened.response
+      await page.waitForFunction(()=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded'&&[...document.querySelectorAll('main img')].filter(img=>img.loading!=='lazy').every(img=>img.complete),null,{timeout:10000})`)
+  source=replaceOnce(source,'} finally {await page.close()}','} finally {await context.close()}')
+  source=replaceOnce(source,'failures:0,externalRequestsBlocked:true','failures:0,externalRequestsBlocked:true,externalRequestsAllowed:0,navigationRetries')
+  writeFileSync(path,source)
+}
+function validateReadOnlyNavigation(report,paths,expectedWidth) {
+  assert.equal(report.externalRequestsAllowed,0)
+  assert(Array.isArray(report.navigationRetries)&&report.navigationRetries.length<=3)
+  const keys=new Set()
+  for(const r of report.navigationRetries){
+    assert(paths.includes(r.path));assert.equal(r.width,expectedWidth)
+    assert.equal(r.reason,'navigation-timeout');assert.equal(r.passed,true)
+    assert(!keys.has(r.path));keys.add(r.path)
+  }
+}
 function validateManagedPreflight(report,paths) {
   validateAdReport(report,48,6)
   assert.equal(report.externalRequestsAllowed,0)
@@ -348,9 +383,12 @@ export function makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,p
   const stage=JSON.parse(extra.stage)
   assert.deepEqual(stage,{sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})
   assert.equal(legacy.hydratedApprovedPlacements,6);assert.equal(legacy.duplicatePlacements,0);assert.equal(legacy.gulliverPlacements,0)
+  assert.equal(legacy.realAdClicks,0);assert.equal(legacy.realImpressions,0)
+  validateReadOnlyNavigation(legacy,paths,390)
+  validateReadOnlyNavigation(official,paths,390)
   assert.equal(official.origin,'https://carvista.jp');assert.equal(official.selectedMobileConditions,0)
   assert.equal(official.officialRenderedPages,7);assert.equal(official.failures,0);assert.equal(official.externalRequestsBlocked,true)
-  return {...proof,preflightVersion:2,extraSha256:Object.fromEntries(Object.entries(extra).map(([key,bytes])=>[key,createHash('sha256').update(bytes).digest('hex')]))}
+  return {...proof,preflightVersion:3,extraSha256:Object.fromEntries(Object.entries(extra).map(([key,bytes])=>[key,createHash('sha256').update(bytes).digest('hex')]))}
 }
 export function verifyCompletePreapprovalProof(reportBytes,sitemap,extra,proof,context,pin=PIN) {
   assert.deepEqual(proof,makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin),'Complete preapproval proof does not match this protected run')
@@ -414,7 +452,7 @@ export function prepareBrowserHydrationRetry(candidate){
 export function blockExternal(candidate){
   const edits=[
     ['staged-release-browser-gate.mjs',"if (origin.startsWith('http://127.0.0.1:')) await page.route","await page.route"],
-    ['affiliate-dom-gate.mjs','  // The test inspects the approved markup',"  await context.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())\n  // The test inspects the approved markup"],
+    ['affiliate-dom-gate.mjs','  // The test inspects the approved markup',"  await context.route('**/*', route => route.request().url().startsWith(origin+'/') && ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort())\n  // The test inspects the approved markup"],
   ]
   for(const [file,before,after] of edits){
     const path=join(candidate,'scripts',file)
@@ -438,7 +476,8 @@ async function main(){
   const [command,...args]=process.argv.slice(2)
   if(command==='dispatch')validateDispatch({ref:process.env.GITHUB_REF,sha:process.env.GITHUB_SHA,expectedSha:process.env.EXPECTED_SHA,worker:process.env.EXPECTED_WORKER,run:process.env.STAGE_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT??''})
   else if(command==='dependencies')await dependencies()
-  else if(command==='reviewers'){blockExternal(args[0]);prepareBrowserHydrationRetry(args[0])}
+  else if(command==='reviewers'){blockExternal(args[0]);prepareBrowserHydrationRetry(args[0]);prepareLegacyNavigation(args[0])}
+  else if(command==='official-navigation')prepareOfficialNavigation(args[0])
   else if(command==='package'){
     const [live,staged,manifest,selection,diff,reviewed,reviewedManifest]=args
     checkPackage(readFileSync(live,'utf8'),readFileSync(staged,'utf8'),json(manifest),json(selection),json(diff),readFileSync(reviewed,'utf8'),json(reviewedManifest))

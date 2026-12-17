@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport,prepareLiveKeepReplace } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport,prepareLiveKeepReplace,prepareLegacyNavigation,prepareOfficialNavigation } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -257,16 +257,19 @@ test('complete preapproval cannot omit or tamper with the 180-case ad, six legac
   const context={workflowSha:'b'.repeat(40),runId:'12345'}
   const browser=JSON.stringify({stagedPages:2,deferredPages:1,selectedInbound:{},browserFailures:[],failureCount:0,browserRetries:[]})
   const managed={authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:180,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
-  const legacy={hydratedApprovedPlacements:6,duplicatePlacements:0,gulliverPlacements:0}
-  const official={origin:'https://carvista.jp',selectedMobileConditions:0,officialRenderedPages:7,failures:0,externalRequestsBlocked:true}
+  const legacy={hydratedApprovedPlacements:6,duplicatePlacements:0,gulliverPlacements:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
+  const official={origin:'https://carvista.jp',selectedMobileConditions:0,officialRenderedPages:7,failures:0,externalRequestsBlocked:true,externalRequestsAllowed:0,navigationRetries:[]}
   const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official),stage:JSON.stringify({sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})}
   const proof=makeCompletePreapprovalProof(browser,sitemap,extra,context,pin)
   verifyCompletePreapprovalProof(browser,sitemap,extra,proof,context,pin)
-  assert.equal(proof.preflightVersion,2)
+  assert.equal(proof.preflightVersion,3)
   for(const patch of [{mobileConditions:179},{realAdClicks:1},{realImpressions:1},{externalRequestsAllowed:1},{navigationRetries:[] , authorizedStockPages:47},{navigationRetries:[{path:'/missing.html',width:390,reason:'navigation-timeout',passed:true}]}]) {
     assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,...patch})},context,pin))
   }
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,legacy:JSON.stringify({...legacy,hydratedApprovedPlacements:5})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,legacy:JSON.stringify({...legacy,navigationRetries:[{path:'/cars/voxy.html',width:390,reason:'navigation-timeout',passed:false}]})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,legacy:JSON.stringify({...legacy,realImpressions:1})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,externalRequestsAllowed:1})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,officialRenderedPages:6})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{managed:extra.managed},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,stage:JSON.stringify({sourceSha:'wrong',keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})},context,pin))
@@ -323,5 +326,35 @@ test('live purchase reviewer aborts either form transfer and does not depend on 
   assert.match(live,/domcontentloaded/)
   assert.match(live,/__carvistaStageGuardReady/)
   assert.doesNotMatch(live,/networkidle/)
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
+test('six-slot and official reviewers no longer wait for idle/load; original audit assertions remain',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'carvista-live-navigation-'))
+ try {
+  mkdirSync(join(dir,'scripts'))
+  const legacy=join(dir,'scripts','affiliate-dom-gate.mjs')
+  const facts=join(dir,'scripts','phase-v-1018-release-browser.mjs')
+  writeFileSync(legacy,`const browser = await chromium.launch()
+    const page = await context.newPage()
+      const response = await page.goto(new URL(path, origin).href, { waitUntil: 'networkidle', timeout: 30000 })
+assert.equal(response.status(),200)
+assert.equal(state.placements.length,1)
+console.log({duplicatePlacements: 0, gulliverPlacements: 0})`)
+  writeFileSync(facts,`const browser = await chromium.launch()
+  const page=await browser.newPage({viewport:{width,height:844}})
+  await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+      const response=await page.goto(origin+path,{waitUntil:'load'})
+if(response.status()!==200||state.broken||state.overflow||!terms.every(t=>state.body.includes(t)))throw Error('original checks')
+} finally {await page.close()}
+console.log({failures:0,externalRequestsBlocked:true})`)
+  prepareLegacyNavigation(dir);prepareOfficialNavigation(dir)
+  const l=readFileSync(legacy,'utf8'),o=readFileSync(facts,'utf8')
+  for(const v of [l,o]){
+   assert.match(v,/domcontentloaded/);assert.match(v,/__carvistaStageGuardReady/)
+   assert.match(v,/navigationRetries/);assert.doesNotMatch(v,/waitUntil:\s*['"](?:load|networkidle)['"]/)
+  }
+  assert.match(l,/state.placements.length/);assert.match(l,/realImpressions:0/)
+  assert.match(o,/state.broken.*state.overflow.*terms.every/);assert.match(o,/img.complete/);assert.match(o,/context.route/);assert.match(o,/context.close/)
  }finally{rmSync(dir,{recursive:true,force:true})}
 })
