@@ -1,6 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseComparison } from '../src/monetization-kpi.js'
-if(process.argv[2]==='--release-window') {
+import { planAffiliateProfit } from '../src/affiliate-profit-scenarios.js'
+if(process.argv[2]==='--profit-scenarios') {
+  if(!process.argv[3]) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --profit-scenarios scenario.json')
+  console.log(JSON.stringify(planAffiliateProfit(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
+} else if(process.argv[2]==='--release-window') {
   if(!process.argv[3]) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --release-window aggregate-windows.json')
   console.log(JSON.stringify(summarizeAffiliateReleaseComparison(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
 } else {
