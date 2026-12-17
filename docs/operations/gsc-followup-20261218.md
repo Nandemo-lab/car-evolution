@@ -13,3 +13,7 @@
 プリウスhubの実検索語（同期間）: 「mxwh60 zvw60 違い」0クリック/22表示/9.1位、「プリウス 30 50 60」0/18/5.3位、「プリウス 歴代 テールランプ」0/14/8.9位。2025年7月のToyota公式諸元で型式別のHEV/PHEVを照合し、第3 quickGuide項目とタイトル・説明、公式出典を更新。型式差と世代差を混同しない。結果は公開後に評価する。
 
 Vercel Preview日次上限（100超/24h待ち）対応：既存 phase 系の除外・stable-review例外を変えず、CarVista固有の codex/carvista-* だけを git.deploymentEnabled と Ignored Build Step で除外候補にする。明示的な carvista-stable-review-* と main、production、未知の環境は維持。公式 https://vercel.com/docs/project-configuration/git-configuration （重複ルールは1つでもtrueなら配信）。現行のドメイン・アカウント・planを変更しない。GitHub隔離QAは影響を受けない。4単体検査成功。Vercel上で配信省略が実際に発生するかは未確認、次回統合前に確認する。現在の公開ワークフローのmain固定SHAは変更しない。
+
+## ソリオ hub（342表示・5クリック・平均8.3位）
+
+現行型表示の2020年画像は保全し、実際に表示される先頭3項目に旧型の乗降、2020/2022年の型式差、2025年改良後MAD7SとMX・MZ装備差を追加。公式2022年発売資料・型式資料、2025年発売資料・車種別環境情報で確認。特に電動パーキングブレーキ・停止保持付きACCの採用グレードを限定。比較記事2本は固定候補の1018 sitemapに存在。実測効果は未評価、公開候補は変更しない。

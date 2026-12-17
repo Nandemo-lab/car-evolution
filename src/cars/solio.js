@@ -102,7 +102,10 @@ export default {
     { generations: 'MA15S', label: 'スズキ 2010年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2010/1224/' },
     { generations: 'MA36S/MA46S', label: 'スズキ 2015年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2015/0826/index.html' },
     { generations: 'MA27S/MA37S', label: 'スズキ 2020年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2020/1125/' },
-    { generations: 'MA27S/MA37S', label: 'スズキ 2025年1月の外観・装備変更', url: 'https://www.suzuki.co.jp/release/a/2025/0116/' },
+    { generations: 'MA47S', label: 'スズキ 2022年HYBRID SZ発売資料', url: 'https://www.suzuki.co.jp/release/a/2022/1215/' },
+    { generations: 'MA47S', label: 'スズキ 2022年ハイブリッド型式資料', url: 'https://www.suzuki.co.jp/car/afterservice/rescuemanual/pdf/solio_hybrid.pdf' },
+    { generations: 'MAD7S', label: 'スズキ 2025年1月の外観・装備変更', url: 'https://www.suzuki.co.jp/release/a/2025/0116/' },
+    { generations: 'MAD7S', label: 'スズキ 車種別環境情報（型式・エンジン・駆動方式）', url: 'https://www.suzuki.co.jp/about/csr/environmental_info/pdf/solio.pdf' },
     { generations: '初期モデル', label: 'スズキデジタルライブラリー ワゴンRソリオ／ソリオ', url: 'https://www.suzuki.co.jp/suzuki_digital_library/1_auto/wagonrsolio.html' },
   ] },
   brand: 'スズキ', // used only for JSON-LD ("スズキ ソリオ MA37S型" etc.)
@@ -152,16 +155,16 @@ export default {
     ],
   },
   quickGuide: {
-    title: '2020年境界の型式と荷室を先に確かめる',
+    title: '2020年の世代交代と2025年の型式・装備変更を分けて選ぶ',
     intro: '2020年登録の中古車では先代のガソリンG（MA26S）・マイルドハイブリッド（MA36S）と、新世代のガソリンG（MA27S）・マイルドハイブリッド（MA37S）を年式だけで分けられません。車検証の型式とグレードを先に確認します。2020年発売時の新世代は先代より全長80mm、荷室床面長100mm拡大し、最小回転半径4.8mを維持。荷物と車庫でこの差を試してください。',
     items: [
-      { title: 'MA15S｜水平グリル', text: '2011〜2015年。横基調のグリルと両側スライドドアが目印です。' },
-      { title: 'MA36S｜メッシュの顔', text: '2015〜2020年。シャープなランプとメッシュ基調グリルへ変わります。' },
-      { title: 'MA27S・MA37S｜新世代のGとHYBRID', text: '2020年発売のガソリンGはMA27S、マイルドハイブリッドはMA37Sです。先代MA26S・MA36Sと比べる際は同じベビーカーを積み、後席位置を揃えて荷室床面と乗降を試します。スズキ発表の荷室床面長100mm拡大は世代間の差で、MA27SとMA37Sの差ではありません。掲載画像は2020年発売時の顔で、2025年1月改良後とは異なります。' },
+      { title: '旧型｜MA15S・MA36Sと荷室の条件', text: 'MA15Sは2011〜2015年、MA36Sは2015〜2020年。中古車は後席を同じ位置に合わせてベビーカーの積み降ろし、両側スライドドアの実車装備、車庫の幅を確認します。' },
+      { title: '2020年型｜MA27S・MA37Sと2022年型', text: '2020年発売のガソリンGはMA27S、マイルドハイブリッドはMA37S。先代のMA26S・MA36Sとの荷室床面長100mmの差は世代差です。2022年追加のHYBRID SZはMA47Sで、変速機とハイブリッド方式も確認します。' },
+      { title: '2025年改良後｜MAD7Sとグレード選び', text: 'スズキの2025年1月発表ではZ12E型エンジンとCVTに変更。公式車種別環境情報で標準車HYBRID MG・MX・MZの型式は5AA-MAD7Sです。電動パーキングブレーキと停止保持付きACCは標準車MZ・バンディットMVに限られるため、必要なら対象グレードの見積もりを比較します。掲載の2020年画像と改良後の外観は異なります。' },
     ],
     links: [
-      { href: '/solio-ma36s-zenki-kouki.html', label: 'MA36Sの前期・後期を見る' },
-      { href: '/solio-ma36s-vs-ma37s.html', label: 'MA36SとMA37Sのサイズ差を確認' },
+      { href: '/solio-2020-mild-vs-2022-hybrid.html', label: '2020年型と2022年HYBRID SZの違い' },
+      { href: '/solio-2025-mx-vs-mz-option-budget.html', label: '2025年MX・MZの装備と予算を比較' },
     ],
   },
   guides: [
@@ -186,9 +189,10 @@ export default {
   // representativeColor above. See "What Representative Grade and Color
   // are" in design-identity.md.
   seo: {
-    title: 'ソリオ歴代・型式｜MA15Sの改良とMA36S・MA37Sの違い | CarVista',
-    description: 'ソリオMA15Sの2013年改良と、先代MA26S・MA36S／2020年登場MA27S・MA37Sの型式を整理。荷室床面長100mmの世代差と2025年改良を分け、中古車を照合します。',
+    title: 'ソリオ歴代・型式｜MA15S・MA36S・MA37S・MAD7Sの違い | CarVista',
+    description: 'ソリオの歴代型式MA15S・MA36S・MA37Sと2025年改良後のMAD7Sを整理。荷室の世代差、2022年HYBRID SZ、2025年MX・MZの装備条件から購入候補を比較します。',
   },
   defaultIndex: 3,
   generations,
 }
+
