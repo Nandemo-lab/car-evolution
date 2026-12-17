@@ -75,16 +75,25 @@ test('visibility proof is exact and rejects duplicate, omitted, real or bad-scop
   validateVisibilityReport(report)
   for(const patch of [{realAdClicks:1},{realAdImpressions:1},{externalRequestsAllowed:1},{checked:rows.slice(1)},{checked:[{...rows[0],slot:'forged'},...rows.slice(1)]},{checked:[{...rows[0],localDwellEvents:2},...rows.slice(1)]}])assert.throws(()=>validateVisibilityReport({...report,...patch}))
 })
-test('live verification derives only test copies from exact reviewed local origins',()=>{
+test('live reviewer copies handle the distinct real funding origin and reject drift',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-visibility-live-'))
   try{
     mkdirSync(join(dir,'scripts'))
-    const original="const origin='http://127.0.0.1:4182'\n// external traffic always aborted"
-    for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions'])writeFileSync(join(dir,'scripts',base+'.mjs'),original)
+    const ordinary="const origin='http://127.0.0.1:4182'\n// external traffic always aborted"
+    const funding="const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'\nif(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')"+"\n// external traffic always aborted"
+    const reviewed=new Map([['staged-decision-interactions',ordinary],['staged-affiliate-visibility-gate',ordinary],['staged-balloon-loan-interactions',funding]])
+    for(const [base,original] of reviewed)writeFileSync(join(dir,'scripts',base+'.mjs'),original)
     prepareLiveReviewers(dir)
-    for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions']){
+    for(const [base,original] of reviewed){
       assert.equal(readFileSync(join(dir,'scripts',base+'.mjs'),'utf8'),original)
-      assert.equal(readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8'),original.replace('http://127.0.0.1:4182','https://carvista.jp'))
+      const expected=base==='staged-balloon-loan-interactions'?"const origin='https://carvista.jp'\nif(origin!=='https://carvista.jp') throw Error('Exact production review origin required')"+"\n// external traffic always aborted":ordinary.replace('http://127.0.0.1:4182','https://carvista.jp')
+      assert.equal(readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8'),expected)
+    }
+    // A changed, missing or duplicated guard must fail BEFORE deployment.
+    const file=join(dir,'scripts','staged-balloon-loan-interactions.mjs')
+    for(const invalid of [funding.replace('Local origin required','other'),funding+'\n'+"if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')",ordinary]){
+      writeFileSync(file,invalid)
+      assert.throws(()=>prepareLiveReviewers(dir),/Unexpected reviewer utility code/)
     }
   }finally{rmSync(dir,{recursive:true,force:true})}
 })

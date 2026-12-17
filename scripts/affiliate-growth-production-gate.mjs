@@ -145,7 +145,12 @@ export function prepareLiveReviewers(candidate){
     const original=readFileSync(join(candidate,'scripts',base+'.mjs'),'utf8')
     // Never edit the source package; reviewed browser copies retain their
     // exact origin-only routes and only substitute the host being audited.
-    const live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+    // The funding reviewer intentionally accepts only localhost when used
+    // in isolation. Its production copy must opt into the one audited
+    // production origin, never an environment-provided arbitrary target.
+    const live=base==='staged-balloon-loan-interactions'
+      ?replaceOnce(replaceOnce(original,"const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'","const origin='https://carvista.jp'"),"if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')","if(origin!=='https://carvista.jp') throw Error('Exact production review origin required')")
+      :replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
     writeFileSync(join(candidate,'scripts','live-'+base+'.mjs'),live)
   }
 }

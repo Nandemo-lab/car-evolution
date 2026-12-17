@@ -95,6 +95,8 @@ jobs:
       - name: Apply exact isolated reviewer scope and block all external browser traffic
         run: |
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
+          node review/scripts/affiliate-growth-production-gate.mjs live-reviewers candidate
+          for file in candidate/scripts/live-staged-*.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
       - name: Require exact 1018 paths, withheld 25 and isolated reviewed evidence
         run: |
@@ -275,7 +277,6 @@ jobs:
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
           timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged 48 | tee ../release-evidence/live-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/live-managed-ads.json 48 6
-          node ../review/scripts/affiliate-growth-production-gate.mjs live-reviewers .
           timeout 240s node scripts/live-staged-decision-interactions.mjs | tee ../release-evidence/live-decision-interactions.json
           node ../review/scripts/affiliate-growth-production-gate.mjs decisions ../release-evidence/live-decision-interactions.json
           timeout 240s node scripts/live-staged-balloon-loan-interactions.mjs | tee ../release-evidence/live-funding-interactions.json
