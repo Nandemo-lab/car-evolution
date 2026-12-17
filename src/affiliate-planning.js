@@ -3,6 +3,7 @@
 import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pendingValuationPages, purchasePages, approvedValuationPages } from './affiliate.js'
 import { selectManagedAffiliate } from './managed-affiliate.js'
 import { accessoryReviewReport } from './accessory-fitment-review.js'
+import { a8ApplicationReport } from './a8-application-review.js'
 
 export const programReview = Object.freeze({
   valuation: { category: 'vehicle-sale', name: 'カーネクスト', approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）',
@@ -75,10 +76,11 @@ export function pathsFromSitemap(xml, origin = 'https://carvista.jp') {
 
 export function opportunityReport(paths, {now=Date.now()}={}) {
   if (!Array.isArray(paths) || new Set(paths).size !== paths.length) throw new Error('Expected unique sitemap paths')
-  const candidates = {}, counts = {}, existing = [], knownPurchase = [], pendingValuation = []
+  const candidates = {}, counts = {}, existing = [], knownPurchase = [], pendingValuation = [], intentRows = []
   for (const path of paths) {
     const row = reviewIntent(path)
     if (!row) continue
+    intentRows.push({path,...row})
     counts[row.category] = (counts[row.category] ?? 0) + 1
     if (row.status === 'existing-allowlist') existing.push(path)
     else if (row.status === 'existing-purchase-candidate') knownPurchase.push(path)
@@ -112,6 +114,7 @@ export function opportunityReport(paths, {now=Date.now()}={}) {
     legacyCount:programs.valuation.renderingEnabled?existing.length:0,
     totalEligible:managed.usedCarSearch.length+managed.valuation.length+(programs.valuation.renderingEnabled?existing.length:0)}
   return { urlCount: paths.length, programs, existing, knownPurchase, pendingValuation, pendingValuationAll, purchaseAndValuationOverlap, managedInventory,
+    pendingApplications: a8ApplicationReport(intentRows,[...(programs.valuation.renderingEnabled?existing:[]),...managed.usedCarSearch,...managed.valuation],{now}),
     accessoryReview: accessoryReviewReport(paths), reviewCandidateCounts: counts, candidateSamples: Object.fromEntries(Object.entries(candidates).map(([key, rows]) => [key, rows.slice(0, 5)])),
     unclassified: paths.length - Object.values(counts).reduce((a,b) => a+b, 0),
     publicationPerformed: false, outboundRequests: 0 }
@@ -135,4 +138,5 @@ export function revenueScenario({ targetNetYen = 30000, monthlyCostYen = 0, rewa
     requiredTotalPV: Math.ceil(requiredEligiblePV / eligibleShare), estimatedClicks, estimatedConfirmed,
     expectedNetYen: estimatedConfirmed * rewardYen - monthlyCostYen, observedConfirmedYen: null }
 }
+
 
