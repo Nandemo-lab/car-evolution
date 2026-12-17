@@ -17,10 +17,10 @@ const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixtu
   verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('authenticated candidate activates 33 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
+test('authenticated candidate activates 38 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
   const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
   const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
-  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,33)
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,38)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
@@ -156,5 +156,36 @@ test('four subsequent purchase decisions show one contextual approved placement,
     assert.equal(result.cutoff,Date.parse('2026-12-30T23:09:00Z'))
     assert.equal(managedAffiliateHtml(path,{now:result.cutoff}),null)
     assert.equal(managedAffiliateHtml(path,{now,pageKind:'comparison'}),null)
+  }
+})
+
+
+
+test('five specific purchase-decision guides extend the same stock material without widening scope',()=>{
+  const expected={
+  "/alphard-40-z-2025-gas-hev-used-five-year-cost.html": "2025年1月のZ・FF・7人乗り同士でガソリンとHEVの中古見積りを揃え、電池・整備履歴、保証範囲と支払総額を確認しましょう。",
+  "/stepwgn-rp-2015-turbo-vs-2017-spada-hybrid-used.html": "2015年型RPターボと2017年型SPADAハイブリッドを混同せず、駆動・装備、電装や過給機の点検記録、保証と支払総額を比べましょう。",
+  "/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html": "2017年JF3のG・EXのNAとターボは、正式グレードと整備記録、CVT・後席の現車確認、保証と支払総額で比べましょう。",
+  "/alphard-30-2015-vs-2018-v6-eight-speed-used.html": "30系V6の2015年型6速ATと2018年改良8速ATを区別し、エンジン型式、変速状態、整備履歴、保証と支払総額を確認しましょう。",
+  "/prius-phv-2017-four-vs-2019-five-seat-used.html": "2019年5月の定員変更を境に4人・5人乗りを車検証と現車で確かめ、充電機器、装備、保証と支払総額を確認しましょう。"
+}
+  for(const [path,advice] of Object.entries(expected)) {
+    const selected=selectManagedAffiliate(path,{now})
+    assert.equal(selected?.key,'usedCarSearch',path)
+    assert.equal(selected.scope.paths.includes(path),true)
+    assert.deepEqual(selected.scope.autoIntents,[])
+    assert.equal(selected.creative,managedCampaigns.usedCarSearch.creativeHtml)
+    const html=managedAffiliateHtml(path,{now})
+    assert.ok(html.html.includes(advice),path)
+    assert.match(html.html,/PR・広告/)
+    assert.equal((html.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(managedAffiliatePlaceholder(path,{now}),'<div data-managed-affiliate-root></div>')
+    assert.equal(managedAffiliateHtml(path,{now:html.cutoff}),null)
+    assert.equal(html.cutoff,Date.parse('2026-12-30T23:09:00Z'))
+    assert.equal(managedAffiliateHtml(path,{now,pageKind:'comparison'}),null)
+    assert.equal(managedAffiliateHtml(path,{now,publicationEnabled:false}),null)
+  }
+  for(const path of ['/trade-in-vs-separate-sale.html','/aqua-mxpk-auxiliary-battery-ln0-used-check.html','/unrelated-2026-used-check.html','/privacy.html']) {
+    assert.equal(selectManagedAffiliate(path,{now}),null)
   }
 })

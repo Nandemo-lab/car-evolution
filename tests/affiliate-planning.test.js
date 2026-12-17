@@ -18,14 +18,14 @@ test('review of candidate sitemap preserves the 6 live placement policy and dist
   const paths = [...approvedValuationPages(), ...new Set([...purchasePages,...pendingValuationPages]), '/privacy.html','/car-insurance-deductible-compare.html']
   const report = opportunityReport(paths,{now:Date.parse('2026-12-17T00:00:00Z')})
   assert.equal(report.existing.length, 6)
-  assert.equal(report.knownPurchase.length, 33)
+  assert.equal(report.knownPurchase.length, 38)
   assert.deepEqual(report.purchaseAndValuationOverlap.sort(), ['/n-box-jf1-used-check.html','/serena-c27-powertrain-used-check.html'])
   assert.equal(report.pendingValuationAll.length, 8)
   assert.equal(report.programs.valuation.renderingEnabled, true)
   assert.equal(report.programs.usedCarSearch.renderingEnabled, false)
   assert.equal(report.programs.valuation.currentContractVerified, false)
-  assert.equal(report.managedInventory.totalEligible,45)
-  assert.equal(report.managedInventory.usedCarSearch.length,33)
+  assert.equal(report.managedInventory.totalEligible,50)
+  assert.equal(report.managedInventory.usedCarSearch.length,38)
   assert.equal(report.managedInventory.valuation.length,6)
   assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-30T23:09:00Z')}).managedInventory.totalEligible,6)
   assert.equal(report.publicationPerformed, false)
@@ -73,3 +73,4 @@ test('reviewed reward schedule distinguishes active campaign from base and actua
   assert.equal(rewardScheduleAt('valuation',Date.parse('2026-12-17T00:00:00Z')).amountYen,3300)
   assert.throws(()=>rewardScheduleAt('unknown'))
 })
+
