@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { checkLiveHealth, checkLiveHealthWithRetries, dailySample, healthIncidentBody, incidentPathsFromBody } from '../scripts/check-live-health.mjs'
+import { createHash } from 'node:crypto'
+import { checkLiveHealth, checkLiveHealthWithRetries, dailySample, healthIncidentBody, incidentPathsFromBody, validateHealthBaseline, loadHealthBaseline } from '../scripts/check-live-health.mjs'
 
 const page = path => `<!doctype html><link rel="canonical" href="https://carvista.jp${path}"><h1>CarVista</h1>`
 const sitemap = '<urlset><url><loc>https://carvista.jp/</loc></url></urlset>'
@@ -147,4 +148,48 @@ test('a valid sitemap with too few published paths fails the frozen live floor',
   assert.equal(report.observedSitemapRoutes, 1)
   assert.ok(report.errors.includes('/sitemap.xml: published route count 1 below frozen minimum 2'))
   assert.deepEqual(report.initial404s, [])
+})
+
+
+const inventoryPaths=['/','/cars/voxy.html',...Array.from({length:459},(_,index)=>`/cars/test-${index}.html`)]
+const inventoryHash=paths=>createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
+const inventoryXml=paths=>`<urlset>${paths.map(path=>`<url><loc>https://carvista.jp${path}</loc></url>`).join('')}</urlset>`
+const oldAlias='/voxy-70-80-90.html', newAlias='/voxy-generations.html'
+const record={sourceSha:'a'.repeat(40),urlCount:461,publishedPathsSha256:inventoryHash(inventoryPaths),legacyRedirects:[{source:oldAlias,target:'/cars/voxy.html',status:308}]}
+const weekday=new Date('2026-12-17T12:00:00Z')
+function inventoryFetch(paths=inventoryPaths, {aliasStatus=308,location='/cars/voxy.html',seen=[]}={}) {
+  return async (url,options)=>{
+    seen.push([url.pathname,options.redirect])
+    if ([oldAlias,newAlias].includes(url.pathname)) return new Response(null,{status:aliasStatus,headers:{location}})
+    return new Response(url.pathname==='/sitemap.xml'?inventoryXml(paths):page(url.pathname),{status:200})
+  }
+}
+test('confirmed inventory validates exact URL set even if same-count replacement occurs',async()=>{
+  const baseline=validateHealthBaseline(record)
+  const result=await checkLiveHealth(inventoryFetch(), 'https://carvista.jp', weekday, [], ()=>{}, baseline)
+  assert.deepEqual(result.errors,[])
+  for(const changed of [inventoryPaths.slice(0,-1),[...inventoryPaths.slice(0,-1),'/cars/replaced.html']]){
+    const report=await checkLiveHealth(inventoryFetch(changed),'https://carvista.jp',weekday,[],()=>{},baseline)
+    assert(report.errors.some(error=>error.includes('confirmed path inventory mismatch')))
+  }
+})
+test('exact legacy aliases are watched manually, absent future aliases are not requested, recovery keeps alias out of sitemap',async()=>{
+  const baseline=validateHealthBaseline(record),seen=[]
+  const report=await checkLiveHealth(inventoryFetch(inventoryPaths,{seen}), 'https://carvista.jp', weekday, [oldAlias], ()=>{}, baseline)
+  assert.deepEqual(report.errors,[])
+  assert.deepEqual(seen.filter(([path])=>[oldAlias,newAlias].includes(path)),[[oldAlias,'manual']])
+  for(const opts of [{aliasStatus:404},{location:'https://other.example/cars/voxy.html'},{location:'/cars/noah.html'}]){
+    const result=await checkLiveHealth(inventoryFetch(inventoryPaths,opts),'https://carvista.jp',weekday,[oldAlias],()=>{},baseline)
+    assert(result.errors.some(error=>error.startsWith(oldAlias+':')))
+    assert(incidentPathsFromBody(healthIncidentBody(result,'run')).includes(oldAlias))
+  }
+  const next=validateHealthBaseline({...record,legacyRedirects:[...record.legacyRedirects,{source:newAlias,target:'/cars/voxy.html',status:308}]})
+  const nextSeen=[]
+  assert.deepEqual((await checkLiveHealth(inventoryFetch(inventoryPaths,{seen:nextSeen}),'https://carvista.jp',weekday,[],()=>{},next)).errors,[])
+  assert(nextSeen.some(([path,mode])=>path===newAlias&&mode==='manual'))
+})
+test('invalid baseline, duplicate alias, unsafe external paths and chained aliases fail closed',async()=>{
+  for(const patch of [{urlCount:0},{publishedPathsSha256:'bad'},{sourceSha:'bad'},{legacyRedirects:[{...record.legacyRedirects[0],target:'https://other.example/'}]},{legacyRedirects:[{...record.legacyRedirects[0],status:302}]},{legacyRedirects:[...record.legacyRedirects,...record.legacyRedirects]},{legacyRedirects:[...record.legacyRedirects,{source:newAlias,target:oldAlias,status:308}]}]) assert.throws(()=>validateHealthBaseline({...record,...patch}))
+  const real=await loadHealthBaseline()
+  assert(real.urlCount>=461);assert.match(real.publishedPathsSha256,/^[a-f0-9]{64}$/)
 })

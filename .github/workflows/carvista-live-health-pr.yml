@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/check-live-health.mjs'
+      - 'config/trend-affiliate-production.json'
+      - '.github/workflows/site-health.yml'
       - 'scripts/site-integrity.mjs'
       - 'tests/live-health.test.js'
       - '.github/workflows/carvista-live-health-pr.yml'

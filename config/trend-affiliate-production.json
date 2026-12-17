@@ -68,5 +68,12 @@
     "/voxy-90-grade-seats-check.html",
     "/voxy80-serena-c27-family-compare.html",
     "/yaris-2020-g-15-six-mt-vs-cvt-used.html"
+  ],
+  "legacyRedirects": [
+    {
+      "source": "/voxy-70-80-90.html",
+      "target": "/cars/voxy.html",
+      "status": 308
+    }
   ]
 }
