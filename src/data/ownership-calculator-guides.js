@@ -33,6 +33,14 @@ const configs = Object.freeze({
     context: 'SPADA・FF・7人同士を想定した計算です。AIR、PREMIUM LINE、4WD、2025年以降の改良車に初期値を流用しないでください。3列目使用時の荷物、2列目の通路、車庫でのテールゲート開閉は金額と別に判断します。',
     modulePath: '/src/ownership-calculator-entry.js'
   },
+  'freed-2024-gas-vs-ehev-choice': {
+    prefix: 'freed', firstLabel: 'AIR ガソリン車', secondLabel: 'AIR e:HEV車',
+    firstEconomy: 16.5, secondEconomy: 25.6,
+    sourceUrls: ['https://global.honda/jp/news/2024/4240627-freed.html', 'https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf'],
+    intro: 'Hondaの2024年6月発売資料にあるAIR・FF・6人同士のWLTC公表値16.5／25.6km/Lを初期値にしています。現在の購入見積りと燃料単価は空欄です。実燃費が分かる場合はそれぞれの候補の数値へ変更してください。',
+    context: 'AIRの2024年発売FF・6人乗りが対象です。AIR EX、CROSSTAR、4WDや後年の仕様へ初期値を流用しないでください。短距離送迎と高速移動では燃費差が変わるため、普段の使い方に合う2条件を試します。購入前に実車でチャイルドシートを指定席に装着し、3列目への通路と荷室を確認してください。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'sienta-10-gas-vs-hybrid-choice': {
     prefix: 'sienta', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
     firstEconomy: 18.3, secondEconomy: 28.2,

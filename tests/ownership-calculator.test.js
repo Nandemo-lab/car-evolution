@@ -269,3 +269,23 @@ test('five model hubs link directly to their own published purchase-cost decisio
     assert.ok(readFileSync(new URL('../'+slug+'.html', import.meta.url), 'utf8').includes('data-ownership-calculator'))
   }
 })
+
+test('2024 Freed AIR FF six-seat official launch values and ownership scenarios stay trim-specific',()=>{
+  const guide=powertrainGuides.find(g=>g.slug==='freed-2024-gas-vs-ehev-choice')
+  const rendered=ownershipCalculatorFor(guide)
+  assert.match(rendered.html,/value="16\.5"[^>]*required/)
+  assert.match(rendered.html,/value="25\.6"[^>]*required/)
+  assert.match(rendered.html,/AIRの2024年発売FF・6人乗り/)
+  assert.deepEqual(guide.rows.find(r=>r[0]==='発売時本体価格（税込）').slice(1),['2,508,000円','2,857,800円'])
+  assert.ok(guide.sources.some(s=>s.url==='https://www.honda.co.jp/factbook/auto/FREED/202406/4240627-freed.pdf'))
+  assert.throws(()=>ownershipCalculatorFor({...guide,sources:guide.sources.slice(0,1)}),/do not match/)
+  const scenario={...input,gasTotal:2508000,hybridTotal:2857800,gasEconomy:16.5,hybridEconomy:25.6}
+  assert.equal(Math.round(compareOwnership(scenario).annualSaving),36624)
+  assert.equal(Math.round(compareOwnership({...scenario,gasEconomy:12.1,hybridEconomy:25.9}).annualSaving),74859)
+  assert.equal(Math.round(compareOwnership({...scenario,gasEconomy:18.8,hybridEconomy:24.2}).annualSaving),20178)
+  const html=readFileSync(new URL('../freed-2024-gas-vs-ehev-choice.html',import.meta.url),'utf8')
+  assert.ok(html.includes(rendered.html))
+  assert.doesNotMatch(rendered.html,/name="(?:gasTotal|hybridTotal|fuelPrice)"[^>]*value="[0-9]/)
+  const hub=readFileSync(new URL('../cars/freed.html',import.meta.url),'utf8')
+  assert.match(hub,/href="\/freed-2024-gas-vs-ehev-choice\.html"/)
+})
