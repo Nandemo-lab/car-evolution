@@ -9,7 +9,7 @@ try{
   for (const width of [375,390,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}})
     await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue(); externalRequestsBlocked++; return r.abort()})
-    for(const [path,gasEconomy,hybridEconomy] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6],['/serena-c28-gas-vs-epower-choice.html',13,19.3]]){
+    for(const [path,gasEconomy,hybridEconomy] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6],['/serena-c28-gas-vs-epower-choice.html',13,19.3],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3]]){
       await page.goto(origin+path)
       const form=page.locator('form[data-ownership-calculator]')
       const result=page.locator('[data-ownership-result]')
@@ -22,6 +22,9 @@ try{
       const currency=x=>Math.round(x).toLocaleString('ja-JP')+'円'
       assert.ok((await result.innerText()).includes(currency(annualGas)))
       assert.ok((await result.innerText()).includes(currency(annualHybrid)))
+      // Open the user-visible optional costs disclosure before entering values.
+      await form.locator('details > summary').click()
+      await form.locator('[name=gasNonFuelAnnual]').waitFor({state:'visible'})
       for(const [key,value] of Object.entries({gasNonFuelAnnual:100000,hybridNonFuelAnnual:120000,gasResale:1500000,hybridResale:1700000})) await form.locator('[name='+key+']').fill(String(value))
       await form.locator('button[type=submit]').click()
       await page.waitForFunction(()=>document.querySelector('[data-ownership-result]').textContent.includes('実質負担額'))
