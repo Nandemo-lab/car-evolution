@@ -341,7 +341,7 @@ test('1010 URL repair preserves all ten approved additions and rejects a substit
   const output = await mkdtemp(join(tmpdir(), 'carvista-wave6-output-'))
   const wave5 = JSON.parse(await readFile(new URL('../docs/operations/phase-r-wave5-1000-urls.json', import.meta.url), 'utf8'))
   const ten = JSON.parse(await readFile(new URL('../docs/operations/phase-t-1010-fixed-selection.json', import.meta.url), 'utf8'))
-  const baseline = JSON.parse(await readFile(new URL('../docs/operations/production-baseline.json', import.meta.url), 'utf8')).lastOwnerConfirmedProduction
+  const baseline = {"sourceSha":"60ed3d828cc8e270ec90e876da65a7dd820b97ca","workerVersion":"c6f8e03b-87bc-4813-8032-2c9c023379bc","urlCount":1010,"fixedSelectionSha":"81921f0f6cfeed41ecccc94a3b734b71d4e06320","publishedPathsSha256":"99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e"}
   const old = [...wave5.baselinePaths, ...wave5.selected.map(row => row.path)]
   const live = [...old, ...ten.selected.map(row => row.path)]
   assert.equal(new Set(live).size, 1010)
@@ -365,4 +365,36 @@ test('1010 URL repair preserves all ten approved additions and rejects a substit
   assert.equal(result.deferredUrlCount, 2)
   assert.equal(await readFile(join(output, 'sitemap.xml'), 'utf8'), sitemap(live))
   await assert.rejects(readFile(join(output, 'future.html')), /ENOENT/)
+})
+
+
+test('1018 confirmed repair preserves exact eight additions and rejects stale rollback or substituted path', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'carvista-wave7-repair-'))
+  const output = await mkdtemp(join(tmpdir(), 'carvista-wave7-output-'))
+  const wave5 = JSON.parse(await readFile(new URL('../docs/operations/phase-r-wave5-1000-urls.json', import.meta.url), 'utf8'))
+  const ten = JSON.parse(await readFile(new URL('../docs/operations/phase-t-1010-fixed-selection.json', import.meta.url), 'utf8'))
+  const next = JSON.parse(await readFile(new URL('../docs/operations/phase-v-1018-night-fixed-selection.json', import.meta.url), 'utf8'))
+  const baseline = JSON.parse(await readFile(new URL('../docs/operations/production-baseline.json', import.meta.url), 'utf8')).lastOwnerConfirmedProduction
+  const old = [...wave5.baselinePaths, ...wave5.selected.map(row => row.path), ...ten.selected.map(row => row.path)]
+  const live = [...old, ...next.selected.map(row => row.path)]
+  assert.equal(new Set(live).size, 1018)
+  const selection = { releaseType: 'production-repair', targetCount: 0, selected: [], productionBaseline: baseline }
+  const packageAt = (published, chosen = selection) => auditAndPackageStage({ dist: root, output,
+    liveXml: sitemap(published), candidateXml: sitemap([...live, '/future.html', '/replacement.html']),
+    selection: chosen, candidateSha: 'c'.repeat(40) })
+  await assert.rejects(packageAt(old), /exactly 1018/)
+  await assert.rejects(packageAt([...live.slice(0,-1), '/replacement.html']), /confirmed seventh-wave baseline/)
+  await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, workerVersion: 'old-worker' } }), /confirmed seventh-wave baseline/)
+  for(const path of [...live, '/future.html', '/replacement.html']){
+    const file=join(root,path==='/'?'index.html':path.slice(1))
+    await mkdir(dirname(file),{recursive:true})
+    await writeFile(file,page(path))
+  }
+  await writeFile(join(root,'404.html'),page('/404.html'))
+  const result=await packageAt(live)
+  assert.equal(result.stagedUrlCount,1018)
+  assert.equal(result.addedUrlCount,0)
+  assert.equal(result.deferredUrlCount,2)
+  assert.equal(await readFile(join(output,'sitemap.xml'),'utf8'),sitemap(live))
+  await assert.rejects(readFile(join(output,'future.html')), /ENOENT/)
 })

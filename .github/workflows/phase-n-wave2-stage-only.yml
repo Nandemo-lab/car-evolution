@@ -38,7 +38,7 @@ jobs:
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
           test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
-      - name: Verify current 1010 and reconstruct the exact historical 261 baseline
+      - name: Verify current 1018 and reconstruct the exact historical 261 baseline
         run: |
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-wave2-current.xml
           node --input-type=module <<'NODE'
@@ -57,7 +57,10 @@ jobs:
           const fourthWave = [...wave4.baselinePaths, ...wave4.selected.map(row => row.path)]
           const published = [...wave5.baselinePaths, ...wave5.selected.map(row => row.path)]
           const ten = JSON.parse(readFileSync('gate/docs/operations/phase-t-1010-fixed-selection.json'))
-          const current = [...published, ...ten.selected.map(row => row.path)]
+          const sixthWave = [...published, ...ten.selected.map(row => row.path)]
+          const nextBytes=readFileSync('gate/docs/operations/phase-v-1018-night-fixed-selection.json')
+          const next=JSON.parse(nextBytes)
+          const current=[...sixthWave,...next.selected.map(row=>row.path)]
           const digest = paths => createHash('sha256').update([...paths].sort().join('\n') + '\n').digest('hex')
           if (wave2.sourceCandidateSha !== '8aec0800be174c069050e08f37b9ab34279119e4' ||
               wave2.baselineUrlCount !== 261 || approved.length !== 200 || new Set(approved).size !== 200 ||
@@ -76,13 +79,20 @@ jobs:
               ten.version !== 1 || ten.releaseType !== 'staged-expansion-1010' ||
               ten.sourceCandidateSha !== '60ed3d828cc8e270ec90e876da65a7dd820b97ca' ||
               ten.baselineUrlCount !== 1000 || ten.targetCount !== 10 || ten.selected.length !== 10 ||
-              current.length !== 1010 || new Set(current).size !== 1010 || live.length !== 1010 ||
-              baseline.urlCount !== 1010 || baseline.sourceSha !== ten.sourceCandidateSha ||
-              baseline.workerVersion !== 'c6f8e03b-87bc-4813-8032-2c9c023379bc' ||
-              baseline.fixedSelectionSha !== '81921f0f6cfeed41ecccc94a3b734b71d4e06320' ||
+              sixthWave.length !== 1010 || new Set(sixthWave).size !== 1010 ||
+              digest(sixthWave) !== '99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e' ||
+              createHash('sha256').update(nextBytes).digest('hex') !== '3a60c4e543ffc7af9be58f0ca62c7b90cdd3b7bc66b60daac071feeeff611a0e' ||
+              next.sourceCandidateSha !== 'fda53b802c242b32d4abc0fde8de3f7c460ac88c' || next.baselineUrlCount !== 1010 ||
+              next.baselineSha256 !== digest(sixthWave) || next.targetCount !== 8 || next.selected.length !== 8 ||
+              next.deferred.length !== 25 || next.deferred.some(path=>current.includes(path)) ||
+              current.length !== 1018 || new Set(current).size !== 1018 || live.length !== 1018 ||
+              baseline.urlCount !== 1018 || baseline.sourceSha !== next.sourceCandidateSha ||
+              baseline.workerVersion !== '45df0459-d8b4-422c-b8c5-35f046f5598e' ||
+              baseline.fixedSelectionSha !== 'c71255f5b5817ab9a6f8faffbddb744d86b00751' ||
+              baseline.publishedPathsSha256 !== '98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6' ||
               digest(current) !== baseline.publishedPathsSha256 || digest(live) !== baseline.publishedPathsSha256 ||
               approved.some(path => !expected.includes(path)))
-            throw new Error('Current 1010 sitemap or frozen second-wave history changed')
+            throw new Error('Current 1018 sitemap or frozen second-wave history changed')
           const original = expected.filter(path => !approved.includes(path))
           if (original.length !== 261 || new Set(original).size !== 261)
             throw new Error('Cannot reconstruct original 261 URL baseline')

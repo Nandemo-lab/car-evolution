@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { approvalEvidence, approvalMarkdown, compareSitemaps } from '../scripts/release-diff.mjs'
 
 const sitemap = (...urls) => `<urlset>${urls.map(url => `<url><loc>https://carvista.jp${url}</loc></url>`).join('')}</urlset>`
@@ -74,4 +75,15 @@ test('1000 confirmed baseline rejects a return to 856 URLs', () => {
   assert.equal(approvalEvidence(compareSitemaps(sitemap(...live), candidate), baseline, 'b'.repeat(40)).candidate.newUrlCount, 1)
   assert.throws(() => approvalEvidence(compareSitemaps(sitemap(...live.slice(0, 856)), candidate), baseline, 'b'.repeat(40)),
     /live URL count 856 differs from confirmed baseline 1000/)
+})
+
+
+test('1018 confirmed baseline rejects regression and same-count substituted paths',()=>{
+  const live=Array.from({length:1018},(_,i)=>i===0?'/':`/published-${i}.html`)
+  const baseline={site:'https://carvista.jp',lastOwnerConfirmedProduction:{sourceSha:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',workerVersion:'45df0459-d8b4-422c-b8c5-35f046f5598e',urlCount:1018,publishedPathsSha256:createHash('sha256').update([...live].sort().join('\n')+'\n').digest('hex')}}
+  const candidate=sitemap(...live,'/new.html')
+  assert.equal(approvalEvidence(compareSitemaps(sitemap(...live),candidate),baseline,'b'.repeat(40)).candidate.newUrlCount,1)
+  assert.throws(()=>approvalEvidence(compareSitemaps(sitemap(...live.slice(0,1010)),candidate),baseline,'b'.repeat(40)),/live URL count 1010 differs from confirmed baseline 1018/)
+  const altered=[...live.slice(0,-1),'/replacement.html']
+  assert.throws(()=>approvalEvidence(compareSitemaps(sitemap(...altered),sitemap(...altered,'/new.html')),baseline,'b'.repeat(40)),/path digest differs from confirmed baseline/)
 })

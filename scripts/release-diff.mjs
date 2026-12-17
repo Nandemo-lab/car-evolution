@@ -1,4 +1,5 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -31,6 +32,7 @@ export function compareSitemaps(before, candidate) {
   if (removed.length) throw new Error(`candidate removes ${removed.length} production URLs: ${removed.join(', ')}`)
   return {
     previousUrlCount: oldPaths.length,
+    previousPathsSha256: createHash('sha256').update([...oldPaths].sort().join('\n')+'\n').digest('hex'),
     candidateUrlCount: candidatePaths.length,
     newUrlCount: added.length,
     indexingQueue: added.map(path => new URL(path, site).href),
@@ -45,6 +47,10 @@ export function approvalEvidence(report, baseline, candidateSha) {
   }
   if (baseline.lastOwnerConfirmedProduction.urlCount !== report.previousUrlCount) {
     throw new Error(`live URL count ${report.previousUrlCount} differs from confirmed baseline ${baseline.lastOwnerConfirmedProduction.urlCount}; refresh production evidence before approval`)
+  }
+  const confirmedDigest=baseline.lastOwnerConfirmedProduction.publishedPathsSha256
+  if(confirmedDigest!==undefined && (!/^[0-9a-f]{64}$/.test(confirmedDigest) || report.previousPathsSha256!==confirmedDigest)) {
+    throw new Error('live URL path digest differs from confirmed baseline; refresh production evidence before approval')
   }
   return {
     generatedAt: new Date().toISOString(),

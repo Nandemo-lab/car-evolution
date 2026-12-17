@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "releaseType": "staged-expansion-1018",
+  "sourceCandidateSha": "fda53b802c242b32d4abc0fde8de3f7c460ac88c",
+  "baselineUrlCount": 1010,
+  "baselineSha256": "99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e",
+  "candidateCount": 1043,
+  "targetCount": 8,
+  "selected": [
+    {
+      "path": "/rex-2026-g-z-hybrid-4wd-choice.html"
+    },
+    {
+      "path": "/ascent-2026-japan-touring-parking.html"
+    },
+    {
+      "path": "/noah90-sienta10-efour-seven-garage-family.html"
+    },
+    {
+      "path": "/nbox-jf5-spacia-mk94-family-cargo.html"
+    },
+    {
+      "path": "/vezel-rv-cx5-kf-stroller-cargo.html"
+    },
+    {
+      "path": "/nbox-jf5-delicamini-ba-daytrip.html"
+    },
+    {
+      "path": "/spacia-mk94-wagonr-smile-parking.html"
+    },
+    {
+      "path": "/wagonrsmile-none-jg3-door-choice.html"
+    }
+  ],
+  "deferred": [
+    "/cx5-kf-2017-feb-aug-safety.html",
+    "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+    "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+    "/tanto-la650-2019-l-safety-vs-delete.html",
+    "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+    "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+    "/move-la850-2025-x-vs-g-parking-hold.html",
+    "/tanto-la650-2025-x-limited-dual-power-door.html",
+    "/replacement-sale-offer-range.html",
+    "/sale-loan-balance-purchase-cash.html",
+    "/first-year-car-cash-calendar.html",
+    "/car-insurance-deductible-compare.html",
+    "/new-vs-used-ownership-cost.html",
+    "/used-car-repair-history-display-check.html",
+    "/used-car-mileage-meter-replacement-check.html",
+    "/used-car-recall-status-before-purchase.html",
+    "/used-car-contract-cancellation-timing.html",
+    "/used-car-recycling-fee-estimate-check.html",
+    "/move-la850-2025-l-vs-x-slide-door.html",
+    "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+    "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+    "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+    "/tanto-2022-funcross-vs-custom.html",
+    "/rex-raize-2026-hybrid-grade-price.html",
+    "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"
+  ],
+  "approvalState": "OWNER_APPROVAL_REQUIRED",
+  "publicationPerformed": false,
+  "policy": "Exact eight previously reviewed additions; all 1010 baseline routes preserved, 25 remaining source routes withheld. Current authenticated affiliate implementation on isolated source; approval still required. No deployment privileges."
+}
