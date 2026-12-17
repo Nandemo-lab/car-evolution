@@ -49,6 +49,14 @@ const configs = Object.freeze({
     context: '1.0LのG、6MT、4WD、E-Fourおよび後年改良型とは異なります。短距離の市街地通勤と高速道路中心では燃料費差が変わります。中古車では整備記録、保証内容、車両状態と実際の見積りを照合してください。',
     modulePath: '/src/ownership-calculator-entry.js'
   },
+  'aqua-2021-ff-vs-efour-choice': {
+    prefix: 'aqua', firstLabel: 'Z・FF', secondLabel: 'Z・E-Four',
+    firstEconomy: 33.6, secondEconomy: 30.0,
+    sourceUrls: ['https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139540/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-AQUA/202107/10139544/'],
+    intro: '2021年7月発売のZ・FF（MXPK11）とZ・E-Four（MXPK16）の公式個別諸元で確認したWLTC総合燃費33.6／30.0km/Lが初期値です。両車はハイブリッドで、駆動方式を比較します。燃料単価・購入見積りはご自身の実際の条件を入力してください。',
+    context: '市街地WLTC 33.8／30.6km/L、高速道路WLTC 32.0／28.7km/Lを使った感度比較もできますが、実燃費の予測ではありません。降雪時の利用経路と坂、冬用タイヤと交換費、駐車場の高さ制限（Z・E-Fourは公表全高1505mm）を費用から独立して確認してください。4WDは冬用タイヤの代わりになりません。Bや後年のGR SPORTの数値とは混ぜません。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'corolla-cross-2025-z-vs-gr-sport': {
     prefix: 'corollacross', firstLabel: 'Z・FF', secondLabel: 'GR SPORT・4WD',
     firstEconomy: 26.4, secondEconomy: 23.3, economyRow: 'WLTCモード',
