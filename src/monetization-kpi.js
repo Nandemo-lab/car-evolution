@@ -16,12 +16,25 @@ function count(n, field, nullable = true) {
   return n
 }
 function money(n, field) { if (n == null) return null; if (!Number.isFinite(n) || n < 0) throw new Error('Invalid amount: '+field); return n }
+function ratio(numerator, denominator) {
+  return numerator == null || denominator == null || denominator <= 0 ? null : numerator / denominator
+}
+// A reported click count can exceed a tracking impression count. In that
+// case, keep both source counts, but withhold a conventional CTR.
+function reportedCtr(clicks, impressions) {
+  return clicks != null && impressions != null && clicks > impressions ? null : ratio(clicks, impressions)
+}
+function averagePosition(n) {
+  if (n == null) return null
+  if (!Number.isFinite(n) || n < 1) throw new Error('Invalid GSC average position')
+  return n
+}
 function sumKnown(rows, key) {
   if (rows == null || rows.some(row => row[key] == null)) return null
   return rows.reduce((sum,row) => sum+row[key],0)
 }
 export function summarizeMonthlyKpi(data) {
-  validateKeys(data, ['period','site','pageViews','gscClicks','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen'], 'report')
+  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen'], 'report')
   if (!periodPattern.test(data.period) || data.site !== 'carvista.jp') throw new Error('Invalid report period or site')
   const ga4 = data.ga4AffiliateRows
   const a8 = data.a8Programs
@@ -43,10 +56,10 @@ export function summarizeMonthlyKpi(data) {
     ga4Seen.add(key)
   }
   for (const row of a8 ?? []) {
-    validateKeys(row, ['partner','a8Clicks','generated','confirmed','denied','pending','generatedYen','confirmedYen'], 'A8 row')
+    validateKeys(row, ['partner','a8Impressions','a8Clicks','generated','confirmed','denied','pending','generatedYen','confirmedYen'], 'A8 row')
     if (!partnerPattern.test(row.partner) || a8Seen.has(row.partner)) throw new Error('Invalid or duplicate A8 partner')
     a8Seen.add(row.partner)
-    for (const key of ['a8Clicks','generated','confirmed','denied','pending']) count(row[key],key)
+    for (const key of ['a8Impressions','a8Clicks','generated','confirmed','denied','pending']) count(row[key],key)
     money(row.generatedYen,'A8 generated reward')
     money(row.confirmedYen,'A8 confirmed reward')
   }
@@ -55,7 +68,10 @@ export function summarizeMonthlyKpi(data) {
     const a = a8?.find(r => r.partner === partner)
     // An absent program row is unknown, not zero: an export may be partial.
     return { partner, ga4ClickEvents: g == null || !g.length ? null : sumKnown(g,'clicks'),
-      a8Clicks:a?.a8Clicks ?? null, generated:a?.generated ?? null, confirmed:a?.confirmed ?? null,
+      a8Impressions:a?.a8Impressions ?? null, a8Clicks:a?.a8Clicks ?? null,
+      a8ReportedCtr:a8Complete ? reportedCtr(a?.a8Clicks,a?.a8Impressions) : null,
+      a8PeriodConfirmedYenPerClick:a8Complete ? ratio(a?.confirmedYen,a?.a8Clicks) : null,
+      generated:a?.generated ?? null, confirmed:a?.confirmed ?? null,
       denied:a?.denied ?? null, pending:a?.pending ?? null, generatedYen:a?.generatedYen ?? null, confirmedYen:a?.confirmedYen ?? null,
       periodGeneratedPerClick:a?.a8Clicks>0 && a?.generated!=null ? a.generated/a.a8Clicks : null }
   })
@@ -64,25 +80,45 @@ export function summarizeMonthlyKpi(data) {
   const a8ConfirmedYen = a8Complete ? sumKnown(a8,'confirmedYen') : null
   const a8GeneratedYen = a8Complete ? sumKnown(a8,'generatedYen') : null
   const a8Clicks = a8Complete ? sumKnown(a8,'a8Clicks') : null
+  const a8Impressions = a8Complete ? sumKnown(a8,'a8Impressions') : null
+  const a8CtrInconsistent = a8Complete && (a8 ?? []).some(row=>
+    row.a8Impressions != null && row.a8Clicks != null && row.a8Clicks > row.a8Impressions)
+  const ga4ClickEvents = ga4Complete ? sumKnown(ga4,'clicks') : null
   const a8Generated = a8Complete ? sumKnown(a8,'generated') : null
   const adsenseConfirmedYen = money(data.adsenseConfirmedYen,'AdSense confirmed')
   const operatingCostYen = money(data.operatingCostYen,'cost')
   const pageViews = count(data.pageViews,'page views')
+  const ga4Users = count(data.ga4Users,'GA4 users')
   const gscClicks = count(data.gscClicks,'GSC clicks')
-  return { period:data.period, site:data.site, pageViews, gscClicks,
+  const gscImpressions = count(data.gscImpressions,'GSC impressions')
+  const gscAveragePosition = averagePosition(data.gscAveragePosition)
+  const qualityWarnings = []
+  if (a8CtrInconsistent) qualityWarnings.push('a8-reported-clicks-exceed-impressions')
+  if (gscClicks != null && gscImpressions != null && gscClicks > gscImpressions) qualityWarnings.push('gsc-clicks-exceed-impressions')
+  return { period:data.period, site:data.site, pageViews, ga4Users, gscClicks, gscImpressions, gscAveragePosition,
+    gscCtr:reportedCtr(gscClicks,gscImpressions),
     ga4ExportComplete:ga4Complete, a8ExportComplete:a8Complete,
-    ga4ClickEvents:ga4Complete ? sumKnown(ga4,'clicks') : null, a8Clicks,
+    ga4ClickEvents, ga4AffiliateEventsPerPageView:ratio(ga4ClickEvents,pageViews),
+    a8Clicks, a8Impressions, a8ReportedCtr:a8CtrInconsistent ? null : reportedCtr(a8Clicks,a8Impressions),
+    a8PeriodConfirmedYenPerClick:ratio(a8ConfirmedYen,a8Clicks), qualityWarnings,
     a8Generated, a8Confirmed:a8Complete ? sumKnown(a8,'confirmed') : null, a8Denied:a8Complete ? sumKnown(a8,'denied') : null,
     a8Pending:a8Complete ? sumKnown(a8,'pending') : null, a8GeneratedYen, a8ConfirmedYen,
     a8PeriodGeneratedPerClick:a8Clicks>0 && a8Generated!=null ? a8Generated/a8Clicks : null, adsenseConfirmedYen, operatingCostYen,
     netConfirmedYen:[a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen].every(v=>v!=null) ?
       a8ConfirmedYen+adsenseConfirmedYen-operatingCostYen : null,
     partnerAggregates:partners, ga4ByPage:ga4Complete ? breakdown('pagePath') : null, ga4BySlot:ga4Complete ? breakdown('slot') : null, ga4ByDevice:ga4Complete ? breakdown('device') : null,
-    scope:'aggregate only; no individual click-to-conversion attribution', outboundRequests:0 }
+    scope:'aggregate only; no individual click-to-conversion attribution',
+    rateDefinitions:{
+      gscCtr:'GSC clicks / GSC impressions in the same window',
+      a8ReportedCtr:'A8 clicks / A8 reported impressions; not GA4 pageviews or true ad exposure; null if unavailable or inconsistent',
+      ga4AffiliateEventsPerPageView:'GA4 tracked affiliate events / GA4 pageviews, not ad CTR or unique users',
+      a8PeriodGeneratedPerClick:'A8 period generated count / A8 period clicks, not cohort conversion',
+      a8PeriodConfirmedYenPerClick:'A8 period confirmed yen / A8 period clicks, not click-cohort earnings'
+    }, outboundRequests:0 }
 }
 export function compareMonthlyKpi(current, prior) {
   if (current.site !== prior.site || current.period <= prior.period) throw new Error('Prior period must precede current period')
-  const keys = ['pageViews','gscClicks','ga4ClickEvents','a8Clicks','a8Generated','a8Confirmed','a8GeneratedYen','a8ConfirmedYen','netConfirmedYen']
+  const keys = ['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8Confirmed','a8GeneratedYen','a8ConfirmedYen','netConfirmedYen']
   return Object.fromEntries(keys.map(key => [key, current[key] == null || prior[key] == null ? null : current[key]-prior[key]]))
 }
 
@@ -117,7 +153,10 @@ export function summarizeAffiliateReleaseComparison(data) {
     const ga4Ready=settled('ga4SettledThrough'), a8Ready=settled('a8SettledThrough'), gscReady=settled('gscSettledThrough')
     const report=summarizeMonthlyKpi({...input.report,
       pageViews:ga4Ready?input.report.pageViews:null,
+      ga4Users:ga4Ready?input.report.ga4Users:null,
       gscClicks:gscReady?input.report.gscClicks:null,
+      gscImpressions:gscReady?input.report.gscImpressions:null,
+      gscAveragePosition:gscReady?input.report.gscAveragePosition:null,
       ga4AffiliateRows:ga4Ready?input.report.ga4AffiliateRows:null,
       ga4ExportComplete:ga4Ready&&input.report.ga4ExportComplete===true,
       a8Programs:a8Ready?input.report.a8Programs:null,
@@ -125,7 +164,7 @@ export function summarizeAffiliateReleaseComparison(data) {
     return {window,report,reason:null,settled:{ga4:ga4Ready,a8:a8Ready,gsc:gscReady}}
   }
   const before=parse('before'), after=parse('after')
-  const keys=['pageViews','gscClicks','ga4ClickEvents','a8Clicks','a8Generated','a8GeneratedYen','a8Confirmed','a8ConfirmedYen','operatingCostYen','netConfirmedYen']
+  const keys=['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8GeneratedYen','a8Confirmed','a8ConfirmedYen','operatingCostYen','netConfirmedYen']
   const changes=Object.fromEntries(keys.map(key=>[key,before.report?.[key]==null||after.report?.[key]==null?null:after.report[key]-before.report[key]]))
   return {site:'carvista.jp',releaseDay:'2026-12-17',timezone:'Asia/Tokyo',before,after,changes,
     caveat:'Equal full-day periods; date-of-confirmation differs from date-of-click and no causal or cohort attribution is implied.',outboundRequests:0}
