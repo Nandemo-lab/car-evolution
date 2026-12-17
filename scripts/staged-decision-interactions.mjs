@@ -5,6 +5,7 @@ const origin='http://127.0.0.1:4182'
 const browser=await chromium.launch({headless:true})
 const checked=[]
 const handoffChecked=[]
+const phevChecked=[]
 let externalRequestsBlocked=0
 try{
   for (const width of [375,390,1440]) {
@@ -130,7 +131,34 @@ try{
     const hb=await planner.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
     assert.ok(hb.scroll<=hb.client+1,JSON.stringify(hb))
     handoffChecked.push({width,sharedUsageRetained:true,privateQuoteNotTransferred:true,gradeReplacementScoped:true,noOverflow:true})
+    for(const path of ['/prius-60-hev-vs-phev-choice.html','/rav4-50-hybrid-vs-phv-choice.html','/harrier-80-hev-vs-phev-2022.html']){
+      await page.goto(origin+path)
+      const section=page.locator('[data-phev-section]')
+      const form=section.locator('form')
+      const result=section.locator('output')
+      await section.waitFor({state:'visible'})
+      assert.equal(await form.evaluate(el=>el.checkValidity()),false)
+      for(const [key,value] of Object.entries({distance:10000,gasPrice:180,electricPrice:35,evShare:60,hevEconomy:25,phevGasEconomy:20,wallKwh100km:18,hevPrice:3000000,phevPrice:3500000,chargerCost:100000,holdingYears:5})) await form.locator('[name='+key+']').fill(String(value))
+      await form.locator('button[type=submit]').click()
+      assert.match(await result.innerText(),/72,000円.*73,800円/)
+      assert.match(await result.innerText(),/3,360,000円.*3,969,000円/)
+      assert.match(await result.innerText(),/0%.*4,050,000円/)
+      assert.match(await result.innerText(),/100%.*3,915,000円/)
+      assert.match(await result.innerText(),/10年：.*4,338,000円/)
+      await form.locator('summary').click()
+      await form.locator('[name=hevOther]').fill('0')
+      await form.locator('button[type=submit]').click()
+      assert.match(await result.innerText(),/実質負担は未算定/)
+      for(const [key,value] of Object.entries({hevOther:80000,phevOther:90000,hevResale:1500000,phevResale:1700000})) await form.locator('[name='+key+']').fill(String(value))
+      await form.locator('button[type=submit]').click()
+      assert.match(await result.innerText(),/2,260,000円.*2,719,000円/)
+      await form.locator('[name=evShare]').fill('101')
+      assert.equal(await form.evaluate(el=>el.checkValidity()),false)
+      const pb=await section.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
+      assert.ok(pb.scroll<=pb.client+1,JSON.stringify(pb))
+      phevChecked.push({path,width,energyCosts:true,incompleteNetRefused:true,invalidInputRejected:true,noOverflow:true})
+    }
     await page.close()
   }
-  console.log(JSON.stringify({checked,handoffChecked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
+  console.log(JSON.stringify({checked,handoffChecked,phevChecked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
 } finally {await browser.close()}

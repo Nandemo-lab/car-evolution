@@ -1,6 +1,7 @@
 import { writeFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { powertrainGuides } from '../src/data/powertrain-guides.js'
+import { phevCalculatorFor } from '../src/data/phev-cost-guides.js'
 import { ownershipCalculatorFor } from '../src/data/ownership-calculator-guides.js'
 import { powertrainUseCases } from '../src/data/powertrain-use-cases.js'
 import { retainNissanPublishedEvidence } from '../src/data/nissan-other-regeneration-supplements.js'
@@ -24,7 +25,7 @@ if (args.some(arg => arg !== '--check' && !arg.startsWith('--slug=') && !arg.sta
 for (const guide of powertrainGuides) {
   if (selectedSlug && guide.slug !== selectedSlug) continue
   if (!/^[a-z0-9-]+$/.test(guide.slug) || guide.rows.length < 4 || guide.sources.length < 1) throw new Error(`Invalid article: ${guide.slug}`)
-  const calculator = ownershipCalculatorFor(guide)
+  const calculator = ownershipCalculatorFor(guide) || phevCalculatorFor(guide)
   const table = guide.rows.map(([label, left, right]) => `<tr><th scope="row">${htmlEscape(label)}</th><td>${htmlEscape(left)}</td><td>${htmlEscape(right)}</td></tr>`).join('')
   const parkingBodies = guide.parkingWorksheet ? readMechanicalParkingBodies(guide.rows, [guide.left, guide.right]) : null
   if (guide.parkingWorksheet && !parkingBodies) throw Error(`Missing exact parking dimensions or vehicle weights: ${guide.slug}`)
@@ -40,7 +41,7 @@ ${addenda[guide.slug]?.beforeDecision ? `${addenda[guide.slug].beforeDecision}\n
 ${parkingSection}${addenda[guide.slug]?.beforeAction ? `${addenda[guide.slug].beforeAction}\n` : ''}<section><h2>販売車で同じように試す</h2><p>${htmlEscape(guide.action)}</p></section>
 ${powertrainUseCases[guide.slug] ? `<section><h2>${htmlEscape(powertrainUseCases[guide.slug].topic)}</h2><div class="table-scroll"><table><thead><tr><th scope="col">使用条件</th><th scope="col">確認すること</th></tr></thead><tbody><tr><th scope="row">条件A</th><td>${htmlEscape(powertrainUseCases[guide.slug].a)}</td></tr><tr><th scope="row">条件B</th><td>${htmlEscape(powertrainUseCases[guide.slug].b)}</td></tr></tbody></table></div><p>${htmlEscape(powertrainUseCases[guide.slug].decision)}</p></section>\n` : ''}<section><h2>次に見るページ</h2><div class="guide-actions">${guide.models.map(model => link({ url: model.url, label: `${model.name}の歴代を見る` })).join('')}${guide.related.map(link).join('')}${link({ url: '/used-car-estimate-compare.html', label: '諸費用込みの見積もりを比較' })}</div></section>
 ${addenda[guide.slug]?.beforeSources ? `${addenda[guide.slug].beforeSources}\n` : ''}${calculator ? `${calculator.html}\n` : ''}<section><h2>メーカー公式資料</h2><ul class="sources">${guide.sources.map((source, index) => `${index === guide.sources.length - 1 ? addenda[guide.slug]?.sourcesBeforeLast || '' : ''}<li>${link(source)}</li>`).join('')}${addenda[guide.slug]?.sourcesExtra || ''}</ul><p>発売資料と個別諸元は掲載時点を示す資料です。中古車や後年の改良車は車検証と対象年次のメーカー資料で確認してください。</p></section>
-${addenda[guide.slug]?.afterSources ? `${addenda[guide.slug].afterSources}\n` : ''}<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer>${addenda[guide.slug]?.afterFooter || ''}${calculator ? `<script type="module" src="${calculator.modulePath}"></script>` : ''}</main><script type="module" src="/src/decision-guide.js"></script></body></html>
+${addenda[guide.slug]?.afterSources ? `${addenda[guide.slug].afterSources}\n` : ''}${addenda[guide.slug]?.beforeFooterInline || ''}<footer class="guide-footer">${link({ url: '/about.html', label: '運営情報' })}${link({ url: '/editorial-policy.html', label: '画像・編集方針' })}${link({ url: '/contact.html', label: '訂正依頼' })}</footer>${addenda[guide.slug]?.afterFooter || ''}${calculator ? `<script type="module" src="${calculator.modulePath}"></script>` : ''}</main><script type="module" src="/src/decision-guide.js"></script></body></html>
 `
   const target = outputDir ? resolve(outputDir, `${guide.slug}.html`) : new URL(`../${guide.slug}.html`, import.meta.url)
   const rendered = retainNissanPublishedEvidence(guide.slug, html)

@@ -7,7 +7,7 @@ test('only recorded successful tool events create a bounded same-tab context',()
  assert.equal(context('click_vehicle_valuation',s,now),'no_recorded_tool')
  assert.equal(context('click_unrelated',s,now),null)
  assert.equal(s.m.size,0)
- for(const name of ['use_ownership_calculator','use_multi_vehicle_ownership','use_loan_comparison','use_lease_ownership_comparison']){
+ for(const name of ['use_ownership_calculator','use_multi_vehicle_ownership','use_loan_comparison','use_lease_ownership_comparison','use_phev_cost_comparison']){
   assert.equal(context(name,s,now),null)
   assert.deepEqual([...s.m.values()],[String(now)])
   assert.equal(context('view_managed_affiliate',s,now+1),'recent_tool')
