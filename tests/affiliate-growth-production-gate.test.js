@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, blockExternal, checkPackage } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, blockExternal, checkPackage } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -26,11 +26,11 @@ test('stage evidence must be the precise successful isolated run and prior relea
   assert.throws(()=>checkRuns(stage,prior,{...artifact,expired:true},old))
   assert.throws(()=>checkRuns(stage,prior,artifact,{...old,id:1}))
 })
-test('old 37 and new 41 ad reports must be exact, no real advertiser calls',()=>{
-  const report={authorizedStockPages:29,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:123,realAdClicks:0,realImpressions:0}
-  validateAdReport(report,29,6)
-  validateAdReport({...report,authorizedStockPages:25,authorizedAdditionalValuationPages:6,mobileConditions:111},25,6)
-  for(const patch of [{mobileConditions:122},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:25},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},29,6))
+test('old 41 and new 45 ad reports must be exact, no real advertiser calls',()=>{
+  const report={authorizedStockPages:33,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:135,realAdClicks:0,realImpressions:0}
+  validateAdReport(report,33,6)
+  validateAdReport({...report,authorizedStockPages:29,authorizedAdditionalValuationPages:6,mobileConditions:123},29,6)
+  for(const patch of [{mobileConditions:134},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:29},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},33,6))
 })
 test('abort all non-origin traffic, require exact audited code edits',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-growth-'))
@@ -51,3 +51,13 @@ test('empty or different live baseline cannot pass',()=>{
   assert.throws(()=>checkPackage('<loc>https://evil.example/</loc>','',{}, {}, {},'',{}))
 })
 
+
+test('reviewed decision report must contain each exact page and width with zero external traffic',()=>{
+  const paths=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html','/freed-2024-seats-used-check.html']
+  const checked=paths.flatMap(path=>[375,390,1440].map(width=>({path,width,invalidInputRejected:true,...(path.includes('freed')?{conditions:true}:{ownership:true})})))
+  const report={checked,realAdClicks:0,externalRequestsAllowed:0}
+  validateDecisionReport(report)
+  assert.throws(()=>validateDecisionReport({...report,checked:checked.slice(1)}))
+  assert.throws(()=>validateDecisionReport({...report,externalRequestsAllowed:1}))
+  assert.throws(()=>validateDecisionReport({...report,checked:[...checked.slice(1),checked[1]]}))
+})
