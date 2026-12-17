@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -55,8 +55,11 @@ test('empty or different live baseline cannot pass',()=>{
 test('reviewed decision report must contain each exact page and width with zero external traffic',()=>{
   const paths=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html','/nbox-jf5-na-vs-turbo-choice.html','/freed-2024-gas-vs-ehev-choice.html','/yaris-2020-gas-vs-hybrid-choice.html','/corolla-cross-2025-z-vs-gr-sport.html','/aqua-2021-ff-vs-efour-choice.html','/freed-2024-seats-used-check.html','/rav4-50-vs-60.html']
   const checked=paths.flatMap(path=>[375,390,1440].map(width=>({path,width,invalidInputRejected:true,...(path==='/freed-2024-seats-used-check.html'?{conditions:true}:path==='/rav4-50-vs-60.html'?{parkingEnvelope:true}:{ownership:true,ownershipCrossover:true,hubLink:true,horizons:true,usageEvent:true})})))
-  const report={checked,realAdClicks:0,externalRequestsAllowed:0}
+  const handoffChecked=[375,390,1440].map(width=>({width,sharedUsageRetained:true,privateQuoteNotTransferred:true,gradeReplacementScoped:true,noOverflow:true}))
+  const phevChecked=['/prius-60-hev-vs-phev-choice.html','/rav4-50-hybrid-vs-phv-choice.html','/harrier-80-hev-vs-phev-2022.html'].flatMap(path=>[375,390,1440].map(width=>({path,width,energyCosts:true,incompleteNetRefused:true,invalidInputRejected:true,noOverflow:true})))
+  const report={checked,handoffChecked,phevChecked,realAdClicks:0,externalRequestsAllowed:0}
   validateDecisionReport(report)
+  for(const patch of [{handoffChecked:handoffChecked.slice(1)},{handoffChecked:[{...handoffChecked[0],privateQuoteNotTransferred:false},...handoffChecked.slice(1)]},{phevChecked:phevChecked.slice(1)},{phevChecked:[{...phevChecked[0],energyCosts:false},...phevChecked.slice(1)]}])assert.throws(()=>validateDecisionReport({...report,...patch}))
   assert.throws(()=>validateDecisionReport({...report,checked:checked.slice(1)}))
   assert.throws(()=>validateDecisionReport({...report,externalRequestsAllowed:1}))
   assert.throws(()=>validateDecisionReport({...report,checked:[{...checked[0],hubLink:false},...checked.slice(1)]}))
@@ -71,20 +74,29 @@ test('visibility proof is exact and rejects duplicate, omitted, real or bad-scop
     ['/cars/noah.html','view_legacy_affiliate','car-before-back-home'],
     ['/noah-80-vs-90.html','view_legacy_affiliate','comparison-before-more']
   ].flatMap(([path,eventName,slot])=>[375,390,1440].map(width=>({path,width,eventName,slot,localDwellEvents:1,localClickEvents:0})))
-  const report={checked:rows,externalRequestsAllowed:0,realAdClicks:0,realAdImpressions:0}
+  const report={checked:rows,decisionContextChecked:true,externalRequestsAllowed:0,realAdClicks:0,realAdImpressions:0}
   validateVisibilityReport(report)
-  for(const patch of [{realAdClicks:1},{realAdImpressions:1},{externalRequestsAllowed:1},{checked:rows.slice(1)},{checked:[{...rows[0],slot:'forged'},...rows.slice(1)]},{checked:[{...rows[0],localDwellEvents:2},...rows.slice(1)]}])assert.throws(()=>validateVisibilityReport({...report,...patch}))
+  for(const patch of [{decisionContextChecked:false},{realAdClicks:1},{realAdImpressions:1},{externalRequestsAllowed:1},{checked:rows.slice(1)},{checked:[{...rows[0],slot:'forged'},...rows.slice(1)]},{checked:[{...rows[0],localDwellEvents:2},...rows.slice(1)]}])assert.throws(()=>validateVisibilityReport({...report,...patch}))
 })
-test('live verification derives only test copies from exact reviewed local origins',()=>{
+test('live reviewer copies handle the distinct real funding origin and reject drift',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-visibility-live-'))
   try{
     mkdirSync(join(dir,'scripts'))
-    const original="const origin='http://127.0.0.1:4182'\n// external traffic always aborted"
-    for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions'])writeFileSync(join(dir,'scripts',base+'.mjs'),original)
+    const ordinary="const origin='http://127.0.0.1:4182'\n// external traffic always aborted"
+    const funding="const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'\nif(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')"+"\n// external traffic always aborted"
+    const reviewed=new Map([['staged-decision-interactions',ordinary],['staged-affiliate-visibility-gate',ordinary],['staged-balloon-loan-interactions',funding]])
+    for(const [base,original] of reviewed)writeFileSync(join(dir,'scripts',base+'.mjs'),original)
     prepareLiveReviewers(dir)
-    for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions']){
+    for(const [base,original] of reviewed){
       assert.equal(readFileSync(join(dir,'scripts',base+'.mjs'),'utf8'),original)
-      assert.equal(readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8'),original.replace('http://127.0.0.1:4182','https://carvista.jp'))
+      const expected=base==='staged-balloon-loan-interactions'?"const origin='https://carvista.jp'\nif(origin!=='https://carvista.jp') throw Error('Exact production review origin required')"+"\n// external traffic always aborted":ordinary.replace('http://127.0.0.1:4182','https://carvista.jp')
+      assert.equal(readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8'),expected)
+    }
+    // A changed, missing or duplicated guard must fail BEFORE deployment.
+    const file=join(dir,'scripts','staged-balloon-loan-interactions.mjs')
+    for(const invalid of [funding.replace('Local origin required','other'),funding+'\n'+"if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')",ordinary]){
+      writeFileSync(file,invalid)
+      assert.throws(()=>prepareLiveReviewers(dir),/Unexpected reviewer utility code/)
     }
   }finally{rmSync(dir,{recursive:true,force:true})}
 })
@@ -95,4 +107,18 @@ test('funding proof requires exact eight safe browser cases and all evidence fla
   const report={checked,realAdClicks:0,externalRequestsAllowed:0}
   validateFundingReport(report)
   for(const patch of [{realAdClicks:1},{externalRequestsAllowed:1},{checked:checked.slice(1)},{checked:[{...checked[0],privateInputsExcludedFromEvent:false},...checked.slice(1)]},{checked:[checked[1],...checked.slice(1)]}])assert.throws(()=>validateFundingReport({...report,...patch}))
+})
+
+test('legacy alias checks are exact, prohibit arbitrary origin and reject wrong or external targets',async()=>{
+  const sources=['/voxy-70-80-90.html','/voxy-generations.html']
+  const report={sources,target:'/cars/voxy.html',status:308,configOnly:true,canonicalInSitemap:true,aliasesOutsideSitemap:true}
+  validateLegacyRedirectReport(report)
+  for(const patch of [{sources:[sources[0]]},{status:301},{target:'/cars/noah.html'},{aliasesOutsideSitemap:false}])assert.throws(()=>validateLegacyRedirectReport({...report,...patch}))
+  const origin='http://127.0.0.1:4183',calls=[]
+  const result=await verifyLegacyAliases(origin,async(url,opts)=>{calls.push([url.pathname,opts.redirect]);return new Response(null,{status:308,headers:{location:'/cars/voxy.html'}})})
+  assert.equal(result.verifiedHttp,true)
+  assert.deepEqual(calls,sources.map(src=>[src,'manual']))
+  await assert.rejects(verifyLegacyAliases('https://wrong.example',()=>{throw Error('must not fetch')}),/Unsafe legacy redirect origin/)
+  await assert.rejects(verifyLegacyAliases(origin,async()=>new Response(null,{status:308,headers:{location:'https://wrong.example/cars/voxy.html'}})))
+  await assert.rejects(verifyLegacyAliases(origin,async()=>new Response(null,{status:404})))
 })

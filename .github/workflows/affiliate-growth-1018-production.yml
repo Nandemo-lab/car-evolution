@@ -49,7 +49,7 @@ jobs:
           node --test review/tests/affiliate-growth-production-gate.test.js
       - uses: actions/checkout@v4
         with:
-          ref: 626e9a27f7bbff65563b7259e56ed783cff3001f
+          ref: d01db3e0060a82982bfdd339106739d451473478
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -66,15 +66,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 626e9a27f7bbff65563b7259e56ed783cff3001f
+          test "$(git -C candidate rev-parse HEAD)" = d01db3e0060a82982bfdd339106739d451473478
           test "$(git -C gate rev-parse HEAD)" = c71255f5b5817ab9a6f8faffbddb744d86b00751
           test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           node review/scripts/affiliate-growth-production-gate.mjs dependencies
       - name: Download reviewed isolated evidence
         uses: actions/download-artifact@v4
         with:
-          name: carvista-1018-60-next-value-stage-evidence
-          run-id: 50046485258
+          name: carvista-1018-60-final-value-alias-evidence
+          run-id: 50057689710
           github-token: ${{ github.token }}
           path: reviewed-stage
       - name: Confirm live Worker matches reviewed 100 percent rollback version
@@ -95,6 +95,8 @@ jobs:
       - name: Apply exact isolated reviewer scope and block all external browser traffic
         run: |
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
+          node review/scripts/affiliate-growth-production-gate.mjs live-reviewers candidate
+          for file in candidate/scripts/live-staged-*.mjs; do node --check "$file"; done
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
       - name: Require exact 1018 paths, withheld 25 and isolated reviewed evidence
         run: |
@@ -102,7 +104,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-live-baseline.xml
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1018-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged 626e9a27f7bbff65563b7259e56ed783cff3001f \
+            candidate/release-staged d01db3e0060a82982bfdd339106739d451473478 \
             candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -114,6 +116,7 @@ jobs:
           node review/scripts/affiliate-growth-production-gate.mjs decisions reviewed-stage/staged-decision-interactions.json
           node review/scripts/affiliate-growth-production-gate.mjs visibility reviewed-stage/staged-affiliate-visibility.json
           node review/scripts/affiliate-growth-production-gate.mjs funding reviewed-stage/staged-funding-interactions.json
+          node review/scripts/affiliate-growth-production-gate.mjs alias-config reviewed-stage/staged-legacy-redirects.json
           cp candidate/release-staged/phase-n-release-manifest.json /tmp/carvista-1018-manifest.json
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/phase-n-release-manifest.json
           cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
@@ -145,6 +148,7 @@ jobs:
           NODE
           cp /tmp/carvista-1018-manifest.json candidate/release-baseline/phase-n-release-manifest.json
           node review/scripts/affiliate-growth-production-gate.mjs absent gate/docs/operations/phase-v-1018-night-fixed-selection.json https://carvista.jp
+          node review/scripts/affiliate-growth-production-gate.mjs alias-http https://carvista.jp | tee release-evidence/live-legacy-redirects.json
           cd candidate
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/preflight-1018.json
       - name: Test actual staged runtime and both live and packaged browser boundaries
@@ -204,6 +208,7 @@ jobs:
           if test "$ready" -ne 1; then tail -40 /tmp/carvista-1018-worker-preview.log; exit 1; fi
           timeout 240s env RELEASE_ORIGIN=http://127.0.0.1:4183 RELEASE_DIST=release-staged VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs | tee ../release-evidence/staged-worker.json
           node ../review/scripts/affiliate-growth-production-gate.mjs absent ../gate/docs/operations/phase-v-1018-night-fixed-selection.json http://127.0.0.1:4183
+          node ../review/scripts/affiliate-growth-production-gate.mjs alias-http http://127.0.0.1:4183 | tee ../release-evidence/staged-worker-legacy-redirects.json
       - name: Capture exact active 1018 Worker immediately before deployment
         id: baseline
         env:
@@ -271,11 +276,11 @@ jobs:
           cp /tmp/carvista-1018-manifest.json candidate/release-staged/phase-n-release-manifest.json
           timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged https://carvista.jp | tee release-evidence/live-browser.json
           node review/scripts/affiliate-growth-production-gate.mjs absent gate/docs/operations/phase-v-1018-night-fixed-selection.json https://carvista.jp
+          node review/scripts/affiliate-growth-production-gate.mjs alias-http https://carvista.jp | tee release-evidence/live-legacy-redirects.json
           cd candidate
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/live-ads.json
           timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp release-staged 48 | tee ../release-evidence/live-managed-ads.json
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/live-managed-ads.json 48 6
-          node ../review/scripts/affiliate-growth-production-gate.mjs live-reviewers .
           timeout 240s node scripts/live-staged-decision-interactions.mjs | tee ../release-evidence/live-decision-interactions.json
           node ../review/scripts/affiliate-growth-production-gate.mjs decisions ../release-evidence/live-decision-interactions.json
           timeout 240s node scripts/live-staged-balloon-loan-interactions.mjs | tee ../release-evidence/live-funding-interactions.json

@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'626e9a27f7bbff65563b7259e56ed783cff3001f',
+  source:'d01db3e0060a82982bfdd339106739d451473478',
   previousSource:'aa8d507aeabefc3369767f179f21037f254c2432',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
   previousHead:'3755cb41a0d8ec36f2bbcb330e91bf4994cff209',
-  gate:'cf9769d8bd94966503761f07d3f399858b23de61',
-  stageRun:50046485258, stageArtifact:17111716919,
+  gate:'fba7c8b42f1206cfdcd35a3ceb6f043fd5394963',
+  stageRun:50057689710, stageArtifact:17118777610,
   previousRun:50033161767, previousArtifact:17108352359,
   previousWorker:'9a7c8a98-398f-4bfe-8a55-b3bcc9621ad4',
   stageBranch:'codex/carvista-60-value-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
-  artifactName:'carvista-1018-60-next-value-stage-evidence',
+  artifactName:'carvista-1018-60-final-value-alias-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
   reviewUntil:'2026-12-30T23:09:00Z',
   published:1018, held:25,
@@ -114,6 +114,35 @@ export function validateDecisionReport(report){
     else if(row.path===parking) assert.equal(row.parkingEnvelope,true)
     else {assert.equal(row.ownership,true);assert.equal(row.ownershipCrossover,true);assert.equal(row.hubLink,true);assert.equal(row.horizons,true);assert.equal(row.usageEvent,true)}
   }
+  assert.equal(report.handoffChecked.length,3)
+  exact(report.handoffChecked.map(row=>String(row.width)),widths.map(String))
+  for(const row of report.handoffChecked)for(const k of ['sharedUsageRetained','privateQuoteNotTransferred','gradeReplacementScoped','noOverflow'])assert.equal(row[k],true,k)
+  const phev=['/prius-60-hev-vs-phev-choice.html','/rav4-50-hybrid-vs-phv-choice.html','/harrier-80-hev-vs-phev-2022.html']
+  assert.equal(report.phevChecked.length,9)
+  exact(report.phevChecked.map(row=>row.path+'|'+row.width),phev.flatMap(path=>widths.map(width=>path+'|'+width)))
+  for(const row of report.phevChecked)for(const k of ['energyCosts','incompleteNetRefused','invalidInputRejected','noOverflow'])assert.equal(row[k],true,k)
+}
+const legacySources=Object.freeze(['/voxy-70-80-90.html','/voxy-generations.html'])
+const legacyTarget='/cars/voxy.html'
+export function validateLegacyRedirectReport(report){
+  exact(report.sources,legacySources)
+  assert.equal(report.target,legacyTarget)
+  assert.equal(report.status,308)
+  assert.equal(report.configOnly,true)
+  assert.equal(report.canonicalInSitemap,true)
+  assert.equal(report.aliasesOutsideSitemap,true)
+}
+export async function verifyLegacyAliases(origin,fetcher=fetch){
+  assert(['http://127.0.0.1:4183','https://carvista.jp'].includes(origin),'Unsafe legacy redirect origin')
+  const target=new URL(legacyTarget,origin).href
+  for(const source of legacySources){
+    const response=await fetcher(new URL(source,origin),{redirect:'manual',signal:AbortSignal.timeout(15000)})
+    assert.equal(response.status,308,source)
+    const location=response.headers.get('location')
+    assert(location,source+' missing location')
+    assert.equal(new URL(location,origin).href,target,source+' wrong redirect destination')
+  }
+  return {sources:legacySources,target:legacyTarget,status:308,origin,verifiedHttp:true}
 }
 export function validateFundingReport(report){
   const loan='/car-loan-three-five-ten-year-ownership.html', lease='/car-tax-insurance-maintenance-budget.html'
@@ -134,6 +163,7 @@ export function validateVisibilityReport(report){
     ['/cars/noah.html','view_legacy_affiliate','car-before-back-home'],
     ['/noah-80-vs-90.html','view_legacy_affiliate','comparison-before-more']
   ]
+  assert.equal(report.decisionContextChecked,true)
   assert.equal(report.checked.length,12)
   for(const k of ['externalRequestsAllowed','realAdClicks','realAdImpressions'])assert.equal(report[k],0,k)
   const expected=cases.flatMap(([path,event,slot])=>[375,390,1440].map(width=>[path,width,event,slot].join('|')))
@@ -145,7 +175,12 @@ export function prepareLiveReviewers(candidate){
     const original=readFileSync(join(candidate,'scripts',base+'.mjs'),'utf8')
     // Never edit the source package; reviewed browser copies retain their
     // exact origin-only routes and only substitute the host being audited.
-    const live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+    // The funding reviewer intentionally accepts only localhost when used
+    // in isolation. Its production copy must opt into the one audited
+    // production origin, never an environment-provided arbitrary target.
+    const live=base==='staged-balloon-loan-interactions'
+      ?replaceOnce(replaceOnce(original,"const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'","const origin='https://carvista.jp'"),"if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')","if(origin!=='https://carvista.jp') throw Error('Exact production review origin required')")
+      :replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
     writeFileSync(join(candidate,'scripts','live-'+base+'.mjs'),live)
   }
 }
@@ -182,6 +217,8 @@ async function main(){
   }else if(command==='absent')await assertAbsentPaths(json(args[0]).deferred,args[1])
   else if(command==='decisions')validateDecisionReport(json(args[0]))
   else if(command==='funding')validateFundingReport(json(args[0]))
+  else if(command==='alias-config')validateLegacyRedirectReport(json(args[0]))
+  else if(command==='alias-http')console.log(JSON.stringify(await verifyLegacyAliases(args[0])))
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
