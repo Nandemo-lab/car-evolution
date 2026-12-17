@@ -250,3 +250,22 @@ test('full ownership crossover handles missing inputs, equal economy and crossin
   assert.equal(compareOwnership({ ...scenario, hybridTotal: scenario.gasTotal }).adjusted.distanceCrossover.annualKm, 0)
   assert.doesNotMatch(formatOwnershipResult(input), /実質負担が等しくなる年距離/)
 })
+
+test('five model hubs link directly to their own published purchase-cost decision tools', () => {
+  const pairs = [
+    ['n-box', 'nbox-jf5-na-vs-turbo-choice'],
+    ['voxy', 'voxy-90-gas-vs-hybrid-choice'],
+    ['sienta', 'sienta-10-gas-vs-hybrid-choice'],
+    ['serena', 'serena-c28-gas-vs-epower-choice'],
+    ['stepwgn', 'stepwgn-2022-gas-vs-ehev-choice'],
+  ]
+  for (const [hub, slug] of pairs) {
+    const html = readFileSync(new URL('../cars/'+hub+'.html', import.meta.url), 'utf8')
+    const section = html.match(/<section aria-label="購入費・維持費の比較">([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(section, hub+' cost comparison section')
+    assert.ok(section.includes('href="/'+slug+'.html"'), hub+' correct link')
+    assert.equal((section.match(/<a\b/g) ?? []).length, 1)
+    assert.ok(powertrainGuides.some(guide=>guide.slug===slug && ownershipCalculatorFor(guide)), slug+' has an actual calculator')
+    assert.ok(readFileSync(new URL('../'+slug+'.html', import.meta.url), 'utf8').includes('data-ownership-calculator'))
+  }
+})
