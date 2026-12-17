@@ -6,13 +6,15 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'bb8ad3d632b83510bacb57f08a64813a070b3257',
-  previousSource:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
-  gate:'b655ca2e5d2839b888237f5b948f5db850019d01',
-  stageRun:49961688822, stageArtifact:17075190897,
-  previousRun:49954208610, previousArtifact:17072980228,
-  previousWorker:'45df0459-d8b4-422c-b8c5-35f046f5598e',
-  stageBranch:'codex/affiliate-growth-1018-stage-20261217',
+  source:'88c1287c1b91318eec80d944b88bdbb11b8fae10',
+  previousSource:'bb8ad3d632b83510bacb57f08a64813a070b3257',
+  selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
+  previousHead:'bfe57db9de366a6ef4eb9e1d70f0c5531d22b10a',
+  gate:'a05e61666d1bd9a25e05937ec3d4fc8b36b37250',
+  stageRun:49968479272, stageArtifact:17077887173,
+  previousRun:49966343509, previousArtifact:17078343939,
+  previousWorker:'0c9a14f5-e957-4128-b311-c1632d07dbdf',
+  stageBranch:'codex/affiliate-growth-37-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
   artifactName:'carvista-1018-growth-stage-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
@@ -39,7 +41,8 @@ export function checkRuns(stage,prior,artifact,priorArtifact){
   assert.equal(stage.event,'push')
   assert.equal(prior.id,PIN.previousRun)
   assert.equal(prior.head_branch,'main')
-  assert.equal(prior.path,'.github/workflows/phase-v-1018-deploy.yml')
+  assert.equal(prior.path,'.github/workflows/affiliate-growth-1018-production.yml')
+  assert.equal(prior.head_sha,PIN.previousHead)
   assert.equal(prior.event,'workflow_dispatch')
   for(const run of [stage,prior]){
     assert.equal(run.status,'completed')
@@ -50,7 +53,9 @@ export function checkRuns(stage,prior,artifact,priorArtifact){
   assert.equal(artifact.expired,false)
   assert(artifact.size_in_bytes>0)
   assert.equal(priorArtifact.id,PIN.previousArtifact)
+  assert.equal(priorArtifact.name,'carvista-1018-affiliate-growth-production-evidence')
   assert(priorArtifact.size_in_bytes>0)
+  assert.equal(priorArtifact.expired,false)
 }
 export function checkPackage(baselineXml,stageXml,manifest,selection,diff,reviewedXml,reviewedManifest){
   const live=sitemapPaths(baselineXml)
@@ -60,7 +65,7 @@ export function checkPackage(baselineXml,stageXml,manifest,selection,diff,review
   assert.equal(new Set(live).size,PIN.published)
   assert.equal(hash(live),PIN.pathHash)
   exact(live,staged);exact(staged,reviewed)
-  assert.equal(selection.sourceCandidateSha,PIN.previousSource)
+  assert.equal(selection.sourceCandidateSha,PIN.selectionCandidate)
   assert.equal(selection.deferred.length,PIN.held)
   assert.equal(new Set(selection.deferred).size,PIN.held)
   for(const m of [manifest,reviewedManifest]){
@@ -129,3 +134,4 @@ async function main(){
   else throw new Error('Unknown protected affiliate release command')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error.message);process.exitCode=1})
+
