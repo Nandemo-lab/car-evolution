@@ -114,7 +114,8 @@ export const buyerDecisionGuides = [
     related: '/rav4-50-x-gas-hybrid-fuel-cost.html', relatedLabel: 'RAV4 Xの燃料費を詳しく試算',
   },
   {
-    slug: 'car-tax-insurance-maintenance-budget', title: '車の維持費を比較する前に｜税・保険・整備費の見積り方',
+    slug: 'car-tax-insurance-maintenance-budget',
+    insuranceReview: {"heading":"任意保険は年額と補償条件をセットで比較する","paragraph":"ルーミーのGとG-Tの年間維持費は、保険会社の見積条件が違うだけで逆転して見えることがあります。見積書に車両の型式、運転者の範囲・年齢条件、使用目的、走行距離、補償内容、免責金額、年払い・分割払いの総額を記録し、条件を揃えて比較してください。","sourceLead":"車両保険を付ける案・付けない案を分け、免責や保険で支払われない場合に自己資金がいくら必要かも確認しましょう。実際の保険料や補償は個別の契約によって異なります。","href":"https://soudanguide.sonpo.or.jp/car/q015.html","label":"日本損害保険協会の自動車保険相談ガイド","sourceTail":"と各社の補償内容・見積書を確認し、上の年額には各案の見積もりを一度だけ入力します。"}, title: '車の維持費を比較する前に｜税・保険・整備費の見積り方',
     description: '中古車の税金・任意保険・整備車検を年額の仮定として揃え、燃料費と購入総額を二重計上せず3・5・10年比較する。ルーミーGとG-Tの公式仕様を例示。',
     image: '/images/cars/roomy/top-card-front-right-v2.png', left: ['roomy', 0, 'representative'], right: ['roomy', 0, '2016-10107116'],
     lead: '「維持費」という一つの数字だけでは、税金、任意保険、整備・車検、燃料のどこが違うのか判断できません。2016年ルーミーGとG-TのFF・5人乗りを例に、車の仕様と契約・個体の費用を別欄に置きます。',

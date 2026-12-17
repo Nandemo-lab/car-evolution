@@ -38,6 +38,7 @@ export const carCostRound3Guides = [
   },
   {
     slug: 'used-car-delivery-cash-optional-insurance-loan',
+    insuranceReview: {"heading":"納車日と保険の開始日をそろえて確認する","paragraph":"候補車を決めたら、注文書の納車予定日、旧車の引渡日、新しい保険の補償開始日・時刻と初回払込日を別々に記録します。旧車からの契約変更や新規契約を予定する場合は、手続きに必要な情報と日程変更時の連絡方法を保険会社へ確認してください。","sourceLead":"複数の見積もりを取るときは車型・運転者・使用目的・補償条件を合わせ、初月の支払額と年間総額を分けます。開始日や手続きは契約ごとに異なり、自動で補償されるとは限りません。","href":"https://hikaku.sonpo.or.jp/","label":"日本損害保険協会の自動車保険比較情報","sourceTail":"と実際の契約・見積書を照合しましょう。"},
     title: '中古車の納車時に現金はいくら必要？頭金・任意保険・借入を分ける',
     description: '中古車の支払総額と任意保険の初回支払を分け、ローンの月額と納車時の現金不足を同時に確認。2021年ライズGのハイブリッド／ガソリンFFを例示。',
     image: '/images/cars/raize/a202a-2021-hybrid-z-ff-v1.png', left: ['raize', 0, 'catalog-202111-10140649'], right: ['raize', 0, 'catalog-202111-10140652'],

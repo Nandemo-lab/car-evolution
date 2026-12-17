@@ -58,3 +58,16 @@ test('the existing estimate hub links every buyer guide without producing orphan
   const hub = await readFile(new URL('../used-car-estimate-compare.html', import.meta.url), 'utf8')
   for (const guide of buyerDecisionGuides) assert.ok(hub.includes(`href="/${guide.slug}.html"`), guide.slug)
 })
+
+test('insurance explainers stay in canonical generated guides with independent source and distinct decisions', async()=>{
+  const {carCostRound3Guides}=await import('../src/data/phase19-cost-round3-guides.js')
+  const candidates=[...buyerDecisionGuides,...carCostRound3Guides].filter(g=>g.insuranceReview)
+  assert.deepEqual(candidates.map(g=>g.slug).sort(),['car-tax-insurance-maintenance-budget','used-car-delivery-cash-optional-insurance-loan'])
+  for (const guide of candidates) {
+    const actual=await readFile(new URL(`../${guide.slug}.html`,import.meta.url),'utf8')
+    const {heading,href}=guide.insuranceReview
+    assert.ok(href.includes('sonpo.or.jp/'))
+    assert.ok(actual.includes(`<h2>${heading}</h2>`))
+    assert.ok(actual.includes(`href="${href}"`))
+  }
+})
