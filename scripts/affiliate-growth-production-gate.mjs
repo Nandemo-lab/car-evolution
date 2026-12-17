@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'4d5faafa84070e84d868d677a389d9305cb35c3d',
-  previousSource:'bae0130312982c9eec6b467ca2399df4d9084b7f',
+  source:'78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c',
+  previousSource:'4d5faafa84070e84d868d677a389d9305cb35c3d',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
-  previousHead:'10399026411bfbf977e26e0a3997f75240c486dd',
-  gate:'52658ade3e1667a09c42d70723afda21aecc2403',
-  stageRun:49994602604, stageArtifact:17089550949,
-  previousRun:49988108691, previousArtifact:17086304107,
-  previousWorker:'69bec6bd-9c8e-479f-8efd-e8026750fba2',
-  stageBranch:'codex/affiliate-growth-45-stage-interactions-20261217',
+  previousHead:'3f9373ea932220da811961cb3994241ffd28d0d5',
+  gate:'1c938b781d02a1c49a4bff3ee82ca0eb8db39b03',
+  stageRun:50004126231, stageArtifact:17092587498,
+  previousRun:49998484528, previousArtifact:17092023999,
+  previousWorker:'a6648569-3739-458f-9b38-958834e6c517',
+  stageBranch:'codex/affiliate-growth-50-final-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
-  artifactName:'carvista-1018-growth-stage-evidence',
+  artifactName:'carvista-1018-50-integrated-stage-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
   reviewUntil:'2026-12-30T23:09:00Z',
   published:1018, held:25,
@@ -100,17 +100,18 @@ export function validateAdReport(report,stock,additional){
   assert.equal(report.realImpressions,0)
 }
 export function validateDecisionReport(report){
-  const ownership=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html']
+  const ownership=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html','/nbox-jf5-na-vs-turbo-choice.html','/freed-2024-gas-vs-ehev-choice.html']
   const family='/freed-2024-seats-used-check.html'
   const widths=[375,390,1440]
   assert.equal(report.realAdClicks,0)
   assert.equal(report.externalRequestsAllowed,0)
-  assert.equal(report.checked.length,15)
+  assert.equal(report.checked.length,21)
   const expected=[...ownership,family].flatMap(path=>widths.map(width=>path+'|'+width))
   exact(report.checked.map(row=>row.path+'|'+row.width),expected)
   for(const row of report.checked){
     assert.equal(row.invalidInputRejected,true)
     assert.equal(row.path===family?row.conditions:row.ownership,true)
+    if(row.path!==family){assert.equal(row.ownershipCrossover,true);assert.equal(row.hubLink,true)}
   }
 }
 export function blockExternal(candidate){
