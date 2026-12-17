@@ -17,10 +17,10 @@ const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixtu
   verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('authenticated candidate activates 29 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
+test('authenticated candidate activates 33 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
   const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
   const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
-  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,29)
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,33)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
@@ -140,6 +140,20 @@ test('four additional independently reviewed used-car decisions stay within scop
     const result=managedAffiliateHtml(path,{now})
     assert.match(result.html,/PR・広告/)
     assert.equal((result.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(managedAffiliateHtml(path,{now:result.cutoff}),null)
+    assert.equal(managedAffiliateHtml(path,{now,pageKind:'comparison'}),null)
+  }
+})
+
+
+test('four subsequent purchase decisions show one contextual approved placement, never beyond scope or review expiry',()=>{
+  for(const [path,expected] of Object.entries({"/corollacross-2026-z-adventure-exterior-used.html":"2026年Z“Adventure”と標準Zの候補は正式仕様・駆動と追加用品の装着状況を写真の印象だけで判断せず、注文書、保証範囲、支払総額を販売店で照合しましょう。","/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html":"2016年型i-DCDと2024年型e:HEVを分け、駆動・乗車定員・点検記録・ハイブリッド機構の保証範囲を中古車の見積書で確認しましょう。","/voxy-80-zs-seven-eight-seats-used.html":"2019年FFガソリンZSの7人・8人乗りを区別し、実際の座席配置、スライドドア、3列目使用時の荷室と支払総額を販売店で確認しましょう。","/rav4-50-2019-three-awd-systems-used-choice.html":"2019年RAV4の候補は正式グレードと駆動方式を照合し、四輪のタイヤ状態、下回りの補修歴、保証範囲と支払総額を比べましょう。"})){
+    assert.equal(selectManagedAffiliate(path,{now})?.key,'usedCarSearch',path)
+    const result=managedAffiliateHtml(path,{now})
+    assert.ok(result.html.includes(expected),path)
+    assert.match(result.html,/PR・広告/)
+    assert.equal((result.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(result.cutoff,Date.parse('2026-12-30T23:09:00Z'))
     assert.equal(managedAffiliateHtml(path,{now:result.cutoff}),null)
     assert.equal(managedAffiliateHtml(path,{now,pageKind:'comparison'}),null)
   }

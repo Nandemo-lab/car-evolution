@@ -21,6 +21,10 @@ const expected = Object.freeze({
 })
 // Editorially reviewed, decision-specific guidance; no compensation-based ranking.
 const decisionAdvice = Object.freeze({
+  "/corollacross-2026-z-adventure-exterior-used.html": "2026年Z“Adventure”と標準Zの候補は正式仕様・駆動と追加用品の装着状況を写真の印象だけで判断せず、注文書、保証範囲、支払総額を販売店で照合しましょう。",
+  "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html": "2016年型i-DCDと2024年型e:HEVを分け、駆動・乗車定員・点検記録・ハイブリッド機構の保証範囲を中古車の見積書で確認しましょう。",
+  "/voxy-80-zs-seven-eight-seats-used.html": "2019年FFガソリンZSの7人・8人乗りを区別し、実際の座席配置、スライドドア、3列目使用時の荷室と支払総額を販売店で確認しましょう。",
+  "/rav4-50-2019-three-awd-systems-used-choice.html": "2019年RAV4の候補は正式グレードと駆動方式を照合し、四輪のタイヤ状態、下回りの補修歴、保証範囲と支払総額を比べましょう。",
   "/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html": "2019年のXとSi W×B IIでは同じ8人乗りでも装備が異なります。候補車のICS装着の有無、車庫幅、支払総額と保証を揃えて確認しましょう。",
   "/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html": "ZSと煌IIの8人乗りは、左右の電動スライドドアを実車で動かし、修理歴と保証対象を確認して支払総額を比較しましょう。",
   "/aqua-nhp10-2011-l-vs-s-ff-used-value.html": "初期型LとSの装備差を確認し、カタログ燃費だけで決めず、候補車の整備履歴、修復歴、保証と支払総額を比べましょう。",
