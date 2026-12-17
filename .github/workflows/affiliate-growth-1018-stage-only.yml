@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 18cb2c777dc2f4f3bb243a949dc43aed9f49ff60
+          ref: 5008598adba461efeaa478cd6579669c906ddf2f
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '18cb2c777dc2f4f3bb243a949dc43aed9f49ff60'
+          test "$(git rev-parse HEAD)" = '5008598adba461efeaa478cd6579669c906ddf2f'
           npm ci
           npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 18cb2c777dc2f4f3bb243a949dc43aed9f49ff60 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 5008598adba461efeaa478cd6579669c906ddf2f candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -42,7 +42,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='18cb2c777dc2f4f3bb243a949dc43aed9f49ff60'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='5008598adba461efeaa478cd6579669c906ddf2f'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -148,7 +148,7 @@ jobs:
               const page=await scoped(width,origin)
               assert.equal((await page.goto(origin+'/cars/sienta.html',{waitUntil:'domcontentloaded'})).status(),200)
               await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
-              for(const href of targets)assert(await page.locator('a[href="'+href+'"]').first().isVisible(),href)
+              for(const href of targets)assert(await page.locator('[data-quick-guide-link][href="'+href+'"]').isVisible(),href)
               assert.match(await page.locator('body').innerText(),/5人・7人と動力方式を選ぶ順番/)
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
               assert.equal((await page.goto(origin+withheld,{waitUntil:'domcontentloaded'})).status(),404)
