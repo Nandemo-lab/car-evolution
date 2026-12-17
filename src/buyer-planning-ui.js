@@ -59,7 +59,7 @@ export function planningEligibility(selected, filterWarning = null) {
 
 // Mount next to the existing comparison flow; no independent copy of the
 // catalog registry, no default vehicle prices or operating costs.
-export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () => null) {
+export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () => null, track = () => {}) {
   const section = document.createElement('details')
   section.className = 'comparison-notebook'
   section.id = 'buyer-planning'
@@ -86,6 +86,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
   }
   const form = section.querySelector('[data-planning-form]')
+  let reported=false
   const inputs = section.querySelector('[data-cost-inputs]')
   const result = section.querySelector('[data-planning-result]')
   const saved = read()
@@ -234,6 +235,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       }
       result.append(decision)
       const note = document.createElement('p'); note.textContent = `頭金＋保有期間中の返済額＋売却時の残債精算＋保有年数分の燃料・税金・保険・整備費${includeParkingCost ? '・入力した駐車場代' : ''}－その年数の売却想定額。${includeParkingCost ? '駐車場代は全候補の入力額を含みます。' : '駐車場代は含めていません。'}不足額は総費用に含まれており、重ねて加算しません。借入元金と購入総額も重複して加算していません。将来の価格や実費を保証しません。`; result.append(note)
+      if(!reported){reported=true;try{track('use_multi_vehicle_ownership',{calculation_scope:'multi-car-total'})}catch{/* analytics must never block comparison */}}
     } catch (error) { result.textContent = error instanceof Error ? error.message : '入力値を確認してください' }
   })
   section.querySelector('[data-clear-assumptions]').addEventListener('click', () => {
