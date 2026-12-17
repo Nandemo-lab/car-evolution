@@ -386,6 +386,7 @@ test('1018 confirmed repair preserves exact eight additions and rejects stale ro
   await assert.rejects(packageAt([...live.slice(0,-1), '/replacement.html']), /confirmed seventh-wave baseline/)
   await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, workerVersion: 'old-worker' } }), /confirmed seventh-wave baseline/)
   await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, sourceSha: 'bb8ad3d632b83510bacb57f08a64813a070b3257', workerVersion: '0c9a14f5-e957-4128-b311-c1632d07dbdf' } }), /confirmed seventh-wave baseline/)
+  await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, sourceSha: '88c1287c1b91318eec80d944b88bdbb11b8fae10', workerVersion: '69c07c5f-cd93-4634-830f-5f87fddb02e3' } }), /confirmed seventh-wave baseline/)
   await assert.rejects(packageAt(live, { ...selection, productionBaseline: { ...baseline, sourceSha: 'f'.repeat(40) } }), /confirmed seventh-wave baseline/)
   for(const path of [...live, '/future.html', '/replacement.html']){
     const file=join(root,path==='/'?'index.html':path.slice(1))
