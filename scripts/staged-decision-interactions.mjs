@@ -9,8 +9,14 @@ try{
   for (const width of [375,390,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}})
     await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue(); externalRequestsBlocked++; return r.abort()})
-    for(const [path,gasEconomy,hybridEconomy] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6],['/serena-c28-gas-vs-epower-choice.html',13,19.3],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3]]){
-      await page.goto(origin+path)
+    for(const [path,gasEconomy,hybridEconomy,hub] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23,'voxy'],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2,'sienta'],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6,'stepwgn'],['/serena-c28-gas-vs-epower-choice.html',13,19.3,'serena'],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3,'n-box']]){
+      await page.goto(origin+'/cars/'+hub+'.html')
+      const decisionLink=page.locator('section[aria-label="購入費・維持費の比較"] a')
+      assert.equal(await decisionLink.count(),1)
+      assert.equal(await decisionLink.getAttribute('href'),path)
+      assert.equal(await decisionLink.isVisible(),true)
+      await decisionLink.click()
+      await page.waitForURL(origin+path)
       const form=page.locator('form[data-ownership-calculator]')
       const result=page.locator('[data-ownership-result]')
       assert.equal(Number(await form.locator('[name=gasEconomy]').inputValue()),gasEconomy)
@@ -30,11 +36,22 @@ try{
       await page.waitForFunction(()=>document.querySelector('[data-ownership-result]').textContent.includes('実質負担額'))
       assert.ok((await result.innerText()).includes(currency(3000000+5*(annualGas+100000)-1500000)))
       assert.ok((await result.innerText()).includes(currency(3350000+5*(annualHybrid+120000)-1700000)))
+      const fixedGap=3350000-3000000+5*(120000-100000)-(1700000-1500000)
+      const savingPerKm=180*(1/gasEconomy-1/hybridEconomy)
+      const text=await result.innerText()
+      if(savingPerKm>0) {
+        const threshold=fixedGap/(5*savingPerKm)
+        assert.ok(threshold<=100000)
+        assert.ok(text.includes('年約'+Math.round(threshold).toLocaleString('ja-JP')+'km'),path)
+      } else {
+        assert.match(text,/入力範囲（0〜10万km\/年）/)
+      }
+      assert.match(text,/走行距離で整備費や売却額も変わり得ます/)
       await form.locator('[name=gasEconomy]').fill('0')
       assert.equal(await form.evaluate(el=>el.checkValidity()),false)
       const bounds=await form.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
       assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
-      checked.push({path,width,ownership:true,invalidInputRejected:true})
+      checked.push({path,width,ownership:true,ownershipCrossover:true,hubLink:true,invalidInputRejected:true})
     }
     await page.goto(origin+'/freed-2024-seats-used-check.html')
     const root=page.locator('#freed-family-decision')
