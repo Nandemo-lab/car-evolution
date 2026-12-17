@@ -1,4 +1,5 @@
 import { compareOwnership } from './ownership-comparison-math.js'
+import { cleanPlanningState, updatePlanningState } from './vehicle-planning-state.js'
 
 const requiredKeys = ['distance', 'fuelPrice', 'gasTotal', 'hybridTotal', 'gasEconomy', 'hybridEconomy', 'holdingYears']
 const optionalKeys = ['gasNonFuelAnnual', 'hybridNonFuelAnnual', 'gasResale', 'hybridResale']
@@ -82,6 +83,41 @@ export function ownershipUsageReporter(track = () => {}) {
     track('use_ownership_calculator', { calculation_scope: scope })
   }
 }
+// The cross-car planner requires at least 1 km/year, and only these two
+// usage assumptions are portable between unrelated grades. No quotes, resale,
+// other financial values or individual fuel-economy estimates are carried over.
+export function handoffOwnershipUsage(fields, storage) {
+  const patch = cleanPlanningState({ distanceKm: fields.get('distance'), yenPerLitre: fields.get('fuelPrice') })
+  if (Object.keys(patch).length !== 2) return { ok: false, reason: '年間走行距離（1～100,000km）と燃料単価（1～1,000円/L）を入力してください。' }
+  if (!updatePlanningState(patch, storage)) return { ok: false, reason: 'このタブでは条件を引き継げません。比較ページで再入力してください。' }
+  return { ok: true }
+}
+function mountSharedUsageHandoff(form, result) {
+  const doc = form.ownerDocument
+  const view = doc?.defaultView
+  if (!view) return
+  const box = doc.createElement('p')
+  const button = doc.createElement('button')
+  button.type = 'button'
+  button.textContent = '走行距離・燃料単価を引き継いで別の車種と比較'
+  const note = doc.createElement('span')
+  note.textContent = ' 最大3台の確認済み仕様を比較できます。この2条件だけを同じタブへ渡し、見積・売却額は車種ごとに入力します。'
+  const status = doc.createElement('span')
+  status.setAttribute('role','status')
+  const direct = doc.createElement('a')
+  direct.href = '/choose-two-vehicles.html#buyer-planning'
+  direct.textContent = ' 条件を引き継がずに比較する'
+  box.append(button,note,status,direct)
+  result.after(box)
+  button.addEventListener('click', () => {
+    let storage
+    try { storage = view.sessionStorage } catch { storage = null }
+    const outcome = handoffOwnershipUsage(new FormData(form), storage)
+    if (!outcome.ok) { status.textContent = ' '+outcome.reason; return }
+    view.location.assign('/choose-two-vehicles.html#buyer-planning')
+  })
+}
+
 export function initOwnershipCalculators(root = document, track = () => {}) {
   for (const form of root.querySelectorAll('form[data-ownership-calculator]')) {
     if (bound.has(form)) continue
@@ -90,6 +126,7 @@ export function initOwnershipCalculators(root = document, track = () => {}) {
     bound.add(form)
     const labels = { first: form.dataset.firstLabel, second: form.dataset.secondLabel }
     const reportUsage = ownershipUsageReporter(track)
+    mountSharedUsageHandoff(form, result)
     form.addEventListener('input', () => { result.textContent = '条件を変更しました。計算ボタンで比較を更新してください。' })
     form.addEventListener('submit', event => {
       event.preventDefault()
