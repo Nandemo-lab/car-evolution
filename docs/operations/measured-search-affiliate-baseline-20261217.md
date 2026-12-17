@@ -22,3 +22,21 @@ Aqua, Corolla Cross and Roomy: seven contextual internal links to previously pub
 ## Measurement
 
 Complete days 12/18–24 vs 12/10–16; exclude partial 12/17; monitor source-specific settlement as-of date. Maintain existing 12/31 08:09 JST review; no duplicate schedule. Revenue target, not achieved: ¥30,000 after verified costs. At ¥3,300 per approved Carnext conversion, 10 monthly approved conversions covers ¥30,000 before costs; Gulliver at ¥2,200 promotional approved rate, 14 conversions covers ¥30,000 before costs. Conversion rate not observed; do not present scenario as a forecast. Actual operating costs and post-release revenues unverified.
+
+### Monthly profit sensitivity (not a forecast)
+
+Use approved conversions after cancellations, not A8 generated conversions. With verified monthly costs C, required confirmed conversions for a single program are ceil((30000 + C)/reward). For a mixed portfolio, 3300 × approved Carnext + 2200 × approved Gulliver (promotional rate through March 31) less C must reach 30000; the later standard Gulliver rate is 2100. For example, at C=0, 5 Carnext + 7 Gulliver approved conversions = ¥31,900 before costs. Unknown monthly costs must not be entered as zero in actual KPI.
+
+| Hypothetical approved conversions / click | Carnext clicks needed for 10 approvals | Gulliver clicks needed for 14 approvals |
+|---:|---:|---:|
+| 1% | 1,000 | 1,400 |
+| 3% | 334 | 467 |
+| 5% | 200 | 280 |
+
+At the illustrative 3% conversion rate and a 5% ad-click rate per eligible rendered page visit, required eligible page visits would be about 6,680 for Carnext or 9,340 for Gulliver alone. These are scenarios, not measured CTR/CVR, and GA4 sitewide PV is not an eligible ad-view count. Prior observed A8 1 click/7 complete days and ¥0 confirmed show that actual revenue has not reached the target. Evaluate exposure and approved conversion rate after the 12/17 release and after the new 11 slots are genuinely live. Do not click or create transactions for tests.
+
+### AdSense and free-plan constraints (authenticated observations)
+
+CarVista site row: 2026-11-19 12:05 JST, needs attention, low-value content, ads.txt status unknown. Ownership methods are offered in the detail pane; the fixed isolated 1018 package passed the approved ads.txt and ownership meta audit, but dashboard recognition remains unverified. No review requested. Improve articles with substantive decision logic and manufacturer evidence, not page count; preserve 25 held routes until quality gates pass. Three accessories guides and seven links in this development cycle address distinct buyer questions. No guarantee of AdSense approval.
+
+Cloudflare dashboard returned sign-in on 12/17. Current account request/CPU/quota figures not verified in this session; no plan, configuration or billing change. Preserve Free and the existing stage/rollback protections. Do not repeat sign-in attempts unless authorized at the appropriate time.
