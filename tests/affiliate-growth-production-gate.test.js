@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { PIN, validateDispatch, checkRuns, validateAdReport, blockExternal, checkPackage } from '../scripts/affiliate-growth-production-gate.mjs'
+
+const sha='a'.repeat(40)
+const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
+test('fixed reviewed main dispatch and deadline',()=>{
+  validateDispatch(dispatch)
+  for(const patch of [{ref:'refs/heads/test'},{sha:'b'.repeat(40)},{expectedSha:'abc'},{worker:'wrong'},{run:'12'},{now:Date.parse(PIN.reviewUntil)}]){
+    assert.throws(()=>validateDispatch({...dispatch,...patch}))
+  }
+})
+const passed={status:'completed',conclusion:'success'}
+const stage={...passed,id:PIN.stageRun,head_sha:PIN.gate,head_branch:PIN.stageBranch,path:PIN.stagePath,event:'push'}
+const prior={...passed,id:PIN.previousRun,head_branch:'main',path:'.github/workflows/phase-v-1018-deploy.yml',event:'workflow_dispatch'}
+const artifact={id:PIN.stageArtifact,name:PIN.artifactName,expired:false,size_in_bytes:27568}
+const old={id:PIN.previousArtifact,size_in_bytes:10000}
+test('stage evidence must be the precise successful isolated run and prior release',()=>{
+  checkRuns(stage,prior,artifact,old)
+  for(const patch of [{id:1},{head_sha:'b'.repeat(40)},{status:'in_progress'},{conclusion:'failure'},{head_branch:'main'}])assert.throws(()=>checkRuns({...stage,...patch},prior,artifact,old))
+  assert.throws(()=>checkRuns(stage,{...prior,conclusion:'failure'},artifact,old))
+  assert.throws(()=>checkRuns(stage,prior,{...artifact,expired:true},old))
+  assert.throws(()=>checkRuns(stage,prior,artifact,{...old,id:1}))
+})
+test('old 22 and new 33 ad reports must be exact, no real advertiser calls',()=>{
+  const report={authorizedStockPages:21,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:99,realAdClicks:0,realImpressions:0}
+  validateAdReport(report,21,6)
+  validateAdReport({...report,authorizedStockPages:13,authorizedAdditionalValuationPages:3,mobileConditions:66},13,3)
+  for(const patch of [{mobileConditions:98},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:13},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},21,6))
+})
+test('abort all non-origin traffic, require exact audited code edits',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'carvista-growth-'))
+  try{
+    mkdirSync(join(dir,'scripts'))
+    const browser=join(dir,'scripts','staged-release-browser-gate.mjs')
+    const affiliate=join(dir,'scripts','affiliate-dom-gate.mjs')
+    writeFileSync(browser,"if (origin.startsWith('http://127.0.0.1:')) await page.route('**/*', handler)")
+    writeFileSync(affiliate,'  // The test inspects the approved markup')
+    blockExternal(dir)
+    assert.equal(readFileSync(browser,'utf8'),"await page.route('**/*', handler)")
+    assert.match(readFileSync(affiliate,'utf8'),/route\.abort\(\)/)
+    assert.throws(()=>blockExternal(dir))
+  }finally{rmSync(dir,{recursive:true,force:true})}
+})
+test('empty or different live baseline cannot pass',()=>{
+  assert.throws(()=>checkPackage('<urlset/>','<urlset/>',{}, {}, {},'<urlset/>',{}))
+  assert.throws(()=>checkPackage('<loc>https://evil.example/</loc>','',{}, {}, {},'',{}))
+})
