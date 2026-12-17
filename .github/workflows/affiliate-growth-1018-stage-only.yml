@@ -1,4 +1,4 @@
-name: CarVista 1018 / 60-slot HEV PHEV and canonical legacy alias isolated review
+name: CarVista batched 1018 / 60-slot purchase value KPI and SEO isolated review
 on:
   push:
     branches: ['codex/carvista-60-value-stage-20261217']
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d01db3e0060a82982bfdd339106739d451473478
+          ref: d9f12b17fbae46169cbb89d28085f126cee22dc7
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 'd01db3e0060a82982bfdd339106739d451473478'
+          test "$(git rev-parse HEAD)" = 'd9f12b17fbae46169cbb89d28085f126cee22dc7'
           npm ci
           npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged d01db3e0060a82982bfdd339106739d451473478 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged d9f12b17fbae46169cbb89d28085f126cee22dc7 candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -42,7 +42,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='d01db3e0060a82982bfdd339106739d451473478'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='d9f12b17fbae46169cbb89d28085f126cee22dc7'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -89,6 +89,31 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(r.decisionContextChecked!==true||r.checked.length!==12||r.checked.filter(x=>x.eventName==="view_managed_affiliate").length!==6||r.checked.filter(x=>x.eventName==="view_legacy_affiliate").length!==6||r.checked.some(x=>x.localDwellEvents!==1||x.localClickEvents!==0)||r.externalRequestsAllowed!==0||r.realAdClicks!==0||r.realAdImpressions!==0)process.exit(1)' ../release-evidence/staged-affiliate-visibility.json
           timeout 240s node scripts/staged-balloon-loan-interactions.mjs | tee ../release-evidence/staged-funding-interactions.json
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.checked.length!==8||r.checked.filter(x=>x.validCalculation&&x.returnVsSale&&x.invalidBalloonRejected).length!==4||r.checked.filter(x=>x.leaseCompare&&x.excessKm&&x.unknownLimit).length!==4||r.checked.some(x=>!x.missingInputRejected||!x.privateInputsExcludedFromEvent||!x.noOverflow)||r.externalRequestsAllowed!==0||r.realAdClicks!==0)process.exit(1)' ../release-evidence/staged-funding-interactions.json
+          timeout 120s node scripts/staged-keep-replace-interactions.mjs | tee ../release-evidence/staged-keep-replace-interactions.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(r.externalRequestsAllowed!==0||r.realAdClicks!==0||r.checked.length!==4||r.checked.some(x=>!x.valid||!x.priorCashForm||!x.staleCleared||!x.emptyBlocked||!x.noOverflow||!x.touchTargets||x.formTransfers!==0))process.exit(1)' ../release-evidence/staged-keep-replace-interactions.json
+          node --input-type=module <<'NODE' | tee ../release-evidence/staged-vezel-purchase-links.json
+          import assert from 'node:assert/strict'
+          import {chromium} from 'playwright'
+          const origin='http://127.0.0.1:4182', path='/cars/vezel.html'
+          const links=['/vezel-rv-2021-ehev-x-ff-vs-4wd.html','/vezel-2026-ehev-x-vs-z-grade.html']
+          const browser=await chromium.launch({headless:true})
+          const checked=[]
+          try {
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}})
+              await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+              const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'})
+              assert.equal(response.status(),200)
+              await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
+              for(const href of links)assert(await page.locator('a[href="'+href+'"]').first().isVisible(),href)
+              const state=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,text:document.body.innerText}))
+              assert(state.width<=state.viewport+2);assert.match(state.text,/22万円差/)
+              checked.push({width,links:links.length,noOverflow:true})
+              await page.close()
+            }
+          }finally{await browser.close()}
+          console.log(JSON.stringify({path,checked,externalRequestsAllowed:0,realAdClicks:0}))
+          NODE
       - name: Offline editorial decision-depth review (informational, not approval)
         run: |
           node candidate/scripts/decision-depth-review.mjs candidate/release-staged > release-evidence/decision-depth-review.json
@@ -97,7 +122,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-1018-60-final-value-alias-evidence
+          name: carvista-1018-60-batched-value-kpi-seo-evidence
           path: release-evidence/
           retention-days: 7
           if-no-files-found: warn
