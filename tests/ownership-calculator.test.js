@@ -289,3 +289,23 @@ test('2024 Freed AIR FF six-seat official launch values and ownership scenarios 
   const hub=readFileSync(new URL('../cars/freed.html',import.meta.url),'utf8')
   assert.match(hub,/href="\/freed-2024-gas-vs-ehev-choice\.html"/)
 })
+
+test('2025 Corolla Cross Z FF and GR SPORT 4WD compare exact published fuel economy and actual user quotes',()=>{
+  const guide=powertrainGuides.find(g=>g.slug==='corolla-cross-2025-z-vs-gr-sport')
+  const rendered=ownershipCalculatorFor(guide)
+  assert.match(rendered.html,/name="gasEconomy"[^>]*value="26\.4"/)
+  assert.match(rendered.html,/name="hybridEconomy"[^>]*value="23\.3"/)
+  assert.match(rendered.html,/両車ともハイブリッド/)
+  assert.match(rendered.html,/重量制限とタイヤ外幅/)
+  assert.doesNotMatch(rendered.html,/name="(?:gasTotal|hybridTotal|fuelPrice)"[^>]*value="[0-9]/)
+  assert.throws(()=>ownershipCalculatorFor({...guide,sources:guide.sources.slice(0,2)}),/do not match/)
+  assert.throws(()=>ownershipCalculatorFor({...guide,rows:guide.rows.map(row=>row[0]==='WLTCモード'?[row[0],'26.3 km/L',row[2]]:row)}),/do not match/)
+  const scenario={...input,gasTotal:3000000,hybridTotal:3350000,gasEconomy:26.4,hybridEconomy:23.3}
+  const compared=compareOwnership(scenario)
+  assert.ok(compared.annualSaving<0)
+  assert.equal(compared.fuelOnlyYears,null)
+  const html=readFileSync(new URL('../corolla-cross-2025-z-vs-gr-sport.html',import.meta.url),'utf8')
+  assert.ok(html.includes(rendered.html))
+  const hub=readFileSync(new URL('../cars/corolla-cross.html',import.meta.url),'utf8')
+  assert.match(hub,/href="\/corolla-cross-2025-z-vs-gr-sport\.html"/)
+})
