@@ -6,17 +6,17 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'aa8d507aeabefc3369767f179f21037f254c2432',
-  previousSource:'78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c',
+  source:'626e9a27f7bbff65563b7259e56ed783cff3001f',
+  previousSource:'aa8d507aeabefc3369767f179f21037f254c2432',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
-  previousHead:'e9745475f5ad471a602bb14d932440dd67d0d9bc',
-  gate:'d7bc63ec5beb4c5d0e0abfe9de9f207c5bd3ce40',
-  stageRun:50013994658, stageArtifact:17097572338,
-  previousRun:50005880392, previousArtifact:17096426936,
-  previousWorker:'589871a0-20a5-4e44-9589-5f1fd1406e9c',
+  previousHead:'3755cb41a0d8ec36f2bbcb330e91bf4994cff209',
+  gate:'cf9769d8bd94966503761f07d3f399858b23de61',
+  stageRun:50046485258, stageArtifact:17111716919,
+  previousRun:50033161767, previousArtifact:17108352359,
+  previousWorker:'9a7c8a98-398f-4bfe-8a55-b3bcc9621ad4',
   stageBranch:'codex/carvista-60-value-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
-  artifactName:'carvista-1018-60-integrated-stage-evidence',
+  artifactName:'carvista-1018-60-next-value-stage-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
   reviewUntil:'2026-12-30T23:09:00Z',
   published:1018, held:25,
@@ -100,12 +100,12 @@ export function validateAdReport(report,stock,additional){
   assert.equal(report.realImpressions,0)
 }
 export function validateDecisionReport(report){
-  const ownership=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html','/nbox-jf5-na-vs-turbo-choice.html','/freed-2024-gas-vs-ehev-choice.html','/yaris-2020-gas-vs-hybrid-choice.html']
+  const ownership=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html','/nbox-jf5-na-vs-turbo-choice.html','/freed-2024-gas-vs-ehev-choice.html','/yaris-2020-gas-vs-hybrid-choice.html','/corolla-cross-2025-z-vs-gr-sport.html','/aqua-2021-ff-vs-efour-choice.html']
   const family='/freed-2024-seats-used-check.html',parking='/rav4-50-vs-60.html'
   const widths=[375,390,1440]
   assert.equal(report.realAdClicks,0)
   assert.equal(report.externalRequestsAllowed,0)
-  assert.equal(report.checked.length,27)
+  assert.equal(report.checked.length,33)
   const expected=[...ownership,family,parking].flatMap(path=>widths.map(width=>path+'|'+width))
   exact(report.checked.map(row=>row.path+'|'+row.width),expected)
   for(const row of report.checked){
@@ -113,6 +113,18 @@ export function validateDecisionReport(report){
     if(row.path===family) assert.equal(row.conditions,true)
     else if(row.path===parking) assert.equal(row.parkingEnvelope,true)
     else {assert.equal(row.ownership,true);assert.equal(row.ownershipCrossover,true);assert.equal(row.hubLink,true);assert.equal(row.horizons,true);assert.equal(row.usageEvent,true)}
+  }
+}
+export function validateFundingReport(report){
+  const loan='/car-loan-three-five-ten-year-ownership.html', lease='/car-tax-insurance-maintenance-budget.html'
+  assert.equal(report.externalRequestsAllowed,0)
+  assert.equal(report.realAdClicks,0)
+  assert.equal(report.checked.length,8)
+  exact(report.checked.map(row=>row.path+'|'+row.width),[loan,lease].flatMap(path=>[375,390,430,1440].map(width=>path+'|'+width)))
+  for(const row of report.checked){
+    for(const key of ['missingInputRejected','privateInputsExcludedFromEvent','noOverflow'])assert.equal(row[key],true,key)
+    const flags=row.path===loan?['validCalculation','returnVsSale','invalidBalloonRejected']:['leaseCompare','excessKm','unknownLimit']
+    for(const key of flags)assert.equal(row[key],true,key)
   }
 }
 export function validateVisibilityReport(report){
@@ -129,7 +141,7 @@ export function validateVisibilityReport(report){
   for(const row of report.checked){assert.equal(row.localDwellEvents,1);assert.equal(row.localClickEvents,0)}
 }
 export function prepareLiveReviewers(candidate){
-  for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate']){
+  for(const base of ['staged-decision-interactions','staged-affiliate-visibility-gate','staged-balloon-loan-interactions']){
     const original=readFileSync(join(candidate,'scripts',base+'.mjs'),'utf8')
     // Never edit the source package; reviewed browser copies retain their
     // exact origin-only routes and only substitute the host being audited.
@@ -169,6 +181,7 @@ async function main(){
     checkPackage(readFileSync(live,'utf8'),readFileSync(staged,'utf8'),json(manifest),json(selection),json(diff),readFileSync(reviewed,'utf8'),json(reviewedManifest))
   }else if(command==='absent')await assertAbsentPaths(json(args[0]).deferred,args[1])
   else if(command==='decisions')validateDecisionReport(json(args[0]))
+  else if(command==='funding')validateFundingReport(json(args[0]))
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
