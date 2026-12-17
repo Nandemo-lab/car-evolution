@@ -66,18 +66,34 @@ export function formatOwnershipResult(input, { first = 'ガソリン車', second
 }
 
 const bound = new WeakSet()
-export function initOwnershipCalculators(root = document) {
+// Report at most one successful calculation of each scope per mounted form.
+// Free-text, purchase figures, running costs, mileage and resale never leave the form.
+export function ownershipUsageReporter(track = () => {}) {
+  const seen = new Set()
+  return input => {
+    const scope = optionalKeys.every(key => input[key] != null) ? 'full-assumptions' : 'fuel-only'
+    if (seen.has(scope)) return
+    seen.add(scope)
+    track('use_ownership_calculator', { calculation_scope: scope })
+  }
+}
+export function initOwnershipCalculators(root = document, track = () => {}) {
   for (const form of root.querySelectorAll('form[data-ownership-calculator]')) {
     if (bound.has(form)) continue
     const result = form.closest('[data-ownership-section]')?.querySelector('[data-ownership-result]')
     if (!result) continue
     bound.add(form)
     const labels = { first: form.dataset.firstLabel, second: form.dataset.secondLabel }
+    const reportUsage = ownershipUsageReporter(track)
     form.addEventListener('input', () => { result.textContent = '条件を変更しました。計算ボタンで比較を更新してください。' })
     form.addEventListener('submit', event => {
       event.preventDefault()
       if (!form.reportValidity()) return
-      try { result.textContent = formatOwnershipResult(ownershipInputFromFields(new FormData(form)), labels) }
+      try {
+        const input = ownershipInputFromFields(new FormData(form))
+        result.textContent = formatOwnershipResult(input, labels)
+        try { reportUsage(input) } catch { /* analytics must never break the result */ }
+      }
       catch (error) { result.textContent = error instanceof RangeError ? error.message : '入力条件を確認し、もう一度計算してください。' }
     })
   }

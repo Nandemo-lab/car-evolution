@@ -1,3 +1,4 @@
+import { summarizeManagedVisibility } from './managed-visibility-kpi.js'
 // Offline monthly aggregation. Inputs must be aggregate exports for CarVista
 // only, not user identifiers, raw URLs with query strings, or click-level data.
 // GA4 click events are NOT A8 clicks/conversions; only compare aggregates.
@@ -34,7 +35,7 @@ function sumKnown(rows, key) {
   return rows.reduce((sum,row) => sum+row[key],0)
 }
 export function summarizeMonthlyKpi(data) {
-  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen'], 'report')
+  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen','managedVisibility'], 'report')
   if (!periodPattern.test(data.period) || data.site !== 'carvista.jp') throw new Error('Invalid report period or site')
   const ga4 = data.ga4AffiliateRows
   const a8 = data.a8Programs
@@ -107,6 +108,7 @@ export function summarizeMonthlyKpi(data) {
     netConfirmedYen:[a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen].every(v=>v!=null) ?
       a8ConfirmedYen+adsenseConfirmedYen-operatingCostYen : null,
     partnerAggregates:partners, ga4ByPage:ga4Complete ? breakdown('pagePath') : null, ga4BySlot:ga4Complete ? breakdown('slot') : null, ga4ByDevice:ga4Complete ? breakdown('device') : null,
+    managedVisibility:summarizeManagedVisibility(data.managedVisibility,data.period),
     scope:'aggregate only; no individual click-to-conversion attribution',
     rateDefinitions:{
       gscCtr:'GSC clicks / GSC impressions in the same window',
@@ -151,7 +153,9 @@ export function summarizeAffiliateReleaseComparison(data) {
     // Discard unsettled source rows, not merely the aggregate, so incomplete
     // partner totals cannot be mistaken for measured results in the breakdown.
     const ga4Ready=settled('ga4SettledThrough'), a8Ready=settled('a8SettledThrough'), gscReady=settled('gscSettledThrough')
+    if (input.report.managedVisibility && (input.report.managedVisibility.start!==window.start || input.report.managedVisibility.end!==window.end)) throw Error('Managed visibility window mismatch')
     const report=summarizeMonthlyKpi({...input.report,
+      managedVisibility:ga4Ready?input.report.managedVisibility:null,
       pageViews:ga4Ready?input.report.pageViews:null,
       ga4Users:ga4Ready?input.report.ga4Users:null,
       gscClicks:gscReady?input.report.gscClicks:null,
