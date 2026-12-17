@@ -236,3 +236,33 @@ test('equal release windows also require verified AdSense and operating-cost set
   }
   assert.throws(()=>summarizeAffiliateReleaseComparison({before,after:{...verified,report:{...report,monthlyCoverage:fullCoverage('2026-12')}}}),/Calendar month coverage/)
 })
+
+test('new release comparisons pin actual live day, exclude it, and cross calendar years',()=>{
+  const release={liveDay:'2026-12-30',runId:'10000000001',sourceSha:'a'.repeat(40),windowDays:7}
+  const defs={ga4:'ga4-events-v1',a8:'a8-occurrence-v1',gsc:'gsc-site-v1',adsense:'adsense-v1',operatingCost:'cost-v1'}
+  const make=(start,end,asOfDate,pv)=>({start,end,asOfDate,timezone:'Asia/Tokyo',
+    ga4SettledThrough:end,a8SettledThrough:end,gscSettledThrough:end,
+    definitionIds:defs,report:{...base,period:end.slice(0,7),pageViews:pv,gscClicks:10,gscImpressions:100,
+      a8ExportComplete:true,a8Programs:[{partner:'a8_test',a8Clicks:1,a8Impressions:1000}]}})
+  const before=make('2026-12-23','2026-12-29','2027-01-08',100)
+  const after=make('2026-12-31','2027-01-06','2027-01-08',120)
+  const result=summarizeAffiliateReleaseComparison({release,before,after})
+  assert.equal(result.releaseDay,'2026-12-30')
+  assert.equal(result.comparisonMode,'release-pinned-matching-definitions')
+  assert.equal(result.changes.pageViews,20)
+  assert.equal(result.changes.a8ReportedCtr,0)
+  assert.equal(result.changes.netConfirmedYen,null)
+  assert.equal(result.comparableSources.ga4,true)
+  assert.equal(result.outboundRequests,0)
+  const mismatched=summarizeAffiliateReleaseComparison({release,before,after:{...after,definitionIds:{...defs,a8:'a8-different-v2'}}})
+  assert.equal(mismatched.changes.pageViews,20)
+  assert.equal(mismatched.changes.a8ReportedCtr,null)
+  assert.equal(mismatched.after.report.a8Clicks,1)
+  assert.equal(summarizeAffiliateReleaseComparison({release,before,after:{...after,definitionIds:null}}).changes.pageViews,null)
+  assert.throws(()=>summarizeAffiliateReleaseComparison({release,before,after:{...after,start:'2026-12-30'}}),/Unexpected window/)
+  assert.throws(()=>summarizeAffiliateReleaseComparison({release,before,after:{...after,report:{...after.report,period:'2026-12'}}}),/scope/)
+  for(const patch of [{liveDay:'2026-02-30'},{runId:'0'},{sourceSha:'short'},{windowDays:8}]) {
+    assert.throws(()=>summarizeAffiliateReleaseComparison({release:{...release,...patch},before,after}),/Invalid/)
+  }
+  assert.equal(summarizeAffiliateReleaseComparison({release,before,after:{...after,asOfDate:after.end}}).changes.pageViews,null)
+})

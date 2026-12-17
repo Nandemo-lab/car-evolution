@@ -70,3 +70,9 @@ node --test tests/monetization-kpi.test.js
 - 既存 `--release-window` ではGA4/GSC/A8の確定日チェックに加え、各7日窓の `adsenseSettledThrough` と `operatingCostSettledThrough` も指定する。月次期間証拠は7日窓の代用不可。未入力・期間末未確定なら該当金額と純利益差分は null。等長日数比較でも因果効果ではない。
 
 定期スケジュール新設、広告通信、未承認案件掲載は行わない。
+
+## 次回以降の公開前後比較（実公開日を固定）
+
+旧 `--release-window` 入力（12/17の履歴用）は引き続き読めます。新しい公開を比較する場合は、事後検査成功のGitHub Actions runと実配信SHAを確認してから、入力のトップレベルに `release: { liveDay, runId, sourceSha, windowDays }` を指定します。日付は実際に公開を確認したJST日付（承認日・起動日ではない）、runIdは文字列、sourceShaは40桁、windowDaysは7/14/28のいずれか。指定日を除く前後同日数を自動計算します。月またぎでは各reportのperiodをその窓の終了年月にし、月次集計とは扱いを分けます。
+
+各窓の `definitionIds` に GA4・GSC・A8・AdSense・運用費の実際に同一である計測定義のID（キー: ga4, gsc, a8, adsense, operatingCost）と既存の各確定日を記録します。前後どちらかが未取得・未確定・定義不一致なら該当する差分をnullにし、原数と理由を維持します。A8の発生日起点とクリック日起点を同一視せず、公開前後の差を因果的改善と断定しません。このオフライン処理自体はrunの真正性を確認しないため、成功した公開の証拠との照合は必須です。

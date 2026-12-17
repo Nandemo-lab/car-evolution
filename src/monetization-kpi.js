@@ -193,18 +193,42 @@ function validDay(day) {
   const time=Date.parse(day+'T00:00:00Z')
   return Number.isFinite(time) && new Date(time).toISOString().slice(0,10)===day
 }
+// Keep the historical December 17 comparison readable, but future reports
+// must pin the actual successful deployment day, not the approval/queue date.
+// A reference is caller-supplied; this offline tool cannot authenticate a run.
+function resolveReleaseWindows(release) {
+  if (release == null) return {day:'2026-12-17',windows:affiliateReleaseWindows,reference:null}
+  validateKeys(release,['liveDay','runId','sourceSha','windowDays'],'release reference')
+  if (!validDay(release.liveDay) || typeof release.runId !== 'string' || !/^[1-9]\d{0,19}$/.test(release.runId) ||
+      typeof release.sourceSha !== 'string' || !/^[a-f0-9]{40}$/.test(release.sourceSha) ||
+      ![7,14,28].includes(release.windowDays)) throw Error('Invalid successful release reference')
+  const shift = days => {
+    const date=new Date(release.liveDay+'T00:00:00Z')
+    date.setUTCDate(date.getUTCDate()+days)
+    return date.toISOString().slice(0,10)
+  }
+  const windows={before:{start:shift(-release.windowDays),end:shift(-1)},after:{start:shift(1),end:shift(release.windowDays)}}
+  if(Object.values(windows).some(w=>!validDay(w.start)||!validDay(w.end))) throw Error('Invalid release window dates')
+  return {day:release.liveDay,windows,reference:{...release}}
+}
 export function summarizeAffiliateReleaseComparison(data) {
-  validateKeys(data,['before','after'],'release comparison')
+  validateKeys(data,['before','after','release'],'release comparison')
+  const {day,windows,reference}=resolveReleaseWindows(data.release)
   const parse=(key)=>{
-    const input=data[key], window=affiliateReleaseWindows[key]
+    const input=data[key], window=windows[key]
     if(input==null) return {window,report:null,reason:'not-collected'}
-    validateKeys(input,['start','end','timezone','asOfDate','ga4SettledThrough','a8SettledThrough','gscSettledThrough','adsenseSettledThrough','operatingCostSettledThrough','report'],'release window')
+    validateKeys(input,['start','end','timezone','asOfDate','ga4SettledThrough','a8SettledThrough','gscSettledThrough','adsenseSettledThrough','operatingCostSettledThrough','definitionIds','report'],'release window')
+    const definitionIds=input.definitionIds
+    if(definitionIds!=null) {
+      validateKeys(definitionIds,monthlySources,'release source definitions')
+      for(const value of Object.values(definitionIds)) if(value!=null && (typeof value!=='string'||!definitionIdPattern.test(value))) throw Error('Invalid release source definition')
+    }
     if(input.start!==window.start || input.end!==window.end || input.timezone!=='Asia/Tokyo' || !validDay(input.asOfDate)) throw new Error('Unexpected window or timezone')
     if(input.asOfDate<=window.end) return {window,report:null,reason:'window-not-complete'}
     for(const field of ['ga4SettledThrough','a8SettledThrough','gscSettledThrough','adsenseSettledThrough','operatingCostSettledThrough']) {
       if(input[field]!=null && (!validDay(input[field]) || input[field]>=input.asOfDate)) throw new Error('Invalid source settlement date')
     }
-    if(input.report?.site!=='carvista.jp'||input.report?.period!=='2026-12') throw new Error('Unexpected report scope')
+    if(input.report?.site!=='carvista.jp'||input.report?.period!==(reference ? window.end.slice(0,7) : '2026-12')) throw new Error('Unexpected report scope')
     const settled=field=>input[field]!=null && input[field]>=window.end
     // Discard unsettled source rows, not merely the aggregate, so incomplete
     // partner totals cannot be mistaken for measured results in the breakdown.
@@ -229,11 +253,18 @@ export function summarizeAffiliateReleaseComparison(data) {
     // This is an equal-length release window, not a calendar-month report.
     delete report.monthlyCoverage
     report.netConfirmedYen=confirmedNet(report.a8ConfirmedYen,report.adsenseConfirmedYen,report.operatingCostYen)
-    return {window,report,reason:null,settled:{ga4:ga4Ready,a8:a8Ready,gsc:gscReady,adsense:adsenseReady,operatingCost:operatingCostReady}}
+    return {window,report,reason:null,definitionIds:definitionIds??null,settled:{ga4:ga4Ready,a8:a8Ready,gsc:gscReady,adsense:adsenseReady,operatingCost:operatingCostReady}}
   }
   const before=parse('before'), after=parse('after')
   const keys=['pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','gscCtr','ga4ClickEvents','ga4AffiliateEventsPerPageView','a8Clicks','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','a8Generated','a8GeneratedYen','a8Confirmed','a8ConfirmedYen','adsenseConfirmedYen','operatingCostYen','netConfirmedYen']
-  const changes=Object.fromEntries(keys.map(key=>[key,before.report?.[key]==null||after.report?.[key]==null?null:after.report[key]-before.report[key]]))
-  return {site:'carvista.jp',releaseDay:'2026-12-17',timezone:'Asia/Tokyo',before,after,changes,
-    caveat:'Equal full-day periods; date-of-confirmation differs from date-of-click and no causal or cohort attribution is implied.',outboundRequests:0}
+  const comparableSources=Object.fromEntries(monthlySources.map(source=>[source,
+    before.settled?.[source]===true && after.settled?.[source]===true &&
+    before.definitionIds?.[source]!=null && before.definitionIds[source]===after.definitionIds?.[source]]))
+  const changes=Object.fromEntries(keys.map(key=>[key,
+    (reference && !monthlyMetricSources[key]?.every(source=>comparableSources[source])) ||
+    before.report?.[key]==null||after.report?.[key]==null?null:after.report[key]-before.report[key]]))
+  return {site:'carvista.jp',releaseDay:day,timezone:'Asia/Tokyo',before,after,changes,
+    releaseReference:reference,comparisonMode:reference?'release-pinned-matching-definitions':'historical-december-17',
+    comparableSources:reference?comparableSources:null,
+    caveat:'Equal full-day periods excluding the specified live day; A8 generated/confirmed/denied counts can use an occurrence-date basis and are not click cohorts. No causal or cohort attribution. Release reference and source definitions must be verified against actual published evidence and provider reports; this offline tool does not authenticate them.',outboundRequests:0}
 }

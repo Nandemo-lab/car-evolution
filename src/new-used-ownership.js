@@ -29,6 +29,17 @@ function oneCandidate(input, prefix, label, years) {
   }
 }
 
+// With all other costs and the opposing candidate fixed, report the largest
+// whole-yen annual running cost that does not exceed the other total. A
+// fractional equality is not reported as an exact yen-valued tie.
+function annualCostBoundary(candidate, alternative, years) {
+  const roomYen = alternative.totalYen - (candidate.totalYen - candidate.runningForTermYen)
+  if (roomYen < 0) return { status: 'costlier-even-at-zero', maxAnnualYen: null, equalAnnualYen: null }
+  const maxAnnualYen = Math.floor(roomYen / years)
+  if(maxAnnualYen > 100000000) return { status: 'within-entire-input-range', maxAnnualYen: 100000000, equalAnnualYen: null }
+  return { status:'bounded', maxAnnualYen, equalAnnualYen:roomYen % years === 0 ? maxAnnualYen : null }
+}
+
 export function compareNewUsedOwnership(input) {
   if (!/^\d+$/.test(String(input?.years ?? '')) || Number(input.years) < 1 || Number(input.years) > 10) {
     throw new RangeError('同じ保有期間を1〜10年の整数で選んでください。')
@@ -42,6 +53,8 @@ export function compareNewUsedOwnership(input) {
   const usedBreakEvenResaleYen = used.totalYen + used.resaleYen - newer.totalYen
   return { years, newer, used, differenceYen: newer.totalYen - used.totalYen,
     newBreakEvenResaleYen, usedBreakEvenResaleYen,
+    newAnnualBoundary: annualCostBoundary(newer, used, years),
+    usedAnnualBoundary: annualCostBoundary(used, newer, years),
     purchaseDifferenceYen: newer.purchaseYen - used.purchaseYen,
     resaleDifferenceYen: newer.resaleYen - used.resaleYen }
 }

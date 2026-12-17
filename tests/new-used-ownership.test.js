@@ -75,3 +75,20 @@ test('gross resale break-even is exact to the yen and no missing sale fee is ass
  const fee=compareNewUsedOwnership({...example,newSaleFeesYen:'50000'})
  assert.equal(fee.newBreakEvenResaleYen,1420000)
 })
+
+test('annual cost boundaries fix other terms and handle integer thresholds without claiming a fractional tie',()=>{
+  const result=compareNewUsedOwnership(example)
+  assert.deepEqual(result.newAnnualBoundary,{status:'bounded',maxAnnualYen:236000,equalAnnualYen:236000})
+  assert.deepEqual(result.usedAnnualBoundary,{status:'bounded',maxAnnualYen:114000,equalAnnualYen:114000})
+  assert.equal(compareNewUsedOwnership({...example,newAnnualYen:'236000'}).differenceYen,0)
+  assert.equal(compareNewUsedOwnership({...example,newAnnualYen:'236001'}).differenceYen,5)
+  const fractional={...example,usedFinanceYen:'80001'}
+  assert.deepEqual(compareNewUsedOwnership(fractional).newAnnualBoundary,{status:'bounded',maxAnnualYen:236000,equalAnnualYen:null})
+  assert.equal(compareNewUsedOwnership({...fractional,newAnnualYen:'236000'}).differenceYen,-1)
+  assert.equal(compareNewUsedOwnership({...fractional,newAnnualYen:'236001'}).differenceYen,4)
+  assert.equal(compareNewUsedOwnership({...example,newPurchaseYen:'90000000'}).newAnnualBoundary.status,'costlier-even-at-zero')
+  assert.equal(compareNewUsedOwnership({...example,usedAnnualYen:'100000000',usedPurchaseYen:'100000000'}).newAnnualBoundary.status,'within-entire-input-range')
+  const html=readFileSync(new URL('../new-vs-used-ownership-cost.html',import.meta.url),'utf8')
+  assert.match(html,/23万6,000円/)
+  assert.match(html,/11万4,000円/)
+})

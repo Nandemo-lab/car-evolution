@@ -30,6 +30,15 @@ if (form && result) {
       const required = (label, value) => value < 0 ? `${label}は売却額0円でも少ない負担です` : value > 100000000 ? `${label}の同額になる売却想定額は入力上限1億円を超えます` : `${label}の同額になる売却想定額は${yen(value)}です`
       threshold.textContent = `片方の売却想定額以外を固定した境界：${required('新車', newBreakEvenResaleYen)}。${required('中古車', usedBreakEvenResaleYen)}。売却時費用を含めない査定額の計算上の目安であり、将来の査定額を予測しません。`
       result.append(threshold)
+      const annual = document.createElement('p')
+      const annualLimit = (label, boundary) => {
+        if(boundary.status==='costlier-even-at-zero') return `${label}は年額維持費を0円にしても比較先より高い試算です`
+        if(boundary.status==='within-entire-input-range') return `${label}は年額維持費の入力範囲（0〜1億円）では比較先以下の試算です`
+        const tie = boundary.equalAnnualYen==null ? '円単位では完全な同額になりません' : 'この額で同額です'
+        return `${label}は年額維持費${yen(boundary.maxAnnualYen)}以下なら比較先以下（${tie}）です`
+      }
+      annual.textContent = `片方の年間費用だけが変わる場合の境界：${annualLimit('新車', comparison.newAnnualBoundary)}。${annualLimit('中古車', comparison.usedAnnualBoundary)}。将来の整備・保険料などを予測するものではなく、安全に必要な整備費を減らす目標ではありません。`
+      result.append(annual)
       const scroll = document.createElement('div'); scroll.className = 'table-scroll'
       const table = document.createElement('table')
       const head = document.createElement('thead')
