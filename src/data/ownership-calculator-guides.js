@@ -41,6 +41,14 @@ const configs = Object.freeze({
     context: 'AIRの2024年発売FF・6人乗りが対象です。AIR EX、CROSSTAR、4WDや後年の仕様へ初期値を流用しないでください。短距離送迎と高速移動では燃費差が変わるため、普段の使い方に合う2条件を試します。購入前に実車でチャイルドシートを指定席に装着し、3列目への通路と荷室を確認してください。',
     modulePath: '/src/ownership-calculator-entry.js'
   },
+  'yaris-2020-gas-vs-hybrid-choice': {
+    prefix: 'yaris', firstLabel: '1.5L G CVT ガソリン車', secondLabel: 'HYBRID G',
+    firstEconomy: 21.4, secondEconomy: 35.8,
+    sourceUrls: ['https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127869/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202002/10127862/'],
+    intro: 'トヨタ2020年2月の個別諸元で確認したG・1.5L・FF・CVT（MXPA10）とHYBRID G・FF（MXPH10）のWLTC 21.4／35.8km/Lを初期値とします。支払総額や燃料単価は利用者が入力します。',
+    context: '1.0LのG、6MT、4WD、E-Fourおよび後年改良型とは異なります。短距離の市街地通勤と高速道路中心では燃料費差が変わります。中古車では整備記録、保証内容、車両状態と実際の見積りを照合してください。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'sienta-10-gas-vs-hybrid-choice': {
     prefix: 'sienta', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
     firstEconomy: 18.3, secondEconomy: 28.2,

@@ -13,7 +13,7 @@ export function ownershipInputFromFields(fields) {
 export function formatOwnershipResult(input, { first = 'ガソリン車', second = 'ハイブリッド車' } = {}) {
   const { gasAnnualFuel, hybridAnnualFuel, annualSaving, purchaseGap, fuelOnlyYears,
     holdingYears, gasFuelSubtotal, hybridFuelSubtotal, fuelIncludedGap,
-    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs } = compareOwnership(input)
+    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs, horizons } = compareOwnership(input)
   const yen = value => `${Math.round(value).toLocaleString('ja-JP')}円`
   const difference = value => Math.round(value) > 0
     ? `${second}が${yen(value)}高い`
@@ -62,6 +62,11 @@ export function formatOwnershipResult(input, { first = 'ガソリン車', second
       ? '年額費用・売却見込額の一部が未入力です。4項目すべてを入力すると実質負担額も比較できます（不明な項目は無理に0円としないでください）。'
       : '上記は購入費と燃料費のみ。税・保険・整備・ローン・売却額を含む実質負担額は追加条件を入力すると比較できます。')
   }
+  lines.push('期間別の支出比較（3・5・7・10年、売却額は含めない）：' +
+    (horizons.includeAnnualCosts ? '支払総額・燃料費・入力した年額費用' : '支払総額・燃料費のみ') +
+    '。年距離・燃料単価・年額費用を一定と仮定します。')
+  for (const row of horizons.rows) lines.push(`${row.years}年：${first}${yen(row.first)}、${second}${yen(row.second)}（${difference(row.gap)}）。`)
+  lines.push('売却見込額は保有年数で異なるため、この期間別比較には流用しません。実質負担を比べる場合は各年数の見込額を入力し直してください。')
   return lines.join('\n')
 }
 

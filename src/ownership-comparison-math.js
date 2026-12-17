@@ -55,6 +55,16 @@ export function compareOwnership(input) {
     adjusted = { gasOwnershipNet, hybridOwnershipNet, ownershipNetGap: hybridOwnershipNet - gasOwnershipNet,
       distanceCrossover, comparisonAcrossRange }
   }
+  // Compare multiple horizons with the same annual assumptions. Resale is
+  // intentionally excluded: a quote at one year cannot be reused at another.
+  // Include non-fuel annual costs only when both candidates have values.
+  const includeAnnualCosts = gasNonFuelAnnual != null && hybridNonFuelAnnual != null
+  const horizonScenarios = [3, 5, 7, 10].map(years => {
+    const first = input.gasTotal + years * (fuel.gasAnnualFuel + (includeAnnualCosts ? gasNonFuelAnnual : 0))
+    const second = input.hybridTotal + years * (fuel.hybridAnnualFuel + (includeAnnualCosts ? hybridNonFuelAnnual : 0))
+    return { years, first, second, gap: second - first }
+  })
   return { ...fuel, holdingYears, gasFuelSubtotal, hybridFuelSubtotal, fuelIncludedGap,
-    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs: supplied > 0 && supplied < optional.length }
+    breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs: supplied > 0 && supplied < optional.length,
+    horizons: { includeAnnualCosts, excludesResale: true, rows: horizonScenarios } }
 }
