@@ -140,3 +140,41 @@ test('SPADA configuration fails closed without exact official WLTC and source, w
   assert.match(html,/2022年発売資料、燃費は2025年4月終了モデル/)
   assert.match(html,/AIR・FF・7人で購入額と動力を比較/)
 })
+
+const serena = powertrainGuides.find(guide => guide.slug === 'serena-c28-gas-vs-epower-choice')
+
+test('initial Serena Highway Star V 2WD 8-seat comparison gives distinct premium thresholds by mileage', () => {
+  const scenario = { distance: 10000, fuelPrice: 170, gasTotal: 3269200,
+    hybridTotal: 3686100, gasEconomy: 13.0, hybridEconomy: 19.3, holdingYears: 5 }
+  const standard = compareOwnership(scenario)
+  assert.equal(standard.purchaseGap, 416900)
+  assert.equal(Math.ceil(standard.breakEvenAnnualDistance), 19534)
+  assert.equal(standard.adjusted, null)
+  for (const [distance,savings,gap] of [[5000,106716,310184],[10000,213432,203468],[15000,320147,96753]]) {
+    const result = compareOwnership({ ...scenario, distance })
+    assert.equal(Math.round(result.annualSaving * 5), savings)
+    assert.equal(Math.round(result.fuelIncludedGap), gap)
+  }
+  assert.ok(compareOwnership({ ...scenario, hybridTotal: 3479200 }).fuelIncludedGap < 0)
+})
+
+test('Serena calculator is sourced from correct grade, preserves previous 4WD and seat boundary sections, and leaves costs blank', () => {
+  const calculator = ownershipCalculatorFor(serena)
+  assert.equal(calculator.modulePath,'/src/ownership-calculator-entry.js')
+  assert.match(calculator.html,/ハイウェイスターV/)
+  assert.match(calculator.html,/2WD・8人/)
+  assert.match(calculator.html,/name="gasEconomy"[^>]*value="13\.0"/)
+  assert.match(calculator.html,/name="hybridEconomy"[^>]*value="19\.3"/)
+  assert.throws(() => ownershipCalculatorFor({ ...serena, sources: serena.sources.filter(source=>!source.url.includes('serena_specsheet.pdf')) }), /do not match/)
+  assert.throws(() => ownershipCalculatorFor({ ...serena, rows: stepwgn.rows }), /do not match/)
+  for (const key of ['fuelPrice','gasTotal','hybridTotal','gasNonFuelAnnual','hybridNonFuelAnnual','gasResale','hybridResale']) {
+    const field = calculator.html.match(new RegExp(`<input name="${key}"[^>]*>`))?.[0]
+    assert.ok(field,key); assert.doesNotMatch(field,/\bvalue=/)
+  }
+  const root = new URL('../',import.meta.url)
+  execFileSync(process.execPath,['scripts/render-powertrain-guides.mjs',`--slug=${serena.slug}`,'--check'],{cwd:root})
+  const html=readFileSync(new URL(`../${serena.slug}.html`,import.meta.url),'utf8')
+  for(const marker of ['約10.7万円','約21.3万円','約32.0万円','110kgの余裕','10kg超過','2024年以降のe-POWERは駆動と定員も確定する','マルチボックスの定員を動力比較に混ぜない','8人乗りのXだけで型式を比べる']) {
+    assert.ok(html.includes(marker),marker)
+  }
+})
