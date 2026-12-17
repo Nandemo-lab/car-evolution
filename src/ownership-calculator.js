@@ -31,7 +31,9 @@ export function formatOwnershipResult(input, { first = 'ガソリン車', second
       ? `${second}の支払総額は${yen(-purchaseGap)}低い見積もりです。`
       : '支払総額は同額です。'
   const recovery = fuelOnlyYears === null
-    ? '燃料費差だけで追加の購入費を回収する年数は算出しません。'
+    ? (purchaseGap > 0 && annualSaving <= 0
+      ? 'この条件では購入差額を燃料費差だけで回収できません。'
+      : '燃料費差だけで追加の購入費を回収する年数は算出しません。')
     : `燃料費差だけで購入差額を割ると約${fuelOnlyYears.toFixed(1)}年です。`
   const lines = [
     `年間燃料費：${first}${yen(gasAnnualFuel)}、${second}${yen(hybridAnnualFuel)}。${annualDifference}${gapDescription}${recovery}`,

@@ -178,3 +178,49 @@ test('Serena calculator is sourced from correct grade, preserves previous 4WD an
     assert.ok(html.includes(marker),marker)
   }
 })
+
+const nbox = powertrainGuides.find(guide => guide.slug === 'nbox-jf5-na-vs-turbo-choice')
+
+test('N-BOX CUSTOM turbo premium is not shown as a hybrid-style fuel recovery', () => {
+  const scenario = { distance: 10000, fuelPrice: 170, gasTotal: 1849100,
+    hybridTotal: 2049300, gasEconomy: 21.5, hybridEconomy: 20.3, holdingYears: 5 }
+  for (const [distance, extra, monthly] of [[5000, 2337, 3531], [10000, 4674, 3726], [15000, 7011, 3921]]) {
+    const result = compareOwnership({ ...scenario, distance })
+    assert.equal(result.purchaseGap, 200200)
+    assert.equal(Math.round(-result.annualSaving), extra)
+    assert.equal(Math.round(result.fuelIncludedGap / 60), monthly)
+    assert.equal(result.fuelOnlyYears, null)
+    assert.equal(result.breakEvenAnnualDistance, null)
+    assert.equal(result.adjusted, null)
+  }
+  const labels = { first: 'CUSTOM 自然吸気車', second: 'CUSTOM ターボ車' }
+  const output = formatOwnershipResult(scenario, labels)
+  assert.match(output, /CUSTOM 自然吸気車の燃料費が年4,674円少ない/)
+  assert.match(output, /購入差額を燃料費差だけで回収できません/)
+  assert.doesNotMatch(output, /追加の購入費を回収する目安/)
+  assert.doesNotMatch(output, /ハイブリッド車/)
+  assert.doesNotMatch(output, /約\d+\.\d+年/)
+  const changed = compareOwnership({ ...scenario, gasNonFuelAnnual: 80000,
+    hybridNonFuelAnnual: 95000, gasResale: 300000, hybridResale: 350000 })
+  assert.equal(Math.round(changed.adjusted.ownershipNetGap), 248570)
+})
+
+test('N-BOX calculator references matching archived CUSTOM grades with no invented used-price or fitment', () => {
+  const calculator = ownershipCalculatorFor(nbox)
+  assert.equal(calculator.modulePath, '/src/ownership-calculator-entry.js')
+  assert.match(calculator.html, /CUSTOM・FF・4人/)
+  assert.match(calculator.html, /name="gasEconomy"[^>]*value="21\.5"/)
+  assert.match(calculator.html, /name="hybridEconomy"[^>]*value="20\.3"/)
+  assert.throws(() => ownershipCalculatorFor({ ...nbox, sources: nbox.sources.filter(source=>!source.url.includes('nbox_spec_list.pdf')) }), /do not match/)
+  assert.throws(() => ownershipCalculatorFor({ ...nbox, rows: sienta.rows }), /do not match/)
+  for (const key of ['fuelPrice','gasTotal','hybridTotal','gasNonFuelAnnual','hybridNonFuelAnnual','gasResale','hybridResale']) {
+    const field = calculator.html.match(new RegExp(`<input name="${key}"[^>]*>`))?.[0]
+    assert.ok(field,key); assert.doesNotMatch(field,/\bvalue=/)
+  }
+  const root = new URL('../',import.meta.url)
+  execFileSync(process.execPath,['scripts/render-powertrain-guides.mjs',`--slug=${nbox.slug}`,'--check'],{cwd:root})
+  const html=readFileSync(new URL(`../${nbox.slug}.html`,import.meta.url),'utf8')
+  for (const marker of ['約3,531円/月','約3,726円/月','約3,921円/月','155/65R14 75S','165/55R15 75V','月換算は支払額やローン返済額ではなく','JOYの自然吸気とターボは同じ外装同士で比較する','2023年はCUSTOM同士でターボ差を調べる']) {
+    assert.ok(html.includes(marker),marker)
+  }
+})

@@ -9,6 +9,14 @@ const configs = Object.freeze({
     context: 'S-Zの2022年7人乗り同士に限る例です。S-G・8人乗りやE-Fourへこの初期値を流用せず、個別諸元を確認してください。',
     modulePath: '/src/voxy-fuel-choice.js'
   },
+  'nbox-jf5-na-vs-turbo-choice': {
+    prefix: 'nbox', firstLabel: 'CUSTOM 自然吸気車', secondLabel: 'CUSTOM ターボ車',
+    firstEconomy: 21.5, secondEconomy: 20.3,
+    sourceUrls: ['https://www.honda.co.jp/auto-archive/nbox/2026/common/pdf/nbox_spec_list.pdf', 'https://global.honda/jp/news/2023/4231005-n-box.html'],
+    intro: 'N-BOX CUSTOM・FF・4人同士で、Hondaの2026年6月終了モデル主要諸元の公表WLTC 21.5／20.3km/Lを初期値にしています。自然吸気車とターボ車の見積総額、普段の給油単価を入力してください。ターボの動力性能と費用を分け、燃料費で購入差を必ず回収できるとは扱いません。',
+    context: '2023年発売時のCUSTOM同士の購入検討用です。4WD、JOY、標準N-BOXや後年改良車に初期値を流用せず該当年次資料を確認してください。CUSTOMの標準タイヤサイズは自然吸気とターボで異なるため、交換見積りや消耗品費は同額と決めつけず確認します。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'serena-c28-gas-vs-epower-choice': {
     prefix: 'serena', firstLabel: 'ハイウェイスターV ガソリン車', secondLabel: 'e-POWER ハイウェイスターV',
     firstEconomy: 13.0, secondEconomy: 19.3,
