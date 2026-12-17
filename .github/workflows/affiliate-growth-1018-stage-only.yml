@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 14334b864ae67f3819298848ca176335fde25cb5
+          ref: 59ea86d74a52da565e9ede88d783f35ad71bfd15
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -72,7 +72,7 @@ jobs:
           timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 | tee ../release-evidence/staged-managed-ads.json
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==180||r.authorizedStockPages!==48||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
           timeout 240s node scripts/staged-decision-interactions.mjs | tee ../release-evidence/staged-decision-interactions.json
-          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.checked.length!==27||r.checked.filter(x=>x.ownership&&x.ownershipCrossover&&x.hubLink&&x.horizons&&x.usageEvent).length!==21||r.checked.filter(x=>x.conditions).length!==3||r.checked.filter(x=>x.parkingEnvelope).length!==3||r.externalRequestsAllowed!==0||r.realAdClicks!==0)process.exit(1)' ../release-evidence/staged-decision-interactions.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.checked.length!==33||r.checked.filter(x=>x.ownership&&x.ownershipCrossover&&x.hubLink&&x.horizons&&x.usageEvent).length!==27||r.checked.filter(x=>x.conditions).length!==3||r.checked.filter(x=>x.parkingEnvelope).length!==3||r.externalRequestsAllowed!==0||r.realAdClicks!==0)process.exit(1)' ../release-evidence/staged-decision-interactions.json
           timeout 120s node scripts/staged-affiliate-visibility-gate.mjs | tee ../release-evidence/staged-affiliate-visibility.json
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(r.checked.length!==12||r.checked.filter(x=>x.eventName==="view_managed_affiliate").length!==6||r.checked.filter(x=>x.eventName==="view_legacy_affiliate").length!==6||r.checked.some(x=>x.localDwellEvents!==1||x.localClickEvents!==0)||r.externalRequestsAllowed!==0||r.realAdClicks!==0||r.realAdImpressions!==0)process.exit(1)' ../release-evidence/staged-affiliate-visibility.json
           timeout 240s node scripts/staged-balloon-loan-interactions.mjs | tee ../release-evidence/staged-funding-interactions.json
