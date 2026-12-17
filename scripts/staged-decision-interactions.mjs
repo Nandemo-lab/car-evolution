@@ -4,6 +4,7 @@ import {chromium} from 'playwright'
 const origin='http://127.0.0.1:4182'
 const browser=await chromium.launch({headless:true})
 const checked=[]
+const handoffChecked=[]
 let externalRequestsBlocked=0
 try{
   for (const width of [375,390,1440]) {
@@ -92,7 +93,44 @@ try{
     assert.equal(await parkForm.evaluate(el=>el.checkValidity()),false)
     const pb=await parking.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));assert.ok(pb.scroll<=pb.client+1,JSON.stringify(pb))
     checked.push({path:'/rav4-50-vs-60.html',width,parkingEnvelope:true,invalidInputRejected:true})
+    // A visitor can keep shared usage conditions when replacing a verified
+    // grade, but the quote and resale amount must not be copied to another car.
+    await page.goto(origin+'/voxy-90-gas-vs-hybrid-choice.html')
+    const sourceForm=page.locator('form[data-ownership-calculator]')
+    const handoff=page.getByRole('button',{name:'走行距離・燃料単価を引き継いで別の車種と比較'})
+    await handoff.click()
+    assert.match(await page.locator('[role=status]').filter({hasText:'年間走行距離'}).innerText(),/入力してください/)
+    await sourceForm.locator('[name=distance]').fill('14500')
+    await sourceForm.locator('[name=fuelPrice]').fill('168.5')
+    await sourceForm.locator('[name=gasTotal]').fill('2400000')
+    await handoff.click()
+    await page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning')
+    const planner=page.locator('#buyer-planning[open]')
+    assert.equal(await planner.locator('[name=distanceKm]').inputValue(),'14500')
+    assert.equal(await planner.locator('[name=yenPerLitre]').inputValue(),'168.5')
+    const filter=page.locator('[name=vehicleQuery]')
+    for(const name of ['ヴォクシー','ノア']){
+      await filter.fill(name)
+      await page.locator('button[data-verified-add]').first().click()
+    }
+    await filter.fill('')
+    assert.equal(await planner.locator('[name=purchaseYen0]').inputValue(),'')
+    assert.equal(await planner.locator('[name=purchaseYen1]').inputValue(),'')
+    await planner.locator('[name=purchaseYen0]').fill('3100000')
+    await planner.locator('[name=purchaseYen1]').fill('2500000')
+    await page.locator('button[data-list-remove]').nth(1).click()
+    await filter.fill('シエンタ')
+    await page.locator('button[data-verified-add]').first().click()
+    await filter.fill('')
+    assert.equal(await planner.locator('[name=distanceKm]').inputValue(),'14500')
+    assert.equal(await planner.locator('[name=yenPerLitre]').inputValue(),'168.5')
+    assert.equal(await planner.locator('[name=purchaseYen0]').inputValue(),'3100000')
+    assert.equal(await planner.locator('[name=purchaseYen1]').inputValue(),'')
+    assert.ok(!page.url().includes('14500')&&!page.url().includes('168.5')&&!page.url().includes('3100000'))
+    const hb=await planner.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
+    assert.ok(hb.scroll<=hb.client+1,JSON.stringify(hb))
+    handoffChecked.push({width,sharedUsageRetained:true,privateQuoteNotTransferred:true,gradeReplacementScoped:true,noOverflow:true})
     await page.close()
   }
-  console.log(JSON.stringify({checked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
+  console.log(JSON.stringify({checked,handoffChecked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
 } finally {await browser.close()}
