@@ -22,3 +22,7 @@ test('interest is charged on outstanding balloon as well as amortizing principal
 test('strict unknown, impossible, or fractional-yen inputs do not turn into zero',()=>{
   for(const patch of [{price:0},{down:3500000},{months:1},{months:60.5},{balloon:3000000},{balloon:0},{salePrice:2000.5},{returnSettlement:NaN},{balloonRate:-0.1},{ordinaryRate:'0'},{ordinaryRate:Infinity}]) assert.throws(()=>compareBalloonLoan({...base,...patch}),RangeError)
 })
+
+test('rounded zero yen monthly balloon payment cannot represent a yen-based schedule',()=>{
+  assert.throws(()=>compareBalloonLoan({...base,price:17901,down:0,months:180,balloon:17900}),RangeError)
+})

@@ -24,6 +24,7 @@ export function compareBalloonLoan({
   // Round the illustrative aggregate at the end, not each payment. No
   // representation that a lender will apply this exact rounding rule.
   const regularPayment=Math.round(level)
+  if (regularPayment<1) throw new RangeError('円単位で毎月返済を表示できません。借入額・残価・返済回数を見直してください')
   const beforeFinal=Math.round(level*(months-1))
   const total=beforeFinal+balloon
   const normalOutflow=down+ordinary.total+ordinaryFees
