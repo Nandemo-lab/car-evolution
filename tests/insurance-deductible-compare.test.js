@@ -62,3 +62,14 @@ test('threshold classifications match exact cash arithmetic across bounded integ
     }
   }
 })
+
+
+test('self-funded repair is separate from no accident and first-year insured repair',()=>{
+  const quote={premiumAYen:70000,deductibleAYen:50000,premiumBYen:50000,deductibleBYen:100000,repairYen:200000}
+  const r=compareInsuranceDeductibles({...quote,repairCashYen:'60000'})
+  assert.deepEqual(r.selfFunded,{aFirstYearYen:270000,bFirstYearYen:250000,aImmediateDifferenceYen:150000,bImmediateDifferenceYen:100000})
+  assert.equal(r.selfFundedRepairCashGapYen,140000)
+  assert.equal(r.a.noClaimYen,70000)
+  assert.equal(compareInsuranceDeductibles({...quote,repairYen:30000}).selfFunded.aImmediateDifferenceYen,0)
+  assert.equal(compareInsuranceDeductibles(quote).selfFundedRepairCashGapYen,undefined)
+})

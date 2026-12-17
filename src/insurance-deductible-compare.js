@@ -23,13 +23,24 @@ export function compareInsuranceDeductibles({ premiumAYen, deductibleAYen, premi
   const caseA = scenario(a)
   const caseB = scenario(b)
   const cash = repairCashYen === undefined || String(repairCashYen).trim() === '' ? null : yen(repairCashYen, '修理時に使える現金')
+  // A separate comparison of the SAME repair paid entirely out of pocket:
+  // the premium already paid is unchanged. The difference is first-year
+  // arithmetic, not a recommendation to claim or a forecast of premiums.
+  const selfFunded = {
+    aFirstYearYen: a.premiumYen + repair,
+    bFirstYearYen: b.premiumYen + repair,
+    aImmediateDifferenceYen: repair - caseA.ownRepairYen,
+    bImmediateDifferenceYen: repair - caseB.ownRepairYen,
+  }
   return { repairYen: repair, a: caseA, b: caseB,
+    selfFunded,
     noClaimDifferenceYen: caseA.noClaimYen - caseB.noClaimYen,
     firstCoveredRepairDifferenceYen: caseA.firstCoveredRepairYen - caseB.firstCoveredRepairYen,
     ...(cash === null ? {} : {
       repairCashYen: cash,
       aRepairCashGapYen: Math.max(0, caseA.ownRepairYen - cash),
       bRepairCashGapYen: Math.max(0, caseB.ownRepairYen - cash),
+      selfFundedRepairCashGapYen: Math.max(0, repair - cash),
     }),
   }
 }
@@ -56,3 +67,4 @@ export function insuranceRepairThreshold({ premiumAYen, deductibleAYen, premiumB
   }
   return { kind: 'no-switch', lower: lower(first) }
 }
+
