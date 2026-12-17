@@ -58,6 +58,7 @@ export default {
     { generations: '50系・2015年発売', label: 'Toyota公式 50系発売資料', url: 'https://global.toyota/jp/detail/10418906' },
     { generations: '50系・2018年改良', label: 'Toyota公式 2018年マイナーチェンジ資料', url: 'https://global.toyota/jp/newsroom/toyota/25674138.html' },
     { generations: '60系・2023年発売', label: 'Toyota公式 60系HEV発売資料', url: 'https://global.toyota/jp/newsroom/toyota/38482486.html' },
+    { generations: '60系・2025年7月仕様', label: 'Toyota公式 2025年7月主要諸元表（車両型式・動力）', url: 'https://toyota.jp/pages/contents/prius/005_p_001/pdf/prius_spec_202507.pdf#page=1' },
   ] },
   brand: 'トヨタ',
   maker: 'Toyota',
@@ -89,7 +90,7 @@ export default {
     items: [
       { title: '30系', text: 'ZVW30。2011年12月の改良で前後ランプとバンパーが変化。前後期は同じ世代です。' },
       { title: '50系｜2018年12月の境界', text: 'ZVW50／51／55。改良でランプなどの意匠が変わり、Toyota Safety Senseが全車標準に。写真だけで前後期を決めず、運転支援の採否、駆動用電池の診断・保証、整備記録と支払総額を車両ごとに比べます。' },
-      { title: '60系｜HEVとPHEVを分ける', text: '2023年発売時のHEVは1月、PHEVは3月に登場し、PHEVはZグレードに設定。薄いハンマーヘッドランプだけでは動力を見分けられません。MXWH60／65とZVW60／65などの型式、充電口、装備表を確認し、自宅・外出先の充電可否と支払総額を分けて比べます。' },
+      { title: '60系｜HEVとPHEVを分ける', text: '2023年発売時のHEVは1月、PHEVは3月に登場し、PHEVはZグレードに設定。薄いハンマーヘッドランプだけでは動力を見分けられません。2025年7月のトヨタ主要諸元表では2WDのMXWH60は2.0L HEV、ZVW60は1.8L HEV、MXWH61は2.0L PHEVです。3型式は同じ60系で、型式の差を世代や改良の差とみなしません。実車は発売・改良時期、型式、グレード、充電口、装備表を照合し、自宅・外出先の充電可否と支払総額を比べます。' },
     ],
     links: [
       { href: '/prius-50-zenki-kouki.html', label: '50系の改良前後と公式後方写真の確認' },
@@ -125,9 +126,10 @@ export default {
     },
   ],
   seo: {
-    title: 'プリウス歴代の違い｜30系・50系・60系と2018年改良の見分け方 | CarVista',
-    description: 'プリウス30・50・60系の画像と型式を比較。30系と50系の改良年、運転支援、駆動用電池の保証を中古車ごとに確認するガイドへ進めます。',
+    title: 'プリウス歴代・型式の見分け方｜30・50・60系、MXWH60とZVW60 | CarVista',
+    description: 'プリウス歴代30・50・60系の外観・型式・改良年を整理。2025年7月のMXWH60（2.0L HEV）とZVW60（1.8L HEV）、PHEVの違い、運転支援と中古車の確認順も解説。',
   },
   defaultIndex: 4,
   generations,
 }
+

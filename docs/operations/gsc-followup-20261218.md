@@ -7,3 +7,9 @@
 - リンクは #50088116552 の1018サイトマップで存在確認。2単体検査合格。新URL、広告、掲載範囲、価格、公式数値は変更なし。
 
 承認候補 5008598a を動かさないため独立ブランチに保存。本命公開成功後の次回固定候補に統合し、実画面390/1440・canonical・リンク・全公開保全・対象保留確認を行う。公開後は同一期間・検索タイプ・ページのGSCで比較し、低サンプルの改善断定は禁止。
+
+## 追加の検索語実測・Vercel Preview削減案
+
+プリウスhubの実検索語（同期間）: 「mxwh60 zvw60 違い」0クリック/22表示/9.1位、「プリウス 30 50 60」0/18/5.3位、「プリウス 歴代 テールランプ」0/14/8.9位。2025年7月のToyota公式諸元で型式別のHEV/PHEVを照合し、第3 quickGuide項目とタイトル・説明、公式出典を更新。型式差と世代差を混同しない。結果は公開後に評価する。
+
+Vercel Preview日次上限（100超/24h待ち）対応：既存 phase 系の除外・stable-review例外を変えず、CarVista固有の codex/carvista-* だけを git.deploymentEnabled と Ignored Build Step で除外候補にする。明示的な carvista-stable-review-* と main、production、未知の環境は維持。公式 https://vercel.com/docs/project-configuration/git-configuration （重複ルールは1つでもtrueなら配信）。現行のドメイン・アカウント・planを変更しない。GitHub隔離QAは影響を受けない。4単体検査成功。Vercel上で配信省略が実際に発生するかは未確認、次回統合前に確認する。現在の公開ワークフローのmain固定SHAは変更しない。

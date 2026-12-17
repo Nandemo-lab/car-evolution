@@ -4,6 +4,8 @@
     "deploymentEnabled": {
       "codex/phase*-*": false,
       "codex/phase*-stable-review-*": true,
+      "codex/carvista-*": false,
+      "codex/carvista-stable-review-*": true,
       "main": true
     }
   },
@@ -27,3 +29,4 @@
     { "source": "/alphard-history-identification.html", "destination": "/cars/alphard.html", "permanent": true }
   ]
 }
+

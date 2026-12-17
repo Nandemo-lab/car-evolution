@@ -9,11 +9,14 @@ export function shouldBuildVercelDeployment(env = process.env) {
   if (!deploymentEnv || !branch || deploymentEnv !== 'preview') return true
   if (branch === 'main' || branch === 'master') return true
   if (/^codex\/phase\d+[a-z]*-stable-review-[a-z0-9-]+$/.test(branch)) return true
+  if (/^codex\/carvista-stable-review-[a-z0-9-]+$/.test(branch)) return true
+  if (/^codex\/carvista-[a-z0-9-]+$/.test(branch)) return false
   return !/^codex\/phase\d+[a-z]*-[a-z0-9-]+$/.test(branch)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const shouldBuild = shouldBuildVercelDeployment()
-  console.log(shouldBuild ? 'Vercel build retained' : 'Phase development preview skipped')
+  console.log(shouldBuild ? 'Vercel build retained' : 'Development preview skipped')
   process.exitCode = shouldBuild ? 1 : 0
 }
+
