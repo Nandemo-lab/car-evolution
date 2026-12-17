@@ -1,0 +1,17 @@
+.freed-family-decision{border:1px solid #58626b;border-radius:8px;padding:clamp(12px,3vw,22px);background:#16191d;overflow-wrap:anywhere}
+.freed-family-decision fieldset{margin:0 0 16px;min-width:0;border:1px solid #58626b;padding:12px;border-radius:6px}
+.freed-family-decision fieldset>legend{padding:0 5px;font-size:1rem;font-weight:500}
+.freed-family-decision .freed-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.freed-family-decision label{display:flex;flex-direction:column;gap:6px;font-size:.92rem;min-width:0}
+.freed-family-decision input,.freed-family-decision select,.freed-family-decision button{font:inherit;color:#eee;border:1px solid #76828b;border-radius:6px;background:#101113;padding:10px;min-height:44px;width:100%;min-width:0}
+.freed-family-decision button{width:auto;cursor:pointer}
+.freed-family-decision button[type=submit]{background:#d9e8f1;color:#101113;border-color:#d9e8f1;font-weight:600}
+.freed-family-decision input:focus-visible,.freed-family-decision select:focus-visible,.freed-family-decision button:focus-visible{outline:3px solid #b8dfff;outline-offset:2px}
+.freed-family-decision .freed-actions{display:flex;flex-wrap:wrap;gap:12px}
+.freed-family-decision .freed-choice-card{border:1px solid #58626b;border-radius:6px;margin:12px 0;padding:12px}
+.freed-family-decision .freed-choice-card h3{margin:0 0 6px;font-size:1.02rem}
+.freed-family-decision .freed-choice-card p{margin:6px 0;font-size:.93rem;line-height:1.6}
+.freed-family-decision [data-freed-exclusions]{margin-top:12px}
+.freed-family-decision [data-freed-exclusions] summary{cursor:pointer;min-height:44px;padding:10px 0}
+.freed-family-decision [hidden]{display:none!important}
+@media(max-width:500px){.freed-family-decision .freed-actions button{flex:1 1 100%}}

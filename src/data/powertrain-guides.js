@@ -19,8 +19,8 @@ export const powertrainGuides = [
   },
   {
     slug: 'sienta-10-gas-vs-hybrid-choice',
-    title: 'シエンタ10系 ガソリンとハイブリッド｜7人乗りZの選び方',
-    description: 'シエンタ10系の2022年Z・2WD・7人乗りを起点に、ガソリンMXPC10GとハイブリッドMXPL10Gの条件を分ける。5人乗り、E-Fourとの混同を避ける。',
+    title: 'シエンタ10系 ガソリンとハイブリッド比較｜7人乗りZの燃料費・保有費',
+    description: '2022年シエンタ10系Z・2WD・7人乗りの公式WLTC18.3/28.2km/Lを比較。発売時本体差35万円の燃料費試算と、実際の見積額・保有年数・税保険整備費・売却見込の入力で負担額を比較。5人乗り、E-Fourとは別条件。',
     image: '/images/cars/sienta/gen3-2022.webp', imageAlt: '2022年シエンタを題材にした制作画像。ガソリンとハイブリッドの外装同一性は示さない',
     models: [{ name: 'シエンタ10系', url: '/cars/sienta.html' }],
     intro: 'シエンタの燃料費を比較する前に、5人乗りか7人乗りかを決めます。3列目の要否が違うまま動力方式の価格差を比べても、実際に購入する車の比較にはなりません。',

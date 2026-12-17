@@ -1,0 +1,38 @@
+// Exact published-grade configurations. Only certified fuel-economy defaults;
+// actual payment, fuel price, annual costs, and resale remain blank.
+const configs = Object.freeze({
+  'voxy-90-gas-vs-hybrid-choice': {
+    prefix: 'voxy', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
+    firstEconomy: 15.0, secondEconomy: 23.0,
+    sourceUrls: ['https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141624/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/202201/10141619/'],
+    intro: '上の2022年S-Z・FF・7人のWLTC値を初期値にしています。中古車の実際の支払総額と燃料単価は未入力です。年式・グレード・駆動方式が異なる場合は燃費欄も購入候補の資料に置き換えてください。',
+    context: 'S-Zの2022年7人乗り同士に限る例です。S-G・8人乗りやE-Fourへこの初期値を流用せず、個別諸元を確認してください。',
+    modulePath: '/src/voxy-fuel-choice.js'
+  },
+  'sienta-10-gas-vs-hybrid-choice': {
+    prefix: 'sienta', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
+    firstEconomy: 18.3, secondEconomy: 28.2,
+    sourceUrls: ['https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144761/', 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SIENTA/202208/10144740/'],
+    intro: '2022年8月Z・FF・7人同士のトヨタ公表WLTC 18.3／28.2km/Lが初期値です。購入費は発売時本体価格ではなく、実際の見積総額を入力してください。燃料単価も未入力です。',
+    context: 'シエンタでは3列目を使う頻度と、街中の送迎・遠出の距離を先に確認します。荷室や5人乗り/E-Fourの条件が違う候補は、燃費も見積りもその仕様に置き換えてください。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  }
+})
+
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+
+export function ownershipCalculatorFor(guide) {
+  const config = configs[guide.slug]
+  if (!config) return null
+  // Fail generation instead of silently using another trim or missing source.
+  const row = guide.rows.find(([name]) => name === 'WLTC公表燃費')
+  if (!row || row[1] !== `${config.firstEconomy.toFixed(1)} km/L` || row[2] !== `${config.secondEconomy.toFixed(1)} km/L` ||
+      !config.sourceUrls.every(url => guide.sources.some(source => source.url === url))) {
+    throw Error(`Ownership calculator defaults do not match the published sources: ${guide.slug}`)
+  }
+  return { html: render(config), modulePath: config.modulePath }
+}
+
+function render(config) {
+  return `<section class="voxy-fuel-choice" data-ownership-section aria-labelledby="${config.prefix}-fuel-title"><h2 id="${config.prefix}-fuel-title">候補車2台の購入・維持・売却を自分の保有年数で比較</h2><p>${escape(config.intro)}</p><form id="${config.prefix}-fuel-choice-form" data-ownership-calculator data-first-label="${escape(config.firstLabel)}" data-second-label="${escape(config.secondLabel)}"><label>年間走行距離（km）<input name="distance" type="number" min="0" max="100000" step="1" inputmode="numeric" value="10000" required></label><label>燃料単価（円/L）<input name="fuelPrice" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="給油単価を入力" required></label><label>${escape(config.firstLabel)}の支払総額（円）<input name="gasTotal" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="見積書の総額" required></label><label>${escape(config.secondLabel)}の支払総額（円）<input name="hybridTotal" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="見積書の総額" required></label><label>${escape(config.firstLabel)}の燃費（km/L）<input name="gasEconomy" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" value="${config.firstEconomy.toFixed(1)}" required></label><label>${escape(config.secondLabel)}の燃費（km/L）<input name="hybridEconomy" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" value="${config.secondEconomy.toFixed(1)}" required></label><label>保有予定年数（年）<input name="holdingYears" type="number" min="1" max="20" step="1" inputmode="numeric" value="5" required></label><details><summary>税・保険・整備費と売却見込額も含める（任意）</summary><p>下記4項目に自分の見積条件を入力すると、購入費＋保有中の燃料費＋燃料以外の年額費用×年数−保有終了時の売却見込額を計算します。年額費用には購入時の支払総額と重複しない税・保険・車検・整備費・ローン金利等を平均年額として入力してください。自動車税種別割、保有中に支払う重量税や自賠責・任意保険、車検の検査・整備費、タイヤなどの消耗品は見積書を確認して年あたりに換算します。購入時にすでに計上した費用や借入元金は加えません。わからない金額は空欄のまま、実際に0円と見積もれた場合のみ0円を入力してください。</p><div class="voxy-fuel-extra-fields"><label>${escape(config.firstLabel)}の燃料以外の年額費用（円）<input name="gasNonFuelAnnual" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="見積年額"></label><label>${escape(config.secondLabel)}の燃料以外の年額費用（円）<input name="hybridNonFuelAnnual" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="見積年額"></label><label>${escape(config.firstLabel)}の保有終了時の売却見込額（円）<input name="gasResale" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="見込額"></label><label>${escape(config.secondLabel)}の保有終了時の売却見込額（円）<input name="hybridResale" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="見込額"></label></div></details><button type="submit">保有期間の費用と差額を計算</button></form><output id="${config.prefix}-fuel-choice-result" data-ownership-result aria-live="polite">支払総額と燃料単価を入力すると比較できます。</output><p>燃料費のみの試算と、入力された年額費用・売却見込額を含む試算は区別して表示します。将来の維持費・売却額・燃料単価は予測ではなく利用者の仮定で、物価変動や資金の時間価値は含みません。燃料費だけの回収年数を総費用の回収年数と見なしません。WLTC公表値は実燃費を保証しません。${escape(config.context)}</p></section>`
+}
