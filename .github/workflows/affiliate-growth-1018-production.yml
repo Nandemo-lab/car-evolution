@@ -1,4 +1,4 @@
-name: Publish reviewed 60-slot CarVista same-count 1018 refresh (manual)
+name: Publish reviewed 60-slot CarVista ownership and funding 1018 refresh (manual)
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       expected_previous_worker_version:
-        description: Reviewed active 1018 (589871a0) Worker version for rollback
+        description: Reviewed active 1018 (9a7c8a98) Worker version for rollback
         required: true
         type: string
 permissions:
@@ -49,7 +49,7 @@ jobs:
           node --test review/tests/affiliate-growth-production-gate.test.js
       - uses: actions/checkout@v4
         with:
-          ref: aa8d507aeabefc3369767f179f21037f254c2432
+          ref: 626e9a27f7bbff65563b7259e56ed783cff3001f
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -59,22 +59,22 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c
+          ref: aa8d507aeabefc3369767f179f21037f254c2432
           path: previous
           persist-credentials: false
       - name: Require exact successful isolated stage and previous protected release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
+          test "$(git -C candidate rev-parse HEAD)" = 626e9a27f7bbff65563b7259e56ed783cff3001f
           test "$(git -C gate rev-parse HEAD)" = c71255f5b5817ab9a6f8faffbddb744d86b00751
-          test "$(git -C previous rev-parse HEAD)" = 78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c
+          test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           node review/scripts/affiliate-growth-production-gate.mjs dependencies
       - name: Download reviewed isolated evidence
         uses: actions/download-artifact@v4
         with:
-          name: carvista-1018-60-integrated-stage-evidence
-          run-id: 50013994658
+          name: carvista-1018-60-next-value-stage-evidence
+          run-id: 50046485258
           github-token: ${{ github.token }}
           path: reviewed-stage
       - name: Confirm live Worker matches reviewed 100 percent rollback version
@@ -102,7 +102,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-live-baseline.xml
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1018-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged aa8d507aeabefc3369767f179f21037f254c2432 \
+            candidate/release-staged 626e9a27f7bbff65563b7259e56ed783cff3001f \
             candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -113,6 +113,7 @@ jobs:
           node review/scripts/affiliate-growth-production-gate.mjs ads reviewed-stage/staged-managed-ads.json 48 6
           node review/scripts/affiliate-growth-production-gate.mjs decisions reviewed-stage/staged-decision-interactions.json
           node review/scripts/affiliate-growth-production-gate.mjs visibility reviewed-stage/staged-affiliate-visibility.json
+          node review/scripts/affiliate-growth-production-gate.mjs funding reviewed-stage/staged-funding-interactions.json
           cp candidate/release-staged/phase-n-release-manifest.json /tmp/carvista-1018-manifest.json
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/phase-n-release-manifest.json
           cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
@@ -175,10 +176,12 @@ jobs:
           node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/staged-managed-ads.json 48 6
           timeout 240s node scripts/staged-decision-interactions.mjs | tee ../release-evidence/staged-decision-interactions.json
           node ../review/scripts/affiliate-growth-production-gate.mjs decisions ../release-evidence/staged-decision-interactions.json
+          timeout 240s node scripts/staged-balloon-loan-interactions.mjs | tee ../release-evidence/staged-funding-interactions.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs funding ../release-evidence/staged-funding-interactions.json
           timeout 120s node scripts/staged-affiliate-visibility-gate.mjs | tee ../release-evidence/staged-affiliate-visibility.json
           node ../review/scripts/affiliate-growth-production-gate.mjs visibility ../release-evidence/staged-affiliate-visibility.json
-          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 38) | tee ../release-evidence/preflight-managed-ads.json
-          node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/preflight-managed-ads.json 38 6
+          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/preflight-managed-ads.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/preflight-managed-ads.json 48 6
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/preflight-ads.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs http://127.0.0.1:4182 all | tee ../release-evidence/staged-selected-official.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/preflight-official.json
@@ -275,6 +278,8 @@ jobs:
           node ../review/scripts/affiliate-growth-production-gate.mjs live-reviewers .
           timeout 240s node scripts/live-staged-decision-interactions.mjs | tee ../release-evidence/live-decision-interactions.json
           node ../review/scripts/affiliate-growth-production-gate.mjs decisions ../release-evidence/live-decision-interactions.json
+          timeout 240s node scripts/live-staged-balloon-loan-interactions.mjs | tee ../release-evidence/live-funding-interactions.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs funding ../release-evidence/live-funding-interactions.json
           timeout 120s node scripts/live-staged-affiliate-visibility-gate.mjs | tee ../release-evidence/live-affiliate-visibility.json
           node ../review/scripts/affiliate-growth-production-gate.mjs visibility ../release-evidence/live-affiliate-visibility.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp all | tee ../release-evidence/live-selected-official.json
@@ -307,7 +312,7 @@ jobs:
           CAPTURED_WORKER: ${{ steps.baseline.outputs.version }}
         run: |
           [[ "$CAPTURED_WORKER" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
-          timeout 120s npx --yes wrangler@4.169.0 rollback "$CAPTURED_WORKER" --name carvista-static --message 'Restore captured 50-slot 1018 Worker after 60-slot refresh failure'
+          timeout 120s npx --yes wrangler@4.169.0 rollback "$CAPTURED_WORKER" --name carvista-static --message 'Restore captured 60-slot 1018 Worker after ownership refresh failure'
       - name: Verify restored 1018 URLs, assets, sitemap, hydrated pages and Worker
         if: ${{ always() && steps.rollback.outcome == 'success' }}
         env:
@@ -323,8 +328,8 @@ jobs:
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/restored-1018.json
           timeout 600s node scripts/staged-release-browser-gate.mjs release-baseline https://carvista.jp | tee ../release-evidence/restored-browser.json
           timeout 120s node scripts/affiliate-dom-gate.mjs https://carvista.jp | tee ../release-evidence/restored-ads.json
-          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 38) | tee ../release-evidence/restored-managed-ads.json
-          node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/restored-managed-ads.json 38 6
+          (cd ../previous && timeout 300s node scripts/managed-affiliate-authorized-gate.mjs https://carvista.jp ../candidate/release-baseline 48) | tee ../release-evidence/restored-managed-ads.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs ads ../release-evidence/restored-managed-ads.json 48 6
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp official | tee ../release-evidence/restored-official.json
       - name: Save release evidence
         if: always()
