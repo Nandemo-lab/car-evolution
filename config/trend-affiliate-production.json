@@ -1,7 +1,7 @@
 {
-  "sourceSha": "bb8ad3d632b83510bacb57f08a64813a070b3257",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/49966343509",
-  "confirmedAt": "2026-12-17T12:57:27+09:00",
+  "sourceSha": "88c1287c1b91318eec80d944b88bdbb11b8fae10",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/49972293179",
+  "confirmedAt": "2026-12-17T13:25:43+09:00",
   "urlCount": 1018,
   "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
   "managedAffiliate": true,
@@ -20,14 +20,17 @@
     "/voxy-80-zenki-kouki.html"
   ],
   "approvedPurchasePaths": [
+    "/aqua-nhp10-2011-l-vs-s-ff-used-value.html",
     "/freed-2024-seats-used-check.html",
     "/n-box-jf1-used-check.html",
     "/n-box-jf3-used-check.html",
     "/n-box-jf5-used-check.html",
+    "/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html",
     "/noah-80-used-check.html",
     "/noah-voxy-80-used-compare.html",
     "/noah-voxy-90-used-check.html",
     "/prius-30-50-used-check.html",
+    "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html",
     "/roomy-solio-family-compare.html",
     "/serena-c27-c28-propilot-used-check.html",
     "/serena-c27-powertrain-used-check.html",
@@ -38,6 +41,7 @@
     "/spacia-mk53s-used-check.html",
     "/spacia-mk94s-family-used-check.html",
     "/stepwgn-rp-family-used-check.html",
+    "/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html",
     "/voxy-80-used-check.html",
     "/voxy-90-grade-seats-check.html",
     "/voxy80-serena-c27-family-compare.html"
