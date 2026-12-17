@@ -4,13 +4,26 @@ import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pen
 import { selectManagedAffiliate } from './managed-affiliate.js'
 
 export const programReview = Object.freeze({
-  valuation: { category: 'vehicle-sale', name: 'カーネクスト', approvalEvidence: '2026-11-28 A8承認メール',
-    rewardYen: 3300, rewardEvidence: '2026-11-28 A8案件詳細（最新条件は要再確認）', proposal: 'existing-only' },
+  valuation: { category: 'vehicle-sale', name: 'カーネクスト', approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）',
+    rewardYen: 3300, rewardEvidence: '2026-12-17 A8一般メディア報酬（査定申込・電話確認・査定完了）', observedOn: '2026-12-17', proposal: 'existing-only' },
   usedCarSearch: { category: 'used-car', name: 'ガリバー中古車在庫問い合わせ（04-0916）',
-    approvalEvidence: '2026-11-30 IDOM/A8承認メール', rewardYen: 2100,
-    campaign: { rewardYen: 2200, starts: '2026-12-01', ends: '2027-03-31', evidence: '2026-11-30 案内メール（開催予定・最新条件未確認）' },
+    approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）', rewardYen: 2100, rewardEvidence: '2026-12-17 A8キャンペーン表示の通常報酬', observedOn: '2026-12-17',
+    campaign: { rewardYen: 2200, starts: '2026-12-01', ends: '2027-03-31', evidence: '2026-12-17 A8提携詳細のキャンペーン条件表示' },
     proposal: 'creative-and-publication-review' },
 })
+
+// The displayed amount is a dated A8 schedule, not a live contract check.
+// JST is used because the program campaign dates are Japanese calendar dates.
+export function rewardScheduleAt(key, now = Date.now()) {
+  const record=programReview[key]
+  if(!record||!Number.isFinite(now)) throw new Error('Unknown program or evaluation date')
+  const jstDate=new Date(now+9*60*60*1000).toISOString().slice(0,10)
+  const campaign=record.campaign
+  const inCampaign=Boolean(campaign&&jstDate>=campaign.starts&&jstDate<=campaign.ends)
+  return {basis:'dated-program-schedule-not-earnings',evaluatedDateJst:jstDate,
+    observedOn:record.observedOn,amountYen:inCampaign?campaign.rewardYen:record.rewardYen,
+    campaignApplied:inCampaign,source:inCampaign?campaign.evidence:record.rewardEvidence??record.approvalEvidence}
+}
 
 // Slug tokens generate a review queue, NEVER an approval or fitment conclusion.
 // The more specific intent wins; ambiguous or informational routes stay unclassified.
@@ -75,6 +88,7 @@ export function opportunityReport(paths, {now=Date.now()}={}) {
     const destination = affiliateDestinations[key]
     return [key, {
       ...review,
+      scheduledReward: rewardScheduleAt(key,now),
       configuredStatus: destination.status,
       renderingEnabled: affiliatePublication.enabled && destination.enabled === true &&
         destination.status === 'approved' && isAuthenticA8Creative(destination.creativeHtml),

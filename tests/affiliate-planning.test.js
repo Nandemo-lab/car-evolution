@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { reviewIntent, pathsFromSitemap, opportunityReport, revenueScenario } from '../src/affiliate-planning.js'
+import { reviewIntent, pathsFromSitemap, opportunityReport, revenueScenario, rewardScheduleAt } from '../src/affiliate-planning.js'
 import { affiliateDestinations, isAuthenticA8Creative, vehicleDecisionHtml, approvedValuationPages, purchasePages, pendingValuationPages } from '../src/affiliate.js'
 
 test('review classification never authorizes arbitrary or noncanonical pages', () => {
@@ -60,4 +60,16 @@ test('creative structure rejects foreign ports, hashes and duplicate or addition
     exact.replace(/(a8mat=[^"]+)/, '$1&a8mat=twice'),
     exact.replace(/(a8mat=[^"]+)/, '$1&extra=unexpected')
   ]) assert.equal(isAuthenticA8Creative(input), false)
+})
+
+test('reviewed reward schedule distinguishes active campaign from base and actual earnings',()=>{
+  const c=rewardScheduleAt('usedCarSearch',Date.parse('2026-12-17T00:00:00Z'))
+  assert.equal(c.amountYen,2200)
+  assert.equal(c.campaignApplied,true)
+  assert.equal(c.observedOn,'2026-12-17')
+  assert.equal(c.basis,'dated-program-schedule-not-earnings')
+  assert.equal(rewardScheduleAt('usedCarSearch',Date.parse('2027-03-31T14:59:59Z')).amountYen,2200)
+  assert.equal(rewardScheduleAt('usedCarSearch',Date.parse('2027-03-31T15:00:00Z')).amountYen,2100)
+  assert.equal(rewardScheduleAt('valuation',Date.parse('2026-12-17T00:00:00Z')).amountYen,3300)
+  assert.throws(()=>rewardScheduleAt('unknown'))
 })
