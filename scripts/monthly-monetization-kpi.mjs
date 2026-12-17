@@ -12,7 +12,8 @@ if (!process.argv[2]) throw new Error('Usage: node scripts/monthly-monetization-
 const load = async path => summarizeMonthlyKpi(JSON.parse(await readFile(path,'utf8')))
 const current = await load(process.argv[2])
 const prior = process.argv[3] ? await load(process.argv[3]) : null
-console.log(JSON.stringify({ ...current, priorPeriod:prior?.period ?? null,
+console.log(JSON.stringify({ ...current, priorPeriod:prior?.period ?? null, priorMonthlyCoverage:prior?.monthlyCoverage ?? null,
+  comparisonScope:'verified complete calendar months with matching per-source definitions; raw period totals, not daily-normalized growth',
   changes:prior ? compareMonthlyKpi(current,prior) : null },null,2))
 
 }
