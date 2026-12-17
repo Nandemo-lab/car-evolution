@@ -2,6 +2,7 @@
 // deployment environment. This lets the site ship event definitions before
 // any visitor data is collected.
 import { purchaseToolClickDetails } from './referral-events.js'
+import { bindLegacyAffiliateVisibility } from './legacy-affiliate-visibility.js'
 const measurementId = import.meta.env?.VITE_GA_MEASUREMENT_ID
 const browserWindow = typeof window === 'undefined' ? null : window
 // Isolated Cloudflare previews retain the production build's measurement ID.
@@ -47,3 +48,6 @@ if (browserWindow) document.addEventListener('click', event => {
     browserWindow.location.origin)
   if (details) trackEvent(details.name, details.parameters)
 })
+
+// Only six approved legacy pages install a DOM observer; other pages return immediately.
+if (browserWindow) bindLegacyAffiliateVisibility(document,browserWindow.location.pathname,trackEvent)

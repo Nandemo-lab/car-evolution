@@ -7,7 +7,13 @@ const browser=await chromium.launch({headless:true})
 const checked=[]
 let blocked=0
 try {
-  for(const width of [375,390,1440]) {
+  const cases=[
+    ['/rav4-50-x-gas-ff-vs-4wd-used.html','[data-managed-program="usedCarSearch"]','view_managed_affiliate','guide-decision'],
+    ['/noah-70-used-check.html','[data-managed-program="valuation"]','view_managed_affiliate','guide-decision'],
+    ['/cars/noah.html','[data-referral="valuation"]','view_legacy_affiliate','car-before-back-home'],
+    ['/noah-80-vs-90.html','[data-referral="valuation"]','view_legacy_affiliate','comparison-before-more']
+  ]
+  for(const [path,selector,eventName,slot] of cases) for(const width of [375,390,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}})
     await page.route('**/*',route=>{
       if(route.request().url().startsWith(origin+'/')) return route.continue()
@@ -19,9 +25,8 @@ try {
         window.__carvistaVisibilityQA.push(e.detail)
       })
     })
-    const path='/nbox-jf3-2017-g-ex-na-vs-turbo-ff-used.html'
     await page.goto(origin+path)
-    const wrapper=page.locator('[data-managed-program="usedCarSearch"]')
+    const wrapper=page.locator(selector)
     const anchor=wrapper.locator('a[href]')
     await anchor.waitFor({state:'visible'})
     assert.equal(await anchor.count(),1)
@@ -32,25 +37,25 @@ try {
     // the no-dwell path; this gate still verifies just one event per mount.
     if(position.y>=900||position.y+position.height<=0) {
       const events=await page.evaluate(()=>window.__carvistaVisibilityQA)
-      assert.equal(events.filter(e=>e.name==='view_managed_affiliate').length,0)
+      assert.equal(events.filter(e=>e.name===eventName).length,0)
     }
     await anchor.scrollIntoViewIfNeeded()
-    await page.waitForFunction(()=>window.__carvistaVisibilityQA.some(e=>e.name==='view_managed_affiliate'))
+    await page.waitForFunction(name=>window.__carvistaVisibilityQA.some(e=>e.name===name),eventName)
     let events=await page.evaluate(()=>window.__carvistaVisibilityQA)
-    const views=events.filter(e=>e.name==='view_managed_affiliate')
+    const views=events.filter(e=>e.name===eventName)
     assert.equal(views.length,1)
     assert.deepEqual(Object.keys(views[0].parameters).sort(),['offer','page_path','partner','placement','placement_slot'].sort())
     assert.equal(views[0].parameters.page_path,path)
-    assert.equal(views[0].parameters.placement_slot,'guide-decision')
+    assert.equal(views[0].parameters.placement_slot,slot)
     assert.doesNotMatch(JSON.stringify(views),/a8mat|https?:\/\//)
     await page.evaluate(()=>window.scrollTo(0,0))
     await anchor.scrollIntoViewIfNeeded()
     // Explicit dwell to catch accidental repeat measurement in this local test.
     await page.waitForTimeout(1200)
     events=await page.evaluate(()=>window.__carvistaVisibilityQA)
-    assert.equal(events.filter(e=>e.name==='view_managed_affiliate').length,1)
+    assert.equal(events.filter(e=>e.name===eventName).length,1)
     assert.equal(events.filter(e=>['click_used_car_search','click_vehicle_valuation'].includes(e.name)).length,0)
-    checked.push({path,width,localDwellEvents:1,localClickEvents:0})
+    checked.push({path,width,eventName,slot,localDwellEvents:1,localClickEvents:0})
     await page.close()
   }
   console.log(JSON.stringify({checked,externalRequestsBlocked:blocked,externalRequestsAllowed:0,realAdClicks:0,realAdImpressions:0}))

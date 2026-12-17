@@ -1,3 +1,4 @@
+import { approvedCarnextPartner, approvedCarnextSlots } from './carnext-attribution.js'
 // Same-source GA4 aggregate only: a viewport-dwell event is not an A8 impression.
 // Clicks may occur before the dwell threshold or be repeated; never label their
 // quotient a view-through CTR. No visitor IDs or advertiser URLs are accepted.
@@ -13,6 +14,12 @@ const metrics = rows => {
   return {views,clicks,clickEventsPerDwellEvent:views>0&&clicks!=null?clicks/views:null}
 }
 export function summarizeManagedVisibility(input, period) {
+  return summarizeVisibility(input,period,false)
+}
+export function summarizeLegacyVisibility(input, period) {
+  return summarizeVisibility(input,period,true)
+}
+function summarizeVisibility(input, period, legacy) {
   if (input==null) return null
   object(input,['start','end','timezone','eventLiveOn','settledThrough','complete','rows'])
   if (input.timezone!=='Asia/Tokyo' || ![input.start,input.end,input.eventLiveOn,input.settledThrough].every(date) ||
@@ -22,14 +29,14 @@ export function summarizeManagedVisibility(input, period) {
   for(const row of input.rows) {
     object(row,['partner','pagePath','slot','device','views','clicks'])
     if (!/^[a-z0-9_-]{1,40}$/.test(row.partner??'') || !/^\/[a-z0-9/-]+\.html$/.test(row.pagePath??'') ||
-        row.slot!=='guide-decision' || !['mobile','desktop','tablet','unknown'].includes(row.device) ||
+        (legacy ? row.partner!==approvedCarnextPartner || !Object.hasOwn(approvedCarnextSlots,row.pagePath) || approvedCarnextSlots[row.pagePath]!==row.slot : row.slot!=='guide-decision') || !['mobile','desktop','tablet','unknown'].includes(row.device) ||
         !count(row.views) || !count(row.clicks)) throw Error('Invalid managed visibility row')
     const key=[row.partner,row.pagePath,row.slot,row.device].join('|')
     if(seen.has(key)) throw Error('Duplicate managed visibility row')
     seen.add(key)
   }
   const window={start:input.start,end:input.end,timezone:input.timezone}
-  const caveat='GA4 managed-link dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
+  const caveat='GA4 '+(legacy?'legacy-link':'managed-link')+' dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
   if(!input.complete || input.start<=input.eventLiveOn || input.settledThrough<input.end) {
     return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,caveat}
   }
