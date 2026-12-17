@@ -6,15 +6,15 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'88c1287c1b91318eec80d944b88bdbb11b8fae10',
-  previousSource:'bb8ad3d632b83510bacb57f08a64813a070b3257',
+  source:'bae0130312982c9eec6b467ca2399df4d9084b7f',
+  previousSource:'88c1287c1b91318eec80d944b88bdbb11b8fae10',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
-  previousHead:'bfe57db9de366a6ef4eb9e1d70f0c5531d22b10a',
-  gate:'a05e61666d1bd9a25e05937ec3d4fc8b36b37250',
-  stageRun:49968479272, stageArtifact:17077887173,
-  previousRun:49966343509, previousArtifact:17078343939,
-  previousWorker:'0c9a14f5-e957-4128-b311-c1632d07dbdf',
-  stageBranch:'codex/affiliate-growth-37-stage-20261217',
+  previousHead:'3cc6ae392acb3049b5e235143b58270fec08ee43',
+  gate:'ea7b8a8328d9f3213295d76b8dbba2ffdd4d1c7f',
+  stageRun:49976016493, stageArtifact:17079909292,
+  previousRun:49972293179, previousArtifact:17081015213,
+  previousWorker:'69c07c5f-cd93-4634-830f-5f87fddb02e3',
+  stageBranch:'codex/affiliate-growth-41-stage-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
   artifactName:'carvista-1018-growth-stage-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',

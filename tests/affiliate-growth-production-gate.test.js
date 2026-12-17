@@ -26,11 +26,11 @@ test('stage evidence must be the precise successful isolated run and prior relea
   assert.throws(()=>checkRuns(stage,prior,{...artifact,expired:true},old))
   assert.throws(()=>checkRuns(stage,prior,artifact,{...old,id:1}))
 })
-test('old 33 and new 37 ad reports must be exact, no real advertiser calls',()=>{
-  const report={authorizedStockPages:25,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:111,realAdClicks:0,realImpressions:0}
-  validateAdReport(report,25,6)
-  validateAdReport({...report,authorizedStockPages:21,authorizedAdditionalValuationPages:6,mobileConditions:99},21,6)
-  for(const patch of [{mobileConditions:110},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:21},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},25,6))
+test('old 37 and new 41 ad reports must be exact, no real advertiser calls',()=>{
+  const report={authorizedStockPages:29,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:123,realAdClicks:0,realImpressions:0}
+  validateAdReport(report,29,6)
+  validateAdReport({...report,authorizedStockPages:25,authorizedAdditionalValuationPages:6,mobileConditions:111},25,6)
+  for(const patch of [{mobileConditions:122},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:25},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},29,6))
 })
 test('abort all non-origin traffic, require exact audited code edits',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-growth-'))
