@@ -21,6 +21,10 @@ const expected = Object.freeze({
 })
 // Editorially reviewed, decision-specific guidance; no compensation-based ranking.
 const decisionAdvice = Object.freeze({
+  "/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html": "2019年のXとSi W×B IIでは同じ8人乗りでも装備が異なります。候補車のICS装着の有無、車庫幅、支払総額と保証を揃えて確認しましょう。",
+  "/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html": "ZSと煌IIの8人乗りは、左右の電動スライドドアを実車で動かし、修理歴と保証対象を確認して支払総額を比較しましょう。",
+  "/aqua-nhp10-2011-l-vs-s-ff-used-value.html": "初期型LとSの装備差を確認し、カタログ燃費だけで決めず、候補車の整備履歴、修復歴、保証と支払総額を比べましょう。",
+  "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html": "カスタムG-TのFFとGの4WDを使用環境に照らして選び、駆動方式、整備履歴、装備と支払総額を現車ごとに確認しましょう。",
   "/stepwgn-rp-family-used-check.html": "2017年改良の前後、後席を動かす手順、荷室の使い方を現車で確認し、同じ条件で保証と総額を比べましょう。",
   "/spacia-mk94s-family-used-check.html": "型式だけで後席装備を決めつけず、現車でフラップと荷物の積み方を確かめましょう。",
   "/spacia-mk53s-used-check.html": "標準車・カスタムと改良年を分け、現車の安全装備、保証、諸費用を同条件で比べましょう。",
