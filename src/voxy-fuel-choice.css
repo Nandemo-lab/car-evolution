@@ -5,3 +5,8 @@
 .voxy-fuel-choice :focus-visible{outline:3px solid #d9bd81;outline-offset:2px}
 .voxy-fuel-choice output{display:block;margin-top:18px;padding:15px;border-left:3px solid #d9bd81;background:#222629;color:#f8f5ed;line-height:1.8}
 @media(max-width:640px){.voxy-fuel-choice form{grid-template-columns:1fr}}
+.voxy-fuel-choice details{grid-column:1/-1;border:1px solid #92999d;border-radius:4px;padding:12px;min-width:0}
+.voxy-fuel-choice summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:700}
+.voxy-fuel-extra-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.voxy-fuel-choice output{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:640px){.voxy-fuel-extra-fields{grid-template-columns:1fr}}
