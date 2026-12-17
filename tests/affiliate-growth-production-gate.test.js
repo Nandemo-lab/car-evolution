@@ -15,21 +15,22 @@ test('fixed reviewed main dispatch and deadline',()=>{
 })
 const passed={status:'completed',conclusion:'success'}
 const stage={...passed,id:PIN.stageRun,head_sha:PIN.gate,head_branch:PIN.stageBranch,path:PIN.stagePath,event:'push'}
-const prior={...passed,id:PIN.previousRun,head_branch:'main',path:'.github/workflows/phase-v-1018-deploy.yml',event:'workflow_dispatch'}
+const prior={...passed,id:PIN.previousRun,head_branch:'main',path:'.github/workflows/affiliate-growth-1018-production.yml',head_sha:PIN.previousHead,event:'workflow_dispatch'}
 const artifact={id:PIN.stageArtifact,name:PIN.artifactName,expired:false,size_in_bytes:27568}
-const old={id:PIN.previousArtifact,size_in_bytes:10000}
+const old={id:PIN.previousArtifact,name:'carvista-1018-affiliate-growth-production-evidence',size_in_bytes:10000,expired:false}
 test('stage evidence must be the precise successful isolated run and prior release',()=>{
   checkRuns(stage,prior,artifact,old)
   for(const patch of [{id:1},{head_sha:'b'.repeat(40)},{status:'in_progress'},{conclusion:'failure'},{head_branch:'main'}])assert.throws(()=>checkRuns({...stage,...patch},prior,artifact,old))
   assert.throws(()=>checkRuns(stage,{...prior,conclusion:'failure'},artifact,old))
+  assert.throws(()=>checkRuns(stage,{...prior,head_sha:'b'.repeat(40)},artifact,old))
   assert.throws(()=>checkRuns(stage,prior,{...artifact,expired:true},old))
   assert.throws(()=>checkRuns(stage,prior,artifact,{...old,id:1}))
 })
-test('old 22 and new 33 ad reports must be exact, no real advertiser calls',()=>{
-  const report={authorizedStockPages:21,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:99,realAdClicks:0,realImpressions:0}
-  validateAdReport(report,21,6)
-  validateAdReport({...report,authorizedStockPages:13,authorizedAdditionalValuationPages:3,mobileConditions:66},13,3)
-  for(const patch of [{mobileConditions:98},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:13},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},21,6))
+test('old 33 and new 37 ad reports must be exact, no real advertiser calls',()=>{
+  const report={authorizedStockPages:25,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:111,realAdClicks:0,realImpressions:0}
+  validateAdReport(report,25,6)
+  validateAdReport({...report,authorizedStockPages:21,authorizedAdditionalValuationPages:6,mobileConditions:99},21,6)
+  for(const patch of [{mobileConditions:110},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:21},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...report,...patch},25,6))
 })
 test('abort all non-origin traffic, require exact audited code edits',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-growth-'))
@@ -49,3 +50,4 @@ test('empty or different live baseline cannot pass',()=>{
   assert.throws(()=>checkPackage('<urlset/>','<urlset/>',{}, {}, {},'<urlset/>',{}))
   assert.throws(()=>checkPackage('<loc>https://evil.example/</loc>','',{}, {}, {},'',{}))
 })
+
