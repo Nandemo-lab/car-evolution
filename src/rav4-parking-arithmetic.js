@@ -14,3 +14,23 @@ export function parkingArithmetic(entranceWidth, entranceHeight, desiredSideMarg
     meetsDesiredSideMargin: entranceWidth - car.width >= 2 * desiredSideMargin,
   }))
 }
+
+// Additional body-envelope comparison; never determines practical parking fit.
+// The third vehicle is the launch-spec HEV Adventure, independently scoped in
+// the comparison's existing Toyota sources. Its turning radius is not inferred.
+const envelopes=[
+  {...official[0],length:4600},
+  {...official[1],length:4600},
+  {label:'2025年 HEV Adventure',length:4620,width:1880,height:1680,radius:null},
+]
+export function rav4ParkingEnvelope(entranceWidth,entranceHeight,desiredSideMargin,usableDepth) {
+  if (![entranceWidth,entranceHeight,desiredSideMargin,usableDepth].every(Number.isSafeInteger) ||
+      !parkingArithmetic(entranceWidth,entranceHeight,desiredSideMargin) ||
+      usableDepth<=0 || usableDepth>20000) return null
+  return envelopes.map(car=>({...car,
+    remainingWidth:entranceWidth-car.width,
+    remainingHeight:entranceHeight-car.height,
+    remainingDepth:usableDepth-car.length,
+    meetsDesiredSideMargin:entranceWidth-car.width>=2*desiredSideMargin,
+  }))
+}

@@ -3,7 +3,7 @@ export default {
   "vehicle": "RAV4",
   "intent": "50-vs-60",
   "eyebrow": "TOYOTA · 2019 / 2025 · HEV E-FOUR",
-  "heading": "RAV4 50系と新型60系<br />違い・見分け方",
+  "heading": "RAV4 50系と新型60系<br />違い・サイズ・見分け方",
   "intro": "2019年発売の5代目HYBRID Gと、2025年12月発売の6代目HEV Zを比較。国内仕様の2.5Lハイブリッド・E-Fourを基準に、顔つき、サイズ、購入時の確認条件を整理します。",
   "answer": {
     "title": "全長と全幅は同じ。車庫では回転半径も確認。",
