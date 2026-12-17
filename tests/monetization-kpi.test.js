@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseComparison } from '../src/monetization-kpi.js'
-const base = {site:'carvista.jp',period:'2026-12'}
+const base = {site:'carvista.jp',period:'2026-12',expectedA8Partners:['a8_test']}
 const row = {partner:'a8_test',event:'click_vehicle_valuation',pagePath:'/cars/noah.html',slot:'car-before-back-home',device:'mobile',clicks:2}
 test('unavailable metrics stay null and never become zero earnings', () => {
   const result = summarizeMonthlyKpi(base)
@@ -32,7 +32,7 @@ test('no raw URL, PII, duplicate aggregate rows, or negative/fractional counts a
   assert.throws(()=>summarizeMonthlyKpi({...base,site:'wrong-site.test'}))
 })
 test('only explicit empty aggregate is zero; absent rows for a partner stay unknown and comparisons propagate unknowns',() => {
-  const result = summarizeMonthlyKpi({...base,ga4ExportComplete:true,a8ExportComplete:true,ga4AffiliateRows:[row],a8Programs:[]})
+  const result = summarizeMonthlyKpi({...base,expectedA8Partners:[],ga4ExportComplete:true,a8ExportComplete:true,ga4AffiliateRows:[row],a8Programs:[]})
   assert.equal(result.a8ConfirmedYen,0)
   const partial=summarizeMonthlyKpi({...base,ga4AffiliateRows:[row],a8Programs:[]})
   assert.equal(partial.ga4ClickEvents,null)
@@ -90,7 +90,7 @@ test('zero exposure or conflicting reported clicks suppresses rate, preserves ra
   assert.equal(zero.gscCtr,null)
   assert.equal(zero.a8ReportedCtr,null)
   assert.equal(zero.ga4AffiliateEventsPerPageView,null)
-  const invalid=summarizeMonthlyKpi({...base,gscClicks:4,gscImpressions:2,a8ExportComplete:true,
+  const invalid=summarizeMonthlyKpi({...base,expectedA8Partners:['a8_test','other'],gscClicks:4,gscImpressions:2,a8ExportComplete:true,
     a8Programs:[{partner:'a8_test',a8Impressions:0,a8Clicks:2},{partner:'other',a8Impressions:10,a8Clicks:2}]})
   assert.equal(invalid.a8Impressions,10)
   assert.equal(invalid.a8Clicks,4)
@@ -142,4 +142,23 @@ test('managed view dwell diagnostics do not mix A8 impressions, pre-instrumentat
   assert.equal(summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[{...managedVisibility.rows[0],clicks:null}]}}).managedVisibility.clicks,null)
   assert.throws(()=>summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[...managedVisibility.rows,managedVisibility.rows[0]]}}),/Duplicate/)
   assert.throws(()=>summarizeMonthlyKpi({...base,managedVisibility:{...managedVisibility,rows:[{...managedVisibility.rows[0],pagePath:'/test.html?vin=no'}]}}),/Invalid/)
+})
+
+test('two-program scope must be verified before claiming total earnings or net profit',()=>{
+ const known={...base,expectedA8Partners:['a8_carnext','a8_gulliver'],a8ExportComplete:true,adsenseConfirmedYen:0,operatingCostYen:0,
+  a8Programs:[{partner:'a8_carnext',a8Impressions:14080,a8Clicks:2,generated:0,confirmedYen:0}]}
+ const partial=summarizeMonthlyKpi(known)
+ assert.equal(partial.a8ScopeStatus,'program-scope-mismatch')
+ assert.deepEqual(partial.missingA8Partners,['a8_gulliver'])
+ assert.equal(partial.a8ExportComplete,false)
+ assert.equal(partial.a8ConfirmedYen,null)
+ assert.equal(partial.netConfirmedYen,null)
+ assert.equal(partial.partnerAggregates.find(p=>p.partner==='a8_gulliver').a8Clicks,null)
+ assert.equal(partial.partnerAggregates.find(p=>p.partner==='a8_carnext').a8Clicks,2)
+ const complete=summarizeMonthlyKpi({...known,a8Programs:[...known.a8Programs,{partner:'a8_gulliver',a8Impressions:0,a8Clicks:0,generated:0,confirmedYen:0}]})
+ assert.equal(complete.a8ScopeStatus,'scope-match'); assert.equal(complete.a8ConfirmedYen,0); assert.equal(complete.netConfirmedYen,0)
+ const unexpected=summarizeMonthlyKpi({...known,expectedA8Partners:['different_program']})
+ assert.deepEqual(unexpected.unexpectedA8Partners,['a8_carnext']);assert.equal(unexpected.netConfirmedYen,null)
+ assert.equal(summarizeMonthlyKpi({...known,expectedA8Partners:null}).a8ScopeStatus,'inventory-unverified')
+ assert.throws(()=>summarizeMonthlyKpi({...known,expectedA8Partners:['a8_carnext','a8_carnext']}),/Invalid A8 expected/)
 })
