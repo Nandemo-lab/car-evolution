@@ -95,3 +95,48 @@ test('both existing articles render their own documented trim defaults without p
   assert.match(html,/メーカー公式資料/)
   assert.match(html,/\/src\/ownership-calculator-entry\.js/)
 })
+
+const stepwgn = powertrainGuides.find(guide => guide.slug === 'stepwgn-2022-gas-vs-ehev-choice')
+
+test('SPADA FF 7-seat historically sourced fuel and price scenarios distinguish city and highway usage', () => {
+  const scenario = { distance: 10000, fuelPrice: 170, gasTotal: 3257100,
+    hybridTotal: 3641000, gasEconomy: 13.7, hybridEconomy: 19.6, holdingYears: 5 }
+  const standard = compareOwnership(scenario)
+  assert.equal(standard.purchaseGap, 383900)
+  assert.equal(Math.round(standard.annualSaving), 37353)
+  assert.equal(Math.round(standard.fuelIncludedGap), 197136)
+  assert.equal(Math.ceil(standard.breakEvenAnnualDistance), 20556)
+  for (const [gasEconomy, hybridEconomy, savings, gap] of [
+    [10.4, 19.3, 75379, 7007], [15.3, 19.2, 22569, 271053]
+  ]) {
+    const result = compareOwnership({ ...scenario, gasEconomy, hybridEconomy })
+    assert.equal(Math.round(result.annualSaving), savings)
+    assert.equal(Math.round(result.fuelIncludedGap), gap)
+  }
+  assert.equal(standard.adjusted, null)
+})
+
+test('SPADA configuration fails closed without exact official WLTC and source, with unfilled costs and same-render HTML', () => {
+  const calculator = ownershipCalculatorFor(stepwgn)
+  assert.equal(calculator.modulePath, '/src/ownership-calculator-entry.js')
+  assert.match(calculator.html, /SPADA・FF・7人/)
+  assert.match(calculator.html, /name="gasEconomy"[^>]*value="13\.7"/)
+  assert.match(calculator.html, /name="hybridEconomy"[^>]*value="19\.6"/)
+  assert.throws(() => ownershipCalculatorFor({ ...stepwgn,
+    sources: stepwgn.sources.filter(source => !source.url.includes('/2025/webcatalog/performance/'))
+  }), /do not match/)
+  assert.throws(() => ownershipCalculatorFor({ ...stepwgn, rows: sienta.rows }), /do not match/)
+  for (const key of ['fuelPrice','gasTotal','hybridTotal','gasNonFuelAnnual','hybridNonFuelAnnual','gasResale','hybridResale']) {
+    const field = calculator.html.match(new RegExp(`<input name="${key}"[^>]*>`))?.[0]
+    assert.ok(field, key)
+    assert.doesNotMatch(field,/\bvalue=/)
+  }
+  const root = new URL('../', import.meta.url)
+  execFileSync(process.execPath,['scripts/render-powertrain-guides.mjs',`--slug=${stepwgn.slug}`,'--check'],{cwd:root})
+  const html = readFileSync(new URL(`../${stepwgn.slug}.html`,import.meta.url),'utf8')
+  assert.match(html,/約19\.7万円/)
+  assert.match(html,/約0\.7万円/)
+  assert.match(html,/約27\.1万円/)
+  assert.match(html,/2022年発売資料、燃費は2025年4月終了モデル/)
+  assert.match(html,/AIR・FF・7人で購入額と動力を比較/)
+})

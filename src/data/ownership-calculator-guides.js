@@ -9,6 +9,14 @@ const configs = Object.freeze({
     context: 'S-Zの2022年7人乗り同士に限る例です。S-G・8人乗りやE-Fourへこの初期値を流用せず、個別諸元を確認してください。',
     modulePath: '/src/voxy-fuel-choice.js'
   },
+  'stepwgn-2022-gas-vs-ehev-choice': {
+    prefix: 'stepwgn', firstLabel: 'SPADA ガソリン車', secondLabel: 'SPADA e:HEV車',
+    firstEconomy: 13.7, secondEconomy: 19.6,
+    sourceUrls: ['https://www.honda.co.jp/auto-archive/stepwgn/normal/2025/webcatalog/performance/', 'https://global.honda/jp/news/2022/4220526-stepwgn.html'],
+    intro: '6代目の2025年4月終了モデルのHonda公式性能ページで確認したSPADA・FFの公表WLTC 13.7／19.6km/Lが燃費の初期値です。比較する中古SPADAの支払総額と実際の給油単価を入力してください。',
+    context: 'SPADA・FF・7人同士を想定した計算です。AIR、PREMIUM LINE、4WD、2025年以降の改良車に初期値を流用しないでください。3列目使用時の荷物、2列目の通路、車庫でのテールゲート開閉は金額と別に判断します。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'sienta-10-gas-vs-hybrid-choice': {
     prefix: 'sienta', firstLabel: 'ガソリン車', secondLabel: 'ハイブリッド車',
     firstEconomy: 18.3, secondEconomy: 28.2,
