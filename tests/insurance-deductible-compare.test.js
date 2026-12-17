@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { compareInsuranceDeductibles } from '../src/insurance-deductible-compare.js'
+import { compareInsuranceDeductibles, insuranceRepairThreshold } from '../src/insurance-deductible-compare.js'
 
 test('two written quotes can reverse their first-year cash order under one covered repair', () => {
   const actual = compareInsuranceDeductibles({ premiumAYen: 70000, deductibleAYen: 50000,
@@ -30,4 +30,35 @@ test('cash available at repair is tested against deductible, without charging an
   assert.equal(result.firstCoveredRepairDifferenceYen, -30000)
   assert.equal(compareInsuranceDeductibles({ ...quote, repairCashYen: '' }).repairCashYen, undefined)
   assert.throws(() => compareInsuranceDeductibles({ ...quote, repairCashYen: '-1' }), RangeError)
+})
+
+test('one covered repair break-even handles strict crossing, ties and no crossing without odds', () => {
+  const f=(pa,da,pb,db)=>insuranceRepairThreshold({premiumAYen:pa,deductibleAYen:da,premiumBYen:pb,deductibleBYen:db})
+  assert.deepEqual(f(70000,50000,50000,100000),{kind:'switch',repairYen:70000,lowerBefore:'B',lowerAfter:'A'})
+  assert.deepEqual(f(50000,100000,70000,50000),{kind:'switch',repairYen:70000,lowerBefore:'A',lowerAfter:'B'})
+  assert.deepEqual(f(70000,50000,70000,100000),{kind:'equal-through',repairYen:50000,lowerAfter:'A'})
+  assert.deepEqual(f(100000,50000,50000,100000),{kind:'equal-from',repairYen:100000,lowerBefore:'B'})
+  assert.deepEqual(f(110000,50000,50000,100000),{kind:'no-switch',lower:'B'})
+  assert.deepEqual(f(50000,50000,70000,50000),{kind:'no-switch',lower:'A'})
+  assert.deepEqual(f(0,0,0,0),{kind:'all-equal'})
+  assert.throws(()=>f('',0,0,0),RangeError)
+})
+test('crossing is consistent with the existing exact first-repair comparison at boundary ±1 yen', () => {
+  const q={premiumAYen:70000,deductibleAYen:50000,premiumBYen:50000,deductibleBYen:100000}
+  const threshold=insuranceRepairThreshold(q)
+  assert.equal(compareInsuranceDeductibles({...q,repairYen:threshold.repairYen-1}).firstCoveredRepairDifferenceYen,1)
+  assert.equal(compareInsuranceDeductibles({...q,repairYen:threshold.repairYen}).firstCoveredRepairDifferenceYen,0)
+  assert.equal(compareInsuranceDeductibles({...q,repairYen:threshold.repairYen+1}).firstCoveredRepairDifferenceYen,-1)
+})
+
+test('threshold classifications match exact cash arithmetic across bounded integer cases',()=>{
+  for(let pa=0;pa<=5;pa++)for(let da=0;da<=5;da++)for(let pb=0;pb<=5;pb++)for(let db=0;db<=5;db++){
+    const q={premiumAYen:pa,deductibleAYen:da,premiumBYen:pb,deductibleBYen:db}
+    const x=insuranceRepairThreshold(q)
+    const rank=plan=>plan==='A'?-1:1
+    for(let r=0;r<=7;r++){
+      const expected=x.kind==='all-equal'?0:x.kind==='no-switch'?rank(x.lower):x.kind==='switch'?(r===x.repairYen?0:r<x.repairYen?rank(x.lowerBefore):rank(x.lowerAfter)):x.kind==='equal-through'?(r<=x.repairYen?0:rank(x.lowerAfter)):(r>=x.repairYen?0:rank(x.lowerBefore))
+      assert.equal(Math.sign(compareInsuranceDeductibles({...q,repairYen:r}).firstCoveredRepairDifferenceYen),expected)
+    }
+  }
 })

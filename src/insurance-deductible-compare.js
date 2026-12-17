@@ -33,3 +33,26 @@ export function compareInsuranceDeductibles({ premiumAYen, deductibleAYen, premi
     }),
   }
 }
+
+/** Compare premium + own repair cost over the entire one-covered-repair range.
+ * The function assumes the same coverage and repair within policy limits.
+ * No accident likelihood, later premiums or recommendation is inferred.
+ */
+export function insuranceRepairThreshold({ premiumAYen, deductibleAYen, premiumBYen, deductibleBYen }) {
+  const pa = yen(premiumAYen, 'Aの年間保険料')
+  const da = yen(deductibleAYen, 'Aの1回目免責金額')
+  const pb = yen(premiumBYen, 'Bの年間保険料')
+  const db = yen(deductibleBYen, 'Bの1回目免責金額')
+  const first = pa - pb
+  const last = first + da - db
+  const low = Math.min(da, db), high = Math.max(da, db)
+  const lower = difference => difference < 0 ? 'A' : 'B'
+  if (first === 0 && last === 0) return { kind: 'all-equal' }
+  if (first === 0) return { kind: 'equal-through', repairYen: low, lowerAfter: lower(last) }
+  if (last === 0) return { kind: 'equal-from', repairYen: high, lowerBefore: lower(first) }
+  if (Math.sign(first) !== Math.sign(last)) return {
+    kind: 'switch', repairYen: low + Math.abs(first),
+    lowerBefore: lower(first), lowerAfter: lower(last),
+  }
+  return { kind: 'no-switch', lower: lower(first) }
+}
