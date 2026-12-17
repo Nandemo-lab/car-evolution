@@ -11,7 +11,7 @@ const sitemap=await readFile((process.argv[3]||'dist')+'/sitemap.xml','utf8')
 const paths=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname))
 const candidates=[...new Set(Object.values(managedCampaigns).flatMap(c=>c.scope?.paths??[]))]
 const offers=candidates.map(path=>selectManagedAffiliate(path,{pageKind:'guide'}))
-assert.equal(offers.filter(o=>o?.key==='usedCarSearch').length,25,'authorized stock guides')
+assert.equal(offers.filter(o=>o?.key==='usedCarSearch').length,29,'authorized stock guides')
 assert.equal(offers.filter(o=>o?.key==='valuation').length,6,'authorized nonoverlap sale guides')
 assert.ok(candidates.every(path=>paths.has(path)),'all authorized paths are in this package')
 const browser=await chromium.launch({headless:true})

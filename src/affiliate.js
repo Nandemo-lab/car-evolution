@@ -5,7 +5,7 @@ export const managedCampaigns = Object.freeze({
     state: 'verified-active', partner: 'a8_idom_stock_inquiry_04_0916',
     evidence: 'a8-20261217-carvista-approved-material', verifiedAt: '2026-12-16T23:09:00Z', reviewBy: '2026-12-30T23:09:00Z', expiresAt: null,
     approvedMat: '4BGVY4 36B8XE 9QU NVP2Q', creativeHtml: "<A href=\"https://px.a8.net/svt/ejp?a8mat=4BGVY4+36B8XE+9QU+NVP2Q\" rel=\"nofollow\">ガリバーの中古車探しのエージェント</A> <img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BGVY4+36B8XE+9QU+NVP2Q\" alt=\"\">",
-    scope: Object.freeze({paths: Object.freeze(["/noah-80-used-check.html","/voxy-80-used-check.html","/n-box-jf1-used-check.html","/n-box-jf3-used-check.html","/serena-c27-powertrain-used-check.html","/serena-c28-seats-check.html","/noah-voxy-80-used-compare.html","/sienta-freed-family-compare.html","/roomy-solio-family-compare.html","/voxy80-serena-c27-family-compare.html","/sienta-170-funbase-used-check.html","/n-box-jf5-used-check.html","/voxy-90-grade-seats-check.html","/stepwgn-rp-family-used-check.html","/spacia-mk94s-family-used-check.html","/spacia-mk53s-used-check.html","/prius-30-50-used-check.html","/solio-family-used-check.html","/freed-2024-seats-used-check.html","/noah-voxy-90-used-check.html","/serena-c27-c28-propilot-used-check.html","/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html","/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html","/aqua-nhp10-2011-l-vs-s-ff-used-value.html","/roomy-2020-custom-gt-ff-vs-g-4wd-used.html"]), autoIntents: Object.freeze([])}),
+    scope: Object.freeze({paths: Object.freeze(["/noah-80-used-check.html","/voxy-80-used-check.html","/n-box-jf1-used-check.html","/n-box-jf3-used-check.html","/serena-c27-powertrain-used-check.html","/serena-c28-seats-check.html","/noah-voxy-80-used-compare.html","/sienta-freed-family-compare.html","/roomy-solio-family-compare.html","/voxy80-serena-c27-family-compare.html","/sienta-170-funbase-used-check.html","/n-box-jf5-used-check.html","/voxy-90-grade-seats-check.html","/stepwgn-rp-family-used-check.html","/spacia-mk94s-family-used-check.html","/spacia-mk53s-used-check.html","/prius-30-50-used-check.html","/solio-family-used-check.html","/freed-2024-seats-used-check.html","/noah-voxy-90-used-check.html","/serena-c27-c28-propilot-used-check.html","/noah-80-2019-x-eight-vs-si-wxb2-eight-used.html","/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html","/aqua-nhp10-2011-l-vs-s-ff-used-value.html","/roomy-2020-custom-gt-ff-vs-g-4wd-used.html","/levorg-vm-vn-eyesight-x-used.html","/cx5-kf-2023-xd-smart-mt-vs-proactive-at-ff-used.html","/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html","/used-car-estimate-repair-warranty-total.html"]), autoIntents: Object.freeze([])}),
   }),
   valuation: Object.freeze({
     state: 'verified-active', partner: 'a8_s00000014380003',
@@ -90,6 +90,10 @@ export const purchasePages = new Set([
   '/voxy-80-2019-zs-vs-kirameki2-eight-power-door-repair.html',
   '/aqua-nhp10-2011-l-vs-s-ff-used-value.html',
   '/roomy-2020-custom-gt-ff-vs-g-4wd-used.html',
+  '/levorg-vm-vn-eyesight-x-used.html',
+  '/cx5-kf-2023-xd-smart-mt-vs-proactive-at-ff-used.html',
+  '/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html',
+  '/used-car-estimate-repair-warranty-total.html',
 ])
 
 const purchaseAdvice = {

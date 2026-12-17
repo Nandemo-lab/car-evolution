@@ -17,10 +17,10 @@ const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixtu
   verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('authenticated candidate activates 25 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
+test('authenticated candidate activates 29 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
   const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
   const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
-  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,25)
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,29)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
@@ -130,5 +130,17 @@ test('four purchase-intent comparison guides retain single verified placement an
     assert.equal(result.cutoff,Date.parse('2026-12-30T23:09:00Z'));
     assert.equal(managedAffiliateHtml(pagePath,{now:result.cutoff}),null);
     assert.equal(managedAffiliateHtml(pagePath,{now,pageKind:'comparison'}),null);
+  }
+})
+
+
+test('four additional independently reviewed used-car decisions stay within scope and stop at expiry',()=>{
+  for(const path of ["/levorg-vm-vn-eyesight-x-used.html","/cx5-kf-2023-xd-smart-mt-vs-proactive-at-ff-used.html","/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html","/used-car-estimate-repair-warranty-total.html"]) {
+    assert.equal(selectManagedAffiliate(path,{now})?.key,'usedCarSearch',path)
+    const result=managedAffiliateHtml(path,{now})
+    assert.match(result.html,/PR・広告/)
+    assert.equal((result.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(managedAffiliateHtml(path,{now:result.cutoff}),null)
+    assert.equal(managedAffiliateHtml(path,{now,pageKind:'comparison'}),null)
   }
 })
