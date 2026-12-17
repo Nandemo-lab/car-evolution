@@ -75,6 +75,7 @@ if (form) {
   candidateKeys = sharedAlignment.keys
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
+  if (['#buyer-planning', '#verified-vehicle-finder'].includes(location.hash)) finder.open = true
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
     <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。絞り込み条件はこのタブ内で引き継ぎます。</p>
     <div class="vehicle-filter-controls">
@@ -94,6 +95,14 @@ if (form) {
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
     <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
   form.after(finder)
+  const revealFinder = () => {
+    if (['#verified-vehicle-finder', '#buyer-planning'].includes(location.hash)) {
+      finder.open = true
+      requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
+    }
+  }
+  window.addEventListener('hashchange', revealFinder)
+  revealFinder()
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   let visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
