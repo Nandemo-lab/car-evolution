@@ -35,7 +35,7 @@ function sumKnown(rows, key) {
   return rows.reduce((sum,row) => sum+row[key],0)
 }
 export function summarizeMonthlyKpi(data) {
-  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','adsenseConfirmedYen','operatingCostYen','managedVisibility','legacyVisibility'], 'report')
+  validateKeys(data, ['period','site','pageViews','ga4Users','gscClicks','gscImpressions','gscAveragePosition','ga4AffiliateRows','ga4ExportComplete','a8Programs','a8ExportComplete','expectedA8Partners','adsenseConfirmedYen','operatingCostYen','managedVisibility','legacyVisibility'], 'report')
   if (!periodPattern.test(data.period) || data.site !== 'carvista.jp') throw new Error('Invalid report period or site')
   const ga4 = data.ga4AffiliateRows
   const a8 = data.a8Programs
@@ -43,7 +43,6 @@ export function summarizeMonthlyKpi(data) {
     if (data[key] != null && typeof data[key] !== 'boolean') throw new Error('Invalid completeness flag: '+key)
   }
   const ga4Complete = data.ga4ExportComplete === true && Array.isArray(ga4)
-  const a8Complete = data.a8ExportComplete === true && Array.isArray(a8)
   if (ga4 != null && !Array.isArray(ga4)) throw new Error('Invalid GA4 aggregate')
   if (a8 != null && !Array.isArray(a8)) throw new Error('Invalid A8 aggregate')
   const ga4Seen = new Set(), a8Seen = new Set()
@@ -64,7 +63,16 @@ export function summarizeMonthlyKpi(data) {
     money(row.generatedYen,'A8 generated reward')
     money(row.confirmedYen,'A8 confirmed reward')
   }
-  const partners = [...new Set([...(ga4 ?? []).map(r=>r.partner), ...(a8 ?? []).map(r=>r.partner)])].sort().map(partner => {
+  // A report's completeness checkbox alone cannot establish site-wide scope.
+  // The period-specific inventory must include every program that could accrue
+  // confirmed revenue during that period, including stopped programs with open settlements.
+  const expected = data.expectedA8Partners
+  if (expected != null && (!Array.isArray(expected) || expected.some(p=>typeof p!=='string'||!partnerPattern.test(p)) || new Set(expected).size!==expected.length)) throw Error('Invalid A8 expected program inventory')
+  const missingA8Partners = expected == null || a8 == null ? null : expected.filter(p=>!a8Seen.has(p)).sort()
+  const unexpectedA8Partners = expected == null || a8 == null ? null : [...a8Seen].filter(p=>!expected.includes(p)).sort()
+  const a8ScopeStatus = expected == null ? 'inventory-unverified' : a8 == null ? 'export-unavailable' : missingA8Partners.length || unexpectedA8Partners.length ? 'program-scope-mismatch' : 'scope-match'
+  const a8Complete = data.a8ExportComplete === true && a8ScopeStatus === 'scope-match'
+  const partners = [...new Set([...(ga4 ?? []).map(r=>r.partner), ...(a8 ?? []).map(r=>r.partner), ...(a8 != null ? expected ?? [] : [])])].sort().map(partner => {
     const g = ga4 == null ? null : ga4.filter(r => r.partner === partner)
     const a = a8?.find(r => r.partner === partner)
     // An absent program row is unknown, not zero: an export may be partial.
@@ -94,11 +102,13 @@ export function summarizeMonthlyKpi(data) {
   const gscImpressions = count(data.gscImpressions,'GSC impressions')
   const gscAveragePosition = averagePosition(data.gscAveragePosition)
   const qualityWarnings = []
+  if (data.a8ExportComplete === true && a8ScopeStatus !== 'scope-match') qualityWarnings.push('a8-program-scope-unverified')
   if (a8CtrInconsistent) qualityWarnings.push('a8-reported-clicks-exceed-impressions')
   if (gscClicks != null && gscImpressions != null && gscClicks > gscImpressions) qualityWarnings.push('gsc-clicks-exceed-impressions')
   return { period:data.period, site:data.site, pageViews, ga4Users, gscClicks, gscImpressions, gscAveragePosition,
     gscCtr:reportedCtr(gscClicks,gscImpressions),
     ga4ExportComplete:ga4Complete, a8ExportComplete:a8Complete,
+    a8ScopeStatus, missingA8Partners, unexpectedA8Partners,
     ga4ClickEvents, ga4AffiliateEventsPerPageView:ratio(ga4ClickEvents,pageViews),
     a8Clicks, a8Impressions, a8ReportedCtr:a8CtrInconsistent ? null : reportedCtr(a8Clicks,a8Impressions),
     a8PeriodConfirmedYenPerClick:ratio(a8ConfirmedYen,a8Clicks), qualityWarnings,
