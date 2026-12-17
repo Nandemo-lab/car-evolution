@@ -61,3 +61,61 @@ test('release comparisons exclude deployment day and withhold incomplete/unsettl
   assert.throws(()=>summarizeAffiliateReleaseComparison({before:{...before,end:'2026-12-17'}}))
   assert.throws(()=>summarizeAffiliateReleaseComparison({before:{...before,timezone:'UTC'}}))
 })
+
+test('same-source CTR, observed-period earnings and GA4 event frequency stay distinct',()=>{
+  const result=summarizeMonthlyKpi({...base,pageViews:100,ga4Users:80,gscClicks:15,gscImpressions:500,gscAveragePosition:9.26,
+    ga4ExportComplete:true,ga4AffiliateRows:[row],a8ExportComplete:true,
+    a8Programs:[{partner:'a8_test',a8Impressions:200,a8Clicks:4,generated:3,confirmedYen:100}]})
+  assert.equal(result.ga4Users,80)
+  assert.equal(result.gscCtr,.03)
+  assert.equal(result.gscAveragePosition,9.26)
+  assert.equal(result.ga4AffiliateEventsPerPageView,.02)
+  assert.equal(result.a8Impressions,200)
+  assert.equal(result.a8ReportedCtr,.02)
+  assert.equal(result.a8PeriodConfirmedYenPerClick,25)
+  assert.equal(result.partnerAggregates[0].a8ReportedCtr,.02)
+  assert.equal(result.partnerAggregates[0].a8PeriodConfirmedYenPerClick,25)
+  assert.deepEqual(result.qualityWarnings,[])
+  const partial = summarizeMonthlyKpi({...base,a8Programs:[{partner:'a8_test',a8Impressions:200,a8Clicks:4}]})
+  assert.equal(partial.a8Impressions,null)
+  assert.equal(partial.a8ReportedCtr,null)
+  assert.equal(partial.partnerAggregates[0].a8ReportedCtr,null)
+  const incompleteImpressions=summarizeMonthlyKpi({...base,a8ExportComplete:true,a8Programs:[{partner:'a8_test',a8Clicks:4}]})
+  assert.equal(incompleteImpressions.a8Impressions,null)
+  assert.equal(incompleteImpressions.a8ReportedCtr,null)
+})
+test('zero exposure or conflicting reported clicks suppresses rate, preserves raw counts',()=>{
+  const zero=summarizeMonthlyKpi({...base,pageViews:0,ga4ExportComplete:true,ga4AffiliateRows:[],
+    gscClicks:0,gscImpressions:0,a8ExportComplete:true,a8Programs:[{partner:'a8_test',a8Impressions:0,a8Clicks:0}]})
+  assert.equal(zero.gscCtr,null)
+  assert.equal(zero.a8ReportedCtr,null)
+  assert.equal(zero.ga4AffiliateEventsPerPageView,null)
+  const invalid=summarizeMonthlyKpi({...base,gscClicks:4,gscImpressions:2,a8ExportComplete:true,
+    a8Programs:[{partner:'a8_test',a8Impressions:0,a8Clicks:2},{partner:'other',a8Impressions:10,a8Clicks:2}]})
+  assert.equal(invalid.a8Impressions,10)
+  assert.equal(invalid.a8Clicks,4)
+  assert.equal(invalid.a8ReportedCtr,null)
+  assert.equal(invalid.gscCtr,null)
+  assert.equal(invalid.partnerAggregates[0].a8ReportedCtr,null)
+  assert.deepEqual(invalid.qualityWarnings,['a8-reported-clicks-exceed-impressions','gsc-clicks-exceed-impressions'])
+  for (const report of [{ga4Users:-1},{gscImpressions:-1},{gscAveragePosition:0},{a8Programs:[{partner:'a8_test',a8Impressions:1.2}]}]) {
+    assert.throws(()=>summarizeMonthlyKpi({...base,...report}))
+  }
+})
+test('rates and source-settled metrics support release-window and monthly deltas safely',()=>{
+  const data={...base,pageViews:100,ga4Users:75,gscClicks:15,gscImpressions:500,gscAveragePosition:8.5,ga4ExportComplete:true,
+    ga4AffiliateRows:[row],a8ExportComplete:true,a8Programs:[{partner:'a8_test',a8Impressions:200,a8Clicks:4,confirmedYen:100}]}
+  const earlier=summarizeMonthlyKpi({...data,period:'2026-11',gscClicks:10})
+  const later=summarizeMonthlyKpi(data)
+  assert(Math.abs(compareMonthlyKpi(later,earlier).gscCtr-.01)<1e-10)
+  const before={start:'2026-12-10',end:'2026-12-16',asOfDate:'2026-12-20',timezone:'Asia/Tokyo',
+    ga4SettledThrough:'2026-12-16',a8SettledThrough:'2026-12-16',gscSettledThrough:'2026-12-16',report:data}
+  const after={start:'2026-12-18',end:'2026-12-24',asOfDate:'2026-12-27',timezone:'Asia/Tokyo',
+    ga4SettledThrough:'2026-12-23',a8SettledThrough:'2026-12-23',gscSettledThrough:'2026-12-23',report:data}
+  const result=summarizeAffiliateReleaseComparison({before,after})
+  for (const key of ['ga4Users','gscImpressions','gscAveragePosition','gscCtr','a8Impressions','a8ReportedCtr','a8PeriodConfirmedYenPerClick','ga4AffiliateEventsPerPageView']) {
+    assert.notEqual(result.before.report[key],null,key)
+    assert.equal(result.after.report[key],null,key)
+    assert.equal(result.changes[key],null,key)
+  }
+})

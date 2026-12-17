@@ -102,8 +102,8 @@ export default {
     { href: '/rav4-50-vs-60.html', label: 'RAV4 50系・60系の違い', title: 'RAV4 50系と60系の違い', description: 'ひと回り大きいToyota SUVを比較。', image: '/images/cars/rav4/axan64-2025-hev-z.webp' },
   ],
   seo: {
-    title: 'カローラ クロス 歴代・型式と2023/2025年改良の違い | CarVista',
-    description: 'トヨタ カローラ クロスの2021年発売、2023年・2025年改良を整理。型式、外観の見分け方、グレード差、中古車購入時の確認順を公式資料で解説します。',
+    title: 'カローラクロスの年式・型式・2023/2025年改良の違い｜中古車と用品選び | CarVista',
+    description: 'カローラクロス10系の2021年・2023年・2025年の年式差、型式、外観とグレードを公式資料で比較。中古車予算、タイヤ、フロアマット等の用品購入前に適合・工賃を確認する手順も解説します。',
   },
   defaultIndex: 0,
   generations,
