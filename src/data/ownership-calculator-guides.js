@@ -9,6 +9,14 @@ const configs = Object.freeze({
     context: 'S-Zの2022年7人乗り同士に限る例です。S-G・8人乗りやE-Fourへこの初期値を流用せず、個別諸元を確認してください。',
     modulePath: '/src/voxy-fuel-choice.js'
   },
+  'serena-c28-gas-vs-epower-choice': {
+    prefix: 'serena', firstLabel: 'ハイウェイスターV ガソリン車', secondLabel: 'e-POWER ハイウェイスターV',
+    firstEconomy: 13.0, secondEconomy: 19.3,
+    sourceUrls: ['https://history.nissan.co.jp/ARCHIVES/PDF/SERENA/C28/20221128/serena_specsheet.pdf#page=3', 'https://global.nissannews.com/ja-JP/releases/221128-01-j'],
+    intro: '初期C28・2WD・8人のハイウェイスターV同士で、日産の旧型主要諸元に掲載されたWLTC 13.0／19.3km/Lを初期値にしています。e-POWERはガソリンで発電するため両候補とも給油単価で比較できます。2022年発表の希望小売価格ではなく、購入候補の実際の支払総額を入力してください。',
+    context: '初期の2WD・8人用です。LUXION、e-4ORCE、4WDや後年のグレード変更車へ数値を流用しないでください。機械式駐車場の重量上限や必要な運転支援、チャイルドシート装着時の通路・三列目は費用とは別に確認します。',
+    modulePath: '/src/ownership-calculator-entry.js'
+  },
   'stepwgn-2022-gas-vs-ehev-choice': {
     prefix: 'stepwgn', firstLabel: 'SPADA ガソリン車', secondLabel: 'SPADA e:HEV車',
     firstEconomy: 13.7, secondEconomy: 19.6,
