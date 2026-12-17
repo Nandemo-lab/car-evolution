@@ -8,7 +8,7 @@ export function mountRav4ParkingWorksheet(root) {
   section.dataset.rav4Parking = ''
   section.id = 'rav4-parking-size-check'
   section.innerHTML = `<h2>50系・60系（Z / Adventure）の車庫寸法を比べる</h2>
-    <p>2019年HYBRID G、2025年HEV Z、2025年HEV Adventureの公式車体外寸と利用者の入力値との差を計算します。GとZは全長4,600mm・全幅1,855mm、Adventureは全長4,620mm・全幅1,880mmです。ミラー、屋根用品、曲がり角、ドア開閉と前後の安全余裕は含みません。車体重量制限も別に確認してください。</p>
+    <p>2019年HYBRID G、2025年HEV Z、2025年HEV Adventureの公式車体外寸と利用者の入力値との差を計算します。GとZは全長4,600mm・全幅1,855mm、Adventureは全長4,620mm・全幅1,880mmです。ミラー・屋根用品、入口の柱、曲がり角、ドア開閉と前後の安全余裕は含みません。車体重量制限も別に確認してください。</p>
     <form><label>入口の有効幅（mm）<input name="width" type="number" min="1" max="10000" inputmode="numeric" required></label>
       <label>入口の有効高さ（mm）<input name="height" type="number" min="1" max="10000" inputmode="numeric" required></label>
       <label>車庫の有効奥行き（mm）<input name="depth" type="number" min="1" max="20000" step="1" inputmode="numeric" required></label>
