@@ -19,6 +19,20 @@ const expected = Object.freeze({
     placement: 'replacement-decision', event: 'click_vehicle_valuation', intent: 'replacement-check',
     title: '乗り換え前に売却の条件を確認', advice: '今の車の型式、走行距離、引渡日を整理し、売却額の有効期限と手取り額を下取り見積もりと比べましょう。' },
 })
+// Editorially reviewed, decision-specific guidance; no compensation-based ranking.
+const decisionAdvice = Object.freeze({
+  "/stepwgn-rp-family-used-check.html": "2017年改良の前後、後席を動かす手順、荷室の使い方を現車で確認し、同じ条件で保証と総額を比べましょう。",
+  "/spacia-mk94s-family-used-check.html": "型式だけで後席装備を決めつけず、現車でフラップと荷物の積み方を確かめましょう。",
+  "/spacia-mk53s-used-check.html": "標準車・カスタムと改良年を分け、現車の安全装備、保証、諸費用を同条件で比べましょう。",
+  "/prius-30-50-used-check.html": "30系・50系の改良年と装備を特定し、整備履歴・修復歴・支払総額を比べましょう。",
+  "/solio-family-used-check.html": "MA36S・MA37Sの候補を分け、家族が使う荷物を持参して後席と荷室の使い勝手を試しましょう。",
+  "/freed-2024-seats-used-check.html": "AIR・CROSSTARと実際の定員を確認し、希望する年式・座席仕様で在庫を絞りましょう。",
+  "/noah-voxy-90-used-check.html": "90系の7人・8人乗り、グレード、装着オプションを販売票と現車で照合しましょう。",
+  "/serena-c27-c28-propilot-used-check.html": "C27とC28の発売時期・装備を混同せず、現車の運転支援装備、保証、整備履歴を確認しましょう。",
+  "/legacy-bp5-levorg-vn-wagon-replacement.html": "ワゴンを乗り換える場合は、現在の車の手取りと次の車の支払総額を別々の見積もりで確認しましょう。",
+  "/repair-before-selling-car-as-is-replacement-cost.html": "修理して売る場合と現状のまま売る場合で、費用・売却手取り・引渡時期を先に比較しましょう。",
+  "/inspection-before-replacement-repair-or-sell.html": "車検満了日と納車日を整理し、売却する場合だけ査定期限と移動費を含めて比較しましょう。"
+})
 const excluded = new Set(['/about.html','/privacy.html','/contact.html','/editorial-policy.html','/index.html',
   '/trade-in-vs-separate-sale.html','/sale-loan-balance-purchase-cash.html','/first-year-car-cash-calendar.html',
   '/used-car-estimate-compare.html','/new-vs-used-ownership-cost.html','/car-insurance-deductible-compare.html',
@@ -97,7 +111,7 @@ export function managedAffiliateHtml(pagePath, options) {
   const offer=selectManagedAffiliate(pagePath,options)
   if (!offer) return null
   const { key, spec, partner, slot, creative, cutoff } = offer
-  const html = `<aside class="comparison-cta comparison-vehicle-decision managed-affiliate" aria-labelledby="managed-affiliate-heading"><h2 id="managed-affiliate-heading">${spec.title}</h2><p>${spec.advice}</p><p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-managed-program="${key}" data-offer="${spec.offer}" data-partner="${partner}" data-placement="${spec.placement}" data-slot="${slot}">${creative}</div></aside>`
+  const html = `<aside class="comparison-cta comparison-vehicle-decision managed-affiliate" aria-labelledby="managed-affiliate-heading"><h2 id="managed-affiliate-heading">${spec.title}</h2><p>${decisionAdvice[pagePath] ?? spec.advice}</p><p class="comparison-referral">PR・広告。外部サービスへ移動します。入力した個人情報は提携先の方針に従って取り扱われます。</p><div data-managed-program="${key}" data-offer="${spec.offer}" data-partner="${partner}" data-placement="${spec.placement}" data-slot="${slot}">${creative}</div></aside>`
   return { html,cutoff }
 }
 

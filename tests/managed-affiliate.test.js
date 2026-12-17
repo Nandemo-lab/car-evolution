@@ -17,11 +17,11 @@ const sale={state:'verified-active',partner:'a8_s00000014380003',evidence:'fixtu
   verifiedAt:buy.verifiedAt,reviewBy:future,expiresAt:null,approvedMat:valMat,creativeHtml:affiliateDestinations.valuation.creativeHtml,
   scope:{paths:[overlap,'/noah-70-used-check.html'],autoIntents:[]}}
 const opts={campaigns:{usedCarSearch:buy,valuation:sale},now}
-test('authenticated candidate activates 13 stock and 3 non-overlapping sale guides; six legacy placements remain',()=>{
+test('authenticated candidate activates 21 stock and 6 non-overlapping sale guides; six legacy placements remain',()=>{
   const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
   const selected=[...paths].map(path=>selectManagedAffiliate(path,{now}))
-  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,13)
-  assert.equal(selected.filter(c=>c?.key==='valuation').length,3)
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,21)
+  assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
   assert.equal(approvedValuationPages().length,6)
   for(const pagePath of approvedValuationPages()) assert.match(vehicleDecisionHtml(undefined,{pagePath}),/data-referral="valuation"/)
   const disabled={...managedCampaigns.usedCarSearch,state:'authorization-required'}
@@ -101,4 +101,21 @@ test('mounted creative auto-removes at deadline and blocks stale browser navigat
   current=Date.parse(future);listener(e)
   assert.equal(prevented,1);assert.equal(html,'');assert.equal(tracked,1)
   callback();assert.equal(html,'')
+})
+
+test('reviewed growth guides render one relevant placement and stop at the preserved 12/31 JST review deadline',()=>{
+  const purchases=["/stepwgn-rp-family-used-check.html","/spacia-mk94s-family-used-check.html","/spacia-mk53s-used-check.html","/prius-30-50-used-check.html","/solio-family-used-check.html","/freed-2024-seats-used-check.html","/noah-voxy-90-used-check.html","/serena-c27-c28-propilot-used-check.html"]
+  const sales=["/legacy-bp5-levorg-vn-wagon-replacement.html","/repair-before-selling-car-as-is-replacement-cost.html","/inspection-before-replacement-repair-or-sell.html"]
+  for(const [key,paths] of [['usedCarSearch',purchases],['valuation',sales]]) for (const pagePath of paths) {
+    const selected=selectManagedAffiliate(pagePath,{now})
+    assert.equal(selected?.key,key,pagePath)
+    assert.equal(managedAffiliatePlaceholder(pagePath,{now}),'<div data-managed-affiliate-root></div>')
+    const html=managedAffiliateHtml(pagePath,{now})
+    assert.match(html.html,/PR・広告/)
+    assert.equal((html.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.equal(html.cutoff,Date.parse('2026-12-30T23:09:00Z'))
+    assert.equal(managedAffiliateHtml(pagePath,{now:html.cutoff}),null)
+    assert.equal(managedAffiliateHtml(pagePath,{now,pageKind:'comparison'}),null)
+  }
+  for(const p of ['/aqua-mxpk-auxiliary-battery-ln0-used-check.html','/privacy.html','/trade-in-vs-separate-sale.html']) assert.equal(selectManagedAffiliate(p,{now}),null)
 })
