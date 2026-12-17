@@ -113,7 +113,7 @@ if (form) {
       : '共有URLの候補と比較中の仕様が一致しなかったため、比較中の確認済み2仕様を候補の先頭に揃えました。'
   }
   let activeFilterWarning = null
-  const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys, () => activeFilterWarning)
+  const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys, () => activeFilterWarning, trackEvent)
   planning.section.addEventListener('input', event => {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
