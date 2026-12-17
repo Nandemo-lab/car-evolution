@@ -189,3 +189,28 @@ test('five specific purchase-decision guides extend the same stock material with
     assert.equal(selectManagedAffiliate(path,{now}),null)
   }
 })
+
+test('managed visibility reports only the authorized active creative dimensions and stops on expiry',()=>{
+  let view, expiry, stopped=0, current=now
+  const messages=[]
+  const { wrapper,target }=mockClick()
+  const anchor=target.closest('a[href]')
+  anchor.closest=sel=>sel==='a[href]'?anchor:null
+  const originalQuery=wrapper.querySelector
+  wrapper.querySelector=sel=>sel==='a[href]'?anchor:originalQuery(sel)
+  const root={set innerHTML(_){},replaceChildren(){},addEventListener(){},querySelector:()=>wrapper}
+  assert.equal(mountManagedAffiliate(root,path,(name,params)=>messages.push({name,params}),{
+    campaigns:opts.campaigns,now:()=>current,schedule:fn=>{expiry=fn;return 1},cancel(){},
+    observeView:(a,fn)=>{assert.equal(a,anchor);view=fn;return ()=>stopped++}
+  }),true)
+  view()
+  assert.equal(messages.length,1)
+  assert.equal(messages[0].name,'view_managed_affiliate')
+  assert.deepEqual(messages[0].params,managedAffiliateClickDetails(wrapper,anchor,path,opts).parameters)
+  assert.doesNotMatch(JSON.stringify(messages),/a8mat|https:\/\//)
+  const legitimateHref=anchor.href;anchor.href='https://example.test/'
+  view();assert.equal(messages.length,1)
+  anchor.href=legitimateHref;current=Date.parse(future)
+  view();assert.equal(messages.length,1)
+  expiry();assert.equal(stopped,1)
+})
