@@ -1,0 +1,84 @@
+name: CarVista 1018 same-count affiliate growth isolated review
+on:
+  push:
+    branches: ['codex/affiliate-growth-45-stage-interactions-20261217']
+    paths: ['.github/workflows/affiliate-growth-1018-stage-only.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d5faafa84070e84d868d677a389d9305cb35c3d
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fixed source all-build and quality gates
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '4d5faafa84070e84d868d677a389d9305cb35c3d'
+          npm ci
+          npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Exact 1018 live sitemap and 25 held paths, no publication
+        run: |
+          mkdir -p release-evidence
+          curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 4d5faafa84070e84d868d677a389d9305cb35c3d candidate/docs/operations/production-baseline.json
+          node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
+          RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          import {createHash} from 'node:crypto'
+          import {sitemapPaths} from './candidate/scripts/release-diff.mjs'
+          const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
+          const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
+          const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
+          if(m.candidateSha!=='4d5faafa84070e84d868d677a389d9305cb35c3d'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
+          NODE
+          cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
+          cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
+      - name: Local safe HTTP, hydrated pages and 45 placement mobile and simulator checks
+        run: |
+          set -o pipefail
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          python3 -m http.server 4182 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4182/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node candidate/scripts/staged-release-http-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-http.json
+          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-browser.json
+          cd candidate
+          mv dist dist-source
+          ln -s release-staged dist
+          timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
+          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 33 | tee ../release-evidence/staged-managed-ads.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==135||r.authorizedStockPages!==33||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
+          timeout 120s node scripts/staged-decision-interactions.mjs | tee ../release-evidence/staged-decision-interactions.json
+      - name: Offline editorial decision-depth review (informational, not approval)
+        run: node candidate/scripts/decision-depth-review.mjs candidate/release-staged > release-evidence/decision-depth-review.json
+      - name: Keep exact evidence, never upload source or advertiser credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-1018-growth-stage-evidence
+          path: release-evidence/
+          retention-days: 7
+          if-no-files-found: warn
