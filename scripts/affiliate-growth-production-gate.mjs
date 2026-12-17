@@ -6,15 +6,15 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'bae0130312982c9eec6b467ca2399df4d9084b7f',
-  previousSource:'88c1287c1b91318eec80d944b88bdbb11b8fae10',
+  source:'4d5faafa84070e84d868d677a389d9305cb35c3d',
+  previousSource:'bae0130312982c9eec6b467ca2399df4d9084b7f',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
-  previousHead:'3cc6ae392acb3049b5e235143b58270fec08ee43',
-  gate:'ea7b8a8328d9f3213295d76b8dbba2ffdd4d1c7f',
-  stageRun:49976016493, stageArtifact:17079909292,
-  previousRun:49972293179, previousArtifact:17081015213,
-  previousWorker:'69c07c5f-cd93-4634-830f-5f87fddb02e3',
-  stageBranch:'codex/affiliate-growth-41-stage-20261217',
+  previousHead:'10399026411bfbf977e26e0a3997f75240c486dd',
+  gate:'52658ade3e1667a09c42d70723afda21aecc2403',
+  stageRun:49994602604, stageArtifact:17089550949,
+  previousRun:49988108691, previousArtifact:17086304107,
+  previousWorker:'69bec6bd-9c8e-479f-8efd-e8026750fba2',
+  stageBranch:'codex/affiliate-growth-45-stage-interactions-20261217',
   stagePath:'.github/workflows/affiliate-growth-1018-stage-only.yml',
   artifactName:'carvista-1018-growth-stage-evidence',
   pathHash:'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6',
@@ -99,6 +99,20 @@ export function validateAdReport(report,stock,additional){
   assert.equal(report.realAdClicks,0)
   assert.equal(report.realImpressions,0)
 }
+export function validateDecisionReport(report){
+  const ownership=['/voxy-90-gas-vs-hybrid-choice.html','/sienta-10-gas-vs-hybrid-choice.html','/stepwgn-2022-gas-vs-ehev-choice.html','/serena-c28-gas-vs-epower-choice.html']
+  const family='/freed-2024-seats-used-check.html'
+  const widths=[375,390,1440]
+  assert.equal(report.realAdClicks,0)
+  assert.equal(report.externalRequestsAllowed,0)
+  assert.equal(report.checked.length,15)
+  const expected=[...ownership,family].flatMap(path=>widths.map(width=>path+'|'+width))
+  exact(report.checked.map(row=>row.path+'|'+row.width),expected)
+  for(const row of report.checked){
+    assert.equal(row.invalidInputRejected,true)
+    assert.equal(row.path===family?row.conditions:row.ownership,true)
+  }
+}
 export function blockExternal(candidate){
   const edits=[
     ['staged-release-browser-gate.mjs',"if (origin.startsWith('http://127.0.0.1:')) await page.route","await page.route"],
@@ -130,6 +144,7 @@ async function main(){
     const [live,staged,manifest,selection,diff,reviewed,reviewedManifest]=args
     checkPackage(readFileSync(live,'utf8'),readFileSync(staged,'utf8'),json(manifest),json(selection),json(diff),readFileSync(reviewed,'utf8'),json(reviewedManifest))
   }else if(command==='absent')await assertAbsentPaths(json(args[0]).deferred,args[1])
+  else if(command==='decisions')validateDecisionReport(json(args[0]))
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
   else throw new Error('Unknown protected affiliate release command')
 }
