@@ -22,6 +22,9 @@ try{
       const currency=x=>Math.round(x).toLocaleString('ja-JP')+'円'
       assert.ok((await result.innerText()).includes(currency(annualGas)))
       assert.ok((await result.innerText()).includes(currency(annualHybrid)))
+      // Open the user-visible optional costs disclosure before entering values.
+      await form.locator('details > summary').click()
+      await form.locator('[name=gasNonFuelAnnual]').waitFor({state:'visible'})
       for(const [key,value] of Object.entries({gasNonFuelAnnual:100000,hybridNonFuelAnnual:120000,gasResale:1500000,hybridResale:1700000})) await form.locator('[name='+key+']').fill(String(value))
       await form.locator('button[type=submit]').click()
       await page.waitForFunction(()=>document.querySelector('[data-ownership-result]').textContent.includes('実質負担額'))
