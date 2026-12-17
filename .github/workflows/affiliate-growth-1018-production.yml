@@ -148,7 +148,7 @@ jobs:
           NODE
           cp /tmp/carvista-1018-manifest.json candidate/release-baseline/phase-n-release-manifest.json
           node review/scripts/affiliate-growth-production-gate.mjs absent gate/docs/operations/phase-v-1018-night-fixed-selection.json https://carvista.jp
-          node review/scripts/affiliate-growth-production-gate.mjs alias-http https://carvista.jp | tee release-evidence/live-legacy-redirects.json
+          node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee release-evidence/preflight-legacy-redirects.json
           cd candidate
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/preflight-1018.json
       - name: Test actual staged runtime and both live and packaged browser boundaries
@@ -329,6 +329,7 @@ jobs:
           node review/scripts/phase-v-1018-production-gate.mjs active 4
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-restored.xml
           cmp /tmp/carvista-1018-live-baseline.xml /tmp/carvista-1018-restored.xml
+          node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee release-evidence/restored-legacy-redirects.json
           cd candidate
           timeout 240s env VERIFY_LIVE_IMAGES=1 RELEASE_DIST=release-baseline node scripts/verify-live-release.mjs | tee ../release-evidence/restored-1018.json
           timeout 600s node scripts/staged-release-browser-gate.mjs release-baseline https://carvista.jp | tee ../release-evidence/restored-browser.json
