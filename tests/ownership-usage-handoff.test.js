@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import { handoffOwnershipUsage } from '../src/ownership-calculator.js'
 import { readPlanningState, updatePlanningState } from '../src/vehicle-planning-state.js'
 const storage = () => { const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)} }
@@ -23,4 +24,18 @@ test('missing, zero, fractional or out-of-range data never replaces existing val
 test('storage failure is visible and never claims successful transfer',()=>{
   assert.equal(handoffOwnershipUsage(fields(),null).ok,false)
   assert.equal(handoffOwnershipUsage(fields(),{getItem:()=>null,setItem:()=>{throw new Error('blocked')}}).ok,false)
+})
+
+test('comparison entry and SEO describe the existing cost tool without promising unverified estimates',()=>{
+  const html=readFileSync(new URL('../choose-two-vehicles.html',import.meta.url),'utf8')
+  assert.match(html,/<h1>車種・グレード比較と保有費シミュレーター<\/h1>/)
+  assert.match(html,/href="#verified-vehicle-finder"/)
+  assert.match(html,/id="verified-vehicle-finder"/)
+  assert.match(html,/未入力の売却額を0円とはせず/)
+  const vite=readFileSync(new URL('../vite.config.js',import.meta.url),'utf8')
+  const meta=vite.match(/'choose-two-vehicles\.html': \{[\s\S]*?\n  \},/)?.[0]
+  assert.ok(meta)
+  assert.match(meta,/燃費・サイズ・保有費を最大3台で試算/)
+  assert.match(meta,/3・5・7・10年/)
+  assert.doesNotMatch(meta,/掲載43車種/)
 })
