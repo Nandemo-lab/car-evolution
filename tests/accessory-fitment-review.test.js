@@ -33,10 +33,11 @@ test('every editorial source is present in the actual repository article and eac
 })
 test('current registry uses reviewed pages only and explicitly holds all unapproved products', () => {
   const report = accessoryReviewReport([...allPaths,'/privacy.html','/unexamined-tire.html'])
-  assert.equal(report.reviewedPageCount,8)
+  assert.equal(report.reviewedPageCount,11)
   assert.equal(report.reviewedCategoryCount,7)
-  assert.equal(report.rows.length,11)
+  assert.equal(report.rows.length,14)
   assert.equal(report.categoryCounts.tire,3)
+  assert.equal(report.categoryCounts['floor-mat'],4)
   assert.equal(report.categoryCounts['child-seat'],2)
   assert.equal(report.verifiedProductCount,0)
   assert.equal(report.publicationAllowed,false)
