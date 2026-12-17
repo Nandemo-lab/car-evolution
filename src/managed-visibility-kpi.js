@@ -21,25 +21,30 @@ export function summarizeLegacyVisibility(input, period) {
 }
 function summarizeVisibility(input, period, legacy) {
   if (input==null) return null
-  object(input,['start','end','timezone','eventLiveOn','settledThrough','complete','rows'])
+  object(input,['start','end','timezone','eventLiveOn','settledThrough','complete','rows','decisionContextLiveOn'])
   if (input.timezone!=='Asia/Tokyo' || ![input.start,input.end,input.eventLiveOn,input.settledThrough].every(date) ||
       !input.start.startsWith(period+'-') || !input.end.startsWith(period+'-') || input.start>input.end ||
       typeof input.complete!=='boolean' || !Array.isArray(input.rows)) throw Error('Invalid managed visibility window')
+  const segmented=input.decisionContextLiveOn!=null
+  if(segmented&&(!date(input.decisionContextLiveOn)||input.decisionContextLiveOn<input.eventLiveOn))throw Error('Invalid decision context live date')
   const seen=new Set()
   for(const row of input.rows) {
-    object(row,['partner','pagePath','slot','device','views','clicks'])
+    object(row,['partner','pagePath','slot','device','views','clicks','decisionContext'])
     if (!/^[a-z0-9_-]{1,40}$/.test(row.partner??'') || !/^\/[a-z0-9/-]+\.html$/.test(row.pagePath??'') ||
         (legacy ? row.partner!==approvedCarnextPartner || !Object.hasOwn(approvedCarnextSlots,row.pagePath) || approvedCarnextSlots[row.pagePath]!==row.slot : row.slot!=='guide-decision') || !['mobile','desktop','tablet','unknown'].includes(row.device) ||
-        !count(row.views) || !count(row.clicks)) throw Error('Invalid managed visibility row')
-    const key=[row.partner,row.pagePath,row.slot,row.device].join('|')
+        !count(row.views) || !count(row.clicks) ||
+        (segmented?!['recent_tool','no_recorded_tool','unavailable'].includes(row.decisionContext):row.decisionContext!=null)) throw Error('Invalid managed visibility row')
+    const key=[row.partner,row.pagePath,row.slot,row.device,...(segmented?[row.decisionContext]:[])].join('|')
     if(seen.has(key)) throw Error('Duplicate managed visibility row')
     seen.add(key)
   }
   const window={start:input.start,end:input.end,timezone:input.timezone}
   const caveat='GA4 '+(legacy?'legacy-link':'managed-link')+' dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
   if(!input.complete || input.start<=input.eventLiveOn || input.settledThrough<input.end) {
-    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,caveat}
+    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,byDecisionContext:null,caveat}
   }
   const by=key=>Object.fromEntries([...new Set(input.rows.map(r=>r[key]))].sort().map(v=>[v,metrics(input.rows.filter(r=>r[key]===v))]))
-  return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),bySlot:by('slot'),byDevice:by('device'),caveat}
+  return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),bySlot:by('slot'),byDevice:by('device'),
+    byDecisionContext:segmented&&input.start>input.decisionContextLiveOn?by('decisionContext'):null,
+    decisionContextCaveat:'Same-tab recorded decision event in the previous 30 minutes, not unique users, attribution or causal effect. Unavailable is not no recorded use.',caveat}
 }
