@@ -49,7 +49,7 @@ jobs:
           node --test review/tests/affiliate-growth-production-gate.test.js
       - uses: actions/checkout@v4
         with:
-          ref: 5008598adba461efeaa478cd6579669c906ddf2f
+          ref: 8a0403000a41ab84d26572967abc05c43baec275
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -60,13 +60,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: carvista-1018-60-batched-value-kpi-seo-evidence
-          run-id: 50088116552
+          run-id: 50172006445
           github-token: ${{ github.token }}
           path: reviewed-stage
       - name: Confirm identical fixed source and current path inventory, without ads
         run: |
           set -euo pipefail
-          test "$(git -C candidate rev-parse HEAD)" = 5008598adba461efeaa478cd6579669c906ddf2f
+          test "$(git -C candidate rev-parse HEAD)" = 8a0403000a41ab84d26572967abc05c43baec275
           mkdir -p baseline evidence
           cp reviewed-stage/phase-n-release-manifest.json baseline/
           node review/scripts/affiliate-growth-production-gate.mjs stage-purchase reviewed-stage | tee evidence/preflight-stage.json
@@ -80,13 +80,14 @@ jobs:
           assert.equal(paths.length,1018)
           assert.equal(new Set(paths).size,1018)
           assert.equal(createHash('sha256').update(paths.sort().join('\n')+'\n').digest('hex'),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(JSON.parse(readFileSync('baseline/phase-n-release-manifest.json','utf8')).candidateSha,'5008598adba461efeaa478cd6579669c906ddf2f')
+          assert.equal(JSON.parse(readFileSync('baseline/phase-n-release-manifest.json','utf8')).candidateSha,'8a0403000a41ab84d26572967abc05c43baec275')
           NODE
           node review/scripts/affiliate-growth-production-gate.mjs alias-baseline https://carvista.jp | tee evidence/legacy-baseline.json
           node review/scripts/affiliate-growth-production-gate.mjs reviewers candidate
           node review/scripts/affiliate-growth-production-gate.mjs managed-navigation previous
           node --check previous/scripts/managed-affiliate-authorized-gate.mjs
           node --check candidate/scripts/staged-release-browser-gate.mjs
+          node --check candidate/scripts/staged-seo-hub-gate.mjs
           test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           cp review/scripts/phase-v-1018-release-browser.mjs candidate/scripts/
           node review/scripts/affiliate-growth-production-gate.mjs official-navigation candidate
@@ -145,7 +146,7 @@ jobs:
           node --test review/tests/affiliate-growth-production-gate.test.js
       - uses: actions/checkout@v4
         with:
-          ref: 5008598adba461efeaa478cd6579669c906ddf2f
+          ref: 8a0403000a41ab84d26572967abc05c43baec275
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -162,7 +163,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 5008598adba461efeaa478cd6579669c906ddf2f
+          test "$(git -C candidate rev-parse HEAD)" = 8a0403000a41ab84d26572967abc05c43baec275
           test "$(git -C gate rev-parse HEAD)" = c71255f5b5817ab9a6f8faffbddb744d86b00751
           test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           node review/scripts/affiliate-growth-production-gate.mjs dependencies
@@ -170,7 +171,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: carvista-1018-60-batched-value-kpi-seo-evidence
-          run-id: 50088116552
+          run-id: 50172006445
           github-token: ${{ github.token }}
           path: reviewed-stage
       - name: Confirm live Worker matches reviewed 100 percent rollback version
@@ -207,7 +208,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-live-baseline.xml
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1018-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged 5008598adba461efeaa478cd6579669c906ddf2f \
+            candidate/release-staged 8a0403000a41ab84d26572967abc05c43baec275 \
             candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -267,6 +268,8 @@ jobs:
           cp preapproval/preflight-legacy.json release-evidence/preflight-ads.json
           cp preapproval/preflight-official.json release-evidence/preflight-official.json
           cp preapproval/preflight-stage.json release-evidence/preflight-stage.json
+          node review/scripts/affiliate-growth-production-gate.mjs stage-purchase reviewed-stage > release-evidence/reviewed-stage-purchase.json
+          cmp preapproval/preflight-stage.json release-evidence/reviewed-stage-purchase.json
           cp preapproval/proof.json release-evidence/preapproval-proof.json
       - name: Test actual staged runtime and packaged browser boundaries
         run: |
@@ -305,6 +308,8 @@ jobs:
           timeout 120s node scripts/carvista-purchase-handoff-review.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-purchase-handoff.json
           node ../review/scripts/affiliate-growth-production-gate.mjs handoff ../release-evidence/staged-purchase-handoff.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs http://127.0.0.1:4182 all | tee ../release-evidence/staged-selected-official.json
+          timeout 180s node scripts/staged-seo-hub-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-seo-hubs.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs seo-hubs ../release-evidence/staged-seo-hubs.json http://127.0.0.1:4182
       - name: Exclude audit manifest from published assets
         working-directory: candidate
         run: rm release-staged/phase-n-release-manifest.json
@@ -408,6 +413,8 @@ jobs:
           timeout 120s node scripts/carvista-purchase-handoff-review.mjs https://carvista.jp | tee ../release-evidence/live-purchase-handoff.json
           node ../review/scripts/affiliate-growth-production-gate.mjs handoff ../release-evidence/live-purchase-handoff.json
           timeout 120s node scripts/phase-v-1018-release-browser.mjs https://carvista.jp all | tee ../release-evidence/live-selected-official.json
+          timeout 180s node scripts/staged-seo-hub-gate.mjs https://carvista.jp | tee ../release-evidence/live-seo-hubs.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs seo-hubs ../release-evidence/live-seo-hubs.json https://carvista.jp
       - name: Reconfirm reviewed new Worker remains the only active version
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
@@ -465,4 +472,5 @@ jobs:
           path: release-evidence/
           if-no-files-found: ignore
           retention-days: 7
+
 
