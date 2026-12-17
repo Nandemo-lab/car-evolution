@@ -83,7 +83,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     const note = document.createElement('p')
     note.textContent = '上の確認済み仕様一覧から比較する2～3台を選択してください。個別試算から引き継いだ場合は年間走行距離・燃料単価を下の共通条件で確認できます。車種ごとの見積・売却額は自動転記しません。'
     section.querySelector('summary').after(note)
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }))
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
   }
   const form = section.querySelector('[data-planning-form]')
   const inputs = section.querySelector('[data-cost-inputs]')
