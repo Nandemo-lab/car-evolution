@@ -6,12 +6,12 @@ import {fileURLToPath} from 'node:url'
 import {sitemapPaths,assertAbsentPaths,replaceOnce} from './phase-v-1018-production-gate.mjs'
 
 export const PIN=Object.freeze({
-  source:'5008598adba461efeaa478cd6579669c906ddf2f',
+  source:'8a0403000a41ab84d26572967abc05c43baec275',
   previousSource:'aa8d507aeabefc3369767f179f21037f254c2432',
   selectionCandidate:'fda53b802c242b32d4abc0fde8de3f7c460ac88c',
   previousHead:'3755cb41a0d8ec36f2bbcb330e91bf4994cff209',
-  gate:'945ac72309eaaf26967d4b9aa4b095f07d208920',
-  stageRun:50088116552, stageArtifact:17132052540,
+  gate:'cb7843e098b5b19b2c54cb9e7fc2077b644863cf',
+  stageRun:50172006445, stageArtifact:17171716968,
   previousRun:50033161767, previousArtifact:17108352359,
   previousWorker:'9a7c8a98-398f-4bfe-8a55-b3bcc9621ad4',
   stageBranch:'codex/carvista-60-value-stage-20261217',
@@ -203,6 +203,27 @@ export function validateHandoffReport(report) {
     assert.equal(row.links,2);assert.equal(row.noOverflow,true)
   }
 }
+export function validateSeoHubReport(report,origin) {
+  assert(['http://127.0.0.1:4182','https://carvista.jp'].includes(origin))
+  assert.equal(report.origin,origin)
+  for(const k of ['externalRequestsAllowed','realAdClicks','realImpressions'])assert.equal(report[k],0,k)
+  const paths=['prius','cx-5','hustler','solio','vellfire'].map(name=>'/cars/'+name+'.html')
+  const expected=paths.flatMap(path=>[390,1440].map(width=>path+'|'+width))
+  exact(report.checked.map(row=>row.path+'|'+row.width),expected)
+  for(const row of report.checked){
+    assert.equal(row.terms,3);assert.equal(row.links,2)
+    for(const k of ['metadata','canonical','noOverflow'])assert.equal(row[k],true,k)
+  }
+  assert(Array.isArray(report.navigationRetries)&&report.navigationRetries.length<=3)
+  if(origin!=='https://carvista.jp')assert.equal(report.navigationRetries.length,0)
+  const seen=new Set()
+  for(const row of report.navigationRetries){
+    const key=row.path+'|'+row.width
+    assert(expected.includes(key)&&!seen.has(key));seen.add(key)
+    assert.equal(row.reason,'navigation-timeout');assert.equal(row.passed,true)
+  }
+  return report.checked.length
+}
 export function validateStagePurchaseEvidence(dir,pin=PIN) {
   const manifest=json(join(dir,'phase-n-release-manifest.json'))
   assert.equal(manifest.candidateSha,pin.source)
@@ -246,15 +267,49 @@ export function validateStagePurchaseEvidence(dir,pin=PIN) {
     assert.equal(row.sientaLinks,2)
     for(const k of ['withheld404','sourceOnlyAnnualBoundary','noOverflow','staleCleared'])assert.equal(row[k],true,k)
   }
-  return {sourceSha:pin.source,keepReplaceWidths:keep.checked.length,hubWidths:vezel.checked.length+sienta.checked.length,withheldStillExcluded:true}
+  const seoBytes=readFileSync(join(dir,'staged-seo-hubs.json'))
+  const seoHubWidths=validateSeoHubReport(JSON.parse(seoBytes),'http://127.0.0.1:4182')
+  return {sourceSha:pin.source,keepReplaceWidths:keep.checked.length,hubWidths:vezel.checked.length+sienta.checked.length,withheldStillExcluded:true,seoHubWidths,seoReportSha256:createHash('sha256').update(seoBytes).digest('hex')}
+}
+// Live-only direct GET navigations: the default load wait is not a readiness
+// contract. Preserve context/session and QA hooks; never retry a user action,
+// HTTP failure, calculator assertion or a missing explicit readiness signal.
+export async function navigateLiveInteraction({page,url,retries}) {
+  const target=new URL(url)
+  assert(target.origin==='https://carvista.jp'&&!target.search&&!target.hash)
+  assert(/^\/[a-zA-Z0-9._/-]+\.html$/.test(target.pathname))
+  const width=page.viewportSize().width, path=target.pathname
+  const navigate=()=>page.goto(url,{waitUntil:'domcontentloaded',timeout:30000})
+  let response
+  try{response=await navigate()}
+  catch(error){
+    if(error?.name!=='TimeoutError'||!/^page\.goto: Timeout 30000ms exceeded\.?(?:\n|$)/.test(error.message)||retries.length>=3||retries.some(row=>row.path===path&&row.width===width))throw error
+    const row={path,width,reason:'navigation-timeout',passed:false}
+    retries.push(row)
+    response=await navigate()
+    row.passed=true
+  }
+  assert.equal(response?.status(),200,path)
+  await page.waitForFunction(()=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded',null,{timeout:10000})
+}
+const withLiveNavigation=(source,expectedCount)=>{
+  let count=0
+  const patched=source.replace(/await page\.goto\((origin[^)\n]+)\)/g,(_,url)=>{
+    count++
+    return 'await navigateLiveInteraction({page,url:'+url+',retries:navigationRetries})'
+  })
+  assert.equal(count,expectedCount,'Unexpected reviewed interaction navigation count')
+  // Leave all semantic assertions, route rules and user actions unchanged.
+  return 'const navigationRetries=[]\n'+navigateLiveInteraction.toString()+'\n'+patched
 }
 export function prepareLiveKeepReplace(candidate) {
   const script='staged-keep-replace-interactions.mjs'
   const original=readFileSync(join(candidate,'scripts',script),'utf8')
   let live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
   live=replaceOnce(live,"if(route.request().method()!=='GET'||Object.keys(inputs).some(key=>new URL(url).searchParams.has(key))) formTransfers++","if(route.request().method()!=='GET'||[...Object.keys(inputs),...Object.keys(oldInputs)].some(key=>new URL(url).searchParams.has(key))){formTransfers++;return route.abort()}")
-  live=replaceOnce(live,"await page.goto(origin+path,{waitUntil:'networkidle'})",`assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
-    await page.waitForFunction(()=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded',null,{timeout:10000})`)
+  live=replaceOnce(live,"await page.goto(origin+path,{waitUntil:'networkidle'})","await page.goto(origin+path)")
+  live=withLiveNavigation(live,1)
+  live=replaceOnce(live,'realAdClicks:0','realAdClicks:0,navigationRetries')
   writeFileSync(join(candidate,'scripts','live-'+script),live)
 }
 export function prepareLiveReviewers(candidate){
@@ -265,18 +320,26 @@ export function prepareLiveReviewers(candidate){
     // The funding reviewer intentionally accepts only localhost when used
     // in isolation. Its production copy must opt into the one audited
     // production origin, never an environment-provided arbitrary target.
-    const live=base==='staged-balloon-loan-interactions'
+    let live=base==='staged-balloon-loan-interactions'
       ?replaceOnce(replaceOnce(original,"const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'","const origin='https://carvista.jp'"),"if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')","if(origin!=='https://carvista.jp') throw Error('Exact production review origin required')")
       :replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+    live=withLiveNavigation(live,{'staged-decision-interactions':5,'staged-affiliate-visibility-gate':3,'staged-balloon-loan-interactions':2}[base])
+    if(base==='staged-decision-interactions'){
+      live=replaceOnce(live,'await page.waitForURL(origin+path)',"await page.waitForURL(origin+path,{waitUntil:'domcontentloaded',timeout:30000})")
+      live=replaceOnce(live,"await page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning')","await page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning',{waitUntil:'domcontentloaded',timeout:30000})")
+    }
+    // Record the bounded attempts in the post-publish evidence, if any.
+    live=replaceOnce(live,'realAdClicks:0','realAdClicks:0,navigationRetries')
     writeFileSync(join(candidate,'scripts','live-'+base+'.mjs'),live)
   }
 }
 // One fresh, fully checked browser attempt only for a live hydration-wait timeout.
 // HTTP failures, bad canonicals, noindex, deferred links and systemic timeouts never pass.
 export async function retryHydrationOnce({origin,path,error,inspect,freshPage,retries}){
-  if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||
-    !/^page\.waitForFunction: Timeout 10000ms exceeded\.?$/.test(error.message)||retries.length>=3) throw error
-  const entry={path,reason:'guard-readiness-timeout',passed:false}
+  const reason=/^page\.waitForFunction: Timeout 10000ms exceeded\.?$/.test(error?.message??'')?'guard-readiness-timeout':
+    /^page\.goto: Timeout 20000ms exceeded\.?(?:\n|$)/.test(error?.message??'')?'navigation-timeout':null
+  if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||!reason||retries.length>=3||retries.some(row=>row.path===path))throw error
+  const entry={path,reason,passed:false}
   retries.push(entry)
   let retryPage
   try{
@@ -381,14 +444,15 @@ export function makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,p
   validateManagedPreflight(JSON.parse(extra.managed),paths)
   const legacy=JSON.parse(extra.legacy),official=JSON.parse(extra.official)
   const stage=JSON.parse(extra.stage)
-  assert.deepEqual(stage,{sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})
+  assert.match(stage.seoReportSha256??'',/^[a-f0-9]{64}$/)
+  assert.deepEqual(stage,{sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true,seoHubWidths:10,seoReportSha256:stage.seoReportSha256})
   assert.equal(legacy.hydratedApprovedPlacements,6);assert.equal(legacy.duplicatePlacements,0);assert.equal(legacy.gulliverPlacements,0)
   assert.equal(legacy.realAdClicks,0);assert.equal(legacy.realImpressions,0)
   validateReadOnlyNavigation(legacy,paths,390)
   validateReadOnlyNavigation(official,paths,390)
   assert.equal(official.origin,'https://carvista.jp');assert.equal(official.selectedMobileConditions,0)
   assert.equal(official.officialRenderedPages,7);assert.equal(official.failures,0);assert.equal(official.externalRequestsBlocked,true)
-  return {...proof,preflightVersion:3,extraSha256:Object.fromEntries(Object.entries(extra).map(([key,bytes])=>[key,createHash('sha256').update(bytes).digest('hex')]))}
+  return {...proof,preflightVersion:4,extraSha256:Object.fromEntries(Object.entries(extra).map(([key,bytes])=>[key,createHash('sha256').update(bytes).digest('hex')]))}
 }
 export function verifyCompletePreapprovalProof(reportBytes,sitemap,extra,proof,context,pin=PIN) {
   assert.deepEqual(proof,makeCompletePreapprovalProof(reportBytes,sitemap,extra,context,pin),'Complete preapproval proof does not match this protected run')
@@ -414,7 +478,7 @@ export function makePreapprovalProof(reportBytes,sitemap,{workflowSha,runId},pin
   assert(Array.isArray(report.browserRetries)&&report.browserRetries.length<=3)
   assert.equal(new Set(report.browserRetries.map(row=>row.path)).size,report.browserRetries.length)
   for(const row of report.browserRetries){
-    assert(paths.includes(row.path));assert.equal(row.reason,'guard-readiness-timeout');assert.equal(row.passed,true)
+    assert(paths.includes(row.path));assert(['guard-readiness-timeout','navigation-timeout'].includes(row.reason));assert.equal(row.passed,true)
     assert(!('retryFailure' in row))
   }
   return {workflowSha,runId,candidateSha:pin.source,previousWorker:pin.previousWorker,pathHash:pin.pathHash,
@@ -495,9 +559,11 @@ async function main(){
   else if(command==='live-keep-replace')prepareLiveKeepReplace(args[0])
   else if(command==='keep-replace')validateKeepReplaceReport(json(args[0]))
   else if(command==='handoff')validateHandoffReport(json(args[0]))
+  else if(command==='seo-hubs')validateSeoHubReport(json(args[0]),args[1])
   else if(command==='stage-purchase')console.log(JSON.stringify(validateStagePurchaseEvidence(args[0])))
   else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
   else throw new Error('Unknown protected affiliate release command')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error.message);process.exitCode=1})
+
 

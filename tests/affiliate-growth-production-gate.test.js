@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport,prepareLiveKeepReplace,prepareLegacyNavigation,prepareOfficialNavigation } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport,prepareLiveKeepReplace,prepareLegacyNavigation,prepareOfficialNavigation,validateSeoHubReport,navigateLiveInteraction } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -85,13 +85,21 @@ test('live reviewer copies handle the distinct real funding origin and reject dr
     mkdirSync(join(dir,'scripts'))
     const ordinary="const origin='http://127.0.0.1:4182'\n// external traffic always aborted"
     const funding="const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'\nif(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')"+"\n// external traffic always aborted"
-    const reviewed=new Map([['staged-decision-interactions',ordinary],['staged-affiliate-visibility-gate',ordinary],['staged-balloon-loan-interactions',funding]])
+    const nav=(count)=>'\n'+Array(count).fill('await page.goto(origin+path)').join('\n')+'\nconst report={realAdClicks:0}'
+    const decision=ordinary+nav(5)+"\nawait page.waitForURL(origin+path)\nawait page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning')"
+    const reviewed=new Map([['staged-decision-interactions',decision],['staged-affiliate-visibility-gate',ordinary+nav(3)],['staged-balloon-loan-interactions',funding+nav(2)]])
     for(const [base,original] of reviewed)writeFileSync(join(dir,'scripts',base+'.mjs'),original)
     prepareLiveReviewers(dir)
     for(const [base,original] of reviewed){
       assert.equal(readFileSync(join(dir,'scripts',base+'.mjs'),'utf8'),original)
-      const expected=base==='staged-balloon-loan-interactions'?"const origin='https://carvista.jp'\nif(origin!=='https://carvista.jp') throw Error('Exact production review origin required')"+"\n// external traffic always aborted":ordinary.replace('http://127.0.0.1:4182','https://carvista.jp')
-      assert.equal(readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8'),expected)
+      const live=readFileSync(join(dir,'scripts','live-'+base+'.mjs'),'utf8')
+      assert.match(live,/const origin='https:\/\/carvista\.jp'/)
+      assert.match(live,/external traffic always aborted/)
+      assert.match(live,/navigateLiveInteraction\(\{page,url:origin\+path,retries:navigationRetries\}\)/)
+      assert.match(live,/realAdClicks:0,navigationRetries/)
+      assert.doesNotMatch(live,/await page.goto\(origin\+path\)/)
+      if(base==='staged-balloon-loan-interactions')assert.match(live,/Exact production review origin required/)
+      if(base==='staged-decision-interactions')assert.match(live,/page.waitForURL\(origin\+path,\{waitUntil:'domcontentloaded'/)
     }
     // A changed, missing or duplicated guard must fail BEFORE deployment.
     const file=join(dir,'scripts','staged-balloon-loan-interactions.mjs')
@@ -152,24 +160,27 @@ test('production workflow applies baseline before deployment and after rollback,
 })
 
 
-test('only one fresh full inspection on the exact live hydration timeout; hard failures fail closed',async()=>{
+test('one fresh full inspection for the exact live readiness or navigation timeout; hard failures fail closed',async()=>{
   const error=Object.assign(new Error('page.waitForFunction: Timeout 10000ms exceeded.'),{name:'TimeoutError'})
+  const navError=Object.assign(new Error('page.goto: Timeout 20000ms exceeded.\nCall log:'),{name:'TimeoutError'})
   const retries=[];let opens=0,checks=0,closes=0
   const freshPage=async()=>{opens++;return {close:async()=>{closes++}}}
   const input={origin:'https://carvista.jp',path:'/noah-80-zenki-kouki.html',error,inspect:async page=>{assert.equal(typeof page.close,'function');checks++},freshPage,retries}
   await retryHydrationOnce(input)
   assert.deepEqual({opens,checks,closes},{opens:1,checks:1,closes:1})
   assert.deepEqual(retries,[{path:input.path,reason:'guard-readiness-timeout',passed:true}])
+  await assert.rejects(retryHydrationOnce(input),/Timeout/)
   await assert.rejects(retryHydrationOnce({...input,origin:'http://127.0.0.1:4182'}),/Timeout/)
-  for(const message of ['HTTP 404','canonical: wrong','noindex','deferred href: x','page.goto: Timeout 20000ms exceeded.'])
-    await assert.rejects(retryHydrationOnce({...input,error:Object.assign(new Error(message),{name:'TimeoutError'})}),new RegExp(message.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))
+  for(const message of ['HTTP 404','canonical: wrong','noindex','deferred href: x','page.goto: Timeout 10000ms exceeded.'])
+    await assert.rejects(retryHydrationOnce({...input,path:'/other.html',error:Object.assign(new Error(message),{name:'TimeoutError'})}))
   assert.equal(opens,1)
-  await assert.rejects(retryHydrationOnce({...input,inspect:async()=>{throw new Error('canonical: wrong')}}),/canonical/)
-  assert.equal(retries[1].passed,false);assert.equal(retries[1].retryFailure,'canonical: wrong');assert.equal(closes,2)
-  await assert.rejects(retryHydrationOnce({...input,inspect:async()=>{throw error}}),/Timeout/)
-  assert.equal(retries[2].passed,false)
-  await assert.rejects(retryHydrationOnce(input),/Timeout/);assert.equal(opens,3)
+  await retryHydrationOnce({...input,path:'/prius-30-vs-50.html',error:navError})
+  assert.equal(retries[1].reason,'navigation-timeout')
+  await assert.rejects(retryHydrationOnce({...input,path:'/another.html',inspect:async()=>{throw new Error('canonical: wrong')}}),/canonical/)
+  assert.equal(retries[2].passed,false);assert.equal(retries[2].retryFailure,'canonical: wrong');assert.equal(closes,3)
+  await assert.rejects(retryHydrationOnce({...input,path:'/fourth.html'}),/Timeout/);assert.equal(opens,3)
 })
+
 test('retry wiring requires exact already-blocked browser script; never broadens origin or strips inspection',()=>{
   const dir=mkdtempSync(join(tmpdir(),'carvista-hydration-retry-'))
   try{
@@ -259,10 +270,10 @@ test('complete preapproval cannot omit or tamper with the 180-case ad, six legac
   const managed={authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:180,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
   const legacy={hydratedApprovedPlacements:6,duplicatePlacements:0,gulliverPlacements:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0,navigationRetries:[]}
   const official={origin:'https://carvista.jp',selectedMobileConditions:0,officialRenderedPages:7,failures:0,externalRequestsBlocked:true,externalRequestsAllowed:0,navigationRetries:[]}
-  const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official),stage:JSON.stringify({sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})}
+  const extra={managed:JSON.stringify(managed),legacy:JSON.stringify(legacy),official:JSON.stringify(official),stage:JSON.stringify({sourceSha:pin.source,keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true,seoHubWidths:10,seoReportSha256:'e'.repeat(64)})}
   const proof=makeCompletePreapprovalProof(browser,sitemap,extra,context,pin)
   verifyCompletePreapprovalProof(browser,sitemap,extra,proof,context,pin)
-  assert.equal(proof.preflightVersion,3)
+  assert.equal(proof.preflightVersion,4)
   for(const patch of [{mobileConditions:179},{realAdClicks:1},{realImpressions:1},{externalRequestsAllowed:1},{navigationRetries:[] , authorizedStockPages:47},{navigationRetries:[{path:'/missing.html',width:390,reason:'navigation-timeout',passed:true}]}]) {
     assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,...patch})},context,pin))
   }
@@ -272,7 +283,7 @@ test('complete preapproval cannot omit or tamper with the 180-case ad, six legac
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,externalRequestsAllowed:1})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,official:JSON.stringify({...official,officialRenderedPages:6})},context,pin))
   assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{managed:extra.managed},context,pin))
-  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,stage:JSON.stringify({sourceSha:'wrong',keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true})},context,pin))
+  assert.throws(()=>makeCompletePreapprovalProof(browser,sitemap,{...extra,stage:JSON.stringify({sourceSha:'wrong',keepReplaceWidths:4,hubWidths:4,withheldStillExcluded:true,seoHubWidths:10,seoReportSha256:'e'.repeat(64)})},context,pin))
   assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,{...extra,managed:JSON.stringify({...managed,blockedExternalRequests:180})},proof,context,pin))
   assert.throws(()=>verifyCompletePreapprovalProof(browser,sitemap,extra,proof,{...context,runId:'54321'},pin))
 })
@@ -318,7 +329,8 @@ test('live purchase reviewer aborts either form transfer and does not depend on 
   mkdirSync(join(dir,'scripts'))
   writeFileSync(join(dir,'scripts','staged-keep-replace-interactions.mjs'),`const origin='http://127.0.0.1:4182'
       if(route.request().method()!=='GET'||Object.keys(inputs).some(key=>new URL(url).searchParams.has(key))) formTransfers++
-      await page.goto(origin+path,{waitUntil:'networkidle'})`)
+      await page.goto(origin+path,{waitUntil:'networkidle'})
+      const report={realAdClicks:0}`)
   prepareLiveKeepReplace(dir)
   const live=readFileSync(join(dir,'scripts','live-staged-keep-replace-interactions.mjs'),'utf8')
   assert.match(live,/https:\/\/carvista\.jp/)
@@ -357,4 +369,33 @@ console.log({failures:0,externalRequestsBlocked:true})`)
   assert.match(l,/state.placements.length/);assert.match(l,/realImpressions:0/)
   assert.match(o,/state.broken.*state.overflow.*terms.every/);assert.match(o,/img.complete/);assert.match(o,/context.route/);assert.match(o,/context.close/)
  }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
+
+
+test('SEO matrix accepts only the ten exact mobile/desktop hub proofs with zero external traffic',()=>{
+ const origin='http://127.0.0.1:4182'
+ const checked=['prius','cx-5','hustler','solio','vellfire'].flatMap(name=>[390,1440].map(width=>({path:'/cars/'+name+'.html',width,terms:3,links:2,metadata:true,canonical:true,noOverflow:true})))
+ const report={origin,checked,navigationRetries:[],externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+ assert.equal(validateSeoHubReport(report,origin),10)
+ for(const bad of [{...report,checked:checked.slice(1)},{...report,checked:[checked[0],...checked.slice(0,-1)]},{...report,checked:[{...checked[0],metadata:false},...checked.slice(1)]},{...report,realImpressions:1},{...report,navigationRetries:[{path:checked[0].path,width:390,reason:'navigation-timeout',passed:true}]}])assert.throws(()=>validateSeoHubReport(bad,origin))
+ assert.throws(()=>validateSeoHubReport(report,'https://carvista.jp'))
+ const live={...report,origin:'https://carvista.jp',navigationRetries:[{path:checked[0].path,width:390,reason:'navigation-timeout',passed:true}]}
+ assert.equal(validateSeoHubReport(live,'https://carvista.jp'),10)
+ assert.throws(()=>validateSeoHubReport({...live,navigationRetries:[...live.navigationRetries,...live.navigationRetries]},'https://carvista.jp'))
+})
+
+test('direct live interaction retry keeps hooks and never retries HTTP or semantic failures',async()=>{
+ const retries=[],url='https://carvista.jp/cars/prius.html'
+ const err=Object.assign(new Error('page.goto: Timeout 30000ms exceeded.\nCall log:'),{name:'TimeoutError'})
+ let calls=0,ready=0
+ const page={viewportSize:()=>({width:390}),goto:async(u,opts)=>{assert.equal(u,url);assert.equal(opts.waitUntil,'domcontentloaded');if(++calls===1)throw err;return {status:()=>200}},waitForFunction:async()=>{ready++}}
+ await navigateLiveInteraction({page,url,retries})
+ assert.deepEqual({calls,ready},{calls:2,ready:1})
+ assert.deepEqual(retries,[{path:'/cars/prius.html',width:390,reason:'navigation-timeout',passed:true}])
+ await assert.rejects(navigateLiveInteraction({page:{...page,goto:async()=>{throw err}},url,retries}),/Timeout/)
+ await assert.rejects(navigateLiveInteraction({page:{...page,goto:async()=>({status:()=>404})},url,retries}),/404/)
+ await assert.rejects(navigateLiveInteraction({page:{...page,goto:async()=>({status:()=>200}),waitForFunction:async()=>{throw new Error('missing guard')}},url,retries}),/missing guard/)
+ await assert.rejects(navigateLiveInteraction({page,url:'https://example.com/cars/prius.html',retries}))
+ assert.equal(retries.length,1)
 })
