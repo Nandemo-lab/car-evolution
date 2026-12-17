@@ -1,19 +1,19 @@
 {
   "site": "https://carvista.jp",
   "lastOwnerConfirmedProduction": {
-    "sourceSha": "4d5faafa84070e84d868d677a389d9305cb35c3d",
-    "workerVersion": "a6648569-3739-458f-9b38-958834e6c517",
+    "sourceSha": "78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c",
+    "workerVersion": "589871a0-20a5-4e44-9589-5f1fd1406e9c",
     "urlCount": 1018,
     "fixedSelectionSha": "c71255f5b5817ab9a6f8faffbddb744d86b00751",
     "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
     "confirmedAt": "2026-12-17",
-    "evidence": "OWNER-approved protected 45-slot same-count run 49998484528 completed/success; artifact 17092023999 independently read and verified. All 1018 retained; URL additions/removals 0, 25 deferred, HTTP/canonical 1018/1018, 364 images, 3 fonts, 1018 hydrated, 24 selected mobile and seven official pages, 33 Gulliver + 6 managed Carnext + 6 legacy Carnext placements, 135 smartphone/ad conditions, 405 external requests intercepted, 0 real ad clicks/impressions. Worker active 100%; rollback to 69bec6bd-9c8e-479f-8efd-e8026750fba2 skipped. A8 URL submission completed: 33 Gulliver and 12 Carnext (4 new Gulliver, 33 unique verified in A8)."
+    "evidence": "OWNER-approved protected 50-slot run 50005880392 completed/success; artifact 17096426936 independently verified. 1018 URLs retained; 25 deferred; HTTP/canonical and hydrated browser 1018 each; 364 images, 3 fonts; seven official pages and 24 selected mobile; 38 Gulliver + six managed Carnext + six legacy Carnext; 150 mobile/450 ad checks; 0 real ad clicks/impressions. Active Worker 100%; rollback to a6648569-3739-458f-9b38-958834e6c517 skipped. A8 38 Gulliver and 12 Carnext submitted, five new Gulliver confirmed in A8."
   },
   "protectedInvariants": [
     "adopted TOP design and 390px/1440px regression gates",
     "357 pre-existing images plus the approved seven vehicle images and VOXY hero",
     "SERENA C26 HOLD and mismatched-image publication stop",
-    "six legacy Carnext placements, six managed Carnext and thirty-three managed Gulliver placements; global advertising kill switch",
+    "six legacy Carnext placements, six managed Carnext and thirty-eight managed Gulliver placements; global advertising kill switch",
     "managed affiliate publication only on authenticated approved material and authorized scope; expire safely and renew before review deadline"
   ],
   "forbiddenWithoutOwnerApproval": [
