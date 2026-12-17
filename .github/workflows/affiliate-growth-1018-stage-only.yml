@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9de7ef5c03809b703c775204d1b1a828b8aa426a
+          ref: 78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '9de7ef5c03809b703c775204d1b1a828b8aa426a'
+          test "$(git rev-parse HEAD)" = '78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c'
           npm ci
           npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 9de7ef5c03809b703c775204d1b1a828b8aa426a candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -42,7 +42,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='9de7ef5c03809b703c775204d1b1a828b8aa426a'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='78d02dd6d0f59c6c2b9ef0f34591f334f6e9fc9c'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
