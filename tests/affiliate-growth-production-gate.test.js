@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport } from '../scripts/affiliate-growth-production-gate.mjs'
+import { PIN, validateDispatch, checkRuns, validateAdReport, validateDecisionReport, validateFundingReport, validateVisibilityReport, prepareLiveReviewers, blockExternal, checkPackage, validateLegacyRedirectReport, verifyLegacyAliases, verifyLegacyBaseline, retryHydrationOnce, prepareBrowserHydrationRetry, makePreapprovalProof, verifyPreapprovalProof,openManagedPage,prepareManagedNavigation,makeCompletePreapprovalProof,verifyCompletePreapprovalProof,validateStagePurchaseEvidence,validateKeepReplaceReport,validateHandoffReport,prepareLiveKeepReplace } from '../scripts/affiliate-growth-production-gate.mjs'
 
 const sha='a'.repeat(40)
 const dispatch={ref:'refs/heads/main',sha,expectedSha:sha,worker:PIN.previousWorker,run:String(PIN.stageRun),now:Date.parse('2026-12-17T12:00:00+09:00')}
@@ -307,4 +307,21 @@ test('new purchase evidence fails closed for missing, altered or unsafe fixture'
   assert.throws(()=>validateHandoffReport({...handoff,checked:handoff.checked.slice(1)}))
   assert.throws(()=>validateHandoffReport({...handoff,externalRequestsAllowed:1}))
   assert.throws(()=>validateHandoffReport({...handoff,checked:[{...handoff.checked[0],links:1},...handoff.checked.slice(1)]}))
+})
+
+test('live purchase reviewer aborts either form transfer and does not depend on networkidle',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'carvista-keep-replace-'))
+ try {
+  mkdirSync(join(dir,'scripts'))
+  writeFileSync(join(dir,'scripts','staged-keep-replace-interactions.mjs'),`const origin='http://127.0.0.1:4182'
+      if(route.request().method()!=='GET'||Object.keys(inputs).some(key=>new URL(url).searchParams.has(key))) formTransfers++
+      await page.goto(origin+path,{waitUntil:'networkidle'})`)
+  prepareLiveKeepReplace(dir)
+  const live=readFileSync(join(dir,'scripts','live-staged-keep-replace-interactions.mjs'),'utf8')
+  assert.match(live,/https:\/\/carvista\.jp/)
+  assert.match(live,/Object.keys.oldInputs.*formTransfers\+\+;return route.abort/)
+  assert.match(live,/domcontentloaded/)
+  assert.match(live,/__carvistaStageGuardReady/)
+  assert.doesNotMatch(live,/networkidle/)
+ }finally{rmSync(dir,{recursive:true,force:true})}
 })

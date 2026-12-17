@@ -251,7 +251,10 @@ export function validateStagePurchaseEvidence(dir,pin=PIN) {
 export function prepareLiveKeepReplace(candidate) {
   const script='staged-keep-replace-interactions.mjs'
   const original=readFileSync(join(candidate,'scripts',script),'utf8')
-  const live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+  let live=replaceOnce(original,"const origin='http://127.0.0.1:4182'","const origin='https://carvista.jp'")
+  live=replaceOnce(live,"if(route.request().method()!=='GET'||Object.keys(inputs).some(key=>new URL(url).searchParams.has(key))) formTransfers++","if(route.request().method()!=='GET'||[...Object.keys(inputs),...Object.keys(oldInputs)].some(key=>new URL(url).searchParams.has(key))){formTransfers++;return route.abort()}")
+  live=replaceOnce(live,"await page.goto(origin+path,{waitUntil:'networkidle'})",`assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
+    await page.waitForFunction(()=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded',null,{timeout:10000})`)
   writeFileSync(join(candidate,'scripts','live-'+script),live)
 }
 export function prepareLiveReviewers(candidate){
