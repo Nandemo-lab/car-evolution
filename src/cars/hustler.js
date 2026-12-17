@@ -30,11 +30,26 @@ export default {
     { title: '2024年と2026年：同じ2代目内の改良', description: '2024年は安全・快適装備を更新しタフワイルドを追加。2026年はHYBRID X／Gのフロントを逆台形グリルとボディ色を前へ出したバンパーへ改めました。専用外装車とは分けて見ます。', meta: '世代交代ではない' },
     { title: '中古車は型式・仕様・製造時期で確定', description: '写真では純正外装かを先に確認し、車検証の型式、ターボ有無、2WD／4WD、製造時期を販売店へ照会します。外装交換車は顔だけで年式を断定しません。', meta: '外観 → 型式 → 動力 → 製造時期' },
   ] },
+  quickGuide: {
+    title: '中古ハスラーの候補を3つの条件で絞る',
+    intro: '初代か2代目かを車検証で確定してから、普段の乗車人数、坂道や高速道路の使い方、冬の路面を考えてグレード・動力・駆動方式の順に選びます。見た目の違いだけでは必要な装備を確定できません。',
+    items: [
+      { title: '通勤と高速道路：自然吸気かターボか', text: '2代目のMR52SとMR92Sは同じ世代です。2026年のHYBRID Xを比べる際は、同じ駆動方式で燃料代、支払総額、整備費、保有期間をそろえます。坂道や高速道路での使い方は試乗で確かめます。' },
+      { title: '家族利用：GとX・改良時期の違い', text: '同じ2026年改良後でもGとXの装備を同一とみなさず、駐車時の視界、日常使う安全装備、後席と荷物を現車で確認します。中古の2024年型と比べるときは製造時期と対象グレードを先に揃えます。' },
+      { title: '降雪地域：2WDか4WDか', text: '路面や駐車場所を考え、2WDと4WDは同じグレード・動力で比較します。燃費だけで決めず冬タイヤ・必要装備と実際の保有費を確認します。4WDであっても滑りやすい路面に適したタイヤと安全な運転が必要です。' },
+    ],
+    links: [
+      { href: '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html', label: '2026年Xの自然吸気・ターボと保有費の違い' },
+      { href: '/hustler-mr92-2026-g-vs-x-safety-cabin.html', label: '2026年G・Xの安全装備と車内の違い' },
+      { href: '/hustler-mr92-2026-x-2wd-4wd-winter.html', label: 'Xの2WD・4WDと冬の使用条件' },
+    ],
+  },
   guides: [
     { href: '/hustler-2014-vs-2026-exterior.html', label: '初代と2026年型の顔と側面', description: '丸い灯火が共通でも2020年の世代交代と2026年改良は異なります。' },
     { href: '/cars/spacia.html', label: 'SPACIAの歴代を見る', title: 'SPACIA 歴代・型式', description: '同じスズキ軽でも、室内高とスライドドアを優先する候補。', image: '/images/cars/spacia/top-card-front-right-v2.png' },
     { href: '/cars/jimny.html', label: 'JIMNY系を見る', title: 'JIMNY／SIERRA／NOMADE', description: '悪路性能とボディ区分を優先する場合の比較候補。', image: '/images/cars/jimny/top-card-front-right-v2.png' },
   ],
-  seo: { title: 'ハスラー 歴代・型式 MR31S/MR41S/MR52S/MR92Sの違い | CarVista', description: 'スズキ ハスラーの初代と2代目、2024年・2026年改良を公式資料で整理。型式、外観、グレード差と中古車確認順を解説します。' },
+  seo: { title: 'ハスラー歴代の違い｜MR31S・MR92Sと2024・2026年改良 | CarVista', description: '初代MR31S／MR41S、2代目MR52S／MR92Sを写真と型式で判別。2024年・2026年改良後の違い、GとX、自然吸気とターボ、2WDと4WDを中古車選びの条件別に比較します。' },
   defaultIndex: 1, generations,
 }
+
