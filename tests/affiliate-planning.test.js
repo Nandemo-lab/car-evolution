@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { reviewIntent, pathsFromSitemap, opportunityReport, revenueScenario } from '../src/affiliate-planning.js'
-import { affiliateDestinations, isAuthenticA8Creative, vehicleDecisionHtml, approvedValuationPages, purchasePages } from '../src/affiliate.js'
+import { affiliateDestinations, isAuthenticA8Creative, vehicleDecisionHtml, approvedValuationPages, purchasePages, pendingValuationPages } from '../src/affiliate.js'
 
 test('review classification never authorizes arbitrary or noncanonical pages', () => {
   assert.equal(reviewIntent('/cars/noah.html').status, 'existing-allowlist')
@@ -14,16 +14,20 @@ test('review classification never authorizes arbitrary or noncanonical pages', (
   assert.equal(reviewIntent('/privacy.html'), null)
   assert.equal(vehicleDecisionHtml(undefined, { pagePath: '/forester-sl-2025-premium-ex-vs-xbreak-ex-tire-cost.html' }), '')
 })
-test('review of candidate sitemap preserves the 6 live placement policy and keeps purchase disabled', () => {
-  const paths = [...approvedValuationPages(), ...purchasePages, '/privacy.html','/car-insurance-deductible-compare.html']
-  const report = opportunityReport(paths)
+test('review of candidate sitemap preserves the 6 live placement policy and distinguishes disabled legacy purchase renderer from managed scope', () => {
+  const paths = [...approvedValuationPages(), ...new Set([...purchasePages,...pendingValuationPages]), '/privacy.html','/car-insurance-deductible-compare.html']
+  const report = opportunityReport(paths,{now:Date.parse('2026-12-17T00:00:00Z')})
   assert.equal(report.existing.length, 6)
-  assert.equal(report.knownPurchase.length, 13)
+  assert.equal(report.knownPurchase.length, 21)
   assert.deepEqual(report.purchaseAndValuationOverlap.sort(), ['/n-box-jf1-used-check.html','/serena-c27-powertrain-used-check.html'])
-  assert.equal(report.pendingValuationAll.length, 2)
+  assert.equal(report.pendingValuationAll.length, 8)
   assert.equal(report.programs.valuation.renderingEnabled, true)
   assert.equal(report.programs.usedCarSearch.renderingEnabled, false)
   assert.equal(report.programs.valuation.currentContractVerified, false)
+  assert.equal(report.managedInventory.totalEligible,33)
+  assert.equal(report.managedInventory.usedCarSearch.length,21)
+  assert.equal(report.managedInventory.valuation.length,6)
+  assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-30T23:09:00Z')}).managedInventory.totalEligible,6)
   assert.equal(report.publicationPerformed, false)
   assert.equal(report.outboundRequests, 0)
 })
