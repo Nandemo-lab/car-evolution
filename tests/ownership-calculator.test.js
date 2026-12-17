@@ -309,3 +309,16 @@ test('2025 Corolla Cross Z FF and GR SPORT 4WD compare exact published fuel econ
   const hub=readFileSync(new URL('../cars/corolla-cross.html',import.meta.url),'utf8')
   assert.match(hub,/href="\/corolla-cross-2025-z-vs-gr-sport\.html"/)
 })
+
+test('2021 Aqua FF and E-Four use same Z grade official data, preserve year-specific editorial followups',()=>{
+ const guide=powertrainGuides.find(g=>g.slug==='aqua-2021-ff-vs-efour-choice')
+ const rendered=ownershipCalculatorFor(guide)
+ assert.match(rendered.html,/name="gasEconomy"[^>]*value="33\.6"/)
+ assert.match(rendered.html,/name="hybridEconomy"[^>]*value="30\.0"/)
+ assert.match(rendered.html,/冬用タイヤの代わりになりません/)
+ assert.throws(()=>ownershipCalculatorFor({...guide,sources:guide.sources.slice(1)}),/do not match/)
+ const html=readFileSync(new URL('../aqua-2021-ff-vs-efour-choice.html',import.meta.url),'utf8')
+ assert.ok(html.includes(rendered.html))
+ for(const marker of ['data-family-followup="aqua-2021-ff-vs-efour-choice"','class="phase9-evidence"','data-grsport-year-drive','data-phase13-fourth=']) assert.ok(html.includes(marker),marker)
+ assert.match(readFileSync(new URL('../cars/aqua.html',import.meta.url),'utf8'),/href="\/aqua-2021-ff-vs-efour-choice\.html"/)
+})
