@@ -1,16 +1,34 @@
 {
-  "sourceSha": "fbd034ae9f60942de9f6c121b798ec57366a3406",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/49794625484/attempts/2",
-  "confirmedAt": "2026-12-16T23:01:00+09:00",
-  "urlCount": 1010,
-  "publishedPathsSha256": "99bbd3b0cf2c9ce6819fc18d0f635726f140a2e0b271efe43a852c7bbc41ae6e",
+  "sourceSha": "fda53b802c242b32d4abc0fde8de3f7c460ac88c",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/49954208610",
+  "confirmedAt": "2026-12-17T11:10:00+09:00",
+  "urlCount": 1018,
+  "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "managedAffiliate": true,
   "approvedValuationPaths": [
     "/cars/noah.html",
-    "/cars/voxy.html",
     "/cars/tanto.html",
+    "/cars/voxy.html",
     "/noah-80-vs-90.html",
+    "/tanto-la600s-vs-la650s.html",
     "/voxy-80-zenki-kouki.html",
-    "/tanto-la600s-vs-la650s.html"
+    "/freed-gb5-used-check.html",
+    "/noah-70-used-check.html",
+    "/sienta-10-seats-used-check.html"
   ],
-  "approvedPurchasePaths": []
+  "approvedPurchasePaths": [
+    "/n-box-jf1-used-check.html",
+    "/n-box-jf3-used-check.html",
+    "/n-box-jf5-used-check.html",
+    "/noah-80-used-check.html",
+    "/noah-voxy-80-used-compare.html",
+    "/roomy-solio-family-compare.html",
+    "/serena-c27-powertrain-used-check.html",
+    "/serena-c28-seats-check.html",
+    "/sienta-170-funbase-used-check.html",
+    "/sienta-freed-family-compare.html",
+    "/voxy-80-used-check.html",
+    "/voxy-90-grade-seats-check.html",
+    "/voxy80-serena-c27-family-compare.html"
+  ]
 }
