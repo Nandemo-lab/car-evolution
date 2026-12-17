@@ -1200,9 +1200,9 @@ const EDITORIAL_GUIDES = {
     models: [{ name: 'スペーシア初代・3代目', url: '/cars/spacia.html' }],
   },
   'choose-two-vehicles.html': {
-    name: '車種と世代を選ぶ比較',
-    title: `2車種・2世代を自由に選んで比較｜画像・型式・時期 | ${SITE_NAME}`,
-    description: '掲載43車種から任意の2車種または同じ車種の2世代を選び、代表画像・販売時期・型式を並べて確認。実車仕様は公式資料と車検証で照合します。',
+    name: '車種・グレード比較と保有費試算',
+    title: `車種・グレード比較｜燃費・サイズ・保有費を最大3台で試算 | ${SITE_NAME}`,
+    description: '確認済みのグレードを最大3台選び、同じ走行距離・燃料単価で燃料費と3・5・7・10年の保有費を比較。購入・維持・売却は見積条件を入力。世代別の画像・型式や駐車条件も確認できます。',
     image: '/images/cars/voxy/gen4-2022.webp',
     models: [{ name: 'CarVista掲載車種', url: '/' }],
   },
