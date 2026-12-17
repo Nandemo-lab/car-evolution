@@ -21,11 +21,15 @@ test('CX-5 entry distinguishes domestic generations from facelift years and regi
 
 test('CX-5 guide preserves facelift routes and exposes the existing KF/KM comparison', async () => {
   assert.deepEqual(cx5.quickGuide.links.map(link => link.href), [
+    '/cx-5-kf-vs-km.html',
+    '/cx5-kf-gas-vs-diesel-2020.html',
     '/cx5-ke-2012-vs-2015-front-face.html',
     '/cx5-kf-2017-vs-2021-face.html',
-    '/cx-5-kf-vs-km.html',
   ])
-  await access(new URL('../cx-5-kf-vs-km.html', import.meta.url))
+  for (const href of ['/cx5-ke-2012-vs-2015-front-face.html','/cx5-kf-2017-vs-2021-face.html']) {
+    assert.ok(cx5.guides.some(x=>x.href===href), 'facelift guide must remain visibly accessible')
+  }
+  for (const {href} of cx5.quickGuide.links) await access(new URL('..'+href, import.meta.url))
 })
 
 test('Levorg entry separates engine variants, launch-era and later equipment', () => {
@@ -52,3 +56,4 @@ test('Levorg guide retains prior purchase references and adds checked cargo, par
   assert.match(levorg.quickGuide.items[2].text, /2017年8月改良のVM.*4:2:4/)
   assert.match(levorg.quickGuide.items[3].text, /仮に.*30万円.*60か月.*月5,000円.*相場やローン返済額ではありません/)
 })
+

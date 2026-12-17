@@ -13,6 +13,9 @@ const cases = [
   ['phase development preview', 'preview', 'codex/phase8-operations-20261201', false],
   ['lettered phase integration preview', 'preview', 'codex/phase8b-integrated-20261201', false],
   ['phase editorial preview', 'preview', 'codex/phase7-car-seo-20261201', false],
+  ['CarVista development preview', 'preview', 'codex/carvista-gsc-hub-followup-20261218', false],
+  ['CarVista stable review preview', 'preview', 'codex/carvista-stable-review-20261218', true],
+  ['CarVista production never skipped', 'production', 'codex/carvista-gsc-hub-followup-20261218', true],
   ['unrelated review preview', 'preview', 'review/measured-home-20261130', true],
   ['missing environment fails open', '', 'codex/phase8-operations-20261201', true],
   ['missing branch fails open', 'preview', '', true],
@@ -25,6 +28,8 @@ test('Vercel preview policy preserves production and fixed reviews', () => {
   assert.deepEqual(deploymentEnabled, {
     'codex/phase*-*': false,
     'codex/phase*-stable-review-*': true,
+    'codex/carvista-*': false,
+    'codex/carvista-stable-review-*': true,
     main: true,
   })
   for (const [name, deploymentEnv, branch, expected] of cases) {
@@ -38,3 +43,4 @@ test('Vercel preview policy preserves production and fixed reviews', () => {
     assert.equal(result.status, expected ? 1 : 0, `${name}: ${result.stderr}`)
   }
 })
+

@@ -60,6 +60,7 @@ try{
           for(const term of terms)assert(state.guide.includes(term),path+' missing '+term)
           assert.deepEqual(state.links,links,path+' links')
           for(const href of links)assert(await page.locator('[data-quick-guide-link][href="'+href+'"]').isVisible(),href)
+          if(name==='cx-5')for(const href of ['/cx5-ke-2012-vs-2015-front-face.html','/cx5-kf-2017-vs-2021-face.html'])assert(await page.locator('[data-vehicle-guide][href="'+href+'"]').first().isVisible(),href)
           assert(state.noOverflow,path+' overflow')
           checked.push({path,width,terms:terms.length,links:links.length,metadata:true,canonical:true,noOverflow:true})
         }finally{await page.close()}
@@ -68,3 +69,4 @@ try{
   }
   console.log(JSON.stringify({origin,checked,navigationRetries,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}))
 }finally{await browser.close()}
+
