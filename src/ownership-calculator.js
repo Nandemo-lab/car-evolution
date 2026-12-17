@@ -46,6 +46,17 @@ export function formatOwnershipResult(input, { first = 'ガソリン車', second
   }
   if (adjusted) {
     lines.push(`入力条件を含めた${holdingYears}年間の実質負担額：${first}${yen(adjusted.gasOwnershipNet)}、${second}${yen(adjusted.hybridOwnershipNet)}（${difference(adjusted.ownershipNetGap)}）。年額費用と売却見込額は入力された仮定です。`)
+    const crossover = adjusted.distanceCrossover
+    if (crossover) {
+      const cheaper = crossover.cheaperAbove === 'first' ? first : second
+      lines.push(`年額費用と売却見込額を固定した場合、実質負担が等しくなる年距離の目安：年約${Math.round(crossover.annualKm).toLocaleString('ja-JP')}km。${crossover.annualKm === 100000 ? '入力範囲の上限で同額となる条件です。' : `この距離より長いほど${cheaper}が相対的に有利です。`}`)
+    } else if (adjusted.comparisonAcrossRange === 'equal') {
+      lines.push('年額費用と売却見込額を固定すると、入力範囲（0〜10万km/年）では走行距離に関係なく同額です。')
+    } else {
+      const cheaper = adjusted.comparisonAcrossRange === 'first' ? first : second
+      lines.push(`年額費用と売却見込額を固定すると、入力範囲（0〜10万km/年）では${cheaper}の実質負担が小さくなります。`)
+    }
+    lines.push('実際には走行距離で整備費や売却額も変わり得ます。距離条件に合う見積もりへ変更して比較してください。')
   } else {
     lines.push(incompleteOwnershipInputs
       ? '年額費用・売却見込額の一部が未入力です。4項目すべてを入力すると実質負担額も比較できます（不明な項目は無理に0円としないでください）。'

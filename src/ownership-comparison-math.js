@@ -39,7 +39,21 @@ export function compareOwnership(input) {
   if (supplied === optional.length) {
     const gasOwnershipNet = gasFuelSubtotal + gasNonFuelAnnual * holdingYears - gasResale
     const hybridOwnershipNet = hybridFuelSubtotal + hybridNonFuelAnnual * holdingYears - hybridResale
-    adjusted = { gasOwnershipNet, hybridOwnershipNet, ownershipNetGap: hybridOwnershipNet - gasOwnershipNet }
+    // Hold the user's non-fuel costs and resale assumptions constant while
+    // comparing mileage scenarios. No resale forecast or loan quote is implied.
+    const fixedGap = fuel.purchaseGap + (hybridNonFuelAnnual - gasNonFuelAnnual) * holdingYears
+      - (hybridResale - gasResale)
+    const gapPerAnnualKm = -holdingYears * savingPerKm
+    const crossing = gapPerAnnualKm === 0 ? null : -fixedGap / gapPerAnnualKm
+    const distanceCrossover = crossing !== null && Number.isFinite(crossing) &&
+      crossing >= 0 && crossing <= 100000 ? { annualKm: Math.max(0, crossing),
+        cheaperAbove: gapPerAnnualKm < 0 ? 'second' : 'first' } : null
+    const gapAtMaxDistance = fixedGap + gapPerAnnualKm * 100000
+    const comparisonAcrossRange = distanceCrossover ? null
+      : fixedGap === 0 && gapAtMaxDistance === 0 ? 'equal'
+      : fixedGap >= 0 && gapAtMaxDistance >= 0 ? 'first' : 'second'
+    adjusted = { gasOwnershipNet, hybridOwnershipNet, ownershipNetGap: hybridOwnershipNet - gasOwnershipNet,
+      distanceCrossover, comparisonAcrossRange }
   }
   return { ...fuel, holdingYears, gasFuelSubtotal, hybridFuelSubtotal, fuelIncludedGap,
     breakEvenAnnualDistance, adjusted, incompleteOwnershipInputs: supplied > 0 && supplied < optional.length }

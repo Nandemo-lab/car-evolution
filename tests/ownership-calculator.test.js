@@ -224,3 +224,29 @@ test('N-BOX calculator references matching archived CUSTOM grades with no invent
     assert.ok(html.includes(marker),marker)
   }
 })
+
+test('full ownership mileage crossover uses entered fixed costs and resale once, in both directions', () => {
+  const scenario = { distance: 4000, fuelPrice: 100, gasTotal: 1000000, hybridTotal: 1200000,
+    gasEconomy: 10, hybridEconomy: 20, holdingYears: 5,
+    gasNonFuelAnnual: 100000, hybridNonFuelAnnual: 90000, gasResale: 100000, hybridResale: 150000 }
+  assert.deepEqual(compareOwnership(scenario).adjusted.distanceCrossover, { annualKm: 4000, cheaperAbove: 'second' })
+  assert.equal(compareOwnership(scenario).adjusted.ownershipNetGap, 0)
+  assert.equal(compareOwnership({ ...scenario, distance: 5000 }).adjusted.ownershipNetGap, -25000)
+  const reversed = { ...scenario, gasEconomy: 20, hybridEconomy: 10, gasTotal: 1200000,
+    hybridTotal: 1000000, gasNonFuelAnnual: 90000, hybridNonFuelAnnual: 100000,
+    gasResale: 150000, hybridResale: 100000 }
+  assert.deepEqual(compareOwnership(reversed).adjusted.distanceCrossover, { annualKm: 4000, cheaperAbove: 'first' })
+  assert.match(formatOwnershipResult(scenario, { first: 'NA', second: 'ターボ' }), /年約4,000km.*ターボが相対的に有利/)
+  assert.match(formatOwnershipResult(scenario), /走行距離で整備費や売却額も変わり得ます/)
+})
+
+test('full ownership crossover handles missing inputs, equal economy and crossings outside the allowed mileage range', () => {
+  const scenario = { ...input, gasNonFuelAnnual: 0, hybridNonFuelAnnual: 0, gasResale: 0, hybridResale: 0 }
+  assert.equal(compareOwnership({ ...scenario, gasResale: null }).adjusted, null)
+  assert.equal(compareOwnership({ ...scenario, hybridEconomy: scenario.gasEconomy }).adjusted.comparisonAcrossRange, 'first')
+  assert.equal(compareOwnership({ ...scenario, hybridTotal: scenario.gasTotal, hybridEconomy: scenario.gasEconomy }).adjusted.comparisonAcrossRange, 'equal')
+  assert.equal(compareOwnership({ ...scenario, hybridTotal: 100000000 }).adjusted.comparisonAcrossRange, 'first')
+  assert.equal(compareOwnership({ ...scenario, hybridTotal: 0 }).adjusted.comparisonAcrossRange, 'second')
+  assert.equal(compareOwnership({ ...scenario, hybridTotal: scenario.gasTotal }).adjusted.distanceCrossover.annualKm, 0)
+  assert.doesNotMatch(formatOwnershipResult(input), /実質負担が等しくなる年距離/)
+})
