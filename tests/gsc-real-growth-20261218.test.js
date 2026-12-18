@@ -8,7 +8,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Spacia responds to actual model-code intent, keeps the photo generation mapping and type destinations',()=>{
  assert.equal(spacia.generationGuide.open,true);assert.equal(spacia.generationGuide.items.length,spacia.generations.length);
  for(const code of ['MK32S','MK42S','MK53S','MK94S','MK54S'])assert(spacia.generationGuide.items.some(x=>x.meta.includes(code)));
- const detail=read('spacia-model-code-years.html');for(const a of ['mk32s','mk42s','mk53s','mk94s']){assert(spacia.quickGuide.links.some(x=>x.href==='/spacia-model-code-years.html#'+a));assert(detail.includes('id="'+a+'"'));}
+ const detail=read('spacia-model-code-years.html');assert.equal(spacia.quickGuide.links[0].href,'/spacia-model-code-years.html'); assert.equal(spacia.quickGuide.links[1].href,'/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html');for(const a of ['mk32s','mk42s','mk53s','mk94s'])assert(detail.includes('id="'+a+'"'));
  assert.match(spacia.seo.title,/型式・年式一覧/);
 });
 test('RAV4 dimensions and parking example are variant-specific and link to existing tool',()=>{

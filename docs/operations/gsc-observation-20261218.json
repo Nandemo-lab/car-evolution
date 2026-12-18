@@ -1,0 +1,156 @@
+{
+  "source": "Google Search Console browser UI (URL-prefix https://carvista.jp/)",
+  "observedDateJst": "2026-12-18",
+  "performance": {
+    "from": "2026-11-19",
+    "through": "2026-12-16",
+    "searchType": "web",
+    "clicks": 553,
+    "impressions": 19736,
+    "ctrPercent": 2.8,
+    "averagePosition": 8.7,
+    "priorityPages": [
+      {
+        "path": "/cars/spacia.html",
+        "clicks": 8,
+        "impressions": 921,
+        "ctrPercent": 0.9,
+        "position": 8
+      },
+      {
+        "path": "/rav4-50-vs-60.html",
+        "clicks": 5,
+        "impressions": 827,
+        "ctrPercent": 0.6,
+        "position": 7.4
+      },
+      {
+        "path": "/cars/n-box.html",
+        "clicks": 5,
+        "impressions": 541,
+        "ctrPercent": 0.9,
+        "position": 7.5
+      },
+      {
+        "path": "/cars/vezel.html",
+        "clicks": 10,
+        "impressions": 545,
+        "ctrPercent": 1.8,
+        "position": 8.2
+      },
+      {
+        "path": "/cars/sienta.html",
+        "clicks": 8,
+        "impressions": 455,
+        "ctrPercent": 1.8,
+        "position": 9.2
+      }
+    ],
+    "priorityQueries": [
+      {
+        "path": "/cars/spacia.html",
+        "query": "スペーシア 型式 一覧",
+        "clicks": 0,
+        "impressions": 109,
+        "position": 10.1
+      },
+      {
+        "path": "/cars/spacia.html",
+        "query": "スペーシア 年 式 一覧",
+        "clicks": 1,
+        "impressions": 49,
+        "position": 8.9
+      },
+      {
+        "path": "/rav4-50-vs-60.html",
+        "query": "rav4 50系 60系 違い",
+        "clicks": 1,
+        "impressions": 150,
+        "position": 6.7
+      },
+      {
+        "path": "/rav4-50-vs-60.html",
+        "query": "rav4 50系 サイズ",
+        "clicks": 0,
+        "impressions": 55,
+        "position": 9.5
+      },
+      {
+        "path": "/rav4-50-vs-60.html",
+        "query": "rav4 60系 サイズ",
+        "clicks": 0,
+        "impressions": 18,
+        "position": 6.8
+      }
+    ]
+  },
+  "indexing": {
+    "reportDate": "2026-12-14",
+    "allKnown": {
+      "indexed": 471,
+      "notIndexed": 953,
+      "canonicalAlternate": 910,
+      "notFound": 37,
+      "redirect": 2,
+      "redirectError": 1,
+      "crawledNotIndexed": 3,
+      "discoveredNotIndexed": 0
+    },
+    "sitemap": {
+      "indexed": 459,
+      "notIndexed": 2,
+      "crawledNotIndexed": [
+        "/serena-c28-2026-black-edition.html",
+        "/roomy-tank-thor-justy.html"
+      ],
+      "note": "Previous 461-URL result; not current 1018 sitemap coverage."
+    },
+    "notFoundExamples": [
+      "/voxy-generations.html",
+      "/upload/7168852253.m3u8",
+      "/noah-80-2014-hev-ff-vs-90-2022-e-four-snow.html",
+      "/noah-80-2014-x-si-eight-1700mm-parking-width.html",
+      "/noah-90-2026-hybrid-sx-ff-efour-parking-winter.html",
+      "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+      "/noah90-sienta10-efour-seven-garage-family.html",
+      "/noah-60-2004-side-lift-seven-vs-s-eight.html",
+      "/noah-60-2004-yy-ff-4wd-five-seat-garage.html",
+      "/noah-70-2010-yy-x-4wd-five-seven-cargo.html",
+      "/noah-80-2017-side-lift-tilt-vs-regular-x.html",
+      "/noah-90-2026-welcab-type1-type2-seating.html",
+      "/noah-70-2007-vs-2010-face.html",
+      "/noah-70-2010-yy-five-vs-si-seven-parking.html",
+      "/noah-80-2014-si-ff-4wd-height.html",
+      "/noah-80-90-model-codes.html",
+      "/noah-voxy-2026-efour-sx-sg-seven-used.html",
+      "/voxy80-serena-c27-family-compare.html",
+      "/freed-gb5-gb6-final-six-seven-winter-garage.html",
+      "/freed-gb3-2008-seven-eight-seat-school-run.html",
+      "/freed-gb5-2016-2019-sensing-reverse.html",
+      "/freed-gb5-gb7-2016-six-seat-hybrid-gas.html",
+      "/freed-gb5-gt-honda-sensing.html",
+      "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+      "/freed-gt-2026-air-ex-five-ff-4wd-garage.html",
+      "/freed-model-code-years.html",
+      "/spacia-mk32s-2013-custom-xs-radar-brake-option.html",
+      "/spacia-mk53-2017-custom-xs-turbo-vs-xs-fuel.html",
+      "/spacia-mk53-2017-x-vs-custom-xs-4wd-tight-turn.html",
+      "/spacia-mk53s-2020-safety-options.html",
+      "/spacia-2013-vs-2023-standard.html",
+      "/spacia-mk32-2013-custom-xs-vs-ts-turbo-turn.html",
+      "/spacia-mk32s-vs-mk53s-exterior.html",
+      "/spacia-mk94-2023-multi-use-flap.html",
+      "/spacia-mk94-gear-vs-custom.html",
+      "/spacia-mk32-2013-custom-gs-ff-4wd-height.html",
+      "/spacia-mk53-2017-custom-gs-vs-xs-turn.html"
+    ],
+    "redirectErrorExample": {
+      "path": "/voxy-70-80-90.html",
+      "lastCrawled": "2026-10-20"
+    }
+  },
+  "notes": [
+    "Reports may lag current protection/publication.",
+    "Use existing read-only gsc-indexing-triage.mjs against exact latest sitemap and 25 held paths; no automatic indexing or redirects."
+  ]
+}

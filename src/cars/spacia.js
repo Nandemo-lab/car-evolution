@@ -153,10 +153,7 @@ export default {
       { title: '中古車の照合', text: 'MK53SとMK94Sの候補を型式・グレード・駆動で揃え、左右ドアの電動化、全方位モニター、後席装備を車両ごとの注文書と現車で確認。ベビーカーの積み下ろしと車庫でのスライドドア開閉も試します。' },
     ],
     links: [
-      { href: '/spacia-model-code-years.html#mk32s', label: 'MK32Sの発売時期・現車確認' },
-      { href: '/spacia-model-code-years.html#mk42s', label: 'MK42Sの2015年改良を確認' },
-      { href: '/spacia-model-code-years.html#mk53s', label: 'MK53Sの型式・年式を確認' },
-      { href: '/spacia-model-code-years.html#mk94s', label: 'MK94S・MK54Sを見積書で照合' },
+      { href: '/spacia-model-code-years.html', label: '5型式の年式・車検証照合一覧へ' },
       { href: '/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html', label: 'MK54SとMK94Sの購入条件を比べる' },
       { href: '/spacia-mk53s-used-check.html', label: 'MK53S中古車の装備確認へ' },
       { href: '/spacia-mk53s-vs-mk94s.html', label: '2代目と3代目を画像で比較' },
