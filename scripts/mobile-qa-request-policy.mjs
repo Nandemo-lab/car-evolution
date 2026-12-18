@@ -8,18 +8,27 @@ export function qaRequestAction(origin, url, method, type) {
   if (parsed.origin===base.origin && !parsed.username && !parsed.password) return 'allow'
   if (parsed.protocol!=='https:' || parsed.username || parsed.password || parsed.port) return 'deny'
   if (parsed.hostname==='www.googletagmanager.com' && type==='script') return 'mock-script'
+  // Cloudflare's public analytics beacon can be injected only in live HTML.
+  // Provide no executable code and never allow a RUM collection request.
+  if (parsed.hostname==='static.cloudflareinsights.com' && /^\/beacon\.min\.js(?:\/[A-Za-z0-9_-]+)?$/.test(parsed.pathname) && type==='script') return 'mock-script'
   if (['www10.a8.net','www19.a8.net'].includes(parsed.hostname) && parsed.pathname==='/0.gif' && type==='image') return 'mock-pixel'
   return 'deny'
 }
 export async function installMobileQaNetworkGuard(context, origin) {
-  const counts={allowedFirstParty:0,mockedScript:0,mockedPixel:0,denied:0,externalRequestsAllowed:0}
+  const counts={allowedFirstParty:0,mockedScript:0,mockedPixel:0,denied:0,deniedResources:[],externalRequestsAllowed:0}
   await context.route('**/*', route => {
     const req=route.request()
     const action=qaRequestAction(origin,req.url(),req.method(),req.resourceType())
     if(action==='allow'){counts.allowedFirstParty++;return route.continue()}
     if(action==='mock-script'){counts.mockedScript++;return route.fulfill({status:200,contentType:'application/javascript',body:''})}
     if(action==='mock-pixel'){counts.mockedPixel++;return route.fulfill({status:200,contentType:'image/gif',body:Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64')})}
-    counts.denied++;return route.abort('blockedbyclient')
+    counts.denied++
+    // Store only host, type and method, never affiliate query strings or URL paths.
+    let host='invalid-url'
+    try{host=new URL(req.url()).hostname}catch{}
+    const key=host+' '+req.resourceType()+' '+req.method()
+    if(!counts.deniedResources.includes(key)&&counts.deniedResources.length<20)counts.deniedResources.push(key)
+    return route.abort('blockedbyclient')
   })
   return counts
 }

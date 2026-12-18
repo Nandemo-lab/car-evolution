@@ -12,6 +12,9 @@ test('browser gate allows only first-party read-only traffic and mocks exact pix
   assert.equal(qaRequestAction(origin,'https://www10.a8.net.example.com/0.gif','GET','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www.googletagmanager.com/gtag/js','GET','script'),'mock-script')
   assert.equal(qaRequestAction(origin,'https://www.google-analytics.com/g/collect','POST','xhr'),'deny')
+  assert.equal(qaRequestAction(origin,'https://static.cloudflareinsights.com/beacon.min.js/v123abcdef','GET','script'),'mock-script')
+  assert.equal(qaRequestAction(origin,'https://static.cloudflareinsights.com/unknown.js','GET','script'),'deny')
+  assert.equal(qaRequestAction(origin,origin+'/cdn-cgi/rum','POST','xhr'),'deny')
   assert.equal(qaRequestAction(origin,'https://example.com/image.jpg','GET','image'),'deny')
 })
 test('managed baseline expects only authorized nonlegacy slots before expiry',()=>{
@@ -34,5 +37,5 @@ test('installed guard never continues a third-party click or impression request'
   await req('https://px.a8.net/svt/ejp','GET','document')
   await req('https://www.googletagmanager.com/gtag/js','GET','script')
   assert.deepEqual(actions,['continued','image/gif','denied','application/javascript'])
-  assert.deepEqual(counts,{allowedFirstParty:1,mockedScript:1,mockedPixel:1,denied:1,externalRequestsAllowed:0})
+  assert.deepEqual(counts,{allowedFirstParty:1,mockedScript:1,mockedPixel:1,denied:1,deniedResources:['px.a8.net document GET'],externalRequestsAllowed:0})
 })
