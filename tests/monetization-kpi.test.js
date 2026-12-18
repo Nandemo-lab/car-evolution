@@ -281,3 +281,22 @@ test('approved insurance quote GA4 events aggregate by advertiser, page, placeme
   assert.equal(r.a8ConfirmedYen,0);assert.equal(r.netConfirmedYen,null)
   for(const patch of [{partner:'a8_test'},{slot:'car-before-back-home'},{event:'click_used_car_search'}]) assert.throws(()=>summarizeMonthlyKpi({...input,ga4AffiliateRows:[{...q,...patch}]}),/Invalid insurance quote attribution/)
 })
+
+test('placement × advertiser × device view/click diagnostics preserve joint scope and unknown values',()=>{
+ const ins='a8_s00000000352007', path='/car-tax-insurance-maintenance-budget.html'
+ const q={partner:ins,event:'click_auto_insurance_quote',pagePath:path,slot:'guide-decision',device:'mobile',clicks:2}
+ const v={partner:ins,pagePath:path,slot:'guide-decision',device:'mobile',views:20,clicks:2,decisionContext:'recent_tool'}
+ const managedVisibility={start:'2026-12-20',end:'2026-12-24',timezone:'Asia/Tokyo',eventLiveOn:'2026-12-17',decisionContextLiveOn:'2026-12-18',settledThrough:'2026-12-25',complete:true,rows:[v,{...v,decisionContext:'no_recorded_tool',views:10,clicks:1},{...v,device:'desktop',views:3,clicks:null},{...v,pagePath:'/second-car-household-first-year-overlapping-cost.html',views:0,clicks:1}]}
+ const input={site:'carvista.jp',period:'2026-12',ga4ExportComplete:true,ga4AffiliateRows:[q,{...q,device:'desktop',clicks:1}],managedVisibility}
+ const r=summarizeMonthlyKpi(input)
+ const row=r.managedVisibility.byPartnerPageSlotDevice.find(x=>x.pagePath===path&&x.device==='mobile')
+ assert.deepEqual(row,{partner:ins,pagePath:path,slot:'guide-decision',device:'mobile',views:30,clicks:3,clickEventsPerDwellEvent:.1})
+ assert.equal(r.managedVisibility.byPartnerPageSlotDevice.find(x=>x.device==='desktop').clicks,null)
+ assert.equal(r.managedVisibility.byPartnerPageSlotDevice.find(x=>x.pagePath!==path).clickEventsPerDwellEvent,null)
+ assert.equal(r.ga4ByPartnerPageSlotDevice.length,2)
+ assert.equal(r.ga4ByPartnerPageSlotDevice.find(x=>x.device==='mobile').clicks,2)
+ assert.equal(r.a8Clicks,null)
+ const partial=summarizeMonthlyKpi({...input,ga4ExportComplete:false,managedVisibility:{...managedVisibility,complete:false}})
+ assert.equal(partial.ga4ByPartnerPageSlotDevice,null)
+ assert.equal(partial.managedVisibility.byPartnerPageSlotDevice,null)
+})

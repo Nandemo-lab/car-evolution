@@ -41,10 +41,23 @@ function summarizeVisibility(input, period, legacy) {
   const window={start:input.start,end:input.end,timezone:input.timezone}
   const caveat='GA4 '+(legacy?'legacy-link':'managed-link')+' dwell event (50% viewport, 1s, foreground), not A8 impression or view-through CTR; clicks can precede dwell, small counts are not causal evidence.'
   if(!input.complete || input.start<=input.eventLiveOn || input.settledThrough<input.end) {
-    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,byDecisionContext:null,caveat}
+    return {window,ready:false,reason:!input.complete?'incomplete-export':input.start<=input.eventLiveOn?'window-includes-pre-instrumentation-days':'unsettled-source',views:null,clicks:null,clickEventsPerDwellEvent:null,byPartner:null,byPage:null,bySlot:null,byDevice:null,byDecisionContext:null,byPartnerPageSlotDevice:null,caveat}
   }
   const by=key=>Object.fromEntries([...new Set(input.rows.map(r=>r[key]))].sort().map(v=>[v,metrics(input.rows.filter(r=>r[key]===v))]))
+  // Keep the joint dimensions, not just their marginal totals. A mobile
+  // click on one article must never be attributed to another article or
+  // advertiser. Collapse tool-use segments only over identical placements.
+  const groups=new Map()
+  for(const row of input.rows) {
+    const key=[row.partner,row.pagePath,row.slot,row.device].join('|')
+    if(!groups.has(key)) groups.set(key,[])
+    groups.get(key).push(row)
+  }
+  const byPartnerPageSlotDevice=[...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'en')).map(([,rows])=>{
+    const {partner,pagePath,slot,device}=rows[0]
+    return {partner,pagePath,slot,device,...metrics(rows)}
+  })
   return {window,ready:true,...metrics(input.rows),byPartner:by('partner'),byPage:by('pagePath'),bySlot:by('slot'),byDevice:by('device'),
-    byDecisionContext:segmented&&input.start>input.decisionContextLiveOn?by('decisionContext'):null,
+    byPartnerPageSlotDevice,byDecisionContext:segmented&&input.start>input.decisionContextLiveOn?by('decisionContext'):null,
     decisionContextCaveat:'Same-tab recorded decision event in the previous 30 minutes, not unique users, attribution or causal effect. Unavailable is not no recorded use.',caveat}
 }

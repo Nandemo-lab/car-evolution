@@ -163,6 +163,11 @@ export function summarizeMonthlyKpi(data) {
     monthlyCoverage, netConfirmedYen:netSources.every(source=>monthlyCoverage.sources[source].status==='complete') ?
       confirmedNet(a8ConfirmedYen,adsenseConfirmedYen,operatingCostYen) : null,
     partnerAggregates:partners, ga4ByPage:ga4Complete ? breakdown('pagePath') : null, ga4BySlot:ga4Complete ? breakdown('slot') : null, ga4ByDevice:ga4Complete ? breakdown('device') : null,
+    // Canonical validated aggregate rows, never individual clicks; preserves
+    // all four dimensions and the event without cross-source attribution.
+    ga4ByPartnerPageSlotDevice:ga4Complete ? [...ga4].sort((a,b)=>
+      [a.partner,a.pagePath,a.slot,a.device,a.event].join('|').localeCompare([b.partner,b.pagePath,b.slot,b.device,b.event].join('|'),'en'))
+        .map(({partner,pagePath,slot,device,event,clicks})=>({partner,pagePath,slot,device,event,clicks:clicks??null})) : null,
     managedVisibility:summarizeManagedVisibility(data.managedVisibility,data.period),
     legacyVisibility:summarizeLegacyVisibility(data.legacyVisibility,data.period),
     scope:'aggregate only; no individual click-to-conversion attribution',
