@@ -1,0 +1,10 @@
+{
+  "source":"Google Search Console exact URL-prefix property https://carvista.jp/, Web, exact page filters",
+  "observedDateJst":"2026-12-18",
+  "from":"2026-11-19","through":"2026-12-16",
+  "pages":[
+    {"path":"/cars/forester.html","clicks":6,"impressions":274,"ctrPercent":2.2,"averagePosition":8.7,"visibleQueries":[{"query":"フォレスター sj sk 違い","clicks":0,"impressions":3,"averagePosition":11.7},{"query":"フォレスター 型","clicks":0,"impressions":1,"averagePosition":9},{"query":"sk sl","clicks":0,"impressions":1,"averagePosition":12}],"action":"Direct SJ/SK comparison, boundary-year and cost decision links."},
+    {"path":"/cars/serena.html","clicks":4,"impressions":260,"ctrPercent":1.5,"averagePosition":12.5,"visibleQueries":[{"query":"セレナ 歴代 顔","clicks":1,"impressions":6,"averagePosition":9.3},{"query":"セレナ 歴代 写真","clicks":0,"impressions":6,"averagePosition":8.5},{"query":"セレナ c23","clicks":0,"impressions":6,"averagePosition":14.3},{"query":"歴代セレナ 画像","clicks":0,"impressions":4,"averagePosition":9.8}],"action":"Explicit design illustration disclosure, generation and boundary-year distinction, adjacent generation comparisons."}
+  ],
+  "limitation":"Visible query subset and rounded CTR; no market-demand or uplift inference. No image or new URL created; existing editorial sources retained."
+}
