@@ -1,4 +1,4 @@
-name: CarVista approved insurance placement delta review
+name: CarVista 1018 URL and 63 slot integrated isolated review
 on:
   push:
     branches: ['codex/carvista-next-growth-delta-qa-20261218']
@@ -8,97 +8,99 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 426908238a263b9d931adbed459305a4558ab5e0
+          ref: 4c515084384c916afcc424b4498cd234f2f534f2
+          path: candidate
           persist-credentials: false
-          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact source and existing ad contracts
+      - name: Verify exact source and full build
+        working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '426908238a263b9d931adbed459305a4558ab5e0'
-          test "$(git rev-parse HEAD^)" = '1ac6e362e211f4648826e579f9826de479030e43'
-          test "$(git diff --name-only HEAD^ HEAD | sort | tr '\n' ' ')" = 'src/affiliate.js src/managed-affiliate.js tests/managed-affiliate.test.js '
+          test "$(git rev-parse HEAD)" = '4c515084384c916afcc424b4498cd234f2f534f2'
           npm ci --no-audit --no-fund
-          node --test tests/managed-affiliate.test.js
-          npm run build > /tmp/carvista-delta-build.log 2>&1 || { tail -20 /tmp/carvista-delta-build.log; exit 1; }
-      - name: Verify local insurance and retained ad slots only
+          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
+          npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A8 -B2 '^not ok' /tmp/carvista-build.log | head -45 || true; tail -15 /tmp/carvista-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Require exactly the protected live sitemap and keep every held path isolated
         run: |
-          mkdir -p delta-evidence
+          mkdir -p release-evidence
+          curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 4c515084384c916afcc424b4498cd234f2f534f2 candidate/docs/operations/production-baseline.json
+          RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
+          node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
-          import {readFileSync} from 'node:fs'
           import assert from 'node:assert/strict'
-          const sitemap=readFileSync('dist/sitemap.xml','utf8')
-          const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1])
-          assert.equal(urls.length,1043)
-          assert.equal(new Set(urls).size,1043)
-          const page=readFileSync('dist/car-tax-insurance-maintenance-budget.html','utf8')
-          assert.match(page,/data-affiliate-page-disclosure/)
-          assert.match(page,/data-managed-affiliate-root/)
-          assert.doesNotMatch(page,/https:\/\/px\.a8\.net|https:\/\/www15\.a8\.net/)
-          console.log('1043 unique paths, static disclosure and inert marker present')
+          import {readFileSync} from 'node:fs'
+          import {createHash} from 'node:crypto'
+          import {sitemapPaths} from './candidate/scripts/release-diff.mjs'
+          import {managedCampaigns,selectManagedAffiliate} from './candidate/src/managed-affiliate.js'
+          import {approvedValuationPages} from './candidate/src/affiliate.js'
+          const hash=p=>createHash('sha256').update([...p].sort().join('\n')+'\n').digest('hex')
+          const build=sitemapPaths(readFileSync('candidate/dist/sitemap.xml','utf8'))
+          const live=sitemapPaths(readFileSync('/tmp/carvista-live.xml','utf8'))
+          const staged=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
+          const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
+          assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
+          assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'4c515084384c916afcc424b4498cd234f2f534f2')
+          assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
+          assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
+          const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
+          assert.equal(offers.filter(o=>o.key==='usedCarSearch').length,48)
+          assert.equal(offers.filter(o=>o.key==='valuation').length,6)
+          assert.equal(offers.filter(o=>o.key==='insuranceQuote').length,3)
+          assert.equal(approvedValuationPages().length,6)
+          assert.equal(new Set([...offers.map(o=>o.pagePath),...approvedValuationPages()]).size,63)
+          const approved=managedCampaigns.insuranceQuote.scope.paths
+          assert.deepEqual(offers.filter(o=>o.key==='insuranceQuote').map(o=>o.pagePath).sort(),[...approved].sort())
+          for(const path of approved){
+            const html=readFileSync('candidate/release-staged'+path,'utf8')
+            assert.match(html,/data-affiliate-page-disclosure/)
+            assert.match(html,/data-managed-affiliate-root/)
+            assert.doesNotMatch(html,/https:\/\/px\.a8\.net/)
+          }
+          console.log(JSON.stringify({built:1043,staged:1018,held:25,slots:63,publicDeployment:false}))
           NODE
-          npm install --prefix "$RUNNER_TEMP/carvista-delta" --no-save --package-lock=false playwright@1.64.1
-          "$RUNNER_TEMP/carvista-delta/node_modules/.bin/playwright" install chromium
-          export PW="file://$RUNNER_TEMP/carvista-delta/node_modules/playwright/index.mjs"
-          python3 -m http.server 4182 --bind 127.0.0.1 --directory dist >/tmp/carvista-delta-server.log 2>&1 &
+          cp candidate/release-staged/phase-n-release-manifest.json candidate/release-staged/sitemap.xml release-evidence/
+      - name: Isolated HTTP browser and all advertising slots
+        run: |
+          set -o pipefail
+          npm install --prefix "$RUNNER_TEMP/carvista-review" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-review/node_modules/.bin/playwright" install chromium
+          if ! test -e candidate/node_modules/playwright; then ln -s "$RUNNER_TEMP/carvista-review/node_modules/playwright" candidate/node_modules/playwright; fi
+          python3 -m http.server 4182 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/carvista-preview.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:4182/car-tax-insurance-maintenance-budget.html >/dev/null && break; sleep 1; done
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4182/sitemap.xml >/dev/null && break; sleep 1; done
+          node candidate/scripts/staged-release-http-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-http.json
+          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-browser.json
+          cd candidate
+          mv dist dist-source
+          ln -s release-staged dist
+          timeout 360s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 3 | tee ../release-evidence/staged-managed-ads.json
+          timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
+          cd ..
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
-          import {writeFileSync} from 'node:fs'
-          import {managedCampaigns} from './src/affiliate.js'
-          const {chromium}=await import(process.env.PW)
-          const browser=await chromium.launch()
-          const origin='http://127.0.0.1:4182', checked=[]
-          const creative=managedCampaigns.insuranceQuote.creativeHtml
-          const href=creative.match(/href="([^"]+)"/)[1], src=creative.match(/src="([^"]+)"/)[1]
-          try {
-            for(const width of [375,390,430]){
-              const context=await browser.newContext({viewport:{width,height:860},isMobile:true,hasTouch:true})
-              await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
-              const page=await context.newPage()
-              await page.goto(origin+'/car-tax-insurance-maintenance-budget.html')
-              const notice=page.locator('[data-affiliate-page-disclosure]')
-              assert(await notice.isVisible())
-              assert((await notice.boundingBox()).y<860)
-              const ad=page.locator('[data-managed-program="insuranceQuote"]')
-              await ad.waitFor({state:'visible'})
-              assert.equal(await page.locator('[data-managed-program]').count(),1)
-              assert.equal(await ad.locator('a').getAttribute('href'),href)
-              assert.equal(await ad.locator('img').getAttribute('src'),src)
-              assert.match(await ad.locator('a').innerText(),/無料の自動車保険一括見積もりサービス/)
-              assert.equal(await ad.getAttribute('data-offer'),'auto-insurance-quote')
-              assert.equal(await ad.getAttribute('data-placement'),'insurance-decision')
-              assert.match(await ad.locator('..').innerText(),/PR・広告/)
-              await ad.scrollIntoViewIfNeeded()
-              assert(await ad.locator('a').isVisible())
-              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-              for(const [path,key] of [['/rav4-50-x-gas-ff-vs-4wd-used.html','usedCarSearch'],['/noah-70-used-check.html','valuation']]){
-                await page.goto(origin+path)
-                const old=page.locator('[data-managed-program="'+key+'"]')
-                await old.waitFor({state:'visible'})
-                assert.equal(await page.locator('[data-managed-program]').count(),1)
-                assert.equal(await old.locator('a').getAttribute('href'),managedCampaigns[key].creativeHtml.match(/href="([^"]+)"/i)[1])
-                assert.equal(await old.locator('img').getAttribute('src'),managedCampaigns[key].creativeHtml.match(/src="([^"]+)"/i)[1])
-              }
-              await page.goto(origin+'/car-insurance-deductible-compare.html')
-              assert.equal(await page.locator('[data-managed-program], [data-managed-affiliate-root]').count(),0)
-              checked.push({width,insurance:true,noticeFirstView:true,retainedStock:true,retainedValuation:true,nonTargetNoAd:true})
-              await context.close()
-            }
-          }finally{await browser.close()}
-          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'426908238a263b9d931adbed459305a4558ab5e0',checked,externalRequestsAllowed:0,adClicks:0,publicDeployment:false},null,2))
-          console.log(JSON.stringify({checked,externalRequestsAllowed:0,adClicks:0}))
+          import {readFileSync,writeFileSync} from 'node:fs'
+          const read=f=>JSON.parse(readFileSync('release-evidence/'+f,'utf8'))
+          const http=read('staged-http.json'),browser=read('staged-browser.json'),a=read('staged-managed-ads.json'),legacy=read('staged-legacy-ads.json')
+          assert.deepEqual([http.published,http.excluded,http.checked,http.failureCount],[1018,25,1043,0])
+          assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
+          assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,3,6,189,0,0])
+          assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'4c515084384c916afcc424b4498cd234f2f534f2',published:1018,held:25,slots:63,mobileConditions:189,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: carvista-insurance-placement-delta-evidence
-          path: delta-evidence/
-          retention-days: 7
+          name: carvista-next-1018-63-slot-isolated-evidence
+          path: release-evidence/
+          retention-days: 14
