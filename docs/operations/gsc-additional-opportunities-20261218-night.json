@@ -233,8 +233,51 @@
     "note": "金額相当の表示、残りCI分数に換算しない。公開repo等への割引を含み、追加の請求・プラン変更なし。"
   },
   "ga4": {
+    "source": "CarVista GA4、ページとスクリーン and イベント、12/18直接再読",
+    "from": "2026-11-20",
+    "through": "2026-12-17",
     "pageViews": 1715,
-    "status": "保存済み前回値。今回の再取得なし"
+    "activeUsers": 1093,
+    "events": 8304,
+    "keyEvents": 0,
+    "ga4ReportedRevenueYen": 0,
+    "selectedPages": [
+      {
+        "path": "/cars/noah.html",
+        "views": 173
+      },
+      {
+        "path": "/cars/voxy.html",
+        "views": 172
+      },
+      {
+        "path": "/",
+        "views": 102
+      },
+      {
+        "path": "/n-box-jf1-zenki-kouki.html",
+        "views": 53
+      },
+      {
+        "path": "/noah-80-vs-90.html",
+        "views": 40
+      },
+      {
+        "path": "/tanto-la600s-zenki-kouki.html",
+        "views": 40
+      },
+      {
+        "path": "/cars/prius.html",
+        "views": 34
+      }
+    ],
+    "observedEvents": {
+      "select_generation": 1278,
+      "view_generation_comparison": 371,
+      "open_vehicle_intent": 184,
+      "guide_view": 97
+    },
+    "note": "2026-12-18の63枠と新視認計測公開より前の確定28日。広告ページ×端末の完全なPV/視認/クリック分母ではない。A8当月集計と異なるため比率による原因断定・成約推定を行わない。"
   },
   "monthlyOperatingCostYen": null,
   "monthlyNetProfitYen": null,
