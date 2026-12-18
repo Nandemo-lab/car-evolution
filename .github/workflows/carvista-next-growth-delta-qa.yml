@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4c515084384c916afcc424b4498cd234f2f534f2
+          ref: c6f42fe4939f9cc9082fcbe9216b837d4309b236
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '4c515084384c916afcc424b4498cd234f2f534f2'
+          test "$(git rev-parse HEAD)" = 'c6f42fe4939f9cc9082fcbe9216b837d4309b236'
           npm ci --no-audit --no-fund
           node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A8 -B2 '^not ok' /tmp/carvista-build.log | head -45 || true; tail -15 /tmp/carvista-build.log; exit 1; }
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 4c515084384c916afcc424b4498cd234f2f534f2 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged c6f42fe4939f9cc9082fcbe9216b837d4309b236 candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,7 +49,7 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'4c515084384c916afcc424b4498cd234f2f534f2')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'c6f42fe4939f9cc9082fcbe9216b837d4309b236')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
@@ -85,6 +85,14 @@ jobs:
           mv dist dist-source
           ln -s release-staged dist
           timeout 360s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 3 | tee ../release-evidence/staged-managed-ads.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          const file='scripts/affiliate-dom-gate.mjs',s=readFileSync(file,'utf8')
+          const needle='  for (const path of pages) {'
+          assert.equal(s.split(needle).length,2)
+          writeFileSync(file,s.replace(needle,"  await context.route('**/*', route => route.request().url().startsWith(origin+'/') && ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort())\n"+needle))
+          NODE
           timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
           cd ..
           node --input-type=module <<'NODE'
@@ -96,7 +104,7 @@ jobs:
           assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
           assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,3,6,189,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'4c515084384c916afcc424b4498cd234f2f534f2',published:1018,held:25,slots:63,mobileConditions:189,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'c6f42fe4939f9cc9082fcbe9216b837d4309b236',published:1018,held:25,slots:63,mobileConditions:189,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
