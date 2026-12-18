@@ -17,6 +17,7 @@ on:
       - 'scripts/trend-radar*.mjs'
       - 'config/trend-radar-sources.json'
       - 'tests/trend-radar.test.js'
+      - 'tests/trend-radar-listing-recovery.test.js'
       - 'docs/operations/trend-radar-ledger.json'
       - 'config/trend-affiliate-production.json'
       - 'scripts/trend-affiliate-inventory.mjs'
@@ -42,14 +43,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/trend-radar.test.js tests/trend-affiliate-inventory.test.js
+      - run: node --test tests/trend-radar.test.js tests/trend-affiliate-inventory.test.js tests/trend-radar-listing-recovery.test.js
       - name: Check acquisition code changed before a live scan
         id: acquisition
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git cat-file -e "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(config/trend-radar-sources.json|scripts/trend-radar(-evidence)?\.mjs|\.github/workflows/trend-radar.yml)$'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(config/trend-radar-sources.json|scripts/trend-radar(-evidence|-listing-recovery)?\.mjs|\.github/workflows/trend-radar.yml)$'; then
             echo 'live=true' >> "$GITHUB_OUTPUT"
           else
             echo 'live=false' >> "$GITHUB_OUTPUT"

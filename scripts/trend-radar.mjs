@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { readOfficialListing } from './trend-radar-listing-recovery.mjs';
 import process from 'node:process';
 import { normalize, verifyDetail, discoverLinks, listingCoverage, dateFromUrl, officialUrl, parseDate, dateJst } from './trend-radar-evidence.mjs';
 
@@ -151,24 +152,32 @@ if (fixture) {
 } else {
   for (const source of config.officialSources) {
     try {
-      let html = await fetchText(source.url, source.url);
-      if (source.renderedListing) {
-        // The public Suzuki listing loads release links dynamically. Use an
-        // ordinary Chromium render on the same official origin; do not treat
-        // the static navigation shell as an empty successful research run.
-        if (!process.env.RADAR_PLAYWRIGHT_MODULE) throw new Error('Rendered newsroom requires installed Chromium');
-        const { chromium } = await import(process.env.RADAR_PLAYWRIGHT_MODULE);
-        const browser = await chromium.launch({headless:true});
-        try {
-          const page = await browser.newPage();
-          await page.route('**/*', route => {
-            const url = route.request().url();
-            return officialUrl(url,source.url) ? route.continue() : route.abort();
-          });
-          await page.goto(source.url,{waitUntil:'domcontentloaded',timeout:30000});
-          await page.locator('dl a[href*="/release/"]').first().waitFor({ timeout: 20000 });
-          html = await page.content();
-        } finally { await browser.close(); }
+      const listing = await readOfficialListing(source, async()=>{
+        let html = await fetchText(source.url, source.url);
+        if (source.renderedListing) {
+          // The public Suzuki listing loads release links dynamically. Use an
+          // ordinary Chromium render on the same official origin; do not treat
+          // the static navigation shell as an empty successful research run.
+          if (!process.env.RADAR_PLAYWRIGHT_MODULE) throw new Error('Rendered newsroom requires installed Chromium');
+          const { chromium } = await import(process.env.RADAR_PLAYWRIGHT_MODULE);
+          const browser = await chromium.launch({headless:true});
+          try {
+            const page = await browser.newPage({serviceWorkers:'block'});
+            await page.route('**/*', route => {
+              const url = route.request().url();
+              return officialUrl(url,source.url) ? route.continue() : route.abort();
+            });
+            await page.goto(source.url,{waitUntil:'domcontentloaded',timeout:30000});
+            await page.locator('dl a[href*="/release/"]').first().waitFor({ timeout: 20000 });
+            html = await page.content();
+          } finally { await browser.close(); }
+        }
+        return html;
+      }, url=>fetchText(url,source.url));
+      let html=listing.html;
+      if(listing.partial){
+        status.errors.push(`${source.maker}: primary newsroom coverage unproven; ${listing.primaryError}`);
+        status.holds.push({maker:source.maker,url:listing.source,reason:'supplementary-official-homepage-partial-coverage-only'});
       }
       let coverage = listingCoverage(html,source,now,config.lookbackDays);
       if (coverage && !coverage.complete && source.manualFullListing) {
@@ -250,7 +259,7 @@ if (fixture) {
       }
       status.holds.push(...holds.map(h => ({...h,maker:source.maker})));
       official.push(...items);
-      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: true, discovered: discovered.length, checked:queue.length, matches: items.length, holdCount:holds.length, ...(coverage ? {listingCoverage:coverage} : {}) });
+      status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: !listing.partial, ...(listing.partial ? {partialRecovery:listing.source} : {}), discovered: discovered.length, checked:queue.length, matches: items.length, holdCount:holds.length, ...(coverage ? {listingCoverage:coverage} : {}) });
     } catch (error) {
       status.sources.push({ type: 'official', name: source.maker, url: source.url, ok: false, matches: 0 });
       status.errors.push(`${source.maker}: ${error.message}`);
@@ -357,5 +366,6 @@ if (!fixture && (healthyOfficialSources !== config.officialSources.length || sta
   console.error(`Source health degraded: ${healthyOfficialSources}/${config.officialSources.length}`);
   process.exitCode = 2;
 }
+
 
 

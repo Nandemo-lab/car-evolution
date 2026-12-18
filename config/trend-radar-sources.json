@@ -18,7 +18,8 @@
     {
       "maker": "Suzuki",
       "url": "https://www.suzuki.co.jp/release/",
-      "renderedListing": true
+      "renderedListing": true,
+      "partialRecoveryListing": "https://www.suzuki.co.jp/"
     },
     {
       "maker": "Daihatsu",
@@ -656,3 +657,4 @@
     }
   ]
 }
+
