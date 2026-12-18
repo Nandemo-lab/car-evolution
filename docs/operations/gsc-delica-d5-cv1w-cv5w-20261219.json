@@ -1,0 +1,42 @@
+{
+  "site": "carvista.jp",
+  "status": "isolated-followup-not-merged",
+  "gscWindow": {
+    "start": "2026-11-19",
+    "end": "2026-12-16"
+  },
+  "observedAtJst": "2026-12-19T00:42:00+09:00",
+  "page": "/cars/delica-d5.html",
+  "pageTotals": {
+    "clicks": 2,
+    "impressions": 192,
+    "ctr": 0.01,
+    "position": 10.1
+  },
+  "queryRows": [
+    {
+      "query": "デリカ cv1w cv5w 違い",
+      "clicks": 0,
+      "impressions": 73,
+      "position": 11.1
+    },
+    {
+      "query": "デリカ d:5 cv1w cv5w 違い",
+      "clicks": 0,
+      "impressions": 9,
+      "position": 8.7
+    },
+    {
+      "query": "デリカd5 cv1w cv5w 違い",
+      "clicks": 0,
+      "impressions": 6,
+      "position": 9.7
+    }
+  ],
+  "design": "Keep title/description and three-item/two-link quick-guide UI fixed; refine existing answer by separating 2018 6AT diesel and 2019 8AT diesel, 2.4L petrol CVT and 2.0L petrol 2WD; add official source and reorder existing comparison card. No new slots or paths. Do not claim uplift.",
+  "officialSources": [
+    "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2018/20180425_2.html",
+    "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190215_1.html"
+  ],
+  "observation": "After approved release, record exact deployed SHA and date; compare complete equal 28-day GSC windows for target query variants and page, excluding release day and reporting delays. Low counts; do not infer causality."
+}

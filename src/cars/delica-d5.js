@@ -234,10 +234,10 @@ export default {
   },
   quickGuide: {
     title: 'デリカD:5中古車は燃料と2019年改良を分けて選ぶ',
-    intro: 'CV1Wはディーゼル系の型式で、2019年改良後だけを意味しません。CV5Wのガソリン車、2013年以降のCV1W、2019年大幅改良車を別々に絞ってから現車へ進みます。',
+    intro: 'CV1Wは2.2Lディーゼル、CV5Wは2.4Lガソリンの型式。CV1Wは2019年改良後だけを意味せず、2013年以降の改良前CV1Wもあります。中古車は型式・燃料・変速機・改良時期を別々に絞ってから現車へ進みます。',
     items: [
-      { title: '燃料と変速機', text: '2007年発売時のCV5W・2.4LガソリンはCVT。2019年大幅改良車はクリーンディーゼルと8速ATを軸にした商品構成です。燃料代だけでなく、整備履歴と消耗品、購入後の修理見積を個体別に確認します。' },
-      { title: '顔だけで改良年を決めない', text: '2013年に加わったディーゼルCV1Wと2019年のダイナミックシールド顔は別の境界。車検証の型式・燃料欄、製造時期と車台番号に対応する装備表を販売店で照合します。' },
+      { title: '燃料と変速機', text: '2007年発売時のCV5W・2.4LガソリンはCVT。2018年4月の公式グレード表では2.4Lガソリン4WDはCVT、2.2Lディーゼル4WDは6速AT、2.0Lガソリン2WDも別に設定。2019年2月発売の改良型ディーゼルは8速ATと尿素SCRを採用しました。候補車の燃料に加え、変速機、AdBlue補充の要否、整備記録、購入後の修理見積を比較します。' },
+      { title: '顔だけで改良年を決めない', text: '2013年に加わったディーゼルCV1Wと2019年のダイナミックシールド顔は別の境界。例えば2018年式の6速ATディーゼルと2019年改良型の8速ATディーゼルは同じCV1W系でも異なります。初度登録だけで決めず、車検証の型式・燃料欄、販売店の車台番号照会と変速機・装備表を照合します。' },
       { title: '家族の乗降と車庫', text: '3列目を使う人数、スライドドア側の開口、荷物を載せた状態の後方視界を現車で試します。駐車枠の幅と高さ、タイヤ・4WDの整備、保証範囲を支払総額と同じ表に残します。' },
     ],
     links: [
@@ -252,12 +252,13 @@ export default {
   ],
   references: [
     { generations: '2007年発売・5代目', label: '三菱自動車 DELICA D:5の歴史', href: 'https://www.mitsubishi-motors.com/jp/company/history/car/?MID=124' },
+    { generations: '2018年改良前の燃料・変速機・駆動仕様', label: '三菱自動車 2018年4月25日 DELICA D:5 一部改良・価格表', href: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2018/20180425_2.html' },
     { generations: '2019年大幅改良', label: '三菱自動車 2019年DELICA D:5発売資料', href: 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2019/20190215_1.html' },
     { generations: '現行CV1W主要諸元', label: '三菱自動車 DELICA D:5主要諸元', href: 'https://www.mitsubishi-motors.co.jp/lineup/delica_d5/spec/pdf/delica_d5_spec.pdf' },
   ],
   guides: [
-{"href":"/delica-mini-b3-vs-ba.html","label":"デリカミニ初代と新型の違い","title":"デリカミニ初代と新型の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/delica-mini/ba6a-2025-t-premium.webp"},
     { href: '/delica-d5-before-after-2019.html', label: '2007年型と2019年大幅改良型の違い', description: '同一世代で大きく変わったフロント、型式、パワートレーンを比較する。', image: '/images/cars/delica-d5/gen2-2019.webp' },
+{"href":"/delica-mini-b3-vs-ba.html","label":"デリカミニ初代と新型の違い","title":"デリカミニ初代と新型の違い","description":"代表仕様を固定し、型式・寸法・購入前の確認項目を整理。","image":"/images/cars/delica-mini/ba6a-2025-t-premium.webp"},
   ],
   seo: {
     title: 'デリカD:5の型式・年式｜CV5WとCV1W、2019年改良 | CarVista',
