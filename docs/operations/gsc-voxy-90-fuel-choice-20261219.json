@@ -1,0 +1,60 @@
+{
+  "site": "carvista.jp",
+  "page": "/voxy-90-gas-vs-hybrid-choice.html",
+  "window": {
+    "start": "2026-11-19",
+    "end": "2026-12-16"
+  },
+  "pageTotals": {
+    "clicks": 0,
+    "impressions": 107,
+    "ctr": 0,
+    "position": 7.9
+  },
+  "displayedQueries": [
+    [
+      "ヴォクシー90 ハイブリッド",
+      0,
+      2,
+      10
+    ],
+    [
+      "ヴォクシー90系ガソリン車",
+      0,
+      2,
+      10.5
+    ],
+    [
+      "ヴォクシー90系 ガソリン",
+      0,
+      2,
+      12
+    ],
+    [
+      "ヴォクシー sz ガソリン",
+      0,
+      1,
+      9
+    ],
+    [
+      "90ヴォクシー ガソリン車",
+      0,
+      1,
+      10
+    ],
+    [
+      "ヴォクシー ハイブリッド ガソリン 比較",
+      0,
+      1,
+      10
+    ]
+  ],
+  "queryFields": [
+    "query",
+    "clicks",
+    "impressions",
+    "position"
+  ],
+  "note": "Displayed query volumes small and unlisted queries not inferred. Existing content already answers ownership costs with Toyota sources and calculator; no metadata change justified by these sparse rows. Add direct in-page access to existing calculator near first answer, no new route, new ads or event. Improvement to navigation, not an asserted CTR uplift.",
+  "status": "isolated-followup-not-merged"
+}
