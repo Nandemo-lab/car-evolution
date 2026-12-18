@@ -1,0 +1,39 @@
+{
+  "offlineArchiveChain": "verified",
+  "pins": {
+    "candidate": {
+      "run": 50407596873,
+      "artifact": 17275023738,
+      "sha256": "2077da87c9fd70178691d3fa28f4214397df1adc1f97b57ea12b3cac642a92e1",
+      "workflow": "d56f9e781e2bffc18b11246e59fad493f81caca3",
+      "source": "d1e6eb6465a6c5a66255acb163c2f3e621303bbf"
+    },
+    "production": {
+      "run": 50296599135,
+      "artifact": 17231465229,
+      "sha256": "fd3dbc7e7852615dcba68f337cd628d894621b02fb7a505d4f215074cdfd600c",
+      "workflow": "fce8e65240b6d6d51ad387194c58bdc9977ae884",
+      "source": "c6f42fe4939f9cc9082fcbe9216b837d4309b236"
+    },
+    "previous_preapproval": {
+      "run": 50296599135,
+      "artifact": 17226999592,
+      "sha256": "a2257164c06b960ac923504f1e6f4b9aa331a2bd9019ea3958000eb44e86488d"
+    }
+  },
+  "protectedPathHash": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "publicPaths": 1018,
+  "heldPaths": 25,
+  "previousSlots": 63,
+  "candidateSlots": 64,
+  "candidateAdConditions": 192,
+  "additionalHubConditions": 39,
+  "previousApprovalProofByteIdentical": true,
+  "previousStageProofByteIdentical": true,
+  "lastVerifiedWorker": "9460255d-5dff-46b3-897f-b8519bef6353",
+  "realAdClicks": 0,
+  "realImpressions": 0,
+  "formalProductionPreapproval": false,
+  "publicationPerformed": false,
+  "note": "This verifies archived evidence only, not a fresh Worker check or production permission. A new protected same-run package/rollback gate is still required."
+}
