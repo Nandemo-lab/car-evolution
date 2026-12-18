@@ -1,0 +1,33 @@
+{
+  "site": "carvista.jp",
+  "observedDateJst": "2026-12-18",
+  "a8": {
+    "source": "A8.net CarVista media console, monthly and previous-day summary; latest refreshed applying list",
+    "scope": "December month-to-date displayed by A8; not comparable to GA4 28-day visits or viewport dwell",
+    "impressions": 14883,
+    "clicks": 2,
+    "generatedCount": 0,
+    "generatedYen": 0,
+    "confirmedYen": 0,
+    "previousDay": {"date":"2026-12-17","impressions":803,"clicks":0,"generatedYen":0,"confirmedYen":0},
+    "applying": ["MOTA", "TIREHOOD", "CTN", "定額カルモくん", "楽天Car車検"],
+    "insweb": {"state":"approved, candidate only; URL submission after verified live release","qualifiedApplicationRewardYen":1714}
+  },
+  "gsc": {"source":"GSC Web 28-day page report rechecked in this turn","from":"2026-11-19","through":"2026-12-16","clicks":553,"ctrPercent":2.8,"averagePosition":8.7},
+  "ga4": {"source":"previously recorded GA4 Pages and screens, not re-fetched this turn","from":"2026-11-20","through":"2026-12-17","pageViews":1715},
+  "cloudflare": {
+    "source":"previous actual Cloudflare dashboard reading 2026-12-18, not a fresh reading this turn",
+    "scope":"shared account, UTC calendar day; not CarVista-only",
+    "dailyRequests":4924,
+    "dailyFreeRequestLimit":100000,
+    "remainingRequestsAtObservation":95076,
+    "usedPercent":4.924,
+    "carvistaStaticAssetRequests":null,
+    "staticAssetNote":"Static-assets-only dashboard did not provide request metrics and classified asset requests as free.",
+    "carvistaRedirectWorker24h":{"invocations":302,"cpuMicrosecondsDisplayed":555,"errors":0}
+  },
+  "monthlyCostsYen": null,
+  "monthlyNetProfitYen": null,
+  "ownerMonthlyHours": null,
+  "note": "No conversion or profit claim, no billing change; these mixed windows cannot be combined into a complete calendar-month report. Confirm operating costs, actual confirmed revenue scope, and settled equal-length release windows separately."
+}
