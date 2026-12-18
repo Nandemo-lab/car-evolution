@@ -4,9 +4,9 @@ export default {
   intent: 'sierra-vs-nomade',
   eyebrow: 'SUZUKI · 2018 / 2025 · 1.5L 4WD',
   heading: 'ジムニーシエラとノマド<br />3ドア・5ドアの違い',
-  intro: '2018年発売のジムニーシエラJCと、2025年発売のジムニーノマドFCを比較。どちらも1.5L・パートタイム4WDですが、ドア数、全長、ホイールベース、後席への入り方が違います。',
+  intro: 'ジムニーシエラJC（2018年発売）は3ドア、ジムニーノマドFC（2025年発売）は5ドア。後ろの荷室ドアを数えるため、側面の乗降用ドアはシエラ2枚・ノマド4枚です。どちらも1.5L・パートタイム4WD・4人乗りで、5ドアは5人乗りという意味ではありません。',
   answer: {
-    title: '後席を日常的に使うならノマド、短い車体を優先するならシエラ。',
+    title: '4人までで後席を日常的に使うならノマド、短い車体を優先するならシエラ。',
     text: 'ノマドは5ドア化し、シエラより全長とホイールベースがともに340mm長い一方、全幅は同じ1,645mmです。軽自動車のジムニーJB64Wは幅1,475mm・0.66Lで、今回の2台とは別区分です。'
   },
   imageNote: '左は2018年発売時のジムニーシエラJC・JB74W、右は2025年発売時のジムニーノマドFC・JC74W。ともに1.5L・4WDの純正外装を基準にした比較用制作画像です。ボディ色は判別材料にしません。',
@@ -30,7 +30,7 @@ export default {
   changes: [
     { title: '小回りはシエラが有利', text: '最小回転半径はシエラ4.9m、ノマド5.7m。狭い住宅街や林道の切り返しは、全長だけでなく実際の進入路と駐車区画で確認します。' },
     { title: '後席アクセスはノマド', text: 'ノマドはリヤドアから直接乗降できます。チャイルドシートや後席の利用頻度が高い場合は、ドア開口と前席位置を実車で試す価値があります。' },
-    { title: 'どちらも4人乗り', text: '5ドアになってもノマドは4人乗りです。ドア数の増加を定員増と混同せず、4名乗車時に必要な荷物が収まるかを確認します。' }
+    { title: 'どちらも4人乗り', text: 'ノマドもシエラも乗車定員は4人。大人2人・子ども3人など、5人全員に個別の座席と適切な拘束装置を確保する使い方ではどちらも候補から外し、定員5人以上の車種を先に選びます。4人までなら全員分の座席と荷物の置き方を実車で確認します。' }
   ],
   dimensions: [
     ['全長', '3,550 mm', '3,890 mm'], ['全幅', '1,645 mm', '1,645 mm'], ['全高', '1,730 mm', '1,725 mm'], ['ホイールベース', '2,250 mm', '2,590 mm']
@@ -54,6 +54,7 @@ export default {
     { label: 'スズキ 2018年ジムニー／シエラ発売', href: 'https://www.suzuki.co.jp/release/a/2018/0705/' },
     { label: 'スズキ ジムニーシエラ主要諸元', href: 'https://www.suzuki.co.jp/car/jimny_sierra/asset/pdf/detail/detail.pdf' },
     { label: 'スズキ 2025年ジムニーノマド発表', href: 'https://www.suzuki.co.jp/release/a/2025/0130/index.html' },
+    { label: 'スズキ 2025年ノマド／シエラ公式比較資料', href: 'https://www.suzuki.co.jp/release/a/2025/0130/pdf/press_information.pdf' },
     { label: 'スズキ ノマド／シエラ主要諸元', href: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/jimnysmall/214.pdf' }
   ],
   historyHref: '/cars/jimny.html', historyLabel: 'ジムニー系の歴代・型式を見る', shareText: 'ジムニーシエラとノマドの違い', compactIdentification: true

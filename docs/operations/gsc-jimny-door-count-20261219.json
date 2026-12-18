@@ -1,0 +1,52 @@
+{
+  "site": "carvista.jp",
+  "page": "/jimny-sierra-vs-nomade.html",
+  "window": {
+    "start": "2026-11-19",
+    "end": "2026-12-16"
+  },
+  "pageTotals": {
+    "clicks": 0,
+    "impressions": 98,
+    "ctr": 0,
+    "position": 12.1
+  },
+  "queryRows": [
+    [
+      "ジムニーシエラ ドア数",
+      0,
+      6,
+      6.7
+    ],
+    [
+      "ジムニーノマド シエラ 比較",
+      0,
+      2,
+      27
+    ],
+    [
+      "ジムニー 5人乗り",
+      0,
+      1,
+      10
+    ],
+    [
+      "ジムニーノマド 長さ",
+      0,
+      1,
+      11
+    ]
+  ],
+  "queryFields": [
+    "query",
+    "clicks",
+    "impressions",
+    "position"
+  ],
+  "reason": "Put 3/5-door and identical 4-seat answer in opening; explicitly clarify cargo door counted and 5 occupants excluded. Existing title/heading and specs unchanged. Source Suzuki launch and comparison. Sparse queries; no claimed uplift.",
+  "officialSources": [
+    "https://www.suzuki.co.jp/release/a/2025/0130/index.html",
+    "https://www.suzuki.co.jp/release/a/2025/0130/pdf/press_information.pdf"
+  ],
+  "status": "isolated-followup-not-merged"
+}
