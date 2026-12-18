@@ -13,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 444fc2743c2b2a4dc2f2e13ae62f777096bbd32a
+          ref: 5b662bdfadfdb83a50fc0f700e33e5614f980005
           path: candidate
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 9
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,7 +35,7 @@ jobs:
           path: prior-evidence
       - name: Validate exact prior source and unchanged ad/route evidence
         run: |
-          test "$(git -C candidate rev-parse HEAD^^^^^^^)" = '1799b945fe1209947ec5abdf855a9f5d2b3950e9'
+          test "$(git -C candidate rev-parse HEAD^^^^^^^^)" = '1799b945fe1209947ec5abdf855a9f5d2b3950e9'
           test "$(git -C candidate diff --name-only 1799b945fe1209947ec5abdf855a9f5d2b3950e9 HEAD | sort)" = "$(printf '%s\n' 'docs/operations/ga4-observation-20261218.json' 'docs/operations/gsc-hub-intent-20261218.json' 'src/cars/n-box.js' 'src/cars/sienta.js' 'src/cars/spacia.js' 'src/cars/vezel.js' 'src/data/buyer-decision-guides.js' 'src/data/comparisons/rav4-50-vs-60.js' 'src/data/new-model-pages.js' 'tests/decision-funnel-links.test.js' 'tests/gsc-hub-type-intent.test.js' 'tests/nbox-hub-purchase-journey.test.js' 'tests/spacia-model-code-search-intent.test.js' 'tests/used-car-quote-editorial.test.mjs' 'used-car-estimate-repair-warranty-total.html' 'vite.config.js')"
           mkdir -p release-evidence
           node --input-type=module <<'NODE'
@@ -52,7 +52,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '444fc2743c2b2a4dc2f2e13ae62f777096bbd32a'
+          test "$(git rev-parse HEAD)" = '5b662bdfadfdb83a50fc0f700e33e5614f980005'
           npm ci
           node --test tests/gsc-real-growth-20261218.test.js tests/gsc-hub-type-intent.test.js tests/nbox-hub-purchase-journey.test.js tests/nbox-entry-search-intent.test.js tests/used-car-quote-editorial.test.mjs tests/buyer-decision-guides.test.js tests/decision-funnel-links.test.js tests/jf1-search-intent.test.js tests/rav4-search-intent.test.js tests/spacia-model-code-search-intent.test.js
           npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
@@ -63,7 +63,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 444fc2743c2b2a4dc2f2e13ae62f777096bbd32a candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 5b662bdfadfdb83a50fc0f700e33e5614f980005 candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -73,7 +73,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='444fc2743c2b2a4dc2f2e13ae62f777096bbd32a'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='5b662bdfadfdb83a50fc0f700e33e5614f980005'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
