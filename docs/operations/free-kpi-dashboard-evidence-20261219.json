@@ -73,7 +73,120 @@
       "device": "desktop",
       "attribution": "not reconciled to A8"
     },
-    "note": "GA4 reported revenue is not A8 issued or confirmed revenue. Windows differ from GSC."
+    "note": "GA4 reported revenue is not A8 issued or confirmed revenue. Windows differ from GSC.",
+    "adPlacementPathJoin28d": {
+      "source": "official GA4 Pages and Screens; all 229 report rows parsed, sum equals site total 1805",
+      "period": {
+        "start": "2026-11-21",
+        "end": "2026-12-18"
+      },
+      "placementInventory": "production c6f42fe as of 2026-12-18; historical page traffic, not contemporaneous ad exposure",
+      "legacyCarnext": {
+        "slots": 6,
+        "reportMatchedPaths": 6,
+        "reportedPV": 458,
+        "rows": [
+          [
+            "/cars/noah.html",
+            175
+          ],
+          [
+            "/cars/voxy.html",
+            177
+          ],
+          [
+            "/cars/tanto.html",
+            26
+          ],
+          [
+            "/noah-80-vs-90.html",
+            39
+          ],
+          [
+            "/voxy-80-zenki-kouki.html",
+            31
+          ],
+          [
+            "/tanto-la600s-vs-la650s.html",
+            10
+          ]
+        ]
+      },
+      "gulliver": {
+        "slots": 48,
+        "reportMatchedPaths": 14,
+        "reportedPV": 19,
+        "rows": [
+          [
+            "/noah-80-used-check.html",
+            1
+          ],
+          [
+            "/voxy-80-used-check.html",
+            1
+          ],
+          [
+            "/n-box-jf1-used-check.html",
+            1
+          ],
+          [
+            "/serena-c27-powertrain-used-check.html",
+            1
+          ],
+          [
+            "/serena-c28-seats-check.html",
+            1
+          ],
+          [
+            "/noah-voxy-80-used-compare.html",
+            2
+          ],
+          [
+            "/sienta-freed-family-compare.html",
+            2
+          ],
+          [
+            "/sienta-170-funbase-used-check.html",
+            1
+          ],
+          [
+            "/voxy-90-grade-seats-check.html",
+            1
+          ],
+          [
+            "/prius-30-50-used-check.html",
+            2
+          ],
+          [
+            "/solio-family-used-check.html",
+            1
+          ],
+          [
+            "/freed-2024-seats-used-check.html",
+            3
+          ],
+          [
+            "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+            1
+          ],
+          [
+            "/rav4-50-2019-three-awd-systems-used-choice.html",
+            1
+          ]
+        ]
+      },
+      "managedCarnext": {
+        "slots": 6,
+        "reportMatchedPaths": 0,
+        "reportedPV": null
+      },
+      "insweb": {
+        "slots": 3,
+        "reportMatchedPaths": 0,
+        "reportedPV": null
+      },
+      "interpretation": "Legacy six path PV 25.4% of site; 48 Gulliver target paths 1.1% reported PV. This supports unequal historical traffic, but A8 impression concentration cannot be attributed to traffic alone. No report row is not proof of zero sessions/exposure. Most placements added during/end of period. Need daily A8 material report, same-period GA4 qualified view/click events by placement/device, click attribution and start-date ledger. No test ad calls."
+    }
   },
   "a8": {
     "status": "reauthentication_required",
