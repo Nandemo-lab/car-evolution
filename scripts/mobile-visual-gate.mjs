@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
-import { installMobileQaNetworkGuard, expectedManagedPlacement, isExpectedMockIntegrityError } from './mobile-qa-request-policy.mjs'
+import { installMobileQaNetworkGuard, expectedManagedPlacement, isExpectedMockIntegrityError, validateProductionAffiliatePin } from './mobile-qa-request-policy.mjs'
 
 const base = process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173'
 const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
@@ -35,7 +35,10 @@ const liveAffiliatePaths = new Set([
   '/tanto-la600s-vs-la650s.html',
 ])
 const productionPin = production ? JSON.parse(await readFile(new URL('../config/carvista-live-health-production.json',import.meta.url),'utf8')).affiliate : null
-if(production&&(!productionPin?.managedAffiliate||productionPin.approvedValuationPaths?.length!==12||productionPin.approvedPurchasePaths?.length!==48||new Set([...productionPin.approvedValuationPaths,...productionPin.approvedPurchasePaths]).size!==60))throw Error('Expected exact confirmed 60-placement production scope')
+if(production){
+  validateProductionAffiliatePin(productionPin)
+  for(const path of productionPin.approvedInsurancePaths)if(!pages.includes(path))pages.push(path)
+}
 const networkReports=[]
 await mkdir(outputDir, { recursive: true })
 const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_QA_CHROMIUM_EXECUTABLE
@@ -196,4 +199,5 @@ const failures=results.filter(result => result.status !== 200 || (!production &&
     : result.affiliate.visible) || (result.managedExpected?result.managed.count!==1||result.managed.program!==result.managedExpected||!result.managed.prLabel||!result.managed.creative:result.managed.count!==0))))
 console.log(JSON.stringify({checked:results.length,failures:failures.map(r=>({path:r.path,width:r.width,status:r.status,errors:r.errors,brokenImages:r.brokenImages.length,managedExpected:r.managedExpected,managed:r.managed})),networkReports}))
 if(failures.length)process.exitCode=1
+
 

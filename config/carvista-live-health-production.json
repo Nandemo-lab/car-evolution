@@ -1,6 +1,6 @@
 {
-  "sourceSha": "5b662bdfadfdb83a50fc0f700e33e5614f980005",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50242563185",
+  "sourceSha": "c6f42fe4939f9cc9082fcbe9216b837d4309b236",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50296599135",
   "urlCount": 1018,
   "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
   "redirects": [
@@ -108,6 +108,13 @@
       "/voxy80-serena-c27-family-compare.html",
       "/yaris-2020-g-15-six-mt-vs-cvt-used.html"
     ],
-    "managedReviewBy": "2026-12-30T23:09:00Z"
+    "managedReviewBy": "2026-12-30T23:09:00Z",
+    "approvedInsurancePaths": [
+      "/car-tax-insurance-maintenance-budget.html",
+      "/used-car-delivery-cash-optional-insurance-loan.html",
+      "/second-car-household-first-year-overlapping-cost.html"
+    ],
+    "insuranceReviewBy": "2026-12-31T00:00:00Z",
+    "totalSlots": 63
   }
 }

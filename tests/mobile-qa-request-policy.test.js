@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {qaRequestAction,expectedManagedPlacement,installMobileQaNetworkGuard,isExpectedMockIntegrityError} from '../scripts/mobile-qa-request-policy.mjs'
+import {qaRequestAction,expectedManagedPlacement,installMobileQaNetworkGuard,isExpectedMockIntegrityError,validateProductionAffiliatePin} from '../scripts/mobile-qa-request-policy.mjs'
 const origin='https://carvista.jp'
 test('browser gate allows only first-party read-only traffic and mocks exact pixels locally',()=>{
   assert.equal(qaRequestAction(origin,origin+'/page.html','GET','document'),'allow')
@@ -8,6 +8,9 @@ test('browser gate allows only first-party read-only traffic and mocks exact pix
   assert.equal(qaRequestAction(origin,'https://px.a8.net/svt/ejp','GET','document'),'deny')
   assert.equal(qaRequestAction(origin,'https://www10.a8.net/0.gif?sample=none','GET','image'),'mock-pixel')
   assert.equal(qaRequestAction(origin,'https://www19.a8.net/0.gif','GET','image'),'mock-pixel')
+  assert.equal(qaRequestAction(origin,'https://www15.a8.net/0.gif','GET','image'),'mock-pixel')
+  assert.equal(qaRequestAction(origin,'https://www15.a8.net/0.gif','POST','image'),'deny')
+  assert.equal(qaRequestAction(origin,'https://www15.a8.net/other','GET','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www10.a8.net/other','GET','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www10.a8.net.example.com/0.gif','GET','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www.googletagmanager.com/gtag/js','GET','script'),'mock-script')
@@ -49,4 +52,18 @@ test('only the exact deliberate mock SRI error is classified separately',()=>{
   assert.equal(isExpectedMockIntegrityError(error.replace(digest,'real-mismatch'),{mockedScript:1}),false)
   assert.equal(isExpectedMockIntegrityError(error.replace(url,'https://carvista.jp/assets/main.js'),{mockedScript:1}),false)
   assert.equal(isExpectedMockIntegrityError('Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector',{mockedScript:1}),false)
+})
+
+
+test('new production pin monitors separate insurance scope and independent expiration',()=>{
+ const valuation=Array.from({length:12},(_,i)=>'/v'+i+'.html'),purchase=Array.from({length:48},(_,i)=>'/p'+i+'.html')
+ const pin={managedAffiliate:true,approvedValuationPaths:valuation,approvedPurchasePaths:purchase,approvedInsurancePaths:['/a.html','/b.html','/c.html'],totalSlots:63,managedReviewBy:'2026-12-30T23:09:00Z',insuranceReviewBy:'2026-12-31T00:00:00Z'}
+ assert.equal(validateProductionAffiliatePin(pin),pin)
+ const legacy=new Set([valuation[0]]),between=Date.parse('2026-12-30T23:30:00Z')
+ assert.equal(expectedManagedPlacement('/a.html',pin,legacy,between),'insuranceQuote')
+ assert.equal(expectedManagedPlacement(purchase[0],pin,legacy,between),null)
+ assert.equal(expectedManagedPlacement('/a.html',pin,legacy,Date.parse(pin.insuranceReviewBy)),null)
+ assert.throws(()=>validateProductionAffiliatePin({...pin,totalSlots:60}),/scope/)
+ assert.throws(()=>validateProductionAffiliatePin({...pin,approvedInsurancePaths:[purchase[0],'/b.html','/c.html']}),/scope/)
+ assert.throws(()=>expectedManagedPlacement('/a.html',{...pin,insuranceReviewBy:null},legacy,between),/Insurance review deadline/)
 })

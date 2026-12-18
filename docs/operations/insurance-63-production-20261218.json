@@ -1,0 +1,39 @@
+{
+  "run": 50296599135,
+  "sourceSha": "c6f42fe4939f9cc9082fcbe9216b837d4309b236",
+  "workflowSha": "fce8e65240b6d6d51ad387194c58bdc9977ae884",
+  "workerVersion": "9460255d-5dff-46b3-897f-b8519bef6353",
+  "previousWorker": "6016fa96-d4ac-4a03-8261-9397a7a985bd",
+  "artifact": {
+    "id": 17231465229,
+    "sha256": "fd3dbc7e7852615dcba68f337cd628d894621b02fb7a505d4f215074cdfd600c",
+    "independentlyDownloaded": true,
+    "sameRunPreapprovalProofBytesMatch": true
+  },
+  "live": {
+    "urls": 1018,
+    "held": 25,
+    "httpErrors": 0,
+    "browserFailures": 0,
+    "images": 364,
+    "slots": 63,
+    "mobileAdConditions": 189,
+    "realAdClicks": 0,
+    "realImpressions": 0,
+    "externalAdRequestsAllowed": 0
+  },
+  "a8": {
+    "programId": "s00000000352007",
+    "submittedAtJst": "2026-12-18T22:34:16+09:00",
+    "submissionConfirmed": true,
+    "paths": [
+      "/car-tax-insurance-maintenance-budget.html",
+      "/used-car-delivery-cash-optional-insurance-loan.html",
+      "/second-car-household-first-year-overlapping-cost.html"
+    ],
+    "existingGulliverSubmitted": 48,
+    "existingCarnextSubmitted": 12,
+    "pendingPrograms": 5
+  },
+  "note": "Production evidence only; no change to release permissions or global schedule."
+}

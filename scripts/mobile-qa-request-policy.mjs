@@ -11,7 +11,7 @@ export function qaRequestAction(origin, url, method, type) {
   // Cloudflare's public analytics beacon can be injected only in live HTML.
   // Provide no executable code and never allow a RUM collection request.
   if (parsed.hostname==='static.cloudflareinsights.com' && /^\/beacon\.min\.js(?:\/[A-Za-z0-9_-]+)?$/.test(parsed.pathname) && type==='script') return 'mock-script'
-  if (['www10.a8.net','www19.a8.net'].includes(parsed.hostname) && parsed.pathname==='/0.gif' && type==='image') return 'mock-pixel'
+  if (['www10.a8.net','www19.a8.net','www15.a8.net'].includes(parsed.hostname) && parsed.pathname==='/0.gif' && type==='image') return 'mock-pixel'
   return 'deny'
 }
 export async function installMobileQaNetworkGuard(context, origin) {
@@ -36,6 +36,12 @@ export async function installMobileQaNetworkGuard(context, origin) {
 // the immutable approved campaign deadline is reached, never linger.
 export function expectedManagedPlacement(path,pin,legacyPaths,now=Date.now()){
   if(!pin?.managedAffiliate || legacyPaths.has(path))return null
+  // Insurance was approved separately; its deadline must not inherit the older 60-slot deadline.
+  if(pin.approvedInsurancePaths?.includes(path)){
+    const insuranceDeadline=Date.parse(pin.insuranceReviewBy)
+    if(!Number.isFinite(insuranceDeadline))throw Error('Insurance review deadline missing')
+    return now<insuranceDeadline?'insuranceQuote':null
+  }
   const deadline=Date.parse(pin.managedReviewBy)
   if(!Number.isFinite(deadline))throw Error('Managed review deadline missing')
   if(now>=deadline)return null
@@ -56,4 +62,16 @@ export function isExpectedMockIntegrityError(message, counts) {
     const url=new URL(match[1])
     return url.hostname==='static.cloudflareinsights.com'&&qaRequestAction('https://carvista.jp',url.href,'GET','script')==='mock-script'
   } catch {return false}
+}
+
+
+// Production pins can advance only after a reviewed release records the exact
+// disjoint scope and total. The existing 60 placements remain an invariant.
+export function validateProductionAffiliatePin(pin){
+  if(!pin?.managedAffiliate||pin.approvedValuationPaths?.length!==12||pin.approvedPurchasePaths?.length!==48||
+     !Array.isArray(pin.approvedInsurancePaths)||!Number.isFinite(Date.parse(pin.insuranceReviewBy))||
+     !Number.isSafeInteger(pin.totalSlots)||pin.totalSlots!==60+pin.approvedInsurancePaths.length||
+     new Set([...pin.approvedValuationPaths,...pin.approvedPurchasePaths,...pin.approvedInsurancePaths]).size!==pin.totalSlots)
+    throw Error('Expected exact confirmed production affiliate scope')
+  return pin
 }
