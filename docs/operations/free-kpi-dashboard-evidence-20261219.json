@@ -1,0 +1,126 @@
+{
+  "site": "https://carvista.jp/",
+  "observedJst": "2026-12-19 morning",
+  "source": "authenticated official dashboards, read-only",
+  "gsc": {
+    "searchType": "web",
+    "periods": [
+      {
+        "days": 7,
+        "start": "2026-12-10",
+        "end": "2026-12-16",
+        "clicks": 219,
+        "impressions": 7143,
+        "ctrPercent": 3.1,
+        "position": 9
+      },
+      {
+        "days": 28,
+        "start": "2026-11-19",
+        "end": "2026-12-16",
+        "clicks": 553,
+        "impressions": 19700,
+        "impressionsApproximate": true,
+        "ctrPercent": 2.8,
+        "position": 8.7
+      },
+      {
+        "days": 90,
+        "start": "2026-09-18",
+        "end": "2026-12-16",
+        "clicks": 728,
+        "impressions": 25300,
+        "impressionsApproximate": true,
+        "ctrPercent": 2.9,
+        "position": 8.8
+      }
+    ]
+  },
+  "ga4": {
+    "property": "549213202",
+    "periods": [
+      {
+        "days": 7,
+        "start": "2026-12-12",
+        "end": "2026-12-18",
+        "pageViews": 604,
+        "activeUsers": 426,
+        "events": 3061,
+        "gaReportedRevenueJpy": 0
+      },
+      {
+        "days": 28,
+        "start": "2026-11-21",
+        "end": "2026-12-18",
+        "pageViews": 1805,
+        "activeUsers": 1157,
+        "events": 8706,
+        "gaReportedRevenueJpy": 0
+      },
+      {
+        "days": 90,
+        "start": "2026-09-20",
+        "end": "2026-12-18",
+        "pageViews": 3265,
+        "activeUsers": 1607,
+        "events": 13693,
+        "gaReportedRevenueJpy": 0
+      }
+    ],
+    "recentDateMayBeIncomplete": true,
+    "clickVehicleValuation28d": {
+      "count": 1,
+      "device": "desktop",
+      "attribution": "not reconciled to A8"
+    },
+    "note": "GA4 reported revenue is not A8 issued or confirmed revenue. Windows differ from GSC."
+  },
+  "a8": {
+    "status": "reauthentication_required",
+    "previousEvidenceOnly": true,
+    "impressions": 14883,
+    "clicks": 2,
+    "carnextImpressions": 14882,
+    "issuedJpy": 0,
+    "confirmedJpy": 0,
+    "latest": null,
+    "pendingProgramsLastKnown": [
+      "MOTA",
+      "CTN",
+      "TIREHOOD",
+      "定額カルモくん",
+      "楽天Car車検"
+    ]
+  },
+  "usage": {
+    "cloudflareSharedRequestsLastSaved": 4978,
+    "cloudflareDailyLimit": 100000,
+    "githubAdditionalBillingUsdLastSaved": 0,
+    "githubActionsRemaining": null,
+    "vercelUsage": null,
+    "monthlyNetProfit": null
+  },
+  "production": {
+    "lastVerifiedSource": "c6f42fe4939f9cc9082fcbe9216b837d4309b236",
+    "urlCount": 1018,
+    "adSlots": 63,
+    "worker": "9460255d-5dff-46b3-897f-b8519bef6353"
+  },
+  "candidate": {
+    "source": "d1e6eb6465a6c5a66255acb163c2f3e621303bbf",
+    "qaWorkflow": "d56f9e781e2bffc18b11246e59fad493f81caca3",
+    "run": 50407596873,
+    "artifact": 17275023738,
+    "qa": "success",
+    "tests": 104,
+    "httpPaths": 1043,
+    "browserPages": 1018,
+    "held": 25,
+    "adSlots": 64,
+    "adMobileConditions": 192,
+    "additionalHubConditions": 39,
+    "realAdClicks": 0,
+    "realImpressions": 0,
+    "publicDeployment": false
+  }
+}
