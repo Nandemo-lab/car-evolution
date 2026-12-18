@@ -288,10 +288,10 @@ export default {
   },
   quickGuide: {
     title: '中古アルファードは世代・定員・動力を別々に確認',
-    intro: '大きなグリルだけで年式を断定せず、同じ家族の乗車人数と駐車枠で候補を比べます。40系PHEVを検討するなら2023年発売時のHEVと2025年追加のPHEVを混同しません。',
+    intro: '車検証の型式で世代を確定してから、必要な席数・動力と支払総額を比べます。代表例ではANH10Wは10系、ANH20Wは20系、AGH30Wは30系、AGH40Wは40系。年式だけでは世代の切替年や前後期を判別できないことがあります。',
     items: [
       { title: '30系の前後期', text: '2015年登場の30系は2018年のマイナーチェンジで顔つきが変化。2018年登録だけで改良後と断定せず、外観、型式、装備表を揃えます。' },
-      { title: '40系の乗車定員', text: '2023年型のHEV Zは7人乗りですが、2025年追加のPHEV Executive Loungeは6人乗り。用途に必要な席数と2列目の使い方を先に決め、グレード別の車検証・装備表で確かめます。' },
+      { title: '40系はAGH・AAHH・AAHPで動力を区別', text: '2025年12月版のトヨタ主要諸元表では、AGH40W／AGH45Wはガソリン、AAHH40W／AAHH45WはHEV、AAHP45WはPHEV。45Wも40系です。HEV Zは7人乗り、2025年1月31日発売のPHEV Executive Loungeは6人乗りなので、乗車人数と駐車場での充電可否を先に確認します。根拠：<a href="https://toyota.jp/pages/contents/request/webcatalog/alphard/alphard_main_202512.pdf#page=73" rel="noopener noreferrer">トヨタ公式主要諸元表（2025年12月版）</a>。' },
       { title: '購入費用', text: '20・30系の中古車と40系を本体価格だけで比べず、車検残、保証、修復歴、納車整備、オプションと支払総額を個体ごとに並べます。駐車場の開扉余地と後席への乗降も同じ場所で試します。' },
     ],
     links: [
@@ -300,11 +300,11 @@ export default {
     ],
   },
   guides: [
+    { href: '/alphard-20-vs-30.html', label: 'アルファード20系・30系の違い', description: '2代目と3代目を外観・サイズ・乗り心地で比較する。', image: '/images/cars/alphard/gen3-2015.webp' },
+    { href: '/alphard-30-vs-40.html', label: 'アルファード30系・40系の違い', description: '3代目と4代目を外観・サイズ・装備で比較する。', image: '/images/cars/alphard/gen4-2023.webp' },
     { href: '/alphard-40-z-vs-executive-lounge.html', label: '40系ZとExecutive Lounge', description: '2023年発売時の後席・装着オプション・駆動条件を分けて比較。', image: '/images/cars/alphard/gen4-2023.webp' },
     { href: '/alphard-40-hev-vs-phev-seats.html', label: '40系HEVとPHEVの定員差', description: '2025年PHEVは6人乗り。2023年HEVの7人乗りと分ける。', image: '/images/cars/alphard/gen4-2023.webp' },
     { href: '/compare-alphard-vellfire.html', label: 'ALPHARD・VELLFIREの違い', description: '兄弟車の表情とデザインの狙いを、同じ視点で比べる。' },
-    { href: '/alphard-20-vs-30.html', label: 'アルファード20系・30系の違い', description: '2代目と3代目を外観・サイズ・乗り心地で比較する。', image: '/images/cars/alphard/gen3-2015.webp' },
-    { href: '/alphard-30-vs-40.html', label: 'アルファード30系・40系の違い', description: '3代目と4代目を外観・サイズ・装備で比較する。', image: '/images/cars/alphard/gen4-2023.webp' },
     { href: '/alphard-30-zenki-kouki.html', label: 'アルファード30系 前期・後期の違い', description: '30系を前期・後期まで、同一画角で見分ける。' },
   ],
   // 2026-08-04: a black homeCardImage override (cropped from gen4-2023.png)
