@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { pathsFromSitemap, reviewInventory } from '../scripts/trend-affiliate-inventory.mjs'
+import { pathsFromSitemap, reviewInventory, affiliateSourceFiles } from '../scripts/trend-affiliate-inventory.mjs'
 const sitemap='<urlset><url><loc>https://carvista.jp/a.html</loc></url><url><loc>https://carvista.jp/b.html</loc></url></urlset>'
 const pin={sourceSha:'a'.repeat(40),publishedPathsSha256:createHash('sha256').update('/a.html\n/b.html\n').digest('hex'),
   urlCount:2,approvedValuationPaths:['/a.html'],approvedPurchasePaths:[]}
@@ -60,4 +60,12 @@ test('managed and legacy overlap and missing managed PR are rejected',()=>{
   assert.equal(result.status,'configuration-review-required')
   assert.ok(result.errors.some(x=>x.includes('Duplicate placement')))
   assert.ok(result.errors.some(x=>x.includes('Managed renderer or PR')))
+})
+
+
+test('pinned managed visibility uses the exact reviewed local import closure',()=>{
+  assert.deepEqual(affiliateSourceFiles({}),['affiliate.js'])
+  assert.deepEqual(affiliateSourceFiles({managedAffiliate:true}),['affiliate.js','managed-affiliate.js'])
+  assert.deepEqual(affiliateSourceFiles({managedAffiliate:true,managedVisibility:true,extra:['../../secret']}),['affiliate.js','managed-affiliate.js','affiliate-link-visibility.js'])
+  assert.throws(()=>affiliateSourceFiles({managedVisibility:true}),/requires managed/)
 })

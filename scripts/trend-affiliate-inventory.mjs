@@ -83,6 +83,15 @@ export function reviewInventory(xml, pin, source, managed, now = Date.now()) {
     currentContractVerified:false,outboundAdvertisingRequests:0,
     note:'Pinned last OWNER-confirmed source configuration, not a live rendered check or current affiliate contract.'}
 }
+// Explicit reviewed module allowlist; do not scan or execute arbitrary paths
+// named by a remote record, or fetch a moving main branch.
+export function affiliateSourceFiles(pin){
+  if(pin?.managedVisibility===true && pin.managedAffiliate!==true)throw new Error('Visibility source requires managed affiliate')
+  const files=['affiliate.js']
+  if(pin?.managedAffiliate===true)files.push('managed-affiliate.js')
+  if(pin?.managedVisibility===true)files.push('affiliate-link-visibility.js')
+  return files
+}
 async function main(){
   const [sitemap,pin,source,managedSource]=process.argv.slice(2)
   if(!sitemap||!pin||!source) throw new Error('Usage: inventory <sitemap.xml> <production-pin.json> <pinned-affiliate.mjs>')
@@ -93,3 +102,4 @@ async function main(){
   console.log(JSON.stringify(result,null,2))
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) await main()
+
