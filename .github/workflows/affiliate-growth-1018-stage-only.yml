@@ -138,7 +138,7 @@ jobs:
               assert(state.width<=state.viewport+2,path+' overflow')
               assert(state.title&&state.description&&state.canonical?.endsWith(path),path+' metadata')
               if(path==='/noah-80-vs-90.html'){assert(await page.locator('a[href="/parking-clearance.html"]').first().isVisible());assert.match(state.description,/駐車枠の余裕を計算/)}
-              if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/中古車の選び方/);assert.match(state.text,/仮例：前期67万円・後期71万円/);const summary=page.locator('summary').filter({hasText:'装備差・公式根拠・注意事項'}).first();assert(await summary.isVisible());await summary.click();const detail=await page.locator('body').innerText();assert.match(detail,/55万円.*12万円＝67万円.*68万円.*3万円＝71万円/);assert.match(detail,/二重加算せず/)}
+              if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/中古車の選び方/);assert.match(state.text,/仮例：前期67万円・後期71万円/);const summary=page.locator('summary').filter({hasText:'型式・仕様・購入前確認'}).first();assert(await summary.isVisible());const panel=summary.locator('..');if(!await panel.evaluate(e=>e.open))await summary.click();assert(await panel.evaluate(e=>e.open));const detail=(await panel.innerText()).replace(/\s+/g,' ');assert.match(detail,/55万円.*12万円＝67万円.*68万円.*3万円＝71万円/);assert.match(detail,/二重加算せず/)}
               if(['/cars/noah.html','/cars/voxy.html','/noah-80-vs-90.html'].includes(path)){
                 const val=page.locator('details[data-vehicle-intent="valuation"]')
                 assert(await val.isVisible());assert.match(await val.innerText(),/手放す/);assert(await val.locator('a[data-commerce-step="valuation-precheck"]').isVisible())
