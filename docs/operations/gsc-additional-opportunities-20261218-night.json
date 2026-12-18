@@ -175,7 +175,35 @@
       "TIREHOOD",
       "定額カルモくん",
       "楽天Car車検"
-    ]
+    ],
+    "programReport": {
+      "source": "A8.net プログラム別レポート（サマリ）12月当月、CarVistaメディア、12/18直接閲覧。合計値が簡易レポートと一致。",
+      "rows": [
+        {
+          "name": "カーネクスト",
+          "impressions": 14882,
+          "clicks": 2,
+          "generatedCount": 0,
+          "generatedYen": 0
+        },
+        {
+          "name": "ガリバー",
+          "impressions": 1,
+          "clicks": 0,
+          "generatedCount": 0,
+          "generatedYen": 0
+        },
+        {
+          "name": "インズウェブ",
+          "impressions": null,
+          "clicks": null,
+          "generatedCount": null,
+          "generatedYen": null,
+          "status": "プログラム別表に行がなかった。個別計測未取得、明示ゼロではない。"
+        }
+      ],
+      "interpretation": "素材表示とGA4のリンク視認は別。掲載開始日と同一確定窓・承認広告素材・配信直後の集計遅延を確認し、既存の隔離ブラウザ通信遮断テスト結果を利用する。サイトのPV不足、広告掲載ページ流入不足、広告実際の視認性、検索意図・CTA、端末、計測、定義差のうち原因は未確定。自己クリックや本番広告素材表示テストは禁止。"
+    }
   },
   "cloudflare": {
     "scope": "共有アカウント、12/18 UTC当日",
