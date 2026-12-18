@@ -199,6 +199,8 @@ export default {
     links: [
       { href: '/noah-80-zenki-kouki.html', label: '80系の前期・後期を見る' },
       { href: '/noah-80-vs-90.html', label: '80系と90系のサイズ・座席を比較' },
+      { href: '/noah-80-used-check.html', label: '80系を中古で選ぶ場合：現車・修復歴・支払総額' },
+      { href: '/noah-voxy-90-used-check.html', label: '90系を選ぶ場合：ノアとヴォクシーの中古購入条件' },
     ],
   },
   evolutionNotes: [

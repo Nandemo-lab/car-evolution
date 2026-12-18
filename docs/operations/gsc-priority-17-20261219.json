@@ -1,6 +1,6 @@
 {
   "site": "carvista.jp",
-  "source": "GSC page report 2026-11-19–12-16, selected 17 rows from prior evidence; exact individual query rows directly observed on 2026-12-19 for 3 pages; each array [query, clicks, impressions, averagePosition].",
+  "source": "GSC page report 2026-11-19–12-16, selected 17 rows from prior evidence; exact individual query rows directly observed on 2026-12-19 for 6 pages; each array [query, clicks, impressions, averagePosition].",
   "model": "3% is a common internal comparison scenario, not a predicted CTR or guaranteed incremental clicks. Page impressions are observed search exposure, not general market demand. Purchase intent editorial and inferred; revenue by page unknown, not ranked by fabricated earnings. Recent edited pages are locked to observation; where demands coincide, prioritize direct purchase intent and top-10 vicinity. Actual search rows incomplete due to GSC query privacy.",
   "priority": [
     {
@@ -155,12 +155,31 @@
       "impressions": 183,
       "ctrPercent": 0.5,
       "averagePosition": 9.5,
-      "state": "queue",
-      "next": "CTR低い、実クエリと同世代の動力・改良境界を照合",
+      "state": "implemented",
+      "next": "歴代画像意図に対し発売年と80系公式写真への出典案内を追記。画像不一致を隠さず生成画像保留。画像意図の全充足は未確認。",
       "purchaseIntentEditorial": "high",
       "scenarioGapAt3PercentCTR": 4.49,
       "rankBand": "first-page vicinity",
-      "exactQueries": null
+      "exactQueries": [
+        [
+          "ハリアー 歴代 画像",
+          0,
+          12,
+          9.9
+        ],
+        [
+          "歴代ハリアー 画像",
+          0,
+          2,
+          11
+        ],
+        [
+          "80ハリアー 何年から",
+          0,
+          1,
+          10
+        ]
+      ]
     },
     {
       "path": "/cars/esquire.html",
@@ -168,12 +187,37 @@
       "impressions": 208,
       "ctrPercent": 1,
       "averagePosition": 12.5,
-      "state": "queue",
-      "next": "ノア/ヴォクシー・年式・終了世代の実クエリ確認、中古購入比較の差別化",
+      "state": "implemented",
+      "next": "公式発売日・後期発売日の明示、1世代の型式・装備確認の具体化",
       "purchaseIntentEditorial": "high",
       "scenarioGapAt3PercentCTR": 4.24,
       "rankBand": "11–20",
-      "exactQueries": null
+      "exactQueries": [
+        [
+          "エスクァイア 歴代",
+          0,
+          21,
+          13.4
+        ],
+        [
+          "エスクァイア 年式 違い",
+          0,
+          6,
+          9
+        ],
+        [
+          "エスクァイア 歴代モデル",
+          0,
+          5,
+          9.2
+        ],
+        [
+          "エスクァイア 後期 いつから",
+          0,
+          3,
+          18.3
+        ]
+      ]
     },
     {
       "path": "/cars/delica-mini.html",
@@ -194,12 +238,37 @@
       "impressions": 169,
       "ctrPercent": 0.6,
       "averagePosition": 8.3,
-      "state": "queue",
-      "next": "XVとの型式/改良境界、購入比較を実クエリで検証",
+      "state": "implemented",
+      "next": "GU・GP・GT系列、2024年公式諸元によるGUD/GUE/GUFの動力/駆動の差を明示",
       "purchaseIntentEditorial": "high",
       "scenarioGapAt3PercentCTR": 4.07,
       "rankBand": "first-page vicinity",
-      "exactQueries": null
+      "exactQueries": [
+        [
+          "クロストレック 型式一覧",
+          0,
+          10,
+          10.8
+        ],
+        [
+          "クロストレック 歴代",
+          0,
+          9,
+          9.1
+        ],
+        [
+          "クロストレック gu系とは",
+          0,
+          4,
+          7.2
+        ],
+        [
+          "クロス トレック 型式 一覧",
+          0,
+          4,
+          11
+        ]
+      ]
     },
     {
       "path": "/cars/delica-d5.html",
@@ -305,5 +374,28 @@
       "rankBand": "first-page vicinity",
       "exactQueries": null
     }
-  ]
+  ],
+  "additionalOrganicNavigation": {
+    "source": "Exact historical GSC placement traffic evidence, before current release, not post-release test.",
+    "changes": [
+      {
+        "page": "/cars/noah.html",
+        "observedSearchClicks": 83,
+        "surface": "Existing contextual 80/90 purchase guides in quickGuide; already linked in wider guide collection; no increased ad count.",
+        "links": [
+          "/noah-80-used-check.html",
+          "/noah-voxy-90-used-check.html"
+        ]
+      },
+      {
+        "page": "/cars/voxy.html",
+        "observedSearchClicks": 72,
+        "surface": "Existing 90-seat and 80-family budget checks earlier in quickGuide; no advertisement or new placement.",
+        "links": [
+          "/voxy-90-grade-seats-check.html",
+          "/noah-voxy-80-used-compare.html"
+        ]
+      }
+    ]
+  }
 }

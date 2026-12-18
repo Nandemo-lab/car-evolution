@@ -210,6 +210,8 @@ export default {
     links: [
       { href: '/voxy-80-zenki-kouki.html', label: '80系の前期・後期を見る' },
       { href: '/voxy-80-used-check.html', label: '80系中古車の確認順へ' },
+      { href: '/voxy-90-grade-seats-check.html', label: '90系を選ぶ場合：7人・8人乗りと装備の確認' },
+      { href: '/noah-voxy-80-used-compare.html', label: '80系を検討中：ノアとヴォクシーの中古支払総額' },
     ],
   },
   guides: [
