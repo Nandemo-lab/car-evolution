@@ -1,6 +1,11 @@
 // Existing comparisons need a decision the family can test with their actual
 // vehicle, seats and possessions. No new vehicle specification is inferred.
 export const familyPurchaseFollowup = {
+  'used-car-estimate-repair-warranty-total': {
+    heading: '兄弟車の中古候補は装備と保証も揃える',
+    body: '同じ型式系統の別ブランド車を見積もるときは、部品や保証が共通とは限りません。候補車の正式名称・装備・整備条件を固定してから総額を比べてください。',
+    href: '/roomy-tank-thor-justy.html', label: 'ルーミー・タンク・トール・ジャスティの車名識別と中古購入チェック',
+  },
   'jimny-sierra-jb74-hustler-mr92-use': {
     heading: '道路と乗員を先に決める',
     body: 'ジムニーシエラJB74とハスラーMR92Sの顔が似ていても、普段走る道路の距離、後席を使う人数、荷物の量を先に固定します。両車で大人が後席へ乗る動作と荷物の積み降ろしを実車で試し、候補年式・駆動方式・タイヤの条件を公式資料へ照合してください。外観から雪道の制動や燃料費を推定しません。',

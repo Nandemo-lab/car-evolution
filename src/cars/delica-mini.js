@@ -30,6 +30,19 @@ export default {
     { title: '外観で迷う条件', description: '用品のサイドデカール、DELICA文字、ルーフレールは装着条件があります。グリルと灯火、型式、グレード、用品明細を合わせます。', meta: '純正標準外装と用品を分離' },
     { title: '中古車の確認順', description: 'B3／BAの型式、G／T、2WD／4WD、Premium系、パッケージ、製造時期を確認。車高はルーフレールやキャリアも含め実測します。', meta: '型式 → 過給 → 駆動 → 装備' },
   ] },
+  quickGuide: {
+    title: 'デリカミニの購入候補を型式・駆動・装備で絞る',
+    intro: '初代B3系と2代目BA系の2025年登録車は年式が同じことがあります。2025年6月のPremium Limitedが初代、10月の全面改良が2代目です。車検証の型式を先に見て、制作画像だけで装備を決めないでください。',
+    items: [
+      { title: '現車の確認は型式から', text: '初代B34A／B35A／B37A／B38Aに対し、2代目はGがBA1A（2WD）／BA5A（4WD）、TがBA2A（2WD）／BA6A（4WD）。同じBA系でも自然吸気とターボ、駆動を別に確認し、世代交代と混同しません。' },
+      { title: '2WD・4WDの購入額と使い方', text: '三菱の2026年12月改良時のG税込希望価格は2WD 2,009,700円、4WD 2,224,200円で本体差214,500円。仮にその他費用・売却額が同じなら5年で月3,575円の本体差ですが、実際の月額返済や維持費ではありません。冬タイヤ、保険、燃料、整備を別々に見積もります。' },
+      { title: '用品と車庫の高さを確かめる', text: '2026年12月改良のBA系はルーフレール標準化と非装着の選択があり、DELIMARU Packageなどの装備条件もあります。ルーフ用品を付ける場合は個体の全高、車庫入口と内部の最低高さ、荷物の載せ下ろしを確認し、適合する部品と工賃は販売店に照会します。' },
+    ],
+    links: [
+      { href: '/delica-mini-b3-vs-ba.html', label: '初代B3系・2代目BA系の外装と型式比較' },
+      { href: '/car-tax-insurance-maintenance-budget.html', label: '車検・保険・燃料を含む年額予算' },
+    ],
+  },
   guides: [{ href: '/delica-mini-2023-g-vs-t-turbo.html', label: '2023年GとターボTの選び方', description: 'グレード・駆動・装備を分けて中古車を確認。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp' }, { href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
   seo: { title: 'デリカミニ歴代・型式一覧｜2025年初代Limitedと2代目BA系 | CarVista', description: 'デリカミニの初代B3系・2代目BA系の歴代年表と型式一覧。2025年6月の初代Premium Limitedと10月の全面改良を区別し、グレード・駆動・パッケージを確認。BA6AとB38Aのターボ4WD比較は専用記事へ。' }, defaultIndex: 1, generations,
 }
