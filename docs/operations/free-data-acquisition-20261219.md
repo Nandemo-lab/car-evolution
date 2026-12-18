@@ -33,3 +33,6 @@ Google Cloudの既存プロジェクトで https://console.cloud.google.com/apis
 
 ## 月次連携実装（モック7件合格）
 既存 `scripts/monthly-monetization-kpi.mjs` と同じ入力スキーマの `monthly.input` を追加。 `--month=2026-11 --as-of=2026-12-19 --ga4-settled-through=2026-12-17` は**例**で、実際のsettled cutoffは管理画面/APIの根拠で指定する。未締め月は公式APIを呼ばず、過去7/28/90日と月次を別物として扱う。GSCの公式日付はPacific Timeであり、既存東京月次比較がwindow-mismatchを返すことを保持。GA4はproperty timezone・確定日・しきい値を確認しない限り比較完全としない。A8/AdSense/費用は未取得null。既存の `summarizeMonthlyKpi` を模擬入力で実際に実行し、GSC window-mismatch / GA4 complete / net null を確認。新規スケジュール作成なし。公式APIの実認証は未完了。
+
+## A8メール経路による補助確認（12/19朝）
+正規 A8.net からの通知を確認。インズウェブのプログラム参加承認通知は 12/18 15:13 JST。12/13 07:16 JST の審査期限による申込解除通知は「車買取ソコカラ」であり、現在確認対象のMOTA/CTN/TIREHOOD/定額カルモくん/楽天Car車検とは別。12/11以降のA8送信元・この5案件名を検索し該当通知0件。メール未着は審査継続の証明にならないため5案件の現在状態は管理画面再認証後確認。新規契約・申込・掲載なし。
