@@ -1,0 +1,97 @@
+name: CarVista FREED and parking delta review
+on:
+  push:
+    branches: ['codex/carvista-next-growth-delta-qa-20261218']
+    paths: ['.github/workflows/carvista-next-growth-delta-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9dad997de752ab810a273bc155ebfef332784482
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and changed unit tests
+        run: |
+          test "$(git rev-parse HEAD)" = '9dad997de752ab810a273bc155ebfef332784482'
+          npm ci --no-audit --no-fund
+          node --test tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
+          npm run build > /tmp/carvista-delta-build.log 2>&1 || { tail -20 /tmp/carvista-delta-build.log; exit 1; }
+      - name: Review route inventory and local browser only
+        run: |
+          mkdir -p delta-evidence
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          const sitemap=readFileSync('dist/sitemap.xml','utf8')
+          const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1])
+          assert.equal(urls.length,1043)
+          assert.equal(new Set(urls).size,1043)
+          console.log('1043 unique build paths')
+          NODE
+          npm install --prefix "$RUNNER_TEMP/carvista-delta" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/carvista-delta/node_modules/.bin/playwright" install chromium
+          export PW="file://$RUNNER_TEMP/carvista-delta/node_modules/playwright/index.mjs"
+          python3 -m http.server 4182 --bind 127.0.0.1 --directory dist >/tmp/carvista-delta-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:4182/parking-clearance.html >/dev/null && break; sleep 1; done
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {writeFileSync} from 'node:fs'
+          const {chromium}=await import(process.env.PW)
+          const browser=await chromium.launch()
+          const origin='http://127.0.0.1:4182', checked=[]
+          try {
+            for(const width of [375,390,430]){
+              const context=await browser.newContext({viewport:{width,height:860},isMobile:true,hasTouch:true})
+              await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+              const page=await context.newPage()
+              await page.goto(origin+'/cars/freed.html')
+              await page.getByText('GT系とは2024年6月発売の3代目',{exact:false}).first().waitFor()
+              assert.match(await page.title(),/歴代の顔・年式一覧.*GT系とは/)
+              for(const href of ['/freed-model-code-years.html','/freed-2026-air-ex-five-vs-crosstar.html','/freed-2024-seats-used-check.html'])assert(await page.locator('a[href="'+href+'"]').count())
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+              await page.goto(origin+'/parking-clearance.html')
+              const picker=page.locator('#parking-verified-spec'), search=page.locator('#parking-spec-query')
+              await page.waitForFunction(()=>document.querySelector('#parking-verified-spec').options.length>3000)
+              const total=await picker.locator('option').count()
+              await search.fill('ノア 2022')
+              const matches=await picker.locator('option').count()
+              assert(matches>1 && matches<total)
+              await picker.selectOption({index:1})
+              const chosen=await picker.inputValue(), dimensions=await page.locator('[name=carLength]').inputValue()
+              assert(chosen && Number(dimensions)>0)
+              await search.fill('フリード')
+              assert.equal(await picker.inputValue(),chosen)
+              assert.equal(await page.locator('[name=carLength]').inputValue(),dimensions)
+              assert.match(await page.locator('#parking-spec-count').innerText(),/選択中の仕様を保持/)
+              await search.fill('zzzz-unmatched-123456789')
+              assert.equal(await picker.locator('option').count(),2)
+              await search.fill('')
+              assert.equal(await picker.locator('option').count(),total)
+              await picker.selectOption('')
+              for(const [name,value] of Object.entries({carLength:'4695',carWidth:'1730',carHeight:'1895',spaceLength:'5000',spaceWidth:'2500',limitHeight:'2100',sideMargin:'300'}))await page.locator('[name='+name+']').fill(value)
+              await page.locator('#parking-clearance-form button[type=submit]').click()
+              const result=await page.locator('#parking-clearance-result').innerText()
+              for(const n of ['305 mm','770 mm','385 mm','205 mm'])assert(result.includes(n))
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+              checked.push({width,freed:true,parking:true,allOptions:total-1,noahMatches:matches-1,retained:true,manualArithmetic:true})
+              await context.close()
+            }
+          }finally{await browser.close()}
+          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'9dad997de752ab810a273bc155ebfef332784482',checked,externalRequestsAllowed:0},null,2))
+          console.log(JSON.stringify({checked,externalRequestsAllowed:0}))
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: carvista-freed-parking-delta-evidence
+          path: delta-evidence/
+          retention-days: 7
