@@ -243,3 +243,36 @@ test('ten reviewed purchase guides retain exact material, placement, PR and expi
   }
   for(const path of ['/aqua-mxpk-auxiliary-battery-ln0-used-check.html','/yaris-2020-turn-tilt-seat-type-one-two-used.html','/noah-voxy-2026-efour-sx-sg-seven-used.html']) assert.equal(selectManagedAffiliate(path,{now}),null)
 })
+
+
+test('approved InsWeb material has one explicit insurance guide; legacy scope and ad count unchanged',()=>{
+  const checked=Date.parse('2026-12-18T11:00:00Z')
+  const target='/car-tax-insurance-maintenance-budget.html'
+  const record=managedCampaigns.insuranceQuote
+  const paths=new Set(Object.values(managedCampaigns).flatMap(c=>c.scope.paths))
+  const selected=[...paths].map(page=>selectManagedAffiliate(page,{now:checked}))
+  assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,48)
+  assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
+  assert.deepEqual(selected.filter(c=>c?.key==='insuranceQuote').map(c=>c.pagePath),[target])
+  assert.equal(approvedValuationPages().length,6)
+  assert.equal(managedAffiliatePlaceholder(target,{now:checked}),'<div data-managed-affiliate-root></div>')
+  const result=managedAffiliateHtml(target,{now:checked})
+  assert.match(result.html,/PR・広告/)
+  assert.match(result.html,/data-managed-program="insuranceQuote"/)
+  assert.ok(result.html.includes(record.creativeHtml))
+  assert.match(result.html,/免責額/)
+  assert.equal(result.cutoff,Date.parse('2026-12-31T00:00:00Z'))
+  const offer=selectManagedAffiliate(target,{now:checked})
+  const anchor={href:offer.urls.link,closest:()=>anchor}
+  const wrapper={dataset:{managedProgram:offer.key,offer:offer.spec.offer,partner:offer.partner,placement:offer.spec.placement,slot:offer.slot},
+    contains:a=>a===anchor,querySelector:()=>({src:offer.urls.pixel})}
+  assert.deepEqual(managedAffiliateClickDetails(wrapper,anchor,target,{now:checked}),
+    {name:'click_auto_insurance_quote',parameters:{offer:'auto-insurance-quote',partner:record.partner,page_path:target,placement:'insurance-decision',placement_slot:'guide-decision'}})
+  assert.equal(managedAffiliateHtml(target,{now:result.cutoff}),null)
+  assert.equal(managedAffiliateHtml(target,{now:checked,publicationEnabled:false}),null)
+  assert.equal(managedAffiliateHtml(target,{now:checked,campaigns:{insuranceQuote:{...record,state:'ended'}}}),null)
+  assert.equal(inspectManagedCampaign('insuranceQuote',{...record,scope:{paths:['/about.html'],autoIntents:[]}},checked).active,false)
+  assert.equal(inspectManagedCampaign('insuranceQuote',{...record,scope:{paths:[],autoIntents:['insurance-check']}},checked).active,false)
+  assert.equal(inspectManagedCampaign('insuranceQuote',{...record,approvedMat:'modified'},checked).active,false)
+  assert.equal(managedAffiliateHtml('/car-insurance-deductible-compare.html',{now:checked}),null)
+})

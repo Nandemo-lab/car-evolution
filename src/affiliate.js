@@ -13,6 +13,12 @@ export const managedCampaigns = Object.freeze({
     approvedMat: '4BGVY4 36WOJ6 32YG HYFLU', creativeHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU\" rel=\"nofollow\">カーネクスト</a> <img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BGVY4+36WOJ6+32YG+HYFLU\" alt=\"\">",
     scope: Object.freeze({paths: Object.freeze(["/n-box-jf1-used-check.html","/serena-c27-powertrain-used-check.html","/sienta-10-seats-used-check.html","/freed-gb5-used-check.html","/noah-70-used-check.html","/legacy-bp5-levorg-vn-wagon-replacement.html","/repair-before-selling-car-as-is-replacement-cost.html","/inspection-before-replacement-repair-or-sell.html"]), autoIntents: Object.freeze([])}),
   }),
+  insuranceQuote: Object.freeze({
+    state: 'verified-active', partner: 'a8_s00000000352007',
+    evidence: 'a8-20261218-carvista-approved-material-003', verifiedAt: '2026-12-18T10:00:00Z', reviewBy: '2026-12-31T00:00:00Z', expiresAt: null,
+    approvedMat: '4BISV4 95U5WY 2PS 15OZHU', creativeHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU\" rel=\"nofollow\">無料の自動車保険一括見積もりサービス</a>\n\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BISV4+95U5WY+2PS+15OZHU\" alt=\"\">",
+    scope: Object.freeze({paths: Object.freeze(['/car-tax-insurance-maintenance-budget.html']), autoIntents: Object.freeze([])}),
+  }),
 })
 
 export function isProgramStopped(key, now = Date.now(), campaigns = managedCampaigns) {

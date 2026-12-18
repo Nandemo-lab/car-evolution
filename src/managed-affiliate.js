@@ -11,8 +11,12 @@ const reviewWindowMs = 14 * 24 * 60 * 60 * 1000
 const known = Object.freeze({
   usedCarSearch: new Set(purchasePages),
   valuation: new Set(pendingValuationPages),
+  insuranceQuote: new Set(['/car-tax-insurance-maintenance-budget.html']),
 })
 const expected = Object.freeze({
+  insuranceQuote: { partner: 'a8_s00000000352007', offer: 'auto-insurance-quote',
+    placement: 'insurance-decision', event: 'click_auto_insurance_quote', intent: 'insurance-check',
+    title: '任意保険の年額を見積もるとき', advice: '運転者の範囲、年齢条件、年間走行距離、車両保険の有無・免責額、補償額をそろえ、補償内容と見積りの年額を比較しましょう。見積りは契約ではありません。' },
   usedCarSearch: { partner: 'a8_idom_stock_inquiry_04_0916', offer: 'used-car-stock-inquiry',
     placement: 'purchase-decision', event: 'click_used_car_search', intent: 'used-car-check',
     title: '中古車の在庫を確認する前に', advice: '型式、年式、定員と装備を絞り、修復歴・保証・支払総額を同条件で確認しましょう。' },
@@ -102,6 +106,7 @@ export function inspectManagedCampaign(key, record, now = Date.now()) {
       !scope || !Array.isArray(scope.paths) || !Array.isArray(scope.autoIntents) ||
       !scope.paths.every(path => guidePath(path) && known[key].has(path)) ||
       new Set(scope.paths).size !== scope.paths.length ||
+      (key==='insuranceQuote' && scope.autoIntents.length !== 0) ||
       !scope.autoIntents.every(intent => intent===spec.intent) ||
       new Set(scope.autoIntents).size !== scope.autoIntents.length ||
       !scope.paths.length && !scope.autoIntents.length) return {state:'invalid-approved-scope',active:false}
@@ -119,7 +124,7 @@ export function selectManagedAffiliate(pagePath, { pageKind='guide', campaigns=m
   if (publicationEnabled!==true || pageKind!=='guide' || !guidePath(pagePath)) return null
   // One contextual placement maximum. Prioritize purchase intent on the two
   // overlapping reviewed guides, not the highest payout.
-  for (const key of ['usedCarSearch','valuation']) {
+  for (const key of ['usedCarSearch','valuation','insuranceQuote']) {
     if (isProgramStopped(key,now,campaigns)) continue
     const result = inspectManagedCampaign(key,campaigns[key],now)
     if (!result.active) continue
