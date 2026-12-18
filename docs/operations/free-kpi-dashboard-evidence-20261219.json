@@ -186,6 +186,36 @@
         "reportedPV": null
       },
       "interpretation": "Legacy six path PV 25.4% of site; 48 Gulliver target paths 1.1% reported PV. This supports unequal historical traffic, but A8 impression concentration cannot be attributed to traffic alone. No report row is not proof of zero sessions/exposure. Most placements added during/end of period. Need daily A8 material report, same-period GA4 qualified view/click events by placement/device, click attribution and start-date ledger. No test ad calls."
+    },
+    "propertyConfigurationObserved": {
+      "observedJst": "2026-12-19 08:50",
+      "propertyId": "549213202",
+      "reportTimezone": "Asia/Tokyo",
+      "currency": "JPY",
+      "customDimensions": [
+        {
+          "parameter": "partner",
+          "scope": "event",
+          "registered": "2026-12-17"
+        },
+        {
+          "parameter": "placement",
+          "scope": "event",
+          "registered": "2026-12-17"
+        },
+        {
+          "parameter": "placement_slot",
+          "scope": "event",
+          "registered": "2026-12-17"
+        },
+        {
+          "parameter": "calculation_scope",
+          "scope": "event",
+          "registered": "2026-12-17"
+        }
+      ],
+      "decisionContextRegistered": false,
+      "source": "GA4 authenticated Admin property details and full custom definitions table; read-only. Registration does not prove historical population or availability for older days."
     }
   },
   "a8": {
