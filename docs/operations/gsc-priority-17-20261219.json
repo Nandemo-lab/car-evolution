@@ -1,0 +1,309 @@
+{
+  "site": "carvista.jp",
+  "source": "GSC page report 2026-11-19–12-16, selected 17 rows from prior evidence; exact individual query rows directly observed on 2026-12-19 for 3 pages; each array [query, clicks, impressions, averagePosition].",
+  "model": "3% is a common internal comparison scenario, not a predicted CTR or guaranteed incremental clicks. Page impressions are observed search exposure, not general market demand. Purchase intent editorial and inferred; revenue by page unknown, not ranked by fabricated earnings. Recent edited pages are locked to observation; where demands coincide, prioritize direct purchase intent and top-10 vicinity. Actual search rows incomplete due to GSC query privacy.",
+  "priority": [
+    {
+      "path": "/cars/cx-5.html",
+      "clicks": 5,
+      "impressions": 400,
+      "ctrPercent": 1.3,
+      "averagePosition": 11.8,
+      "state": "observe",
+      "next": "先行KF/KM・交換総額改善を保全、実測効果未取得につき再編集禁止",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 7,
+      "rankBand": "11–20",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/prius.html",
+      "clicks": 5,
+      "impressions": 400,
+      "ctrPercent": 1.3,
+      "averagePosition": 13.1,
+      "state": "observe",
+      "next": "型式クエリと既存改善が一致、改題を避けて観測",
+      "purchaseIntentEditorial": "medium",
+      "scenarioGapAt3PercentCTR": 7,
+      "rankBand": "11–20",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/solio.html",
+      "clicks": 5,
+      "impressions": 354,
+      "ctrPercent": 1.4,
+      "averagePosition": 8.2,
+      "state": "implemented",
+      "next": "MA15Sの2013改良とDJE機種、MA36S/37S、MA27S/37Sを公式資料・中古実用導線で補強",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 5.62,
+      "rankBand": "first-page vicinity",
+      "exactQueries": [
+        [
+          "ma36s ma37s 違い",
+          2,
+          31,
+          4.2
+        ],
+        [
+          "ソリオ ma15s 前期 後期 違い",
+          1,
+          23,
+          9.3
+        ],
+        [
+          "ma37s",
+          0,
+          18,
+          11.7
+        ],
+        [
+          "ma27s ma37s 違い",
+          0,
+          5,
+          10.6
+        ]
+      ]
+    },
+    {
+      "path": "/cars/hustler.html",
+      "clicks": 3,
+      "impressions": 271,
+      "ctrPercent": 1.1,
+      "averagePosition": 9.6,
+      "state": "implemented",
+      "next": "MR31S/41SとMR52S/92Sの動力・発売時期、公式資料と保有費比較に接続",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 5.13,
+      "rankBand": "first-page vicinity",
+      "exactQueries": [
+        [
+          "ハスラー mr52s mr92s 違い",
+          1,
+          7,
+          10.9
+        ],
+        [
+          "mr92s mr52s 違い",
+          0,
+          4,
+          9.5
+        ],
+        [
+          "ハスラー 52s 92s 違い",
+          0,
+          4,
+          9.5
+        ],
+        [
+          "mr31s 41s 違い",
+          0,
+          3,
+          10.3
+        ],
+        [
+          "ハスラー 31 41 違い",
+          0,
+          2,
+          7.5
+        ]
+      ]
+    },
+    {
+      "path": "/cars/vellfire.html",
+      "clicks": 5,
+      "impressions": 337,
+      "ctrPercent": 1.5,
+      "averagePosition": 9.2,
+      "state": "implemented",
+      "next": "実型式一覧ニーズに20・30・40系の動力別判別、顔の比較へのリンクを補強",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 5.11,
+      "rankBand": "first-page vicinity",
+      "exactQueries": [
+        [
+          "ヴェル ファイア 歴代 顔",
+          1,
+          14,
+          9
+        ],
+        [
+          "ヴェル ファイア 型式 一覧",
+          1,
+          7,
+          19.6
+        ],
+        [
+          "ヴェルファイア 型式 一覧",
+          0,
+          18,
+          11.7
+        ],
+        [
+          "ヴェル ファイア 20系 30系 違い",
+          0,
+          3,
+          10.7
+        ]
+      ]
+    },
+    {
+      "path": "/cars/harrier.html",
+      "clicks": 1,
+      "impressions": 183,
+      "ctrPercent": 0.5,
+      "averagePosition": 9.5,
+      "state": "queue",
+      "next": "CTR低い、実クエリと同世代の動力・改良境界を照合",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 4.49,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/esquire.html",
+      "clicks": 2,
+      "impressions": 208,
+      "ctrPercent": 1,
+      "averagePosition": 12.5,
+      "state": "queue",
+      "next": "ノア/ヴォクシー・年式・終了世代の実クエリ確認、中古購入比較の差別化",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 4.24,
+      "rankBand": "11–20",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/delica-mini.html",
+      "clicks": 0,
+      "impressions": 137,
+      "ctrPercent": 0,
+      "averagePosition": 7.1,
+      "state": "observe",
+      "next": "直前の新旧型・価格差・駐車ガイド保全、公開後観測",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 4.11,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/crosstrek.html",
+      "clicks": 1,
+      "impressions": 169,
+      "ctrPercent": 0.6,
+      "averagePosition": 8.3,
+      "state": "queue",
+      "next": "XVとの型式/改良境界、購入比較を実クエリで検証",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 4.07,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/delica-d5.html",
+      "clicks": 2,
+      "impressions": 192,
+      "ctrPercent": 1,
+      "averagePosition": 10.1,
+      "state": "queue",
+      "next": "型式・前後期・駆動の実クエリと公式資料を照合",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 3.76,
+      "rankBand": "11–20",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/roox.html",
+      "clicks": 1,
+      "impressions": 155,
+      "ctrPercent": 0.6,
+      "averagePosition": 9.5,
+      "state": "observe",
+      "next": "Trend Radar前回改善の観測を優先し、旧記事を短期再変更しない",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 3.65,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/voxy-90-gas-vs-hybrid-choice.html",
+      "clicks": 0,
+      "impressions": 107,
+      "ctrPercent": 0,
+      "averagePosition": 7.9,
+      "state": "queue",
+      "next": "購入意図が直接、現行燃費計算器との重複を避けて実クエリと意思決定の穴を埋める",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 3.21,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/cr-v.html",
+      "clicks": 0,
+      "impressions": 104,
+      "ctrPercent": 0,
+      "averagePosition": 8.4,
+      "state": "queue",
+      "next": "表示104・クリック0、販売時期/車種写真/検索意図を公式確認",
+      "purchaseIntentEditorial": "medium",
+      "scenarioGapAt3PercentCTR": 3.12,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/jimny-sierra-vs-nomade.html",
+      "clicks": 0,
+      "impressions": 98,
+      "ctrPercent": 0,
+      "averagePosition": 12.1,
+      "state": "queue",
+      "next": "購入比較、型式と用途の個別クエリから補強",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 2.94,
+      "rankBand": "11–20",
+      "exactQueries": null
+    },
+    {
+      "path": "/prius-30-vs-50.html",
+      "clicks": 5,
+      "impressions": 258,
+      "ctrPercent": 1.9,
+      "averagePosition": 9.1,
+      "state": "queue",
+      "next": "個別クエリ・既存更新日を確認し、購入年式・整備差の実質的ギャップだけ実装",
+      "purchaseIntentEditorial": "medium",
+      "scenarioGapAt3PercentCTR": 2.74,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/prius-50-vs-60.html",
+      "clicks": 1,
+      "impressions": 104,
+      "ctrPercent": 1,
+      "averagePosition": 8.1,
+      "state": "queue",
+      "next": "既存ハブ変更とのカニバリを確認、購入条件を優先",
+      "purchaseIntentEditorial": "high",
+      "scenarioGapAt3PercentCTR": 2.12,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    },
+    {
+      "path": "/cars/freed.html",
+      "clicks": 11,
+      "impressions": 424,
+      "ctrPercent": 2.6,
+      "averagePosition": 9.1,
+      "state": "observe",
+      "next": "既存2026改良・座席・型式・確認ガイド充実。前回修正を観測、購入関連既存リンクの流入確認",
+      "purchaseIntentEditorial": "medium",
+      "scenarioGapAt3PercentCTR": 1.72,
+      "rankBand": "first-page vicinity",
+      "exactQueries": null
+    }
+  ]
+}

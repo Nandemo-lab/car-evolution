@@ -100,6 +100,7 @@ export default {
   vehicleName: 'SOLIO',
   references: { items: [
     { generations: 'MA15S', label: 'スズキ 2010年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2010/1224/' },
+    { generations: 'MA15S', label: 'スズキ 2013年11月一部改良・DJE搭載機種の発表', url: 'https://www.suzuki.co.jp/release/a/2013/1118/' },
     { generations: 'MA36S/MA46S', label: 'スズキ 2015年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2015/0826/index.html' },
     { generations: 'MA27S/MA37S', label: 'スズキ 2020年ソリオ発売資料', url: 'https://www.suzuki.co.jp/release/a/2020/1125/' },
     { generations: 'MA47S', label: 'スズキ 2022年HYBRID SZ発売資料', url: 'https://www.suzuki.co.jp/release/a/2022/1215/' },
@@ -158,13 +159,16 @@ export default {
     title: '2020年の世代交代と2025年の型式・装備変更を分けて選ぶ',
     intro: '2020年登録の中古車では先代のガソリンG（MA26S）・マイルドハイブリッド（MA36S）と、新世代のガソリンG（MA27S）・マイルドハイブリッド（MA37S）を年式だけで分けられません。車検証の型式とグレードを先に確認します。2020年発売時の新世代は先代より全長80mm、荷室床面長100mm拡大し、最小回転半径4.8mを維持。荷物と車庫でこの差を試してください。',
     items: [
-      { title: '旧型｜MA15S・MA36Sと荷室の条件', text: 'MA15Sは2011〜2015年、MA36Sは2015〜2020年。中古車は後席を同じ位置に合わせてベビーカーの積み降ろし、両側スライドドアの実車装備、車庫の幅を確認します。' },
+      { title: 'MA15S前期・後期｜2013年11月改良', text: 'MA15Sは2011〜2015年の世代。2013年11月18日改良ではDJE機種（X-DJE・S-DJEなど）が加わり、デュアルジェットエンジンとエネチャージを採用しました。通常のX・Sなども設定されているため、後期という表記だけでDJEと判断できません。登録年だけでなくグレード、装備明細、現車を照合します。' },
+      { title: 'MA36S・MA37Sの違い｜2015年型と2020年型', text: 'MA36Sは2015〜2020年のマイルドハイブリッド、MA37Sは2020年発売の新世代マイルドハイブリッド。同じ後席位置で荷室床面長100mmの世代差を試し、ベビーカーの積み降ろし、左右のスライドドア、車庫の幅を確認します。MA27Sは同じ2020年型のガソリンGで、MA37Sと動力の設定が異なります。' },
       { title: '2020年型｜MA27S・MA37Sと2022年型', text: '2020年発売のガソリンGはMA27S、マイルドハイブリッドはMA37S。先代のMA26S・MA36Sとの荷室床面長100mmの差は世代差です。2022年追加のHYBRID SZはMA47Sで、変速機とハイブリッド方式も確認します。' },
       { title: '2025年改良後｜MAD7Sとグレード選び', text: 'スズキの2025年1月発表ではZ12E型エンジンとCVTに変更。公式車種別環境情報で標準車HYBRID MG・MX・MZの型式は5AA-MAD7Sです。電動パーキングブレーキと停止保持付きACCは標準車MZ・バンディットMVに限られるため、必要なら対象グレードの見積もりを比較します。掲載の2020年画像と改良後の外観は異なります。' },
     ],
     links: [
       { href: '/solio-2020-mild-vs-2022-hybrid.html', label: '2020年型と2022年HYBRID SZの違い' },
       { href: '/solio-2025-mx-vs-mz-option-budget.html', label: '2025年MX・MZの装備と予算を比較' },
+      { href: '/solio-family-used-check.html', label: 'MA36S・MA37Sの家族利用と中古車現車チェック' },
+      { href: '/roomy-solio-family-compare.html', label: 'ルーミーと家族の後席・荷室を比較' },
     ],
   },
   guides: [

@@ -18,6 +18,10 @@ export default {
   representativeGrade: '2026年5月改良 HYBRID X・2WD', representativeColor: 'Soft Beige Metallic', heroScrim: '9, 12, 12', referenceLengthMm: 3395,
   references: { checkedAt: '2026年10月30日', items: [
     { generations: '初代', label: 'スズキ 2013年ハスラー発表資料（2014年1月発売）', url: 'https://www.suzuki.co.jp/release/a/2013/1224/' },
+    { generations: '初代', label: 'スズキ 2015年5月S-エネチャージ設定の発表', url: 'https://www.suzuki.co.jp/release/a/2015/0513/' },
+    { generations: '初代', label: 'スズキ 2015年12月ターボ車への採用と装備変更', url: 'https://www.suzuki.co.jp/release/a/2015/1207/' },
+    { generations: '初代', label: 'スズキ環境レポート2016（2015年度MR31S・MR41Sの仕様）', url: 'https://www.suzuki.co.jp/about/csr/report/2016/pdf/2016_envj_all.pdf#page=135' },
+    { generations: '2代目', label: 'スズキデジタルライブラリー 2020年発売時の主要諸元', url: 'https://www.suzuki.co.jp/suzuki_digital_library/pdf/1_auto/hustler/206.pdf' },
     { generations: '2代目', label: 'スズキ 2019年ハスラー発表資料（2020年1月発売）', url: 'https://www.suzuki.co.jp/release/a/2019/1224/' },
     { generations: '2代目', label: 'スズキ 2024年ハスラー一部仕様変更資料', url: 'https://www.suzuki.co.jp/release/a/2024/0524/' },
     { generations: '2代目', label: 'スズキ 2026年ハスラー一部仕様変更資料', url: 'https://www.suzuki.co.jp/release/a/2026/0527/' },
@@ -31,14 +35,16 @@ export default {
     { title: '中古車は型式・仕様・製造時期で確定', description: '写真では純正外装かを先に確認し、車検証の型式、ターボ有無、2WD／4WD、製造時期を販売店へ照会します。外装交換車は顔だけで年式を断定しません。', meta: '外観 → 型式 → 動力 → 製造時期' },
   ] },
   quickGuide: {
-    title: '中古ハスラーの候補を3つの条件で絞る',
+    title: '中古ハスラーは型式・動力・駆動方式から絞る',
     intro: '初代か2代目かを車検証で確定してから、普段の乗車人数、坂道や高速道路の使い方、冬の路面を考えてグレード・動力・駆動方式の順に選びます。見た目の違いだけでは必要な装備を確定できません。',
     items: [
-      { title: '通勤と高速道路：自然吸気かターボか', text: '2代目のMR52SとMR92Sは同じ世代です。2026年のHYBRID Xを比べる際は、同じ駆動方式で燃料代、支払総額、整備費、保有期間をそろえます。坂道や高速道路での使い方は試乗で確かめます。' },
+      { title: '初代：MR31SとMR41Sの違い', text: '初代のMR41SはS-エネチャージ搭載車。2015年5月から対象の自然吸気CVT車に、同年12月からターボ車にも採用されました。2015年度の公式資料ではMR31Sに5MT車やAなどが残ります。2015年登録だけでMR41Sとは決めず、型式・駆動方式・変速機を照合します。' },
+      { title: '2代目：MR52SとMR92Sはターボの有無が違う', text: '2020年発売時の公式諸元ではMR52SはHYBRID X／Gターボ、MR92Sは自然吸気のHYBRID X／Gで、両型式とも2WD・4WDが設定されています。数字の大きさや世代の違いではありません。2026年のHYBRID Xを比較する際も、同じ駆動方式で燃料代、支払総額、整備費、保有期間をそろえ、坂道や高速道路での使い方は試乗で確かめます。' },
       { title: '家族利用：GとX・改良時期の違い', text: '同じ2026年改良後でもGとXの装備を同一とみなさず、駐車時の視界、日常使う安全装備、後席と荷物を現車で確認します。中古の2024年型と比べるときは製造時期と対象グレードを先に揃えます。' },
       { title: '降雪地域：2WDか4WDか', text: '路面や駐車場所を考え、2WDと4WDは同じグレード・動力で比較します。燃費だけで決めず冬タイヤ・必要装備と実際の保有費を確認します。4WDであっても滑りやすい路面に適したタイヤと安全な運転が必要です。' },
     ],
     links: [
+      { href: '/hustler-2014-vs-2026-exterior.html', label: '初代MR31Sと2代目MR92Sの外観・年式を比較' },
       { href: '/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html', label: '2026年Xの自然吸気・ターボと保有費の違い' },
       { href: '/hustler-mr92-2026-g-vs-x-safety-cabin.html', label: '2026年G・Xの安全装備と車内の違い' },
       { href: '/hustler-mr92-2026-x-2wd-4wd-winter.html', label: 'Xの2WD・4WDと冬の使用条件' },

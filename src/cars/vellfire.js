@@ -143,6 +143,9 @@ export default {
     ],
   },
   references: { checkedAt: '2026年12月18日', items: [
+    { generations: '20系ガソリン', label: 'トヨタ75年史 車両系統図（初代ガソリン型式）', url: 'https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60000914/index.html' },
+    { generations: '20系HEV', label: 'トヨタ75年史 車両系統図（ATH20W）', url: 'https://www.toyota.co.jp/jpn/company/history/75years/vehicle_lineage/car/id60017496/' },
+    { generations: '30系', label: 'トヨタ 2015年12月ヴェルファイア主要諸元（型式）', url: 'https://toyota.jp/pages/contents/vellfire/002_p_001/pdf/spec/vellfire_spec_201512.pdf' },
     { generations: '40系', label: 'トヨタ 2025年9月ヴェルファイア主要諸元（型式・定員）', url: 'https://toyota.jp/pages/contents/request/webcatalog/vellfire/vellfire_main_202509.pdf' },
     { generations: '40系', label: 'トヨタ 2025年1月PHEV発売資料', url: 'https://global.toyota/jp/newsroom/toyota/41970409.html' },
   ] },
@@ -150,11 +153,14 @@ export default {
     title: '20・30・40系の年式と40系の動力・定員で買い分ける',
     intro: '2023年発売の40系にはZ Premierの2.4LターボガソリンとHEVがあり、外観だけで動力を決められません。2025年追加のPHEVも発売年と定員を別に確認します。',
     items: [
-      { title: '20系と30系', text: '初代20系は2008年、2代目30系は2015年発売。各世代の改良前後を別記事で確認し、年式と車検証の型式、2列目・3列目の実車動作を照合します。' },
+      { title: '20系の型式一覧｜初代・2008年発売', text: '初代ガソリンは2.4LのANH20W・ANH25Wと3.5LのGGH20W・GGH25W。2011年に追加されたハイブリッドはATH20Wです。年式や顔だけで動力・装備を決めず、車検証と現車を照合します。' },
+      { title: '30系の型式一覧｜2代目・2015年発売', text: '30系は2.5LガソリンのAGH30W・AGH35W、3.5LガソリンのGGH30W・GGH35W、ハイブリッドのAYH30W。同じ30系でも改良前後のランプ・装備が異なります。中古候補は型式、グレード、2列目・3列目の動作、修復歴・保証を確かめる順で選びます。' },
       { title: '40系｜ターボ・HEV・PHEVを見分ける', text: '40系の型式は2.4LターボがTAHA40W・TAHA45W、HEVがAAHH40W・AAHH45W、2025年1月発売の6人乗りPHEVがAAHP45W。7人乗りが必要なら定員を先に確認し、Z Premierの中古候補では購入額、燃料費、必要整備と売却見込みを同じ5年で比較します。PHEVの電気代は充電環境・走行距離次第で、HEVと同じと仮定しません。' },
       { title: '送迎と駐車', text: '後席で過ごす時間と運転する時間を分けて試乗。車庫では全幅だけでなくミラー、左右の開扉、3列目を使ったときの荷物を測り、保証と支払総額を同じ見積書で比較します。' },
     ],
     links: [
+      { href: '/vellfire-20-vs-30.html', label: '20系と30系の顔・サイズ・型式を比較' },
+      { href: '/vellfire-30-vs-40.html', label: '30系と40系の顔・型式を比較' },
       { href: '/vellfire-30-zenki-kouki.html', label: '30系の改良前後を確認' },
       { href: '/vellfire-40-z-premier-turbo-hybrid-five-year-cost.html', label: '40系ターボ・HEVの5年費用を比較' },
     ],

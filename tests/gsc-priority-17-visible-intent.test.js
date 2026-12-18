@@ -1,0 +1,45 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import solio from '../src/cars/solio.js'
+import vellfire from '../src/cars/vellfire.js'
+import hustler from '../src/cars/hustler.js'
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'))
+const e=read('docs/operations/gsc-priority-17-20261219.json')
+test('17 page evidence, three exact observed intent gaps implemented, prior candidates under observation',()=>{
+  assert.equal(e.priority.length,17)
+  assert.equal(new Set(e.priority.map(x=>x.path)).size,17)
+  assert.equal(e.priority.filter(x=>x.state==='implemented').length,3)
+  assert(e.priority.filter(x=>x.state==='implemented').every(x=>x.exactQueries?.length>0))
+  assert.equal(e.priority.find(x=>x.path==='/cars/delica-mini.html').state,'observe')
+  assert.equal(e.priority.find(x=>x.path==='/cars/prius.html').state,'observe')
+})
+test('Solio 2013 is a trim/engine distinction, not universal, with official evidence',()=>{
+  const t=solio.quickGuide.items.map(x=>x.text).join(' ')
+  assert.match(t,/2013年11月18日.*DJE.*後期という表記だけでDJEと判断できません/)
+  assert.match(t,/MA36S.*MA37S.*100mm.*MA27S/)
+  assert(solio.references.items.some(x=>x.url.includes('/2013/1118/')))
+})
+test('Vellfire distinguishes gas and hybrid codes across the three generations',()=>{
+  const t=vellfire.quickGuide.items.map(x=>x.text).join(' ')
+  assert.match(t,/ANH20W.*ANH25W.*GGH20W.*GGH25W.*ATH20W/)
+  assert.match(t,/AGH30W.*AGH35W.*GGH30W.*GGH35W.*AYH30W/)
+  assert.match(t,/TAHA40W.*TAHA45W.*AAHH40W.*AAHH45W.*AAHP45W/)
+  assert(vellfire.references.items.some(x=>x.url.includes('vellfire_spec_201512.pdf')))
+})
+test('Hustler MR31/MR41 and MR52/MR92 differentiate motor assist, turbo and drivetrains',()=>{
+  const t=hustler.quickGuide.items.map(x=>x.text).join(' ')
+  assert.match(t,/MR41S.*2015年5月.*12月.*MR31S/)
+  assert.match(t,/MR52S.*ターボ.*MR92S.*自然吸気.*2WD・4WD/)
+  assert(hustler.references.items.some(x=>x.url.includes('/2015/1207/')))
+  assert(hustler.references.items.some(x=>x.url.includes('/206.pdf')))
+})
+test('quick guide links are unique and do not expose the 25 held paths',()=>{
+  const deferred=new Set(read('docs/operations/phase-v-1018-night-fixed-selection.json').deferred)
+  assert.equal(deferred.size,25)
+  for(const car of [solio,vellfire,hustler]){
+    const targets=car.quickGuide.links.map(x=>x.href)
+    assert.equal(targets.length,new Set(targets).size)
+    for(const path of targets)assert(!deferred.has(path),path)
+  }
+})
