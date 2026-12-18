@@ -45,7 +45,7 @@ test('all 1043 HTTP paths, 1018 protected inventory, and zero indexing additions
   for(const patch of [{failureCount:1},{checked:1042},{failures:['bad']},{excluded:24}])assert.throws(()=>verifyHttp({...http,...patch}))
   for(const patch of [{previousPathsSha256:'wrong'},{removed:['/one']},{newUrlCount:1},{indexingQueue:['/one']}])assert.throws(()=>verifyDiff({...diff,...patch}))
 })
-test('27 exact entry/SEO browser conditions, no external traffic or real ads; bounded live retry only',()=>{
+test('42 exact entry/SEO browser conditions, no external traffic or real ads; bounded live retry only',()=>{
   for(const paths of [GSC_PATHS,ENTRY_PATHS]){
     const origin='http://127.0.0.1:4182'
     const r={origin,checked:paths.flatMap(path=>[375,390,1440].map(width=>({path,width,noOverflow:true,metadata:true}))),externalRequestsAllowed:0,realAdClicks:0,navigationRetries:[]}

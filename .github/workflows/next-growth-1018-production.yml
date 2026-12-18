@@ -62,7 +62,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for entry in baseline:reviewed-stage latest:reviewed-latest prior:reviewed-prior previous:reviewed-production; do
+          for entry in baseline:reviewed-stage latest:reviewed-latest growth:reviewed-growth prior:reviewed-prior previous:reviewed-production; do
             name="${entry%%:*}"
             dir="${entry#*:}"
             node review/scripts/next-growth-production-evidence.mjs archive "$name" "$RUNNER_TEMP/$name.zip"
@@ -123,11 +123,11 @@ jobs:
         run: |
           mkdir -p release-evidence/baseline
           cp evidence/preflight-*.json evidence/legacy-baseline.json release-evidence/baseline/
-          node review/scripts/next-growth-production-evidence.mjs stage reviewed-latest reviewed-prior reviewed-stage reviewed-production | tee release-evidence/stage-proof.json
+          node review/scripts/next-growth-production-evidence.mjs stage reviewed-latest reviewed-growth reviewed-prior reviewed-stage reviewed-production | tee release-evidence/stage-proof.json
           mv candidate old-baseline-source
       - uses: actions/checkout@v4
         with:
-          ref: 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          ref: 5b662bdfadfdb83a50fc0f700e33e5614f980005
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -138,7 +138,7 @@ jobs:
       - name: Build fixed 1043 source and preserve all approved assets
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          test "$(git rev-parse HEAD)" = 5b662bdfadfdb83a50fc0f700e33e5614f980005
           npm ci
           npm run build:cloudflare > /tmp/carvista-1018-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-1018-build.log | head -80 || true; tail -10 /tmp/carvista-1018-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -163,7 +163,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-live-baseline.xml
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1018-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged 1799b945fe1209947ec5abdf855a9f5d2b3950e9 \
+            candidate/release-staged 5b662bdfadfdb83a50fc0f700e33e5614f980005 \
             candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -171,7 +171,7 @@ jobs:
             /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml \
             candidate/release-staged/phase-n-release-manifest.json gate/docs/operations/phase-v-1018-night-fixed-selection.json \
             release-evidence/release-diff.json reviewed-latest/staged-sitemap.xml reviewed-latest/phase-n-release-manifest.json
-          test "$(git -C candidate rev-parse HEAD)" = 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          test "$(git -C candidate rev-parse HEAD)" = 5b662bdfadfdb83a50fc0f700e33e5614f980005
           cp candidate/release-staged/phase-n-release-manifest.json /tmp/carvista-1018-manifest.json
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/phase-n-release-manifest.json
           cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
@@ -212,7 +212,7 @@ jobs:
           node ../review/scripts/affiliate-growth-production-gate.mjs seo-hubs ../release-evidence/staged-seo-hubs.json http://127.0.0.1:4182
           timeout 180s node scripts/next-growth-priority-browser.mjs http://127.0.0.1:4182 entries | tee ../release-evidence/staged-purchase-entries.json
           node ../review/scripts/next-growth-production-evidence.mjs priority ../release-evidence/staged-purchase-entries.json entries http://127.0.0.1:4182
-          timeout 180s node scripts/next-growth-priority-browser.mjs http://127.0.0.1:4182 gsc | tee ../release-evidence/staged-gsc-priority-pages.json
+          timeout 300s node scripts/next-growth-priority-browser.mjs http://127.0.0.1:4182 gsc | tee ../release-evidence/staged-gsc-priority-pages.json
           node ../review/scripts/next-growth-production-evidence.mjs priority ../release-evidence/staged-gsc-priority-pages.json gsc http://127.0.0.1:4182
       - name: Exclude audit manifest from published assets
         working-directory: candidate
@@ -271,7 +271,7 @@ jobs:
           node --test review/tests/affiliate-growth-production-gate.test.js review/tests/next-growth-production-evidence.test.js
       - uses: actions/checkout@v4
         with:
-          ref: 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          ref: 5b662bdfadfdb83a50fc0f700e33e5614f980005
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -289,7 +289,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C candidate rev-parse HEAD)" = 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          test "$(git -C candidate rev-parse HEAD)" = 5b662bdfadfdb83a50fc0f700e33e5614f980005
           test "$(git -C gate rev-parse HEAD)" = c71255f5b5817ab9a6f8faffbddb744d86b00751
           test "$(git -C previous rev-parse HEAD)" = aa8d507aeabefc3369767f179f21037f254c2432
           node review/scripts/next-growth-production-evidence.mjs metadata
@@ -307,7 +307,7 @@ jobs:
       - name: Build fixed 1043 source and preserve all approved assets
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          test "$(git rev-parse HEAD)" = 5b662bdfadfdb83a50fc0f700e33e5614f980005
           npm ci
           npm run build:cloudflare > /tmp/carvista-1018-build.log 2>&1 || { grep -A15 -B2 '^not ok' /tmp/carvista-1018-build.log | head -80 || true; tail -10 /tmp/carvista-1018-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
@@ -333,7 +333,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-1018-live-baseline.xml
           node candidate/scripts/staged-release-candidate.mjs repair \
             /tmp/carvista-1018-live-baseline.xml candidate/dist/sitemap.xml candidate/dist \
-            candidate/release-staged 1799b945fe1209947ec5abdf855a9f5d2b3950e9 \
+            candidate/release-staged 5b662bdfadfdb83a50fc0f700e33e5614f980005 \
             candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml release-evidence
@@ -341,7 +341,7 @@ jobs:
             /tmp/carvista-1018-live-baseline.xml candidate/release-staged/sitemap.xml \
             candidate/release-staged/phase-n-release-manifest.json gate/docs/operations/phase-v-1018-night-fixed-selection.json \
             release-evidence/release-diff.json preapproval/staged-sitemap.xml preapproval/phase-n-release-manifest.json
-          test "$(git -C candidate rev-parse HEAD)" = 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          test "$(git -C candidate rev-parse HEAD)" = 5b662bdfadfdb83a50fc0f700e33e5614f980005
           cp candidate/release-staged/phase-n-release-manifest.json /tmp/carvista-1018-manifest.json
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/phase-n-release-manifest.json
           cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
@@ -480,7 +480,7 @@ jobs:
           node ../review/scripts/affiliate-growth-production-gate.mjs seo-hubs ../release-evidence/live-seo-hubs.json https://carvista.jp
           timeout 180s node scripts/next-growth-priority-browser.mjs https://carvista.jp entries | tee ../release-evidence/live-purchase-entries.json
           node ../review/scripts/next-growth-production-evidence.mjs priority ../release-evidence/live-purchase-entries.json entries https://carvista.jp
-          timeout 180s node scripts/next-growth-priority-browser.mjs https://carvista.jp gsc | tee ../release-evidence/live-gsc-priority-pages.json
+          timeout 300s node scripts/next-growth-priority-browser.mjs https://carvista.jp gsc | tee ../release-evidence/live-gsc-priority-pages.json
           node ../review/scripts/next-growth-production-evidence.mjs priority ../release-evidence/live-gsc-priority-pages.json gsc https://carvista.jp
       - name: Reconfirm reviewed new Worker remains the only active version
         env:

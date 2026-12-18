@@ -8,7 +8,8 @@ import {PIN as OLD,validateStagePurchaseEvidence,validateAdReport,validateLegacy
 
 const pathHash=OLD.pathHash
 export const PIN=Object.freeze({
-  source:'1799b945fe1209947ec5abdf855a9f5d2b3950e9',
+  source:'5b662bdfadfdb83a50fc0f700e33e5614f980005',
+  growthSource:'1799b945fe1209947ec5abdf855a9f5d2b3950e9',
   previousSource:'8a0403000a41ab84d26572967abc05c43baec275',
   previousWorker:'dd08e3ee-e1ed-4dd3-95f5-fddea5945cc0',
   priorSource:'72120d6a9229c26ed8d08f4c94a722bb3211efaf',
@@ -17,7 +18,8 @@ export const PIN=Object.freeze({
 const stagePath='.github/workflows/affiliate-growth-1018-stage-only.yml'
 const repoId=1307734148
 export const EVIDENCE=Object.freeze({
-  latest:{run:50209118113,artifact:17187882144,sha:'471dea8fed3efc6ccd9e34e84eeedc15898cc2a9',branch:'codex/carvista-next-stage-20261218',path:stagePath,event:'push',name:'carvista-gsc-priority-final-evidence',digest:'sha256:934a72a6885267dd1912ecd310ce8404812c736af53ee6189efcf853f99ce84b'},
+  latest:{run:50241493494,artifact:17202560399,sha:'8eb9199b82e9b39d47b3dd69454bf6ffd10cfc43',branch:'codex/carvista-next-stage-20261218',path:stagePath,event:'push',name:'carvista-integrated-growth-full-evidence',digest:'sha256:6a286b2a8e822749103ea2f61ad9de68af42d8e8c902a20ac0a3c3ecdb1e438f'},
+  growth:{run:50209118113,artifact:17187882144,sha:'471dea8fed3efc6ccd9e34e84eeedc15898cc2a9',branch:'codex/carvista-next-stage-20261218',path:stagePath,event:'push',name:'carvista-gsc-priority-final-evidence',digest:'sha256:934a72a6885267dd1912ecd310ce8404812c736af53ee6189efcf853f99ce84b'},
   prior:{run:50197382811,artifact:17182513430,sha:'3aa3802c6fdfd45345c18cf99ec556618d1bbae9',branch:'codex/carvista-next-stage-20261218',path:stagePath,event:'push',name:'carvista-purchase-entry-final-delta-evidence',digest:'sha256:cf9a67b19c98d3b8466d9ede622b80d419ba4c271157e8df15bcbb74a4a1e549'},
   baseline:{run:50172006445,artifact:17171716968,sha:'cb7843e098b5b19b2c54cb9e7fc2077b644863cf',branch:'codex/carvista-60-value-stage-20261217',path:stagePath,event:'push',name:'carvista-1018-60-batched-value-kpi-seo-evidence',digest:'sha256:4b48dbfa9e97446e6873f07a9b28952daa54087ff1fdced02d926c2a1b5aea87'},
   previous:{run:50175048866,artifact:17178895542,sha:'65571a4d3654d4a77d30f8f900ff3e51c1f5b63e',branch:'main',path:'.github/workflows/affiliate-growth-1018-production.yml',event:'workflow_dispatch',name:'carvista-1018-affiliate-growth-production-evidence',digest:'sha256:253c1689a886d2790693757cec35163198771fba0ab84ea01f68223bef1856f6'}
@@ -27,7 +29,8 @@ const exact=(a,b)=>assert.deepEqual([...a].sort(),[...b].sort())
 const read=(dir,name)=>readFileSync(join(dir,name))
 const json=(dir,name)=>JSON.parse(read(dir,name))
 const flags=['liveUrlsPreserved','selfCanonical','noNoindex','localImagesPresent','runtimeDeferredLinksFiltered']
-export const GSC_PATHS=Object.freeze(['/cars/spacia.html','/rav4-50-vs-60.html','/serena-c28-2026-black-edition.html','/roomy-tank-thor-justy.html'])
+const PREVIOUS_GSC_PATHS=Object.freeze(['/cars/spacia.html','/rav4-50-vs-60.html','/serena-c28-2026-black-edition.html','/roomy-tank-thor-justy.html'])
+export const GSC_PATHS=Object.freeze([...PREVIOUS_GSC_PATHS,'/cars/n-box.html','/cars/vezel.html','/cars/sienta.html','/n-box-jf1-zenki-kouki.html','/used-car-estimate-repair-warranty-total.html'])
 export const ENTRY_PATHS=Object.freeze(['/noah-80-vs-90.html','/n-box-jf1-zenki-kouki.html','/cars/noah.html','/cars/voxy.html','/parking-clearance.html'])
 export function verifyDispatch({ref,sha,expectedSha,worker,run,attempt,now=Date.now()}){
   assert.equal(ref,'refs/heads/main')
@@ -107,28 +110,37 @@ export function verifyPreviousProduction(dir,held){
   const proof=json(dir,'preapproval-proof.json');assert.equal(proof.candidateSha,PIN.previousSource);assert.equal(proof.runId,String(EVIDENCE.previous.run));assert.equal(proof.workflowSha,EVIDENCE.previous.sha);assert.equal(proof.previousWorker,OLD.previousWorker)
   return {source:PIN.previousSource,worker:PIN.previousWorker,run:EVIDENCE.previous.run,pathsSha256:pathHash,published:PIN.published,held:PIN.held,adConditions:180}
 }
-export function verifyStageChain(latest,prior,baseline,previous){
+export function verifyStageChain(latest,growth,prior,baseline,previous){
   const baseProof=validateStagePurchaseEvidence(baseline)
   const paths=strictPaths(read(latest,'staged-sitemap.xml').toString())
+  exact(paths,strictPaths(read(growth,'staged-sitemap.xml').toString()))
   exact(paths,strictPaths(read(prior,'staged-sitemap.xml').toString()))
   exact(paths,strictPaths(read(baseline,'staged-sitemap.xml').toString()))
   const held=json(baseline,'phase-n-release-manifest.json').deferredWithoutRedirect
   const production=verifyPreviousProduction(previous,held)
+  verifyManifest(json(growth,'phase-n-release-manifest.json'),PIN.growthSource,paths,held)
   verifyManifest(json(prior,'phase-n-release-manifest.json'),PIN.priorSource,paths,held)
   verifyManifest(json(latest,'phase-n-release-manifest.json'),PIN.source,paths,held)
-  for(const dir of [latest,prior]){verifyHttp(json(dir,'staged-http.json'));verifyDiff(json(dir,'release-diff.json'));validateLegacyRedirectReport(json(dir,'staged-legacy-redirects.json'))}
+  for(const dir of [latest,growth,prior]){verifyHttp(json(dir,'staged-http.json'));verifyDiff(json(dir,'release-diff.json'));validateLegacyRedirectReport(json(dir,'staged-legacy-redirects.json'))}
   verifyPriority(json(latest,'staged-gsc-priority-pages.json'),GSC_PATHS)
+  verifyPriority(json(growth,'staged-gsc-priority-pages.json'),PREVIOUS_GSC_PATHS)
   verifyPriority(json(prior,'staged-purchase-entries.json'),ENTRY_PATHS)
-  const p=json(latest,'reused-source-proof.json')
+  const finalReuse=json(latest,'reused-source-proof.json')
+  assert.equal(finalReuse.previousSource,PIN.growthSource);assert.equal(finalReuse.runId,EVIDENCE.growth.run)
+  assert.equal(finalReuse.artifactId,EVIDENCE.growth.artifact);assert.equal(finalReuse.digest,EVIDENCE.growth.digest)
+  for(const name of ['reused-prior-reused-staged-managed-ads.json','reused-prior-reused-staged-legacy-ads.json','reused-prior-reused-ad-evidence.json','reused-prior-staged-purchase-entries.json','reused-prior-reused-evidence.json','staged-gsc-priority-pages.json','reused-source-proof.json']){
+    assert.deepEqual(read(latest,'reused-prior-'+name),read(growth,name),'Integrated copied evidence differs: '+name)
+  }
+  const p=json(growth,'reused-source-proof.json')
   assert.equal(p.previousSource,PIN.priorSource);assert.equal(p.runId,EVIDENCE.prior.run)
   assert.equal(p.artifactId,EVIDENCE.prior.artifact);assert.equal(p.digest,EVIDENCE.prior.digest)
   for(const name of ['reused-staged-managed-ads.json','reused-staged-legacy-ads.json','reused-ad-evidence.json','staged-purchase-entries.json','reused-evidence.json']){
-    assert.deepEqual(read(latest,'reused-prior-'+name),read(prior,name),'Copied prior evidence differs: '+name)
+    assert.deepEqual(read(growth,'reused-prior-'+name),read(prior,name),'Copied prior evidence differs: '+name)
   }
   // The previous 180-condition report is corroborating evidence only; the same
   // approval run must independently recheck all 60 placements before release.
   validateAdReport(json(prior,'reused-staged-managed-ads.json'),48,6)
-  return {source:PIN.source,priorSource:PIN.priorSource,baselineSource:baseProof.sourceSha,latest:EVIDENCE.latest,prior:EVIDENCE.prior,baseline:EVIDENCE.baseline,previous:EVIDENCE.previous,production,held:held.length,pathsSha256:pathHash,priorityConditions:12,purchaseEntryConditions:15}
+  return {source:PIN.source,priorSource:PIN.priorSource,baselineSource:baseProof.sourceSha,latest:EVIDENCE.latest,growth:EVIDENCE.growth,growthSource:PIN.growthSource,prior:EVIDENCE.prior,baseline:EVIDENCE.baseline,previous:EVIDENCE.previous,production,held:held.length,pathsSha256:pathHash,priorityConditions:27,purchaseEntryConditions:15}
 }
 export function verifyPackage(live,stage,manifest,selection,diff,reviewed,reviewedManifest){
   const paths=strictPaths(live)
@@ -167,9 +179,9 @@ export function makeProof({workflowSha,runId,attempt,packageHash,liveXml,baselin
   strictPaths(liveXml)
   assert.match(packageHash.digest??'',/^[0-9a-f]{64}$/);assert(packageHash.files>PIN.published)
   assert.equal(stageProof.source,PIN.source);assert.equal(stageProof.pathsSha256,pathHash)
-  assert.deepEqual(stageProof.latest,EVIDENCE.latest);assert.deepEqual(stageProof.prior,EVIDENCE.prior);assert.deepEqual(stageProof.baseline,EVIDENCE.baseline);assert.deepEqual(stageProof.previous,EVIDENCE.previous)
+  assert.deepEqual(stageProof.latest,EVIDENCE.latest);assert.deepEqual(stageProof.growth,EVIDENCE.growth);assert.equal(stageProof.growthSource,PIN.growthSource);assert.deepEqual(stageProof.prior,EVIDENCE.prior);assert.deepEqual(stageProof.baseline,EVIDENCE.baseline);assert.deepEqual(stageProof.previous,EVIDENCE.previous)
   assert.deepEqual(stageProof.production,{source:PIN.previousSource,worker:PIN.previousWorker,run:EVIDENCE.previous.run,pathsSha256:pathHash,published:PIN.published,held:PIN.held,adConditions:180})
-  assert.equal(stageProof.priorSource,PIN.priorSource);assert.equal(stageProof.baselineSource,PIN.previousSource);assert.equal(stageProof.held,PIN.held);assert.equal(stageProof.priorityConditions,12);assert.equal(stageProof.purchaseEntryConditions,15)
+  assert.equal(stageProof.priorSource,PIN.priorSource);assert.equal(stageProof.baselineSource,PIN.previousSource);assert.equal(stageProof.held,PIN.held);assert.equal(stageProof.priorityConditions,27);assert.equal(stageProof.purchaseEntryConditions,15)
   verifyAliases(baselineAliases,'https://carvista.jp')
   assert.equal(baselineProof.workflowSha,workflowSha);assert.equal(baselineProof.runId,runId)
   assert.equal(baselineProof.candidateSha,PIN.previousSource);assert.equal(baselineProof.previousWorker,PIN.previousWorker)
