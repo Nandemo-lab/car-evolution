@@ -30,6 +30,22 @@ function sourceStatus(source, start, end) {
   return 'ready'
 }
 
+// Preserve partial coverage instead of converting missing rows into zero.
+function coverage(values) {
+  const observed=values.filter(n=>n!==null)
+  const subtotal=observed.reduce((sum,n)=>sum+n,0)
+  if(!Number.isSafeInteger(subtotal)) throw Error('Aggregate count exceeds safe integer')
+  return {expected:values.length,observed:observed.length,observedSubtotal:observed.length?subtotal:null,
+    total:observed.length===values.length?subtotal:null}
+}
+function placementCoverage(rows) {
+  const unique=new Map()
+  for(const row of rows) unique.set(viewKey(row),row.pageViews)
+  return {uniquePageDeviceViews:coverage([...unique.values()]),
+    dwellEvents:coverage(rows.map(r=>r.dwellEvents)),clickEvents:coverage(rows.map(r=>r.clickEvents)),
+    reviewCounts:Object.fromEntries([...new Set(rows.map(r=>r.review))].sort().map(review=>[review,rows.filter(r=>r.review===review).length]))}
+}
+
 function classify(pv, dwell, clicks, minPV, minDwell) {
   if (pv === null) return 'page-traffic-unverified'
   if (dwell === null || clicks === null) return 'measurement-unverified'
@@ -46,8 +62,8 @@ function classify(pv, dwell, clicks, minPV, minDwell) {
 // confirmed release inventory is joined. Missing rows are unknown even in a
 // complete export; only explicitly verified zero rows count as zero.
 export function triageAffiliatePlacements(input) {
-  fields(input,['site','start','end','release','traffic','visibility','reviewThresholds'],'report')
-  const {start,end,release,traffic,visibility}=input
+  fields(input,['site','start','end','release','traffic','visibility','siteTraffic','reviewThresholds'],'report')
+  const {start,end,release,traffic,visibility,siteTraffic}=input
   if(input.site!=='carvista.jp' || !day(start) || !day(end) || start>end) throw Error('Invalid CarVista window')
   fields(release,['sourceSha','runId','liveDay','stableThrough','placements'],'release')
   if(typeof release.sourceSha!=='string'||!/^[a-f0-9]{40}$/.test(release.sourceSha)||
@@ -65,6 +81,13 @@ export function triageAffiliatePlacements(input) {
   fields(thresholds,['minPageViews','minDwellEvents'],'review thresholds')
   if(!nonzero(thresholds.minPageViews)||!nonzero(thresholds.minDwellEvents)) throw Error('Invalid review thresholds')
   const trafficStatus=sourceStatus(traffic,start,end), visibilityStatus=sourceStatus(visibility,start,end)
+  const siteTrafficStatus=sourceStatus(siteTraffic,start,end)
+  const siteViews=new Map()
+  for(const r of siteTraffic?.rows??[]) {
+    fields(r,['device','pageViews'],'site traffic row')
+    if(!devices.includes(r.device)||!count(r.pageViews)||siteViews.has(r.device)) throw Error('Invalid or duplicate site traffic row')
+    siteViews.set(r.device,r.pageViews)
+  }
   const views=new Map(), events=new Map()
   for(const r of traffic?.rows??[]) {
     fields(r,['pagePath','device','pageViews'],'traffic row')
@@ -87,8 +110,25 @@ export function triageAffiliatePlacements(input) {
       review:classify(pv,dwell,clicks,thresholds.minPageViews,thresholds.minDwellEvents)})
   }
   rows.sort((a,b)=>(b.pageViews??-1)-(a.pageViews??-1)||eventKey(a).localeCompare(eventKey(b),'en'))
+  const all=placementCoverage(rows)
+  const sitePageViews=coverage(devices.map(device=>siteTrafficStatus==='ready'?siteViews.get(device)??null:null))
+  const samePvDefinition=trafficStatus==='ready'&&siteTrafficStatus==='ready'&&traffic.definitionId===siteTraffic.definitionId
+  const byDevice=Object.fromEntries(devices.map(device=>{
+    const value=placementCoverage(rows.filter(r=>r.device===device))
+    const sitePV=siteTrafficStatus==='ready'?siteViews.get(device)??null:null
+    const placementPV=value.uniquePageDeviceViews.total
+    const scopeMismatch=samePvDefinition&&sitePV!==null&&placementPV!==null&&placementPV>sitePV
+    return [device,{...value,sitePageViews:sitePV,scopeMismatch,
+      placementPageViewShare:samePvDefinition&&!scopeMismatch&&sitePV>0&&placementPV!==null?placementPV/sitePV:null}]
+  }))
+  const mismatch=Object.values(byDevice).some(x=>x.scopeMismatch)
+  const byPartner=Object.fromEntries([...new Set(rows.map(r=>r.partner))].sort().map(key=>[key,placementCoverage(rows.filter(r=>r.partner===key))]))
+  const pagePV=all.uniquePageDeviceViews.total
+  const sitePV=sitePageViews.total
+  const placementPageViewShare=samePvDefinition&&!mismatch&&sitePV>0&&pagePV!==null&&pagePV<=sitePV?pagePV/sitePV:null
   return {site:input.site,start,end,sourceSha:release.sourceSha,runId:release.runId,
-    sourceStatus:{traffic:trafficStatus,visibility:visibilityStatus},placementCount:inventory.size,
+    sourceStatus:{traffic:trafficStatus,visibility:visibilityStatus,siteTraffic:siteTrafficStatus},placementCount:inventory.size,
+    coverage:{all,sitePageViews,samePvDefinition,scopeMismatch:mismatch,placementPageViewShare,byDevice,byPartner},
     reviewThresholds:{...thresholds},rows,
     caveat:'GA4の同一期間集計のみ。PVは同一ページの枠で重複するため枠別PVを合算しない。視認イベントはA8表示・ユニーク露出・CTRではない。クリックは視認判定前にも発生する。判定は調査順序の目安で、需要不足、計測故障、成約または原因を断定しない。',outboundRequests:0}
 }

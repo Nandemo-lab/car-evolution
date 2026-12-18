@@ -69,3 +69,33 @@ test('reject invalid release, non-CarVista scope, outsiders, duplicate rows, raw
     {...x,visibility:source([event(p,'mobile',1,1),event(p,'mobile',1,1)])},
   ]) assert.throws(()=>triageAffiliatePlacements(candidate))
 })
+
+test('coverage deduplicates page-device PV and keeps missing rows distinct from observed zero',()=>{
+  const result=triageAffiliatePlacements(report([views(p.pagePath,'mobile',100),views(r.pagePath,'mobile',50)],[
+    event(p,'mobile',60,3),event(q,'mobile',20,0),event(r,'mobile',0,0)],{
+    siteTraffic:source([{device:'mobile',pageViews:200}])
+  }))
+  const {coverage:c}=result
+  assert.deepEqual(c.all.uniquePageDeviceViews,{expected:8,observed:2,observedSubtotal:150,total:null})
+  assert.equal(c.all.clickEvents.total,null)
+  assert.equal(c.all.clickEvents.observedSubtotal,3)
+  assert.equal(c.byDevice.mobile.uniquePageDeviceViews.total,150)
+  assert.equal(c.byDevice.mobile.placementPageViewShare,.75)
+  assert.equal(c.byDevice.desktop.placementPageViewShare,null)
+  assert.equal(c.placementPageViewShare,null)
+  assert.equal(c.byPartner.a8_other.uniquePageDeviceViews.observedSubtotal,150)
+})
+test('complete device coverage permits site share, missing definitions and contradictory scopes do not',()=>{
+  const deviceSet=['mobile','desktop','tablet','unknown']
+  const pv=deviceSet.flatMap(device=>[views(p.pagePath,device,device==='mobile'?10:0),views(r.pagePath,device,device==='mobile'?20:0)])
+  const siteTraffic=source(deviceSet.map(device=>({device,pageViews:device==='mobile'?100:0})))
+  const data=report(pv,[],{siteTraffic})
+  assert.equal(triageAffiliatePlacements(data).coverage.placementPageViewShare,.3)
+  assert.equal(triageAffiliatePlacements({...data,siteTraffic:{...siteTraffic,definitionId:'different'}}).coverage.placementPageViewShare,null)
+  const invalid=source(deviceSet.map(device=>({device,pageViews:device==='mobile'?25:0})))
+  const result=triageAffiliatePlacements({...data,siteTraffic:invalid})
+  assert.equal(result.coverage.scopeMismatch,true)
+  assert.equal(result.coverage.placementPageViewShare,null)
+  assert.equal(result.coverage.byDevice.mobile.placementPageViewShare,null)
+  assert.throws(()=>triageAffiliatePlacements({...data,siteTraffic:source([{device:'mobile',pageViews:3},{device:'mobile',pageViews:4}])}))
+})
