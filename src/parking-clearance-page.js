@@ -2,12 +2,12 @@ import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './parking-clearance.css'
 import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from './parking-clearance.js'
-import { verifiedVehicleRows } from './verified-vehicle-filter.js'
+import { verifiedVehicleRows, filterVerifiedVehicles } from './verified-vehicle-filter.js'
 import { readPlanningState, updatePlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { bindResultFreshness } from './calculation-freshness.js'
-import { setSelectedVehicleDimensions } from './parking-vehicle-selection.js'
+import { setSelectedVehicleDimensions, parkingPickerChoices } from './parking-vehicle-selection.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -34,7 +34,21 @@ if (form && result) {
   const source = document.querySelector('#parking-spec-source')
   const rows = verifiedVehicleRows(cars)
   const verified = rows.filter(row => hasVerifiedFootprint(row.spec))
-  for (const row of verified) picker.add(new Option(`${row.car.vehicleName} ${row.spec.grade}`, row.key))
+  const query = document.querySelector('#parking-spec-query')
+  const count = document.querySelector('#parking-spec-count')
+  // Preserve the active selection and dimensions when merely narrowing choices.
+  // The query is outside the form so it cannot invalidate an existing calculation.
+  function renderPicker() {
+    const selected = picker.value
+    const matching = query?.value.trim() ? filterVerifiedVehicles(verified, { vehicleQuery: query.value }) : verified
+    const choices = parkingPickerChoices(verified, matching, selected)
+    picker.replaceChildren(new Option('自分で入力する', ''))
+    for (const row of choices.rows) picker.add(new Option(`${row.key === choices.retainedKey ? '選択中：' : ''}${row.car.vehicleName} ${row.spec.grade}`, row.key))
+    picker.value = choices.selectedKey
+    if (count) count.textContent = `一致する仕様 ${matching.length.toLocaleString('ja-JP')} 件／全 ${verified.length.toLocaleString('ja-JP')} 件${choices.retainedKey ? '（選択中の仕様を保持）' : ''}${matching.length === 0 ? '。車名や型式を短くして再検索してください。' : ''}`
+  }
+  renderPicker()
+  query?.addEventListener('input', renderPicker)
   let chosen = null
   let journeyChoice = null
   const next = document.createElement('p')
@@ -58,6 +72,7 @@ if (form && result) {
   picker.addEventListener('change', () => {
     invalidateResult()
     chosen = verified.find(row => row.key === picker.value) || null
+    renderPicker()
     journeyChoice = chosen
     setSelectedVehicleDimensions(form.elements, chosen?.spec)
     if (!chosen) { source.textContent = '数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。'; updateNext(); return }
@@ -75,6 +90,7 @@ if (form && result) {
     if (!chosen) return
     chosen = null
     picker.value = ''
+    renderPicker()
     source.textContent = '外寸を手入力で変更しました。以下のリンクは先ほど選んだ年式・グレードを引き継ぎます。入力値はメーカー諸元ではないため購入する個体と照合してください。'
     updateNext()
   })
