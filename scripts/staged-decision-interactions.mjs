@@ -20,7 +20,9 @@ try{
       assert.equal(await decisionLink.isVisible(),true)
       if(hub==='aqua') {
         assert.match(await page.title(),/歴代・型式と中古の選び方/)
-        assert.equal(await page.locator('a[data-quick-guide-link][href="/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html"]').count(),1)
+        const batteryGuide=page.locator('a[data-vehicle-guide][href="/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html"]')
+        assert.equal(await batteryGuide.count(),1)
+        assert(await batteryGuide.isVisible())
       }
       await decisionLink.click()
       await page.waitForURL(origin+path)
