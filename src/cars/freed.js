@@ -85,6 +85,7 @@ export default {
     { generations: '2代目', label: 'Honda 2016年FREED発売資料', url: 'https://global.honda/jp/news/2016/4160916-freed.html' },
     { generations: '2代目・2019年改良', label: 'Honda 2019年FREED改良資料', url: 'https://global.honda/jp/news/2019/4191018-freed.html' },
     { generations: '3代目', label: 'Honda 2024年FREED発売資料', url: 'https://global.honda/jp/news/2024/4240627-freed.html' },
+    { generations: '3代目・GT型式と駆動', label: 'Honda 現行FREED主要諸元（PDF）', url: 'https://www.honda.co.jp/FREED/common/pdf/freed_spec_list.pdf' },
     { generations: '3代目・2026年改良', label: 'Honda 2026年11月20日改良と価格', url: 'https://global.honda/jp/news/2026/4261119-freed.html' },
   ] },
   brand: 'ホンダ', // used only for JSON-LD ("ホンダ FREED GT5型" etc.)
@@ -140,8 +141,8 @@ export default {
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/freed/hero-gen3-3q.webp',
   generationGuide: {
-    title: 'GB3・GB5・GT系をシルエットと顔で判別',
-    intro: '標準FREEDの3世代を比較します。FREED+やCROSSTARの専用外装を世代差にせず、基本ボディと型式で見分けます。',
+    title: 'フリード歴代の顔と年式｜GB3・GB5・GT系を判別',
+    intro: 'GT系とは2024年6月発売の3代目（GT1〜GT8）です。初代は2008年発売のGB3・GB4・GP3、2代目は2016年発売のGB5〜GB8。2019年改良は2代目、2026年11月改良は3代目のままです。歴代の顔を見比べ、FREED+やCROSSTARの専用外装を世代差と混同しないようにしましょう。',
     items: [
       { title: '初代・GB3/GB4/GP3', description: '直立した箱型シルエットと太いクロームバーが特徴。ガソリンのGB3/GB4に加え、後からハイブリッドのGP3が加わりました。', meta: '2008年〜2016年 · GB3 / GB4 / GP3' },
       { title: '2代目・GB5〜GB8', description: '丸みのある顔と水平グリルへ進化。ガソリンとハイブリッド、FFと4WDで型式が分かれ、2019年改良後も同じ2代目です。', meta: '2016年〜2024年 · GB5 / GB6 / GB7 / GB8' },
@@ -150,15 +151,17 @@ export default {
   },
   quickGuide: {
     title: '中古フリードは型式・改良年・仕様を順に確認',
-    intro: '外観の印象だけでAIR／CROSSTARや前後期を判定せず、掲載画像の代表仕様と照合します。',
+    intro: '車検証でGB系かGT系かを判定し、次に動力・駆動方式、乗車定員と年次装備を絞ります。外観の印象だけでAIR／CROSSTARや前後期を判定しません。',
     items: [
+      { title: 'GT系とGB系の違い｜型式で中古車を絞る', text: 'GB5・GB6は2代目ガソリン（FF・4WD）、GB7・GB8は2代目ハイブリッド（FF・4WD）。3代目はGT1・GT3がガソリンAIR、GT2・GT4がガソリンCROSSTAR、GT5・GT7がe:HEV AIR、GT6・GT8がe:HEV CROSSTAR（各組の前者FF・後者4WD）。GT番号だけでは定員やスロープ仕様を確定できないので、車検証と年次装備表で確認します。' },
       { title: '2026年11月改良｜AIR EXの5人乗り', text: 'e:HEV AIR EX（FF）は5人・6人ともメーカー希望価格344万4,100円、BLACK STYLEは335万6,100円（2026年11月20日発売時、税込・諸費用別）。通常AIR EX／CROSSTARには9インチナビとETC2.0が標準、BLACK STYLEはその対象外。5人乗りの後席冷房や6・7人乗りの荷物固定ベルトを用途に合わせ、ナビ・ETC・定員を見積書で揃えます。' },
       { title: 'GB5〜GB8｜2019年改良', text: 'グリルの印象だけで判定せず、車検証の型式と初度登録、現車の外装を照合。2019年改良ではCROSSTARが追加され、Honda SENSINGは全タイプ標準となり後方誤発進抑制機能も加わりました。改良前の個体にも同じ装備があると決めつけないでください。' },
       { title: 'GT1〜GT8｜AIRとCROSSTAR', text: '2024年登場の3代目。CROSSTAR専用のフロントグリル・バンパーとホイールアーチプロテクターを、2代目からの世代差と混同しないでください。' },
       { title: '中古車で確認', text: '車検証の型式・グレードと、3列車か2列のFREED+かを照合。乗車定員、スライドドアの実動作、安全装備を現車と装備表で確認します。' },
     ],
     links: [
-      { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式と駆動方式' },
+      { href: '/freed-model-code-years.html', label: 'GB3〜GT8の型式・年式一覧と駆動方式' },
+      { href: '/freed-2024-seats-used-check.html', label: 'GT系の5・6・7人乗りと定員確認' },
       { href: '/freed-gb5-zenki-kouki.html', label: 'GB5前期・後期の画像比較' },
       { href: '/freed-gen2-vs-gen3.html', label: 'GB系とGT系の世代比較' },
     ],
@@ -185,8 +188,8 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   seo: {
-    title: 'フリード歴代の違い｜GB3・GB5・GT系の見分け方と2019年改良 | CarVista',
-    description: 'フリード初代・2代目・3代目を画像と型式で比較。GB5系の2019年改良、AIRとCROSSTARの外装差、中古車で確認する装備と乗車定員を整理。',
+    title: 'フリード歴代の顔・年式一覧｜GT系とは？GB3・GB5との違い | CarVista',
+    description: 'フリードGT系は2024年発売の3代目。初代GB3系、2代目GB5系との年式・歴代の顔を画像で比較。GT1〜GT8の動力・駆動方式、2019年・2026年改良と中古車の定員確認を整理。',
   },
   defaultIndex: 2,
   generations,

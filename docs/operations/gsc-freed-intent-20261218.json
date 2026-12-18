@@ -1,0 +1,44 @@
+{
+  "source": "Google Search Console URL-prefix https://carvista.jp/ (Web, exact page filter)",
+  "observedDateJst": "2026-12-18",
+  "from": "2026-11-19",
+  "through": "2026-12-16",
+  "path": "/cars/freed.html",
+  "clicks": 11,
+  "impressions": 424,
+  "ctrPercent": 2.6,
+  "averagePosition": 9.1,
+  "queryExamples": [
+    [
+      "フリード gt系とは",
+      0,
+      19
+    ],
+    [
+      "フリード 歴代 顔",
+      0,
+      16
+    ],
+    [
+      "フリード 年式 一覧",
+      0,
+      13
+    ],
+    [
+      "フリード gt gb 違い",
+      0,
+      10
+    ],
+    [
+      "ホンダフリードgt系とは",
+      0,
+      5
+    ],
+    [
+      "フリードgt系とは",
+      0,
+      4
+    ]
+  ],
+  "note": "Visible subset only; no uplift or non-observed query inference. Compare equal-length post-release windows."
+}
