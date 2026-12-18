@@ -203,7 +203,53 @@
       "TIREHOOD",
       "定額カルモくん",
       "楽天Car車検"
-    ]
+    ],
+    "sameCalendarDateComparison": {
+      "period": {
+        "start": "2026-12-01",
+        "end": "2026-12-17"
+      },
+      "a8PreviousDailyEvidenceFile": "affiliate-daily-exposure-evidence-20261219.json",
+      "a8CarnextImpressionsAsDisplayed": 14882,
+      "a8GulliverImpressionsAsDisplayed": 1,
+      "a8ClicksAsDisplayed": 2,
+      "a8SettledThrough": null,
+      "ga4OfficialDashboard": {
+        "reportedPagePaths": 202,
+        "pageViews": 1219,
+        "activeUsers": 820,
+        "eventCount": 6057,
+        "legacyCarnext6PageViews": 308,
+        "gulliverReportMatchedPages": 13,
+        "gulliver48PageReportedViews": 18,
+        "managedCarnextReportMatchedPaths": 0,
+        "inswebReportMatchedPaths": 0
+      },
+      "ratioNotCTR": {
+        "a8CarnextImpressionsPerAllReportedGa4PageView": 12.208367514356029,
+        "a8CarnextImpressionsPerCurrentLegacyPathReportedPV": 48.31818181818182
+      },
+      "historicalPeaks": {
+        "dec8": 3957,
+        "dec14": 5586,
+        "combined": 9543,
+        "shareOfCarnext": 0.6412444563902702
+      },
+      "source": "A8 historical saved date-filtered program daily rows vs current official GA4 page report all 202 rows summed to total. No live A8 reauth. Analytics and A8 may count different events/time zones/session coverage; no causal or fraud conclusion. Old placement dates within the window changed."
+    },
+    "staticMeasurement": {
+      "source": "production c6f42fe source inspection, no network advertisement requests",
+      "allThreeAuthenticMaterialIncludeOneClickLinkAndOne1x1ImpressionPixel": true,
+      "carnextLegacyAndManagedSameMaterial": true,
+      "legacyAndManagedPixelHostDiffer": true,
+      "managedHTMLInertBeforeClientHydration": true,
+      "managedCreativeValidatedBeforeInsertion": true,
+      "ga4QualifiedLinkViewMinimumVisibleRatio": 0.5,
+      "ga4QualifiedLinkViewDwellMs": 1000,
+      "ga4RequiresVisibleDocument": true,
+      "observedDefect": null,
+      "analysis": "No missing pixel/tag confirmed in source; actual advertiser-side reporting cannot be inferred from the presence of the creative. Equal calendar days show A8 impression volume exceeds entire measured GA4 site PV over 12x, so low traffic alone cannot explain absolute discrepancy. Material/day-level A8, actual qualified GA4 views, bot/consent/adblock/measurement definitions and historical deployment QA boundaries remain necessary. Don't modify official creative or generate measurement traffic."
+    }
   },
   "usage": {
     "cloudflareSharedRequestsLastSaved": 4978,
