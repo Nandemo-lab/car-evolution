@@ -92,11 +92,13 @@ export function checkPackage(baselineXml,stageXml,manifest,selection,diff,review
   assert.deepEqual(diff.removed,[])
   assert.deepEqual(diff.indexingQueue,[])
 }
-export function validateAdReport(report,stock,additional){
+export function validateAdReport(report,stock,additional,insurance=0){
+  assert(Number.isSafeInteger(insurance)&&insurance>=0,'Explicit reviewed insurance count')
+  assert.equal(report.authorizedInsurancePages??0,insurance)
   assert.equal(report.authorizedStockPages,stock)
   assert.equal(report.authorizedAdditionalValuationPages,additional)
   assert.equal(report.legacyValuationPages,6)
-  assert.equal(report.mobileConditions,(stock+additional+6)*3)
+  assert.equal(report.mobileConditions,(stock+additional+insurance+6)*3)
   assert.equal(report.realAdClicks,0)
   assert.equal(report.realImpressions,0)
 }
@@ -373,13 +375,14 @@ export async function openManagedPage({origin,path,width,page,context,retries}) 
     } catch(retryError) {await fresh.close();throw retryError}
   }
 }
-export function prepareManagedNavigation(candidate) {
+export function prepareManagedNavigation(candidate,expectedBlob='6bbe58cfcbd2d0938fb2243fa201c5f3194b1dc0') {
+  assert(['6bbe58cfcbd2d0938fb2243fa201c5f3194b1dc0','788dcadbb8acf6f67d59104e1e7aa27f194b5749'].includes(expectedBlob),'Unreviewed managed reviewer blob pin')
   const path=join(candidate,'scripts','managed-affiliate-authorized-gate.mjs')
   let source=readFileSync(path,'utf8')
   // Both reviewed old and candidate copies are the exact same blob. Refuse
   // any unreviewed script shape before modifying the temporary audit copy.
   const blobHash=createHash('sha1').update('blob '+Buffer.byteLength(source)+'\0').update(source).digest('hex')
-  assert.equal(blobHash,'6bbe58cfcbd2d0938fb2243fa201c5f3194b1dc0','Unexpected managed reviewer blob')
+  assert.equal(blobHash,expectedBlob,'Unexpected managed reviewer blob')
   source=replaceOnce(source,'let mobile=0,blocked=0','let mobile=0,blocked=0\nconst navigationRetries=[]\n'+openManagedPage.toString())
   source=replaceOnce(source,'    const page=await context.newPage()','    let page=await context.newPage()')
   source=replaceOnce(source,"      const response=await page.goto(origin+offer.pagePath,{waitUntil:'load',timeout:30000})", "      const opened=await openManagedPage({origin,path:offer.pagePath,width,page,context,retries:navigationRetries});page=opened.page;const response=opened.response")
@@ -553,7 +556,7 @@ async function main(){
   else if(command==='alias-http')console.log(JSON.stringify(await verifyLegacyAliases(args[0])))
   else if(command==='preapproval-write')writeFileSync(args[2],JSON.stringify(makeCompletePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),preflightExtra(args[3]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})))
   else if(command==='preapproval-verify')verifyCompletePreapprovalProof(readFileSync(args[0]),readFileSync(args[1],'utf8'),preflightExtra(args[3]),json(args[2]),{workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})
-  else if(command==='managed-navigation')prepareManagedNavigation(args[0])
+  else if(command==='managed-navigation')prepareManagedNavigation(args[0],args[1])
   else if(command==='visibility')validateVisibilityReport(json(args[0]))
   else if(command==='live-reviewers')prepareLiveReviewers(args[0])
   else if(command==='live-keep-replace')prepareLiveKeepReplace(args[0])
@@ -561,7 +564,7 @@ async function main(){
   else if(command==='handoff')validateHandoffReport(json(args[0]))
   else if(command==='seo-hubs')validateSeoHubReport(json(args[0]),args[1])
   else if(command==='stage-purchase')console.log(JSON.stringify(validateStagePurchaseEvidence(args[0])))
-  else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]))
+  else if(command==='ads')validateAdReport(json(args[0]),Number(args[1]),Number(args[2]),Number(args[3]??0))
   else throw new Error('Unknown protected affiliate release command')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{console.error(error.message);process.exitCode=1})

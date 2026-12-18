@@ -399,3 +399,14 @@ test('direct live interaction retry keeps hooks and never retries HTTP or semant
  await assert.rejects(navigateLiveInteraction({page,url:'https://example.com/cars/prius.html',retries}))
  assert.equal(retries.length,1)
 })
+
+
+test('63-slot explicit insurance proof does not loosen old 60-slot proof',()=>{
+  const old={authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,mobileConditions:180,realAdClicks:0,realImpressions:0}
+  const expanded={...old,authorizedInsurancePages:3,mobileConditions:189}
+  validateAdReport(old,48,6)
+  validateAdReport(expanded,48,6,3)
+  assert.throws(()=>validateAdReport(expanded,48,6))
+  assert.throws(()=>validateAdReport(old,48,6,3))
+  for(const bad of [{authorizedInsurancePages:2},{mobileConditions:186},{realAdClicks:1},{realImpressions:1},{authorizedStockPages:47},{legacyValuationPages:5}])assert.throws(()=>validateAdReport({...expanded,...bad},48,6,3))
+})
