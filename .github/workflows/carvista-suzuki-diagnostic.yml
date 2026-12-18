@@ -1,4 +1,4 @@
-name: CarVista Suzuki public listing diagnostic (read only)
+name: CarVista Suzuki official XML schema check (read only)
 on:
   push:
     branches: ['codex/carvista-suzuki-readonly-diagnostic-20261218']
@@ -8,7 +8,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,8 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/carvista-probe" --no-save --package-lock=false playwright@1.64.1
-          "$RUNNER_TEMP/carvista-probe/node_modules/.bin/playwright" install chromium
-          ln -s "$RUNNER_TEMP/carvista-probe/node_modules" node_modules
-          node scripts/suzuki-public-listing-diagnostic.mjs
+      - run: node scripts/suzuki-public-listing-diagnostic.mjs
