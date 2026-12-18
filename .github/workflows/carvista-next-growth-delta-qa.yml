@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c
+          ref: 99c3603356ae25b36dc97d6963722393325de267
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c'
+          test "$(git rev-parse HEAD)" = '99c3603356ae25b36dc97d6963722393325de267'
           npm ci --no-audit --no-fund
           node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js tests/affiliate-daily-reconciliation.test.js tests/gsc-priority-17-visible-intent.test.js tests/gsc-delica-d5-measured-intent.test.js tests/gsc-voxy-fuel-choice-direct-access.test.js tests/gsc-cr-v-rs5-rs6-visible-intent.test.js tests/gsc-jimny-door-count-visible-intent.test.js tests/gsc-prius-30-50-identification-intent.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A20 '^not ok' /tmp/carvista-build.log | cut -c1-320 | head -90 || true; tail -15 /tmp/carvista-build.log; exit 1; }
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 99c3603356ae25b36dc97d6963722393325de267 candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,7 +49,7 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'99c3603356ae25b36dc97d6963722393325de267')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
@@ -99,7 +99,7 @@ jobs:
           import {chromium} from 'playwright'
           const origin='http://127.0.0.1:4182'
           const browser=await chromium.launch({headless:true})
-          const report={source:'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c',carHubs:0,additionalHubWidths:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+          const report={source:'99c3603356ae25b36dc97d6963722393325de267',carHubs:0,additionalHubWidths:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
           try {
             for(const width of [375,390,430]){
               const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true})
@@ -210,7 +210,7 @@ jobs:
           assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,4,6,192,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
           assert.deepEqual([newGrowth.carHubs,newGrowth.additionalHubWidths,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,39,6,3,3,3,0,0,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c',published:1018,held:25,slots:64,mobileConditions:192,additionalHubConditions:39,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'99c3603356ae25b36dc97d6963722393325de267',published:1018,held:25,slots:64,mobileConditions:192,additionalHubConditions:39,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
