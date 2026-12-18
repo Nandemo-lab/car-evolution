@@ -137,3 +137,38 @@ test('two-car calculator markup keeps optional fields honest and rendering synch
    assert.doesNotMatch(tag,/required|value=/)
  }
 })
+
+
+test('cash calendar has month zero and twelve monthly rows; catches temporary pre-sale outflow even when year-end net is smaller',()=>{
+ const base={oldLoanMonthlyYen:'20000',oldLoanMonths:'6',newLoanMonthlyYen:'30000',oldRunningMonthlyYen:'10000',parkingMonthlyYen:'12000',saleAfterMonths:'4',payoffYen:'40000',saleProceedsYen:'550000',newRunningMonthlyYen:'8000',newInitialCashYen:'120000'}
+ const cash=secondCarCashPaths(base),{keep,sell}=cash.cashCalendar
+ assert.equal(keep.rows.length,13)
+ assert.equal(sell.rows.length,13)
+ assert.equal(sell.rows[0].newCashYen,120000)
+ assert.equal(sell.rows[1].oldCashYen,42000)
+ assert.equal(sell.rows[4].salePayoffYen,40000)
+ assert.equal(sell.rows[4].saleReceiptYen,550000)
+ assert.equal(sell.rows[5].oldCashYen,0)
+ assert.equal(keep.rows[6].oldCashYen,42000)
+ assert.equal(keep.rows[7].oldCashYen,22000)
+ assert.equal(keep.rows[12].cumulativeNetOutflowYen,cash.keepOutflowYen)
+ assert.equal(sell.rows[12].cumulativeNetOutflowYen,cash.sellNetCashYen)
+ assert.equal(sell.highestMonth,3)
+ assert.equal(sell.highestCumulativeNetOutflowYen,360000)
+ assert.equal(keep.highestMonth,12)
+ assert.equal(sell.rows.reduce((x,r)=>x+r.saleReceiptYen,0),550000)
+})
+test('immediate and year-end sale, unknown optional inputs and net cash inflow remain honest',()=>{
+ const base={oldLoanMonthlyYen:'20000',oldLoanMonths:'0',newLoanMonthlyYen:'0',oldRunningMonthlyYen:'0',parkingMonthlyYen:'0',saleAfterMonths:'0',payoffYen:'0',saleProceedsYen:'500000'}
+ const early=secondCarCashPaths(base)
+ assert.equal(early.commonCostsComplete,false)
+ assert.equal(early.cashCalendar.sell.rows[0].saleReceiptYen,500000)
+ assert.equal(early.cashCalendar.sell.highestCumulativeNetOutflowYen,0)
+ assert.equal(early.cashCalendar.sell.rows[12].cumulativeNetOutflowYen,-500000)
+ const end=secondCarCashPaths({...base,saleAfterMonths:'12',oldRunningMonthlyYen:'1000',newRunningMonthlyYen:'0',newInitialCashYen:'0'})
+ assert.equal(end.commonCostsComplete,true)
+ assert.equal(end.cashCalendar.sell.rows[12].oldCashYen,1000)
+ assert.equal(end.cashCalendar.sell.rows[12].saleReceiptYen,500000)
+ assert.equal(end.cashCalendar.sell.highestMonth,11)
+ assert.equal(end.cashCalendar.sell.highestCumulativeNetOutflowYen,11000)
+})

@@ -13,7 +13,13 @@ const result = {
     const missing = [cash.newRunningMonthlyYen === null ? '追加車の月額維持費' : null, cash.newInitialCashYen === null ? '追加車の初回現金支払' : null].filter(Boolean)
     const coverage = missing.length ? `未入力の${missing.join('・')}は未計上。総支払額ではありません。` : '追加車の月額維持費と初回現金支払を入力どおり含めています。'
     const saleOverlap = cash.saleOverlapMonths ? `売る案で重なる${cash.saleOverlapMonths}か月の月額予算は最大 ${format(cash.overlapMonthlyYen)}。` : 'すぐ売る案では2台保有期間は0か月です。'
-    return `初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、売却金と残債清算の差 ${signed(-cash.settlementCashYen)}、差引の現金支払 ${signed(-cash.sellNetCashYen)}。旧車を残す案の月額予算は最大 ${format(cash.overlapMonthlyYen)}。${saleOverlap}${cash.postSaleMonthlyYen !== null ? `売却後は月額 ${format(cash.postSaleMonthlyYen)}。` : ''}${coverage} 実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
+    const peak = cash.cashCalendar.sell
+    const peakLabel = peak.highestCumulativeNetOutflowYen === 0 ? 'この入力で月末時点の累積差引支払はプラスになりません' : `売る案の月末時点の累積差引支払は${peak.highestMonth === 0 ? '購入時' : peak.highestMonth+'か月目'}に最大 ${format(peak.highestCumulativeNetOutflowYen)}`
+    const sale = peak.rows[cash.saleOverlapMonths]
+    // Show payoff and incoming proceeds separately; same-month offsets are
+    // not a claim that the money is available before settlement.
+    const saleTiming = `売却月は残債清算 ${format(sale.salePayoffYen)}、売却入金 ${format(sale.saleReceiptYen)}。支払日が入金日より先なら別の資金が必要です。`
+    return `初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、売却金と残債清算の差 ${signed(-cash.settlementCashYen)}、差引の現金支払 ${signed(-cash.sellNetCashYen)}。旧車を残す案の月額予算は最大 ${format(cash.overlapMonthlyYen)}。${saleOverlap}${cash.postSaleMonthlyYen !== null ? `売却後は月額 ${format(cash.postSaleMonthlyYen)}。` : ''}${coverage} ${peakLabel}。${saleTiming} 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
   },
   'inspection-before-replacement-repair-or-sell': values => {
     const cash = inspectionSaleCashPaths(values)
@@ -44,4 +50,5 @@ for (const root of document.querySelectorAll('[data-existing-cash-decision]')) {
     catch (error) { output.textContent = error instanceof RangeError ? error.message : '計算できません。入力を確認してください。' }
   })
 }
+
 

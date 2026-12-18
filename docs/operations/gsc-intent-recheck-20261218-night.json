@@ -1,0 +1,40 @@
+{
+  "site":"https://carvista.jp/",
+  "observedDateJst":"2026-12-18",
+  "source":"Google Search Console URL-prefix property, web search, displayed page and query reports; direct read",
+  "window28":{"start":"2026-11-19","end":"2026-12-16","clicks":553,"impressionsDisplayed":19700,"impressionsApproximate":true,"ctrPercent":2.8,"averagePosition":8.7},
+  "window90":{"start":"2026-09-17","end":"2026-12-16","clicks":729,"impressionsDisplayed":25300,"impressionsApproximate":true,"ctrPercent":2.9,"averagePosition":8.8},
+  "selectedPageRows28":[
+    {"path":"/cars/spacia.html","impressions":921,"clicks":8,"ctrPercent":0.9,"averagePosition":8.0},
+    {"path":"/cars/voxy.html","impressions":897,"clicks":72,"ctrPercent":8.0,"averagePosition":6.2},
+    {"path":"/cars/noah.html","impressions":891,"clicks":83,"ctrPercent":9.3,"averagePosition":6.4},
+    {"path":"/rav4-50-vs-60.html","impressions":827,"clicks":5,"ctrPercent":0.6,"averagePosition":7.4},
+    {"path":"/n-box-jf1-zenki-kouki.html","impressions":561,"clicks":19,"ctrPercent":3.4,"averagePosition":7.4},
+    {"path":"/cars/vezel.html","impressions":545,"clicks":10,"ctrPercent":1.8,"averagePosition":8.2},
+    {"path":"/cars/n-box.html","impressions":541,"clicks":5,"ctrPercent":0.9,"averagePosition":7.5},
+    {"path":"/noah-80-vs-90.html","impressions":464,"clicks":13,"ctrPercent":2.8,"averagePosition":6.2},
+    {"path":"/cars/sienta.html","impressions":455,"clicks":8,"ctrPercent":1.8,"averagePosition":9.2},
+    {"path":"/cars/corolla-cross.html","impressions":443,"clicks":14,"ctrPercent":3.2,"averagePosition":6.5},
+    {"path":"/tanto-la600s-zenki-kouki.html","impressions":438,"clicks":16,"ctrPercent":3.7,"averagePosition":7.8},
+    {"path":"/cars/kicks.html","impressions":394,"clicks":12,"ctrPercent":3.0,"averagePosition":6.8},
+    {"path":"/delica-mini-b3-vs-ba.html","impressions":389,"clicks":14,"ctrPercent":3.6,"averagePosition":6.1},
+    {"path":"/vezel-ru-vs-rv.html","impressions":365,"clicks":12,"ctrPercent":3.3,"averagePosition":6.5},
+    {"path":"/cx-5-kf-vs-km.html","impressions":240,"clicks":21,"ctrPercent":8.8,"averagePosition":4.9}
+  ],
+  "exactNboxPage":{"path":"/cars/n-box.html","visibleQueries":[
+    {"query":"jf1 jf3 違い","impressions":14,"clicks":0,"averagePosition":7.0},
+    {"query":"jf1 jf2 違い","impressions":6,"clicks":0,"averagePosition":9.7},
+    {"query":"n-box 2代目","impressions":5,"clicks":0,"averagePosition":7.4},
+    {"query":"n-box jf1 jf3 違い","impressions":5,"clicks":0,"averagePosition":7.6},
+    {"query":"nbox 歴代 顔","impressions":5,"clicks":0,"averagePosition":12.8},
+    {"query":"6ba jf5 ターボ見分け方","impressions":3,"clicks":0,"averagePosition":9.7},
+    {"query":"nbox 後部座席 スライド する 年 式 は","impressions":2,"clicks":0,"averagePosition":4.5}
+  ],"decision":"現候補の型式・駆動方式・世代境界・装備差・後席スライド・中古購入導線に既に対応。単一期間の平均順位・低CTRだけで再変更しない。公開日と再観測した等長窓で確認し、追加の公式資料や意図が必要な場合のみ差分編集。"},
+  "queryFilter":{"regex":"保険|維持費|所有費|車検|乗り換え","clicks":0,"impressions":3,"averagePosition":71.7,"visibleQuery":"車検 前倒し","caveat":"CarVistaの検索表示実績であり市場検索需要ではない。匿名化された語句・表非表示行もある。"},
+  "nextPriorities":[
+    "スペーシア・RAV4・N-BOX・ヴェゼル・シエンタは既存の直近改善と重複しない差分を選ぶ。等長の確定期間で順位とCTRを再確認する。",
+    "ノア・ヴォクシーの歴代顔検索は流入が多いが、車種アーカイブ自体に新たな広告を機械的に増やさない。既存関連ガイドの自然な購入判断導線を評価する。",
+    "保険・維持費の直接検索表示が少ないため、現行の購入・売却意図ページと既存シミュレーターの導線・PV・視認を計測する。新規提携や掲載は別途承認。"
+  ],
+  "note":"ページ行は選定行のみで、サイト総数への合算不可。検索CTR、A8表示・クリック、GA4 PVは異なる計測元。比較窓の差を因果効果とみなさない。"
+}

@@ -45,12 +45,37 @@ export function secondCarCashPaths(input) {
   const sellBeforeSettlementYen = commonInitialYen + 12 * commonMonthlyYen +
     saleAfterMonths * (oldRunningMonthlyYen + parkingMonthlyYen) +
     Math.min(saleAfterMonths, oldLoanMonths) * oldLoanMonthlyYen
+  // End-of-month cash calendar. The shared initial payment is month 0,
+  // the older car costs and installments stop after its sale month, and
+  // written sale proceeds/settlement are recorded once, independently.
+  // Monthly estimates are NOT actual payment dates or a cash-buffer quote.
+  const settlementCashYen = payoffYen - saleProceedsYen
+  const timeline = keep => {
+    let cumulativeNetOutflowYen = 0, highestCumulativeNetOutflowYen = 0, highestMonth = 0
+    const rows = Array.from({length:13}, (_,month) => {
+      const newCashYen = month === 0 ? commonInitialYen : commonMonthlyYen
+      const oldCashYen = month > 0 && (keep || month <= saleAfterMonths)
+        ? oldRunningMonthlyYen + parkingMonthlyYen + (month <= oldLoanMonths ? oldLoanMonthlyYen : 0)
+        : 0
+      const salePayoffYen = !keep && month === saleAfterMonths ? payoffYen : 0
+      const saleReceiptYen = !keep && month === saleAfterMonths ? saleProceedsYen : 0
+      const netOutflowYen = newCashYen + oldCashYen + salePayoffYen - saleReceiptYen
+      cumulativeNetOutflowYen += netOutflowYen
+      if (cumulativeNetOutflowYen > highestCumulativeNetOutflowYen) {
+        highestCumulativeNetOutflowYen = cumulativeNetOutflowYen
+        highestMonth = month
+      }
+      return { month, newCashYen, oldCashYen, salePayoffYen, saleReceiptYen, netOutflowYen, cumulativeNetOutflowYen }
+    })
+    return { rows, highestCumulativeNetOutflowYen, highestMonth }
+  }
+  const cashCalendar = { keep:timeline(true), sell:timeline(false) }
   return { keepOutflowYen, sellBeforeSettlementYen,
-    settlementCashYen: payoffYen - saleProceedsYen,
+    settlementCashYen,
     sellNetCashYen: sellBeforeSettlementYen + payoffYen - saleProceedsYen,
     overlapMonthlyYen: commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen + (oldLoanMonths ? oldLoanMonthlyYen : 0),
     saleOverlapMonths: saleAfterMonths, postSaleMonthlyYen: saleAfterMonths < 12 ? commonMonthlyYen : null,
-    newRunningMonthlyYen, newInitialCashYen, commonCostsComplete: newRunningMonthlyYen !== null && newInitialCashYen !== null }
+    cashCalendar, newRunningMonthlyYen, newInitialCashYen, commonCostsComplete: newRunningMonthlyYen !== null && newInitialCashYen !== null }
 }
 
 // An earlier sale and later sale are dated alternatives; return their own
@@ -97,4 +122,5 @@ export function compareKeepOrReplace(input) {
   return { years, keep, replace, differenceYen: replace.totalYen - keep.totalYen,
     keepOneOffBreakEvenYen: replace.totalYen - (keep.totalYen - keep.oneOffYen) }
 }
+
 
