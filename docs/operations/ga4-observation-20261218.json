@@ -1,0 +1,48 @@
+{
+  "source": "Google Analytics 4, CarVista property, Pages and screens report",
+  "observedDateJst": "2026-12-18",
+  "period": {
+    "from": "2026-11-20",
+    "through": "2026-12-17",
+    "days": 28
+  },
+  "site": {
+    "pageViews": 1715,
+    "activeUsers": 1093,
+    "viewsPerActiveUser": 1.57,
+    "averageEngagementSecondsPerActiveUser": 62,
+    "allEvents": 8304,
+    "keyEvents": 0,
+    "ga4ReportedRevenueJpy": 0
+  },
+  "eventReport": {
+    "eventName": "click_vehicle_valuation",
+    "events": 1,
+    "pageTitle": "ヴォクシー歴代の顔を比較｜60系・70系・80系・90系の見分け方 — CarVista",
+    "thatPageViews": 172,
+    "comparisonPageTitle": "ノア歴代の顔を比較｜60系・70系・80系・90系の見分け方 — CarVista",
+    "comparisonPageViews": 173,
+    "comparisonPageEvents": 0
+  },
+  "visibility": {
+    "view_legacy_affiliateListedAmongRecentEvents": false,
+    "view_managed_affiliateListedAmongRecentEvents": false,
+    "interpretation": "The processed period ends before the 2026-12-18 production release of the visibility instrumentation. Absence from the recent event list is not proof of a tracking failure or zero real visibility."
+  },
+  "affiliateAccounting": {
+    "a8LatestReport": null,
+    "a8LatestOccurredCommissionJpy": null,
+    "a8LatestConfirmedCommissionJpy": null,
+    "wholeSiteNetProfitJpy": null,
+    "priorCarnextMaterialImpressions": 14080,
+    "priorCarnextA8Clicks": 2,
+    "priorCarnextA8CommissionJpy": 0,
+    "priorCarnextPeriodComparableWithGa4": false
+  },
+  "notes": [
+    "GA4 client-side click_vehicle_valuation is a site event, not proof of an A8 click, affiliate approval, commission or a conversion.",
+    "GA4 reported revenue is not the site's net profit. No new A8 report was available because of the authentication wall.",
+    "Do not divide this event count by A8 material-display counts, nor call GA4 page views impressions. No effect claim from one event.",
+    "The 2026-12-18 publication and the later fixed candidate are outside the processed GA4 period. Use the stored baseline for a period-matched future comparison."
+  ]
+}
