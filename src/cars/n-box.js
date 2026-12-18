@@ -152,9 +152,9 @@ export default {
     ],
     links: [
       { href: '/n-box-jf1-vs-jf3.html', label: 'JF1とJF3の違い｜初代・2代目を比較' },
-      { href: '/used-car-estimate-repair-warranty-total.html', label: '候補が決まったら整備・保証込みの支払額を比較' },
-      { href: '/n-box-model-code-years.html', label: 'JF1〜JF6の型式と年式を一覧で確認' },
       { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2の前期・後期｜標準車の2015年改良' },
+      { href: '/n-box-model-code-years.html', label: 'JF1〜JF6の型式と年式を一覧で確認' },
+      { href: '/used-car-estimate-repair-warranty-total.html', label: '候補が決まったら整備・保証込みの支払額を比較' },
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアを比較' },
     ],
   },
@@ -177,7 +177,7 @@ export default {
   homeCardImage: '/images/cars/n-box/home-card.webp',
   seo: {
     title: 'N-BOX歴代比較｜JF1とJF3の違い・JF5、前期後期と中古車選び | CarVista',
-    description: 'N-BOXの初代JF1/JF2、2代目JF3/JF4、3代目JF5/JF6を画像・年式・FF/4WDで比較。前期後期と2026年改良の見分け方、後席や安全装備の現車確認、整備・保証を含めた中古候補の支払額比較へ案内します。',
+    description: 'JF1は2011年発売の初代、JF3は2017年発売の2代目。JF1/JF2の2015年改良、JF3/JF4の2020年改良、JF5/JF6の2026年改良を画像と型式で比較。FF/4WD・装備確認から整備と保証込みの中古車支払額へ。',
   },
   defaultIndex: 2,
   generations,
