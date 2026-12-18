@@ -13,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0a4a72320eb6a7f77517c22667658f0a50e3e79e
+          ref: 72120d6a9229c26ed8d08f4c94a722bb3211efaf
           path: candidate
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,16 +27,43 @@ jobs:
             const r=await github.rest.actions.getWorkflowRun({...context.repo,run_id:50192294574});
             const {data:a}=await github.rest.actions.getArtifact({...context.repo,artifact_id:17180815503});
             if(r.data.conclusion!=='success'||r.data.head_sha!=='dda7cdd0070fc728fa58914b04aabc017fcca9b4'||a.expired||a.digest!=='sha256:6185e00b5d966db03108d1275763da89725e90d37905215e73bc5dcd84858c60'||a.workflow_run?.id!==50192294574||a.name!=='carvista-next-1018-60-delta-evidence')throw Error('Previous evidence identity mismatch');
-      - name: Exact previous source and five changed files
+      - name: Exact previous sources and five accumulated changed files
         run: |
-          test "$(git -C candidate rev-parse HEAD^)" = '9453002737d48233238574ec2c3b161cfe4b08aa'
-          test "$(git -C candidate diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'src/affiliate.js' 'src/data/comparisons/n-box-jf1-zenki-kouki.js' 'src/data/comparisons/noah-80-vs-90.js' 'tests/purchase-entry-context.test.js' 'vite.config.js')"
+          test "$(git -C candidate rev-parse HEAD^)" = '0a4a72320eb6a7f77517c22667658f0a50e3e79e'
+          test "$(git -C candidate rev-parse HEAD^^)" = '9453002737d48233238574ec2c3b161cfe4b08aa'
+          test "$(git -C candidate diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'src/data/comparisons/n-box-jf1-zenki-kouki.js' 'tests/purchase-entry-context.test.js')"
+          test "$(git -C candidate diff --name-only HEAD^^ HEAD | sort)" = "$(printf '%s\n' 'src/affiliate.js' 'src/data/comparisons/n-box-jf1-zenki-kouki.js' 'src/data/comparisons/noah-80-vs-90.js' 'tests/purchase-entry-context.test.js' 'vite.config.js')"
           mkdir -p release-evidence
-          printf '%s\n' '{"previousSource":"9453002737d48233238574ec2c3b161cfe4b08aa","previousRun":50192294574,"previousArtifact":17180815503,"priorFullBrowserRun":50190357004,"priorFullBrowserArtifact":17179808404,"reusedScope":"unchanged browser, interactions, and held calculator evidence; affected pages and all 180 ad conditions rechecked"}' > release-evidence/reused-evidence.json
+          printf '%s\n' '{"previousSource":"9453002737d48233238574ec2c3b161cfe4b08aa","previousRun":50192294574,"previousArtifact":17180815503,"priorFullBrowserRun":50190357004,"priorFullBrowserArtifact":17179808404,"reusedScope":"unchanged browser, interactions, and held calculator evidence; affected pages rechecked and exact successful 180 ad-condition evidence reused"}' > release-evidence/reused-evidence.json
+      - name: Authenticate partial successful ad-gate evidence (the later entry test failed)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {data:a}=await github.rest.actions.getArtifact({...context.repo,artifact_id:17181872757});
+            const {data:r}=await github.rest.actions.getWorkflowRun({...context.repo,run_id:50196688098});
+            if(a.expired||a.digest!=='sha256:a7f21492e3769e36a8e5b0d9b541aa3010b4549cf1573dc68027ac7b378ee79e'||a.workflow_run?.id!==50196688098||r.head_sha!=='3a411b9dad9e843fd0bdad4c38531eaf0ffa4a56'||r.conclusion!=='failure')throw Error('Partial evidence identity mismatch');
+      - uses: actions/download-artifact@v4
+        with:
+          name: carvista-purchase-entry-delta-evidence
+          run-id: 50196688098
+          github-token: ${{ github.token }}
+          path: prior-ads
+      - name: Verify unchanged ad-source evidence before reuse
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const m=JSON.parse(fs.readFileSync('prior-ads/phase-n-release-manifest.json','utf8'));
+          const a=JSON.parse(fs.readFileSync('prior-ads/staged-managed-ads.json','utf8'));
+          assert.equal(m.candidateSha,'0a4a72320eb6a7f77517c22667658f0a50e3e79e');
+          for(const [k,v] of Object.entries({mobileConditions:180,authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,realAdClicks:0,realImpressions:0}))assert.equal(a[k],v,k);
+          fs.copyFileSync('prior-ads/staged-managed-ads.json','release-evidence/reused-staged-managed-ads.json');
+          fs.copyFileSync('prior-ads/staged-legacy-ads.json','release-evidence/reused-staged-legacy-ads.json');
+          fs.writeFileSync('release-evidence/reused-ad-evidence.json',JSON.stringify({source:m.candidateSha,runId:50196688098,artifactId:17181872757,artifactDigest:'sha256:a7f21492e3769e36a8e5b0d9b541aa3010b4549cf1573dc68027ac7b378ee79e',scope:'180 conditions passed before later entry-page assertion; source, ad placement, CSS and tracking unchanged in final two-file delta'}));
+          NODE
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '0a4a72320eb6a7f77517c22667658f0a50e3e79e'
+          test "$(git rev-parse HEAD)" = '72120d6a9229c26ed8d08f4c94a722bb3211efaf'
           npm ci
           node --test tests/purchase-entry-context.test.js
           npm_config_ignore_scripts=true npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
@@ -47,7 +74,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 0a4a72320eb6a7f77517c22667658f0a50e3e79e candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 72120d6a9229c26ed8d08f4c94a722bb3211efaf candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -57,7 +84,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='0a4a72320eb6a7f77517c22667658f0a50e3e79e'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='72120d6a9229c26ed8d08f4c94a722bb3211efaf'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -74,7 +101,7 @@ jobs:
           assert.deepEqual(rows.filter(r=>sources.includes(r[0])).sort(),sources.map(p=>[p,target,'308']).sort())
           writeFileSync('release-evidence/staged-legacy-redirects.json',JSON.stringify({sources,target,status:308,configOnly:true,canonicalInSitemap:true,aliasesOutsideSitemap:true}))
           NODE
-      - name: Local safe HTTP, 60 placement mobile and changed entry pages
+      - name: Local safe HTTP and changed entry pages (180 mobile proof reused)
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
@@ -94,9 +121,6 @@ jobs:
           cd candidate
           mv dist dist-source
           ln -s release-staged dist
-          timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
-          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 | tee ../release-evidence/staged-managed-ads.json
-          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==180||r.authorizedStockPages!==48||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
           node --input-type=module <<'NODE' | tee ../release-evidence/staged-purchase-entries.json
           import assert from 'node:assert/strict'
           import {chromium} from 'playwright'
@@ -114,7 +138,7 @@ jobs:
               assert(state.width<=state.viewport+2,path+' overflow')
               assert(state.title&&state.description&&state.canonical?.endsWith(path),path+' metadata')
               if(path==='/noah-80-vs-90.html'){assert(await page.locator('a[href="/parking-clearance.html"]').first().isVisible());assert.match(state.description,/駐車枠の余裕を計算/)}
-              if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/中古車の選び方/);assert.match(state.text,/55万円.*12万円＝67万円.*68万円.*3万円＝71万円/);assert.match(state.text,/二重加算せず/)}
+              if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/中古車の選び方/);assert.match(state.text,/仮例：前期67万円・後期71万円/);const summary=page.locator('summary').filter({hasText:'装備差・公式根拠・注意事項'}).first();assert(await summary.isVisible());await summary.click();const detail=await page.locator('body').innerText();assert.match(detail,/55万円.*12万円＝67万円.*68万円.*3万円＝71万円/);assert.match(detail,/二重加算せず/)}
               if(['/cars/noah.html','/cars/voxy.html','/noah-80-vs-90.html'].includes(path)){
                 const val=page.locator('details[data-vehicle-intent="valuation"]')
                 assert(await val.isVisible());assert.match(await val.innerText(),/手放す/);assert(await val.locator('a[data-commerce-step="valuation-precheck"]').isVisible())
@@ -129,7 +153,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-purchase-entry-delta-evidence
+          name: carvista-purchase-entry-final-delta-evidence
           path: release-evidence/
           retention-days: 7
           if-no-files-found: error
