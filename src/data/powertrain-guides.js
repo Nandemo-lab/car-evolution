@@ -3,6 +3,7 @@
 export const powertrainGuides = [
   {
     slug: 'voxy-90-gas-vs-hybrid-choice',
+    answerCalculatorLink: { anchor: 'voxy-fuel-title', label: '自分の見積額・保有年数で購入・維持・売却費を比較する' },
     title: 'ヴォクシー90系 ガソリンとハイブリッド比較｜S-Z・7人の燃料費・保有費',
     description: '2022年ヴォクシー90系のS-Z・2WD・7人乗りの公式諸元で型式・重量・定員を照合。発売時本体差35万円と燃料費を比較し、支払総額・年距離・保有年数を入力して維持費・売却見込も試算できます。',
     image: '/images/cars/voxy/gen4-2022.webp', imageAlt: 'ヴォクシー90系を題材にした制作画像。動力方式やグレードの実車証明ではない',
