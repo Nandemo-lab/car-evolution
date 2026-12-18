@@ -134,12 +134,13 @@ export default {
   tagline: 'かたちは、時代を語る。',
   heroImage: '/images/cars/spacia/hero-mk94s-3q.webp',
   generationGuide: {
-    title: 'スペーシア型式・年式一覧の入口｜MK32S・MK42S・MK53S・MK94S・MK54S',
+    open: true,
+    title: 'スペーシアの型式・年式一覧｜3世代・5型式を写真で照合',
     intro: '初代MK32S（2013年）から同じ初代のS-エネチャージ採用後MK42S（2015年）へ、2代目MK53S（2017年）、3代目MK94S／MK54S（2023年）へ移ります。2023年のスズキ公式表では標準HYBRID G／Xとカスタムの自然吸気車はMK94S、カスタムXSターボはMK54S。MK54SとMK94Sは別世代という意味ではありません。初度登録年だけでなく、車検証の型式・正式グレードとスズキの年次別資料を照合してください。',
     items: [
-      { title: '初代・MK32S/MK42S', description: '丸みのあるランプと縦基調の細いグリルが目印。2015年5月の一部改良後は、S-エネチャージ搭載のMK42Sへ移行しました。', meta: '2013年〜2017年 · MK32S / MK42S' },
-      { title: '2代目・MK53S', description: 'Sマークを囲む太いクロームと、より四角く水平なボディへ変化。標準車の穏やかな顔とカスタムの迫力ある顔は分けて判別します。', meta: '2017年〜2023年 · MK53S' },
-      { title: '3代目・MK54S/MK94S', description: 'シャープなランプと大きな中央エンブレムで表情を刷新。後席の使い方を広げるマルチユースフラップも、この世代の実用面の転換点です。', meta: '2023年〜現在 · MK54S / MK94S' },
+      { title: '初代・MK32S/MK42S', description: '丸みのあるランプと縦基調の細いグリルが目印。2015年5月の一部改良後は、S-エネチャージ搭載のMK42Sへ移行しました。', meta: '2013年3月～ MK32S ／2015年改良～ MK42S（どちらも初代）' },
+      { title: '2代目・MK53S', description: 'Sマークを囲む太いクロームと、より四角く水平なボディへ変化。標準車の穏やかな顔とカスタムの迫力ある顔は分けて判別します。', meta: '2017年12月～2023年 · MK53S（2代目）' },
+      { title: '3代目・MK54S/MK94S', description: 'シャープなランプと大きな中央エンブレムで表情を刷新。後席の使い方を広げるマルチユースフラップも、この世代の実用面の転換点です。', meta: '2023年11月～ · MK94S（自然吸気）／MK54S（ターボ仕様）' },
     ],
   },
   quickGuide: {
@@ -152,7 +153,10 @@ export default {
       { title: '中古車の照合', text: 'MK53SとMK94Sの候補を型式・グレード・駆動で揃え、左右ドアの電動化、全方位モニター、後席装備を車両ごとの注文書と現車で確認。ベビーカーの積み下ろしと車庫でのスライドドア開閉も試します。' },
     ],
     links: [
-      { href: '/spacia-model-code-years.html', label: '型式・年式の一覧と中古車の確認へ' },
+      { href: '/spacia-model-code-years.html#mk32s', label: 'MK32Sの発売時期・現車確認' },
+      { href: '/spacia-model-code-years.html#mk42s', label: 'MK42Sの2015年改良を確認' },
+      { href: '/spacia-model-code-years.html#mk53s', label: 'MK53Sの型式・年式を確認' },
+      { href: '/spacia-model-code-years.html#mk94s', label: 'MK94S・MK54Sを見積書で照合' },
       { href: '/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html', label: 'MK54SとMK94Sの購入条件を比べる' },
       { href: '/spacia-mk53s-used-check.html', label: 'MK53S中古車の装備確認へ' },
       { href: '/spacia-mk53s-vs-mk94s.html', label: '2代目と3代目を画像で比較' },
@@ -175,8 +179,8 @@ export default {
   // worse than the original mismatch). Removed so Home's mini-card falls
   // back to heroImage like SOLIO's own card does.
   seo: {
-    title: 'スペーシアの型式・年式一覧｜MK54SとMK94Sの違い・MK32S/MK42S/MK53S | CarVista',
-    description: 'MK54SとMK94Sは同じ3代目、MK53Sは2代目。スペーシアの型式・年式を制作ビジュアルとスズキ公式資料で見分け、初代MK32S／MK42Sの2015年改良とターボの違い、中古車の年式・型式の調べ方を整理します。',
+    title: 'スペーシア歴代の型式・年式一覧｜3世代・5型式の見分け方 | CarVista',
+    description: 'MK32S（2013年）、MK42S（2015年改良）、MK53S（2017年）、MK94S・MK54S（2023年）。3世代の顔と型式を写真風制作画像で照合し、車検証・中古車のグレード確認へ進めます。',
   },
   defaultIndex: 2,
   generations,
