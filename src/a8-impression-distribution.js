@@ -11,7 +11,9 @@ function period(w){
   keys(w,['start','end','timezone','complete'])
   if(!day(w.start)||!day(w.end)||w.start>w.end||typeof w.timezone!=='string'||!w.timezone||typeof w.complete!=='boolean')throw Error('Invalid source window')
 }
-export function diagnoseA8Distribution({expectedPartners,a8,ga4}={}){
+export function diagnoseA8Distribution(input){
+  keys(input,['expectedPartners','a8','ga4'])
+  const {expectedPartners,a8,ga4}=input
   if(!Array.isArray(expectedPartners)||!expectedPartners.length||expectedPartners.some(x=>!code(x))||new Set(expectedPartners).size!==expectedPartners.length)throw Error('Invalid expected partner list')
   keys(a8,['window','programs']);keys(ga4,['window','pageViews','placementPageViews'])
   period(a8.window);period(ga4.window)
@@ -32,7 +34,10 @@ export function diagnoseA8Distribution({expectedPartners,a8,ga4}={}){
   const allImpressions=a8Complete?sum([...a.values()],'impressions'):null
   const allClicks=a8Complete?sum([...a.values()],'clicks'):null
   const datesMatch=a8.window.start===ga4.window.start&&a8.window.end===ga4.window.end
-  const verifiedZone=z=>z==='UTC'||/^[A-Za-z_]+(?:\/[A-Za-z_+-]+)+$/.test(z)
+  const verifiedZone=z=>{
+    if(z!=='UTC'&&!/^[A-Za-z_]+(?:\/[A-Za-z_+-]+)+$/.test(z))return false
+    try{new Intl.DateTimeFormat('ja-JP',{timeZone:z});return true}catch{return false}
+  }
   const aligned=datesMatch&&verifiedZone(a8.window.timezone)&&a8.window.timezone===ga4.window.timezone&&a8Complete&&ga4.window.complete
   const partners=expectedPartners.map(partner=>{
     const i=a.get(partner)?.impressions??null,c=a.get(partner)?.clicks??null,p=g.get(partner)
