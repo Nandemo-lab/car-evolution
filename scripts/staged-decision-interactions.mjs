@@ -9,8 +9,8 @@ const phevChecked=[]
 let externalRequestsBlocked=0
 try{
   for (const width of [375,390,1440]) {
-    const page=await browser.newPage({viewport:{width,height:900}})
-    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue(); externalRequestsBlocked++; return r.abort()})
+    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
+    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(r.request().method())) return r.continue(); externalRequestsBlocked++; return r.abort()})
     await page.addInitScript(()=>{window.__ownershipQA=[];window.addEventListener('carvista:analytics',e=>{if(e.detail.name==='use_ownership_calculator') window.__ownershipQA.push(e.detail.parameters)})})
     for(const [path,gasEconomy,hybridEconomy,hub] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23,'voxy'],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2,'sienta'],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6,'stepwgn'],['/serena-c28-gas-vs-epower-choice.html',13,19.3,'serena'],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3,'n-box'],['/freed-2024-gas-vs-ehev-choice.html',16.5,25.6,'freed'],['/yaris-2020-gas-vs-hybrid-choice.html',21.4,35.8,'yaris'],['/corolla-cross-2025-z-vs-gr-sport.html',26.4,23.3,'corolla-cross'],['/aqua-2021-ff-vs-efour-choice.html',33.6,30,'aqua']]){
       await page.goto(origin+'/cars/'+hub+'.html')
@@ -18,6 +18,10 @@ try{
       assert.equal(await decisionLink.count(),1)
       assert.equal(await decisionLink.getAttribute('href'),path)
       assert.equal(await decisionLink.isVisible(),true)
+      if(hub==='aqua') {
+        assert.match(await page.title(),/歴代・型式と中古の選び方/)
+        assert.equal(await page.locator('a[data-quick-guide-link][href="/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html"]').count(),1)
+      }
       await decisionLink.click()
       await page.waitForURL(origin+path)
       const form=page.locator('form[data-ownership-calculator]')
@@ -31,6 +35,12 @@ try{
       const currency=x=>Math.round(x).toLocaleString('ja-JP')+'円'
       assert.ok((await result.innerText()).includes(currency(annualGas)))
       assert.ok((await result.innerText()).includes(currency(annualHybrid)))
+      const fuelOnly=await result.innerText()
+      assert.match(fuelOnly,/年間走行距離別の年額試算（購入費・売却額を除く）：燃料費のみ/)
+      for(const km of [5000,10000,15000,20000]) {
+        const row=fuelOnly.split('\n').find(x=>x.startsWith('年'+km.toLocaleString('ja-JP')+'km：'))
+        assert.ok(row&&row.includes(currency(km*180/gasEconomy))&&row.includes(currency(km*180/hybridEconomy)), path+' mileage fuel only '+km)
+      }
       // Open the user-visible optional costs disclosure before entering values.
       await form.locator('details > summary').click()
       await form.locator('[name=gasNonFuelAnnual]').waitFor({state:'visible'})
@@ -52,6 +62,11 @@ try{
       assert.match(text,/走行距離で整備費や売却額も変わり得ます/)
       assert.match(text,/期間別の支出比較（3・5・7・10年、売却額は含めない）/)
       for(const years of [3,5,7,10]) { assert.ok(text.includes(years+'年：')); assert.ok(text.includes(currency(3000000+years*(annualGas+100000))));assert.ok(text.includes(currency(3350000+years*(annualHybrid+120000)))) }
+      assert.match(text,/年間走行距離別の年額試算（購入費・売却額を除く）：燃料費＋入力した燃料以外の年額費用/)
+      for(const km of [5000,10000,15000,20000]) {
+        const row=text.split('\n').find(x=>x.startsWith('年'+km.toLocaleString('ja-JP')+'km：'))
+        assert.ok(row&&row.includes(currency(km*180/gasEconomy+100000))&&row.includes(currency(km*180/hybridEconomy+120000)), path+' mileage adjusted '+km)
+      }
       const usage=await page.evaluate(()=>window.__ownershipQA)
       assert.deepEqual(usage,[{page_path:path,calculation_scope:'fuel-only'},{page_path:path,calculation_scope:'full-assumptions'}])
       const rb=await result.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));assert.ok(rb.scroll<=rb.client+1,JSON.stringify(rb))
@@ -59,7 +74,7 @@ try{
       assert.equal(await form.evaluate(el=>el.checkValidity()),false)
       const bounds=await form.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
       assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
-      checked.push({path,width,ownership:true,ownershipCrossover:true,horizons:true,usageEvent:true,hubLink:true,invalidInputRejected:true})
+      checked.push({path,width,ownership:true,ownershipCrossover:true,horizons:true,mileageScenarios:4,usageEvent:true,hubLink:true,invalidInputRejected:true})
     }
     await page.goto(origin+'/freed-2024-seats-used-check.html')
     const root=page.locator('#freed-family-decision')
