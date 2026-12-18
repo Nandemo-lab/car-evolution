@@ -1,0 +1,12 @@
+{
+ "observedDateJst":"2026-12-18",
+ "source":"GSC exact URL-prefix property, Web, three-page regex; A8 authenticated placement manager",
+ "period":{"start":"2026-11-19","end":"2026-12-16"},
+ "candidate":"/seven-seat-compact-vs-minivan-total-budget.html",
+ "clicks":1,"impressions":7,"ctrPercent":14.3,"averagePosition":28,
+ "otherQueriedPages":[{"path":"/car-loan-three-five-ten-year-ownership.html","visiblePageRow":false},{"path":"/hybrid-purchase-gap-total-ownership.html","visiblePageRow":false}],
+ "reason":"Existing family vehicle comparison explicitly requires individual quote amounts; independent insurance-budget decision instructions added. One narrowly scoped additional page; other two remain excluded.",
+ "authorization":"Previously verified InsWeb exact approved creative 003; no new program or contract; existing expiry 2026-12-31T00:00:00Z retained.",
+ "publication":"candidate-only, no live change. Requires integrated preapproval and postflight at 1018 URLs, 25 withheld, 64 total slots/192 mobile conditions; submit only actual live URL after success.",
+ "limitations":"Seven impressions and one click do not predict market demand, conversion or revenue. No inference of zero from absent page rows."
+}

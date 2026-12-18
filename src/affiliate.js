@@ -17,7 +17,7 @@ export const managedCampaigns = Object.freeze({
     state: 'verified-active', partner: 'a8_s00000000352007',
     evidence: 'a8-20261218-carvista-approved-material-003', verifiedAt: '2026-12-18T10:00:00Z', reviewBy: '2026-12-31T00:00:00Z', expiresAt: null,
     approvedMat: '4BISV4 95U5WY 2PS 15OZHU', creativeHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU\" rel=\"nofollow\">無料の自動車保険一括見積もりサービス</a>\n\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BISV4+95U5WY+2PS+15OZHU\" alt=\"\">",
-    scope: Object.freeze({paths: Object.freeze(['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html']), autoIntents: Object.freeze([])}),
+    scope: Object.freeze({paths: Object.freeze(['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html', '/seven-seat-compact-vs-minivan-total-budget.html']), autoIntents: Object.freeze([])}),
   }),
 })
 

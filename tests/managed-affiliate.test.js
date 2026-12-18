@@ -245,7 +245,7 @@ test('ten reviewed purchase guides retain exact material, placement, PR and expi
 })
 
 
-test('approved InsWeb material has three explicit insurance guides; legacy scope and ad count unchanged',()=>{
+test('approved InsWeb material has four explicit insurance guides; legacy scope and ad count unchanged',()=>{
   const checked=Date.parse('2026-12-18T11:00:00Z')
   const target='/car-tax-insurance-maintenance-budget.html'
   const record=managedCampaigns.insuranceQuote
@@ -253,7 +253,7 @@ test('approved InsWeb material has three explicit insurance guides; legacy scope
   const selected=[...paths].map(page=>selectManagedAffiliate(page,{now:checked}))
   assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,48)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
-  assert.deepEqual(selected.filter(c=>c?.key==='insuranceQuote').map(c=>c.pagePath),['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html'])
+  assert.deepEqual(selected.filter(c=>c?.key==='insuranceQuote').map(c=>c.pagePath),['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html', '/seven-seat-compact-vs-minivan-total-budget.html'])
   assert.equal(approvedValuationPages().length,6)
   assert.equal(managedAffiliatePlaceholder(target,{now:checked}),'<div data-managed-affiliate-root></div>')
   const result=managedAffiliateHtml(target,{now:checked})
@@ -279,7 +279,7 @@ test('approved InsWeb material has three explicit insurance guides; legacy scope
 
 test('additional insurance guides are limited to appropriate purchase decisions',()=>{
   const now=Date.parse('2026-12-18T11:00:00Z')
-  for(const [page,advice] of [['/used-car-delivery-cash-optional-insurance-loan.html',/納車予定日/],['/second-car-household-first-year-overlapping-cost.html',/二台を持つ期間/]]){
+  for(const [page,advice] of [['/used-car-delivery-cash-optional-insurance-loan.html',/納車予定日/],['/second-car-household-first-year-overlapping-cost.html',/二台を持つ期間/],['/seven-seat-compact-vs-minivan-total-budget.html',/家族が運転する範囲/]]){
     const html=managedAffiliateHtml(page,{now})
     assert.match(html.html,advice)
     assert.match(html.html,/PR・広告/)
@@ -289,4 +289,15 @@ test('additional insurance guides are limited to appropriate purchase decisions'
   for(const page of ['/car-loan-three-five-ten-year-ownership.html','/hybrid-purchase-gap-total-ownership.html','/car-insurance-deductible-compare.html','/cars/noah.html']){
     assert.notEqual(selectManagedAffiliate(page,{now})?.key,'insuranceQuote')
   }
+})
+
+
+test('family budget placement does not replace another authorized program and expires closed',()=>{
+ const path='/seven-seat-compact-vs-minivan-total-budget.html', now=Date.parse('2026-12-18T11:00:00Z')
+ const offer=selectManagedAffiliate(path,{now})
+ assert.equal(offer.key,'insuranceQuote')
+ assert.equal(offer.slot,'guide-decision')
+ assert.equal(offer.creative,managedCampaigns.insuranceQuote.creativeHtml)
+ assert.equal(managedAffiliateHtml(path,{now:offer.cutoff}),null)
+ assert.equal(managedAffiliateHtml(path,{now,pageKind:'car'}),null)
 })
