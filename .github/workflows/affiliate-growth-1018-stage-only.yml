@@ -1,4 +1,4 @@
-name: CarVista actual GSC growth fixed 1018 / 60 delta review
+name: CarVista integrated growth full-build fixed 1018 / 60 review
 on:
   push:
     branches: ['codex/carvista-next-stage-20261218']
@@ -13,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1799b945fe1209947ec5abdf855a9f5d2b3950e9
+          ref: dd9253d8ee3ad85be4e9dd67617f5bc50e9da2c5
           path: candidate
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 5
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -24,40 +24,38 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const {data:r}=await github.rest.actions.getWorkflowRun({...context.repo,run_id:50197382811});
-            const {data:a}=await github.rest.actions.getArtifact({...context.repo,artifact_id:17182513430});
-            if(r.conclusion!=='success'||r.head_sha!=='3aa3802c6fdfd45345c18cf99ec556618d1bbae9'||a.expired||a.digest!=='sha256:cf9a67b19c98d3b8466d9ede622b80d419ba4c271157e8df15bcbb74a4a1e549'||a.workflow_run?.id!==50197382811||a.name!=='carvista-purchase-entry-final-delta-evidence')throw Error('Prior stage identity mismatch');
+            const {data:r}=await github.rest.actions.getWorkflowRun({...context.repo,run_id:50209118113});
+            const {data:a}=await github.rest.actions.getArtifact({...context.repo,artifact_id:17187882144});
+            if(r.conclusion!=='success'||r.head_sha!=='471dea8fed3efc6ccd9e34e84eeedc15898cc2a9'||a.expired||a.digest!=='sha256:934a72a6885267dd1912ecd310ce8404812c736af53ee6189efcf853f99ce84b'||a.workflow_run?.id!==50209118113||a.name!=='carvista-gsc-priority-final-evidence')throw Error('Prior stage identity mismatch');
       - uses: actions/download-artifact@v4
         with:
-          name: carvista-purchase-entry-final-delta-evidence
-          run-id: 50197382811
+          name: carvista-gsc-priority-final-evidence
+          run-id: 50209118113
           github-token: ${{ github.token }}
           path: prior-evidence
       - name: Validate exact prior source and unchanged ad/route evidence
         run: |
-          test "$(git -C candidate rev-parse HEAD^)" = '5156c115cc69af881b8877349aac5fb7f350b899'
-          test "$(git -C candidate rev-parse HEAD^^)" = '72120d6a9229c26ed8d08f4c94a722bb3211efaf'
-          test "$(git -C candidate diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'docs/operations/gsc-observation-20261218.json' 'src/cars/spacia.js' 'tests/gsc-real-growth-20261218.test.js')"
-          test "$(git -C candidate diff --name-only HEAD^^ HEAD | sort)" = "$(printf '%s\n' 'docs/operations/gsc-observation-20261218.json' 'roomy-tank-thor-justy.html' 'serena-c28-2026-black-edition.html' 'src/cars/spacia.js' 'src/data/comparisons/rav4-50-vs-60.js' 'src/data/new-model-pages.js' 'tests/gsc-real-growth-20261218.test.js')"
+          test "$(git -C candidate rev-parse HEAD^^^^)" = '1799b945fe1209947ec5abdf855a9f5d2b3950e9'
+          test "$(git -C candidate diff --name-only 1799b945fe1209947ec5abdf855a9f5d2b3950e9 HEAD | sort)" = "$(printf '%s\n' 'docs/operations/ga4-observation-20261218.json' 'docs/operations/gsc-hub-intent-20261218.json' 'src/cars/n-box.js' 'src/cars/sienta.js' 'src/cars/spacia.js' 'src/cars/vezel.js' 'src/data/comparisons/rav4-50-vs-60.js' 'src/data/new-model-pages.js' 'tests/decision-funnel-links.test.js' 'tests/gsc-hub-type-intent.test.js' 'tests/nbox-hub-purchase-journey.test.js' 'tests/spacia-model-code-search-intent.test.js' 'vite.config.js')"
           mkdir -p release-evidence
           node --input-type=module <<'NODE'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const read=n=>JSON.parse(fs.readFileSync('prior-evidence/'+n,'utf8'));
-          const m=read('phase-n-release-manifest.json'),a=read('reused-staged-managed-ads.json'),http=read('staged-http.json'),entries=read('staged-purchase-entries.json');
-          assert.equal(m.candidateSha,'72120d6a9229c26ed8d08f4c94a722bb3211efaf');assert.equal(m.stagedUrlCount,1018);assert.equal(m.deferredUrlCount,25);
+          const m=read('phase-n-release-manifest.json'),a=read('reused-prior-reused-staged-managed-ads.json'),http=read('staged-http.json'),entries=read('reused-prior-staged-purchase-entries.json');
+          assert.equal(m.candidateSha,'1799b945fe1209947ec5abdf855a9f5d2b3950e9');assert.equal(m.stagedUrlCount,1018);assert.equal(m.deferredUrlCount,25);
           assert.equal(http.checked,1043);assert.equal(http.failureCount,0);
           for(const [k,v] of Object.entries({mobileConditions:180,authorizedStockPages:48,authorizedAdditionalValuationPages:6,legacyValuationPages:6,realAdClicks:0,realImpressions:0}))assert.equal(a[k],v,k);
           assert.equal(entries.checked.length,15);assert.equal(entries.realAdClicks,0);
-          for(const name of ['reused-staged-managed-ads.json','reused-staged-legacy-ads.json','reused-ad-evidence.json','staged-purchase-entries.json','reused-evidence.json'])fs.copyFileSync('prior-evidence/'+name,'release-evidence/reused-prior-'+name);
-          fs.writeFileSync('release-evidence/reused-source-proof.json',JSON.stringify({previousSource:m.candidateSha,runId:50197382811,artifactId:17182513430,digest:'sha256:cf9a67b19c98d3b8466d9ede622b80d419ba4c271157e8df15bcbb74a4a1e549',scope:'unchanged assets, ad-source/placements, existing decision, browser and held-page evidence; new four pages and all HTTP rechecked'}));
+          for(const name of ['reused-prior-reused-staged-managed-ads.json','reused-prior-reused-staged-legacy-ads.json','reused-prior-reused-ad-evidence.json','reused-prior-staged-purchase-entries.json','reused-prior-reused-evidence.json','staged-gsc-priority-pages.json','reused-source-proof.json'])fs.copyFileSync('prior-evidence/'+name,'release-evidence/reused-prior-'+name);
+          fs.writeFileSync('release-evidence/reused-source-proof.json',JSON.stringify({previousSource:m.candidateSha,runId:50209118113,artifactId:17187882144,digest:'sha256:934a72a6885267dd1912ecd310ce8404812c736af53ee6189efcf853f99ce84b',scope:'exact allowed differences only; unchanged ad-source and assets, all HTTP + changed page browser checks and full postbuild quality gates'}));
           NODE
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '1799b945fe1209947ec5abdf855a9f5d2b3950e9'
+          test "$(git rev-parse HEAD)" = 'dd9253d8ee3ad85be4e9dd67617f5bc50e9da2c5'
           npm ci
-          node --test tests/gsc-real-growth-20261218.test.js
-          npm_config_ignore_scripts=true npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
+          node --test tests/gsc-real-growth-20261218.test.js tests/gsc-hub-type-intent.test.js tests/nbox-hub-purchase-journey.test.js tests/decision-funnel-links.test.js tests/jf1-search-intent.test.js tests/rav4-search-intent.test.js tests/spacia-model-code-search-intent.test.js
+          npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
@@ -65,7 +63,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 1799b945fe1209947ec5abdf855a9f5d2b3950e9 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged dd9253d8ee3ad85be4e9dd67617f5bc50e9da2c5 candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -75,7 +73,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='1799b945fe1209947ec5abdf855a9f5d2b3950e9'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='dd9253d8ee3ad85be4e9dd67617f5bc50e9da2c5'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -109,7 +107,7 @@ jobs:
           fs.writeFileSync('release-evidence/gsc-indexing-triage.json',JSON.stringify({observationDate:observation.observedDateJst,notFound,crawled,redir,summary}));
           console.log('GSC_TRIAGE '+JSON.stringify(summary));
           NODE
-      - name: Local safe HTTP and four GSC priority pages (180 mobile proof reused)
+      - name: Local safe HTTP and eight GSC priority and changed hub pages (180 mobile proof reused)
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
@@ -132,18 +130,18 @@ jobs:
           node --input-type=module <<'NODE' | tee ../release-evidence/staged-gsc-priority-pages.json
           import assert from 'node:assert/strict'
           import {chromium} from 'playwright'
-          const origin='http://127.0.0.1:4182', paths=['/cars/spacia.html','/rav4-50-vs-60.html','/serena-c28-2026-black-edition.html','/roomy-tank-thor-justy.html']
+          const origin='http://127.0.0.1:4182', paths=['/cars/spacia.html','/rav4-50-vs-60.html','/serena-c28-2026-black-edition.html','/roomy-tank-thor-justy.html','/cars/n-box.html','/cars/vezel.html','/cars/sienta.html','/n-box-jf1-zenki-kouki.html']
           const browser=await chromium.launch({headless:true});const results=[]
           try {
             for(const path of paths) for(const width of [375,390,1440]){
               const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
-              await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+              await page.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())
               const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'})
               assert.equal(response.status(),200,path)
               await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
               const state=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,text:document.body.innerText,title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:document.querySelector('link[rel=canonical]')?.href}))
               assert(state.width<=state.viewport+2,path+' overflow');assert(state.title&&state.description&&state.canonical?.endsWith(path),path+' metadata')
-              const checkLink=async href=>assert(await page.locator('a[href="'+href+'"]').first().isVisible(),path+' '+href)
+              const checkLink=async href=>assert(await page.locator('a[href="'+href+'"]:visible').count()>0,path+' '+href)
               if(path==='/cars/spacia.html'){
                 assert.match(state.title,/型式・年式一覧/);assert.match(state.text,/3世代・5型式/);assert.match(state.text,/2015年改良～ MK42S/);assert.match(state.text,/MK94S（自然吸気）／MK54S（ターボ仕様）/)
                 await checkLink('/spacia-model-code-years.html');await checkLink('/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html');
@@ -152,6 +150,10 @@ jobs:
               if(path==='/rav4-50-vs-60.html'){assert.match(state.title,/サイズ・全長・車幅・高さ/);assert.match(state.text,/1,685mmから1,680mmへ5mm/);assert.match(state.text,/145mm.*120mm/);await checkLink('/parking-clearance.html')}
               if(path==='/serena-c28-2026-black-edition.html'){assert.match(state.text,/3,932,500円ですが定員は8人と7人/);assert.match(state.text,/3,385,800円/);await checkLink('/serena-c28-2026-black-vs-autech-line-seven-eight.html')}
               if(path==='/roomy-tank-thor-justy.html'){assert.match(state.text,/98万円.*2万円.*88万円.*12万円.*100万円/);assert.match(state.text,/仮の数字/);await checkLink('/used-car-estimate-repair-warranty-total.html')}
+              if(path==='/cars/n-box.html'){assert.match(state.title,/JF1とJF3の違い/);assert.match(state.text,/JF1とJF2の違いは同じ初代のFF／4WD/);await checkLink('/n-box-jf1-vs-jf3.html');await checkLink('/used-car-estimate-repair-warranty-total.html')}
+              if(path==='/cars/vezel.html'){assert.match(state.title,/RV3\/RV4・RV5\/RV6/);assert.match(state.text,/RV3＝2代目ガソリンFF、RV4＝同4WD。RV5＝2代目e:HEV FF、RV6＝同4WD/);await checkLink('/vezel-rv-2021-ehev-x-ff-vs-4wd.html');await checkLink('/vezel-2026-ehev-x-vs-z-grade.html')}
+              if(path==='/cars/sienta.html'){assert.match(state.text,/MXPC10Gはガソリン2WD、MXPL10Gはハイブリッド2WD、MXPL15GはハイブリッドE-Four/);assert.match(state.text,/型式だけでは5人・7人乗りやグレードは確定しません/);await checkLink('/sienta-10-model-codes.html');await checkLink('/sienta-gen1-vs-gen2.html');await checkLink('/sienta-2025-z-efour-five-vs-seven-cargo.html')}
+              if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/JF1 前期と後期の違い/);assert.match(state.text,/仮例：前期67万円・後期71万円/);await checkLink('/used-car-estimate-repair-warranty-total.html')}
               results.push({path,width,noOverflow:true,metadata:true});await page.close()
             }
           }finally{await browser.close()}
@@ -161,7 +163,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-gsc-priority-final-evidence
+          name: carvista-integrated-growth-full-evidence
           path: release-evidence/
           retention-days: 7
           if-no-files-found: error
+
