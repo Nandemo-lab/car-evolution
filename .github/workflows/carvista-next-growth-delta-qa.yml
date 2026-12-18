@@ -1,4 +1,4 @@
-name: CarVista 1018 URL and 63 slot integrated isolated review
+name: CarVista 1018 URL and 64 slot integrated isolated review
 on:
   push:
     branches: ['codex/carvista-next-growth-delta-qa-20261218']
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c6f42fe4939f9cc9082fcbe9216b837d4309b236
+          ref: a4d3363f87fa8e7d68b4555515362414ee288f9a
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,9 +21,9 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = 'c6f42fe4939f9cc9082fcbe9216b837d4309b236'
+          test "$(git rev-parse HEAD)" = 'a4d3363f87fa8e7d68b4555515362414ee288f9a'
           npm ci --no-audit --no-fund
-          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
+          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A8 -B2 '^not ok' /tmp/carvista-build.log | head -45 || true; tail -15 /tmp/carvista-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged c6f42fe4939f9cc9082fcbe9216b837d4309b236 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged a4d3363f87fa8e7d68b4555515362414ee288f9a candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,15 +49,15 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'c6f42fe4939f9cc9082fcbe9216b837d4309b236')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'a4d3363f87fa8e7d68b4555515362414ee288f9a')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
           assert.equal(offers.filter(o=>o.key==='usedCarSearch').length,48)
           assert.equal(offers.filter(o=>o.key==='valuation').length,6)
-          assert.equal(offers.filter(o=>o.key==='insuranceQuote').length,3)
+          assert.equal(offers.filter(o=>o.key==='insuranceQuote').length,4)
           assert.equal(approvedValuationPages().length,6)
-          assert.equal(new Set([...offers.map(o=>o.pagePath),...approvedValuationPages()]).size,63)
+          assert.equal(new Set([...offers.map(o=>o.pagePath),...approvedValuationPages()]).size,64)
           const approved=managedCampaigns.insuranceQuote.scope.paths
           assert.deepEqual(offers.filter(o=>o.key==='insuranceQuote').map(o=>o.pagePath).sort(),[...approved].sort())
           for(const path of approved){
@@ -66,7 +66,7 @@ jobs:
             assert.match(html,/data-managed-affiliate-root/)
             assert.doesNotMatch(html,/https:\/\/px\.a8\.net/)
           }
-          console.log(JSON.stringify({built:1043,staged:1018,held:25,slots:63,publicDeployment:false}))
+          console.log(JSON.stringify({built:1043,staged:1018,held:25,slots:64,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json candidate/release-staged/sitemap.xml release-evidence/
       - name: Isolated HTTP browser and all advertising slots
@@ -84,7 +84,7 @@ jobs:
           cd candidate
           mv dist dist-source
           ln -s release-staged dist
-          timeout 360s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 3 | tee ../release-evidence/staged-managed-ads.json
+          timeout 360s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 4 | tee ../release-evidence/staged-managed-ads.json
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
           import {readFileSync,writeFileSync} from 'node:fs'
@@ -94,21 +94,69 @@ jobs:
           writeFileSync(file,s.replace(needle,"  await context.route('**/*', route => route.request().url().startsWith(origin+'/') && ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort())\n"+needle))
           NODE
           timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
+          node --input-type=module <<'NODE' | tee ../release-evidence/staged-new-growth-interactions.json
+          import assert from 'node:assert/strict'
+          import {chromium} from 'playwright'
+          const origin='http://127.0.0.1:4182'
+          const browser=await chromium.launch({headless:true})
+          const report={source:'a4d3363f87fa8e7d68b4555515362414ee288f9a',carHubs:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+          try {
+            for(const width of [375,390,430]){
+              const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true})
+              await context.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())
+              const page=await context.newPage()
+              for(const [path,title,copy] of [
+                ['/cars/levorg.html',/レヴォーグ/,/VM/],
+                ['/cars/raize.html',/ライズ/,/A200A/],
+                ['/cars/forester.html',/フォレスター歴代型式一覧/,/SJとSKの違い/],
+                ['/cars/serena.html',/セレナ歴代の顔/,/実車写真集ではなく/]
+              ]){
+                assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
+                assert.match(await page.title(),title)
+                await page.waitForFunction(pattern=>new RegExp(pattern).test(document.body.innerText),copy.source,{timeout:10000})
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+                report.carHubs++
+              }
+              assert.equal((await page.goto(origin+'/second-car-household-first-year-overlapping-cost.html',{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
+              const root=page.locator('[data-existing-cash-decision="second-car-household-first-year-overlapping-cost"]')
+              const inputs={oldLoanMonthlyYen:20000,oldLoanMonths:6,newLoanMonthlyYen:30000,oldRunningMonthlyYen:10000,newRunningMonthlyYen:8000,newInitialCashYen:120000,parkingMonthlyYen:12000,saleAfterMonths:4,payoffYen:40000,saleProceedsYen:150000}
+              for(const [name,value] of Object.entries(inputs))await root.locator('[name="'+name+'"]').fill(String(value))
+              await root.getByRole('button',{name:'初年度の現金支払を試算'}).click()
+              await page.waitForFunction(()=>document.querySelector('[data-existing-cash-decision="second-car-household-first-year-overlapping-cost"] [role="status"]')?.textContent.includes('960,000円'),null,{timeout:10000})
+              assert.match(await root.getByRole('status').innerText(),/634,000円/)
+              await root.locator('[name="newRunningMonthlyYen"]').fill('')
+              assert.match(await root.getByRole('status').innerText(),/再計算/)
+              await root.getByRole('button',{name:'初年度の現金支払を試算'}).click()
+              assert.match(await root.getByRole('status').innerText(),/未入力の追加車の月額維持費は未計上/)
+              report.twoCarWidths++
+              assert.equal((await page.goto(origin+'/seven-seat-compact-vs-minivan-total-budget.html',{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
+              await page.getByRole('heading',{name:'7人乗り候補ごとの保険料を年額予算に反映'}).waitFor({timeout:10000})
+              await page.locator('[data-managed-program="insuranceQuote"]').waitFor({timeout:10000})
+              assert.equal(await page.locator('[data-managed-program]').count(),1)
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+              report.familyBudgetWidths++
+              await context.close()
+            }
+          } finally {await browser.close()}
+          console.log(JSON.stringify(report))
+          NODE
           cd ..
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
           import {readFileSync,writeFileSync} from 'node:fs'
           const read=f=>JSON.parse(readFileSync('release-evidence/'+f,'utf8'))
-          const http=read('staged-http.json'),browser=read('staged-browser.json'),a=read('staged-managed-ads.json'),legacy=read('staged-legacy-ads.json')
+          const http=read('staged-http.json'),browser=read('staged-browser.json'),a=read('staged-managed-ads.json'),legacy=read('staged-legacy-ads.json'),newGrowth=read('staged-new-growth-interactions.json')
           assert.deepEqual([http.published,http.excluded,http.checked,http.failureCount],[1018,25,1043,0])
           assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
-          assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,3,6,189,0,0])
+          assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,4,6,192,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'c6f42fe4939f9cc9082fcbe9216b837d4309b236',published:1018,held:25,slots:63,mobileConditions:189,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          assert.deepEqual([newGrowth.carHubs,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[12,3,3,0,0,0])
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'a4d3363f87fa8e7d68b4555515362414ee288f9a',published:1018,held:25,slots:64,mobileConditions:192,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: carvista-next-1018-63-slot-isolated-evidence
+          name: carvista-next-1018-64-slot-isolated-evidence
           path: release-evidence/
           retention-days: 14
+
