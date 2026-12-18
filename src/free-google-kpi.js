@@ -1,0 +1,80 @@
+// CarVista only. No browser cookies, no writes to Google, no third-party services.
+export const CARVISTA_SITE = 'https://carvista.jp/'
+export const CARVISTA_GA4_PROPERTY = '549213202'
+const GSC='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(CARVISTA_SITE)+'/searchAnalytics/query'
+const GA='https://analyticsdata.googleapis.com/v1beta/properties/'+CARVISTA_GA4_PROPERTY
+const INSPECT='https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'
+export const AFFILIATE_EVENTS=['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','view_legacy_affiliate','view_managed_affiliate']
+const DAY=86400000
+const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s
+export function calendarWindow(end,days) {
+  if(!day(end)||![7,28,90].includes(days))throw Error('Use a valid settled end date and 7, 28, or 90 days')
+  return {start:new Date(Date.parse(end+'T00:00:00Z')-(days-1)*DAY).toISOString().slice(0,10),end,days}
+}
+const number=(v)=>((typeof v==='string'&&v.trim()!=='')||typeof v==='number') ? (Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null):null
+const int=v=>{const n=number(v);return Number.isSafeInteger(n)?n:null}
+const fields=(r,dims,metrics)=>({keys:dims.map((_,i)=>r.dimensionValues?.[i]?.value??null),values:Object.fromEntries(metrics.map((k,i)=>[k,int(r.metricValues?.[i]?.value)]))})
+const unavailable=(reason)=>({status:'unavailable',reason})
+function safeToken(token){return typeof token==='string'&&token.length>0&&!/\s/.test(token)}
+function reader(token,fetcher){
+  let stopped=null
+  return async (url,body)=>{
+    if(!safeToken(token))return unavailable('authorization-not-configured')
+    if(stopped)return unavailable(stopped)
+    try{
+      const response=await fetcher(url,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',signal:AbortSignal.timeout(15000)})
+      if(!response.ok){
+        const reason=[401,403].includes(response.status)?'authorization-or-permission':response.status===429?'rate-limit':response.status>=500?'provider-unavailable':'request-rejected'
+        if([401,403,429].includes(response.status)||response.status>=500)stopped=reason
+        return unavailable(reason)
+      }
+      return {status:'retrieved',data:await response.json()}
+    }catch{stopped='network-or-invalid-response';return unavailable(stopped)}
+  }
+}
+function gscRows(data,dims){
+  if(!data||typeof data!=='object'||(data.rows!==undefined&&!Array.isArray(data.rows)))return unavailable('invalid-response')
+  const rows=(data.rows??[]).map(r=>({keys:Array.isArray(r.keys)?r.keys:[],clicks:int(r.clicks),impressions:int(r.impressions),ctr:number(r.ctr),position:number(r.position)}))
+  if(rows.some(r=>r.keys.length!==dims.length||r.keys.some(k=>typeof k!=='string')||Object.values(r).slice(1).some(x=>x===null)||r.ctr>1))return unavailable('invalid-response')
+  if(!dims.length&&rows.length>1)return unavailable('invalid-response')
+  return {status:'retrieved',rows,coverage:dims.length?'top-rows-not-exhaustive':rows.length===1?'reported-total':'no-reported-total',total:dims.length===0?(rows[0]??null):null}
+}
+function gaRows(data,dims,metrics){
+  if(!data||typeof data!=='object'||(data.rows!==undefined&&!Array.isArray(data.rows)))return unavailable('invalid-response')
+  const rows=(data.rows??[]).map(r=>fields(r,dims,metrics))
+  if(rows.some(r=>r.keys.some(k=>k===null||typeof k!=='string')||Object.values(r.values).some(v=>v===null)))return unavailable('invalid-response')
+  if(!dims.length&&rows.length>1)return unavailable('invalid-response')
+  return {status:'retrieved',rows,total:!dims.length?(rows[0]?.values??null):null,rowCount:int(data.rowCount),
+    coverage:dims.length?'reported-rows-not-exhaustive':rows.length?'reported-total':'no-reported-total',
+    quality:{timezone:data.metadata?.timeZone??null,thresholded:data.metadata?.subjectToThresholding??null,dataLossFromOtherRow:data.metadata?.dataLossFromOtherRow??null,samplingMetadataPresent:Array.isArray(data.metadata?.samplingMetadatas)&&data.metadata.samplingMetadatas.length>0},
+    quotaRemaining:int(data.propertyQuota?.tokensPerDay?.remaining)}
+}
+const map=(r,f)=>r.status==='retrieved'?f(r.data):r
+const safePath=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,fetcher=fetch}={}){
+  if(!Array.isArray(inspectPaths)||inspectPaths.length>10||inspectPaths.some(p=>!safePath(p))||new Set(inspectPaths).size!==inspectPaths.length)throw Error('At most ten distinct canonical CarVista paths')
+  const windows=[7,28,90].map(n=>({gsc:calendarWindow(gscEnd,n),ga4:calendarWindow(ga4End,n)}))
+  const g=reader(gscToken,fetcher),a=reader(ga4Token,fetcher)
+  const query=async(w,dims=[])=>map(await g(GSC,{startDate:w.start,endDate:w.end,type:'web',dataState:'final',dimensions:dims,rowLimit:dims.length?1000:1}),data=>gscRows(data,dims))
+  const run=async(w,dims=[],metrics=['screenPageViews','activeUsers','eventCount'],filter)=>map(await a(GA+'/runReport',{dateRanges:[{startDate:w.start,endDate:w.end}],dimensions:dims.map(name=>({name})),metrics:metrics.map(name=>({name})),limit:dims.length?'1000':'1',returnPropertyQuota:true,...(filter?{dimensionFilter:filter}:{})}),data=>gaRows(data,dims,metrics))
+  const result={version:1,site:CARVISTA_SITE,source:'official-google-api',ga4Property:CARVISTA_GA4_PROPERTY,gscTimeZone:'America/Los_Angeles',gscFinalOnly:true,ga4MayBeProvisional:true,periods:[],details:null,inspection:[]}
+  for(const w of windows)result.periods.push({days:w.gsc.days,gsc:{window:w.gsc,...await query(w.gsc)},ga4:{window:w.ga4,...await run(w.ga4)}})
+  const w=windows[1]
+  if(includeDetails){
+    const gscPages=await query(w.gsc,['page']),gscQueries=await query(w.gsc,['query'])
+    const ga4Pages=await run(w.ga4,['pagePath'],['screenPageViews'])
+    const md=await a(GA+'/metadata')
+    const names=md.status==='retrieved'&&Array.isArray(md.data?.dimensions)?md.data.dimensions.map(x=>x.apiName):[]
+    const optional=['customEvent:partner','customEvent:placement_slot'].filter(x=>names.includes(x))
+    const filter={filter:{fieldName:'eventName',inListFilter:{values:AFFILIATE_EVENTS,caseSensitive:true}}}
+    const eventDims=['eventName','pagePath','deviceCategory']
+    const ga4Events=await run(w.ga4,eventDims,['eventCount'],filter)
+    const ga4PlacementEvents=optional.length?await run(w.ga4,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
+    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,ga4Pages,ga4Events,ga4PlacementEvents,placementDimensions:optional,metadataStatus:md.status}
+  }
+  for(const path of inspectPaths){
+    const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
+    result.inspection.push({path,...map(r,data=>{const x=data?.inspectionResult?.indexStatusResult;return x?{status:'retrieved',verdict:x.verdict??null,coverageState:x.coverageState??null,indexingState:x.indexingState??null,lastCrawlTime:x.lastCrawlTime??null}:unavailable('no-index-status')})})
+  }
+  return result
+}
