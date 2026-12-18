@@ -127,7 +127,7 @@ export default {
   },
   quickGuide: {
     title: '中古シエンタは型式・改良時期・座席数を分けて選ぶ',
-    intro: '普段の荷物と家族人数を先に決め、5人乗りと7人乗りを同条件で試します。顔で世代を絞ったあと、車検証の型式と車両情報の定員を照合します。2018年9月改良後の170系には2列5人乗りFUNBASEもあり、3列6〜7人乗りと荷室・乗車用途が違います。',
+    intro: '10系のMXPC10Gはガソリン2WD、MXPL10Gはハイブリッド2WD、MXPL15GはハイブリッドE-Fourです（2022年発売時の通常車）。型式だけでは5人・7人乗りやグレードは確定しません。普段の荷物と家族人数を先に決め、5人乗りと7人乗りを同条件で試します。顔で世代を絞ったあと、車検証の型式と車両情報の定員を照合します。2018年9月改良後の170系には2列5人乗りFUNBASEもあり、3列6〜7人乗りと荷室・乗車用途が違います。',
     items: [
       { title: '2015年・2022年の登録車', text: 'トヨタの新型発売日は2代目が2015年7月9日、3代目が2022年8月23日です。初度登録年が2015年なら初代と2代目、2022年なら2代目と3代目を候補に残します。発売日だけで個体の製造時期を決めず、車検証の型式と販売店の車両情報を照合してください。' },
       { title: '170系の前後期', text: '2代目は2018年9月の改良を境に標準車の顔と選択肢が変わります。FUNBASEは2列仕様なので、3列車の代替として誤認しないよう定員欄を見ます。' },
@@ -144,6 +144,10 @@ export default {
       { href: '/compare-freed-sienta.html', label: 'フリードとシエンタを比較' },
     ],
   },
+  comparisonFollowups: [
+    { href: '/sienta-10-model-codes.html', label: '10系MXPC10G・MXPL10G・MXPL15Gの違い' },
+    { href: '/sienta-gen1-vs-gen2.html', label: '丸目の初代と170系の違いを画像・型式で確認' },
+  ],
   guides: [
     { href: '/sienta-2025-z-efour-five-vs-seven-cargo.html', label: '2025年Z E-Fourの5人・7人を選ぶ', description: '同じ外寸・WLTCの2仕様を、3列目と荷物の使い方で比較。' },
     { href: '/noah90-sienta10-efour-seven-garage-family.html', label: 'ノアと7人E-Fourで比較', description: '2022年型シエンタGとノアS-Gの寸法と3列目使用時の荷物を照合。' },
@@ -178,9 +182,10 @@ export default {
   // real original saturation). Minor remaining difference from gen3's
   // solid single-tone body; not a full match.
   seo: {
-    title: 'シエンタ歴代の型式・年式｜丸目の初代NCP81Gと170系・10系 | CarVista',
-    description: 'シエンタ3世代を画像で比較。丸目の初代は2003年発売のNCP81G/85G、2015年から170系、2022年から10系です。MXPC10GとMXPL10Gの動力差や2018年改良・FUNBASEの定員も確認。',
+    title: 'シエンタ歴代の型式・年式｜丸目の初代NCP81G・170系と10系の違い | CarVista',
+    description: 'シエンタ歴代3世代を画像と型式で比較。丸目の初代NCP81G/85Gは2003年発売、2015年170系、2022年10系。MXPC10Gはガソリン、MXPL10Gはハイブリッド。年式・座席数・FUNBASEの見分け方も案内します。',
   },
   defaultIndex: 2,
   generations,
 }
+

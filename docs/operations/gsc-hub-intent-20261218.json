@@ -1,0 +1,186 @@
+{
+  "source": "Google Search Console URL-prefix https://carvista.jp/ (Web, exact page filters)",
+  "observedDateJst": "2026-12-18",
+  "from": "2026-11-19",
+  "through": "2026-12-16",
+  "note": "Visible query examples only; anonymized/remaining queries are not assumed to have zero clicks. Page totals are not the sum of these examples. No uplift claim.",
+  "pages": [
+    {
+      "path": "/cars/n-box.html",
+      "clicks": 5,
+      "impressions": 541,
+      "ctrPercent": 0.9,
+      "averagePosition": 7.5,
+      "examples": [
+        {
+          "query": "jf1 jf3 違い",
+          "clicks": 0,
+          "impressions": 14
+        },
+        {
+          "query": "jf1 jf2 違い",
+          "clicks": 0,
+          "impressions": 6
+        },
+        {
+          "query": "n-box 2代目",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "n-box jf1 jf3 違い",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "nbox 歴代 顔",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "n-box jf1 jf2 違い",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "6ba jf5 ターボ見分け方",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "n-box jf1 前期と後期の違い",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "nbox 後部座席 スライド する 年 式 は",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "n-box モデューロx 前期 後期 違い",
+          "clicks": 0,
+          "impressions": 2
+        }
+      ]
+    },
+    {
+      "path": "/cars/vezel.html",
+      "clicks": 10,
+      "impressions": 545,
+      "ctrPercent": 1.8,
+      "averagePosition": 8.2,
+      "examples": [
+        {
+          "query": "ヴェゼル rv系とは",
+          "clicks": 1,
+          "impressions": 14
+        },
+        {
+          "query": "ヴェゼル ru rv 違い",
+          "clicks": 0,
+          "impressions": 34
+        },
+        {
+          "query": "ヴェゼル rv5 rv6 違い",
+          "clicks": 0,
+          "impressions": 24
+        },
+        {
+          "query": "ヴェゼルrv系とは",
+          "clicks": 0,
+          "impressions": 14
+        },
+        {
+          "query": "ヴェゼル 年式 調べ 方",
+          "clicks": 0,
+          "impressions": 12
+        },
+        {
+          "query": "ヴェゼル rv3 rv4 違い",
+          "clicks": 0,
+          "impressions": 10
+        },
+        {
+          "query": "ヴェゼル 型式 調べ 方",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "vezel 型式",
+          "clicks": 0,
+          "impressions": 6
+        },
+        {
+          "query": "ru系",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "ヴェゼル ru1 ru2 ru3 ru4 違い",
+          "clicks": 0,
+          "impressions": 4
+        }
+      ]
+    },
+    {
+      "path": "/cars/sienta.html",
+      "clicks": 8,
+      "impressions": 455,
+      "ctrPercent": 1.8,
+      "averagePosition": 9.2,
+      "examples": [
+        {
+          "query": "シエンタ 前の型",
+          "clicks": 1,
+          "impressions": 4
+        },
+        {
+          "query": "シエンタ 歴代 写真",
+          "clicks": 1,
+          "impressions": 2
+        },
+        {
+          "query": "シエンタ 初代 型式",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "シエンタ 年式 調べ 方",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "mxpc10 mxpl10g 違い",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "mxpc10g mxpl10g 違い",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "シエンタ 年 式 一覧",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "シエンタ 丸目 年式",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "シエンタ 型式 調べ 方",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "シエンタ 型式一覧",
+          "clicks": 0,
+          "impressions": 2
+        }
+      ]
+    }
+  ]
+}
