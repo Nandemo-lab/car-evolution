@@ -143,17 +143,18 @@ export default {
     ],
   },
   quickGuide: {
-    title: 'JF型式で世代を確定し、同じ世代の改良年も調べる',
-    intro: 'JF1とJF3の違いは2011年発売の初代と2017年発売の2代目の世代差です。JF5は2023年発売の3代目。JF1とJF2、JF3とJF4、JF5とJF6は各世代のFF／4WDの違いです。型式が分かっても、改良時期・グレード・安全装備までは確定しません。中古候補は販売書面と現車を照合してください。',
+    title: '中古N-BOXの選び方｜型式確認から現車・支払総額の比較へ',
+    intro: 'JF1とJF3の違いは2011年発売の初代と2017年発売の2代目の世代差です。JF5は2023年発売の3代目。JF1とJF2、JF3とJF4、JF5とJF6は各世代のFF／4WDの違いです。型式が分かっても、改良時期・グレード・安全装備までは確定しません。中古候補は販売書面と現車を照合してください。購入判断は①車検証で世代・FF／4WDを確定、②後席・電動ドア・安全装備を実車で確認、③支払総額にまだ含まれていない整備・保証費だけを加算、の順です。価格表の安さだけで世代を決めず、同じ使用期間・必要装備で比較します。',
     items: [
       { title: '初代JF1/JF2｜2015年2月', text: '標準車のフロント意匠が変更。スライドリアシートはタイプ別メーカーオプションで、後期型なら必ず装着とは言えません。型式・グレードと装備表を読み、後席を実際に動かしてから荷室と乗降を判断。CustomやModulo X（モデューロX）の専用外装を標準車の前後期の証拠にせず、正式グレードと製造時期を確認します。' },
       { title: '2代目JF3/JF4｜安全装備と2020年改良', text: '2017年発売時のHonda SENSINGは一部タイプで非装着仕様も選べました。JF3/JF4やグレード名だけで装着を決めず、個体の装備票と作動状態を販売店に確認します。2020年12月改良で追加されたパーキングセンサーも2017年車に遡って付いているとは扱いません。標準車／Custom、NA／ターボ、駆動方式を固定し、電動ドア、タイヤ、車検残と保証を個体別に比べてください。' },
       { title: '3代目JF5/JF6｜2026年改良', text: '2023年発売時と2026年7月改良後の標準車では下部加飾が異なり、掲載画像は発売時代表。後席を動かしてベビーカーと乗降を試し、NA／ターボ、装備、納車整備と下取り手取りを同条件で比較します。' },
     ],
     links: [
+      { href: '/n-box-model-code-years.html', label: 'まずJF1〜JF6の型式と年式を一覧で確認' },
+      { href: '/used-car-estimate-repair-warranty-total.html', label: '候補が決まったら整備・保証込みの支払額を比較' },
       { href: '/n-box-jf1-vs-jf3.html', label: 'JF1とJF3の違い｜初代・2代目を比較' },
       { href: '/n-box-jf1-zenki-kouki.html', label: 'JF1/JF2の前期・後期｜標準車の2015年改良' },
-      { href: '/n-box-model-code-years.html', label: 'JF1〜JF6の型式と年式を一覧で確認' },
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアを比較' },
     ],
   },
@@ -175,9 +176,10 @@ export default {
   // and same-condition generation images remain unchanged.
   homeCardImage: '/images/cars/n-box/home-card.webp',
   seo: {
-    title: 'N-BOX歴代比較｜JF1とJF3の違い・JF5、前期後期の見分け方 | CarVista',
-    description: 'JF1は2011年発売の初代、JF3は2017年発売の2代目。JF5を含む歴代3世代の型式・外観を整理し、JF1/JF2の2015年改良、JF3/JF4の2020年改良と中古車の後席・安全装備の確認へ案内します。',
+    title: 'N-BOX歴代比較｜JF1・JF3・JF5の違い、前期後期と中古車の選び方 | CarVista',
+    description: 'N-BOXの初代JF1/JF2、2代目JF3/JF4、3代目JF5/JF6を画像・年式・FF/4WDで比較。前期後期と2026年改良の見分け方、後席や安全装備の現車確認、整備・保証を含めた中古候補の支払額比較へ案内します。',
   },
   defaultIndex: 2,
   generations,
 }
+
