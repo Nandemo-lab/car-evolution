@@ -68,12 +68,14 @@ jobs:
             });
             const path = require('node:path');
             const { pathToFileURL } = require('node:url');
-            const { checkLiveHealth, incidentPathsFromBody } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
+            const { checkLiveHealth, incidentPathsFromBody, loadProductionHealthPin } = await import(pathToFileURL(path.join(process.env.GITHUB_WORKSPACE, 'scripts/check-live-health.mjs')));
+            const pin = loadProductionHealthPin();
             for (const issue of issues.filter(item => item.title === title)) {
               const paths = incidentPathsFromBody(issue.body);
               if (paths.length) {
-                const recovery = await checkLiveHealth(fetch, 'https://carvista.jp', new Date(), paths);
+                const recovery = await checkLiveHealth(fetch, 'https://carvista.jp', new Date(), paths, () => {}, pin);
                 if (recovery.errors.length) continue;
               }
               await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
             }
+
