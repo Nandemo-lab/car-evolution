@@ -1,0 +1,26 @@
+{
+  "source": "Google Search Console URL-prefix https://carvista.jp/ (Web, exact page filter)",
+  "observedDateJst": "2026-12-18",
+  "from": "2026-11-19",
+  "through": "2026-12-16",
+  "path": "/cars/levorg.html",
+  "clicks": 4,
+  "impressions": 290,
+  "ctrPercent": 1.4,
+  "averagePosition": 8.3,
+  "visibleQueryExamples": [
+    {"query":"レヴォーグ vn vm 違い","clicks":0,"impressions":6,"averagePosition":7.7},
+    {"query":"レヴォーグ 年式 違い","clicks":0,"impressions":6,"averagePosition":7.7},
+    {"query":"レヴォーグ vm vn 違い","clicks":0,"impressions":6,"averagePosition":9.3},
+    {"query":"レヴォーグ 歴代","clicks":0,"impressions":6,"averagePosition":13.2},
+    {"query":"レヴォーグ 型式 見分け 方","clicks":0,"impressions":3,"averagePosition":10.0},
+    {"query":"レヴォーグ vn5 vnh 違い","clicks":0,"impressions":3,"averagePosition":11.0}
+  ],
+  "otherUnaddressedPageCandidates": [
+    {"path":"/cars/raize.html","clicks":5,"impressions":277,"ctrPercent":1.8,"averagePosition":5.9},
+    {"path":"/cars/forester.html","clicks":6,"impressions":274,"ctrPercent":2.2,"averagePosition":8.7},
+    {"path":"/cars/serena.html","clicks":4,"impressions":260,"ctrPercent":1.5,"averagePosition":12.5}
+  ],
+  "action": "Make year/type and first-registration ambiguity explicit, link existing parking and ownership budget decisions, preserve all existing official references, images and ad allocations.",
+  "limitation": "Visible query subset only. Page totals are not query sums. No expected uplift is treated as measured performance; compare nonoverlapping settled 28-day windows after actual publication."
+}
