@@ -1,0 +1,80 @@
+{
+  "site": "carvista.jp",
+  "window": {
+    "start": "2026-11-19",
+    "end": "2026-12-16"
+  },
+  "pages": [
+    {
+      "page": "/prius-30-vs-50.html",
+      "totals": {
+        "clicks": 5,
+        "impressions": 258,
+        "ctr": 0.019,
+        "position": 9.1
+      },
+      "queryRows": [
+        [
+          "プリウス 30 50 見分け 方",
+          1,
+          12,
+          4.3
+        ],
+        [
+          "プリウス 30 50",
+          0,
+          9,
+          7.7
+        ],
+        [
+          "プリウス30 50",
+          0,
+          6,
+          9.5
+        ],
+        [
+          "プリウス 30と50 の違い",
+          0,
+          2,
+          14
+        ],
+        [
+          "プリウス 何系 調べ方",
+          0,
+          2,
+          20
+        ],
+        [
+          "プリウス 型式 見分け 方",
+          0,
+          2,
+          38
+        ]
+      ],
+      "action": "Put type-check answer at start, retain actual visual distinction and existing heading/title, reorder existing used purchase-check guide; no new page/ad."
+    },
+    {
+      "page": "/prius-50-vs-60.html",
+      "totals": {
+        "clicks": 1,
+        "impressions": 104,
+        "ctr": 0.01,
+        "position": 8.1
+      },
+      "queryRows": null,
+      "queryTable": "GSC explicitly returned データがありません; not zero query volume",
+      "action": "Do not reinvent metadata or repeat existing source text. Existing visible generation-specific photo limitation, 50/60 types, choices and official links already cover intent. Observe settled query data, not a claimed cannibalization issue."
+    }
+  ],
+  "queryFields": [
+    "query",
+    "clicks",
+    "impressions",
+    "position"
+  ],
+  "sources": [
+    "https://global.toyota/jp/detail/17912421",
+    "https://toyota.jp/pages/contents/carlineup/archive/prius/2015-12/pdf/prius_main_s_201512.pdf"
+  ],
+  "status": "isolated-followup-not-merged"
+}
