@@ -11,6 +11,12 @@ export function calendarWindow(end,days) {
   if(!day(end)||![7,28,90].includes(days))throw Error('Use a valid settled end date and 7, 28, or 90 days')
   return {start:new Date(Date.parse(end+'T00:00:00Z')-(days-1)*DAY).toISOString().slice(0,10),end,days}
 }
+export function monthWindow(month) {
+  if(typeof month!=='string'||!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))throw Error('Use YYYY-MM')
+  const start=month+'-01',next=new Date(start+'T00:00:00Z')
+  next.setUTCMonth(next.getUTCMonth()+1);next.setUTCDate(0)
+  return {start,end:next.toISOString().slice(0,10)}
+}
 const number=(v)=>((typeof v==='string'&&v.trim()!=='')||typeof v==='number') ? (Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null):null
 const int=v=>{const n=number(v);return Number.isSafeInteger(n)?n:null}
 const fields=(r,dims,metrics)=>({keys:dims.map((_,i)=>r.dimensionValues?.[i]?.value??null),values:Object.fromEntries(metrics.map((k,i)=>[k,int(r.metricValues?.[i]?.value)]))})
@@ -51,14 +57,24 @@ function gaRows(data,dims,metrics){
 }
 const map=(r,f)=>r.status==='retrieved'?f(r.data):r
 const safePath=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)
-export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,fetcher=fetch}={}){
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,fetcher=fetch}={}){
   if(!Array.isArray(inspectPaths)||inspectPaths.length>10||inspectPaths.some(p=>!safePath(p))||new Set(inspectPaths).size!==inspectPaths.length)throw Error('At most ten distinct canonical CarVista paths')
+  if(month!==null&&(!day(asOfDate)||(ga4SettledThrough!==null&&(!day(ga4SettledThrough)||ga4SettledThrough>=asOfDate))))throw Error('Completed monthly export requires as-of date and optional verified GA4 settled-through cutoff')
   const windows=[7,28,90].map(n=>({gsc:calendarWindow(gscEnd,n),ga4:calendarWindow(ga4End,n)}))
   const g=reader(gscToken,fetcher),a=reader(ga4Token,fetcher)
   const query=async(w,dims=[])=>map(await g(GSC,{startDate:w.start,endDate:w.end,type:'web',dataState:'final',dimensions:dims,rowLimit:dims.length?1000:1}),data=>gscRows(data,dims))
   const run=async(w,dims=[],metrics=['screenPageViews','activeUsers','eventCount'],filter)=>map(await a(GA+'/runReport',{dateRanges:[{startDate:w.start,endDate:w.end}],dimensions:dims.map(name=>({name})),metrics:metrics.map(name=>({name})),limit:dims.length?'1000':'1',returnPropertyQuota:true,...(filter?{dimensionFilter:filter}:{})}),data=>gaRows(data,dims,metrics))
-  const result={version:1,site:CARVISTA_SITE,source:'official-google-api',ga4Property:CARVISTA_GA4_PROPERTY,gscTimeZone:'America/Los_Angeles',gscFinalOnly:true,ga4MayBeProvisional:true,periods:[],details:null,inspection:[]}
+  const result={version:1,site:CARVISTA_SITE,source:'official-google-api',ga4Property:CARVISTA_GA4_PROPERTY,gscTimeZone:'America/Los_Angeles',gscFinalOnly:true,ga4MayBeProvisional:true,periods:[],details:null,inspection:[],monthly:null}
   for(const w of windows)result.periods.push({days:w.gsc.days,gsc:{window:w.gsc,...await query(w.gsc)},ga4:{window:w.ga4,...await run(w.ga4)}})
+  if(month!==null){
+    const w=monthWindow(month)
+    if(w.end>=asOfDate)result.monthly={period:month,window:w,status:'window-not-closed',input:null}
+    else {
+      const gsc=gscEnd>=w.end?await query(w):unavailable('not-through-month-end')
+      const ga4=ga4End>=w.end?await run(w):unavailable('not-through-month-end')
+      result.monthly={period:month,window:w,status:'collected',gsc,ga4,input:monthlyGoogleInput({month,gsc,ga4,asOfDate,gscSettledThrough:gscEnd,ga4SettledThrough})}
+    }
+  }
   const w=windows[1]
   if(includeDetails){
     const gscPages=await query(w.gsc,['page']),gscQueries=await query(w.gsc,['query'])
@@ -77,4 +93,20 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     result.inspection.push({path,...map(r,data=>{const x=data?.inspectionResult?.indexStatusResult;return x?{status:'retrieved',verdict:x.verdict??null,coverageState:x.coverageState??null,indexingState:x.indexingState??null,lastCrawlTime:x.lastCrawlTime??null}:unavailable('no-index-status')})})
   }
   return result
+}
+
+/** Bridge only exact completed calendar months to existing monetization-kpi.
+ * GSC dates use Pacific Time; do not mislabel them as Asia/Tokyo.
+ * Manual A8/AdSense/cost data must be merged only after independent verification.
+ */
+export function monthlyGoogleInput({month,gsc,ga4,asOfDate,gscSettledThrough,ga4SettledThrough=null}){
+  const w=monthWindow(month)
+  if(!day(asOfDate)||w.end>=asOfDate||!day(gscSettledThrough)||gscSettledThrough>=asOfDate||(ga4SettledThrough!==null&&(!day(ga4SettledThrough)||ga4SettledThrough>=asOfDate)))throw Error('Unclosed or unverified source date')
+  const g=gsc?.status==='retrieved'&&gsc.coverage==='reported-total'?gsc.total:null
+  const a=ga4?.status==='retrieved'&&ga4.coverage==='reported-total'&&ga4.quality?.thresholded!==true&&ga4.quality?.dataLossFromOtherRow!==true&&ga4.quality?.samplingMetadataPresent!==true?ga4.total:null
+  const coverage=(timezone,settledThrough,definitionId)=>({...w,timezone,asOfDate,settledThrough,definitionId})
+  return {site:'carvista.jp',period:month,pageViews:a?.screenPageViews??null,ga4Users:a?.activeUsers??null,gscClicks:g?.clicks??null,gscImpressions:g?.impressions??null,gscAveragePosition:g?.position>=1?g.position:null,ga4AffiliateRows:null,ga4ExportComplete:false,a8Programs:null,a8ExportComplete:false,adsenseConfirmedYen:null,operatingCostYen:null,monthlyCoverage:{
+    gsc:g?coverage('America/Los_Angeles',gscSettledThrough,'gsc_web_final_pacific_v1'):null,
+    ga4:a?coverage(ga4.quality?.timezone??null,ga4SettledThrough,'ga4_pageviews_active_users_v1'):null
+  }}
 }
