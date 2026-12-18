@@ -158,6 +158,10 @@ export default {
       { href: '/compare-n-box-spacia.html', label: '現行N-BOXとスペーシアを比較' },
     ],
   },
+  comparisonFollowups: [
+    { href: '/n-box-model-code-years.html', label: 'JF1〜JF6の型式と年式を一覧で確認' },
+    { href: '/used-car-estimate-repair-warranty-total.html', label: '候補が決まったら整備・保証込みの支払額を比較' },
+  ],
   guides: [
     { href: '/nbox-jf5-standard-vs-custom.html', label: 'JF5標準車とCustomの外観', description: '2023年発売時の丸穴グリルと横一文字ライトを、装備・年次と分けて比較。', image: '/images/cars/n-box/gen3-2023.webp' },
     { href: '/n-box-jf1-used-check.html', label: '初代JF1/JF2の中古車確認', description: '2015年改良前後、後席スライドの装着と電動ドアの動作を現車・装備表で確かめる。', image: '/images/cars/n-box/gen1-2011.webp' },

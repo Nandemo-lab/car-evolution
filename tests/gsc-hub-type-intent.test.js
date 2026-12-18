@@ -15,6 +15,7 @@ test('N-BOX real JF1/JF3 demand preserves the generation decision and cost path'
   assert.match(nbox.seo.title,/JF1とJF3の違い/)
   assert.match(nbox.quickGuide.intro,/JF1とJF2の違いは同じ初代のFF／4WD/)
   assert.deepEqual(nbox.quickGuide.links.slice(0,4).map(x=>x.href),['/n-box-jf1-vs-jf3.html','/n-box-jf1-zenki-kouki.html','/n-box-model-code-years.html','/used-car-estimate-repair-warranty-total.html'])
+  assert.deepEqual(nbox.comparisonFollowups.map(x=>x.href),['/n-box-model-code-years.html','/used-car-estimate-repair-warranty-total.html'])
 })
 test('VEZEL prioritizes RV3/RV4 gasoline and RV5/RV6 HEV without changing purchase-guidance links',()=>{
   assert.match(vezel.seo.title,/RV3\/RV4・RV5\/RV6/)
