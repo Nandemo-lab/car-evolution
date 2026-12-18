@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 21d1203b5f2085b179f71c4f051e6980a882327c
+          ref: 7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,9 +21,9 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '21d1203b5f2085b179f71c4f051e6980a882327c'
+          test "$(git rev-parse HEAD)" = '7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c'
           npm ci --no-audit --no-fund
-          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js tests/affiliate-daily-reconciliation.test.js tests/gsc-priority-17-visible-intent.test.js
+          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js tests/affiliate-daily-reconciliation.test.js tests/gsc-priority-17-visible-intent.test.js tests/gsc-delica-d5-measured-intent.test.js tests/gsc-voxy-fuel-choice-direct-access.test.js tests/gsc-cr-v-rs5-rs6-visible-intent.test.js tests/gsc-jimny-door-count-visible-intent.test.js tests/gsc-prius-30-50-identification-intent.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A20 '^not ok' /tmp/carvista-build.log | cut -c1-320 | head -90 || true; tail -15 /tmp/carvista-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 21d1203b5f2085b179f71c4f051e6980a882327c candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,7 +49,7 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'21d1203b5f2085b179f71c4f051e6980a882327c')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
@@ -99,7 +99,7 @@ jobs:
           import {chromium} from 'playwright'
           const origin='http://127.0.0.1:4182'
           const browser=await chromium.launch({headless:true})
-          const report={source:'21d1203b5f2085b179f71c4f051e6980a882327c',carHubs:0,additionalHubWidths:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+          const report={source:'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c',carHubs:0,additionalHubWidths:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
           try {
             for(const width of [375,390,430]){
               const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true})
@@ -132,7 +132,12 @@ jobs:
                 ['/cars/crosstrek.html','GUDが2.0L e-BOXERのFWD',['/crosstrek-gu-2023-fwd-vs-awd-city-winter.html']],
                 ['/cars/harrier.html','外観の精度不足で非掲載',['/harrier-80-hev-vs-phev-2022.html']],
                 ['/cars/noah.html','80系中古車の確認順',['/noah-80-used-check.html','/noah-voxy-90-used-check.html']],
-                ['/cars/voxy.html','90系の7人・8人乗りを選ぶ',['/voxy-90-grade-seats-check.html','/noah-voxy-80-used-compare.html']]
+                ['/cars/voxy.html','90系の7人・8人乗りを選ぶ',['/voxy-90-grade-seats-check.html','/noah-voxy-80-used-compare.html']],
+                ['/cars/delica-d5.html','2018年4月の公式グレード表',['/delica-d5-before-after-2019.html']],
+                ['/cars/cr-v.html','RS6には通常のRSとBLACK EDITION',['/crv-rs-harrier80-2026-family-choice.html','/choose-two-vehicles.html']],
+                ['/voxy-90-gas-vs-hybrid-choice.html','自分の見積額・保有年数で購入・維持・売却費を比較する',['#voxy-fuel-title']],
+                ['/jimny-sierra-vs-nomade.html','側面の乗降用ドアはシエラ2枚・ノマド4枚',['/jimny-jb64-vs-sierra-jb74-2018.html']],
+                ['/prius-30-vs-50.html','車検証の型式欄で通常HEVのZVW30なら30系',['/prius-30-50-used-check.html']]
               ]){
                 assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
                 console.error('additional hub review',path,width)
@@ -141,6 +146,13 @@ jobs:
                 if(['/cars/noah.html','/cars/voxy.html'].includes(path)){
                   const cards=await page.locator('.vehicle-guides-grid a[data-vehicle-guide]').evaluateAll(els=>els.slice(0,2).map(el=>el.getAttribute('href')))
                   assert.deepEqual(cards,links)
+                }
+                if(path==='/voxy-90-gas-vs-hybrid-choice.html'){
+                  const go=page.locator('.guide-answer a[href="#voxy-fuel-title"]')
+                  await go.click()
+                  await page.locator('#voxy-fuel-title').waitFor({state:'visible',timeout:10000})
+                  assert.equal(await page.locator('[data-ownership-calculator]').count(),1)
+                  assert(new URL(page.url()).hash==='#voxy-fuel-title')
                 }
                 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
                 report.additionalHubWidths++
@@ -197,8 +209,8 @@ jobs:
           assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
           assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,4,6,192,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
-          assert.deepEqual([newGrowth.carHubs,newGrowth.additionalHubWidths,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,24,6,3,3,3,0,0,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'21d1203b5f2085b179f71c4f051e6980a882327c',published:1018,held:25,slots:64,mobileConditions:192,additionalHubConditions:24,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          assert.deepEqual([newGrowth.carHubs,newGrowth.additionalHubWidths,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,39,6,3,3,3,0,0,0])
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'7a34f9dfea1889b0ff5f3defa6bf74fdd17b4a4c',published:1018,held:25,slots:64,mobileConditions:192,additionalHubConditions:39,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
