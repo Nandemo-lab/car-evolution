@@ -1,7 +1,7 @@
-name: CarVista 1018 URL and 64 slot integrated isolated review
+name: CarVista 1018 URL 64 slots and measured intent expansion isolated review
 on:
   push:
-    branches: ['codex/carvista-next-growth-delta-qa-20261218']
+    branches: ['codex/carvista-growth-evidence-qa-20261219']
     paths: ['.github/workflows/carvista-next-growth-delta-qa.yml']
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 67b815699456c8bb794dabb36a38da42173bb5a8
+          ref: 1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,9 +21,9 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '67b815699456c8bb794dabb36a38da42173bb5a8'
+          test "$(git rev-parse HEAD)" = '1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb'
           npm ci --no-audit --no-fund
-          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js
+          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js tests/affiliate-daily-reconciliation.test.js tests/gsc-priority-17-visible-intent.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A20 '^not ok' /tmp/carvista-build.log | cut -c1-320 | head -90 || true; tail -15 /tmp/carvista-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 67b815699456c8bb794dabb36a38da42173bb5a8 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,7 +49,7 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'67b815699456c8bb794dabb36a38da42173bb5a8')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
@@ -99,7 +99,7 @@ jobs:
           import {chromium} from 'playwright'
           const origin='http://127.0.0.1:4182'
           const browser=await chromium.launch({headless:true})
-          const report={source:'67b815699456c8bb794dabb36a38da42173bb5a8',carHubs:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+          const report={source:'1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb',carHubs:0,additionalHubWidths:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
           try {
             for(const width of [375,390,430]){
               const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true})
@@ -123,6 +123,23 @@ jobs:
                 }
                 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
                 report.carHubs++
+              }
+              for(const [path,copy,links] of [
+                ['/cars/solio.html','2013年11月18日改良',['/solio-family-used-check.html','/roomy-solio-family-compare.html']],
+                ['/cars/vellfire.html','ANH20W・ANH25W',['/vellfire-20-vs-30.html','/vellfire-30-vs-40.html']],
+                ['/cars/hustler.html','MR52SとMR92Sはターボの有無が違う',['/hustler-2014-vs-2026-exterior.html']],
+                ['/cars/esquire.html','後期の発売日は2017年7月3日',['/esquire-2014-vs-2017-face-premium.html']],
+                ['/cars/crosstrek.html','GUDが2.0L e-BOXERのFWD',['/crosstrek-gu-2023-fwd-vs-awd-city-winter.html']],
+                ['/cars/harrier.html','外観の精度不足で非掲載',['/harrier-80-hev-vs-phev-2022.html']],
+                ['/cars/noah.html','80系を中古で選ぶ場合',['/noah-80-used-check.html','/noah-voxy-90-used-check.html']],
+                ['/cars/voxy.html','90系を選ぶ場合',['/voxy-90-grade-seats-check.html','/noah-voxy-80-used-compare.html']]
+              ]){
+                assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
+                console.error('additional hub review',path,width)
+                await page.waitForFunction(text=>document.body.innerText.includes(text),copy,{timeout:10000})
+                for(const to of links)await page.locator('a[href="'+to+'"]:visible').first().waitFor({state:'visible',timeout:10000})
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+                report.additionalHubWidths++
               }
               for(const [from,to,heading] of [
                 ['/cars/serena.html','/serena-c28-2026-black-edition.html','7席で足りる場合に11万円の価格差を判断する'],
@@ -176,13 +193,13 @@ jobs:
           assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
           assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,4,6,192,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
-          assert.deepEqual([newGrowth.carHubs,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,6,3,3,3,0,0,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'67b815699456c8bb794dabb36a38da42173bb5a8',published:1018,held:25,slots:64,mobileConditions:192,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          assert.deepEqual([newGrowth.carHubs,newGrowth.additionalHubWidths,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,24,6,3,3,3,0,0,0])
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'1a675c4d1876d1b2ddc5dbcea8f994fcf362fedb',published:1018,held:25,slots:64,mobileConditions:192,additionalHubConditions:24,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: carvista-next-1018-64-slot-isolated-evidence
+          name: carvista-night-1018-64-slot-intent-evidence
           path: release-evidence/
           retention-days: 14
 
