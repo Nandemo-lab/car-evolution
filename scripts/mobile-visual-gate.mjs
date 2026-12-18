@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
-import { installMobileQaNetworkGuard, expectedManagedPlacement } from './mobile-qa-request-policy.mjs'
+import { installMobileQaNetworkGuard, expectedManagedPlacement, isExpectedMockIntegrityError } from './mobile-qa-request-policy.mjs'
 
 const base = process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173'
 const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
@@ -34,7 +34,8 @@ const liveAffiliatePaths = new Set([
   '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html',
   '/tanto-la600s-vs-la650s.html',
 ])
-const productionPin = production ? JSON.parse(await readFile(new URL('../config/trend-affiliate-production.json',import.meta.url),'utf8')) : null
+const productionPin = production ? JSON.parse(await readFile(new URL('../config/carvista-live-health-production.json',import.meta.url),'utf8')).affiliate : null
+if(production&&(!productionPin?.managedAffiliate||productionPin.approvedValuationPaths?.length!==12||productionPin.approvedPurchasePaths?.length!==48||new Set([...productionPin.approvedValuationPaths,...productionPin.approvedPurchasePaths]).size!==60))throw Error('Expected exact confirmed 60-placement production scope')
 const networkReports=[]
 await mkdir(outputDir, { recursive: true })
 const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_QA_CHROMIUM_EXECUTABLE
@@ -42,7 +43,8 @@ const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_Q
 try {
   for (const width of widths) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true,serviceWorkers:'block' })
-    networkReports.push(await installMobileQaNetworkGuard(context,base))
+    const network=await installMobileQaNetworkGuard(context,base)
+    networkReports.push(network)
     for (const path of pages) {
       const page = await context.newPage()
       const managedExpected=production?expectedManagedPlacement(path,productionPin,liveAffiliatePaths):null
@@ -53,7 +55,7 @@ try {
       })
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
-      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+      page.on('console', message => { if(message.type()!=='error')return; if(isExpectedMockIntegrityError(message.text(),network)){network.mockIntegrityErrors++;return} errors.push(message.text()) })
       const response = await page.goto(base + path, { waitUntil: 'networkidle' })
       if (production) await page.evaluate(() => { const disclosure = document.querySelector('details[data-vehicle-intent="valuation"]'); if (disclosure) disclosure.open = true })
       // Reveal lazy-loaded comparison and related cards before judging image delivery.
@@ -149,12 +151,13 @@ try {
   }
   if (!production) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1,serviceWorkers:'block' })
-    networkReports.push(await installMobileQaNetworkGuard(context,base))
+    const network=await installMobileQaNetworkGuard(context,base)
+    networkReports.push(network)
     for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
-      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+      page.on('console', message => { if(message.type()!=='error')return; if(isExpectedMockIntegrityError(message.text(),network)){network.mockIntegrityErrors++;return} errors.push(message.text()) })
       const response = await page.goto(base + path, { waitUntil: 'networkidle' })
       await page.evaluate(() => { for (const image of document.images) image.loading = 'eager' })
       await page.evaluate(async () => {

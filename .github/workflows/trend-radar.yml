@@ -70,10 +70,6 @@ jobs:
           result=$?
           set -e
           node scripts/trend-radar-editorial.mjs
-          # Report the failing maker and bounded diagnostic; do not turn a degraded scan into a pass.
-          if [ "$result" -ne 0 ]; then
-            node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("outputs/trend-radar/result.json","utf8"));console.error(JSON.stringify({failedSources:r.sources.filter(s=>!s.ok).map(s=>s.name),errors:r.errors.slice(0,8).map(s=>String(s).slice(0,200))}))'
-          fi
           test "$result" -eq 0
       - uses: actions/upload-artifact@v4
         if: always() && steps.acquisition.outputs.live == 'true'
@@ -158,9 +154,7 @@ jobs:
             const dir=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP,'carvista-pinned-affiliate-'));
             core.setOutput('source_dir',dir);
             fs.writeFileSync(path.join(dir,'package.json'),'{"type":"module"}',{mode:0o600});
-            const { pathToFileURL }=require('url');
-            const { affiliateSourceFiles }=await import(pathToFileURL(path.resolve('scripts/trend-affiliate-inventory.mjs')));
-            const files=affiliateSourceFiles(pin);
+            const files=pin.managedAffiliate===true?['affiliate.js','managed-affiliate.js']:['affiliate.js'];
             for(const name of files){
               const result=await github.rest.repos.getContent({...context.repo,path:`src/${name}`,ref:pin.sourceSha});
               if(Array.isArray(result.data)||result.data.encoding!=='base64'||typeof result.data.content!=='string') throw Error('Pinned source unavailable');
@@ -175,7 +169,7 @@ jobs:
           cleanup() {
             rm -f "$SITEMAP"
             if [[ "$SOURCE_DIR" == "$RUNNER_TEMP"/carvista-pinned-affiliate-* ]]; then
-              rm -f "$SOURCE_DIR/affiliate.js" "$SOURCE_DIR/managed-affiliate.js" "$SOURCE_DIR/affiliate-link-visibility.js" "$SOURCE_DIR/package.json"
+              rm -f "$SOURCE_DIR/affiliate.js" "$SOURCE_DIR/managed-affiliate.js" "$SOURCE_DIR/package.json"
               rmdir "$SOURCE_DIR" 2>/dev/null || true
             fi
           }
@@ -262,4 +256,3 @@ jobs:
             const title = '[Trend Radar] 定期調査の実行失敗';
             const issues = await github.paginate(github.rest.issues.listForRepo,{...context.repo,state:'open',per_page:100});
             for(const issue of issues.filter(i=>i.title===title)) await github.rest.issues.update({...context.repo,issue_number:issue.number,state:'closed'});
-

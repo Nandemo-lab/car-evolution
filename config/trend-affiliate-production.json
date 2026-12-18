@@ -1,7 +1,7 @@
 {
-  "sourceSha": "8a0403000a41ab84d26572967abc05c43baec275",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50175048866",
-  "confirmedAt": "2026-12-18",
+  "sourceSha": "aa8d507aeabefc3369767f179f21037f254c2432",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50033161767",
+  "confirmedAt": "2026-12-17",
   "urlCount": 1018,
   "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
   "managedAffiliate": true,
@@ -68,7 +68,5 @@
     "/voxy-90-grade-seats-check.html",
     "/voxy80-serena-c27-family-compare.html",
     "/yaris-2020-g-15-six-mt-vs-cvt-used.html"
-  ],
-  "managedVisibility": true,
-  "managedReviewBy": "2026-12-30T23:09:00Z"
+  ]
 }

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {qaRequestAction,expectedManagedPlacement,installMobileQaNetworkGuard} from '../scripts/mobile-qa-request-policy.mjs'
+import {qaRequestAction,expectedManagedPlacement,installMobileQaNetworkGuard,isExpectedMockIntegrityError} from '../scripts/mobile-qa-request-policy.mjs'
 const origin='https://carvista.jp'
 test('browser gate allows only first-party read-only traffic and mocks exact pixels locally',()=>{
   assert.equal(qaRequestAction(origin,origin+'/page.html','GET','document'),'allow')
@@ -37,5 +37,16 @@ test('installed guard never continues a third-party click or impression request'
   await req('https://px.a8.net/svt/ejp','GET','document')
   await req('https://www.googletagmanager.com/gtag/js','GET','script')
   assert.deepEqual(actions,['continued','image/gif','denied','application/javascript'])
-  assert.deepEqual(counts,{allowedFirstParty:1,mockedScript:1,mockedPixel:1,denied:1,deniedResources:['px.a8.net document GET'],externalRequestsAllowed:0})
+  assert.deepEqual(counts,{allowedFirstParty:1,mockedScript:1,mockedPixel:1,denied:1,deniedResources:['px.a8.net document GET'],mockIntegrityErrors:0,externalRequestsAllowed:0})
+})
+
+test('only the exact deliberate mock SRI error is classified separately',()=>{
+  const url='https://static.cloudflareinsights.com/beacon.min.js/v123'
+  const digest='z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=='
+  const error="Failed to find a valid digest in the 'integrity' attribute for resource '"+url+"' with computed SHA-512 integrity '"+digest+"'. The resource has been blocked."
+  assert.equal(isExpectedMockIntegrityError(error,{mockedScript:1}),true)
+  assert.equal(isExpectedMockIntegrityError(error,{mockedScript:0}),false)
+  assert.equal(isExpectedMockIntegrityError(error.replace(digest,'real-mismatch'),{mockedScript:1}),false)
+  assert.equal(isExpectedMockIntegrityError(error.replace(url,'https://carvista.jp/assets/main.js'),{mockedScript:1}),false)
+  assert.equal(isExpectedMockIntegrityError('Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector',{mockedScript:1}),false)
 })

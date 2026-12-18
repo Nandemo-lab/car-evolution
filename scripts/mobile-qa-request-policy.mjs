@@ -15,7 +15,7 @@ export function qaRequestAction(origin, url, method, type) {
   return 'deny'
 }
 export async function installMobileQaNetworkGuard(context, origin) {
-  const counts={allowedFirstParty:0,mockedScript:0,mockedPixel:0,denied:0,deniedResources:[],externalRequestsAllowed:0}
+  const counts={allowedFirstParty:0,mockedScript:0,mockedPixel:0,denied:0,deniedResources:[],mockIntegrityErrors:0,externalRequestsAllowed:0}
   await context.route('**/*', route => {
     const req=route.request()
     const action=qaRequestAction(origin,req.url(),req.method(),req.resourceType())
@@ -42,4 +42,18 @@ export function expectedManagedPlacement(path,pin,legacyPaths,now=Date.now()){
   if(pin.approvedValuationPaths.includes(path))return 'valuation'
   if(pin.approvedPurchasePaths.includes(path))return 'usedCarSearch'
   return null
+}
+
+// A live Cloudflare analytics beacon has SRI. Our intentionally empty response
+// must fail its integrity check instead of executing any third-party script.
+// Only the exact mock digest and allowlisted beacon URL qualify; all other
+// integrity, browser, and first-party resource errors remain real failures.
+const emptySha512='z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=='
+export function isExpectedMockIntegrityError(message, counts) {
+  const match=String(message).match(/^Failed to find a valid digest in the 'integrity' attribute for resource '([^']+)' with computed SHA-512 integrity '([^']+)'\. The resource has been blocked\.$/)
+  if(!match||!counts?.mockedScript||match[2]!==emptySha512)return false
+  try {
+    const url=new URL(match[1])
+    return url.hostname==='static.cloudflareinsights.com'&&qaRequestAction('https://carvista.jp',url.href,'GET','script')==='mock-script'
+  } catch {return false}
 }
