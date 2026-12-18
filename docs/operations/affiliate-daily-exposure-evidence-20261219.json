@@ -151,7 +151,10 @@
       }
     ],
     "definition": "https://support.a8.net/a8/as/faq/2011/08/post_69.html",
-    "asDisplayedNotFinal": true
+    "asDisplayedNotFinal": true,
+    "settledThrough": null,
+    "latestReleaseDay": "2026-12-18",
+    "historicalCutoff": "2026-12-16"
   },
   "gscHistorical": {
     "source": "GSC URL-prefix Web 28d report 11/19–12/16 page table all 440 displayed; exact paths from c6f42fe source allowlists, first matching URL per exact normalized path, absent rows unknown. This window mostly predates the 48-slot launch and entirely predates Insweb live. Observed search result clicks, not PV or affiliate clicks.",
@@ -242,5 +245,44 @@
   "unverified": [
     "Same-settled-day A8 data after 63-slot release, GA4 partner × page × device views/clicks, actual on-device exposures, A8 material-level splits, origin of Carnext peaks, initial Carnext release date, entire historical traffic (GSC excludes non-search), actual billing and net profit."
   ],
-  "next": "Compare full settled days after release, no actual ad exposure tests; compare legacy vs managed only when GA4 registered dimensions permit. Investigate possible renderer/measurement difference with isolated local mock, never alter official creative."
+  "next": "Compare full settled days after release, no actual ad exposure tests; compare legacy vs managed only when GA4 registered dimensions permit. Investigate possible renderer/measurement difference with isolated local mock, never alter official creative.",
+  "ga4": {
+    "source": "GA4 CarVista event-name report and read-only standard secondary-dimension reports; 12/19 JST observation. Report list initially 11/20–12/17, after navigation auto-rolled to 11/21–12/18.",
+    "initialEventWindow": {
+      "start": "2026-11-20",
+      "end": "2026-12-17",
+      "rowCount": 38,
+      "pageViews": 1715,
+      "users": 1093,
+      "events": 8304,
+      "observedEvents": {
+        "click_vehicle_valuation": 1,
+        "view_legacy_affiliate": 1
+      },
+      "noVisibleRows": [
+        "click_used_car_search",
+        "click_auto_insurance_quote",
+        "view_managed_affiliate"
+      ]
+    },
+    "detailWindow": {
+      "start": "2026-11-21",
+      "end": "2026-12-18",
+      "event": "click_vehicle_valuation",
+      "eventTotal": 1,
+      "pageBreakdown": [
+        {
+          "pagePath": "/cars/voxy.html",
+          "eventCount": 1
+        }
+      ],
+      "deviceBreakdown": [
+        {
+          "device": "desktop",
+          "eventCount": 1
+        }
+      ],
+      "note": "Separate secondary-dimension tables, not joint event-level export; both one event. Event on legacy ads page; no A8 click identity match. 12/18 may be unsettled. No post-release comparison claimed."
+    }
+  }
 }
