@@ -5,21 +5,24 @@ import { comparisonNextLinks,purchaseDecisionLinks } from '../src/comparison-nex
 import nbox from '../src/data/comparisons/n-box-jf1-zenki-kouki.js'
 
 test('high-intent Noah and N-BOX comparison routes keep relevant next decisions separate from advertising',()=>{
- const cases=[[noah,['/noah-80-2019-x-gas-eight-vs-hybrid-x-seven-family-cash.html','/noah-voxy-90-used-check.html']], [nbox,['/nbox-jf1-2015-turbo-slide-rear-seat-used.html','/used-car-estimate-repair-warranty-total.html']]]
+ const cases=[[noah,['/parking-clearance.html','/noah-80-2019-x-gas-eight-vs-hybrid-x-seven-family-cash.html','/noah-voxy-90-used-check.html']], [nbox,['/nbox-jf1-2015-turbo-slide-rear-seat-used.html','/used-car-estimate-repair-warranty-total.html']]]
  for(const [data,targets] of cases){
    assert.equal(data.links.length,3)
-   assert.equal((purchaseDecisionLinks(data).match(/<a /g)||[]).length,2)
+   assert.equal((purchaseDecisionLinks(data).match(/<a /g)||[]).length,targets.length)
+   assert.deepEqual(data.purchaseLinks.map(x=>x.href),targets)
    assert.doesNotMatch(purchaseDecisionLinks(data),/<img|onclick|https?:/)
    assert.ok(data.links.some(x=>x.href===data.historyHref))
    assert.equal(new Set(data.purchaseLinks.map(x=>x.href)).size,data.purchaseLinks.length)
    for(const target of targets){
      const link=data.purchaseLinks.find(x=>x.href===target)
      assert.ok(link&&link.title&&link.text,target)
+     assert.ok(purchaseDecisionLinks(data).includes('href="'+target+'"'),target)
      assert.match(link.href,/^\/[a-z0-9-]+\.html$/)
      assert.doesNotMatch(link.href,/\?|#|https?:/)
    }
  }
- assert.match(noah.purchaseLinks[0].text,/8席が必要か/)
+ assert.match(noah.purchaseLinks.find(x=>x.href.includes('family-cash')).text,/8席が必要か/)
+ assert.match(noah.purchaseLinks.find(x=>x.href==='/parking-clearance.html').text,/公式の車体全幅.*自分で測った.*ミラー.*ドア開閉.*実車/)
  assert.match(nbox.purchaseLinks.find(x=>x.href.includes('turbo-slide')).text,/別の条件/)
 })
 

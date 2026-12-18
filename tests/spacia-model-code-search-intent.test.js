@@ -6,16 +6,18 @@ import { readFile } from 'node:fs/promises'
 test('Spacia model-code landing page answers the observed model-year queries without inventing a fourth generation', () => {
   assert.match(spacia.seo.title, /スペーシアの型式・年式一覧/)
   for (const code of ['MK32S', 'MK42S', 'MK53S', 'MK94S', 'MK54S']) {
-    assert.ok(spacia.seo.title.includes(code), code)
+    assert.ok(spacia.seo.description.includes(code), code)
+    assert.ok(spacia.generationGuide.items.some(item => item.meta.includes(code)), code)
     assert.ok(spacia.generationGuide.intro.includes(code), code)
   }
   assert.equal(spacia.generations.length, 3)
-  assert.match(spacia.seo.title, /MK54SとMK94Sの違い/)
-  assert.match(spacia.seo.description, /MK54SとMK94Sは同じ3代目、MK53Sは2代目/)
-  assert.match(spacia.seo.description, /2015年改良とターボの違い、中古車の年式・型式の調べ方/)
+  assert.match(spacia.seo.title, /3世代・5型式/)
+  assert.equal(spacia.generationGuide.open,true)
+  assert.match(spacia.seo.description, /MK53S（2017年）は2代目、MK54SとMK94S（2023年）は同じ3代目/)
+  assert.match(spacia.seo.description, /2015年改良.*ターボの違い.*中古車選び/)
   assert.match(spacia.generationGuide.intro, /MK54SとMK94Sは別世代という意味ではありません/)
   assert.ok(spacia.references.items.some(item => item.url === 'https://www.suzuki.co.jp/about/csr/environmental_info/pdf/spacia.pdf'))
-  assert.ok(spacia.quickGuide.links.some(link => link.href === '/spacia-model-code-years.html'))
+  assert.deepEqual(spacia.quickGuide.links.map(link=>link.href),['/spacia-model-code-years.html','/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html','/spacia-mk53s-used-check.html','/spacia-mk53s-vs-mk94s.html','/compare-n-box-spacia.html'])
 })
 
 test('linked model-code guide lists all five codes and separates turbo from 4WD', async () => {

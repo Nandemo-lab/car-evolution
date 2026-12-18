@@ -176,9 +176,10 @@ export default {
   // worse than the original mismatch). Removed so Home's mini-card falls
   // back to heroImage like SOLIO's own card does.
   seo: {
-    title: 'スペーシア歴代の型式・年式一覧｜3世代・5型式の見分け方 | CarVista',
-    description: 'MK32S（2013年）、MK42S（2015年改良）、MK53S（2017年）、MK94S・MK54S（2023年）。3世代の顔と型式を写真風制作画像で照合し、車検証・中古車のグレード確認へ進めます。',
+    title: 'スペーシアの型式・年式一覧｜3世代・5型式の見分け方 | CarVista',
+    description: 'MK32S（2013年）、MK42S（2015年改良）、MK53S（2017年）は2代目、MK54SとMK94S（2023年）は同じ3代目。型式と年式、ターボの違いを写真風制作画像・車検証・公式資料で照合し、中古車選びへ。',
   },
   defaultIndex: 2,
   generations,
 }
+

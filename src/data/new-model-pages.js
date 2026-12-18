@@ -27,8 +27,8 @@ export const newModelPages = {
   },
   "rav4-50-vs-60.html": {
     "name": "RAV4 50系と60系の違い",
-    "title": "RAV4 50系・60系の違い｜サイズ・全長・車幅・高さ比較 | CarVista",
-    "description": "50系HYBRID Gと60系HEV Zは全長4,600mm・全幅1,855mmが同じ。全高1,685／1,680mm、最小回転半径5.5／5.7m。公式諸元と駐車場の有効幅で比較。Adventure・PHEVは別仕様です。",
+    "title": "RAV4 50系と60系の違い｜サイズ・全長・車幅・高さ比較 | CarVista",
+    "description": "50系HYBRID G（2019年）と60系HEV Z（2025年）。全長4,600mm・全幅1,855mmは同じ。全高1,685／1,680mm、最小回転半径5.5／5.7m。駐車場の有効幅で比較。AdventureやPHEVは別仕様です。",
     "image": "/images/cars/rav4/axan64-2025-hev-z.webp",
     "models": [
       {
