@@ -24,12 +24,17 @@ export function reviewInventory(xml, pin, source, managed, now = Date.now()) {
       !Number.isSafeInteger(pin.urlCount) || !Array.isArray(pin.approvedValuationPaths) || !Array.isArray(pin.approvedPurchasePaths)) {
     throw new Error('Invalid owner-confirmed source pin')
   }
+  // A third campaign becomes recognized only after a protected release explicitly pins its reviewed URLs.
+  const insurancePinned=Object.hasOwn(pin,'approvedInsurancePaths')
+  if(insurancePinned && (!pin.managedAffiliate || !Array.isArray(pin.approvedInsurancePaths) ||
+      new Set(pin.approvedInsurancePaths).size!==pin.approvedInsurancePaths.length)) throw new Error('Invalid owner-confirmed insurance placement pin')
   const paths = pathsFromSitemap(xml)
   const inventoryMatchesPin = paths.length===pin.urlCount && pathHash(paths)===pin.publishedPathsSha256
   if (!inventoryMatchesPin) return { sourceSha:pin.sourceSha, releaseEvidence:pin.releaseEvidence, urlCount:paths.length,
     inventoryMatchesPin:false, status:'review-pin-update-required', currentContractVerified:false, outboundAdvertisingRequests:0 }
   const observed={ valuation:[], usedCarSearch:[] }
   const effective={ valuation:[], usedCarSearch:[] }
+  if(insurancePinned){observed.insuranceQuote=[];effective.insuranceQuote=[]}
   const errors=[]
   const managedEnabled=pin.managedAffiliate===true
   const asOf=managedEnabled?Date.parse(pin.confirmedAt):now
@@ -61,6 +66,7 @@ export function reviewInventory(xml, pin, source, managed, now = Date.now()) {
   }
   if(!same(observed.valuation,pin.approvedValuationPaths)) errors.push('Valuation placement inventory differs from owner-confirmed policy')
   if(!same(observed.usedCarSearch,pin.approvedPurchasePaths)) errors.push('Purchase placement inventory differs from owner-confirmed policy')
+  if(insurancePinned && !same(observed.insuranceQuote,pin.approvedInsurancePaths)) errors.push('Insurance placement inventory differs from owner-confirmed policy')
   const programs = Object.fromEntries(Object.entries(source.affiliateDestinations).map(([key,p])=>{
     const structureValid=source.isAuthenticA8Creative(p.creativeHtml)
     const configuredEnabled=source.affiliatePublication.enabled===true && p.enabled===true && p.status==='approved'
