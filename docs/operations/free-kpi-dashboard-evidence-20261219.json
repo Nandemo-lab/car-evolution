@@ -211,7 +211,38 @@
     "githubAdditionalBillingUsdLastSaved": 0,
     "githubActionsRemaining": null,
     "vercelUsage": null,
-    "monthlyNetProfit": null
+    "monthlyNetProfit": null,
+    "latestOfficialDashboards": {
+      "observedJst": "2026-12-19 08:24",
+      "cloudflare": {
+        "sharedUtcCalendarDay": "2026-12-18",
+        "requests": 5022,
+        "limit": 100000,
+        "remainingAtObservation": 94978,
+        "observabilityEvents": 4720,
+        "observabilityEventLimit": 200000,
+        "carvistaWorker": "carvista-static",
+        "activeVersionShort": "9460255d",
+        "activePercent": 100,
+        "carvistaMetrics": null,
+        "reason": "Dashboard: Metrics is unavailable for Workers with only static assets. Requests for this kind of Worker are served at no charge."
+      },
+      "github": {
+        "accountPlan": "Free",
+        "billingWindow": "2026-12-01–12-31",
+        "actionsGrossUsd": 160.16,
+        "actionsDiscountUsd": 160.18,
+        "actionsBillableUsd": 0,
+        "computeIncludedUsd": 12,
+        "computeUsedUsd": 7.54,
+        "computeRemainingUsd": 4.46,
+        "actionsStorageUsedGb": 0,
+        "actionsStorageIncludedGb": 0.5,
+        "carvistaGrossUsd": 94.25,
+        "exactRemainingMinutes": null,
+        "note": "Compute included credit denominated in USD; not exact minutes nor net CarVista expense. Do not assume indefinite capacity."
+      }
+    }
   },
   "production": {
     "lastVerifiedSource": "c6f42fe4939f9cc9082fcbe9216b837d4309b236",
@@ -235,5 +266,20 @@
     "realAdClicks": 0,
     "realImpressions": 0,
     "publicDeployment": false
+  },
+  "authentication": {
+    "githubRepositorySecrets": "No repository secrets; existing Cloudflare deployment/read environment names only; no Google API credential established.",
+    "productionEnvironment": {
+      "name": "carvista-production",
+      "requiredReviewers": true,
+      "adminBypass": false,
+      "allowedBranches": [
+        "main"
+      ],
+      "settingsChanged": false
+    },
+    "googleDashboardAccess": "verified",
+    "googleApiAccess": "not established",
+    "a8": "reauthentication_required"
   }
 }
