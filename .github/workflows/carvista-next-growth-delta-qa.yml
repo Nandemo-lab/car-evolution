@@ -1,4 +1,4 @@
-name: CarVista FREED and parking delta review
+name: CarVista approved insurance placement delta review
 on:
   push:
     branches: ['codex/carvista-next-growth-delta-qa-20261218']
@@ -12,18 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1ac6e362e211f4648826e579f9826de479030e43
+          ref: 426908238a263b9d931adbed459305a4558ab5e0
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact source and changed unit tests
+      - name: Verify exact source and existing ad contracts
         run: |
-          test "$(git rev-parse HEAD)" = '1ac6e362e211f4648826e579f9826de479030e43'
+          test "$(git rev-parse HEAD)" = '426908238a263b9d931adbed459305a4558ab5e0'
+          test "$(git rev-parse HEAD^)" = '1ac6e362e211f4648826e579f9826de479030e43'
+          test "$(git diff --name-only HEAD^ HEAD | sort | tr '\n' ' ')" = 'src/affiliate.js src/managed-affiliate.js tests/managed-affiliate.test.js '
           npm ci --no-audit --no-fund
-          node --test tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
+          node --test tests/managed-affiliate.test.js
           npm run build > /tmp/carvista-delta-build.log 2>&1 || { tail -20 /tmp/carvista-delta-build.log; exit 1; }
-      - name: Review route inventory and local browser only
+      - name: Verify local insurance and retained ad slots only
         run: |
           mkdir -p delta-evidence
           node --input-type=module <<'NODE'
@@ -33,7 +36,11 @@ jobs:
           const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1])
           assert.equal(urls.length,1043)
           assert.equal(new Set(urls).size,1043)
-          console.log('1043 unique build paths')
+          const page=readFileSync('dist/car-tax-insurance-maintenance-budget.html','utf8')
+          assert.match(page,/data-affiliate-page-disclosure/)
+          assert.match(page,/data-managed-affiliate-root/)
+          assert.doesNotMatch(page,/https:\/\/px\.a8\.net|https:\/\/www15\.a8\.net/)
+          console.log('1043 unique paths, static disclosure and inert marker present')
           NODE
           npm install --prefix "$RUNNER_TEMP/carvista-delta" --no-save --package-lock=false playwright@1.64.1
           "$RUNNER_TEMP/carvista-delta/node_modules/.bin/playwright" install chromium
@@ -41,60 +48,57 @@ jobs:
           python3 -m http.server 4182 --bind 127.0.0.1 --directory dist >/tmp/carvista-delta-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:4182/parking-clearance.html >/dev/null && break; sleep 1; done
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:4182/car-tax-insurance-maintenance-budget.html >/dev/null && break; sleep 1; done
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
           import {writeFileSync} from 'node:fs'
+          import {managedCampaigns} from './src/affiliate.js'
           const {chromium}=await import(process.env.PW)
           const browser=await chromium.launch()
           const origin='http://127.0.0.1:4182', checked=[]
+          const creative=managedCampaigns.insuranceQuote.creativeHtml
+          const href=creative.match(/href="([^"]+)"/)[1], src=creative.match(/src="([^"]+)"/)[1]
           try {
             for(const width of [375,390,430]){
               const context=await browser.newContext({viewport:{width,height:860},isMobile:true,hasTouch:true})
               await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
               const page=await context.newPage()
-              await page.goto(origin+'/cars/freed.html')
-              await page.locator('.generation-quick-guide-heading span').waitFor({state:'visible'})
-              assert.match(await page.locator('.generation-quick-guide-heading span').innerText(),/GT系とは2024年6月発売の3代目/)
-              await page.locator('#generation-guide-summary').click()
-              assert(await page.locator('.generation-guide-heading span').filter({hasText:'GT系とは2024年6月発売の3代目'}).isVisible())
-              assert.match(await page.title(),/歴代の顔・年式一覧.*GT系とは/)
-              for(const href of ['/freed-model-code-years.html','/freed-2026-air-ex-five-vs-crosstar.html','/freed-2024-seats-used-check.html'])assert(await page.locator('a[href="'+href+'"]').count())
+              await page.goto(origin+'/car-tax-insurance-maintenance-budget.html')
+              const notice=page.locator('[data-affiliate-page-disclosure]')
+              assert(await notice.isVisible())
+              assert((await notice.boundingBox()).y<860)
+              const ad=page.locator('[data-managed-program="insuranceQuote"]')
+              await ad.waitFor({state:'visible'})
+              assert.equal(await page.locator('[data-managed-program]').count(),1)
+              assert.equal(await ad.locator('a').getAttribute('href'),href)
+              assert.equal(await ad.locator('img').getAttribute('src'),src)
+              assert.match(await ad.locator('a').innerText(),/無料の自動車保険一括見積もりサービス/)
+              assert.equal(await ad.getAttribute('data-offer'),'auto-insurance-quote')
+              assert.equal(await ad.getAttribute('data-placement'),'insurance-decision')
+              assert.match(await ad.locator('..').innerText(),/PR・広告/)
+              await ad.scrollIntoViewIfNeeded()
+              assert(await ad.locator('a').isVisible())
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-              await page.goto(origin+'/parking-clearance.html')
-              const picker=page.locator('#parking-verified-spec'), search=page.locator('#parking-spec-query')
-              await page.waitForFunction(()=>document.querySelector('#parking-verified-spec').options.length>3000)
-              const total=await picker.locator('option').count()
-              await search.fill('ノア 2022')
-              const matches=await picker.locator('option').count()
-              assert(matches>1 && matches<total)
-              await picker.selectOption({index:1})
-              const chosen=await picker.inputValue(), dimensions=await page.locator('[name=carLength]').inputValue()
-              assert(chosen && Number(dimensions)>0)
-              await search.fill('フリード')
-              assert.equal(await picker.inputValue(),chosen)
-              assert.equal(await page.locator('[name=carLength]').inputValue(),dimensions)
-              assert.match(await page.locator('#parking-spec-count').innerText(),/選択中の仕様を保持/)
-              await search.fill('zzzz-unmatched-123456789')
-              assert.equal(await picker.locator('option').count(),2)
-              await search.fill('')
-              assert.equal(await picker.locator('option').count(),total)
-              await picker.selectOption('')
-              for(const [name,value] of Object.entries({carLength:'4695',carWidth:'1730',carHeight:'1895',spaceLength:'5000',spaceWidth:'2500',limitHeight:'2100',sideMargin:'300'}))await page.locator('[name='+name+']').fill(value)
-              await page.locator('#parking-clearance-form button[type=submit]').click()
-              const result=await page.locator('#parking-clearance-result').innerText()
-              for(const n of ['305 mm','770 mm','385 mm','205 mm'])assert(result.includes(n))
-              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
-              checked.push({width,freed:true,parking:true,allOptions:total-1,noahMatches:matches-1,retained:true,manualArithmetic:true})
+              for(const [path,key] of [['/rav4-50-x-gas-ff-vs-4wd-used.html','usedCarSearch'],['/noah-70-used-check.html','valuation']]){
+                await page.goto(origin+path)
+                const old=page.locator('[data-managed-program="'+key+'"]')
+                await old.waitFor({state:'visible'})
+                assert.equal(await page.locator('[data-managed-program]').count(),1)
+                assert.equal(await old.locator('a').getAttribute('href'),managedCampaigns[key].creativeHtml.match(/href="([^"]+)"/i)[1])
+                assert.equal(await old.locator('img').getAttribute('src'),managedCampaigns[key].creativeHtml.match(/src="([^"]+)"/i)[1])
+              }
+              await page.goto(origin+'/car-insurance-deductible-compare.html')
+              assert.equal(await page.locator('[data-managed-program], [data-managed-affiliate-root]').count(),0)
+              checked.push({width,insurance:true,noticeFirstView:true,retainedStock:true,retainedValuation:true,nonTargetNoAd:true})
               await context.close()
             }
           }finally{await browser.close()}
-          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'1ac6e362e211f4648826e579f9826de479030e43',checked,externalRequestsAllowed:0},null,2))
-          console.log(JSON.stringify({checked,externalRequestsAllowed:0}))
+          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'426908238a263b9d931adbed459305a4558ab5e0',checked,externalRequestsAllowed:0,adClicks:0,publicDeployment:false},null,2))
+          console.log(JSON.stringify({checked,externalRequestsAllowed:0,adClicks:0}))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: carvista-freed-parking-delta-evidence
+          name: carvista-insurance-placement-delta-evidence
           path: delta-evidence/
           retention-days: 7
