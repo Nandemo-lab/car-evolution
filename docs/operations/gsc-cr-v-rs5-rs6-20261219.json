@@ -1,0 +1,58 @@
+{
+  "site": "carvista.jp",
+  "page": "/cars/cr-v.html",
+  "window": {
+    "start": "2026-11-19",
+    "end": "2026-12-16"
+  },
+  "pageTotals": {
+    "clicks": 0,
+    "impressions": 104,
+    "ctr": 0,
+    "position": 8.4
+  },
+  "queryRows": [
+    [
+      "新型cr-v 型式",
+      0,
+      3,
+      9.3
+    ],
+    [
+      "cr-v rs6",
+      0,
+      1,
+      7
+    ],
+    [
+      "cr-v 歴代",
+      0,
+      2,
+      26.5
+    ],
+    [
+      "crv 歴代",
+      0,
+      1,
+      3
+    ],
+    [
+      "crv グレード",
+      0,
+      1,
+      43
+    ]
+  ],
+  "fields": [
+    "query",
+    "clicks",
+    "impressions",
+    "position"
+  ],
+  "reason": "Current type facts in evolution notes, but no dedicated 3-item quick guide; isolated rendered placement remains to be checked. Exact variants small; not a CTR guarantee. Introduce visible grade and price distinctions, official launch prices not live quotes, unchanged SEO title and description.",
+  "officialSources": [
+    "https://global.honda/jp/news/2026/4260226-cr-v.html",
+    "https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf"
+  ],
+  "status": "isolated-followup-not-merged"
+}

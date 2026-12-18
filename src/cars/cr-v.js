@@ -13,6 +13,19 @@ export default {
   references:{checkedAt:'2026年11月7日',items:[{generations:'6代目',label:'Honda 新型CR-V発売資料',url:'https://global.honda/jp/news/2026/4260226-cr-v.html'},{generations:'6代目',label:'Honda CR-V主要諸元表',url:'https://www.honda.co.jp/CR-V/common/pdf/cr-v_spec_list.pdf'},{generations:'歴代',label:'Honda CR-V 30周年資料',url:'https://global.honda/jp/news/2025/4251009.html'}]},
   tagline:'初代RD系から2026年RS系まで6世代。型式と顔で見分ける。',heroImage:'/images/cars/cr-v/cr-v-2026-studio-v1.webp',homeCardImage:'/images/top-cards/cr-v.webp',
   generationGuide:{title:'CR-Vの6世代',intro:'国内販売の空白期間を近い世代へ丸めず、型式と発売時期で確認します。',layout:'chronology',items:generations.map(g=>({title:`${g.era} ${g.title}`,description:g.facelift.note,meta:`${g.code} · ${g.period}`}))},
+  quickGuide: {
+    title:'2026年新型CR-VのRS5・RS6を購入条件で見分ける',
+    intro:'国内6代目は2026年2月27日発売。6AA-RS5はe:HEV RSのFF、6AA-RS6は4WDです。RS6には通常のRSとBLACK EDITIONの2タイプがあり、RS6という型式だけではグレードを特定できません。いずれも5人乗りです。',
+    items:[
+      {title:'RS5 FFとRS6 4WDの本体差',text:'発売時の税込メーカー希望小売価格はRS FF 5,122,700円、RS 4WD 5,392,200円で269,500円差。駆動方式以外の装備・タイヤ、維持費、見積総額を同条件で比較します。通常の使用環境で4WDが必要か確認してから支払額を決めます。'},
+      {title:'RS6同士でも装備に違い',text:'BLACK EDITIONは4WDで発売時税込5,779,400円。通常RS 4WDとの差387,200円には外内装やHonda SENSING 360などの設定差があります。車検証の型式と装備表、販売車の実際の装備を照合して選びます。'},
+      {title:'旧型中古車と比較する条件',text:'発売時のメーカー希望小売価格は現在の実際の支払額ではなく、保険料・登録・税（消費税を除く）・リサイクル費などを含みません。購入候補の年式・保証・整備・後席・荷室の使い方と、諸費用を含めた同条件の見積を確認します。'},
+    ],
+    links:[
+      {href:'/crv-rs-harrier80-2026-family-choice.html',label:'新型CR-Vとハリアーの家族向け比較'},
+      {href:'/choose-two-vehicles.html',label:'2台の購入・維持費を同条件で比較'},
+    ],
+  },
   evolutionNotes:[{title:'6代目の顔',text:'薄いLEDランプ、水平なグリル、大きな黒い下部開口が目印です。掲載画像はRS・FFで、BLACK EDITIONの黒い加飾を全車標準と見なしません。',meta:'e:HEV RS'},{title:'型式と駆動',text:'FFは6AA-RS5、4WDは6AA-RS6。BLACK EDITIONは4WD専用のため、RS・FFと価格・駆動を同じ条件にしないでください。',meta:'2026年発売時'},{title:'安全装備の選び方',text:'Honda SENSING 360はBLACK EDITIONに設定。通常のe:HEV RSで同装備を前提にせず、希望する支援機能とグレードを公式装備表で照合します。',meta:'グレード別条件'},{title:'販売空白',text:'4代目終了後と5代目終了後に国内販売の空白があります。初度登録年だけで海外仕様へ寄せません。',meta:'国内系譜'}],
   guides:[{href:'/crv-rs-harrier80-2026-family-choice.html',label:'CR-V RSとハリアー80系',description:'後席調整と旧型中古車の保証を比べる。',image:'/images/cars/cr-v/cr-v-2026-studio-v1.webp'},{href:'/cars/vezel.html',label:'VEZELを見る',description:'HondaコンパクトSUVの世代。'},{href:'/cars/forester.html',label:'FORESTERを見る',description:'SUBARU SUVの6世代。',image:'/images/top-cards/forester.webp'},{href:'/cars/rav4.html',label:'RAV4を見る',description:'トヨタSUVの歴代。',image:'/images/top-cards/rav4.webp'}],
   seo:{title:'CR-V歴代・型式｜初代RDから2026年新型RS5・RS6まで | CarVista',description:'Honda CR-Vの国内6世代を公式資料で整理。RD・RE・RM・RW/RT・RS型式、販売期間、2026年e:HEV RSの外観を確認。'},defaultIndex:5,generations,
