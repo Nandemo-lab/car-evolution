@@ -13,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5156c115cc69af881b8877349aac5fb7f350b899
+          ref: 1799b945fe1209947ec5abdf855a9f5d2b3950e9
           path: candidate
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,8 +35,10 @@ jobs:
           path: prior-evidence
       - name: Validate exact prior source and unchanged ad/route evidence
         run: |
-          test "$(git -C candidate rev-parse HEAD^)" = '72120d6a9229c26ed8d08f4c94a722bb3211efaf'
-          test "$(git -C candidate diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'roomy-tank-thor-justy.html' 'serena-c28-2026-black-edition.html' 'src/cars/spacia.js' 'src/data/comparisons/rav4-50-vs-60.js' 'src/data/new-model-pages.js' 'tests/gsc-real-growth-20261218.test.js')"
+          test "$(git -C candidate rev-parse HEAD^)" = '5156c115cc69af881b8877349aac5fb7f350b899'
+          test "$(git -C candidate rev-parse HEAD^^)" = '72120d6a9229c26ed8d08f4c94a722bb3211efaf'
+          test "$(git -C candidate diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' 'docs/operations/gsc-observation-20261218.json' 'src/cars/spacia.js' 'tests/gsc-real-growth-20261218.test.js')"
+          test "$(git -C candidate diff --name-only HEAD^^ HEAD | sort)" = "$(printf '%s\n' 'docs/operations/gsc-observation-20261218.json' 'roomy-tank-thor-justy.html' 'serena-c28-2026-black-edition.html' 'src/cars/spacia.js' 'src/data/comparisons/rav4-50-vs-60.js' 'src/data/new-model-pages.js' 'tests/gsc-real-growth-20261218.test.js')"
           mkdir -p release-evidence
           node --input-type=module <<'NODE'
           import fs from 'node:fs';import assert from 'node:assert/strict';
@@ -52,7 +54,7 @@ jobs:
       - name: Fixed source all-build and quality gates
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '5156c115cc69af881b8877349aac5fb7f350b899'
+          test "$(git rev-parse HEAD)" = '1799b945fe1209947ec5abdf855a9f5d2b3950e9'
           npm ci
           node --test tests/gsc-real-growth-20261218.test.js
           npm_config_ignore_scripts=true npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
@@ -63,7 +65,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 5156c115cc69af881b8877349aac5fb7f350b899 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 1799b945fe1209947ec5abdf855a9f5d2b3950e9 candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -73,7 +75,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='5156c115cc69af881b8877349aac5fb7f350b899'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='1799b945fe1209947ec5abdf855a9f5d2b3950e9'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -89,6 +91,23 @@ jobs:
           assert.ok(paths.includes(target)&&!sources.some(p=>paths.includes(p)))
           assert.deepEqual(rows.filter(r=>sources.includes(r[0])).sort(),sources.map(p=>[p,target,'308']).sort())
           writeFileSync('release-evidence/staged-legacy-redirects.json',JSON.stringify({sources,target,status:308,configOnly:true,canonicalInSitemap:true,aliasesOutsideSitemap:true}))
+          NODE
+      - name: Reconcile actual Search Console examples against exact current protected inventory
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';import fs from 'node:fs';
+          import {inventory,triage} from './candidate/scripts/gsc-indexing-triage.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const observation=read('candidate/docs/operations/gsc-observation-20261218.json');
+          const manifest=read('candidate/release-staged/phase-n-release-manifest.json');
+          const aliases=read('release-evidence/staged-legacy-redirects.json').sources;
+          const inv=inventory(fs.readFileSync('candidate/release-staged/sitemap.xml','utf8'),manifest.deferredWithoutRedirect,aliases);
+          const csv=paths=>'URL\n'+paths.map(p=>'https://carvista.jp'+p).join('\n')+'\n';
+          const notFound=triage(csv(observation.indexing.notFoundExamples),inv,'not-found'),crawled=triage(csv(observation.indexing.sitemap.crawledNotIndexed),inv,'crawled-not-indexed'),redir=triage(csv([observation.indexing.redirectErrorExample.path]),inv,'redirect');
+          assert.equal(notFound.exampleRows,37);assert.equal(crawled.exampleRows,2);assert.equal(crawled.groups.published.count,2);assert.equal(redir.groups.aliases.count,1);
+          const summary={notFound:Object.fromEntries(Object.entries(notFound.groups).map(([k,v])=>[k,v.count])),crawled:Object.fromEntries(Object.entries(crawled.groups).map(([k,v])=>[k,v.count])),redirectError:Object.fromEntries(Object.entries(redir.groups).map(([k,v])=>[k,v.count])),note:'Historical crawler examples only; no indexing/redirect requests, no assumption of current live errors.'};
+          fs.writeFileSync('release-evidence/gsc-indexing-triage.json',JSON.stringify({observationDate:observation.observedDateJst,notFound,crawled,redir,summary}));
+          console.log('GSC_TRIAGE '+JSON.stringify(summary));
           NODE
       - name: Local safe HTTP and four GSC priority pages (180 mobile proof reused)
         run: |
@@ -127,8 +146,8 @@ jobs:
               const checkLink=async href=>assert(await page.locator('a[href="'+href+'"]').first().isVisible(),path+' '+href)
               if(path==='/cars/spacia.html'){
                 assert.match(state.title,/型式・年式一覧/);assert.match(state.text,/3世代・5型式/);assert.match(state.text,/2015年改良～ MK42S/);assert.match(state.text,/MK94S（自然吸気）／MK54S（ターボ仕様）/)
-                const links=['mk32s','mk42s','mk53s','mk94s'].map(a=>'/spacia-model-code-years.html#'+a)
-                for(const href of links){assert(await page.locator('a[href="'+href+'"]').count());const url=origin+href;const detail=await page.request.get(url);assert.equal(detail.status(),200);assert((await detail.text()).includes('id="'+href.split('#')[1]+'"'))}
+                await checkLink('/spacia-model-code-years.html');await checkLink('/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html');
+                const detail=await page.request.get(origin+'/spacia-model-code-years.html');assert.equal(detail.status(),200);const detailHtml=await detail.text();for(const a of ['mk32s','mk42s','mk53s','mk94s'])assert(detailHtml.includes('id="'+a+'"'))
               }
               if(path==='/rav4-50-vs-60.html'){assert.match(state.title,/サイズ・全長・車幅・高さ/);assert.match(state.text,/1,685mmから1,680mmへ5mm/);assert.match(state.text,/145mm.*120mm/);await checkLink('/parking-clearance.html')}
               if(path==='/serena-c28-2026-black-edition.html'){assert.match(state.text,/3,932,500円ですが定員は8人と7人/);assert.match(state.text,/3,385,800円/);await checkLink('/serena-c28-2026-black-vs-autech-line-seven-eight.html')}
@@ -142,7 +161,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-gsc-priority-delta-evidence
+          name: carvista-gsc-priority-final-evidence
           path: release-evidence/
           retention-days: 7
           if-no-files-found: error
