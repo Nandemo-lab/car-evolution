@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {calendarWindow,collectCarvistaGoogle,CARVISTA_SITE,AFFILIATE_EVENTS} from '../src/free-google-kpi.js'
+import {calendarWindow,monthWindow,monthlyGoogleInput,collectCarvistaGoogle,CARVISTA_SITE,AFFILIATE_EVENTS} from '../src/free-google-kpi.js'
 const opts={gscEnd:'2026-12-16',ga4End:'2026-12-18',gscToken:'mock-gsc',ga4Token:'mock-ga4'}
 const ok=data=>({ok:true,status:200,json:async()=>data})
 test('precise rolling dates and invalid calendar dates',()=>{
@@ -41,4 +41,30 @@ test('empty/malformed response stays unknown and no registered custom dimensions
  const r=await collectCarvistaGoogle({...opts,fetcher:async(url)=>url.includes('webmasters')?ok({rows:[{clicks:'wrong',impressions:10,ctr:0.1,position:4}]}):ok({rows:[]})})
  assert.equal(r.periods[0].gsc.reason,'invalid-response');assert.equal(r.periods[0].ga4.total,null)
  assert.deepEqual(r.details.placementDimensions,[])
+})
+
+test('calendar-month export is separate from rolling periods, and an open month is not fetched',async()=>{
+ const calls=[]
+ const fetcher=async(url,req)=>{
+   const b=JSON.parse(req.body);calls.push(b)
+   if(url.includes('webmasters/v3/'))return ok({rows:[{keys:[],clicks:4,impressions:20,ctr:0.2,position:8}]})
+   return ok({rows:[{metricValues:[{value:'15'},{value:'10'},{value:'23'}]}],metadata:{timeZone:'Asia/Tokyo'}})
+ }
+ assert.deepEqual(monthWindow('2028-02'),{start:'2028-02-01',end:'2028-02-29'})
+ const a=await collectCarvistaGoogle({...opts,includeDetails:false,month:'2026-12',asOfDate:'2026-12-19',fetcher})
+ assert.equal(a.monthly.status,'window-not-closed');assert.equal(calls.length,6)
+ const b=await collectCarvistaGoogle({...opts,includeDetails:false,month:'2026-11',asOfDate:'2026-12-19',ga4SettledThrough:'2026-12-17',fetcher})
+ assert.equal(calls.length,14);assert.deepEqual(b.monthly.window,{start:'2026-11-01',end:'2026-11-30'})
+ assert.equal(b.monthly.input.pageViews,15);assert.equal(b.monthly.input.gscClicks,4)
+ assert.equal(b.monthly.input.monthlyCoverage.gsc.timezone,'America/Los_Angeles')
+ assert.equal(b.monthly.input.monthlyCoverage.ga4.timezone,'Asia/Tokyo')
+ assert.equal(b.monthly.input.operatingCostYen,null);assert.equal(b.monthly.input.adsenseConfirmedYen,null);assert.equal(b.monthly.input.a8Programs,null)
+})
+test('provisional or thresholded monthly Google coverage stays unknown instead of zero',()=>{
+ const gsc={status:'unavailable',reason:'authorization-not-configured'}
+ const ga4={status:'retrieved',coverage:'reported-total',total:{screenPageViews:25,activeUsers:10},quality:{timezone:'Asia/Tokyo',thresholded:true}}
+ const v=monthlyGoogleInput({month:'2026-11',asOfDate:'2026-12-19',gscSettledThrough:'2026-12-16',gsc,ga4})
+ assert.equal(v.pageViews,null);assert.equal(v.gscClicks,null)
+ assert.equal(v.monthlyCoverage.ga4,null);assert.equal(v.monthlyCoverage.gsc,null)
+ assert.throws(()=>monthlyGoogleInput({month:'2026-12',asOfDate:'2026-12-19',gscSettledThrough:'2026-12-16',gsc,ga4}))
 })
