@@ -22,7 +22,8 @@ test('17 page evidence, six exact observed intent gaps implemented, prior candid
 test('Solio 2013 is a trim/engine distinction, not universal, with official evidence',()=>{
   const t=solio.quickGuide.items.map(x=>x.text).join(' ')
   assert.match(t,/2013年11月18日.*DJE.*後期という表記だけでDJEと判断できません/)
-  assert.match(t,/MA36S.*MA37S.*100mm.*MA27S/)
+  assert.match(t,/MA36S.*MA37S.*100mm/)
+  assert.match(t,/MA27S.*MA37S.*MA47S/)
   assert(solio.references.items.some(x=>x.url.includes('/2013/1118/')))
 })
 test('Vellfire distinguishes gas and hybrid codes across the three generations',()=>{
@@ -33,7 +34,7 @@ test('Vellfire distinguishes gas and hybrid codes across the three generations',
   assert(vellfire.references.items.some(x=>x.url.includes('vellfire_spec_201512.pdf')))
 })
 test('Hustler MR31/MR41 and MR52/MR92 differentiate motor assist, turbo and drivetrains',()=>{
-  const t=hustler.quickGuide.items.map(x=>x.text).join(' ')
+  const t=[hustler.quickGuide.intro,...hustler.quickGuide.items.map(x=>x.text)].join(' ')
   assert.match(t,/MR41S.*2015年5月.*12月.*MR31S/)
   assert.match(t,/MR52S.*ターボ.*MR92S.*自然吸気.*2WD・4WD/)
   assert(hustler.references.items.some(x=>x.url.includes('/2015/1207/')))
@@ -55,9 +56,11 @@ test('Esquire exact launch and facelift dates, Crosstrek codes and Harrier trans
  assert.match(harrier.quickGuide.intro,/2020年6月17日.*精度不足で非掲載.*公式写真/)
 })
 test('high-traffic hubs expose existing reader purchase checks, not new ads',()=>{
- const targets=car=>car.quickGuide.links.map(x=>x.href)
+ const targets=car=>car.guides.slice(0,2).map(x=>x.href)
  for(const link of ['/noah-80-used-check.html','/noah-voxy-90-used-check.html'])assert(targets(noah).includes(link))
  for(const link of ['/voxy-90-grade-seats-check.html','/noah-voxy-80-used-compare.html'])assert(targets(voxy).includes(link))
+ for(const car of [solio,noah,voxy]){assert.equal(car.quickGuide.items.length,3);assert.equal(car.quickGuide.links.length,2)}
+ for(const car of [vellfire,hustler])assert.equal(car.quickGuide.items.length,3)
  assert.equal(directPlacementCount(e),4)
  function directPlacementCount(x){return x.additionalOrganicNavigation.changes.reduce((s,r)=>s+r.links.length,0)}
 })

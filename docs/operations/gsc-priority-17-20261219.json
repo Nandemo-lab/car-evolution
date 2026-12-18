@@ -381,7 +381,7 @@
       {
         "page": "/cars/noah.html",
         "observedSearchClicks": 83,
-        "surface": "Existing contextual 80/90 purchase guides in quickGuide; already linked in wider guide collection; no increased ad count.",
+        "surface": "Existing contextual 80/90 purchase guide cards moved to first two entries in the guides section; quickGuide retains 3 points/2 links, no new ad.",
         "links": [
           "/noah-80-used-check.html",
           "/noah-voxy-90-used-check.html"
@@ -390,12 +390,13 @@
       {
         "page": "/cars/voxy.html",
         "observedSearchClicks": 72,
-        "surface": "Existing 90-seat and 80-family budget checks earlier in quickGuide; no advertisement or new placement.",
+        "surface": "Existing 90-seat and 80-family budget cards moved to first two entries in the guides section; quickGuide retains 3 points/2 links, no new ad.",
         "links": [
           "/voxy-90-grade-seats-check.html",
           "/noah-voxy-80-used-compare.html"
         ]
       }
-    ]
+    ],
+    "note": "Do not add hidden items: renderer shows first 3 quick-guide points and first 2 quick links. Existing guide cards reordered rather than adding invisible duplicates."
   }
 }
