@@ -78,6 +78,8 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
   const w=windows[1]
   if(includeDetails){
     const gscPages=await query(w.gsc,['page']),gscQueries=await query(w.gsc,['query'])
+    // One bounded joint report supports intent review; GSC top rows omit other queries.
+    const gscPageQueries=await query(w.gsc,['page','query'])
     const ga4Pages=await run(w.ga4,['pagePath'],['screenPageViews'])
     const md=await a(GA+'/metadata')
     const names=md.status==='retrieved'&&Array.isArray(md.data?.dimensions)?md.data.dimensions.map(x=>x.apiName):[]
@@ -86,7 +88,7 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     const eventDims=['eventName','pagePath','deviceCategory']
     const ga4Events=await run(w.ga4,eventDims,['eventCount'],filter)
     const ga4PlacementEvents=optional.length?await run(w.ga4,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
-    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,ga4Pages,ga4Events,ga4PlacementEvents,placementDimensions:optional,metadataStatus:md.status}
+    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4Events,ga4PlacementEvents,placementDimensions:optional,metadataStatus:md.status}
   }
   for(const path of inspectPaths){
     const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
