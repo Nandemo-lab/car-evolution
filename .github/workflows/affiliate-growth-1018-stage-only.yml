@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/affiliate-growth-1018-stage-only.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -12,19 +13,52 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 49792ff3a18bac67f275f702c36d19c26c5d11c7
+          ref: 9453002737d48233238574ec2c3b161cfe4b08aa
           path: candidate
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fixed source all-build and quality gates
+      - name: Verify exact previous run and artifact before reuse
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const previous=await github.rest.actions.getArtifact({...context.repo,artifact_id:17179808404});
+            const a=previous.data;
+            if(a.expired||a.name!=='carvista-next-1018-60-mileage-held-evidence'||a.digest!=='sha256:b37eb726bcd0738073e39acf523acf306277c792f432dc18d530bcb88d22b559'||a.workflow_run?.id!==50190357004||a.workflow_run?.head_sha!=='1f336d5c71e17181a15df5fe5a7f3c13de46a503')throw Error('Exact prior artifact identity mismatch');
+            const run=await github.rest.actions.listJobsForWorkflowRun({...context.repo,run_id:50190357004});
+            const j=run.data.jobs.find(x=>x.id===154785810865);
+            if(!j||j.steps.find(x=>x.name==='Fixed source all-build and quality gates')?.conclusion!=='success'||j.steps.find(x=>x.name==='Exact 1018 live sitemap and 25 held paths, no publication')?.conclusion!=='success')throw Error('Prior exact build/package gate not successful');
+      - uses: actions/download-artifact@v4
+        with:
+          name: carvista-next-1018-60-mileage-held-evidence
+          run-id: 50190357004
+          github-token: ${{ github.token }}
+          path: prior-evidence
+      - name: Validate prior evidence and exact code delta
+        run: |
+          test "$(git -C candidate rev-parse HEAD^)" = '49792ff3a18bac67f275f702c36d19c26c5d11c7'
+          test "$(git -C candidate diff --name-only HEAD^ HEAD)" = 'scripts/staged-decision-interactions.mjs'
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';import fs from 'node:fs';
+          const read=name=>JSON.parse(fs.readFileSync('prior-evidence/'+name,'utf8'));
+          const m=read('phase-n-release-manifest.json'),http=read('staged-http.json'),browser=read('staged-browser.json'),ads=read('staged-managed-ads.json'),legacy=read('staged-legacy-ads.json');
+          assert.equal(m.candidateSha,'49792ff3a18bac67f275f702c36d19c26c5d11c7');assert.equal(m.stagedUrlCount,1018);assert.equal(m.deferredUrlCount,25);assert.equal(m.publicationPerformed,false);
+          assert.deepEqual([http.published,http.excluded,http.checked,http.failureCount],[1018,25,1043,0]);
+          assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0]);
+          assert.deepEqual([ads.authorizedStockPages,ads.authorizedAdditionalValuationPages,ads.legacyValuationPages,ads.mobileConditions,ads.realAdClicks,ads.realImpressions],[48,6,6,180,0,0]);
+          assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0]);
+          fs.mkdirSync('release-evidence',{recursive:true});
+          for(const name of ['phase-n-release-manifest.json','staged-http.json','staged-browser.json','staged-managed-ads.json','staged-legacy-ads.json'])fs.copyFileSync('prior-evidence/'+name,'release-evidence/reused-'+name);
+          fs.writeFileSync('release-evidence/reused-evidence.json',JSON.stringify({runId:50190357004,artifactId:17179808404,artifactDigest:'sha256:b37eb726bcd0738073e39acf523acf306277c792f432dc18d530bcb88d22b559',previousSourceSha:m.candidateSha,onlyChangedPath:'scripts/staged-decision-interactions.mjs',priorBuildPassed:true,priorRouteChecks:1043,priorAdConditions:180}));
+          NODE
+      - name: Build identical content for targeted browser check
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '49792ff3a18bac67f275f702c36d19c26c5d11c7'
+          test "$(git rev-parse HEAD)" = '9453002737d48233238574ec2c3b161cfe4b08aa'
           npm ci
-          node --test tests/aqua-hub-purchase-followup.test.js tests/ownership-mileage-sensitivity.test.js tests/gsc-indexing-triage.test.js tests/new-used-ownership.test.js tests/insurance-deductible-compare.test.js
-          npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
+          npm_config_ignore_scripts=true npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
           sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
@@ -32,7 +66,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 49792ff3a18bac67f275f702c36d19c26c5d11c7 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 9453002737d48233238574ec2c3b161cfe4b08aa candidate/docs/operations/production-baseline.json
           node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node --input-type=module <<'NODE'
@@ -42,7 +76,7 @@ jobs:
           const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
           const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
-          if(m.candidateSha!=='49792ff3a18bac67f275f702c36d19c26c5d11c7'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          if(m.candidateSha!=='9453002737d48233238574ec2c3b161cfe4b08aa'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
           console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
           NODE
           cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
@@ -59,7 +93,7 @@ jobs:
           assert.deepEqual(rows.filter(r=>sources.includes(r[0])).sort(),sources.map(p=>[p,target,'308']).sort())
           writeFileSync('release-evidence/staged-legacy-redirects.json',JSON.stringify({sources,target,status:308,configOnly:true,canonicalInSitemap:true,aliasesOutsideSitemap:true}))
           NODE
-      - name: Local safe HTTP, 60 placement mobile, decision and funding checks
+      - name: Targeted safe mileage, Aqua and held decision checks
         run: |
           set -o pipefail
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
@@ -75,14 +109,9 @@ jobs:
             sleep 1
           done
           test "$ready" = 1
-          node candidate/scripts/staged-release-http-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-http.json
-          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-browser.json
           cd candidate
           mv dist dist-source
           ln -s release-staged dist
-          timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
-          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 | tee ../release-evidence/staged-managed-ads.json
-          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==180||r.authorizedStockPages!==48||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
           timeout 240s node scripts/staged-decision-interactions.mjs | tee ../release-evidence/staged-decision-interactions.json
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.checked.length!==33||r.checked.filter(x=>x.ownership&&x.ownershipCrossover&&x.hubLink&&x.horizons&&x.mileageScenarios===4&&x.usageEvent).length!==27||r.checked.filter(x=>x.conditions).length!==3||r.checked.filter(x=>x.parkingEnvelope).length!==3||r.handoffChecked?.length!==3||r.handoffChecked.some(x=>!x.sharedUsageRetained||!x.privateQuoteNotTransferred||!x.gradeReplacementScoped||!x.noOverflow)||r.externalRequestsAllowed!==0||r.realAdClicks!==0)process.exit(1)' ../release-evidence/staged-decision-interactions.json
           node --input-type=module <<'NODE' | tee ../release-evidence/staged-vezel-purchase-links.json
@@ -195,7 +224,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carvista-next-1018-60-mileage-held-evidence
+          name: carvista-next-1018-60-delta-evidence
           path: release-evidence/
           retention-days: 7
           if-no-files-found: warn
