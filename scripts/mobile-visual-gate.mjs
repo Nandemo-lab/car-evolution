@@ -1,5 +1,6 @@
 import { chromium } from 'playwright'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile, readFile } from 'node:fs/promises'
+import { installMobileQaNetworkGuard, expectedManagedPlacement } from './mobile-qa-request-policy.mjs'
 
 const base = process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173'
 const pages = process.env.MOBILE_QA_PATHS?.split(',') || [
@@ -33,15 +34,18 @@ const liveAffiliatePaths = new Set([
   '/noah-80-vs-90.html', '/voxy-80-zenki-kouki.html',
   '/tanto-la600s-vs-la650s.html',
 ])
+const productionPin = production ? JSON.parse(await readFile(new URL('../config/trend-affiliate-production.json',import.meta.url),'utf8')) : null
+const networkReports=[]
 await mkdir(outputDir, { recursive: true })
 const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_QA_CHROMIUM_EXECUTABLE
   ? { executablePath: process.env.MOBILE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
   for (const width of widths) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
-    if (production) await context.route('**/googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
+    const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true,serviceWorkers:'block' })
+    networkReports.push(await installMobileQaNetworkGuard(context,base))
     for (const path of pages) {
       const page = await context.newPage()
+      const managedExpected=production?expectedManagedPlacement(path,productionPin,liveAffiliatePaths):null
       await page.addInitScript(() => {
         window.__mobileVitals = { lcpMs: null, cls: 0 }
         new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__mobileVitals.lcpMs = Math.round(entry.startTime) }).observe({ type: 'largest-contentful-paint', buffered: true })
@@ -61,6 +65,7 @@ try {
         scrollTo(0, 0)
       })
       await page.waitForLoadState('networkidle')
+      if(managedExpected) await page.waitForFunction(()=>document.querySelectorAll('[data-managed-program]').length===1,null,{timeout:10000})
       if (!production) await page.evaluate(() => document.fonts.ready)
       const layout = await page.evaluate(async isProduction => ({
         fontLoaded: isProduction ? null : [...document.fonts].some(font => font.family === 'Zen Kaku Gothic New CV' && font.status === 'loaded'),
@@ -79,6 +84,13 @@ try {
           visible: !!document.querySelector('details[data-vehicle-intent="valuation"] [data-partner="a8_s00000014380003"] a[href^="https://px.a8.net/"]'),
           prLabel: !!document.querySelector('details[data-vehicle-intent="valuation"] .comparison-referral')?.textContent.includes('PR・広告'),
         } : null,
+        managed: isProduction ? (()=>{
+          const slots=[...document.querySelectorAll('[data-managed-program]')]
+          const slot=slots[0]
+          return {count:slots.length,program:slot?.dataset.managedProgram??null,
+            prLabel:!!slot?.previousElementSibling?.innerText?.includes('PR・広告'),
+            creative:!!slot?.querySelector('a[href^="https://px.a8.net/"]')}
+        })():null,
       }), production)
       // An internal mock link in the placement wrapper is not an A8 creative.
       // Never click the real creative or send a test conversion to GA4.
@@ -130,13 +142,14 @@ try {
       })() : null
       const slug = path.replace(/\W+/g, '-').replace(/^-|-$/g, '')
       await page.screenshot({ path: `${outputDir}/${slug || 'home'}-${width}.png`, fullPage: true })
-      results.push({ path, width, status: response?.status(), ...layout, analyticsProbe, searchProbe, errors })
+      results.push({ path, width, status: response?.status(), ...layout, managedExpected, analyticsProbe, searchProbe, errors })
       await page.close()
     }
     await context.close()
   }
   if (!production) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1,serviceWorkers:'block' })
+    networkReports.push(await installMobileQaNetworkGuard(context,base))
     for (const path of ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html']) {
       const page = await context.newPage()
       const errors = []
@@ -173,8 +186,11 @@ try {
   }
 } finally { await browser.close() }
 await writeFile(`${outputDir}/results.json`, JSON.stringify(results, null, 2))
-console.log(JSON.stringify(results, null, 2))
-if (results.some(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
+await writeFile(`${outputDir}/network-policy.json`, JSON.stringify(networkReports,null,2))
+const failures=results.filter(result => result.status !== 200 || (!production && !result.fontLoaded) || result.documentWidth > result.viewport + 1 || result.brokenImages.length || result.errors.length || result.searchProbe?.passed === false ||
   (production && (result.analyticsProbe?.passed === false || (liveAffiliatePaths.has(result.path)
     ? !result.affiliate.visible || !result.affiliate.prLabel
-    : result.affiliate.visible))))) process.exitCode = 1
+    : result.affiliate.visible) || (result.managedExpected?result.managed.count!==1||result.managed.program!==result.managedExpected||!result.managed.prLabel||!result.managed.creative:result.managed.count!==0))))
+console.log(JSON.stringify({checked:results.length,failures:failures.map(r=>({path:r.path,width:r.width,status:r.status,errors:r.errors,brokenImages:r.brokenImages.length,managedExpected:r.managedExpected,managed:r.managed})),networkReports}))
+if(failures.length)process.exitCode=1
+

@@ -148,3 +148,41 @@ test('a valid sitemap with too few published paths fails the frozen live floor',
   assert.ok(report.errors.includes('/sitemap.xml: published route count 1 below frozen minimum 2'))
   assert.deepEqual(report.initial404s, [])
 })
+
+
+test('approved live pin checks exact paths, redirect and held boundary without following redirects or counting expected 404',async()=>{
+  const { createHash }=await import('node:crypto')
+  const paths=['/','/cars/voxy.html']
+  const pin={sourceSha:'a'.repeat(40),releaseEvidence:'https://github.com/Nandemo-lab/car-evolution/actions/runs/123',urlCount:2,
+    publishedPathsSha256:createHash('sha256').update(paths.join('\n')+'\n').digest('hex'),
+    redirects:[{path:'/old.html',target:'/cars/voxy.html',status:308}],held:['/held-a.html','/held-b.html','/held-c.html']}
+  const xml=paths=>'<urlset>'+paths.map(p=>'<url><loc>https://carvista.jp'+p+'</loc></url>').join('')+'</urlset>'
+  const seen=[]
+  const responder=async(url,opts)=>{
+    seen.push([url.pathname,opts.redirect])
+    if(url.pathname==='/old.html')return {status:308,headers:{get:n=>n==='location'?'/cars/voxy.html':null}}
+    if(pin.held.includes(url.pathname))return {status:404,headers:{get:()=>null}}
+    return {status:200,headers:{get:()=>null},text:async()=>url.pathname==='/sitemap.xml'?xml(paths):page(url.pathname)}
+  }
+  const sunday=new Date('2026-12-20T00:23:00Z')
+  const r=await checkLiveHealthWithRetries(responder,'https://carvista.jp',sunday,async()=>{},2,pin)
+  assert.deepEqual(r.errors,[])
+  assert.deepEqual(r.initial404s,[])
+  assert.equal(r.observedPathsSha256,pin.publishedPathsSha256)
+  assert(seen.some(([p,m])=>p==='/old.html'&&m==='manual'))
+  assert.equal(seen.filter(([p,m])=>pin.held.includes(p)&&m==='manual').length,3)
+  const monday=new Date('2026-12-21T00:23:00Z')
+  const retry=await checkLiveHealth(responder,'https://carvista.jp',monday,['/held-b.html'],()=>{},pin)
+  assert.ok(retry.checkedPaths.includes('/held-b.html'))
+  assert.deepEqual(retry.errors,[])
+  const bad=await checkLiveHealth(async(url,opts)=>{
+    if(url.pathname==='/sitemap.xml')return {status:200,headers:{get:()=>null},text:async()=>xml(['/','/held-a.html'])}
+    if(url.pathname==='/old.html')return {status:308,headers:{get:()=> 'https://example.com/'}}
+    if(url.pathname==='/held-a.html')return {status:200,headers:{get:()=>null},text:async()=>page(url.pathname)}
+    return responder(url,opts)
+  },'https://carvista.jp',sunday,[],()=>{},pin)
+  assert.ok(bad.errors.includes('/sitemap.xml: published path hash differs from approved release'))
+  assert.ok(bad.errors.includes('/sitemap.xml: pinned held URL appeared'))
+  assert.ok(bad.errors.some(e=>e.includes('/old.html: pinned redirect')))
+  assert.ok(bad.errors.some(e=>e.includes('/held-a.html: held URL returned HTTP 200')))
+})

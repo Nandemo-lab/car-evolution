@@ -1,0 +1,45 @@
+{
+  "sourceSha": "8a0403000a41ab84d26572967abc05c43baec275",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50175048866",
+  "urlCount": 1018,
+  "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "redirects": [
+    {
+      "path": "/voxy-70-80-90.html",
+      "target": "/cars/voxy.html",
+      "status": 308
+    },
+    {
+      "path": "/voxy-generations.html",
+      "target": "/cars/voxy.html",
+      "status": 308
+    }
+  ],
+  "held": [
+    "/cx5-kf-2017-feb-aug-safety.html",
+    "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+    "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+    "/tanto-la650-2019-l-safety-vs-delete.html",
+    "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+    "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+    "/move-la850-2025-x-vs-g-parking-hold.html",
+    "/tanto-la650-2025-x-limited-dual-power-door.html",
+    "/replacement-sale-offer-range.html",
+    "/sale-loan-balance-purchase-cash.html",
+    "/first-year-car-cash-calendar.html",
+    "/car-insurance-deductible-compare.html",
+    "/new-vs-used-ownership-cost.html",
+    "/used-car-repair-history-display-check.html",
+    "/used-car-mileage-meter-replacement-check.html",
+    "/used-car-recall-status-before-purchase.html",
+    "/used-car-contract-cancellation-timing.html",
+    "/used-car-recycling-fee-estimate-check.html",
+    "/move-la850-2025-l-vs-x-slide-door.html",
+    "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+    "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+    "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+    "/tanto-2022-funcross-vs-custom.html",
+    "/rex-raize-2026-hybrid-grade-price.html",
+    "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html"
+  ]
+}
