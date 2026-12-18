@@ -1,0 +1,20 @@
+{
+  "source":"Google Search Console URL-prefix https://carvista.jp/ (Web, exact page filter)",
+  "observedDateJst":"2026-12-18",
+  "from":"2026-11-19",
+  "through":"2026-12-16",
+  "path":"/cars/raize.html",
+  "clicks":5,
+  "impressions":277,
+  "ctrPercent":1.8,
+  "averagePosition":5.9,
+  "visibleQueryExamples":[
+    {"query":"ライズ a200a a210a 違い","clicks":0,"impressions":25,"averagePosition":4.0},
+    {"query":"ライズ a201a a202a 違い","clicks":0,"impressions":21,"averagePosition":4.9},
+    {"query":"ライズ a200a a201a 違い","clicks":0,"impressions":15,"averagePosition":3.9},
+    {"query":"ライズ 型式 違い","clicks":0,"impressions":8,"averagePosition":9.4},
+    {"query":"ライズ200系とは","clicks":0,"impressions":6,"averagePosition":4.0}
+  ],
+  "action":"Make exact pairwise distinctions, existing buying-guide links and single-generation boundary explicit; no new advertising slot or new model specs.",
+  "limitation":"Visible query subset only. Measured 61 impressions and zero clicks for the first three queries combined in this period. No observed uplift or causal claim."
+}
