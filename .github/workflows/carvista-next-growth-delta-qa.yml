@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9daf002798a36f54970d8d353853950bdea17399
+          ref: 88071d9b3d24626cf4188a82ef0b41d8410839ab
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -21,9 +21,9 @@ jobs:
       - name: Verify exact source and full build
         working-directory: candidate
         run: |
-          test "$(git rev-parse HEAD)" = '9daf002798a36f54970d8d353853950bdea17399'
+          test "$(git rev-parse HEAD)" = '88071d9b3d24626cf4188a82ef0b41d8410839ab'
           npm ci --no-audit --no-fund
-          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js
+          node --test tests/managed-affiliate.test.js tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js tests/gsc-levorg-intent.test.js tests/gsc-raize-intent.test.js tests/gsc-forester-serena-intent.test.js tests/existing-cash-decisions.test.js tests/monetization-kpi.test.js tests/affiliate-placement-triage.test.js tests/a8-application-review.test.js tests/affiliate-planning.test.js tests/decision-click-context.test.js tests/gsc-indexed-value-inbound.test.js tests/gsc-delica-mini-visible-decision.test.js tests/affiliate-privacy-disclosure.test.js
           npm run build:cloudflare > /tmp/carvista-build.log 2>&1 || { grep -A20 '^not ok' /tmp/carvista-build.log | cut -c1-320 | head -90 || true; tail -15 /tmp/carvista-build.log; exit 1; }
           sha256sum --check --status docs/operations/approved-asset-sha256.txt
           sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release-evidence
           curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-live.xml
-          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 9daf002798a36f54970d8d353853950bdea17399 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 88071d9b3d24626cf4188a82ef0b41d8410839ab candidate/docs/operations/production-baseline.json
           RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
           node candidate/scripts/release-diff.mjs /tmp/carvista-live.xml candidate/release-staged/sitemap.xml release-evidence
           node --input-type=module <<'NODE'
@@ -49,7 +49,7 @@ jobs:
           const manifest=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
           assert.equal(build.length,1043);assert.equal(live.length,1018);assert.equal(staged.length,1018)
           assert.equal(hash(live),'98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6')
-          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'9daf002798a36f54970d8d353853950bdea17399')
+          assert.equal(hash(staged),hash(live));assert.equal(manifest.candidateSha,'88071d9b3d24626cf4188a82ef0b41d8410839ab')
           assert.equal(manifest.deferredUrlCount,25);assert.equal(manifest.deferredRedirects,0);assert.equal(manifest.addedUrlCount,0);assert.equal(manifest.publicationPerformed,false)
           assert.equal(manifest.checks.runtimeDeferredLinksFiltered,true)
           const offers=staged.map(path=>selectManagedAffiliate(path)).filter(Boolean)
@@ -99,7 +99,7 @@ jobs:
           import {chromium} from 'playwright'
           const origin='http://127.0.0.1:4182'
           const browser=await chromium.launch({headless:true})
-          const report={source:'9daf002798a36f54970d8d353853950bdea17399',carHubs:0,indexValueWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
+          const report={source:'88071d9b3d24626cf4188a82ef0b41d8410839ab',carHubs:0,indexValueWidths:0,privacyWidths:0,twoCarWidths:0,familyBudgetWidths:0,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}
           try {
             for(const width of [375,390,430]){
               const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true})
@@ -114,7 +114,7 @@ jobs:
               ]){
                 assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
                 assert.match(await page.title(),title)
-                console.log('hub review',path,width)
+                console.error('hub review',path,width)
                 await page.waitForFunction(pattern=>new RegExp(pattern).test(document.body.innerText),copy.source,{timeout:10000})
                 if(path==='/cars/serena.html'){
                   const details=page.locator('.generation-guide details.history-disclosure')
@@ -128,7 +128,7 @@ jobs:
                 ['/cars/serena.html','/serena-c28-2026-black-edition.html','7席で足りる場合に11万円の価格差を判断する'],
                 ['/cars/roomy.html','/roomy-tank-thor-justy.html','別ブランドの兄弟車を同じ条件で買うための見積チェック']
               ]){
-                console.log('index value review',from,width)
+                console.error('index value review',from,width)
                 assert.equal((await page.goto(origin+from,{waitUntil:'domcontentloaded',timeout:30000})).status(),200)
                 const inbound=page.locator('section[aria-label] a[href="'+to+'"]').first()
                 await inbound.waitFor({state:'visible',timeout:10000})
@@ -156,6 +156,11 @@ jobs:
               assert.equal(await page.locator('[data-managed-program]').count(),1)
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
               report.familyBudgetWidths++
+              await page.goto(origin+'/privacy.html',{waitUntil:'domcontentloaded',timeout:30000})
+              const policyText=await page.locator('main').innerText()
+              for(const value of ['ガリバー','カーネクスト','インズウェブ','50％以上で1秒以上']) assert(policyText.includes(value),'Missing privacy disclosure: '+value)
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+              report.privacyWidths++
               await context.close()
             }
           } finally {await browser.close()}
@@ -171,8 +176,8 @@ jobs:
           assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
           assert.deepEqual([a.authorizedStockPages,a.authorizedAdditionalValuationPages,a.authorizedInsurancePages,a.legacyValuationPages,a.mobileConditions,a.realAdClicks,a.realImpressions],[48,6,4,6,192,0,0])
           assert.deepEqual([legacy.hydratedApprovedPlacements,legacy.duplicatePlacements],[6,0])
-          assert.deepEqual([newGrowth.carHubs,newGrowth.indexValueWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,6,3,3,0,0,0])
-          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'9daf002798a36f54970d8d353853950bdea17399',published:1018,held:25,slots:64,mobileConditions:192,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
+          assert.deepEqual([newGrowth.carHubs,newGrowth.indexValueWidths,newGrowth.privacyWidths,newGrowth.twoCarWidths,newGrowth.familyBudgetWidths,newGrowth.externalRequestsAllowed,newGrowth.realAdClicks,newGrowth.realImpressions],[15,6,3,3,3,0,0,0])
+          writeFileSync('release-evidence/stage-proof.json',JSON.stringify({source:'88071d9b3d24626cf4188a82ef0b41d8410839ab',published:1018,held:25,slots:64,mobileConditions:192,publicDeployment:false,adClicks:0,realImpressions:0},null,2))
           NODE
       - uses: actions/upload-artifact@v4
         if: success()
