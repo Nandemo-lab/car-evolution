@@ -11,7 +11,7 @@ const reviewWindowMs = 14 * 24 * 60 * 60 * 1000
 const known = Object.freeze({
   usedCarSearch: new Set(purchasePages),
   valuation: new Set(pendingValuationPages),
-  insuranceQuote: new Set(['/car-tax-insurance-maintenance-budget.html']),
+  insuranceQuote: new Set(['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html']),
 })
 const expected = Object.freeze({
   insuranceQuote: { partner: 'a8_s00000000352007', offer: 'auto-insurance-quote',
@@ -26,6 +26,8 @@ const expected = Object.freeze({
 })
 // Editorially reviewed, decision-specific guidance; no compensation-based ranking.
 const decisionAdvice = Object.freeze({
+  "/used-car-delivery-cash-optional-insurance-loan.html": "納車予定日と補償開始日、初回保険料の支払日を分けて確認します。補償と運転者条件をそろえた見積りを取り、年間保険料と初回の現金を購入計算へ反映しましょう。",
+  "/second-car-household-first-year-overlapping-cost.html": "追加車と旧車それぞれの運転者・用途・年間走行距離で見積りを取得し、二台を持つ期間だけ保険料を重ねて比較しましょう。契約条件は保険会社に確認してください。",
   "/rav4-50-x-gas-ff-vs-4wd-used.html": "2019年XのFF・4WDを販売票で区別し、普段の路面条件、駆動方式、整備履歴と支払総額を比べましょう。",
   "/roomy-2016-gs-ff-4wd-used-choice.html": "2016年G SのFFと4WDを混同せず、駆動と安全装備、後席と整備履歴を条件として在庫を比較しましょう。",
   "/tanto-la650-delicamini-b3-used-family.html": "家族の乗降を確かめたら、年式・駆動・スライドドア装備を指定して、保証と総額を揃えて比較しましょう。",

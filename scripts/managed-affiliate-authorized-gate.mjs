@@ -13,6 +13,10 @@ const candidates=[...new Set(Object.values(managedCampaigns).flatMap(c=>c.scope?
 const offers=candidates.map(path=>selectManagedAffiliate(path,{pageKind:'guide'}))
 // The protected stage/production workflow provides the reviewed exact count.
 const expectedStock=Number(process.argv[4]??managedCampaigns.usedCarSearch.scope.paths.length)
+const expectedInsurance=Number(process.argv[5]??0)
+assert.ok(Number.isSafeInteger(expectedInsurance)&&expectedInsurance>=0,'reviewed insurance count')
+assert.equal(managedCampaigns.insuranceQuote?.scope.paths.length??0,expectedInsurance,'reviewed insurance scope')
+assert.equal(offers.filter(o=>o?.key==='insuranceQuote').length,expectedInsurance,'authorized insurance guides')
 assert.ok(Number.isSafeInteger(expectedStock)&&expectedStock>0,'reviewed stock count')
 assert.equal(managedCampaigns.usedCarSearch.scope.paths.length,expectedStock,'reviewed stock scope')
 assert.equal(offers.filter(o=>o?.key==='usedCarSearch').length,expectedStock,'authorized stock guides')
@@ -72,5 +76,5 @@ try{
     }
     await context.close()
   }
-  console.log(JSON.stringify({authorizedStockPages:offers.filter(o=>o?.key==='usedCarSearch').length,authorizedAdditionalValuationPages:offers.filter(o=>o?.key==='valuation').length,legacyValuationPages:approvedValuationPages().length,mobileConditions:mobile,blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0}))
+  console.log(JSON.stringify({authorizedStockPages:offers.filter(o=>o?.key==='usedCarSearch').length,authorizedAdditionalValuationPages:offers.filter(o=>o?.key==='valuation').length,authorizedInsurancePages:offers.filter(o=>o?.key==='insuranceQuote').length,legacyValuationPages:approvedValuationPages().length,mobileConditions:mobile,blockedExternalRequests:blocked,realAdClicks:0,realImpressions:0}))
 }finally{await browser.close()}

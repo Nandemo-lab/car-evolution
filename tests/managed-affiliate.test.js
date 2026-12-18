@@ -245,7 +245,7 @@ test('ten reviewed purchase guides retain exact material, placement, PR and expi
 })
 
 
-test('approved InsWeb material has one explicit insurance guide; legacy scope and ad count unchanged',()=>{
+test('approved InsWeb material has three explicit insurance guides; legacy scope and ad count unchanged',()=>{
   const checked=Date.parse('2026-12-18T11:00:00Z')
   const target='/car-tax-insurance-maintenance-budget.html'
   const record=managedCampaigns.insuranceQuote
@@ -253,7 +253,7 @@ test('approved InsWeb material has one explicit insurance guide; legacy scope an
   const selected=[...paths].map(page=>selectManagedAffiliate(page,{now:checked}))
   assert.equal(selected.filter(c=>c?.key==='usedCarSearch').length,48)
   assert.equal(selected.filter(c=>c?.key==='valuation').length,6)
-  assert.deepEqual(selected.filter(c=>c?.key==='insuranceQuote').map(c=>c.pagePath),[target])
+  assert.deepEqual(selected.filter(c=>c?.key==='insuranceQuote').map(c=>c.pagePath),['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html'])
   assert.equal(approvedValuationPages().length,6)
   assert.equal(managedAffiliatePlaceholder(target,{now:checked}),'<div data-managed-affiliate-root></div>')
   const result=managedAffiliateHtml(target,{now:checked})
@@ -275,4 +275,18 @@ test('approved InsWeb material has one explicit insurance guide; legacy scope an
   assert.equal(inspectManagedCampaign('insuranceQuote',{...record,scope:{paths:[],autoIntents:['insurance-check']}},checked).active,false)
   assert.equal(inspectManagedCampaign('insuranceQuote',{...record,approvedMat:'modified'},checked).active,false)
   assert.equal(managedAffiliateHtml('/car-insurance-deductible-compare.html',{now:checked}),null)
+})
+
+test('additional insurance guides are limited to appropriate purchase decisions',()=>{
+  const now=Date.parse('2026-12-18T11:00:00Z')
+  for(const [page,advice] of [['/used-car-delivery-cash-optional-insurance-loan.html',/納車予定日/],['/second-car-household-first-year-overlapping-cost.html',/二台を持つ期間/]]){
+    const html=managedAffiliateHtml(page,{now})
+    assert.match(html.html,advice)
+    assert.match(html.html,/PR・広告/)
+    assert.equal((html.html.match(/data-managed-program=/g)||[]).length,1)
+    assert.ok(html.html.includes(managedCampaigns.insuranceQuote.creativeHtml))
+  }
+  for(const page of ['/car-loan-three-five-ten-year-ownership.html','/hybrid-purchase-gap-total-ownership.html','/car-insurance-deductible-compare.html','/cars/noah.html']){
+    assert.notEqual(selectManagedAffiliate(page,{now})?.key,'insuranceQuote')
+  }
 })

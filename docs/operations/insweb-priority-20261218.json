@@ -1,0 +1,37 @@
+{
+  "asOf": "2026-12-18",
+  "period": "2026-11-19–2026-12-16",
+  "source": "Google Search Console web 28 days query regex 保険|維持費|所有費|車検|乗り換え",
+  "clicks": 0,
+  "impressions": 3,
+  "ctr": 0,
+  "position": 71.7,
+  "visibleQuery": "車検 前倒し",
+  "limitation": "This is CarVista's observed GSC data, not market demand. Page-level traffic on these three was not established; prioritize editorial fit and measure after publication.",
+  "selected": [
+    "/car-tax-insurance-maintenance-budget.html",
+    "/used-car-delivery-cash-optional-insurance-loan.html",
+    "/second-car-household-first-year-overlapping-cost.html"
+  ],
+  "excluded": [
+    "unrelated loan and hybrid comparisons",
+    "25 held paths",
+    "existing ads"
+  ],
+  "a8": {
+    "asOf": "2026-12-18",
+    "imp": 14883,
+    "clicks": 2,
+    "generatedYen": 0,
+    "confirmedYenLastVerified": 0,
+    "applying": [
+      "MOTA",
+      "TIREHOOD",
+      "CTN",
+      "定額カルモくん",
+      "楽天Car車検"
+    ],
+    "submission": "after approved publication; one URL per actual placement and confirm completion in A8",
+    "creative": "003 exact code retained"
+  }
+}
