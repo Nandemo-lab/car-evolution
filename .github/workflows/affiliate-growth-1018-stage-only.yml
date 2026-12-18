@@ -1,0 +1,201 @@
+name: CarVista next 1018 / 60-slot mileage and purchase decision isolated review
+on:
+  push:
+    branches: ['codex/carvista-next-stage-20261218']
+    paths: ['.github/workflows/affiliate-growth-1018-stage-only.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 56d952c356d7f66aa38f76a0290dfac544a2b7b0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fixed source all-build and quality gates
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '56d952c356d7f66aa38f76a0290dfac544a2b7b0'
+          npm ci
+          node --test tests/aqua-hub-purchase-followup.test.js tests/ownership-mileage-sensitivity.test.js tests/gsc-indexing-triage.test.js tests/new-used-ownership.test.js tests/insurance-deductible-compare.test.js
+          npm run build:cloudflare > /tmp/carvista-growth-build.log 2>&1 || { grep -A10 -B2 '^not ok' /tmp/carvista-growth-build.log | head -65 || true; tail -12 /tmp/carvista-growth-build.log; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+      - name: Exact 1018 live sitemap and 25 held paths, no publication
+        run: |
+          mkdir -p release-evidence
+          curl --fail --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o /tmp/carvista-growth-live.xml
+          node candidate/scripts/staged-release-candidate.mjs repair /tmp/carvista-growth-live.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged 56d952c356d7f66aa38f76a0290dfac544a2b7b0 candidate/docs/operations/production-baseline.json
+          node candidate/scripts/release-diff.mjs /tmp/carvista-growth-live.xml candidate/release-staged/sitemap.xml release-evidence
+          RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          import {createHash} from 'node:crypto'
+          import {sitemapPaths} from './candidate/scripts/release-diff.mjs'
+          const m=JSON.parse(readFileSync('candidate/release-staged/phase-n-release-manifest.json'))
+          const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
+          const digest=createHash('sha256').update([...paths].sort().join('\n')+'\n').digest('hex')
+          if(m.candidateSha!=='56d952c356d7f66aa38f76a0290dfac544a2b7b0'||m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0||m.publicationPerformed||m.indexingPerformed||m.approvalState!=='OWNER_APPROVAL_REQUIRED'||digest!=='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6') throw Error('Exact protected baseline or package changed')
+          console.log(JSON.stringify({live:1018,staged:1018,deferred:25,publicDeployment:false}))
+          NODE
+          cp candidate/release-staged/phase-n-release-manifest.json release-evidence/
+          cp candidate/release-staged/sitemap.xml release-evidence/staged-sitemap.xml
+          node --test candidate/tests/voxy-generation-legacy-alias.test.js
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          import {sitemapPaths} from './candidate/scripts/release-diff.mjs'
+          const rows=readFileSync('candidate/release-staged/_redirects','utf8').trim().split(/\r?\n/).map(x=>x.trim().split(/\s+/))
+          const paths=sitemapPaths(readFileSync('candidate/release-staged/sitemap.xml','utf8'))
+          const target='/cars/voxy.html', sources=['/voxy-70-80-90.html','/voxy-generations.html']
+          assert.ok(paths.includes(target)&&!sources.some(p=>paths.includes(p)))
+          assert.deepEqual(rows.filter(r=>sources.includes(r[0])).sort(),sources.map(p=>[p,target,'308']).sort())
+          writeFileSync('release-evidence/staged-legacy-redirects.json',JSON.stringify({sources,target,status:308,configOnly:true,canonicalInSitemap:true,aliasesOutsideSitemap:true}))
+          NODE
+      - name: Local safe HTTP, 60 placement mobile, decision and funding checks
+        run: |
+          set -o pipefail
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+          python3 -m http.server 4182 --bind 127.0.0.1 --directory candidate/release-staged > /tmp/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4182/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node candidate/scripts/staged-release-http-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-http.json
+          timeout 600s node candidate/scripts/staged-release-browser-gate.mjs candidate/release-staged http://127.0.0.1:4182 | tee release-evidence/staged-browser.json
+          cd candidate
+          mv dist dist-source
+          ln -s release-staged dist
+          timeout 120s node scripts/affiliate-dom-gate.mjs http://127.0.0.1:4182 | tee ../release-evidence/staged-legacy-ads.json
+          timeout 300s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4182 release-staged 48 | tee ../release-evidence/staged-managed-ads.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.mobileConditions!==180||r.authorizedStockPages!==48||r.authorizedAdditionalValuationPages!==6||r.legacyValuationPages!==6||r.realAdClicks!==0||r.realImpressions!==0)process.exit(1)' ../release-evidence/staged-managed-ads.json
+          timeout 240s node scripts/staged-decision-interactions.mjs | tee ../release-evidence/staged-decision-interactions.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.checked.length!==33||r.checked.filter(x=>x.ownership&&x.ownershipCrossover&&x.hubLink&&x.horizons&&x.mileageScenarios===4&&x.usageEvent).length!==27||r.checked.filter(x=>x.conditions).length!==3||r.checked.filter(x=>x.parkingEnvelope).length!==3||r.handoffChecked?.length!==3||r.handoffChecked.some(x=>!x.sharedUsageRetained||!x.privateQuoteNotTransferred||!x.gradeReplacementScoped||!x.noOverflow)||r.externalRequestsAllowed!==0||r.realAdClicks!==0)process.exit(1)' ../release-evidence/staged-decision-interactions.json
+          node --input-type=module <<'NODE' | tee ../release-evidence/staged-vezel-purchase-links.json
+          import assert from 'node:assert/strict'
+          import {chromium} from 'playwright'
+          const origin='http://127.0.0.1:4182', path='/cars/vezel.html'
+          const links=['/vezel-rv-2021-ehev-x-ff-vs-4wd.html','/vezel-2026-ehev-x-vs-z-grade.html']
+          const browser=await chromium.launch({headless:true})
+          const checked=[]
+          try {
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
+              await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+              const response=await page.goto(origin+path,{waitUntil:'domcontentloaded'})
+              assert.equal(response.status(),200)
+              await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
+              for(const href of links)assert(await page.locator('a[href="'+href+'"]').first().isVisible(),href)
+              const state=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,text:document.body.innerText}))
+              assert(state.width<=state.viewport+2);assert.match(state.text,/22万円差/)
+              checked.push({width,links:links.length,noOverflow:true})
+              await page.close()
+            }
+          }finally{await browser.close()}
+          console.log(JSON.stringify({path,checked,externalRequestsAllowed:0,realAdClicks:0}))
+          NODE
+          # Unchanged visibility, funding, keep-vs-replace and five SEO hub gates were verified on production run 50175048866. Recheck changed shared decision logic and all 60 ads.
+          # The withheld calculator is checked only on a loopback server with
+          # all third-party requests blocked. It remains absent from release-staged.
+          python3 -m http.server 4183 --bind 127.0.0.1 --directory dist-source > /tmp/withheld-preview.log 2>&1 &
+          sourcePid=$!
+          trap 'kill "$pid" "$sourcePid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4183/new-vs-used-ownership-cost.html >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$sourcePid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          node --input-type=module <<'NODE' | tee ../release-evidence/staged-held-boundaries.json
+          import assert from 'node:assert/strict'
+          import {chromium} from 'playwright'
+          const origin='http://127.0.0.1:4182', sourceOrigin='http://127.0.0.1:4183'
+          const withheld='/new-vs-used-ownership-cost.html'
+          const targets=['/sienta-2025-z-efour-five-vs-seven-cargo.html','/sienta-10-gas-vs-hybrid-choice.html']
+          const values={years:'5',newPurchaseYen:'3000000',newExtraYen:'0',newAnnualYen:'150000',newFinanceYen:'100000',newResaleYen:'1800000',newSaleFeesYen:'0',usedPurchaseYen:'2000000',usedExtraYen:'200000',usedAnnualYen:'200000',usedFinanceYen:'80000',usedResaleYen:'800000',usedSaleFeesYen:'0'}
+          const browser=await chromium.launch({headless:true})
+          const checked=[]
+          async function scoped(width,allowed){
+            const page=await browser.newPage({viewport:{width,height:900}})
+            await page.route('**/*',route=>{
+              const req=route.request()
+              return req.url().startsWith(allowed+'/')&&['GET','HEAD'].includes(req.method())?route.continue():route.abort()
+            })
+            return page
+          }
+          try {
+            for(const width of [390,1440]){
+              const page=await scoped(width,origin)
+              assert.equal((await page.goto(origin+'/cars/sienta.html',{waitUntil:'domcontentloaded'})).status(),200)
+              await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
+              for(const href of targets)assert(await page.locator('[data-quick-guide-link][href="'+href+'"]').isVisible(),href)
+              assert.match(await page.locator('body').innerText(),/5人・7人と動力方式を選ぶ順番/)
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+              assert.equal((await page.goto(origin+withheld,{waitUntil:'domcontentloaded'})).status(),404)
+              await page.close()
+              const draft=await scoped(width,sourceOrigin)
+              assert.equal((await draft.goto(sourceOrigin+withheld,{waitUntil:'networkidle'})).status(),200)
+              for(const [name,value] of Object.entries(values))await draft.locator('[name="'+name+'"]').fill(value)
+              await draft.locator('[name="noDuplicates"]').check()
+              await draft.locator('[name="sameTerm"]').check()
+              await draft.locator('#new-used-ownership-form button[type="submit"]').click()
+              await draft.waitForFunction(()=>document.querySelector('#new-used-ownership-result')?.innerText.includes('236,000円'),null,{timeout:5000})
+              const result=await draft.locator('#new-used-ownership-result').innerText()
+              assert.match(result,/114,000円/)
+              assert.match(result,/2,050,000円/)
+              assert.match(result,/2,480,000円/)
+              assert.match(result,/新車だけに一度限りの未計上費用が430,000円/)
+              await draft.locator('[name="usedResaleYen"]').fill('1400000')
+              await draft.locator('#new-used-ownership-form button[type="submit"]').click()
+              await draft.waitForFunction(()=>document.querySelector('#new-used-ownership-result')?.innerText.includes('中古車だけに一度限りの未計上費用が170,000円'))
+              await draft.locator('[name="usedResaleYen"]').fill('800000')
+              assert(await draft.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+              await draft.locator('[name="usedFinanceYen"]').fill('80001')
+              assert.match(await draft.locator('#new-used-ownership-result').innerText(),/再計算/)
+              await draft.locator('#new-used-ownership-form button[type="submit"]').click()
+              await draft.waitForFunction(()=>document.querySelector('#new-used-ownership-result')?.innerText.includes('円単位では完全な同額になりません'))
+              await draft.close()
+              const heldInsurance='/car-insurance-deductible-compare.html'
+              const check=await scoped(width,origin)
+              assert.equal((await check.goto(origin+heldInsurance,{waitUntil:'domcontentloaded'})).status(),404)
+              await check.close()
+              const insurance=await scoped(width,sourceOrigin)
+              assert.equal((await insurance.goto(sourceOrigin+heldInsurance,{waitUntil:'networkidle'})).status(),200)
+              for(const [name,value] of Object.entries({premiumAYen:70000,deductibleAYen:50000,premiumBYen:50000,deductibleBYen:100000,repairYen:200000,repairCashYen:60000})) await insurance.locator('[name="'+name+'"]').fill(String(value))
+              await insurance.locator('[name="sameCoverage"]').check()
+              await insurance.locator('#insurance-deductible-form button[type="submit"]').click()
+              await insurance.waitForFunction(()=>document.querySelector('#insurance-deductible-result')?.innerText.includes('全額自己負担時の手元資金不足は140,000円'))
+              const insuranceResult=await insurance.locator('#insurance-deductible-result').innerText()
+              for(const pattern of [/対象修理費は70,000円/,/A 270,000円、B 250,000円/,/翌年以降の等級・保険料/]) assert.match(insuranceResult,pattern)
+              assert(await insurance.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+              await insurance.locator('[name="repairYen"]').fill('30000')
+              assert.match(await insurance.locator('#insurance-deductible-result').innerText(),/再計算/)
+              await insurance.close()
+              checked.push({width,sientaLinks:targets.length,withheld404:true,sourceOnlyAnnualBoundary:true,oneOffBoundary:true,insuranceSelfFundedBoundary:true,insuranceHeld404:true,noOverflow:true,staleCleared:true})
+            }
+          }finally{await browser.close()}
+          console.log(JSON.stringify({checked,externalRequestsAllowed:0,realAdClicks:0,withheldStillExcluded:true}))
+          NODE
+      - name: Keep exact evidence, never upload source or advertiser credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-next-1018-60-mileage-held-evidence
+          path: release-evidence/
+          retention-days: 7
+          if-no-files-found: warn
