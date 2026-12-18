@@ -11,7 +11,7 @@ test('round-two guides are individual manufacturer-sourced buyer decisions linke
   for (const guide of phase19Round2Guides) {
     assert.equal(gradeDecisionGuides.filter(item => item.slug === guide.slug).length, 1)
     const model = (await import(`../src/cars/${guide.car}.js`)).default
-    assert.ok(relatedEditorialGuides(model, guide.car).some(item => item.href === `/${guide.slug}.html`), guide.slug)
+    // A reviewed guide may be promoted to the model's primary links. The\n    // related list deliberately excludes duplicates; require exactly one destination.\n    const links = [...(model.guides || []), ...relatedEditorialGuides(model, guide.car)]\n    assert.equal(links.filter(item => item.href === `/${guide.slug}.html`).length, 1, guide.slug)
     await access(new URL(`..${guide.related}`, import.meta.url))
     const html = await readFile(new URL(`../${guide.slug}.html`, import.meta.url), 'utf8')
     assert.ok(html.includes(guide.answer) && html.includes(guide.inspection), guide.slug)

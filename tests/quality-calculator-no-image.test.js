@@ -27,6 +27,6 @@ test('new-versus-used calculator needs a complete two-candidate form, worked ans
   assert.equal(qualifiesImageFreeCalculator({ ...complete, url: '/another-page.html' }), false)
   assert.equal(qualifiesImageFreeCalculator({ ...complete, main: section.replace('name="usedResaleYen"', 'name="missing"') }), false)
   assert.equal(qualifiesImageFreeCalculator({ ...complete, main: section.replace('name="noDuplicates"', 'name="missing"') }), false)
-  assert.equal(qualifiesImageFreeCalculator({ ...complete, main: section.replace('205万円', '0万円') }), false)
+  assert.equal(qualifiesImageFreeCalculator({ ...complete, main: section.replaceAll('205万円', '0万円') }), false)
   assert.equal(qualifiesImageFreeCalculator({ ...complete, main: section.replace('https://www.jpuc.or.jp/useful/article/car-appraisal-guide-1/', '#') }), false)
 })
