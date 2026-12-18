@@ -69,3 +69,25 @@ test('pinned managed visibility uses the exact reviewed local import closure',()
   assert.deepEqual(affiliateSourceFiles({managedAffiliate:true,managedVisibility:true,extra:['../../secret']}),['affiliate.js','managed-affiliate.js','affiliate-link-visibility.js'])
   assert.throws(()=>affiliateSourceFiles({managedVisibility:true}),/requires managed/)
 })
+
+test('insurance adoption is explicit, matches pinned scope, and expires without concealing drift',()=>{
+  const quote={...managed,managedCampaigns:{insuranceQuote:{reviewBy,expiresAt:null}},
+    selectManagedAffiliate:(path,opts)=>managed.selectManagedAffiliate(path,opts)?{key:'insuranceQuote'}:null,
+    managedAffiliateHtml:(path,opts)=>managed.managedAffiliateHtml(path,opts)?{html:'PR・広告 <div data-managed-program="insuranceQuote"></div>'}:null}
+  const p={...managedPin,approvedPurchasePaths:[],approvedInsurancePaths:['/b.html']}
+  const valid=reviewInventory(sitemap,p,source,quote,Date.parse(confirmedAt))
+  assert.equal(valid.status,'campaign-review-required')
+  assert.deepEqual(valid.observed.insuranceQuote,['/b.html'])
+  assert.deepEqual(valid.effective.insuranceQuote,['/b.html'])
+  const expired=reviewInventory(sitemap,p,source,quote,Date.parse(reviewBy))
+  assert.equal(expired.status,'campaign-review-required')
+  assert.deepEqual(expired.observed.insuranceQuote,['/b.html'])
+  assert.deepEqual(expired.effective.insuranceQuote,[])
+  const missing=reviewInventory(sitemap,{...managedPin,approvedPurchasePaths:[]},source,quote,Date.parse(confirmedAt))
+  assert.equal(missing.status,'configuration-review-required')
+  assert(missing.errors.some(e=>e.includes('Unknown referral')))
+  const wrong=reviewInventory(sitemap,{...p,approvedInsurancePaths:[]},source,quote,Date.parse(confirmedAt))
+  assert.equal(wrong.status,'configuration-review-required')
+  assert(wrong.errors.some(e=>e.includes('Insurance placement inventory differs')))
+  assert.throws(()=>reviewInventory(sitemap,{...pin,approvedInsurancePaths:['/b.html']},source),/Invalid owner-confirmed insurance/)
+})
