@@ -26,3 +26,13 @@ test('unavailable/malformed/future markers do not masquerade as no recorded use'
  assert.equal(context('click_vehicle_valuation',s,now),'unavailable')
  assert.equal(context('click_vehicle_valuation',s,NaN),'unavailable')
 })
+
+
+test('insurance quote uses the same bounded context as managed visibility',()=>{
+ const s=session(),now=1800000000000
+ assert.equal(context('click_auto_insurance_quote',s,now),'no_recorded_tool')
+ context('use_ownership_calculator',s,now)
+ assert.equal(context('click_auto_insurance_quote',s,now+1),'recent_tool')
+ assert.equal(context('click_auto_insurance_quote',s,now+1800000),'no_recorded_tool')
+ assert.equal(context('click_auto_insurance_quote',null,now),'unavailable')
+})

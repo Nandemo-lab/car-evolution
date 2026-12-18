@@ -55,7 +55,7 @@ test('existing intent classification and occupied paths feed separate, overlappi
 })
 test('JST snapshot date boundaries never convert pending or stale to active',()=>{
   for(const [date,state] of [['2026-12-16T14:59:59Z','snapshot-not-yet-observed'],
-    ['2026-12-16T15:00:00Z','pending-as-observed'], ['2026-12-30T14:59:59Z','pending-as-observed'],
+    ['2026-12-16T15:00:00Z','pending-as-observed'], ['2026-12-30T14:59:59Z','mixed-as-observed'],
     ['2026-12-30T15:00:00Z','stale-recheck-required']]) {
     const result=a8ApplicationReport([],[],{now:Date.parse(date)})
     assert.equal(result.snapshotState,state)
@@ -174,4 +174,16 @@ test('postpublication evidence requires the exact live placement and accepted UR
     assert.equal(result.publicationAllowed,false)
   }
   assert.equal(reviewA8ApplicationEvidence(fixture(),{now,phase:'other'}).status,'blocked')
+})
+
+
+test('12/18 dated refresh records five pending and one approved without authorizing new ads',()=>{
+  const report=a8ApplicationReport([],[],{now:Date.parse('2026-12-18T13:00:00Z')})
+  assert.equal(report.pendingAsObservedCount,5)
+  assert.equal(report.approvedAsObservedCount,1)
+  assert.equal(report.currentApprovedCount,0)
+  assert.equal(report.programs.insweb.statusAtEvaluation,'approved-as-observed')
+  assert.equal(report.programs.insweb.snapshotStatus,'approved')
+  assert.equal(report.programs.insweb.publicationAllowed,false)
+  assert.equal(report.programs.mota.statusAtEvaluation,'pending-as-observed')
 })

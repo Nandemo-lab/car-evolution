@@ -1,13 +1,14 @@
 // Review planning only. This module never renders, visits, or enables an ad.
 // The actual publisher-approved allowlists and creatives remain in affiliate.js.
-import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pendingValuationPages, purchasePages, approvedValuationPages } from './affiliate.js'
-import { selectManagedAffiliate } from './managed-affiliate.js'
+import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pendingValuationPages, purchasePages, approvedValuationPages, managedCampaigns } from './affiliate.js'
+import { selectManagedAffiliate, inspectManagedCampaign } from './managed-affiliate.js'
 import { accessoryReviewReport } from './accessory-fitment-review.js'
 import { a8ApplicationReport } from './a8-application-review.js'
 
 export const programReview = Object.freeze({
   valuation: { category: 'vehicle-sale', name: 'カーネクスト', approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）',
     rewardYen: 3300, rewardEvidence: '2026-12-17 A8一般メディア報酬（査定申込・電話確認・査定完了）', observedOn: '2026-12-17', proposal: 'existing-only' },
+  insuranceQuote: { category: 'insurance', name: 'インズウェブ 自動車保険', approvalEvidence: '2026-12-18 A8提携承認済み・掲載条件確認記録', rewardYen: 1714, rewardEvidence: '2026-12-18 A8対象の見積もり申込報酬記録', observedOn: '2026-12-18', proposal: 'exact-three-page-review' },
   usedCarSearch: { category: 'used-car', name: 'ガリバー中古車在庫問い合わせ（04-0916）',
     approvalEvidence: '2026-12-17 A8提携中画面（終了日未定）', rewardYen: 2100, rewardEvidence: '2026-12-17 A8キャンペーン表示の通常報酬', observedOn: '2026-12-17',
     campaign: { rewardYen: 2200, starts: '2026-12-01', ends: '2027-03-31', evidence: '2026-12-17 A8提携詳細のキャンペーン条件表示' },
@@ -23,7 +24,7 @@ export function rewardScheduleAt(key, now = Date.now()) {
   const campaign=record.campaign
   const inCampaign=Boolean(campaign&&jstDate>=campaign.starts&&jstDate<=campaign.ends)
   return {basis:'dated-program-schedule-not-earnings',evaluatedDateJst:jstDate,
-    observedOn:record.observedOn,amountYen:inCampaign?campaign.rewardYen:record.rewardYen,
+    observedOn:record.observedOn,amountYen:jstDate<record.observedOn?null:inCampaign?campaign.rewardYen:record.rewardYen,
     campaignApplied:inCampaign,source:inCampaign?campaign.evidence:record.rewardEvidence??record.approvalEvidence}
 }
 
@@ -51,6 +52,7 @@ const rules = [
 export function reviewIntent(path) {
   if (typeof path !== 'string' || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(path)) return null
   if (valuationPages.has(path)) return { category: 'vehicle-sale', status: 'existing-allowlist', program: 'valuation' }
+  if (managedCampaigns.insuranceQuote?.scope?.paths?.includes(path)) return { category: 'insurance', status: 'exact-insurance-candidate', program: 'insuranceQuote' }
   if (purchasePages.has(path)) return { category: 'used-car', status: 'existing-purchase-candidate', program: 'usedCarSearch' }
   if (pendingValuationPages.includes(path)) return { category: 'vehicle-sale', status: 'pending-placement-review', program: 'valuation' }
   if (path.startsWith('/cars/')) return null // Unreviewed model hub: no automatic advertisement.
@@ -76,7 +78,7 @@ export function pathsFromSitemap(xml, origin = 'https://carvista.jp') {
 
 export function opportunityReport(paths, {now=Date.now()}={}) {
   if (!Array.isArray(paths) || new Set(paths).size !== paths.length) throw new Error('Expected unique sitemap paths')
-  const candidates = {}, counts = {}, existing = [], knownPurchase = [], pendingValuation = [], intentRows = []
+  const candidates = {}, counts = {}, existing = [], knownPurchase = [], pendingValuation = [], knownInsurance = [], intentRows = []
   for (const path of paths) {
     const row = reviewIntent(path)
     if (!row) continue
@@ -84,18 +86,21 @@ export function opportunityReport(paths, {now=Date.now()}={}) {
     counts[row.category] = (counts[row.category] ?? 0) + 1
     if (row.status === 'existing-allowlist') existing.push(path)
     else if (row.status === 'existing-purchase-candidate') knownPurchase.push(path)
+    else if (row.status === 'exact-insurance-candidate') knownInsurance.push(path)
     else if (row.status === 'pending-placement-review') pendingValuation.push(path)
     else (candidates[row.category] ??= []).push(path)
   }
   const programs = Object.fromEntries(Object.entries(programReview).map(([key, review]) => {
     const destination = affiliateDestinations[key]
+    const managedRecord=inspectManagedCampaign(key,managedCampaigns[key],now)
     return [key, {
       ...review,
       scheduledReward: rewardScheduleAt(key,now),
-      configuredStatus: destination.status,
-      renderingEnabled: affiliatePublication.enabled && destination.enabled === true &&
+      configuredStatus: destination?.status ?? managedRecord.state,
+      managedSourceEligible: affiliatePublication.enabled && managedRecord.active,
+      renderingEnabled: affiliatePublication.enabled && destination?.enabled === true &&
         destination.status === 'approved' && isAuthenticA8Creative(destination.creativeHtml),
-      creativeStructureValid: isAuthenticA8Creative(destination.creativeHtml),
+      creativeStructureValid: isAuthenticA8Creative(destination?.creativeHtml ?? managedCampaigns[key]?.creativeHtml),
       currentContractVerified: false, // No authenticated current contract status supplied.
     }]
   }))
@@ -103,18 +108,18 @@ export function opportunityReport(paths, {now=Date.now()}={}) {
   const purchaseAndValuationOverlap = pendingValuationAll.filter(path => purchasePages.has(path))
   // Legacy fields remain compatible; managed inventory is a source-level
   // eligibility snapshot for the supplied sitemap, not live placement evidence.
-  const managed = {usedCarSearch:[],valuation:[]}
+  const managed = {usedCarSearch:[],valuation:[],insuranceQuote:[]}
   for(const path of paths) {
     if(existing.includes(path)) continue
     const selected=selectManagedAffiliate(path,{now,pageKind:'guide'})
     if(selected) managed[selected.key].push(path)
   }
   const managedInventory={basis:'source-eligibility-only',evaluatedAt:new Date(now).toISOString(),
-    usedCarSearch:managed.usedCarSearch,valuation:managed.valuation,
+    usedCarSearch:managed.usedCarSearch,valuation:managed.valuation,insuranceQuote:managed.insuranceQuote,
     legacyCount:programs.valuation.renderingEnabled?existing.length:0,
-    totalEligible:managed.usedCarSearch.length+managed.valuation.length+(programs.valuation.renderingEnabled?existing.length:0)}
-  return { urlCount: paths.length, programs, existing, knownPurchase, pendingValuation, pendingValuationAll, purchaseAndValuationOverlap, managedInventory,
-    pendingApplications: a8ApplicationReport(intentRows,[...(programs.valuation.renderingEnabled?existing:[]),...managed.usedCarSearch,...managed.valuation],{now}),
+    totalEligible:managed.usedCarSearch.length+managed.valuation.length+managed.insuranceQuote.length+(programs.valuation.renderingEnabled?existing.length:0)}
+  return { urlCount: paths.length, programs, existing, knownPurchase, knownInsurance, pendingValuation, pendingValuationAll, purchaseAndValuationOverlap, managedInventory,
+    pendingApplications: a8ApplicationReport(intentRows,[...(programs.valuation.renderingEnabled?existing:[]),...managed.usedCarSearch,...managed.valuation,...managed.insuranceQuote],{now}),
     accessoryReview: accessoryReviewReport(paths), reviewCandidateCounts: counts, candidateSamples: Object.fromEntries(Object.entries(candidates).map(([key, rows]) => [key, rows.slice(0, 5)])),
     unclassified: paths.length - Object.values(counts).reduce((a,b) => a+b, 0),
     publicationPerformed: false, outboundRequests: 0 }
@@ -138,5 +143,6 @@ export function revenueScenario({ targetNetYen = 30000, monthlyCostYen = 0, rewa
     requiredTotalPV: Math.ceil(requiredEligiblePV / eligibleShare), estimatedClicks, estimatedConfirmed,
     expectedNetYen: estimatedConfirmed * rewardYen - monthlyCostYen, observedConfirmedYen: null }
 }
+
 
 
