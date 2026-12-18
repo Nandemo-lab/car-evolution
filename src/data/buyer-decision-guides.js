@@ -142,6 +142,7 @@ export const buyerDecisionGuides = [
   },
   {
     slug: 'seven-seat-compact-vs-minivan-total-budget', title: '7人乗りの購入予算｜シエンタとノアを総額で選ぶ',
+    insuranceReview: {"heading":"7人乗り候補ごとの保険料を年額予算に反映","paragraph":"購入候補を決める前に、主な運転者と家族が運転する範囲、年齢条件、用途、年間走行距離を同じ条件で記録します。車種・型式・初度登録年月は候補ごとに分け、車両保険の補償範囲・免責額をそろえた見積りを取ります。車名だけで保険料の高低は断定できません。","sourceLead":"年間保険料を各候補の維持費に一度だけ加え、納車時の初回支払額と支払日を別に確認します。補償内容の確認には","href":"https://hikaku.sonpo.or.jp/","label":"日本損害保険協会の自動車保険比較情報","sourceTail":"も参考にし、割引・補償の適用可否は保険会社の書面で確認してください。","budgetHref":"/car-tax-insurance-maintenance-budget.html","budgetLabel":"車の税金・任意保険・維持費の比較"},
     description: '2022年シエンタZとノアS-GのガソリンFF・7人乗りを公式仕様で固定。購入額、車庫、燃料、ローン、荷物と3列目の利用を一つの判断へつなぐ。',
     image: '/images/cars/sienta/gen3-2022.webp', left: ['sienta', 2, 'representative'], right: ['noah', 3, 'representative'],
     lead: '同じ7人乗りでも、コンパクトな3列車とミニバンで購入総額だけを比べると、車庫や荷物、3列目の使用頻度を見落とします。2022年シエンタZとノアS-GのガソリンFF・7人乗りに対象を固定します。',

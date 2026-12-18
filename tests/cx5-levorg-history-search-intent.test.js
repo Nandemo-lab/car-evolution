@@ -36,10 +36,10 @@ test('Levorg entry separates engine variants, launch-era and later equipment', (
   assert.deepEqual(levorg.generations.map(g => g.code), ['VM4 / VMG', 'VN5 / VNH'])
   const guide = levorg.quickGuide
   assert.match(guide.intro, /2020年発売の2代目VN系.*2021年改良で追加されたSTI Sport Rの2\.4L/)
-  assert.match(guide.items[0].text, /STIの外装やロゴだけで2\.4Lと確定しません/)
-  assert.match(guide.items[1].text, /2014年VM発売時の1\.6GTと1\.6GT EyeSightは別グレード/)
-  assert.match(guide.items[1].text, /2020年VN発売時は新世代アイサイトを全車標準.*アイサイトXは搭載グレード/)
-  assert.match(levorg.seo.description, /VM4（1\.6L）・VMG（2\.0L）.*VN5（1\.8L）・VNH（2\.4L）/)
+  assert.match(guide.items.find(item => item.title === '型式とエンジン').text, /STIの外装やロゴだけで2\.4Lと確定しません/)
+  assert.match(guide.items.find(item => item.title === '運転支援の条件').text, /2014年VM発売時の1\.6GTと1\.6GT EyeSightは別グレード/)
+  assert.match(guide.items.find(item => item.title === '運転支援の条件').text, /2020年VN発売時は新世代アイサイトを全車標準.*アイサイトXは搭載グレード/)
+  assert.match(levorg.seo.description, /VM4・VMG／VN5・VNHのエンジンと型式/)
   assert.ok(levorg.references.items.some(ref => ref.url === 'https://www.subaru.co.jp/news/2021_11_25_133106/'))
 })
 
@@ -51,9 +51,12 @@ test('Levorg guide retains prior purchase references and adds checked cargo, par
     '/levorg-vm-2014-vs-2017-rear-424-seat-cargo.html',
     '/levorg-vn-2023-vs-layback-limited-ex-parking.html',
     '/used-car-estimate-compare.html',
+    '/parking-clearance.html',
+    '/choose-two-vehicles.html',
+    '/car-tax-insurance-maintenance-budget.html',
   ])
   for (const {href} of levorg.quickGuide.links) await access(new URL('..' + href, import.meta.url))
-  assert.match(levorg.quickGuide.items[2].text, /2017年8月改良のVM.*4:2:4/)
-  assert.match(levorg.quickGuide.items[3].text, /仮に.*30万円.*60か月.*月5,000円.*相場やローン返済額ではありません/)
+  assert.match(levorg.quickGuide.items.find(item => item.title === 'ワゴンの実用性').text, /2017年8月改良のVM.*4:2:4/)
+  assert.match(levorg.quickGuide.items.find(item => item.title === '価格差を月額に直して買い替えを判断').text, /仮に.*30万円.*60か月.*月5,000円.*相場やローン返済額ではありません/)
 })
 
