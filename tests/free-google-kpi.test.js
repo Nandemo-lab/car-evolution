@@ -27,7 +27,10 @@ test('fixed read-only endpoints, dimensions, three periods and quota metadata',a
  assert.equal(r.periods.length,3);assert.equal(r.periods[1].gsc.total.clicks,1);assert.equal(r.periods[1].ga4.total.screenPageViews,1)
  assert.deepEqual(r.details.placementDimensions,['customEvent:partner'])
  assert.equal(r.details.gscQueries.coverage,'top-rows-not-exhaustive')
- assert.equal(r.inspection[0].verdict,'PASS');assert(calls.length<=13)
+ assert.equal(r.details.gscPageQueries.coverage,'top-rows-not-exhaustive')
+ const joint=calls.find(c=>c.b?.dimensions?.join(',')==='page,query');assert.equal(joint.b.rowLimit,1000)
+ assert.equal(r.details.gscPageQueries.rows[0].keys.length,2)
+ assert.equal(r.inspection[0].verdict,'PASS');assert(calls.length<=14)
  assert(!JSON.stringify(r).includes('mock-gsc'));assert(!JSON.stringify(r).includes('mock-ga4'))
 })
 test('provider denied or quota exhausted stops its calls without blocking independent provider',async()=>{
