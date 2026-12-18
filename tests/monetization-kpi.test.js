@@ -266,3 +266,18 @@ test('new release comparisons pin actual live day, exclude it, and cross calenda
   }
   assert.equal(summarizeAffiliateReleaseComparison({release,before,after:{...after,asOfDate:after.end}}).changes.pageViews,null)
 })
+
+test('approved insurance quote GA4 events aggregate by advertiser, page, placement and device without equating A8 impressions',()=>{
+  // Synthetic counts only: no actual conversion or revenue is asserted.
+  const ins='a8_s00000000352007',path='/car-tax-insurance-maintenance-budget.html'
+  const q={partner:ins,event:'click_auto_insurance_quote',pagePath:path,slot:'guide-decision',device:'mobile',clicks:2}
+  const input={site:'carvista.jp',period:'2026-12',pageViews:100,ga4ExportComplete:true,ga4AffiliateRows:[q,{...q,device:'desktop',clicks:1}],a8ExportComplete:true,expectedA8Partners:[ins],a8Programs:[{partner:ins,a8Impressions:500,a8Clicks:1,generated:0,confirmed:0,generatedYen:0,confirmedYen:0}],managedVisibility:{start:'2026-12-20',end:'2026-12-24',timezone:'Asia/Tokyo',eventLiveOn:'2026-12-19',settledThrough:'2026-12-25',complete:true,rows:[{partner:ins,pagePath:path,slot:'guide-decision',device:'mobile',views:10,clicks:2},{partner:ins,pagePath:path,slot:'guide-decision',device:'desktop',views:4,clicks:1}]}}
+  const r=summarizeMonthlyKpi(input)
+  assert.equal(r.ga4ClickEvents,3);assert.equal(r.ga4ByPage[path],3)
+  assert.deepEqual(r.ga4ByDevice,{desktop:1,mobile:2});assert.equal(r.ga4BySlot['guide-decision'],3)
+  assert.equal(r.partnerAggregates[0].ga4ClickEvents,3)
+  assert.equal(r.a8Clicks,1);assert.equal(r.a8Impressions,500);assert.equal(r.a8ReportedCtr,.002)
+  assert.equal(r.managedVisibility.byPartner[ins].views,14);assert.equal(r.managedVisibility.byPartner[ins].clicks,3)
+  assert.equal(r.a8ConfirmedYen,0);assert.equal(r.netConfirmedYen,null)
+  for(const patch of [{partner:'a8_test'},{slot:'car-before-back-home'},{event:'click_used_car_search'}]) assert.throws(()=>summarizeMonthlyKpi({...input,ga4AffiliateRows:[{...q,...patch}]}),/Invalid insurance quote attribution/)
+})
