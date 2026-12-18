@@ -30,3 +30,6 @@ Google Cloudの既存プロジェクトで https://console.cloud.google.com/apis
 - GitHub Free: Actions 12月追加請求0ドル、compute含有枠$7.54/$12（残$4.46、分数とは同一でない）、storage 0/0.5GB。CarVista gross $94.25は割引前の表示で純費用ではない。承認の必須検査以外のCIを節約。
 - GitHub Actions repository secretsなし、既存Cloudflare本番用とzone-read用の環境secret名のみ確認。値非読取・変更なし。Google API認証設定は確認できず。Google Cloud Consoleへのアクセスは環境側Site Unavailable。Google UI公式数値は再取得可能。Vercel管理画面はログイン要求、使用量未取得。
 - GA4の全229ページ行（合計1805 PV）と現行広告ページのパスを照合。旧Carnext 6ページ458 PV、ガリバー48ページのうち14ページに19 PV、管理Carnext6ページとInsWeb3ページは報告行なし。歴史的な流入候補数であり、広告素材表示、視認イベント、掲載開始後の露出とは異なる。PV不足の寄与は証拠あり、偏り全体の原因は未確定。新規ページだけでなく既に検索流入のあるページからの購入判断導線を優先し、実測観測期間と掲載版を明確にしてA8素材別日報とGA4のview/clickを照合する。広告追加は正規承認後・記事の意図に合う場合のみ。
+
+## 月次連携実装（モック7件合格）
+既存 `scripts/monthly-monetization-kpi.mjs` と同じ入力スキーマの `monthly.input` を追加。 `--month=2026-11 --as-of=2026-12-19 --ga4-settled-through=2026-12-17` は**例**で、実際のsettled cutoffは管理画面/APIの根拠で指定する。未締め月は公式APIを呼ばず、過去7/28/90日と月次を別物として扱う。GSCの公式日付はPacific Timeであり、既存東京月次比較がwindow-mismatchを返すことを保持。GA4はproperty timezone・確定日・しきい値を確認しない限り比較完全としない。A8/AdSense/費用は未取得null。既存の `summarizeMonthlyKpi` を模擬入力で実際に実行し、GSC window-mismatch / GA4 complete / net null を確認。新規スケジュール作成なし。公式APIの実認証は未完了。
