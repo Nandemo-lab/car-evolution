@@ -24,3 +24,9 @@ node scripts/free-google-kpi.mjs --gsc-end=2026-12-16 --ga4-end=2026-12-17 --out
 
 ## OWNER操作（必要時のみ）
 Google Cloudの既存プロジェクトで https://console.cloud.google.com/apis/library/searchconsole.googleapis.com と https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com を確認し、有効化・閲覧権限付与が必要ならOWNER判断（課金プラン追加は禁止）。Search Consoleプロパティ、GA4 property 549213202 の閲覧権限のみ。GSC管理画面 https://search.google.com/search-console/ と GA4 https://analytics.google.com/analytics/web/ は取得済み。A8再認証は https://media-console.a8.net/ から。追加課金・契約・権限拡大なし。
+
+## 12/19朝の追記：実測構成と権限
+- 現在のCloudflare共有UTC日次5022/100000（12/18 UTC、翌09:00 JSTに日次リセット）、CarVista静的アセット専用のためWorker単体ダッシュボードはMetrics unavailable、静的アセット配信の課金なしと明示。Worker 9460255d 100% Ready。CPU/CarVista単体リクエスト数は取得できず。Observability 4720/200000（別指標）。
+- GitHub Free: Actions 12月追加請求0ドル、compute含有枠$7.54/$12（残$4.46、分数とは同一でない）、storage 0/0.5GB。CarVista gross $94.25は割引前の表示で純費用ではない。承認の必須検査以外のCIを節約。
+- GitHub Actions repository secretsなし、既存Cloudflare本番用とzone-read用の環境secret名のみ確認。値非読取・変更なし。Google API認証設定は確認できず。Google Cloud Consoleへのアクセスは環境側Site Unavailable。Google UI公式数値は再取得可能。Vercel管理画面はログイン要求、使用量未取得。
+- GA4の全229ページ行（合計1805 PV）と現行広告ページのパスを照合。旧Carnext 6ページ458 PV、ガリバー48ページのうち14ページに19 PV、管理Carnext6ページとInsWeb3ページは報告行なし。歴史的な流入候補数であり、広告素材表示、視認イベント、掲載開始後の露出とは異なる。PV不足の寄与は証拠あり、偏り全体の原因は未確定。新規ページだけでなく既に検索流入のあるページからの購入判断導線を優先し、実測観測期間と掲載版を明確にしてA8素材別日報とGA4のview/clickを照合する。広告追加は正規承認後・記事の意図に合う場合のみ。
