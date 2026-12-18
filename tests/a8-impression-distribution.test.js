@@ -31,6 +31,10 @@ test('zero or missing source counts are not divided and inconsistent reported cl
 })
 
 test('unverified timezone cannot align even if both labels match',()=>{
- const x=fixture();x.a8.window.timezone=x.ga4.window.timezone='unknown'
- const r=diagnoseA8Distribution(x);assert.equal(r.aligned,false);assert.equal(r.partners[1].a8ReportedImpressionsPerGa4SitePageView,null)
+ for(const zone of ['unknown','Fake/Zone']){
+  const x=fixture();x.a8.window.timezone=x.ga4.window.timezone=zone
+  const r=diagnoseA8Distribution(x);assert.equal(r.aligned,false);assert.equal(r.partners[1].a8ReportedImpressionsPerGa4SitePageView,null)
+ }
 })
+
+test('unexpected root fields are rejected',()=>{assert.throws(()=>diagnoseA8Distribution({...fixture(),secret:'private'}))})
