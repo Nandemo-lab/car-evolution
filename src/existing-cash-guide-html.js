@@ -1,4 +1,4 @@
-const input = (name, label, max = 100000000, min = 0) => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" required></label>`
+const input = (name, label, max = 100000000, min = 0, required = true) => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1"${required ? ' required' : ''}></label>`
 const configurations = {
   'used-car-estimate-repair-warranty-total': {
     title: '二つの見積書で別料金だけを加える', button: '納車時支払額を比較',
@@ -12,10 +12,12 @@ const configurations = {
   },
   'second-car-household-first-year-overlapping-cost': {
     title: '旧車を残す月と売る月の現金を分ける', button: '初年度の現金支払を試算',
-    help: '旧車の返済は残り月数まで、売る案では売却月まで計上します。清算額は売却時点の金融機関の見積りを入力し、旧車を保有し続けた案の残存価値はこの現金比較に含みません。旧車の維持費は月平均の確定した契約額だけを入力してください。',
+    help: '旧車の返済は残り月数まで、売る案では売却月まで計上します。清算額は売却時点の金融機関の見積りを入力し、旧車を保有し続けた案の残存価値はこの現金比較に含みません。維持費は各車の燃料・保険・税・整備などを月平均の予算に換算し、重複入力を避けます。追加駐車場は2台保有時だけ発生し売却後に解約できる前提。追加車の維持費・初回現金支払は任意入力ですが、空欄は0円ではなく未計上です。実際の保険料などの支払月は別にご確認ください。',
     fields: [
       ['oldLoanMonthlyYen', '旧車ローン月額（円）'], ['oldLoanMonths', '旧車の残り返済月数', 120],
-      ['newLoanMonthlyYen', '追加車ローン月額（円）'], ['oldRunningMonthlyYen', '旧車の月額維持費（円）'],
+      ['newLoanMonthlyYen', '追加車ローン月額（円）'], ['oldRunningMonthlyYen', '旧車の月額維持費（保険等込み、円）'],
+      ['newRunningMonthlyYen', '追加車の月額維持費（保険等込み、円・任意）', 100000000, false],
+      ['newInitialCashYen', '追加車の初回現金支払（ローン・維持費と重複しない頭金等、円・任意）', 100000000, false],
       ['parkingMonthlyYen', '追加駐車場月額（円）'], ['saleAfterMonths', '旧車を売る月（購入後、0〜12）', 12],
       ['payoffYen', '売却時点の残債清算額（円）'], ['saleProceedsYen', '売却金（円）'],
     ],
@@ -47,6 +49,7 @@ export const hasExistingCashGuide = slug => Object.hasOwn(configurations, slug)
 export function existingCashGuideSection(slug) {
   const config = configurations[slug]
   if (!config) return ''
-  const section = `<section class="offer-compare" data-existing-cash-decision="${slug}"><h2>${config.title}</h2><p>${config.help}</p><form>${config.fields.map(([name, label, max]) => input(name, label, max)).join('')}<button type="submit">${config.button}</button></form><p role="status" aria-live="polite"></p><p class="note">金額と日付は利用者が書面で確認した値です。未確認値は空欄のままにし、仮に0円である場合だけ0を入力してください。入力値は保存・送信しません。</p></section>\n`
+  const section = `<section class="offer-compare" data-existing-cash-decision="${slug}"><h2>${config.title}</h2><p>${config.help}</p><form>${config.fields.map(([name, label, max, required = true]) => input(name, label, max, 0, required)).join('')}<button type="submit">${config.button}</button></form><p role="status" aria-live="polite"></p><p class="note">金額と日付は利用者が書面で確認した値です。未確認値は空欄のままにし、仮に0円である場合だけ0を入力してください。入力値は保存・送信しません。</p></section>\n`
   return slug === 'inspection-before-replacement-repair-or-sell' ? section + sameHorizonSection() : section
 }
+

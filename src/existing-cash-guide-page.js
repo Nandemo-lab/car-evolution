@@ -10,7 +10,10 @@ const result = {
   },
   'second-car-household-first-year-overlapping-cost': values => {
     const cash = secondCarCashPaths(values)
-    return `初年度の既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、売却金と残債清算の差 ${signed(-cash.settlementCashYen)}、差引の現金支払 ${signed(-cash.sellNetCashYen)}。重なる月の支払は最大 ${format(cash.overlapMonthlyYen)}。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
+    const missing = [cash.newRunningMonthlyYen === null ? '追加車の月額維持費' : null, cash.newInitialCashYen === null ? '追加車の初回現金支払' : null].filter(Boolean)
+    const coverage = missing.length ? `未入力の${missing.join('・')}は未計上。総支払額ではありません。` : '追加車の月額維持費と初回現金支払を入力どおり含めています。'
+    const saleOverlap = cash.saleOverlapMonths ? `売る案で重なる${cash.saleOverlapMonths}か月の月額予算は最大 ${format(cash.overlapMonthlyYen)}。` : 'すぐ売る案では2台保有期間は0か月です。'
+    return `初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、売却金と残債清算の差 ${signed(-cash.settlementCashYen)}、差引の現金支払 ${signed(-cash.sellNetCashYen)}。旧車を残す案の月額予算は最大 ${format(cash.overlapMonthlyYen)}。${saleOverlap}${cash.postSaleMonthlyYen !== null ? `売却後は月額 ${format(cash.postSaleMonthlyYen)}。` : ''}${coverage} 実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
   },
   'inspection-before-replacement-repair-or-sell': values => {
     const cash = inspectionSaleCashPaths(values)
@@ -31,7 +34,7 @@ for (const root of document.querySelectorAll('[data-existing-cash-decision]')) {
   const form = root.querySelector('form')
   const output = root.querySelector('[role="status"]')
   if (!form || !output || !result[root.dataset.existingCashDecision]) continue
-  if (root.dataset.existingCashDecision === 'inspection-before-replacement-repair-or-sell-horizon') {
+  if (['inspection-before-replacement-repair-or-sell-horizon','second-car-household-first-year-overlapping-cost'].includes(root.dataset.existingCashDecision)) {
     form.addEventListener('input', () => { output.textContent = '入力を変更しました。再計算してください。' })
   }
   form.addEventListener('submit', event => {
@@ -41,3 +44,4 @@ for (const root of document.querySelectorAll('[data-existing-cash-decision]')) {
     catch (error) { output.textContent = error instanceof RangeError ? error.message : '計算できません。入力を確認してください。' }
   })
 }
+

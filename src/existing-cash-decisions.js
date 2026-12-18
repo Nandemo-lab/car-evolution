@@ -30,20 +30,27 @@ export function secondCarCashPaths(input) {
   const oldLoanMonths = months(input.oldLoanMonths, '旧車の残り返済月数')
   const newLoanMonthlyYen = yen(input.newLoanMonthlyYen, '追加車ローン月額')
   const oldRunningMonthlyYen = yen(input.oldRunningMonthlyYen, '旧車月額維持費')
+  const optionalYen = (raw, label) => raw == null || String(raw).trim() === '' ? null : yen(raw, label)
+  const newRunningMonthlyYen = optionalYen(input.newRunningMonthlyYen, '追加車月額維持費')
+  const newInitialCashYen = optionalYen(input.newInitialCashYen, '追加車の初回現金支払')
+  const commonMonthlyYen = newLoanMonthlyYen + (newRunningMonthlyYen ?? 0)
+  const commonInitialYen = newInitialCashYen ?? 0
   const parkingMonthlyYen = yen(input.parkingMonthlyYen, '追加駐車場月額')
   const saleAfterMonths = months(input.saleAfterMonths, '旧車を売る月')
   if (saleAfterMonths > 12) throw new RangeError('旧車を売る月は初年度の0〜12か月で入力してください')
   const payoffYen = yen(input.payoffYen, '売却時点の残債清算額')
   const saleProceedsYen = yen(input.saleProceedsYen, '売却金')
-  const keepOutflowYen = 12 * (newLoanMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen) +
+  const keepOutflowYen = commonInitialYen + 12 * (commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen) +
     Math.min(12, oldLoanMonths) * oldLoanMonthlyYen
-  const sellBeforeSettlementYen = 12 * newLoanMonthlyYen +
+  const sellBeforeSettlementYen = commonInitialYen + 12 * commonMonthlyYen +
     saleAfterMonths * (oldRunningMonthlyYen + parkingMonthlyYen) +
     Math.min(saleAfterMonths, oldLoanMonths) * oldLoanMonthlyYen
   return { keepOutflowYen, sellBeforeSettlementYen,
     settlementCashYen: payoffYen - saleProceedsYen,
     sellNetCashYen: sellBeforeSettlementYen + payoffYen - saleProceedsYen,
-    overlapMonthlyYen: newLoanMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen + (oldLoanMonths ? oldLoanMonthlyYen : 0) }
+    overlapMonthlyYen: commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen + (oldLoanMonths ? oldLoanMonthlyYen : 0),
+    saleOverlapMonths: saleAfterMonths, postSaleMonthlyYen: saleAfterMonths < 12 ? commonMonthlyYen : null,
+    newRunningMonthlyYen, newInitialCashYen, commonCostsComplete: newRunningMonthlyYen !== null && newInitialCashYen !== null }
 }
 
 // An earlier sale and later sale are dated alternatives; return their own
@@ -90,3 +97,4 @@ export function compareKeepOrReplace(input) {
   return { years, keep, replace, differenceYen: replace.totalYen - keep.totalYen,
     keepOneOffBreakEvenYen: replace.totalYen - (keep.totalYen - keep.oneOffYen) }
 }
+

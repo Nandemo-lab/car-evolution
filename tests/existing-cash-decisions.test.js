@@ -108,3 +108,32 @@ test('same horizon form is generated on the single intended route, all 11 fields
   assert.match(section,/必要な整備を省略してよいという意味ではありません/)
   assert.doesNotMatch(existingCashGuideSection('used-car-estimate-repair-warranty-total'),/same horizon|id="keep-replace-horizon-title"/)
 })
+
+
+test('two-car budget adds common new-car insurance/running and upfront amount once, preserving unknown amounts',()=>{
+ const base={oldLoanMonthlyYen:'20000',oldLoanMonths:'6',newLoanMonthlyYen:'30000',oldRunningMonthlyYen:'10000',parkingMonthlyYen:'12000',saleAfterMonths:'4',payoffYen:'40000',saleProceedsYen:'150000'}
+ const prior=secondCarCashPaths(base)
+ assert.equal(prior.commonCostsComplete,false)
+ assert.equal(prior.newRunningMonthlyYen,null)
+ const next=secondCarCashPaths({...base,newRunningMonthlyYen:'8000',newInitialCashYen:'120000'})
+ assert.equal(next.keepOutflowYen,prior.keepOutflowYen+12*8000+120000)
+ assert.equal(next.sellBeforeSettlementYen,prior.sellBeforeSettlementYen+12*8000+120000)
+ assert.equal(next.sellNetCashYen,prior.sellNetCashYen+12*8000+120000)
+ assert.equal(next.overlapMonthlyYen,8000+prior.overlapMonthlyYen)
+ assert.equal(next.postSaleMonthlyYen,38000)
+ assert.equal(next.commonCostsComplete,true)
+ assert.equal(secondCarCashPaths({...base,saleAfterMonths:'0',newRunningMonthlyYen:'0',newInitialCashYen:'0'}).saleOverlapMonths,0)
+ assert.equal(secondCarCashPaths({...base,saleAfterMonths:'12'}).postSaleMonthlyYen,null)
+ assert.throws(()=>secondCarCashPaths({...base,newRunningMonthlyYen:'-1'}),RangeError)
+})
+test('two-car calculator markup keeps optional fields honest and rendering synchronized',()=>{
+ const slug='second-car-household-first-year-overlapping-cost'
+ const section=existingCashGuideSection(slug)
+ const page=readFileSync(new URL('../'+slug+'.html',import.meta.url),'utf8')
+ assert(page.includes(section))
+ assert.match(section,/空欄は0円ではなく未計上/)
+ for(const field of ['newRunningMonthlyYen','newInitialCashYen']){
+   const tag=section.match(new RegExp('<input name="'+field+'"[^>]*>'))[0]
+   assert.doesNotMatch(tag,/required|value=/)
+ }
+})
