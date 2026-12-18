@@ -12,14 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9dad997de752ab810a273bc155ebfef332784482
+          ref: 1ac6e362e211f4648826e579f9826de479030e43
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Verify exact source and changed unit tests
         run: |
-          test "$(git rev-parse HEAD)" = '9dad997de752ab810a273bc155ebfef332784482'
+          test "$(git rev-parse HEAD)" = '1ac6e362e211f4648826e579f9826de479030e43'
           npm ci --no-audit --no-fund
           node --test tests/gsc-freed-intent.test.js tests/parking-vehicle-selection.test.js
           npm run build > /tmp/carvista-delta-build.log 2>&1 || { tail -20 /tmp/carvista-delta-build.log; exit 1; }
@@ -54,7 +54,10 @@ jobs:
               await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
               const page=await context.newPage()
               await page.goto(origin+'/cars/freed.html')
-              await page.getByText('GT系とは2024年6月発売の3代目',{exact:false}).first().waitFor()
+              await page.locator('.generation-quick-guide-heading span').waitFor({state:'visible'})
+              assert.match(await page.locator('.generation-quick-guide-heading span').innerText(),/GT系とは2024年6月発売の3代目/)
+              await page.locator('#generation-guide-summary').click()
+              assert(await page.locator('.generation-guide-heading span').filter({hasText:'GT系とは2024年6月発売の3代目'}).isVisible())
               assert.match(await page.title(),/歴代の顔・年式一覧.*GT系とは/)
               for(const href of ['/freed-model-code-years.html','/freed-2026-air-ex-five-vs-crosstar.html','/freed-2024-seats-used-check.html'])assert(await page.locator('a[href="'+href+'"]').count())
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
@@ -86,7 +89,7 @@ jobs:
               await context.close()
             }
           }finally{await browser.close()}
-          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'9dad997de752ab810a273bc155ebfef332784482',checked,externalRequestsAllowed:0},null,2))
+          writeFileSync('delta-evidence/result.json',JSON.stringify({source:'1ac6e362e211f4648826e579f9826de479030e43',checked,externalRequestsAllowed:0},null,2))
           console.log(JSON.stringify({checked,externalRequestsAllowed:0}))
           NODE
       - uses: actions/upload-artifact@v4
