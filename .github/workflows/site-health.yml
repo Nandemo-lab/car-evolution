@@ -24,7 +24,7 @@ jobs:
         run: node scripts/check-live-health.mjs
       - name: Open one incident issue while the outage persists
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const title = '[CarVista] 公開サイトの稼働確認に失敗';
@@ -59,7 +59,7 @@ jobs:
             });
       - name: Close recovered incident
         if: success()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const title = '[CarVista] 公開サイトの稼働確認に失敗';
