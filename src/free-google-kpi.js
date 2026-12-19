@@ -59,6 +59,48 @@ function gaRows(data,dims,metrics){
 }
 const map=(r,f)=>r.status==='retrieved'?f(r.data):r
 const safePath=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)
+// No additional API requests. These are reported GA4 event counts, never A8
+// impressions/clicks or conversions. Unknown buckets remain unattributable.
+const attributionDimensions=['customEvent:partner','customEvent:placement','customEvent:placement_slot']
+const bucket=value=>typeof value!=='string'||!value.trim()||/^\((?:not set|other)\)$/i.test(value.trim())
+const validEventRows=(report,width)=>{
+  if(report?.status!=='retrieved'||!Array.isArray(report.rows))return false
+  const seen=new Set()
+  for(const row of report.rows){
+    if(!Array.isArray(row.keys)||row.keys.length!==width||row.keys.some(k=>typeof k!=='string')||!AFFILIATE_EVENTS.includes(row.keys[0])||!Number.isSafeInteger(row.values?.eventCount)||row.values.eventCount<0)return false
+    const id=JSON.stringify(row.keys)
+    if(seen.has(id))return false
+    seen.add(id)
+  }
+  return true
+}
+const boundedReport=report=>report.rowsTruncated===false&&report.rowCount===report.rows.length&&report.quality?.thresholded!==true&&report.quality?.dataLossFromOtherRow!==true&&report.quality?.samplingMetadataPresent!==true
+export function summarizeGa4AffiliateAttribution(base,placement,dimensions=[]){
+  const scope='GA4 reported events only; neither A8 counts nor ad attribution or conversion'
+  if(!Array.isArray(dimensions)||dimensions.some(x=>!attributionDimensions.includes(x))||new Set(dimensions).size!==dimensions.length)return {status:'unavailable',reason:'invalid-placement-dimensions',scope,events:null}
+  if(!validEventRows(base,3))return {status:'unavailable',reason:'base-event-report-unavailable-or-invalid',scope,events:null}
+  const hasJoint=dimensions.length>0&&validEventRows(placement,3+dimensions.length)
+  const safeSum=rows=>{const n=rows.reduce((sum,row)=>sum+row.values.eventCount,0);return Number.isSafeInteger(n)?n:null}
+  const bounded=hasJoint&&boundedReport(base)&&boundedReport(placement)
+  const events=AFFILIATE_EVENTS.map(event=>{
+    const b=base.rows.filter(r=>r.keys[0]===event),j=hasJoint?placement.rows.filter(r=>r.keys[0]===event):[]
+    const baseCount=b.length?safeSum(b):null,jointCount=j.length?safeSum(j):null
+    const unattributable=Object.fromEntries(attributionDimensions.map(dim=>{
+      const i=dimensions.indexOf(dim)
+      return [dim.slice('customEvent:'.length),!j.length||i<0?null:safeSum(j.filter(row=>bucket(row.keys[3+i])))]
+    }))
+    // Reconcile the actual common page/device keys, not merely event totals.
+    const commonKey=r=>JSON.stringify(r.keys.slice(0,3))
+    const aggregated=new Map()
+    for(const row of j){const key=commonKey(row);aggregated.set(key,(aggregated.get(key)||0)+row.values.eventCount)}
+    const reconciled=!!(bounded&&b.length&&j.length&&baseCount!==null&&baseCount===jointCount&&b.length===aggregated.size&&b.every(row=>aggregated.get(commonKey(row))===row.values.eventCount))
+    const allKnown=dimensions.length===3&&j.length?safeSum(j.filter(row=>!row.keys.slice(1).some(bucket))):null
+    return {event,baseReportedCount:baseCount,jointReportedCount:jointCount,unattributableReportedByDimension:unattributable,
+      fullySpecifiedJointReportedCount:allKnown,reportedRowsReconciled:reconciled,
+      nextAction:!b.length?'not-reported-do-not-assume-zero':!hasJoint?'joint-report-unavailable':!reconciled?'hold-unreconciled-or-partial-rows':dimensions.length!==3?'verify-registered-dimensions':allKnown!==jointCount?'review-missing-dimensions-without-test-click':'observe-post-release-no-effect-claim'}
+  })
+  return {status:hasJoint?'reported-rows':'base-report-only',dimensions,scope,events,completeEventInventoryProven:false,conversionDetermined:false}
+}
 export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,fetcher=fetch}={}){
   if(ga4DetailsStart!==null&&(!includeDetails||probeOnly||!day(ga4DetailsStart)||!day(ga4End)||ga4DetailsStart>ga4End||(Date.parse(ga4End)-Date.parse(ga4DetailsStart))/DAY>=90))throw Error('GA4 detail window must have 1–90 days and enabled details')
   if(typeof ga4Only!=='boolean'||ga4Only&&(gscEnd!=null||inspectPaths?.length))throw Error('GA4-only excludes GSC dates and inspection')
@@ -100,7 +142,7 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     const ga4PlacementEvents=optional.length?await run(gw,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
     const calculationRegistered=names.includes('customEvent:calculation_scope')
     const ga4CalculationEvents=calculationRegistered?await run(gw,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
-    result.details={gscWindow:w.gsc,ga4Window:gw,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4PageDevices,ga4Events,ga4PlacementEvents,ga4CalculationEvents,placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
+    result.details={gscWindow:w.gsc,ga4Window:gw,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4PageDevices,ga4Events,ga4PlacementEvents,ga4CalculationEvents,ga4PlacementCoverage:summarizeGa4AffiliateAttribution(ga4Events,ga4PlacementEvents,optional),placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
   }
   for(const path of inspectPaths){
     const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
