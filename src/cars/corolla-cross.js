@@ -41,6 +41,8 @@ export default {
       { generations: '初代10系', label: 'Toyota 2021年カローラ クロス発売資料', url: 'https://global.toyota/jp/newsroom/toyota/35872053.html' },
       { generations: '初代10系', label: 'Toyota 2023年一部改良資料', url: 'https://global.toyota/jp/newsroom/toyota/39926142.html' },
       { generations: '初代10系', label: 'Toyota 2025年一部改良・GR SPORT設定資料', url: 'https://global.toyota/jp/newsroom/toyota/42821873.html' },
+      { generations: '2025年5月仕様', label: 'Toyota カローラ クロスグレード別主要装備比較（タイヤ）', url: 'https://toyota.jp/pages/contents/corollacross/001_p_003/pdf/corollacross_equipment_compare_202505.pdf#page=1' },
+      { generations: '2025年5月仕様', label: 'Toyota カローラ クロスHEV取扱説明書（フロアマット）', url: 'https://manual.toyota.jp/pdf/corollacross/COROLLA-CROSS-HEV_OM_JP_M16554_1_2505.pdf#page=26' },
       { generations: '2025年仕様', label: 'Toyota認定中古車 2025年5月 ハイブリッドZ・2WD車両情報', url: 'https://toyota.jp/ucar/catalog/brand-TOYOTA/car-COROLLA_CROSS/202505/10158206/' },
     ],
   },
@@ -87,12 +89,15 @@ export default {
     intro: '2021年・2023年・2025年は国内同一世代の発売と改良です。写真のグリルだけで年次・エンジン・駆動をまとめて決めず、車検証と個別仕様を先に固定します。',
     items: [
       { title: '2023年の動力差', text: 'トヨタの改良資料ではガソリンが1.8Lから2.0Lへ変わり、ハイブリッドも電動モジュールを刷新。2021年型の燃費・税負担や販売価格を2023年型に転用せず、同じグレードと駆動の見積書で比べます。' },
-      { title: '2025年の顔と用品', text: '2025年のパンチング状グリルを持つ標準Zと専用外装のGR SPORTは別仕様。ホイール径、タイヤ交換、欲しい運転支援、2WD／E-Fourを在庫票・装備表・現車で揃えます。' },
+      { title: '2025年の顔と用品', text: '2025年5月の公式グレード別主要装備比較では、GR SPORTは225/45R19、Zは225/50R18、S・Gは215/60R17が各標準。購入候補の実装着タイヤ側面と車両指定サイズを確認し、4本の本体・組替・バランス・廃タイヤ等を含む見積もりで比較します。これらは当時の標準サイズで、異なる年次・純正オプション・交換済みホイールの適合を保証しません。インチ変更は荷重指数・干渉・ホイールとナットの仕様を販売店に確認します。フロアマットは年次・型式・駆動・固定具の適合を製品メーカーに確認し、運転席専用マットを固定具で確実に固定し、重ね敷きはしません。' },
       { title: '車庫と荷物', text: '改良前後の掲載写真だけで駐車の可否を判断せず、ミラーと開扉余地を実測。後席を使う人数、荷物の大きさ、車検・保証と支払総額を候補ごとに記録します。' },
     ],
     links: [
       { href: '/corolla-cross-2023-vs-2025.html', label: '2023年と2025年の改良差' },
       { href: '/corolla-cross-2025-z-vs-gr-sport.html', label: 'ZとGR SPORTの装備差' },
+      { href: '/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html', label: 'GとSのホイール・タイヤ交換総額' },
+      { href: '/corollacross-2026-z-adventure-accessory-cost.html', label: '2026年仕様の用品と工賃を別に確認' },
+      { href: '/choose-two-vehicles.html', label: '候補2台の保有総費用を比較' },
     ],
   },
   guides: [
