@@ -38,6 +38,9 @@ export function secondCarCashPaths(input) {
   const parkingMonthlyYen = yen(input.parkingMonthlyYen, '追加駐車場月額')
   const saleAfterMonths = months(input.saleAfterMonths, '旧車を売る月')
   if (saleAfterMonths > 12) throw new RangeError('旧車を売る月は初年度の0〜12か月で入力してください')
+  const receiptMonthAssumed = input.saleReceiptAfterMonths == null || String(input.saleReceiptAfterMonths).trim() === ''
+  const saleReceiptAfterMonths = receiptMonthAssumed ? saleAfterMonths : months(input.saleReceiptAfterMonths, '売却代金の入金月')
+  if (saleReceiptAfterMonths < saleAfterMonths || saleReceiptAfterMonths > 24) throw new RangeError('売却代金の入金月は売却月以降の0〜24か月で入力してください')
   const payoffYen = yen(input.payoffYen, '売却時点の残債清算額')
   const saleProceedsYen = yen(input.saleProceedsYen, '売却金')
   const keepOutflowYen = commonInitialYen + 12 * (commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen) +
@@ -58,7 +61,7 @@ export function secondCarCashPaths(input) {
         ? oldRunningMonthlyYen + parkingMonthlyYen + (month <= oldLoanMonths ? oldLoanMonthlyYen : 0)
         : 0
       const salePayoffYen = !keep && month === saleAfterMonths ? payoffYen : 0
-      const saleReceiptYen = !keep && month === saleAfterMonths ? saleProceedsYen : 0
+      const saleReceiptYen = !keep && month === saleReceiptAfterMonths ? saleProceedsYen : 0
       const netOutflowYen = newCashYen + oldCashYen + salePayoffYen - saleReceiptYen
       cumulativeNetOutflowYen += netOutflowYen
       if (cumulativeNetOutflowYen > highestCumulativeNetOutflowYen) {
@@ -70,9 +73,11 @@ export function secondCarCashPaths(input) {
     return { rows, highestCumulativeNetOutflowYen, highestMonth }
   }
   const cashCalendar = { keep:timeline(true), sell:timeline(false) }
+  const saleReceiptInYearYen = saleReceiptAfterMonths <= 12 ? saleProceedsYen : 0
   return { keepOutflowYen, sellBeforeSettlementYen,
-    settlementCashYen,
-    sellNetCashYen: sellBeforeSettlementYen + payoffYen - saleProceedsYen,
+    settlementCashYen, saleReceiptAfterMonths, receiptMonthAssumed, saleReceiptInYearYen,
+    deferredSaleReceiptYen: saleProceedsYen - saleReceiptInYearYen,
+    sellNetCashYen: sellBeforeSettlementYen + payoffYen - saleReceiptInYearYen,
     overlapMonthlyYen: commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen + (oldLoanMonths ? oldLoanMonthlyYen : 0),
     saleOverlapMonths: saleAfterMonths, postSaleMonthlyYen: saleAfterMonths < 12 ? commonMonthlyYen : null,
     cashCalendar, newRunningMonthlyYen, newInitialCashYen, commonCostsComplete: newRunningMonthlyYen !== null && newInitialCashYen !== null }

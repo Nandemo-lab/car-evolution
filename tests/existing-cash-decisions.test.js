@@ -172,3 +172,57 @@ test('immediate and year-end sale, unknown optional inputs and net cash inflow r
  assert.equal(end.cashCalendar.sell.highestMonth,11)
  assert.equal(end.cashCalendar.sell.highestCumulativeNetOutflowYen,11000)
 })
+
+const receiptFixture={oldLoanMonthlyYen:'20000',oldLoanMonths:'6',newLoanMonthlyYen:'30000',oldRunningMonthlyYen:'10000',parkingMonthlyYen:'12000',saleAfterMonths:'4',payoffYen:'40000',saleProceedsYen:'550000',newRunningMonthlyYen:'8000',newInitialCashYen:'120000'}
+test('blank arrival date preserves historical totals but explicitly labels the same-month assumption',()=>{
+  const implicit=secondCarCashPaths(receiptFixture)
+  const explicit=secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:'4'})
+  assert.equal(implicit.receiptMonthAssumed,true)
+  assert.equal(explicit.receiptMonthAssumed,false)
+  assert.equal(implicit.saleReceiptInYearYen,550000)
+  assert.equal(implicit.sellNetCashYen,234000)
+  assert.deepEqual(implicit.cashCalendar,explicit.cashCalendar)
+})
+test('delayed receipt increases interim monthly cash need without changing same-year net',()=>{
+  const x=secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:'6'})
+  assert.equal(x.cashCalendar.sell.rows[4].salePayoffYen,40000)
+  assert.equal(x.cashCalendar.sell.rows[4].saleReceiptYen,0)
+  assert.equal(x.cashCalendar.sell.rows[6].saleReceiptYen,550000)
+  assert.equal(x.cashCalendar.sell.highestMonth,5)
+  assert.equal(x.cashCalendar.sell.highestCumulativeNetOutflowYen,518000)
+  assert.equal(x.sellNetCashYen,234000)
+  assert.equal(x.cashCalendar.sell.rows[12].cumulativeNetOutflowYen,x.sellNetCashYen)
+})
+test('receipt after month twelve is not counted in the first year; transaction net stays distinct',()=>{
+  const x=secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:'13'})
+  assert.equal(x.saleReceiptInYearYen,0)
+  assert.equal(x.deferredSaleReceiptYen,550000)
+  assert.equal(x.settlementCashYen,-510000)
+  assert.equal(x.sellNetCashYen,784000)
+  assert.equal(x.cashCalendar.sell.rows[12].cumulativeNetOutflowYen,784000)
+  assert.equal(x.cashCalendar.sell.rows.reduce((a,r)=>a+r.saleReceiptYen,0),0)
+  assert.equal(x.cashCalendar.keep.rows.reduce((a,r)=>a+r.saleReceiptYen,0),0)
+})
+test('receipt bounds reject pre-sale, negative, fractional, or beyond modeled horizon',()=>{
+  for(const value of ['3','-1','4.5','25'])assert.throws(()=>secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:value}),RangeError)
+  assert.equal(secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:'24'}).deferredSaleReceiptYen,550000)
+})
+test('month zero immediate sale and later receipt keep settlement separated',()=>{
+  const x=secondCarCashPaths({...receiptFixture,saleAfterMonths:'0',saleReceiptAfterMonths:'1'})
+  assert.equal(x.cashCalendar.sell.rows[0].salePayoffYen,40000)
+  assert.equal(x.cashCalendar.sell.rows[0].saleReceiptYen,0)
+  assert.equal(x.cashCalendar.sell.rows[1].saleReceiptYen,550000)
+  assert.equal(x.cashCalendar.sell.rows[1].oldCashYen,0)
+})
+test('receipt input is optional and synchronized in generated HTML; no storage or network',()=>{
+  const slug='second-car-household-first-year-overlapping-cost'
+  const section=existingCashGuideSection(slug)
+  const page=readFileSync(new URL('../'+slug+'.html',import.meta.url),'utf8')
+  const input=section.match(/<input name="saleReceiptAfterMonths"[^>]*>/)?.[0]
+  assert.ok(input)
+  assert.match(input,/min="0" max="24"/)
+  assert.doesNotMatch(input,/required/)
+  assert.match(section,/同月という仮定/)
+  assert.ok(page.includes(section))
+  assert.doesNotMatch(section,/(?:https?:\/\/|localStorage|fetch\()/)
+})
