@@ -44,3 +44,14 @@ Google Cloudの既存プロジェクトで https://console.cloud.google.com/apis
 `src/a8-impression-distribution.js` は期間別の案件全件とGA4集約を検証し、A8の素材表示構成比、A8レポート上のCTR、GA4の掲載候補ページ流入構成比を別々に出す。期間・タイムゾーン・完全性が一致した場合だけA8素材表示/GA4サイトPVの異種指標比を参考表示し、実視認率・CTR・不正・計測故障とは解釈しない。欠損・不明・未知のタイムゾーン・重複・過去ページ流入と実掲載中の流入を区別する。合成fixture 6件成功、Google取得7件と合わせ13件成功。実データ再取得にはA8管理画面の再認証、対象メディア・素材・期間・報告定義の確認が必要。広告ネットワーク呼び出しなし、本番クリックなし、公開候補変更なし。
 
 実行入口 `node scripts/a8-impression-distribution.mjs --input=/private/input.json --out=/private/new-report.json`。入力は1MB以下のA8/GA4集約JSON、出力先は既存ファイルを上書きしない0600。未確認タイムゾーンや不要な個人/秘密フィールド拒否を追加し、Google取得7＋A8診断7＝14モックテスト合格。保存済み暫定A8とGA4 12/1～17の実測を入力するオフライン試験も実行：A8完全性/タイムゾーン未確認のため aligned=false、現在の案件別クリック不明はnull、原因・整合比を確定せず。出力権限0600と上書き拒否確認。生入力・出力はGitHubに含めていない。次は再認証後、完全なA8素材別・日次・期間・定義を確認した集約に入れ替えて利用する。
+
+## 12/19 09:40 JST 本番64枠・無料APIの実接続状況
+- 本番 #50411849100 成功、source d1e6eb6465a6c5a66255acb163c2f3e621303bbf、Worker 1719941a-446a-49ab-ba9f-108af94e59cc、1018 URL/保留25/64枠。素材・計測ネットワークを遮断して192条件合格。A8新規1掲載URL提出は再認証待ち。
+- CLI `--probe-only --adc` はGSC/GA4各1読み取りに限り、利用可能な既存ADCのみ使用。現環境は環境認証・gcloud・ADCファイル未設定のため両方 authorization-not-configured、実API通信0、exit 1。自動OAuth/鍵発行・課金なし。401と403、429を区別、同一provider再試行停止。差分20件（取得11、広告7、Alphard2）合格。
+- 公式Google UIの28日 11/21–12/18：legacy view=1（Carnext）、managed view=1（Gulliver）、valuation click=1（partner/placement/placement_slotは(not set)）、calculation_scopeは全60行(not set)。次元登録12/17より前のデータは補完されない。各レポートは独立集計で結合不可。A8表示偏りの原因は未確定。詳しい集計根拠は free-kpi-dashboard-evidence-20261219.json。
+- 既存月次事業KPIタスクのCarVista節のみ公式API/認証hold/公式UI代替を加えた。次回1/1 09:00 JST不変、新規タスク0、定期実行成功は未確認。
+### OWNERの正規無料接続手順
+1. 既存Google Cloudプロジェクトで [Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) と [Analytics Data API](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com) の有効化状態を確認する。請求先追加、有料サービス有効化、新規契約は禁止。
+2. [Search Console](https://search.google.com/search-console/) のCarVistaプロパティ設定→ユーザーと権限、[GA4](https://analytics.google.com/analytics/web/) 管理→プロパティ549213202のアクセス管理で、専用主体に最小の閲覧権限のみを付与する（OWNER権限・管理者権限付与不要。必要APIの権限不足はhold）。既存OAuthクライアントを安全に再利用できる場合のみ、OWNER端末の正規 gcloud CLI で application-default login の手順を実行。Google外部公開クライアントや秘密値をチャット/リポジトリに保存しない。
+3. [ADC公式手順](https://cloud.google.com/docs/authentication/provide-credentials-adc#local-dev) を参照し、適切な既存クライアントと webmasters.readonly / analytics.readonly の2スコープで承認。既存の安全な実行環境で `node scripts/free-google-kpi.mjs --gsc-end=2026-12-16 --ga4-end=2026-12-18 --probe-only --adc --out=/private/probe.json` を実行。2取得成功を実測で確認してから通常取得。秘密値は表示しない。
+4. 無人運用は [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines) 等の短寿命認証を優先し、専用読取主体・厳密なリポジトリ/ブランチ条件をOWNERが確認してから設定。サービスアカウント鍵作成や既存本番環境の権限拡大は行わない。既存月次タスクの実行主体がその認証を使用可能かを確認し、不可なら公式UIの実測代替を継続する。既存Cloud Consoleにはアクセス制限のため本セッションから設定できない。
