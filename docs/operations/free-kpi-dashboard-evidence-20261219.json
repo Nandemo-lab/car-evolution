@@ -216,6 +216,46 @@
       ],
       "decisionContextRegistered": false,
       "source": "GA4 authenticated Admin property details and full custom definitions table; read-only. Registration does not prove historical population or availability for older days."
+    },
+    "customDimensionReportObserved": {
+      "observedJst": "2026-12-19 09:33",
+      "window": {
+        "start": "2026-11-21",
+        "end": "2026-12-18",
+        "timezone": "Asia/Tokyo"
+      },
+      "source": "GA4 official Reports > Events, all 39 event rows, secondary dimension views all 60 displayed rows, no navigation of production website or synthetic events; registration 12/17 means earlier data is not backfilled.",
+      "eventRows": [
+        {
+          "event": "click_vehicle_valuation",
+          "eventCount": 1,
+          "partner": null,
+          "placement": null,
+          "placement_slot": null,
+          "reason": "(not set) in all 3 secondary views; earlier independent report desktop and /cars/voxy.html, not joint attribution."
+        },
+        {
+          "event": "view_legacy_affiliate",
+          "eventCount": 1,
+          "partner": "a8_s00000014380003",
+          "placement": "replacement-decision",
+          "placement_slot": "car-before-back-home"
+        },
+        {
+          "event": "view_managed_affiliate",
+          "eventCount": 1,
+          "partner": "a8_idom_stock_inquiry_04_0916",
+          "placement": "purchase-decision",
+          "placement_slot": "guide-decision"
+        }
+      ],
+      "calculationScope": {
+        "reportedRows": 60,
+        "notSetRows": 60,
+        "nonMissingRows": 0,
+        "interpretation": "No populated calculation_scope reported in this export. Not proof of missing tag, no actual calculation count or zero tool use."
+      },
+      "note": "Separate secondary-dimension reports; total counts each match 1, no user-level or joint multidimensional attribution. Missing click dimensions unknown rather than 0; view events are qualified GA4 link exposure, not A8 material impressions."
     }
   },
   "a8": {
