@@ -5,11 +5,11 @@ import {collectCarvistaGoogle} from '../src/free-google-kpi.js'
 const args=process.argv.slice(2)
 const opts=Object.fromEntries(args.map(x=>{const i=x.indexOf('=');return i>0?[x.slice(0,i),x.slice(i+1)]:[x,true]}))
 const flags=['--totals-only','--probe-only','--adc','--ga4-only']
-const allowed=['--gsc-end','--ga4-end','--out',...flags,'--inspect','--month','--as-of','--ga4-settled-through']
+const allowed=['--gsc-end','--ga4-end','--out',...flags,'--inspect','--month','--as-of','--ga4-settled-through','--ga4-detail-start']
 const ga4Only=opts['--ga4-only']===true
 if((ga4Only?(opts['--gsc-end']!==undefined||opts['--inspect']!==undefined):!opts['--gsc-end'])||!opts['--ga4-end']||typeof opts['--out']!=='string'||args.length!==Object.keys(opts).length||Object.keys(opts).some(k=>!allowed.includes(k)||flags.includes(k)&&opts[k]!==true)||
-   opts['--probe-only']&&(opts['--month']||opts['--inspect'])){
-  console.error('Usage: node scripts/free-google-kpi.mjs (--gsc-end=YYYY-MM-DD | --ga4-only) --ga4-end=YYYY-MM-DD --out=/private/path/report.json [--totals-only | --probe-only] [--adc] [--inspect=/path.html,/other.html] [--month=YYYY-MM --as-of=YYYY-MM-DD --ga4-settled-through=YYYY-MM-DD]')
+   opts['--probe-only']&&(opts['--month']||opts['--inspect'])||opts['--ga4-detail-start']!==undefined&&(typeof opts['--ga4-detail-start']!=='string'||opts['--probe-only']||opts['--totals-only'])){
+  console.error('Usage: node scripts/free-google-kpi.mjs (--gsc-end=YYYY-MM-DD | --ga4-only) --ga4-end=YYYY-MM-DD --out=/private/path/report.json [--totals-only | --probe-only] [--adc] [--ga4-detail-start=YYYY-MM-DD] [--inspect=/path.html,/other.html] [--month=YYYY-MM --as-of=YYYY-MM-DD --ga4-settled-through=YYYY-MM-DD]')
   process.exitCode=2
 }else{
   try{
@@ -28,7 +28,7 @@ if((ga4Only?(opts['--gsc-end']!==undefined||opts['--inspect']!==undefined):!opts
       }catch{ /* safe hold, no token/error output */ }
       if(credentialStatus!=='adc-token-obtained'){gscToken=undefined;ga4Token=undefined}
     }
-    const result=await collectCarvistaGoogle({ga4Only,gscEnd:opts['--gsc-end'],ga4End:opts['--ga4-end'],gscToken,ga4Token,includeDetails:!opts['--totals-only'],probeOnly:!!opts['--probe-only'],month:opts['--month']??null,asOfDate:opts['--as-of']??null,ga4SettledThrough:opts['--ga4-settled-through']??null,inspectPaths:typeof opts['--inspect']==='string'?opts['--inspect'].split(','):[]})
+    const result=await collectCarvistaGoogle({ga4Only,ga4DetailsStart:opts['--ga4-detail-start']??null,gscEnd:opts['--gsc-end'],ga4End:opts['--ga4-end'],gscToken,ga4Token,includeDetails:!opts['--totals-only'],probeOnly:!!opts['--probe-only'],month:opts['--month']??null,asOfDate:opts['--as-of']??null,ga4SettledThrough:opts['--ga4-settled-through']??null,inspectPaths:typeof opts['--inspect']==='string'?opts['--inspect'].split(','):[]})
     await writeFile(opts['--out'],JSON.stringify(result,null,2)+'\n',{mode:0o600,flag:'wx'})
     console.log(JSON.stringify({site:result.site,providerScope:result.providerScope,heldSources:result.heldSources,credentialStatus,periods:result.periods.map(p=>({days:p.days,gsc:p.gsc.status,ga4:p.ga4.status})),health:result.health,output:'written-private-file'}))
     if(result.health.status!=='retrieved')process.exitCode=1

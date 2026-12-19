@@ -30,7 +30,7 @@ test('fixed read-only endpoints, dimensions, three periods and quota metadata',a
  assert.equal(r.details.gscPageQueries.coverage,'top-rows-not-exhaustive')
  const joint=calls.find(c=>c.b?.dimensions?.join(',')==='page,query');assert.equal(joint.b.rowLimit,1000)
  assert.equal(r.details.gscPageQueries.rows[0].keys.length,2)
- assert.equal(r.inspection[0].verdict,'PASS');assert(calls.length<=14)
+ assert.equal(r.inspection[0].verdict,'PASS');assert(calls.length<=15)
  assert(!JSON.stringify(r).includes('mock-gsc'));assert(!JSON.stringify(r).includes('mock-ga4'))
 })
 test('provider denied or quota exhausted stops its calls without blocking independent provider',async()=>{
@@ -135,7 +135,7 @@ test('GA4-only rolling and monthly report never calls GSC even if a GSC token ex
  assert.equal(r.health.providerScope,'ga4-only')
  assert.deepEqual(r.health.heldSources,['gsc'])
  assert.equal(r.health.notifyOwner,false)
- assert.equal(calls.length,9)
+ assert.equal(calls.length,10)
  assert(!JSON.stringify(r).includes('mock-gsc'))
 })
 
@@ -188,4 +188,50 @@ test('GA4-only CLI requests only Analytics ADC scope and rejects conflicting opt
    assert.deepEqual(JSON.parse(r.stdout).heldSources,['gsc'])
    assert.equal(spawnSync(process.execPath,[...args,'--gsc-end=2026-12-16'],{env}).status,2)
  }finally{await rm(dir,{recursive:true,force:true})}
+})
+
+test('GA4 page/device rows and explicit stable detail window remain separate from all rolling and GSC totals',async()=>{
+ const calls=[]
+ const r=await collectCarvistaGoogle({...opts,ga4DetailsStart:'2026-12-10',fetcher:async(url,req)=>{
+   const b=req.body?JSON.parse(req.body):null;calls.push({url,b})
+   if(url.includes('webmasters'))return ok({rows:[{keys:b.dimensions.map(()=>'/cars/noah.html'),clicks:2,impressions:20,ctr:.1,position:8}]})
+   if(url.endsWith('/metadata'))return ok({dimensions:['partner','placement','placement_slot','calculation_scope'].map(x=>({apiName:'customEvent:'+x}))})
+   const dims=b.dimensions.map(x=>x.name)
+   return ok({rows:[{dimensionValues:dims.map(x=>({value:x==='deviceCategory'?'mobile':'/cars/noah.html'})),metricValues:b.metrics.map(()=>({value:'5'}))}],rowCount:dims.join(',')==='pagePath,deviceCategory'?1001:1})
+ }})
+ assert.equal(r.periods[1].ga4.window.days,28)
+ assert.deepEqual(r.details.ga4Window,{start:'2026-12-10',end:'2026-12-18',days:9})
+ assert.equal(r.details.gscWindow.days,28)
+ const pageDevice=calls.find(x=>x.b?.dimensions?.map(y=>y.name).join(',')==='pagePath,deviceCategory')
+ assert.deepEqual(pageDevice.b.dateRanges,[{startDate:'2026-12-10',endDate:'2026-12-18'}])
+ assert.equal(pageDevice.b.limit,'1000')
+ assert.deepEqual(pageDevice.b.metrics,[{name:'screenPageViews'}])
+ assert.equal(r.details.ga4PageDevices.rows[0].values.screenPageViews,5)
+ assert.equal(r.details.ga4PageDevices.rows[0].keys[1],'mobile')
+ assert.equal(r.details.ga4PageDevices.rowCount,1001)
+ assert.equal(r.details.ga4PageDevices.returnedRowCount,1)
+ assert.equal(r.details.ga4PageDevices.rowsTruncated,true)
+ assert.equal(r.details.ga4PageDevices.coverage,'reported-rows-not-exhaustive')
+ assert(calls.filter(x=>x.b?.dimensions?.some(d=>d.name==='eventName')).every(x=>x.b.dateRanges[0].startDate==='2026-12-10'))
+ assert.equal(r.details.ga4Pages.rowsTruncated,false)
+})
+
+test('detail date guard rejects invalid range or hidden detail modes before any requests',async()=>{
+ let calls=0
+ const base={...opts,ga4Only:true,gscEnd:undefined,fetcher:async()=>{calls++;throw Error('no network')}}
+ for(const extra of [{ga4DetailsStart:'2026-12-19'},{ga4DetailsStart:'2026-09-19'},{ga4DetailsStart:'2026-02-30'},{ga4DetailsStart:'2026-12-10',probeOnly:true},{ga4DetailsStart:'2026-12-10',includeDetails:false}])
+   await assert.rejects(collectCarvistaGoogle({...base,...extra}))
+ assert.equal(calls,0)
+})
+
+test('row count absent remains unknown and inconsistent API response fails closed',async()=>{
+ const r=await collectCarvistaGoogle({ga4Only:true,ga4End:opts.ga4End,ga4Token:'mock',fetcher:async(url,req)=>{
+   if(url.endsWith('/metadata'))return ok({dimensions:[]})
+   const b=JSON.parse(req.body)
+   const dims=b.dimensions.map(x=>x.name)
+   return ok({rows:[{dimensionValues:dims.map(()=>({value:'sample'})),metricValues:b.metrics.map(()=>({value:'3'}))}],...(dims.join(',')==='pagePath,deviceCategory'?{rowCount:0}:{})})
+ }})
+ assert.equal(r.details.ga4Pages.rowsTruncated,null)
+ assert.equal(r.details.ga4PageDevices.reason,'invalid-response')
+ assert(r.health.issues.some(x=>x.section==='ga4PageDevices'))
 })

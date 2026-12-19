@@ -1,0 +1,32 @@
+{
+  "observedDateJst":"2026-12-20",
+  "site":"carvista.jp",
+  "source":"GA4 official management UI, existing session, property 549213202, all users, Pages and screens",
+  "sourceMethod":"manual-management-interface",
+  "apiAuthenticationVerified":false,
+  "scheduledAcquisitionVerified":false,
+  "quality":"displayed values; most recent date may be provisional",
+  "periods":[
+    {"days":7,"start":"2026-12-13","end":"2026-12-19","pageViews":647,"activeUsers":458,"events":3230,"ga4ReportedRevenueYen":0},
+    {"days":28,"start":"2026-11-22","end":"2026-12-19","pageViews":1883,"activeUsers":1216,"events":9059,"ga4ReportedRevenueYen":0},
+    {"days":90,"start":"2026-09-21","end":"2026-12-19","pageViews":3362,"activeUsers":1686,"events":14187,"ga4ReportedRevenueYen":0}
+  ],
+  "affiliateEvents":{
+    "start":"2026-11-22","end":"2026-12-19","reportedEventRows":39,
+    "definition":"Event count, not unique clicks, A8 impressions, conversions or settled commissions",
+    "rows":[
+      {"eventName":"view_managed_affiliate","eventCount":2,"reportedUsers":2,"marginalCards":{"partner":{"a8_idom_stock_inquiry_04_0916":2},"placement":{"purchase-decision":2},"placement_slot":{"guide-decision":2}}},
+      {"eventName":"view_legacy_affiliate","eventCount":1,"reportedUsers":1,"marginalCards":{"partner":{"a8_s00000014380003":1},"placement":{"replacement-decision":1},"placement_slot":{"car-before-back-home":1}}},
+      {"eventName":"click_vehicle_valuation","eventCount":1,"reportedUsers":1,"marginalCards":null},
+      {"eventName":"click_used_car_search","eventCount":null,"reportedUsers":null,"marginalCards":null},
+      {"eventName":"click_auto_insurance_quote","eventCount":null,"reportedUsers":null,"marginalCards":null}
+    ],
+    "jointPartnerPageSlotDeviceRows":null,
+    "missingRowsAreZero":false,
+    "testAdvertisingRequests":0
+  },
+  "gsc":{"source":"Previous official Search Console management UI, not new API acquisition","start":"2026-11-20","end":"2026-12-17","clicks":581,"ctrPercent":2.8,"averagePosition":8.7},
+  "a8":{"source":"Previously saved historical observation, not refreshed because OWNER paused authentication","impressions":14883,"clicks":2,"generatedYen":0,"confirmedYen":0},
+  "monthlyOperatingCostYen":null,
+  "monthlyNetProfitYen":null
+}

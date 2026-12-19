@@ -50,14 +50,17 @@ function gaRows(data,dims,metrics){
   const rows=(data.rows??[]).map(r=>fields(r,dims,metrics))
   if(rows.some(r=>r.keys.some(k=>k===null||typeof k!=='string')||Object.values(r.values).some(v=>v===null)))return unavailable('invalid-response')
   if(!dims.length&&rows.length>1)return unavailable('invalid-response')
-  return {status:'retrieved',rows,total:!dims.length?(rows[0]?.values??null):null,rowCount:int(data.rowCount),
+  const rowCount=int(data.rowCount)
+  if(rowCount!==null&&rowCount<rows.length)return unavailable('invalid-response')
+  return {status:'retrieved',rows,total:!dims.length?(rows[0]?.values??null):null,rowCount,returnedRowCount:rows.length,rowsTruncated:rowCount===null?null:rowCount>rows.length,
     coverage:dims.length?'reported-rows-not-exhaustive':rows.length?'reported-total':'no-reported-total',
     quality:{timezone:data.metadata?.timeZone??null,thresholded:data.metadata?.subjectToThresholding??null,dataLossFromOtherRow:data.metadata?.dataLossFromOtherRow??null,samplingMetadataPresent:Array.isArray(data.metadata?.samplingMetadatas)&&data.metadata.samplingMetadatas.length>0},
     quotaRemaining:int(data.propertyQuota?.tokensPerDay?.remaining)}
 }
 const map=(r,f)=>r.status==='retrieved'?f(r.data):r
 const safePath=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)
-export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,fetcher=fetch}={}){
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,fetcher=fetch}={}){
+  if(ga4DetailsStart!==null&&(!includeDetails||probeOnly||!day(ga4DetailsStart)||!day(ga4End)||ga4DetailsStart>ga4End||(Date.parse(ga4End)-Date.parse(ga4DetailsStart))/DAY>=90))throw Error('GA4 detail window must have 1–90 days and enabled details')
   if(typeof ga4Only!=='boolean'||ga4Only&&(gscEnd!=null||inspectPaths?.length))throw Error('GA4-only excludes GSC dates and inspection')
   const held=()=>({status:'skipped',reason:'owner-paused-gsc-api'})
   if(typeof probeOnly!=='boolean'||probeOnly&&(month!==null||inspectPaths?.length))throw Error('Probe only allows two verified read requests')
@@ -80,20 +83,24 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
   }
   const w=windows[1]
   if(includeDetails&&!probeOnly){
+    // Rolling totals retain their original windows. A post-release comparison
+    // can request one explicit detail window without altering GSC or totals.
+    const gw=ga4DetailsStart===null?w.ga4:{start:ga4DetailsStart,end:ga4End,days:(Date.parse(ga4End)-Date.parse(ga4DetailsStart))/DAY+1}
     const gscPages=await query(w.gsc,['page']),gscQueries=await query(w.gsc,['query'])
     // One bounded joint report supports intent review; GSC top rows omit other queries.
     const gscPageQueries=await query(w.gsc,['page','query'])
-    const ga4Pages=await run(w.ga4,['pagePath'],['screenPageViews'])
+    const ga4Pages=await run(gw,['pagePath'],['screenPageViews'])
+    const ga4PageDevices=await run(gw,['pagePath','deviceCategory'],['screenPageViews'])
     const md=await a(GA+'/metadata')
     const names=md.status==='retrieved'&&Array.isArray(md.data?.dimensions)?md.data.dimensions.map(x=>x.apiName):[]
     const optional=['customEvent:partner','customEvent:placement','customEvent:placement_slot'].filter(x=>names.includes(x))
     const filter={filter:{fieldName:'eventName',inListFilter:{values:AFFILIATE_EVENTS,caseSensitive:true}}}
     const eventDims=['eventName','pagePath','deviceCategory']
-    const ga4Events=await run(w.ga4,eventDims,['eventCount'],filter)
-    const ga4PlacementEvents=optional.length?await run(w.ga4,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
+    const ga4Events=await run(gw,eventDims,['eventCount'],filter)
+    const ga4PlacementEvents=optional.length?await run(gw,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
     const calculationRegistered=names.includes('customEvent:calculation_scope')
-    const ga4CalculationEvents=calculationRegistered?await run(w.ga4,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
-    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4Events,ga4PlacementEvents,ga4CalculationEvents,placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
+    const ga4CalculationEvents=calculationRegistered?await run(gw,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
+    result.details={gscWindow:w.gsc,ga4Window:gw,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4PageDevices,ga4Events,ga4PlacementEvents,ga4CalculationEvents,placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
   }
   for(const path of inspectPaths){
     const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
@@ -131,7 +138,7 @@ export function acquisitionHealth(result){
   }
   for(const p of result.periods??[]){check('gsc',p.days+'d',p.gsc,{total:true});check('ga4',p.days+'d',p.ga4,{total:true})}
   if(result.details){
-    for(const key of ['gscPages','gscQueries','gscPageQueries','ga4Pages','ga4Events','ga4PlacementEvents','ga4CalculationEvents'])check(key.startsWith('gsc')?'gsc':'ga4',key,result.details[key])
+    for(const key of ['gscPages','gscQueries','gscPageQueries','ga4Pages','ga4PageDevices','ga4Events','ga4PlacementEvents','ga4CalculationEvents'])check(key.startsWith('gsc')?'gsc':'ga4',key,result.details[key])
     if(result.details.metadataStatus!=='retrieved')issues.push({source:'ga4',section:'metadata',reason:result.details.metadataReason??'unavailable'})
     if(result.details.placementDimensions.length!==3)issues.push({source:'ga4',section:'placement-dimensions',reason:'custom-dimensions-not-verified'})
   }
