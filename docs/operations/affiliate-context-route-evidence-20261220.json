@@ -1,38 +1,250 @@
 {
   "site": "carvista.jp",
-  "period": {"start":"2026-11-20","end":"2026-12-17"},
+  "period": {
+    "start": "2026-11-20",
+    "end": "2026-12-17"
+  },
   "source": "Saved official Search Console web page rows, impression rank 26–50, read 2026-12-19 JST; not GA4 PV or A8 impressions",
   "rows": [
-    ["/prius-30-vs-50.html",5,267,1.9,9.0],
-    ["/cars/roomy.html",8,255,3.1,8.1],
-    ["/roox-b4-vs-bb.html",7,250,2.8,5.9],
-    ["/cx-5-kf-vs-km.html",23,249,9.2,4.9],
-    ["/cars/alphard.html",5,248,2.0,10.6],
-    ["/freed-gen1-vs-gen2.html",8,245,3.3,12.7],
-    ["/cars/delica-d5.html",2,214,0.9,9.7],
-    ["/cars/esquire.html",3,210,1.4,12.4],
-    ["/vezel-2024-vs-2026.html",7,201,3.5,5.3],
-    ["/cars/stepwgn.html",3,198,1.5,12.4],
-    ["/cars/tanto.html",6,189,3.2,6.8],
-    ["/cars/harrier.html",1,189,0.5,10.0],
-    ["/cars/insight.html",4,187,2.1,9.4],
-    ["/cars/n-one.html",6,183,3.3,7.5],
-    ["/cars/roox.html",1,175,0.6,9.2],
-    ["/cars/crosstrek.html",1,172,0.6,7.8],
-    ["/cars/wagon-r-smile.html",2,167,1.2,9.5],
-    ["/cars/elgrand.html",4,160,2.5,8.1],
-    ["/cars/delica-mini.html",0,145,0,7.0],
-    ["/harrier-30-vs-60.html",3,122,2.5,5.5],
-    ["/cars/cr-v.html",0,111,0,8.4],
-    ["/prius-50-vs-60.html",1,109,0.9,8.0],
-    ["/voxy-90-gas-vs-hybrid-choice.html",0,108,0,7.8],
-    ["/cars/legacy.html",0,103,0,9.7],
-    ["/serena-c27-zenki-kouki.html",5,100,5.0,10.2]
+    [
+      "/prius-30-vs-50.html",
+      5,
+      267,
+      1.9,
+      9.0
+    ],
+    [
+      "/cars/roomy.html",
+      8,
+      255,
+      3.1,
+      8.1
+    ],
+    [
+      "/roox-b4-vs-bb.html",
+      7,
+      250,
+      2.8,
+      5.9
+    ],
+    [
+      "/cx-5-kf-vs-km.html",
+      23,
+      249,
+      9.2,
+      4.9
+    ],
+    [
+      "/cars/alphard.html",
+      5,
+      248,
+      2.0,
+      10.6
+    ],
+    [
+      "/freed-gen1-vs-gen2.html",
+      8,
+      245,
+      3.3,
+      12.7
+    ],
+    [
+      "/cars/delica-d5.html",
+      2,
+      214,
+      0.9,
+      9.7
+    ],
+    [
+      "/cars/esquire.html",
+      3,
+      210,
+      1.4,
+      12.4
+    ],
+    [
+      "/vezel-2024-vs-2026.html",
+      7,
+      201,
+      3.5,
+      5.3
+    ],
+    [
+      "/cars/stepwgn.html",
+      3,
+      198,
+      1.5,
+      12.4
+    ],
+    [
+      "/cars/tanto.html",
+      6,
+      189,
+      3.2,
+      6.8
+    ],
+    [
+      "/cars/harrier.html",
+      1,
+      189,
+      0.5,
+      10.0
+    ],
+    [
+      "/cars/insight.html",
+      4,
+      187,
+      2.1,
+      9.4
+    ],
+    [
+      "/cars/n-one.html",
+      6,
+      183,
+      3.3,
+      7.5
+    ],
+    [
+      "/cars/roox.html",
+      1,
+      175,
+      0.6,
+      9.2
+    ],
+    [
+      "/cars/crosstrek.html",
+      1,
+      172,
+      0.6,
+      7.8
+    ],
+    [
+      "/cars/wagon-r-smile.html",
+      2,
+      167,
+      1.2,
+      9.5
+    ],
+    [
+      "/cars/elgrand.html",
+      4,
+      160,
+      2.5,
+      8.1
+    ],
+    [
+      "/cars/delica-mini.html",
+      0,
+      145,
+      0,
+      7.0
+    ],
+    [
+      "/harrier-30-vs-60.html",
+      3,
+      122,
+      2.5,
+      5.5
+    ],
+    [
+      "/cars/cr-v.html",
+      0,
+      111,
+      0,
+      8.4
+    ],
+    [
+      "/prius-50-vs-60.html",
+      1,
+      109,
+      0.9,
+      8.0
+    ],
+    [
+      "/voxy-90-gas-vs-hybrid-choice.html",
+      0,
+      108,
+      0,
+      7.8
+    ],
+    [
+      "/cars/legacy.html",
+      0,
+      103,
+      0,
+      9.7
+    ],
+    [
+      "/serena-c27-zenki-kouki.html",
+      5,
+      100,
+      5.0,
+      10.2
+    ]
   ],
-  "reviewedRoutes":[
-    {"from":"/cars/roomy.html","to":"/roomy-2020-custom-gt-ff-vs-g-4wd-used.html","program":"purchase","linkState":"present-in-source","reason":"2020年型の駆動・グレード選択と販売車両確認"},
-    {"from":"/cars/stepwgn.html","to":"/stepwgn-rp-family-used-check.html","program":"purchase","linkState":"candidate-added-not-published","reason":"5代目と6代目の買い方を整理した後、5代目の現車確認へ"},
-    {"from":"/cars/legacy.html","to":"/legacy-bp5-levorg-vn-wagon-replacement.html","program":"valuation","linkState":"present-in-source","reason":"低いワゴンからの乗換・売却条件が必要な場合のみ"},
-    {"from":"/cars/alphard.html","to":"/alphard-40-z-2025-gas-hev-used-five-year-cost.html","program":"purchase","linkState":"review-only","reason":"40系の動力別保有費と中古車見積り比較。現行の未公開ガイドと重複しないか確認後に判断"}
+  "reviewedRoutes": [
+    {
+      "from": "/cars/roomy.html",
+      "to": "/roomy-2020-custom-gt-ff-vs-g-4wd-used.html",
+      "program": "purchase",
+      "linkState": "present-in-source",
+      "reason": "2020年型の駆動・グレード選択と販売車両確認"
+    },
+    {
+      "from": "/cars/stepwgn.html",
+      "to": "/stepwgn-rp-family-used-check.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "5代目と6代目の買い方を整理した後、5代目の現車確認へ"
+    },
+    {
+      "from": "/cars/legacy.html",
+      "to": "/legacy-bp5-levorg-vn-wagon-replacement.html",
+      "program": "valuation",
+      "linkState": "present-in-source",
+      "reason": "低いワゴンからの乗換・売却条件が必要な場合のみ"
+    },
+    {
+      "from": "/cars/alphard.html",
+      "to": "/alphard-40-z-2025-gas-hev-used-five-year-cost.html",
+      "program": "purchase",
+      "linkState": "review-only",
+      "reason": "40系の動力別保有費と中古車見積り比較。現行の未公開ガイドと重複しないか確認後に判断"
+    },
+    {
+      "from": "/prius-30-vs-50.html",
+      "to": "/prius-30-50-used-check.html",
+      "program": "purchase",
+      "linkState": "present-in-source",
+      "reason": "同世代の型式・駆動用電池と支払総額確認。GA4報告で対象ページの広告視認1件を確認したが流入元や成果は不明"
+    },
+    {
+      "from": "/prius-30-vs-50.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "整備・保証込み見積額の重複入力防止と実額比較"
+    },
+    {
+      "from": "/freed-gen1-vs-gen2.html",
+      "to": "/freed-gb5-used-check.html",
+      "program": "valuation",
+      "linkState": "present-in-source",
+      "reason": "2代目ガソリン中古購入の座席・改良と現車確認（既存広告あり。閲覧・クリックは未確認）"
+    },
+    {
+      "from": "/freed-gen1-vs-gen2.html",
+      "to": "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "ガソリン代表比較とハイブリッドの別世代比較を分ける自然な選択肢"
+    },
+    {
+      "from": "/freed-gen1-vs-gen2.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "中古個体の電動ドア・座席確認後に別料金整備・保証を比較"
+    }
   ]
 }
