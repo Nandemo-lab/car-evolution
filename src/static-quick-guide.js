@@ -2,9 +2,13 @@
 // bounded selection. The existing concise layout remains the default.
 export function selectQuickGuideContent(guide) {
   const expanded = guide?.expanded === true
+  // Larger groups are explicit editorial opt-ins, never a global cap increase.
+  const bounded = (value, fallback, maximum) => Number.isSafeInteger(value) && value >= fallback && value <= maximum ? value : fallback
+  const itemLimit = expanded ? bounded(guide.expandedItemLimit, 4, 6) : 3
+  const linkLimit = expanded ? bounded(guide.expandedLinkLimit, 6, 8) : 2
   return {
-    items: (guide?.items || []).slice(0, expanded ? 4 : 3),
-    links: (guide?.links || []).slice(0, expanded ? 6 : 2),
+    items: (guide?.items || []).slice(0, itemLimit),
+    links: (guide?.links || []).slice(0, linkLimit),
     expanded,
   }
 }

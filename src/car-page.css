@@ -27,8 +27,12 @@ body { margin: 0; background: #0b0c0e; }
 .vehicle-decision summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 600; }
 .vehicle-decision details p { margin: 0 0 14px; font-size: 13px; line-height: 1.7; }
 .vehicle-decision details a { display: block; margin: 0 0 14px; padding: 12px; min-height: 44px; border: 1px solid rgba(244,243,240,.3); border-radius: 10px; color: inherit; text-decoration: none; }
-.vehicle-decision .comparison-referral { opacity: .7; }
-@media (min-width: 700px) { .vehicle-decision .comparison-cta > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vehicle-decision .comparison-referral { opacity: 1; color: rgba(244,243,240,.82); }
+/* A single approved decision card should not occupy only one half of the desktop grid.
+   The ad creative and its registered slot remain untouched. */
+@media (min-width: 700px) { .vehicle-decision .comparison-cta > div { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); } }
+.vehicle-decision summary:focus-visible,
+.vehicle-decision a[data-commerce-step]:focus-visible { outline: 2px solid #a0d3ff; outline-offset: 3px; }
 
 /* Hero -- the shared TOP/NEXT DISCOVERY art direction is cropped into a
    cinematic banner here. Every vehicle therefore keeps the same camera,

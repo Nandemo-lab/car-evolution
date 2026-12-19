@@ -519,13 +519,20 @@
     {
       "path": "/cars/forester.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/forester.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "SJ/SK/SL・安全装備・駆動。固有承認購入枠なし、まず車庫と実費判断を強化。",
-      "routes": []
+      "reason": "SJ/SK/SLの駆動・車庫と保有費。以前の quickGuide 内の維持費共通ページがリンク上限で隠れていたため表示を復元。固有購入枠は追加しない。",
+      "routes": [
+        {
+          "to": "/car-tax-insurance-maintenance-budget.html",
+          "program": "insurance",
+          "state": "candidate-added-not-published",
+          "reason": "既存の年額維持費案内を実際の静的・動的HTMLで表示する修正（新規文言・新規広告ではない）"
+        }
+      ]
     },
     {
       "path": "/cars/raize.html",

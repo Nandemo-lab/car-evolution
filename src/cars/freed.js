@@ -151,6 +151,7 @@ export default {
     ],
   },
   quickGuide: {
+    expanded: true, expandedLinkLimit: 8,
     title: '中古フリードは型式・改良年・仕様を順に確認',
     intro: 'GT系とは2024年6月発売の3代目（GT1〜GT8）。初代GB3・GB4・GP3は2008年、2代目GB5〜GB8は2016年発売。2019年改良とAIR／CROSSTARを世代差と混同せず、チャイルドシートや荷物を持って現車の後席へ進みます。',
     items: [

@@ -126,6 +126,7 @@ export default {
     ],
   },
   quickGuide: {
+    expanded: true, expandedItemLimit: 6, expandedLinkLimit: 7,
     title: '中古シエンタは型式・改良時期・座席数を分けて選ぶ',
     intro: '10系のMXPC10Gはガソリン2WD、MXPL10Gはハイブリッド2WD、MXPL15GはハイブリッドE-Fourです（2022年発売時の通常車）。型式だけでは5人・7人乗りやグレードは確定しません。普段の荷物と家族人数を先に決め、5人乗りと7人乗りを同条件で試します。顔で世代を絞ったあと、車検証の型式と車両情報の定員を照合します。2018年9月改良後の170系には2列5人乗りFUNBASEもあり、3列6〜7人乗りと荷室・乗車用途が違います。',
     items: [

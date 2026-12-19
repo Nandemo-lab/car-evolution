@@ -301,6 +301,13 @@
       "linkState": "candidate-added-not-published",
       "reason": "GA4 18PV（28日管理画面、導線クリックではない）。初代L/Sの中古選び",
       "from": "/cars/aqua.html"
+    },
+    {
+      "to": "/car-tax-insurance-maintenance-budget.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 18PV、GSC保存25行では未測定。既存データ上の維持費案内を共通表示上限の明示的拡張で復元。",
+      "from": "/cars/forester.html"
     }
   ]
 }

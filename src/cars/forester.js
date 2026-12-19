@@ -7,6 +7,7 @@ const generations = [
   {numeral:'VI',era:'6代目・現行',title:'SL系',code:'SLG / SL5',startYear:'2025',yearRange:'2025–現在',period:'2025年4月〜現在',image:'/images/cars/forester/forester-current-studio-v1.webp',annotations:[{x:56,y:42,label:'グリルからランプへ続くワイドな造形',dir:'top',labelX:55},{x:71,y:63,label:'上下分割フロントバンパー',dir:'bottom',labelX:73}],facelift:{fromYear:'2025',toYear:'現在',note:'掲載画像はPremium S:HEV EX代表。X-BREAKとSPORTでは外装加飾とホイールが異なります。',points:['SLG：2.5Lストロングハイブリッド','SL5：1.8L直噴ターボ','全車AWD・5人乗り']}},
 ]
 const purchaseQuickGuide = {
+    expanded: true,
   title: 'フォレスター SJ・SK・SLの違いと中古車の選び方',
   intro: '初代SFから現行SLまで6世代。SJは4代目（2012年11月〜）、SKは5代目（2018年7月〜）、SLは6代目（2025年4月〜）です。2018年・2025年の登録年だけでは世代を決めず、車検証の型式で確認します。現行SLの掲載画像はPremium S:HEV EX代表で、SPORTの1.8LターボやX-BREAKの装備を画像から確定できません。',
   items: [

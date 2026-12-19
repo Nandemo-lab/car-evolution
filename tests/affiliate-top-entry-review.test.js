@@ -42,13 +42,13 @@ test('review rejects scope mismatch, duplicate entry, unmatched program, unsuppo
   {...review,rows:review.rows.map((r,i)=>i===2?{...r,action:'publish-ad'}:r)},
  ])assert.throws(()=>topEntryMonetizationReview(xml,pin,gsc,ga,changed))
 })
-test('actual saved top-30 review exactly matches the independent GA4 page ordering and six proposed routes',()=>{
+test('actual saved top-30 review exactly matches the independent GA4 page ordering and seven pending rendered routes',()=>{
  const saved=JSON.parse(readFileSync(new URL('../docs/operations/affiliate-top-entry-review-20261220.json',import.meta.url),'utf8'))
  const traffic=JSON.parse(readFileSync(new URL('../docs/operations/free-kpi-ga4-page-evidence-20261220.json',import.meta.url),'utf8'))
  const top=[...traffic.rows].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30)
  assert.deepEqual(saved.rows.map(x=>x.path),top.map(x=>x[0]))
  assert.equal(top.reduce((n,x)=>n+x[1],0),1251)
- assert.equal(saved.rows.flatMap(r=>r.routes).filter(r=>r.state==='candidate-added-not-published').length,6)
+ assert.equal(saved.rows.flatMap(r=>r.routes).filter(r=>r.state==='candidate-added-not-published').length,7)
 })
 test('four model entry links are unique in the actual guide-card selector and two comparisons emit text-only links',()=>{
  for(const [car,slug,href] of [
