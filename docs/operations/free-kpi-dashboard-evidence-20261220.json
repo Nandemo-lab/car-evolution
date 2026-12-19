@@ -198,5 +198,18 @@
     "confirmedYen": 0
   },
   "monthlyOperatingCostYen": null,
-  "monthlyNetProfitYen": null
+  "monthlyNetProfitYen": null,
+  "followupPageReport": {
+    "source": "GA4 official Pages and screens, all users",
+    "start": "2026-11-22",
+    "end": "2026-12-19",
+    "pageViews": 1888,
+    "activeUsers": 1220,
+    "events": 9083,
+    "reportedPageRows": 246,
+    "displayedRowsSum": 1888,
+    "settled": false,
+    "pageEvidence": "free-kpi-ga4-page-evidence-20261220.json",
+    "note": "This later page report independently confirms the event-list snapshot. Preserve previous 1883 page view snapshot; common window, provisional processing difference, not a proven growth effect."
+  }
 }
