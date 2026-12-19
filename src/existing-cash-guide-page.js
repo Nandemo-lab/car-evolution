@@ -16,6 +16,9 @@ const result = {
     const saleOverlap = cash.saleOverlapMonths ? `売る案で重なる${cash.saleOverlapMonths}か月の月額予算は最大 ${format(cash.overlapMonthlyYen)}。` : 'すぐ売る案では2台保有期間は0か月です。'
     const peak = cash.cashCalendar.sell
     const peakLabel = peak.highestCumulativeNetOutflowYen === 0 ? 'この入力で月末時点の累積差引支払はプラスになりません' : `売る案の月末時点の累積差引支払は${peak.highestMonth === 0 ? '購入時' : peak.highestMonth+'か月目'}に最大 ${format(peak.highestCumulativeNetOutflowYen)}`
+    const stressMonth = peak.highestBeforeReceiptMonth === 0 ? '購入時' : peak.highestBeforeReceiptMonth+'か月目'
+    const stressExtra = peak.highestBeforeReceiptYen - peak.highestCumulativeNetOutflowYen
+    const stressLabel = `売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は${stressMonth}に ${format(peak.highestBeforeReceiptYen)}（月末差引の最大値との差 ${format(stressExtra)}）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。`
     const sale = peak.rows[cash.saleOverlapMonths]
     // Show payoff and incoming proceeds separately; same-month offsets are
     // not a claim that the money is available before settlement.
@@ -23,7 +26,7 @@ const result = {
     const receiptNote = cash.receiptMonthAssumed ? '（空欄のため売却月と同月と仮定、実際の入金日は未確認）' : '（入力された予定月）'
     const deferred = cash.saleReceiptAfterMonths > 12 ? `初年度に入らない売却代金 ${format(cash.deferredSaleReceiptYen)}は初年度差引額から除きます。` : ''
     const saleTiming = `売却月は残債清算 ${format(sale.salePayoffYen)}、売却入金予定は${receiptTiming}${receiptNote}。${deferred}支払日が入金日より先なら別の資金が必要です。`
-    return `初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、取引全体の売却金と残債清算の差 ${netCashLabel(cash.settlementCashYen)}、初年度入金 ${format(cash.saleReceiptInYearYen)}、初年度差引の現金支払 ${netCashLabel(cash.sellNetCashYen)}。旧車を残す案の月額予算は最大 ${format(cash.overlapMonthlyYen)}。${saleOverlap}${cash.postSaleMonthlyYen !== null ? `売却後は月額 ${format(cash.postSaleMonthlyYen)}。` : ''}${coverage} ${peakLabel}。${saleTiming} 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
+    return `初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 ${format(cash.keepOutflowYen)}。旧車を指定月に売る案は売却清算前の支払 ${format(cash.sellBeforeSettlementYen)}、取引全体の売却金と残債清算の差 ${netCashLabel(cash.settlementCashYen)}、初年度入金 ${format(cash.saleReceiptInYearYen)}、初年度差引の現金支払 ${netCashLabel(cash.sellNetCashYen)}。旧車を残す案の月額予算は最大 ${format(cash.overlapMonthlyYen)}。${saleOverlap}${cash.postSaleMonthlyYen !== null ? `売却後は月額 ${format(cash.postSaleMonthlyYen)}。` : ''}${coverage} ${peakLabel}。${stressLabel}${saleTiming} 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。`
   },
   'inspection-before-replacement-repair-or-sell': values => {
     const cash = inspectionSaleCashPaths(values)

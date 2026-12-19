@@ -226,3 +226,27 @@ test('receipt input is optional and synchronized in generated HTML; no storage o
   assert.ok(page.includes(section))
   assert.doesNotMatch(section,/(?:https?:\/\/|localStorage|fetch\()/)
 })
+
+test('same-month settlement stress exposes cumulative spent before sale receipts',()=>{
+  const cash=secondCarCashPaths(receiptFixture),{sell,keep}=cash.cashCalendar
+  assert.equal(sell.highestBeforeReceiptMonth,4)
+  assert.equal(sell.highestBeforeReceiptYen,480000)
+  assert.equal(sell.highestCumulativeNetOutflowYen,360000)
+  assert.equal(sell.rows[4].beforeReceiptYen,480000)
+  assert.equal(sell.rows[4].cumulativeNetOutflowYen,-70000)
+  assert.equal(keep.highestBeforeReceiptYen,keep.highestCumulativeNetOutflowYen)
+  for(const row of sell.rows)assert.equal(row.beforeReceiptYen-row.saleReceiptYen,row.cumulativeNetOutflowYen)
+})
+test('delayed, month-zero and outside-year receipt peaks are separately bounded',()=>{
+  const cal=(details)=>secondCarCashPaths({...receiptFixture,...details}).cashCalendar.sell
+  const delayed=cal({saleReceiptAfterMonths:'6'})
+  assert.equal(delayed.highestBeforeReceiptYen,556000)
+  assert.equal(delayed.highestBeforeReceiptMonth,6)
+  const beyond=cal({saleReceiptAfterMonths:'13'})
+  assert.equal(beyond.highestBeforeReceiptYen,784000)
+  assert.equal(beyond.highestBeforeReceiptYen,beyond.highestCumulativeNetOutflowYen)
+  const immediate=cal({saleAfterMonths:'0',saleReceiptAfterMonths:'0'})
+  assert.equal(immediate.highestBeforeReceiptMonth,0)
+  assert.equal(immediate.highestBeforeReceiptYen,160000)
+  assert.equal(immediate.rows[0].cumulativeNetOutflowYen,-390000)
+})

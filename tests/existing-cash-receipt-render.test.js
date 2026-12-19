@@ -24,6 +24,8 @@ test('actual submit handler shows separate receipt timing, deferred cash, assump
     assert.match(run(''),/空欄のため売却月と同月と仮定/)
     const delayed=run('6')
     assert.match(delayed,/5か月目に最大 518,000円/)
+    assert.match(delayed,/6か月目に 556,000円（月末差引の最大値との差 38,000円）/)
+    assert.match(delayed,/給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません/)
     assert.match(delayed,/売却入金予定は6か月目/)
     const outside=run('13')
     assert.match(outside,/初年度に入らない売却代金 550,000円/)

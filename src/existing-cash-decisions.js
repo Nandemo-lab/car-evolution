@@ -55,6 +55,7 @@ export function secondCarCashPaths(input) {
   const settlementCashYen = payoffYen - saleProceedsYen
   const timeline = keep => {
     let cumulativeNetOutflowYen = 0, highestCumulativeNetOutflowYen = 0, highestMonth = 0
+    let highestBeforeReceiptYen = 0, highestBeforeReceiptMonth = 0
     const rows = Array.from({length:13}, (_,month) => {
       const newCashYen = month === 0 ? commonInitialYen : commonMonthlyYen
       const oldCashYen = month > 0 && (keep || month <= saleAfterMonths)
@@ -62,15 +63,23 @@ export function secondCarCashPaths(input) {
         : 0
       const salePayoffYen = !keep && month === saleAfterMonths ? payoffYen : 0
       const saleReceiptYen = !keep && month === saleReceiptAfterMonths ? saleProceedsYen : 0
+      // Stress ordering only: put the month's sale receipt AFTER all entered
+      // outflows, including the initial payment and payoff. This is not a
+      // household cash-balance forecast or guarantee of required financing.
+      const beforeReceiptYen = cumulativeNetOutflowYen + newCashYen + oldCashYen + salePayoffYen
+      if (beforeReceiptYen > highestBeforeReceiptYen) {
+        highestBeforeReceiptYen = beforeReceiptYen
+        highestBeforeReceiptMonth = month
+      }
       const netOutflowYen = newCashYen + oldCashYen + salePayoffYen - saleReceiptYen
-      cumulativeNetOutflowYen += netOutflowYen
+      cumulativeNetOutflowYen = beforeReceiptYen - saleReceiptYen
       if (cumulativeNetOutflowYen > highestCumulativeNetOutflowYen) {
         highestCumulativeNetOutflowYen = cumulativeNetOutflowYen
         highestMonth = month
       }
-      return { month, newCashYen, oldCashYen, salePayoffYen, saleReceiptYen, netOutflowYen, cumulativeNetOutflowYen }
+      return { month, newCashYen, oldCashYen, salePayoffYen, saleReceiptYen, netOutflowYen, cumulativeNetOutflowYen, beforeReceiptYen }
     })
-    return { rows, highestCumulativeNetOutflowYen, highestMonth }
+    return { rows, highestCumulativeNetOutflowYen, highestMonth, highestBeforeReceiptYen, highestBeforeReceiptMonth }
   }
   const cashCalendar = { keep:timeline(true), sell:timeline(false) }
   const saleReceiptInYearYen = saleReceiptAfterMonths <= 12 ? saleProceedsYen : 0
