@@ -71,3 +71,45 @@ test('provisional or thresholded monthly Google coverage stays unknown instead o
  assert.equal(v.monthlyCoverage.ga4,null);assert.equal(v.monthlyCoverage.gsc,null)
  assert.throws(()=>monthlyGoogleInput({month:'2026-12',asOfDate:'2026-12-19',gscSettledThrough:'2026-12-16',gsc,ga4}))
 })
+
+
+test('401 stops the affected provider; independent source continues and health requests owner authorization',async()=>{
+ let gsc=0,ga4=0
+ const r=await collectCarvistaGoogle({...opts,probeOnly:true,fetcher:async(url,req)=>{
+  if(url.includes('webmasters')){gsc++;return {ok:false,status:401}}
+  ga4++;return ok({rows:[{metricValues:[{value:'2'},{value:'1'},{value:'3'}]}],metadata:{timeZone:'Asia/Tokyo'}})
+ }})
+ assert.equal(gsc,1);assert.equal(ga4,1);assert.equal(r.periods.length,1)
+ assert.equal(r.periods[0].gsc.reason,'authorization-expired-or-invalid')
+ assert.equal(r.health.status,'hold');assert(r.health.actions.includes('owner-check-read-only-authorization'))
+ assert.equal(r.health.notifyOwner,true)
+})
+test('probe mode is bounded to one read per source, with no inspection, no hidden month',async()=>{
+ let calls=0
+ const r=await collectCarvistaGoogle({...opts,probeOnly:true,fetcher:async(url,req)=>{
+  calls++
+  return url.includes('webmasters')?ok({rows:[{keys:[],clicks:2,impressions:30,ctr:2/30,position:9}]}):ok({rows:[{metricValues:[{value:'18'},{value:'7'},{value:'25'}]}],metadata:{timeZone:'Asia/Tokyo'}})
+ }})
+ assert.equal(calls,2);assert.equal(r.details,null);assert.equal(r.monthly,null);assert.equal(r.health.status,'retrieved')
+ await assert.rejects(collectCarvistaGoogle({...opts,probeOnly:true,inspectPaths:['/cars/noah.html']}))
+})
+test('registered ads and calculator dimensions are queried only by metadata and preserve incomplete rows',async()=>{
+ const calls=[]
+ const r=await collectCarvistaGoogle({...opts,fetcher:async(url,req)=>{
+  if(url.endsWith('/metadata'))return ok({dimensions:['partner','placement','placement_slot','calculation_scope'].map(s=>({apiName:'customEvent:'+s}))})
+  const b=JSON.parse(req.body);calls.push(b)
+  if(url.includes('webmasters'))return ok({rows:[{keys:b.dimensions.map(()=>'/cars/noah.html'),clicks:1,impressions:10,ctr:0.1,position:8}]})
+  return ok({rows:[{dimensionValues:b.dimensions.map(x=>({value:x.name==='eventName'?'view_managed_affiliate':'(not set)'})),metricValues:b.metrics.map(()=>({value:'1'}))}],metadata:{timeZone:'Asia/Tokyo'}})
+ }})
+ assert.deepEqual(r.details.placementDimensions,['customEvent:partner','customEvent:placement','customEvent:placement_slot'])
+ assert.equal(r.details.calculationRegistered,true)
+ assert.equal(r.details.ga4CalculationEvents.rows[0].keys[1],'(not set)')
+ assert(calls.some(x=>x.dimensions?.some(d=>d.name==='customEvent:calculation_scope')))
+ assert.equal(r.health.status,'retrieved')
+})
+test('monthly retrieval health does not mark an unsettled source or mismatched calendar complete',async()=>{
+ const r=await collectCarvistaGoogle({...opts,includeDetails:false,month:'2026-11',asOfDate:'2026-12-19',fetcher:async(url)=>url.includes('webmasters')?
+  ok({rows:[{keys:[],clicks:3,impressions:30,ctr:.1,position:9}]}):ok({rows:[{metricValues:[{value:'5'},{value:'4'},{value:'20'}]}],metadata:{timeZone:'Asia/Tokyo'}})})
+ assert(r.health.issues.some(x=>x.reason==='calendar-timezone-mismatch'));assert(r.health.issues.some(x=>x.reason==='month-not-settled'))
+ assert.equal(r.health.status,'hold')
+})
