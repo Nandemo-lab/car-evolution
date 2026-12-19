@@ -220,6 +220,7 @@ export default {
       { href: '/stepwgn-2022-air-seven-vs-eight-seats.html', label: '7人と8人乗りの選び方' },
       { href: '/stepwgn-rp6-2022-air-gas-vs-ehev-seven.html', label: 'AIR 7人ガソリン・e:HEV比較' },
       { href: '/stepwgn-2015-wakuwaku-vs-2025-air-ex-power-gate-parking.html', label: '後方スペースとゲート開閉' },
+      { href: '/stepwgn-rp-family-used-check.html', label: '5代目の中古車を家族の使い方で確認' },
       { href: '/compare-noah-serena-stepwgn.html', label: 'ノア・セレナとの購入比較' },
     ],
   },
