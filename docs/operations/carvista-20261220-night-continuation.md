@@ -23,3 +23,10 @@ CarVistaプロパティ549213202「ページとスクリーン」全ユーザー
 同28日GA4イベント全39報告行：view_managed_affiliate 2、view_legacy_affiliate 1、click_vehicle_valuation 1。click_used_car_search / click_auto_insurance_quote は行未確認（0と断定しない）。内訳カード：managedのpartner a8_idom_stock_inquiry_04_0916（ガリバー）2、placement purchase-decision 2、slot guide-decision 2。legacyのpartner a8_s00000014380003（カーネクスト）1、placement replacement-decision 1、slot car-before-back-home 1。click_vehicle_valuation 1の詳細カードに案件/枠情報は表示されなかった。各分割は周辺集計で、案件×ページ×枠×端末の同時内訳ではない。広告視認イベントはA8素材表示と定義・集計期間が異なり、偏りの原因は未確定。広告クリック/表示のテスト一切なし。無料公式APIは認証未設定、実API/定期取得未検証。
 
 公式管理画面の今回取得値は機械可読 `free-kpi-dashboard-evidence-20261220.json` へ保存（実APIとは別）。無料GA4 CLIに28日標準または利用者指定の1〜90日明細期間 `--ga4-detail-start=YYYY-MM-DD` を追加し、ページ×端末別screenPageViewsを1レポート追加。実配信後の安定した同一期間で広告イベント・ページ端末別PVを照合可能な形式に近づける。ローリング7/28/90・GSC期間は独立し変更なし。rowCountと実返却行数、打切り有無を区別、欠損・不整合は安全に保留、全行取得の保証や収益推定なし。公式仕様 https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema と https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/RunReportResponse を確認。差分ローカル18/18（既存15＋新規3・モック）、CLI構文成功。本番API/定期実行未確認、GA4以外の認証試行なし。
+
+## 12/20 夜間の最終差分検査と定期運用・無料枠
+隔離開発4変更の5テストファイルを同時にローカル実行し48/48合格（今回追加14・既存34）。実ブラウザの実行バイナリ欠落、全体QA、公開前/公開後検査は未実施。公開せず、先行成果も同じ候補ブランチの親履歴として保全。
+運用main 86257d9 の定期処理を読取り検証：Trend Radarは国内8メーカー公式ソース、14日間、登録55車種。処理台帳12件のIDおよびID＋revision組は重複0（revision文字列11件、残り1件は未記録）。毎週水曜 UTC 00:17（JST 09:17）、起点 2026-10-27T15:17Z の隔週判定で12/23はweek8・実行対象。以前の「12/23 00:17 JST」という記録と時刻に差があるため、実際のGitHub cronを正とする。成功artifactによる取りこぼし復旧・重複防止、広告台帳読取り、失敗通知を確認。12/24編集・12/31広告再確認の既存設定は変更しない。定期実行はまだ未確認。
+GitHub公式Billing画面：12/20 JST時点、Actions含有compute 7.69/12ドル相当（64%、残4.31）、追加請求0ドル、保存容量0/0.5GB、リセットまで画面表示13日。従来暫定予備枠2.41ドル相当を保つ場合、追加開発予算は1.90ドル相当と試算（確定値ではない）。今回は新規CI起動なし。Cloudflare/Vercel最新使用量・月間費用・純利益は未取得。
+AdSense公式管理画面 carvista.jp は12/20 JST確認時点で「準備中」「審査待ち」、ads.txtは「承認済み」、最終更新12/19 11:48 JST。サイト承認・収益化開始ではない。追加申請・広告有効化なし。
+次の操作：候補をこの履歴から再開し、12/23の実行結果とcomplete artifact、12/24の編集差分を照合する。十分なActions予算と実ブラウザ環境が得られるまで全体QA・公開は保留。A8/GSC認証・追加提出・実API認証はOWNER指示まで再試行しない。GA4管理画面取得だけは成功済み。
