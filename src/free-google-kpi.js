@@ -30,7 +30,7 @@ function reader(token,fetcher){
     try{
       const response=await fetcher(url,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',signal:AbortSignal.timeout(15000)})
       if(!response.ok){
-        const reason=[401,403].includes(response.status)?'authorization-or-permission':response.status===429?'rate-limit':response.status>=500?'provider-unavailable':'request-rejected'
+        const reason=response.status===401?'authorization-expired-or-invalid':response.status===403?'authorization-or-permission':response.status===429?'rate-limit':response.status>=500?'provider-unavailable':'request-rejected'
         if([401,403,429].includes(response.status)||response.status>=500)stopped=reason
         return unavailable(reason)
       }
@@ -57,14 +57,15 @@ function gaRows(data,dims,metrics){
 }
 const map=(r,f)=>r.status==='retrieved'?f(r.data):r
 const safePath=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)
-export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,fetcher=fetch}={}){
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,fetcher=fetch}={}){
+  if(typeof probeOnly!=='boolean'||probeOnly&&(month!==null||inspectPaths?.length))throw Error('Probe only allows two verified read requests')
   if(!Array.isArray(inspectPaths)||inspectPaths.length>10||inspectPaths.some(p=>!safePath(p))||new Set(inspectPaths).size!==inspectPaths.length)throw Error('At most ten distinct canonical CarVista paths')
   if(month!==null&&(!day(asOfDate)||(ga4SettledThrough!==null&&(!day(ga4SettledThrough)||ga4SettledThrough>=asOfDate))))throw Error('Completed monthly export requires as-of date and optional verified GA4 settled-through cutoff')
-  const windows=[7,28,90].map(n=>({gsc:calendarWindow(gscEnd,n),ga4:calendarWindow(ga4End,n)}))
+  const windows=(probeOnly?[7]:[7,28,90]).map(n=>({gsc:calendarWindow(gscEnd,n),ga4:calendarWindow(ga4End,n)}))
   const g=reader(gscToken,fetcher),a=reader(ga4Token,fetcher)
   const query=async(w,dims=[])=>map(await g(GSC,{startDate:w.start,endDate:w.end,type:'web',dataState:'final',dimensions:dims,rowLimit:dims.length?1000:1}),data=>gscRows(data,dims))
   const run=async(w,dims=[],metrics=['screenPageViews','activeUsers','eventCount'],filter)=>map(await a(GA+'/runReport',{dateRanges:[{startDate:w.start,endDate:w.end}],dimensions:dims.map(name=>({name})),metrics:metrics.map(name=>({name})),limit:dims.length?'1000':'1',returnPropertyQuota:true,...(filter?{dimensionFilter:filter}:{})}),data=>gaRows(data,dims,metrics))
-  const result={version:1,site:CARVISTA_SITE,source:'official-google-api',ga4Property:CARVISTA_GA4_PROPERTY,gscTimeZone:'America/Los_Angeles',gscFinalOnly:true,ga4MayBeProvisional:true,periods:[],details:null,inspection:[],monthly:null}
+  const result={version:2,probeOnly,site:CARVISTA_SITE,source:'official-google-api',ga4Property:CARVISTA_GA4_PROPERTY,gscTimeZone:'America/Los_Angeles',gscFinalOnly:true,ga4MayBeProvisional:true,periods:[],details:null,inspection:[],monthly:null}
   for(const w of windows)result.periods.push({days:w.gsc.days,gsc:{window:w.gsc,...await query(w.gsc)},ga4:{window:w.ga4,...await run(w.ga4)}})
   if(month!==null){
     const w=monthWindow(month)
@@ -76,24 +77,27 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     }
   }
   const w=windows[1]
-  if(includeDetails){
+  if(includeDetails&&!probeOnly){
     const gscPages=await query(w.gsc,['page']),gscQueries=await query(w.gsc,['query'])
     // One bounded joint report supports intent review; GSC top rows omit other queries.
     const gscPageQueries=await query(w.gsc,['page','query'])
     const ga4Pages=await run(w.ga4,['pagePath'],['screenPageViews'])
     const md=await a(GA+'/metadata')
     const names=md.status==='retrieved'&&Array.isArray(md.data?.dimensions)?md.data.dimensions.map(x=>x.apiName):[]
-    const optional=['customEvent:partner','customEvent:placement_slot'].filter(x=>names.includes(x))
+    const optional=['customEvent:partner','customEvent:placement','customEvent:placement_slot'].filter(x=>names.includes(x))
     const filter={filter:{fieldName:'eventName',inListFilter:{values:AFFILIATE_EVENTS,caseSensitive:true}}}
     const eventDims=['eventName','pagePath','deviceCategory']
     const ga4Events=await run(w.ga4,eventDims,['eventCount'],filter)
     const ga4PlacementEvents=optional.length?await run(w.ga4,[...eventDims,...optional],['eventCount'],filter):unavailable('custom-dimensions-not-verified')
-    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4Events,ga4PlacementEvents,placementDimensions:optional,metadataStatus:md.status}
+    const calculationRegistered=names.includes('customEvent:calculation_scope')
+    const ga4CalculationEvents=calculationRegistered?await run(w.ga4,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
+    result.details={gscWindow:w.gsc,ga4Window:w.ga4,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4Events,ga4PlacementEvents,ga4CalculationEvents,placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
   }
   for(const path of inspectPaths){
     const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
     result.inspection.push({path,...map(r,data=>{const x=data?.inspectionResult?.indexStatusResult;return x?{status:'retrieved',verdict:x.verdict??null,coverageState:x.coverageState??null,indexingState:x.indexingState??null,lastCrawlTime:x.lastCrawlTime??null}:unavailable('no-index-status')})})
   }
+  result.health=acquisitionHealth(result)
   return result
 }
 
@@ -111,4 +115,37 @@ export function monthlyGoogleInput({month,gsc,ga4,asOfDate,gscSettledThrough,ga4
     gsc:g?coverage('America/Los_Angeles',gscSettledThrough,'gsc_web_final_pacific_v1'):null,
     ga4:a?coverage(ga4.quality?.timezone??null,ga4SettledThrough,'ga4_pageviews_active_users_v1'):null
   }}
+}
+
+
+/** Data-health signal only: no query strings, credentials, provider message or private rows. */
+export function acquisitionHealth(result){
+  const issues=[]
+  const check=(source,section,value,{total=false}={})=>{
+    if(value?.status!=='retrieved')issues.push({source,section,reason:value?.reason??'unavailable'})
+    else if(total&&value.total==null)issues.push({source,section,reason:'no-reported-total'})
+  }
+  for(const p of result.periods??[]){check('gsc',p.days+'d',p.gsc,{total:true});check('ga4',p.days+'d',p.ga4,{total:true})}
+  if(result.details){
+    for(const key of ['gscPages','gscQueries','gscPageQueries','ga4Pages','ga4Events','ga4PlacementEvents','ga4CalculationEvents'])check(key.startsWith('gsc')?'gsc':'ga4',key,result.details[key])
+    if(result.details.metadataStatus!=='retrieved')issues.push({source:'ga4',section:'metadata',reason:result.details.metadataReason??'unavailable'})
+    if(result.details.placementDimensions.length!==3)issues.push({source:'ga4',section:'placement-dimensions',reason:'custom-dimensions-not-verified'})
+  }
+  for(const [i,row] of (result.inspection??[]).entries())check('gsc','inspection-'+(i+1),row)
+  if(result.monthly){
+    if(result.monthly.status!=='collected')issues.push({source:'monthly',section:'calendar-month',reason:result.monthly.status})
+    else for(const source of ['gsc','ga4']){
+      check(source,'calendar-month',result.monthly[source],{total:true})
+      const c=result.monthly.input?.monthlyCoverage?.[source]
+      if(!c||!c.settledThrough||c.settledThrough<c.end)issues.push({source,section:'monthly-coverage',reason:'month-not-settled'})
+      else if(c.timezone!=='Asia/Tokyo')issues.push({source,section:'monthly-coverage',reason:'calendar-timezone-mismatch'})
+    }
+  }
+  const reasons=[...new Set(issues.map(i=>i.reason))];const actions=[]
+  if(reasons.some(r=>['authorization-not-configured','authorization-expired-or-invalid','authorization-or-permission'].includes(r)))actions.push('owner-check-read-only-authorization')
+  if(reasons.includes('rate-limit'))actions.push('stop-until-quota-recovers')
+  if(reasons.some(r=>['network-or-invalid-response','provider-unavailable'].includes(r)))actions.push('hold-and-check-provider-later')
+  if(reasons.includes('custom-dimensions-not-verified'))actions.push('check-registered-dimensions-not-zero')
+  if(issues.length&&!actions.length)actions.push('hold-incomplete-data')
+  return {status:issues.length?'hold':'retrieved',issues,actions,notifyOwner:issues.length>0,scope:'retrieval-health-only; not monthly settlement, attribution, or success of scheduled automation'}
 }
