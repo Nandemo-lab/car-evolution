@@ -37,13 +37,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           fetch-depth: 2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: node --test tests/trend-radar.test.js tests/trend-affiliate-inventory.test.js tests/trend-radar-listing-recovery.test.js tests/trend-radar-suzuki-xml.test.js
       - name: Check acquisition code changed before a live scan
         id: acquisition
@@ -78,7 +79,7 @@ jobs:
             node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("outputs/trend-radar/result.json","utf8"));console.error(JSON.stringify({failedSources:r.sources.filter(s=>!s.ok).map(s=>s.name),errors:r.errors.slice(0,8).map(s=>String(s).slice(0,200))}))'
           fi
           test "$result" -eq 0
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && steps.acquisition.outputs.live == 'true'
         with:
           name: trend-radar-pr-evidence
@@ -95,15 +96,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Check last completed research for missed-window recovery
         id: recovery
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const anchor = Date.parse('2026-10-27T15:17:00Z');
@@ -151,7 +153,7 @@ jobs:
         id: affiliate_source
         if: steps.radar.outputs.due == 'true'
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const fs = require('fs');
@@ -206,7 +208,7 @@ jobs:
           fi
       - name: Save completed or degraded evidence
         if: steps.radar.outputs.due == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: trend-radar-${{ steps.radar.outputs.research_exit == '0' && 'complete' || 'degraded' }}-${{ github.run_id }}
           path: outputs/trend-radar/
@@ -217,7 +219,7 @@ jobs:
         run: echo '14-day gate closed; no official source was fetched. Next planned window is the following Wednesday.' >> "$GITHUB_STEP_SUMMARY"
       - name: Notify new evidence and held candidates without duplicate issues
         if: steps.radar.outputs.due == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const fs = require('fs');
@@ -248,7 +250,7 @@ jobs:
         run: exit 1
       - name: Open or update a deduplicated failure issue
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const title = '[Trend Radar] 定期調査の実行失敗';
@@ -259,7 +261,7 @@ jobs:
             else await github.rest.issues.create({...context.repo,title,body});
       - name: Close recovered incident only after successful due research
         if: success() && steps.radar.outputs.due == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const title = '[Trend Radar] 定期調査の実行失敗';
