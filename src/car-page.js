@@ -4,6 +4,7 @@ import './click-glow.js'
 import { discoveryCardVisualHtml, getDiscoveryImage, getSlugFromPath, relatedCars } from './discovery.js'
 import { trackEvent } from './analytics.js'
 import { relatedEditorialGuides } from './related-editorial-guides.js'
+import { selectQuickGuideContent } from './static-quick-guide.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
@@ -204,21 +205,23 @@ function renderVehicleDecision(config) {
 // useful comparison. The same facts remain in the static fallback; this
 // block only improves their visual placement for interactive users.
 function renderQuickGuide(config) {
-  if (!config.quickGuide?.items?.length) return
+  const { items, links, expanded } = selectQuickGuideContent(config.quickGuide)
+  if (!items.length) return
   const section = document.createElement('section')
   section.className = 'generation-quick-guide'
+  if (expanded) section.classList.add('expanded-quick-guide')
   if (['NOAH', 'VOXY', 'TANTO'].includes(config.vehicleName)) section.classList.add('search-priority-guide')
   section.setAttribute('aria-labelledby', 'generation-quick-guide-title')
   section.innerHTML = `
     <div class="generation-quick-guide-heading">
-      <p>3 POINTS</p>
+      <p>${expanded ? items.length : 3} POINTS</p>
       <h2 id="generation-quick-guide-title">${config.quickGuide.title}</h2>
       <span>${config.quickGuide.intro}</span>
     </div>
-    <div class="generation-quick-guide-points">${config.quickGuide.items.slice(0, 3).map((item) =>
+    <div class="generation-quick-guide-points">${items.map((item) =>
       `<article><strong>${item.title}</strong><span>${item.text}</span></article>`
     ).join('')}</div>
-    ${config.quickGuide.links?.length ? `<nav aria-label="${config.vehicleName}の次の比較">${config.quickGuide.links.slice(0, 2).map((item) =>
+    ${links.length ? `<nav aria-label="${config.vehicleName}の次の比較">${links.map((item) =>
       `<a href="${item.href}" data-quick-guide-link><span>${item.label}</span><b aria-hidden="true">→</b></a>`
     ).join('')}</nav>` : ''}`
   section.querySelectorAll('[data-quick-guide-link]').forEach((link) => {

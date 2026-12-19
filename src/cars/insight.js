@@ -12,6 +12,7 @@ export default {
   tagline:'ZE1からEVのRM7まで4世代。ボディ形式とパワートレインの転換を確認。',heroImage:'/images/cars/insight/insight-2026-studio-v1.webp',homeCardImage:'/images/top-cards/insight.webp',
   generationGuide:{title:'INSIGHTの4世代',intro:'クーペ、ハッチバック、セダンを経て2026年4月17日にEVクロスオーバーとして発売。旧世代のハイブリッド車と現行EVは、燃料・充電・車体形式まで分けて比較します。',layout:'chronology',items:generations.map(g=>({title:`${g.era} ${g.title}`,description:g.facelift.note,meta:`${g.code} · ${g.period}`}))},
   quickGuide:{
+    expanded: true,
     title:'インサイトの中古ハイブリッドと2026年EVを購入前に比較',
     intro:'ZE1・ZE2／ZE3・ZE4はハイブリッド、RM7は外部充電するEV。中古車を探す際は世代による燃料・乗車人数・荷室と、自宅充電の可否を先に分けます。',
     items:[

@@ -245,6 +245,20 @@
       "program": "purchase",
       "linkState": "candidate-added-not-published",
       "reason": "中古個体の電動ドア・座席確認後に別料金整備・保証を比較"
+    },
+    {
+      "from": "/cars/noah.html",
+      "to": "/seven-seat-compact-vs-minivan-total-budget.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4同期間ページ表示180（GSC保存25行では未測定）。シエンタとノアの家族予算・任意保険の比較へ自然に誘導。リンククリックは未計測"
+    },
+    {
+      "from": "/cars/voxy.html",
+      "to": "/second-car-household-first-year-overlapping-cost.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4同期間ページ表示177（GSC保存25行では未測定）。旧車売却入金まで支出が重なる家庭の月別現金計算へ案内。リンククリックは未計測"
     }
   ]
 }

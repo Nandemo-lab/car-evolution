@@ -214,6 +214,7 @@ export default {
   },
   guides: [
     { href: '/voxy-90-grade-seats-check.html', label: '90系の7人・8人乗りを選ぶ', description: '2022年S-Z／S-Gの定員と動力・駆動の条件を照合し、後席と荷室を現車で確認。' },
+    { href: '/second-car-household-first-year-overlapping-cost.html', label: '乗り換え時に2台分の支出が重なる場合', description: '旧車の売却入金前の残債精算、初期費用、月別現金支出を自分の見積もりで比較。' },
     { href: '/noah-voxy-80-used-compare.html', label: 'ノア80系と中古車の見積もり比較', description: '兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。', image: '/images/cars/voxy/gen3-2014.webp' },
     { href: '/noah-voxy-2026-efour-sx-sg-seven-used.html', label: '2026年ヴォクシーS-GとノアS-X E-Four', description: '同年次の7人仕様を車庫、装備と見積条件で比較。' },
     { href: '/voxy-90-sg-vs-sz-grade.html', label: '90系S-GとS-Zの装備条件', description: 'オットマン、ステップ、バックドアを発売時オプション条件で確認。', image: '/images/cars/voxy/gen4-2022.webp' },
