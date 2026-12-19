@@ -26,6 +26,15 @@ test('actual submit handler shows separate receipt timing, deferred cash, assump
     assert.match(delayed,/5か月目に最大 518,000円/)
     assert.match(delayed,/6か月目に 556,000円（月末差引の最大値との差 38,000円）/)
     assert.match(delayed,/給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません/)
+    assert.match(delayed,/両方を入力すると不足月を別に試算/)
+    fields.availableCarCashYen='300000';fields.monthlyCarCashInflowYen='40000'
+    const funded=run('6')
+    assert.match(funded,/残す案 4か月目から不足（最大 220,000円、12か月目）/)
+    assert.match(funded,/売る案 4か月目から不足（最大 60,000円、4か月目）/)
+    assert.match(funded,/売る案 残り 546,000円/)
+    fields.availableCarCashYen='100000000';fields.newInitialCashYen=''
+    assert.match(run('6'),/未入力費用があるため暫定値で、資金が足りると判定できません/)
+    fields.availableCarCashYen='';fields.monthlyCarCashInflowYen='';fields.newInitialCashYen='120000'
     assert.match(delayed,/売却入金予定は6か月目/)
     const outside=run('13')
     assert.match(outside,/初年度に入らない売却代金 550,000円/)
@@ -87,6 +96,10 @@ test('monthly table is hidden until calculation, accessible, and generated HTML 
   const html=readFileSync(new URL('../'+slug+'.html',import.meta.url),'utf8')
   assert(html.includes(generated))
   assert.match(generated,/data-cash-calendar hidden/)
+  for(const field of ['availableCarCashYen','monthlyCarCashInflowYen']){
+    const match=generated.match(new RegExp('<input name="'+field+'"[^>]*>'))
+    assert(match);assert(!match[0].includes('required'))
+  }
   assert.match(generated,/role="region" tabindex="0"/)
   assert.match(generated,/data-cash-calendar-rows/)
   assert.equal((generated.match(/scope="col"/g)||[]).length,7)

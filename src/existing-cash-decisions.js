@@ -33,6 +33,8 @@ export function secondCarCashPaths(input) {
   const optionalYen = (raw, label) => raw == null || String(raw).trim() === '' ? null : yen(raw, label)
   const newRunningMonthlyYen = optionalYen(input.newRunningMonthlyYen, '追加車月額維持費')
   const newInitialCashYen = optionalYen(input.newInitialCashYen, '追加車の初回現金支払')
+  const availableCarCashYen = optionalYen(input.availableCarCashYen, '購入時に確保する車用現金')
+  const monthlyCarCashInflowYen = optionalYen(input.monthlyCarCashInflowYen, '毎月末に追加する車用現金')
   const commonMonthlyYen = newLoanMonthlyYen + (newRunningMonthlyYen ?? 0)
   const commonInitialYen = newInitialCashYen ?? 0
   const parkingMonthlyYen = yen(input.parkingMonthlyYen, '追加駐車場月額')
@@ -82,6 +84,27 @@ export function secondCarCashPaths(input) {
     return { rows, highestCumulativeNetOutflowYen, highestMonth, highestBeforeReceiptYen, highestBeforeReceiptMonth }
   }
   const cashCalendar = { keep:timeline(true), sell:timeline(false) }
+  // A separate funding scenario. Reuse calendar totals; do not treat the
+  // initial cash or monthly contribution as vehicle expenses or sale income.
+  // Month zero has no top-up. In month n>=1 its top-up is available AFTER
+  // the modeled outflows, just like the sale receipt.
+  const fundingTrack = calendar => {
+    const rows = calendar.rows.map(r => ({
+      month:r.month,
+      beforeIncomingBalanceYen:availableCarCashYen + Math.max(0,r.month - 1) * monthlyCarCashInflowYen - r.beforeReceiptYen,
+      endBalanceYen:availableCarCashYen + r.month * monthlyCarCashInflowYen - r.cumulativeNetOutflowYen,
+    }))
+    const lowest = rows.reduce((a,r)=>r.beforeIncomingBalanceYen<a.beforeIncomingBalanceYen?r:a,rows[0])
+    const first = rows.find(r=>r.beforeIncomingBalanceYen<0)
+    return { rows, largestGapYen:Math.max(0,-lowest.beforeIncomingBalanceYen),
+      largestGapMonth:first?lowest.month:null, firstGapMonth:first?.month??null,
+      endBalanceYen:rows.at(-1).endBalanceYen }
+  }
+  const commonCostsComplete = newRunningMonthlyYen !== null && newInitialCashYen !== null
+  const fundingScenario = availableCarCashYen === null || monthlyCarCashInflowYen === null
+    ? null : { availableCarCashYen, monthlyCarCashInflowYen,
+        costInputsComplete:commonCostsComplete, receiptMonthAssumed,
+        keep:fundingTrack(cashCalendar.keep), sell:fundingTrack(cashCalendar.sell) }
   const saleReceiptInYearYen = saleReceiptAfterMonths <= 12 ? saleProceedsYen : 0
   return { keepOutflowYen, sellBeforeSettlementYen,
     settlementCashYen, saleReceiptAfterMonths, receiptMonthAssumed, saleReceiptInYearYen,
@@ -89,7 +112,7 @@ export function secondCarCashPaths(input) {
     sellNetCashYen: sellBeforeSettlementYen + payoffYen - saleReceiptInYearYen,
     overlapMonthlyYen: commonMonthlyYen + oldRunningMonthlyYen + parkingMonthlyYen + (oldLoanMonths ? oldLoanMonthlyYen : 0),
     saleOverlapMonths: saleAfterMonths, postSaleMonthlyYen: saleAfterMonths < 12 ? commonMonthlyYen : null,
-    cashCalendar, newRunningMonthlyYen, newInitialCashYen, commonCostsComplete: newRunningMonthlyYen !== null && newInitialCashYen !== null }
+    cashCalendar, newRunningMonthlyYen, newInitialCashYen, commonCostsComplete, fundingScenario }
 }
 
 // An earlier sale and later sale are dated alternatives; return their own

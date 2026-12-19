@@ -250,3 +250,48 @@ test('delayed, month-zero and outside-year receipt peaks are separately bounded'
   assert.equal(immediate.highestBeforeReceiptYen,160000)
   assert.equal(immediate.rows[0].cumulativeNetOutflowYen,-390000)
 })
+
+test('funding separates temporary gaps, first gap month, and year-end balance for both routes',()=>{
+  const params={...receiptFixture,saleReceiptAfterMonths:'6',availableCarCashYen:'300000',monthlyCarCashInflowYen:'40000'}
+  const x=secondCarCashPaths(params), y=secondCarCashPaths(receiptFixture),f=x.fundingScenario
+  assert.equal(x.keepOutflowYen,y.keepOutflowYen)
+  assert.equal(x.sellNetCashYen,y.sellNetCashYen)
+  assert.equal(f.costInputsComplete,true)
+  assert.equal(f.receiptMonthAssumed,false)
+  assert.deepEqual([f.keep.firstGapMonth,f.keep.largestGapMonth,f.keep.largestGapYen,f.keep.endBalanceYen],[4,12,220000,-180000])
+  assert.deepEqual([f.sell.firstGapMonth,f.sell.largestGapMonth,f.sell.largestGapYen,f.sell.endBalanceYen],[4,4,60000,546000])
+  assert.equal(f.sell.rows[0].beforeIncomingBalanceYen,180000)
+  assert.equal(f.sell.rows[0].endBalanceYen,180000)
+  // Month 1 contribution is not available before the payment.
+  assert.equal(f.sell.rows[1].beforeIncomingBalanceYen,100000)
+  assert.equal(f.sell.rows[1].endBalanceYen,140000)
+  assert.equal(f.sell.rows.length,13)
+})
+test('same-month sale and a positive year-end balance cannot conceal purchase-day shortage',()=>{
+  const f=secondCarCashPaths({...receiptFixture,saleAfterMonths:'0',saleReceiptAfterMonths:'0',
+    availableCarCashYen:'100000',monthlyCarCashInflowYen:'40000'}).fundingScenario.sell
+  assert.equal(f.firstGapMonth,0)
+  assert.equal(f.largestGapMonth,0)
+  assert.equal(f.largestGapYen,60000)
+  assert(f.endBalanceYen>0)
+})
+test('optional budget blanks, explicit zero, and partial-cost inputs are distinguished',()=>{
+  assert.equal(secondCarCashPaths({...receiptFixture,availableCarCashYen:'0'}).fundingScenario,null)
+  assert.equal(secondCarCashPaths({...receiptFixture,monthlyCarCashInflowYen:'0'}).fundingScenario,null)
+  const f=secondCarCashPaths({...receiptFixture,availableCarCashYen:'0',monthlyCarCashInflowYen:'0'}).fundingScenario
+  assert.equal(f.sell.firstGapMonth,0)
+  assert.equal(f.sell.largestGapYen,480000)
+  assert.equal(f.receiptMonthAssumed,true)
+  const p=secondCarCashPaths({...receiptFixture,newInitialCashYen:'',availableCarCashYen:'100000000',monthlyCarCashInflowYen:'0'}).fundingScenario
+  assert.equal(p.costInputsComplete,false)
+  assert.equal(p.sell.firstGapMonth,null)
+  assert.equal(p.sell.largestGapMonth,null)
+  for(const field of ['availableCarCashYen','monthlyCarCashInflowYen'])for(const val of ['-1','1.5','100000001'])assert.throws(()=>secondCarCashPaths({...receiptFixture,[field]:val}),RangeError)
+})
+test('outside-year receipt does not repair initial-year cash shortfall',()=>{
+  const f=secondCarCashPaths({...receiptFixture,saleReceiptAfterMonths:'13',
+    availableCarCashYen:'300000',monthlyCarCashInflowYen:'40000'}).fundingScenario.sell
+  assert.equal(f.endBalanceYen,-4000)
+  assert.equal(f.firstGapMonth,4)
+  assert.equal(f.largestGapYen,60000)
+})
