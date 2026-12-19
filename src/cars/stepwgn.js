@@ -188,9 +188,11 @@ export default {
     items: [
       { generations: '初代〜5代目', label: 'Honda 今まで販売したクルマ STEP WGN', url: 'https://www.honda.co.jp/auto-archive/stepwgn/normal/' },
       { generations: '6代目', label: 'Honda 新型 STEP WGN 発売ニュースリリース', url: 'https://global.honda/jp/news/2022/4220526-stepwgn.html' },
+      { generations: '5代目', label: 'Honda 2022年4月終了モデル わくわくゲート（2026年12月20日照合）', url: 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2022/webcatalog/interior/wakuwakugate/' },
+      { generations: '6代目', label: 'Honda 2025年終了モデル 主要諸元（2026年12月20日照合）', url: 'https://www.honda.co.jp/auto-archive/stepwgn/normal/2025/common/pdf/stepwgn_spec_list.pdf' },
     ],
   },
-  tagline: 'かたちは、時代を語る。',
+  tagline: 'RFからRPまで6世代。型式、わくわくゲート、人数と駆動から選ぶ。',
   heroImage: '/images/cars/stepwgn/hero-gen6-3q.webp',
   generationGuide: {
     title: 'RF・RG・RK・RP系を見分ける転換点',
@@ -202,6 +204,23 @@ export default {
       { title: '4代目・RK1〜RK7', description: '背の高いスクエアな室内へ回帰し、標準車は穏やかなフロントに。型式範囲にはSPADAも含むため、外観はグレード名も照合します。', meta: '2009年〜2015年 · RK1〜RK7' },
       { title: '5代目・RP1〜RP5', description: '横開きもできる「わくわくゲート」が世代固有の識別点。2017年改良ではSPADAの顔とハイブリッド設定が大きく変わりました。', meta: '2015年〜2022年 · RP1〜RP5' },
       { title: '6代目・RP6〜RP8', description: '水平基調の箱型デザインへ転換し、通常の上開きテールゲートに戻りました。AIRとSPADAでフロント表現が異なります。', meta: '2022年〜現在 · RP6〜RP8' },
+    ],
+  },
+  quickGuide: {
+    title: 'ステップワゴンの歴代型式から家族と車庫に合う1台を選ぶ',
+    intro: '5代目RP1〜RP5と6代目RP6〜RP8を中心に、後ろの開け方、グレード、7人／8人乗り、駆動方式を絞ります。数値は該当年式のメーカー資料で、現在の価格・中古車個体の条件ではありません。',
+    items: [
+      { title: 'RP1〜RP5：後方スペースが短い車庫', text: '2022年4月終了モデルのHonda公式資料では、わくわくゲートを横に開く場合の開口幅／後方突出量は350／400mm、610／640mm、830／760mmの3段階。荷物の寸法と車庫の後方余白を照合します。装備の有無・周囲との干渉は現車確認が必要です。' },
+      { title: 'RP6・RP7・RP8：動力と駆動を区別', text: '6代目はRP6がガソリンFF、RP7がガソリン4WD、RP8が2.0L e:HEVのFF。2022年発売時のAIR 7人乗りFFはガソリン299万8,600円、e:HEV338万2,500円で本体価格差38万3,900円（いずれも税込）。同じ定員・駆動・装備で支払総額、燃料費、売却額を比較します。' },
+      { title: '7人と8人：チャイルドシート・3列目の通路', text: '2022年発売時のAIR／SPADAでは7人・8人乗りが設定され、PREMIUM LINEは7人。2列目キャプテンシートの前後・左右スライドはキャプテンシートのみの機能です。チャイルドシート3台を使う家庭は、各製品と車両の取扱説明書、取付指定席、固定後の通路・バックル・3列目への乗降を実車で確認します。定員数だけで3台の取付可否を保証しません。' },
+      { title: 'AIRとSPADA：車庫寸法', text: '2025年終了モデルのe:HEV FFの公式寸法図ではAIRが4800×1750×1840mm、SPADAが4830×1750×1840mm（長さ×幅×高さ）。例えば長さ4900mmの仮の車庫では前後合計の差が100mmまたは70mmしかありません。ミラー・扉・進入時の旋回・後方の荷物積み降ろし余地を含めて判定し、実際の車庫適合を保証しません。' },
+    ],
+    links: [
+      { href: '/stepwgn-rp-vs-rp6.html', label: '5代目と6代目の違い' },
+      { href: '/stepwgn-2022-air-seven-vs-eight-seats.html', label: '7人と8人乗りの選び方' },
+      { href: '/stepwgn-rp6-2022-air-gas-vs-ehev-seven.html', label: 'AIR 7人ガソリン・e:HEV比較' },
+      { href: '/stepwgn-2015-wakuwaku-vs-2025-air-ex-power-gate-parking.html', label: '後方スペースとゲート開閉' },
+      { href: '/compare-noah-serena-stepwgn.html', label: 'ノア・セレナとの購入比較' },
     ],
   },
   guides: [
@@ -226,8 +245,8 @@ export default {
   // seo-inject plugin in vite.config.js. Nothing else in this page's
   // <head> is hand-written.
   seo: {
-    title: 'STEPWGN 歴代モデル一覧 — CarVista',
-    description: 'ホンダ ステップワゴン全6世代を画像で比較。型式・販売期間・デザインの進化が一目でわかる。',
+    title: 'ステップワゴン歴代・型式一覧｜RF・RG・RK・RPの違いと中古車選び | CarVista',
+    description: 'ステップワゴン6世代の発売時期・型式を比較。RP1〜5とRP6〜8の違い、わくわくゲート、7人・8人乗り、ガソリンとe:HEV、車庫や中古車の確認点を公式資料で解説。',
   },
   defaultIndex: 5,
   generations,
