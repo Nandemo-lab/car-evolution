@@ -1,7 +1,7 @@
 {
-  "sourceSha": "c6f42fe4939f9cc9082fcbe9216b837d4309b236",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50296599135",
-  "confirmedAt": "2026-12-18T13:34:16Z",
+  "sourceSha": "d1e6eb6465a6c5a66255acb163c2f3e621303bbf",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50411849100",
+  "confirmedAt": "2026-12-19T00:37:00Z",
   "urlCount": 1018,
   "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
   "managedAffiliate": true,
@@ -74,6 +74,7 @@
   "approvedInsurancePaths": [
     "/car-tax-insurance-maintenance-budget.html",
     "/used-car-delivery-cash-optional-insurance-loan.html",
-    "/second-car-household-first-year-overlapping-cost.html"
+    "/second-car-household-first-year-overlapping-cost.html",
+    "/seven-seat-compact-vs-minivan-total-budget.html"
   ]
 }
