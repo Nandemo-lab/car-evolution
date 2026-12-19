@@ -46,11 +46,16 @@ const sameHorizonSection = () => `<section class="offer-compare" data-existing-c
 <p>仮定の例（3年）：現車の現在価値100万円、期間末60万円、年額25万円、車検・追加修理20万円、今後の利息0円なら費用は135万円。買替候補の支払総額250万円、期間末160万円、年20万円、一時費用・利息0円なら費用は150万円。他条件が変わらなければ現車の一時費用35万円が境目ですが、安全上必要な整備を省略してよいという意味ではありません。実際の引渡日・ローン完済までの資金は別に確かめてください。</p>
 </section>
 `
+const cashCalendarSection = () => `<section data-cash-calendar hidden aria-label="初年度の月別現金支払">
+<h3>初年度の月別現金支払（購入時〜12か月目）</h3>
+<p class="note" data-cash-calendar-note>金額は月平均・月末の差引試算です。実際の支払日や必要な手元資金とは異なります。マイナスは受取りが支払を上回る月または累計です。</p>
+<div class="cash-calendar-scroll" role="region" tabindex="0" aria-label="月別現金支払の表（横スクロール可）"><table><caption>金額：円（入力された条件）</caption><thead><tr><th scope="col">月</th><th scope="col">旧車を残す案：支払</th><th scope="col">売る案：初回・月額支払</th><th scope="col">売る案：残債清算</th><th scope="col">売る案：売却入金</th><th scope="col">売る案：差引支払</th><th scope="col">売る案：累積差引支払</th></tr></thead><tbody data-cash-calendar-rows></tbody></table></div>
+<p class="note">実際の売却入金が清算より後の場合、月内の不足資金は別途用意してください。この表は保有費全体の優劣や返済可能性を判定しません。</p></section>`
 export const hasExistingCashGuide = slug => Object.hasOwn(configurations, slug)
 export function existingCashGuideSection(slug) {
   const config = configurations[slug]
   if (!config) return ''
-  const section = `<section class="offer-compare" data-existing-cash-decision="${slug}"><h2>${config.title}</h2><p>${config.help}</p><form>${config.fields.map(([name, label, max, required = true]) => input(name, label, max, 0, required)).join('')}<button type="submit">${config.button}</button></form><p role="status" aria-live="polite"></p><p class="note">金額と日付は利用者が書面で確認した値です。未確認値は空欄のままにし、仮に0円である場合だけ0を入力してください。入力値は保存・送信しません。</p></section>\n`
+  const section = `<section class="offer-compare" data-existing-cash-decision="${slug}"><h2>${config.title}</h2><p>${config.help}</p><form>${config.fields.map(([name, label, max, required = true]) => input(name, label, max, 0, required)).join('')}<button type="submit">${config.button}</button></form><p role="status" aria-live="polite"></p>${slug === 'second-car-household-first-year-overlapping-cost' ? cashCalendarSection() : ''}<p class="note">金額と日付は利用者が書面で確認した値です。未確認値は空欄のままにし、仮に0円である場合だけ0を入力してください。入力値は保存・送信しません。</p></section>\n`
   return slug === 'inspection-before-replacement-repair-or-sell' ? section + sameHorizonSection() : section
 }
 

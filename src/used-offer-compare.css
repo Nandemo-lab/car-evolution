@@ -2,3 +2,10 @@
 .offer-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.offer-images figure{min-width:0;margin:0}.offer-images img{display:block;width:100%;height:auto}.offer-images figcaption{font-size:.85rem;line-height:1.6}@media(max-width:680px){.offer-images{grid-template-columns:1fr}}
 
 .offer-compare [data-keep-replace-term]{grid-column:1/-1}
+.offer-compare [data-cash-calendar][hidden]{display:none}
+.offer-compare [data-cash-calendar]{min-width:0;margin-block:16px}
+.offer-compare .cash-calendar-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.offer-compare .cash-calendar-scroll table{width:100%;min-width:740px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.offer-compare .cash-calendar-scroll caption{text-align:left;padding:8px 0}
+.offer-compare .cash-calendar-scroll th,.offer-compare .cash-calendar-scroll td{border-bottom:1px solid #89939a;padding:9px 8px;text-align:right}
+.offer-compare .cash-calendar-scroll th[scope=row]{white-space:nowrap;text-align:left}
