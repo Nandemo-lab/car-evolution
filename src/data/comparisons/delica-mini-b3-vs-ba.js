@@ -117,6 +117,7 @@ export default {
     },
     {"title":"初代T Premiumと新型DELIMARUの見積条件","text":"同じターボ・4WDに固定して、初代の販売車両に付くナビ・カメラ・録画・ETCの型番と作動、保証対象を確認します。新型のDELIMARU Packageはこれらを含む設定ですが、通常T Premiumには一律に含まれません。用品を後付けする費用と登録諸費用を別欄にし、支払総額と必要な機能で比べます。"}
   ],
+  "purchaseLinks": [{"href": "/tanto-la650-delicamini-b3-used-family.html", "title": "初代B3系とタントLA650系の中古比較", "text": "初代を中古で選ぶ場合は、同じ軽スライドドア車で乗降・座席・荷物条件を比べます。"}],
   "links": [
     {
       "title": "ルークス新旧比較",

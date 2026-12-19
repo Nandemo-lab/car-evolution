@@ -1,0 +1,549 @@
+{
+  "site": "carvista.jp",
+  "reviewedSourceSha": "f4b61bea2f2001336013bf90e062f7e122140820",
+  "period": {
+    "start": "2026-11-22",
+    "end": "2026-12-19"
+  },
+  "sourceScope": "Pinned production membership; reviewed candidate source links plus this work unit additions. No current contract, live exposure, or causal attribution verification.",
+  "rows": [
+    {
+      "path": "/cars/noah.html",
+      "intent": "model-overview",
+      "action": "observe-existing-placement",
+      "sourceFiles": [
+        "src/cars/noah.js",
+        "src/related-editorial-guides.js",
+        "src/affiliate.js"
+      ],
+      "reason": "買い替えの具体化・家族の定員/車庫判断。既存査定と購入/保険の案内を維持し、閲覧からクリックまでを観測。",
+      "routes": [
+        {
+          "to": "/noah-80-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "80系中古個体の確認"
+        },
+        {
+          "to": "/seven-seat-compact-vs-minivan-total-budget.html",
+          "program": "insurance",
+          "state": "present-in-reviewed-source",
+          "reason": "7人乗り予算は夜間候補追加済み"
+        }
+      ]
+    },
+    {
+      "path": "/cars/voxy.html",
+      "intent": "model-overview",
+      "action": "observe-existing-placement",
+      "sourceFiles": [
+        "src/cars/voxy.js",
+        "src/related-editorial-guides.js",
+        "src/affiliate.js"
+      ],
+      "reason": "既存査定の条件付きCTA。GA4でPCの車査定クリック1件・案件未設定を確認、過去クリックの案件と既存素材の一致は未証明。",
+      "routes": [
+        {
+          "to": "/voxy-80-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "中古80系見積・残債判断"
+        },
+        {
+          "to": "/second-car-household-first-year-overlapping-cost.html",
+          "program": "insurance",
+          "state": "present-in-reviewed-source",
+          "reason": "売却入金と2台重複月別現金は夜間候補追加済み"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "intent": "navigation",
+      "action": "navigation-only",
+      "sourceFiles": [
+        "index.html"
+      ],
+      "reason": "総合入口・車種検索と比較から判断記事へ。広告を直置きする根拠はない。",
+      "routes": []
+    },
+    {
+      "path": "/n-box-jf1-zenki-kouki.html",
+      "intent": "generation-comparison",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/data/comparisons/n-box-jf1-zenki-kouki.js"
+      ],
+      "reason": "前後期に絞った中古候補。個体条件・見積比較の既存購入導線を観測。",
+      "routes": [
+        {
+          "to": "/n-box-jf1-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "JF1中古個体の確認"
+        },
+        {
+          "to": "/nbox-jf1-2015-turbo-slide-rear-seat-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "2015年型の座席とターボ"
+        },
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "整備・保証込み見積比較"
+        }
+      ]
+    },
+    {
+      "path": "/tanto-la600s-zenki-kouki.html",
+      "intent": "generation-comparison",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/data/comparisons/tanto-la600s-zenki-kouki.js"
+      ],
+      "reason": "同一LA600Sの前後期識別。LA650Sへの乗り換えを検討する利用者のみ別世代比較へ。",
+      "routes": [
+        {
+          "to": "/tanto-la600s-vs-la650s.html",
+          "program": "valuation",
+          "state": "present-in-reviewed-source",
+          "reason": "買い替え検討者の世代比較"
+        }
+      ]
+    },
+    {
+      "path": "/noah-80-vs-90.html",
+      "intent": "generation-comparison",
+      "action": "observe-existing-placement",
+      "sourceFiles": [
+        "src/data/comparisons/noah-80-vs-90.js",
+        "src/affiliate.js"
+      ],
+      "reason": "80系維持と90系購入の条件比較。既存査定枠と90系実車確認の役割を区別。",
+      "routes": [
+        {
+          "to": "/noah-voxy-90-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "購入候補の90系現車確認"
+        }
+      ]
+    },
+    {
+      "path": "/cx-5-kf-vs-km.html",
+      "intent": "generation-comparison",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/data/comparisons/cx-5-kf-vs-km.js"
+      ],
+      "reason": "保存GSC23クリック・順位4.9の比較入口。KF中古とKM新型の家族予算に一致する既存購入枠ページへテキスト導線を追加。",
+      "routes": [
+        {
+          "to": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "新旧候補の現金・車庫・実車条件"
+        }
+      ]
+    },
+    {
+      "path": "/cars/vezel.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/vezel.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "初代と2代目・改良差・駆動の確認。ヴェゼル固有の既存承認購入枠なし。まず仕様比較を維持し、広告を無理に合わせない。",
+      "routes": []
+    },
+    {
+      "path": "/cars/kicks.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/kicks.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "世代・グレード・荷室を比較。キックス固有の承認購入枠なし。車庫・燃費判断記事を優先。",
+      "routes": []
+    },
+    {
+      "path": "/cars/n-box.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/n-box.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "型式から候補を絞り、中古個体と支払条件へ。既存購入ページ複数あり。",
+      "routes": [
+        {
+          "to": "/n-box-jf1-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "初代中古"
+        },
+        {
+          "to": "/n-box-jf3-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "2代目中古"
+        },
+        {
+          "to": "/n-box-jf5-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "3代目中古"
+        }
+      ]
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "intent": "model-overview",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/cars/corolla-cross.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "年次・グレード・用品の比較。2026 Z AdventureとZを中古で照合する既存購入記事へ。",
+      "routes": [
+        {
+          "to": "/corollacross-2026-z-adventure-exterior-used.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "年次と仕様を個体ごとに確認"
+        }
+      ]
+    },
+    {
+      "path": "/voxy-80-zenki-kouki.html",
+      "intent": "generation-comparison",
+      "action": "observe-existing-placement",
+      "sourceFiles": [
+        "src/voxy-80-zenki-kouki.js",
+        "src/affiliate.js"
+      ],
+      "reason": "前後期の装備と中古支払額。既存買い替え枠・差額計算を維持。",
+      "routes": [
+        {
+          "to": "/voxy-80-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "既存査定前の購入見積と売却手取り確認"
+        }
+      ]
+    },
+    {
+      "path": "/cars/cx-5.html",
+      "intent": "model-overview",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/cars/cx-5.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "KE/KF/KMの世代、維持費と車庫。中古KF vs KM新型の家族予算への直接リンクを補う。",
+      "routes": [
+        {
+          "to": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "家族予算・車庫条件"
+        }
+      ]
+    },
+    {
+      "path": "/cars/prius.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/prius.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "世代別HEV/PHEVの購入・維持条件。既存中古確認へ。",
+      "routes": [
+        {
+          "to": "/prius-30-50-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "30/50系中古"
+        },
+        {
+          "to": "/prius-phv-2017-four-vs-2019-five-seat-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "PHV座席年次を確認"
+        }
+      ]
+    },
+    {
+      "path": "/cars/hustler.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/hustler.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "NA/ターボ・2WD/4WDの用途・年額費用を先に比較。固有の承認購入枠なし。",
+      "routes": []
+    },
+    {
+      "path": "/cars/vellfire.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/vellfire.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "世代・動力・座席。兄弟車だけを理由に他車種向け広告を勧めない。比較の独自価値を維持。",
+      "routes": []
+    },
+    {
+      "path": "/cars/tanto.html",
+      "intent": "model-overview",
+      "action": "observe-existing-placement",
+      "sourceFiles": [
+        "src/cars/tanto.js",
+        "src/related-editorial-guides.js",
+        "src/affiliate.js"
+      ],
+      "reason": "軽の乗り換え・世代比較と現在の車の処分条件。既存査定枠の文脈を維持。",
+      "routes": [
+        {
+          "to": "/tanto-la600s-vs-la650s.html",
+          "program": "valuation",
+          "state": "present-in-reviewed-source",
+          "reason": "世代比較から査定条件へ"
+        }
+      ]
+    },
+    {
+      "path": "/delica-mini-b3-vs-ba.html",
+      "intent": "generation-comparison",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/data/comparisons/delica-mini-b3-vs-ba.js"
+      ],
+      "reason": "初代B3系中古を候補にする利用者向け。BA系との比較と混同せず、タントLA650との中古乗降比較を案内。",
+      "routes": [
+        {
+          "to": "/tanto-la650-delicamini-b3-used-family.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "初代B3系に限定した中古家族比較"
+        }
+      ]
+    },
+    {
+      "path": "/vezel-ru-vs-rv.html",
+      "intent": "generation-comparison",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/data/comparisons/vezel-ru-vs-rv.js"
+      ],
+      "reason": "初代・2代目の世代選択。公式の装備・燃費を比較する記事、固有承認枠なし。",
+      "routes": []
+    },
+    {
+      "path": "/cars/delica-mini.html",
+      "intent": "model-overview",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/cars/delica-mini.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "B3/BAの年次・ターボ・保有費。既存保険予算に加え初代B3の中古家族比較。",
+      "routes": [
+        {
+          "to": "/car-tax-insurance-maintenance-budget.html",
+          "program": "insurance",
+          "state": "present-in-reviewed-source",
+          "reason": "年額維持予算"
+        },
+        {
+          "to": "/tanto-la650-delicamini-b3-used-family.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "初代中古の乗降確認"
+        }
+      ]
+    },
+    {
+      "path": "/cars/sienta.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/sienta.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "家族の座席、車庫、所有費。既存フリード中古比較・重複月の試算を維持。",
+      "routes": [
+        {
+          "to": "/sienta-freed-family-compare.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "家族座席と比較"
+        },
+        {
+          "to": "/second-car-household-first-year-overlapping-cost.html",
+          "program": "insurance",
+          "state": "present-in-reviewed-source",
+          "reason": "乗り換え時の2台費用"
+        }
+      ]
+    },
+    {
+      "path": "/cars/spacia.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/spacia.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "型式・新旧中古・家族乗降。既存の具体的中古比較へ。",
+      "routes": [
+        {
+          "to": "/spacia-mk53s-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "MK53S中古"
+        },
+        {
+          "to": "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "現行駆動と装備の確認"
+        }
+      ]
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "intent": "purchase-tool",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "choose-two-vehicles.html",
+        "src/compare-your-cars.js"
+      ],
+      "reason": "候補選択と共通仕様比較。既存の車庫・中古見積チェックへ中立に誘導。個人の購入意欲や広告案件は未確定。",
+      "routes": []
+    },
+    {
+      "path": "/cars/freed.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/freed.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "中古GB/GT系の座席・動力・家族条件。既存中古比較へ。",
+      "routes": [
+        {
+          "to": "/freed-2024-seats-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "GT系座席"
+        },
+        {
+          "to": "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "世代別HEV方式"
+        },
+        {
+          "to": "/sienta-freed-family-compare.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "家族候補比較"
+        }
+      ]
+    },
+    {
+      "path": "/vezel-2024-vs-2026.html",
+      "intent": "generation-comparison",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/data/comparisons/vezel-2024-vs-2026.js"
+      ],
+      "reason": "年次の改良境界を正確に回答。GSC順位5.3の情報比較入口だが固有承認枠なし。",
+      "routes": []
+    },
+    {
+      "path": "/cars/n-one.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/n-one.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "型式と世代識別・低全高等の仕様確認。GSC順位7.5でも購入意欲や案件適合は未確認。",
+      "routes": []
+    },
+    {
+      "path": "/cars/alphard.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/alphard.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "30/40系・座席・動力の購入判断。既存30系中古個体確認を維持。",
+      "routes": [
+        {
+          "to": "/alphard-30-2015-vs-2018-v6-eight-speed-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "30系中古V6改良差"
+        }
+      ]
+    },
+    {
+      "path": "/cars/aqua.html",
+      "intent": "model-overview",
+      "action": "candidate-contextual-link",
+      "sourceFiles": [
+        "src/cars/aqua.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "初代と2代目の年次・動力。初代NHP10のL/S中古値・装備確認への直接リンクを追加。",
+      "routes": [
+        {
+          "to": "/aqua-nhp10-2011-l-vs-s-ff-used-value.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "初代L/Sの中古選び"
+        }
+      ]
+    },
+    {
+      "path": "/cars/forester.html",
+      "intent": "model-overview",
+      "action": "independent-editorial-review",
+      "sourceFiles": [
+        "src/cars/forester.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "SJ/SK/SL・安全装備・駆動。固有承認購入枠なし、まず車庫と実費判断を強化。",
+      "routes": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "intent": "model-overview",
+      "action": "observe-existing-contextual-link",
+      "sourceFiles": [
+        "src/cars/raize.js",
+        "src/related-editorial-guides.js"
+      ],
+      "reason": "年次・動力・小型SUVの用途判断。実車選択後の納車現金・保険検討に既存共通記事。",
+      "routes": [
+        {
+          "to": "/used-car-delivery-cash-optional-insurance-loan.html",
+          "program": "insurance",
+          "state": "present-in-reviewed-source",
+          "reason": "納車現金と任意保険の別見積"
+        }
+      ]
+    }
+  ]
+}

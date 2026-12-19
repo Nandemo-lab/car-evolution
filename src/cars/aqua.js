@@ -38,6 +38,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/aqua-nhp10-2011-l-vs-s-ff-used-value.html', label: '初代アクアNHP10のLとSの中古選び', description: '2011年発売時のFF仕様を例に装備と中古車個体の総額を照合する。' },
     { href: '/aqua-2021-ff-vs-efour-choice.html', label: '2021年ZのFFとE-Four購入判断', description: '同じ年次・グレードで全高と駐車条件、見積もりによる保有費を比べる。', image: '/images/cars/aqua/mxpk11-2021-z-ff-v1.png' },
     { href: '/aqua-2011-vs-2021-exterior.html', label: '初代NHP10と2代目MXPK', description: '初代の二度の前面改良と2021年の世代交代を区別します。' },
     { href: '/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html', label: '初代と2代目の駆動用電池・中古車確認', description: '発売時の電池方式とBの例外、現車の電池診断・加速感を確認する。' },

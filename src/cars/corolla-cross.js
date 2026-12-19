@@ -101,6 +101,7 @@ export default {
     ],
   },
   guides: [
+    { href: '/corollacross-2026-z-adventure-exterior-used.html', label: '2026年Z“Adventure”とZの中古選び', description: '特別仕様車と標準Zの外装、タイヤ、室内装備を候補個体ごとに確認。' },
     { href: '/crv-rs-corollacross-2025-family-suv.html', label: 'CR-V RSとカローラクロスの後席', description: '2026年CR-Vと2025年改良SUVを荷物・車庫で比べる。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/corolla-cross-2025-z-vs-gr-sport.html', label: '2025年ZとGR SPORT', description: '5月Z・FFと8月GR SPORT・4WDの外観、全高、WLTCを分ける。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },
     { href: '/corolla-cross-2023-vs-2025.html', label: '2023年仕様・2025年改良の違い', title: 'カローラ クロス2023年と2025年の違い', description: 'ハイブリッドZ・2WDを固定し、外観と装備の境界を比較。', image: '/images/cars/corolla-cross/zvg13-2025-hybrid-z-ff-v1.jpg' },

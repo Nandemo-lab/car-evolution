@@ -259,6 +259,48 @@
       "program": "insurance",
       "linkState": "candidate-added-not-published",
       "reason": "GA4同期間ページ表示177（GSC保存25行では未測定）。旧車売却入金まで支出が重なる家庭の月別現金計算へ案内。リンククリックは未計測"
+    },
+    {
+      "to": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 38PV（28日管理画面、導線クリックではない）。新旧候補の現金・車庫・実車条件",
+      "from": "/cx-5-kf-vs-km.html"
+    },
+    {
+      "to": "/corollacross-2026-z-adventure-exterior-used.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 35PV（28日管理画面、導線クリックではない）。年次と仕様を個体ごとに確認",
+      "from": "/cars/corolla-cross.html"
+    },
+    {
+      "to": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 33PV（28日管理画面、導線クリックではない）。家族予算・車庫条件",
+      "from": "/cars/cx-5.html"
+    },
+    {
+      "to": "/tanto-la650-delicamini-b3-used-family.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 27PV（28日管理画面、導線クリックではない）。初代B3系に限定した中古家族比較",
+      "from": "/delica-mini-b3-vs-ba.html"
+    },
+    {
+      "to": "/tanto-la650-delicamini-b3-used-family.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 24PV（28日管理画面、導線クリックではない）。初代中古の乗降確認",
+      "from": "/cars/delica-mini.html"
+    },
+    {
+      "to": "/aqua-nhp10-2011-l-vs-s-ff-used-value.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "GA4 18PV（28日管理画面、導線クリックではない）。初代L/Sの中古選び",
+      "from": "/cars/aqua.html"
     }
   ]
 }

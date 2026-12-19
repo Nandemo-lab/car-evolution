@@ -115,6 +115,7 @@ export default {
       "text": "掲載のKF後期25S Sports Appearance・4WDは全長4,575mm、新型KM L・4WDは4,690mm。長さ4,600mmの車庫なら前者は数値上25mm、後者は90mm超過です。背面の壁・ゲート開閉・用品を含む実測と管理規約を先に確認。入庫条件を満たした候補だけで、中古KFの整備・保証・タイヤと新車KMの用品・諸費用を別欄にし、売却手取りの入金日も含めて購入日の必要資金を比較します。"
     }
   ],
+  "purchaseLinks": [{"href": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html", "title": "中古KFと新型KMの初年度予算", "text": "新車と中古車の候補を固定し、車庫・初年度現金・中古個体の装備を確認します。"}],
   "links": [
     {
       "title": "駐車枠の余裕を実測",

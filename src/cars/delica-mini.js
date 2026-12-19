@@ -43,6 +43,6 @@ export default {
       { href: '/car-tax-insurance-maintenance-budget.html', label: '車検・保険・燃料を含む年額予算' },
     ],
   },
-  guides: [{ href: '/delica-mini-2023-g-vs-t-turbo.html', label: '2023年GとターボTの選び方', description: 'グレード・駆動・装備を分けて中古車を確認。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp' }, { href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
+  guides: [{ href: '/tanto-la650-delicamini-b3-used-family.html', label: '初代B3系とタントLA650系の中古比較', description: '軽スライドドア2車種で、乗降・座席・荷物の使い方を実車で照合。' }, { href: '/delica-mini-2023-g-vs-t-turbo.html', label: '2023年GとターボTの選び方', description: 'グレード・駆動・装備を分けて中古車を確認。', image: '/images/cars/delica-mini/b38a-2023-t-premium.webp' }, { href: '/delica-mini-b3-vs-ba.html', label: 'デリカミニ初代・2代目の違い', title: 'デリカミニB3系とBA系の違い', description: 'ターボ・4WDでそろえ、外観と装備を比較。', image: '/images/cars/delica-mini/ba6a-2025-t-premium.webp' }],
   seo: { title: 'デリカミニ歴代・型式一覧｜2025年初代Limitedと2代目BA系 | CarVista', description: 'デリカミニの初代B3系・2代目BA系の歴代年表と型式一覧。2025年6月の初代Premium Limitedと10月の全面改良を区別し、グレード・駆動・パッケージを確認。BA6AとB38Aのターボ4WD比較は専用記事へ。' }, defaultIndex: 1, generations,
 }
