@@ -113,3 +113,79 @@ test('monthly retrieval health does not mark an unsettled source or mismatched c
  assert(r.health.issues.some(x=>x.reason==='calendar-timezone-mismatch'));assert(r.health.issues.some(x=>x.reason==='month-not-settled'))
  assert.equal(r.health.status,'hold')
 })
+
+test('GA4-only rolling and monthly report never calls GSC even if a GSC token exists',async()=>{
+ const calls=[]
+ const r=await collectCarvistaGoogle({ga4Only:true,ga4End:opts.ga4End,gscToken:opts.gscToken,ga4Token:opts.ga4Token,month:'2026-11',asOfDate:'2026-12-19',ga4SettledThrough:'2026-12-17',fetcher:async(url,req)=>{
+   assert(url.startsWith('https://analyticsdata.googleapis.com/'))
+   assert.equal(req.headers.Authorization,'Bearer mock-ga4')
+   calls.push(url)
+   if(url.endsWith('/metadata'))return ok({dimensions:['partner','placement','placement_slot','calculation_scope'].map(s=>({apiName:'customEvent:'+s}))})
+   const b=JSON.parse(req.body)
+   return ok({rows:[{dimensionValues:b.dimensions.map(()=>({value:'sample'})),metricValues:b.metrics.map(()=>({value:'2'}))}],metadata:{timeZone:'Asia/Tokyo'}})
+ }})
+ assert.deepEqual(r.periods.map(p=>p.days),[7,28,90])
+ assert(r.periods.every(p=>p.gsc.status==='skipped'&&p.gsc.window===null&&p.ga4.total.screenPageViews===2))
+ assert.equal(r.details.gscPageQueries.status,'skipped')
+ assert.equal(r.monthly.input.gscClicks,null)
+ assert.equal(r.monthly.input.monthlyCoverage.gsc,null)
+ assert.equal(r.monthly.input.pageViews,2)
+ assert.equal(r.monthly.input.ga4ExportComplete,false)
+ assert.equal(r.health.status,'retrieved')
+ assert.equal(r.health.providerScope,'ga4-only')
+ assert.deepEqual(r.health.heldSources,['gsc'])
+ assert.equal(r.health.notifyOwner,false)
+ assert.equal(calls.length,9)
+ assert(!JSON.stringify(r).includes('mock-gsc'))
+})
+
+test('GA4-only probe is one call and rejects GSC inspection or dates before network',async()=>{
+ let calls=0
+ const only={ga4Only:true,ga4End:opts.ga4End,ga4Token:opts.ga4Token,probeOnly:true,fetcher:async(url)=>{
+   calls++;assert(url.includes('analyticsdata.googleapis.com'))
+   return ok({rows:[{metricValues:[{value:'1'},{value:'2'},{value:'3'}]}]})
+ }}
+ const r=await collectCarvistaGoogle(only)
+ assert.equal(calls,1);assert.equal(r.health.status,'retrieved');assert.equal(r.details,null)
+ await assert.rejects(collectCarvistaGoogle({...only,gscEnd:opts.gscEnd}))
+ await assert.rejects(collectCarvistaGoogle({...only,probeOnly:false,inspectPaths:['/cars/noah.html']}))
+ assert.equal(calls,1)
+})
+
+test('GA4-only missing or denied authentication is a GA4 hold, never GSC owner prompt or fake zero',async()=>{
+ let calls=0
+ const only={ga4Only:true,ga4End:opts.ga4End,includeDetails:false,fetcher:async()=>{
+   calls++;return {ok:false,status:401}
+ }}
+ const missing=await collectCarvistaGoogle(only)
+ assert.equal(calls,0);assert.equal(missing.health.status,'hold')
+ assert(missing.health.issues.every(x=>x.source==='ga4'))
+ const denied=await collectCarvistaGoogle({...only,ga4Token:opts.ga4Token})
+ assert.equal(calls,1);assert(denied.periods.every(x=>x.ga4.reason==='authorization-expired-or-invalid'&&x.gsc.status==='skipped'))
+ assert(denied.health.issues.every(x=>x.source==='ga4'))
+})
+
+test('GA4-only CLI requests only Analytics ADC scope and rejects conflicting options without network',async()=>{
+ const {mkdtemp,writeFile,readFile,rm}=await import('node:fs/promises')
+ const {tmpdir}=await import('node:os')
+ const {join}=await import('node:path')
+ const {spawnSync}=await import('node:child_process')
+ const dir=await mkdtemp(join(tmpdir(),'carvista-ga4-cli-'))
+ try{
+   // Fake gcloud logs only arguments and fails, ensuring no real API request.
+   const log=join(dir,'scope.txt'),out=join(dir,'report.json')
+   await writeFile(join(dir,'gcloud'),'#!/bin/sh\nprintf "%s\\n" "$@" > "$SCOPE_LOG"\nexit 1\n',{mode:0o700})
+   const env={PATH:dir+':/usr/bin:/bin',SCOPE_LOG:log}
+   const args=['scripts/free-google-kpi.mjs','--ga4-only','--ga4-end=2026-12-18','--probe-only','--adc','--out='+out]
+   const r=spawnSync(process.execPath,args,{env,encoding:'utf8'})
+   assert.equal(r.status,1)
+   const scope=await readFile(log,'utf8')
+   assert(scope.includes('--scopes=https://www.googleapis.com/auth/analytics.readonly'))
+   assert(!scope.includes('webmasters'))
+   const report=JSON.parse(await readFile(out,'utf8'))
+   assert.equal(report.periods[0].gsc.status,'skipped')
+   assert.equal(report.periods[0].ga4.reason,'authorization-not-configured')
+   assert.deepEqual(JSON.parse(r.stdout).heldSources,['gsc'])
+   assert.equal(spawnSync(process.execPath,[...args,'--gsc-end=2026-12-16'],{env}).status,2)
+ }finally{await rm(dir,{recursive:true,force:true})}
+})
