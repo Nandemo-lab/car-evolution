@@ -3,7 +3,11 @@ import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseCompar
 import { planAffiliateProfit, planAffiliateFunnel, planMixedAffiliateFunnel } from '../src/affiliate-profit-scenarios.js'
 import { summarizeCarvistaGrowthMilestones } from '../src/carvista-growth-milestones.js'
 import { triageAffiliatePlacements } from '../src/affiliate-placement-triage.js'
-if(process.argv[2]==='--publication-observation') {
+if(process.argv[2]==='--merge-observation') {
+  if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --merge-observation aggregate-exports-and-scope.json')
+  const {mergeObservationInput}=await import('../src/affiliate-observation-merge.js')
+  console.log(JSON.stringify(mergeObservationInput(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
+} else if(process.argv[2]==='--publication-observation') {
   if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --publication-observation daily-observations.json')
   const {summarizeAffiliatePublicationObservation}=await import('../src/affiliate-clean-observation.js')
   console.log(JSON.stringify(summarizeAffiliatePublicationObservation(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))

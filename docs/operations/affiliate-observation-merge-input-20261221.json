@@ -1,0 +1,14 @@
+{
+  "observation": {
+    "site": "carvista.jp",
+    "timezone": "Asia/Tokyo",
+    "asOfDate": "2026-12-21",
+    "scopeId": "carvista-1018-64-20261220",
+    "publicationReceipt": null,
+    "successfulRun": null,
+    "days": []
+  },
+  "ga4Daily": null,
+  "a8Daily": null,
+  "dailyScope": []
+}
