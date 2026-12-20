@@ -1,0 +1,11 @@
+{
+  "site": "carvista.jp",
+  "timezone": "Asia/Tokyo",
+  "asOfDate": "2026-12-20",
+  "mitigationDay": "2026-12-20",
+  "qaRunId": "50637314626",
+  "sourceSha": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+  "productionSha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "scopeId": "carvista-1018-64-20261220",
+  "days": []
+}

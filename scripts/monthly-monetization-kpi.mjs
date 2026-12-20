@@ -3,7 +3,11 @@ import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseCompar
 import { planAffiliateProfit, planAffiliateFunnel, planMixedAffiliateFunnel } from '../src/affiliate-profit-scenarios.js'
 import { summarizeCarvistaGrowthMilestones } from '../src/carvista-growth-milestones.js'
 import { triageAffiliatePlacements } from '../src/affiliate-placement-triage.js'
-if(process.argv[2]==='--growth-milestones') {
+if(process.argv[2]==='--clean-observation') {
+  if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --clean-observation daily-observations.json')
+  const { summarizeAffiliateCleanObservation } = await import('../src/affiliate-clean-observation.js')
+  console.log(JSON.stringify(summarizeAffiliateCleanObservation(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
+} else if(process.argv[2]==='--growth-milestones') {
   if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --growth-milestones observed.json')
   console.log(JSON.stringify(summarizeCarvistaGrowthMilestones(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
 } else if(process.argv[2]==='--profit-mixed') {
@@ -31,4 +35,5 @@ console.log(JSON.stringify({ ...current, priorPeriod:prior?.period ?? null, prio
   changes:prior ? compareMonthlyKpi(current,prior) : null },null,2))
 
 }
+
 
