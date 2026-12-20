@@ -1,0 +1,123 @@
+{
+  "site": "carvista.jp",
+  "targetNetYen": 30000,
+  "scenarios": [
+    {
+      "id": "conservative-carnext",
+      "partner": "carnext",
+      "rewardYen": 3300,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 1000,
+      "directAdPageBp": 2000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 200,
+      "visibleAdPageBp": 3000,
+      "clickPerVisibleBp": 200,
+      "confirmedPerClickBp": 200
+    },
+    {
+      "id": "conservative-gulliver",
+      "partner": "gulliver",
+      "rewardYen": 2200,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 1000,
+      "directAdPageBp": 2000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 200,
+      "visibleAdPageBp": 3000,
+      "clickPerVisibleBp": 200,
+      "confirmedPerClickBp": 200
+    },
+    {
+      "id": "conservative-insweb",
+      "partner": "insweb",
+      "rewardYen": 1714,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 1000,
+      "directAdPageBp": 2000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 200,
+      "visibleAdPageBp": 3000,
+      "clickPerVisibleBp": 200,
+      "confirmedPerClickBp": 200
+    },
+    {
+      "id": "standard-carnext",
+      "partner": "carnext",
+      "rewardYen": 3300,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 3000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 500,
+      "visibleAdPageBp": 6000,
+      "clickPerVisibleBp": 500,
+      "confirmedPerClickBp": 500
+    },
+    {
+      "id": "standard-gulliver",
+      "partner": "gulliver",
+      "rewardYen": 2200,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 3000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 500,
+      "visibleAdPageBp": 6000,
+      "clickPerVisibleBp": 500,
+      "confirmedPerClickBp": 500
+    },
+    {
+      "id": "standard-insweb",
+      "partner": "insweb",
+      "rewardYen": 1714,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 3000,
+      "eligibleEntryBp": 3500,
+      "toAdPageBp": 500,
+      "visibleAdPageBp": 6000,
+      "clickPerVisibleBp": 500,
+      "confirmedPerClickBp": 500
+    },
+    {
+      "id": "favorable-carnext",
+      "partner": "carnext",
+      "rewardYen": 3300,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 4500,
+      "eligibleEntryBp": 3000,
+      "toAdPageBp": 1500,
+      "visibleAdPageBp": 8000,
+      "clickPerVisibleBp": 1000,
+      "confirmedPerClickBp": 1000
+    },
+    {
+      "id": "favorable-gulliver",
+      "partner": "gulliver",
+      "rewardYen": 2200,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 4500,
+      "eligibleEntryBp": 3000,
+      "toAdPageBp": 1500,
+      "visibleAdPageBp": 8000,
+      "clickPerVisibleBp": 1000,
+      "confirmedPerClickBp": 1000
+    },
+    {
+      "id": "favorable-insweb",
+      "partner": "insweb",
+      "rewardYen": 1714,
+      "rewardAsOf": "2026-12-17",
+      "operatingCostYen": 0,
+      "directAdPageBp": 4500,
+      "eligibleEntryBp": 3000,
+      "toAdPageBp": 1500,
+      "visibleAdPageBp": 8000,
+      "clickPerVisibleBp": 1000,
+      "confirmedPerClickBp": 1000
+    }
+  ]
+}
