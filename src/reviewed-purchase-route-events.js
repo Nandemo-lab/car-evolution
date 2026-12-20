@@ -100,3 +100,9 @@ export function reviewedPurchaseRouteClickDetails(link, pagePath, pageOrigin) {
     } }
   } catch { return null }
 }
+
+// A fresh array prevents callers from mutating the browser allowlist.
+export function reviewedPurchaseRoutePairs() {
+  return [...reviewedRoutes].flatMap(([source, destinations]) =>
+    [...destinations].map(destination => ({source,destination})))
+}

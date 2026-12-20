@@ -1,0 +1,75 @@
+import {reviewedPurchaseRoutePairs} from './reviewed-purchase-route-events.js'
+
+const safeDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+  Number.isFinite(Date.parse(x+'T00:00:00Z')) && new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
+const count = n => Number.isSafeInteger(n) && n>=0
+const safeSum = xs => {const n=xs.reduce((a,b)=>a+b,0);return count(n)?n:null}
+const pairs = reviewedPurchaseRoutePairs()
+const sources = [...new Set(pairs.map(x=>x.source))]
+const devices = new Set(['desktop','mobile','tablet','unknown'])
+const key = (...xs) => JSON.stringify(xs)
+const isComplete = r => r?.status==='retrieved' && Array.isArray(r.rows) &&
+  r.rowsTruncated===false && r.rowCount===r.rows.length && r.quality?.timezone==='Asia/Tokyo' &&
+  r.quality.thresholded===false && r.quality.dataLossFromOtherRow===false && r.quality.samplingMetadataPresent===false
+
+// Date and release reference are supplied by the operator, not authenticated here.
+// Exclude deployment day: previous versions could not emit this event.
+export function validateReviewedRouteWindow(release,window) {
+  if(!release || Object.keys(release).some(k=>!['liveDay','runId','sourceSha'].includes(k)) ||
+    !safeDay(release.liveDay)||typeof release.runId!=='string'||!/^\d{1,20}$/.test(release.runId)||
+    typeof release.sourceSha!=='string'||! /^[a-f0-9]{40}$/.test(release.sourceSha)||
+    !safeDay(window?.start)||!safeDay(window?.end)||window.start<=release.liveDay||window.end<window.start||
+    (Date.parse(window.end)-Date.parse(window.start))/86400000>=90)throw Error('Require a verified measurement-release reference and 1–90 full post-release days')
+}
+export function reviewedRouteSourceFilter() {
+  return {filter:{fieldName:'pagePath',inListFilter:{values:[...sources],caseSensitive:true}}}
+}
+
+// Reports are already sanitized aggregate GA4 rows, never raw click/session IDs.
+// Return only reviewed paths and counts, not arbitrary dimension values.
+export function summarizeReviewedRouteKpi({release,window,pages,base,joint,destinationRegistered}) {
+  validateReviewedRouteWindow(release,window)
+  const parsed=(r,metric,width)=>{
+    if(r?.status!=='retrieved'||!Array.isArray(r.rows))return null
+    const seen=new Set()
+    for(const row of r.rows){
+      if(!Array.isArray(row.keys)||row.keys.length!==width||row.keys.some(x=>typeof x!=='string')||
+        !count(row.values?.[metric])||seen.has(key(...row.keys)))return null
+      seen.add(key(...row.keys))
+    }
+    return r.rows
+  }
+  const p=parsed(pages,'screenPageViews',1), b=parsed(base,'eventCount',2),
+    j=destinationRegistered===true?parsed(joint,'eventCount',3):null
+  const validSourceDevice=r=>sources.includes(r.keys[0])&&devices.has(r.keys[1])
+  const validPair=r=>validSourceDevice(r)&&pairs.some(x=>x.source===r.keys[0]&&x.destination===r.keys[2])
+  const pKnown=p?.filter(r=>sources.includes(r.keys[0]))??[]
+  const bKnown=b?.filter(validSourceDevice)??[]
+  const jKnown=j?.filter(validPair)??[]
+  const pComplete=!!(p&&isComplete(pages)&&pKnown.length===p.length)
+  const bComplete=!!(b&&isComplete(base)&&bKnown.length===b.length)
+  const jComplete=!!(j&&isComplete(joint)&&jKnown.length===j.length)
+  const byCommon=new Map()
+  for(const r of jKnown){const k=key(...r.keys.slice(0,2));byCommon.set(k,(byCommon.get(k)??0)+r.values.eventCount)}
+  const reconciled=!!(bComplete&&jComplete&&bKnown.length&&jKnown.length&&byCommon.size===bKnown.length&&
+    bKnown.every(r=>byCommon.get(key(...r.keys))===r.values.eventCount))
+  const reported=(rows,field)=>rows.length?safeSum(rows.map(x=>x.values[field])):null
+  const perSource=sources.map(source=>{
+    const pv=reported(pKnown.filter(r=>r.keys[0]===source),'screenPageViews')
+    const events=reported(bKnown.filter(r=>r.keys[0]===source),'eventCount')
+    return {source,sourceReportedPv:pv,reportedRouteEvents:events,eventsPerPv:pComplete&&bComplete&&pv>0&&events!=null?events/pv:null,
+      destinations:pairs.filter(x=>x.source===source).map(({destination})=>({destination,
+        reportedEvents:reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[2]===destination),'eventCount'),
+        byDevice:Object.fromEntries([...devices].map(d=>[d,reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[1]===d&&r.keys[2]===destination),'eventCount')]))}))}
+  })
+  const scope='GA4 internal-link event counts; not unique visitors, navigation completion, ad views, affiliate clicks or conversions'
+  return {site:'carvista.jp',release:{...release},window:{start:window.start,end:window.end},scope,releaseReferenceAuthenticated:false,
+    status:!p||!b?'unavailable':!destinationRegistered?'destination-dimension-unverified':!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
+    sourceCount:sources.length,routeCount:pairs.length,sourcePvReported:reported(pKnown,'screenPageViews'),routeEventsReported:reported(bKnown,'eventCount'),
+    verifiedDestinationEventsReported:reported(jKnown,'eventCount'),
+    unrecognizedSourceDeviceEvents:b?reported(b.filter(r=>!validSourceDevice(r)),'eventCount'):null,
+    unrecognizedDestinationEvents:j?reported(j.filter(r=>!validPair(r)),'eventCount'):null,
+    pageRowsComplete:pComplete,sourceEventRowsComplete:bComplete,destinationRowsComplete:jComplete,
+    reportedRowsReconciled:reconciled,perSource,
+    note:'Absent rows stay null even with a complete report; repeated events may exceed PV. No causal lift or individual attribution.'}
+}

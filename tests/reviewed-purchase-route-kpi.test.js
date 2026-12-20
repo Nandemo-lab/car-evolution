@@ -1,0 +1,65 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {summarizeReviewedRouteKpi as summary,validateReviewedRouteWindow} from '../src/reviewed-purchase-route-kpi.js'
+import {collectCarvistaGoogle} from '../src/free-google-kpi.js'
+const release={liveDay:'2026-12-21',runId:'1234',sourceSha:'a'.repeat(40)}
+const window={start:'2026-12-22',end:'2026-12-28'}
+const source='/cars/vezel.html', destination='/used-car-estimate-repair-warranty-total.html'
+const row=(keys,metric,n)=>({keys,values:{[metric]:n}})
+const report=rows=>({status:'retrieved',rows,rowCount:rows.length,rowsTruncated:false,quality:{timezone:'Asia/Tokyo',thresholded:false,dataLossFromOtherRow:false,samplingMetadataPresent:false}})
+const pages=report([row([source],'screenPageViews',10)])
+const base=report([row([source,'desktop'],'eventCount',3)])
+const joint=report([row([source,'desktop',destination],'eventCount',3)])
+const input={release,window,pages,base,joint,destinationRegistered:true}
+test('reconciles per-source/device and known destination without claiming conversion',()=>{
+ const r=summary(input)
+ assert.equal(r.status,'reported-events-reconciled');assert.equal(r.routeCount,33);assert.equal(r.sourceCount,23)
+ assert.equal(r.routeEventsReported,3);assert.equal(r.verifiedDestinationEventsReported,3)
+ const x=r.perSource.find(x=>x.source===source);assert.equal(x.eventsPerPv,0.3);assert.equal(x.destinations[0].byDevice.desktop,3)
+ assert.equal(r.perSource.find(x=>x.source!==source).reportedRouteEvents,null)
+ assert.equal(r.releaseReferenceAuthenticated,false)
+})
+test('no observed rows, absent custom dimension, invalid destinations, incomplete report never claim complete',()=>{
+ assert.equal(summary({...input,base:report([]),joint:report([])}).status,'hold-unreconciled-or-partial')
+ assert.equal(summary({...input,base:report([])}).routeEventsReported,null)
+ assert.equal(summary({...input,destinationRegistered:false}).status,'destination-dimension-unverified')
+ const unexpected=summary({...input,joint:report([row([source,'desktop','/unreviewed?private=1'],'eventCount',3)])})
+ assert.equal(unexpected.unrecognizedDestinationEvents,3);assert.equal(unexpected.reportedRowsReconciled,false)
+ assert(!JSON.stringify(unexpected).includes('private=1'))
+ assert.equal(summary({...input,base:{...base,rowsTruncated:true}}).perSource.find(x=>x.source===source).eventsPerPv,null)
+ assert.equal(summary({...input,base:report([...base.rows,...base.rows])}).status,'unavailable')
+ assert.equal(summary({...input,joint:report([row([source,'mobile',destination],'eventCount',3)])}).reportedRowsReconciled,false)
+})
+test('exclude pre-release days, invalid dates and exact day of release',()=>{
+ for(const start of ['2026-12-20','2026-12-21','2026-02-30'])assert.throws(()=>validateReviewedRouteWindow(release,{...window,start}))
+ assert.throws(()=>validateReviewedRouteWindow({...release,runId:'bad'},window))
+})
+test('optional API collector is read-only, route queries scoped, GA4 only holds GSC and checks dimension metadata',async()=>{
+ const calls=[]
+ const ok=data=>({ok:true,status:200,json:async()=>data})
+ const result=await collectCarvistaGoogle({ga4Only:true,ga4Token:'mock',ga4End:window.end,ga4DetailsStart:window.start,reviewedRouteRelease:release,fetcher:async(url,req)=>{
+   assert(url.startsWith('https://analyticsdata.googleapis.com/'));assert.equal(req.redirect,'error')
+   if(url.endsWith('/metadata'))return ok({dimensions:[{apiName:'customEvent:destination'}]})
+   const b=JSON.parse(req.body);calls.push(b)
+   const dims=b.dimensions.map(d=>d.name)
+   const d=dims.map(name=>({value:name==='pagePath'?source:name==='deviceCategory'?'desktop':name==='customEvent:destination'?destination:'sample'}))
+   return ok({rows:[{dimensionValues:d,metricValues:b.metrics.map(()=>({value:'3'}))}],rowCount:1,metadata:{timeZone:'Asia/Tokyo',subjectToThresholding:false,dataLossFromOtherRow:false}})
+ }})
+ const routeQueries=calls.filter(b=>b.dimensionFilter?.andGroup)
+ assert.equal(routeQueries.length,2);assert.equal(routeQueries[0].dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length,23)
+ assert.equal(routeQueries[1].dimensions[2].name,'customEvent:destination')
+ assert.equal(result.details.reviewedPurchaseRoutes.status,'reported-events-reconciled')
+ assert(result.periods.every(p=>p.gsc.status==='skipped'))
+ assert.equal(result.details.ga4Events.status,'retrieved')
+})
+test('pre-release invalid options reject before any API request and unregistered destination skips joint query',async()=>{
+ let calls=0
+ await assert.rejects(collectCarvistaGoogle({ga4Only:true,ga4Token:'mock',ga4End:window.end,ga4DetailsStart:release.liveDay,reviewedRouteRelease:release,fetcher:async()=>{calls++}}))
+ assert.equal(calls,0)
+ const r=await collectCarvistaGoogle({ga4Only:true,ga4Token:'mock',ga4End:window.end,ga4DetailsStart:window.start,reviewedRouteRelease:release,fetcher:async(url,req)=>{
+  if(url.endsWith('/metadata'))return {ok:true,json:async()=>({dimensions:[]})}
+  const b=JSON.parse(req.body);assert(!b.dimensions.some(d=>d.name==='customEvent:destination'))
+  return {ok:true,json:async()=>({rows:[],rowCount:0,metadata:{timeZone:'Asia/Tokyo',subjectToThresholding:false,dataLossFromOtherRow:false}})}
+ }})
+ assert.equal(r.details.reviewedPurchaseRoutes.status,'destination-dimension-unverified')
+})
