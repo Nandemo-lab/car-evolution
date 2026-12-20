@@ -29,3 +29,23 @@ export function parkingClearance({ carLength, carWidth, carHeight, spaceLength, 
     meetsEnteredSideMarginIfCentered: footprint.meetsEnteredSideMarginIfCentered,
   }
 }
+
+/** Compare two requested side margins inside a rectangular footprint.
+ *  Does not prove doors/mirrors/turning clearance or actual parking feasibility.
+ */
+export function parkingUnequalSideMargins({carWidth, spaceWidth, preferredSideMargin, oppositeSideMargin}) {
+  if (!Number.isSafeInteger(carWidth)||carWidth<1200||carWidth>2600||
+      !Number.isSafeInteger(spaceWidth)||spaceWidth<1200||spaceWidth>10000||
+      ![preferredSideMargin,oppositeSideMargin].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1500)) {
+    throw new RangeError('左右の希望余白をmm単位で確認してください')
+  }
+  const freeWidth = spaceWidth-carWidth
+  const requiredWidth = carWidth+preferredSideMargin+oppositeSideMargin
+  return {
+    widthDifferenceMm: spaceWidth-requiredWidth,
+    requiredWidthMm: requiredWidth,
+    preferredSideMaxIfOppositeReservedMm: freeWidth>=oppositeSideMargin?freeWidth-oppositeSideMargin:null,
+    oppositeSideMaxIfPreferredReservedMm: freeWidth>=preferredSideMargin?freeWidth-preferredSideMargin:null,
+    meetsBothInWidthOnly: spaceWidth>=requiredWidth,
+  }
+}

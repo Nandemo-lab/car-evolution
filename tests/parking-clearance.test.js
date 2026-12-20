@@ -38,3 +38,16 @@ test('公式の全長・全幅だけが既知でも平面寸法を比較し、�
   assert.equal(parkingFootprintClearance({ ...footprintInputs, spaceLength: 4600 }).exceedsFootprint, true)
   assert.throws(() => parkingFootprintClearance({ ...footprintInputs, limitHeight: 900 }), RangeError)
 })
+
+test('片側を広くする希望余白は中央置きと別に判定する', async () => {
+  const {parkingUnequalSideMargins}=await import('../src/parking-clearance.js')
+  const input={carWidth:1730,spaceWidth:2500,preferredSideMargin:600,oppositeSideMargin:150}
+  assert.deepEqual(parkingUnequalSideMargins(input),{widthDifferenceMm:20,requiredWidthMm:2480,preferredSideMaxIfOppositeReservedMm:620,oppositeSideMaxIfPreferredReservedMm:170,meetsBothInWidthOnly:true})
+  assert.equal(parkingUnequalSideMargins({...input,spaceWidth:2480}).widthDifferenceMm,0)
+  assert.equal(parkingUnequalSideMargins({...input,spaceWidth:2479}).meetsBothInWidthOnly,false)
+  const narrow=parkingUnequalSideMargins({...input,spaceWidth:1700})
+  assert.equal(narrow.preferredSideMaxIfOppositeReservedMm,null)
+  assert.equal(narrow.oppositeSideMaxIfPreferredReservedMm,null)
+  assert.equal(narrow.meetsBothInWidthOnly,false)
+  for(const bad of [NaN,1501,-1,0.5,null,undefined])assert.throws(()=>parkingUnequalSideMargins({...input,oppositeSideMargin:bad}),RangeError)
+})

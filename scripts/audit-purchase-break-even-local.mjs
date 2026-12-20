@@ -6,8 +6,9 @@ const browser=await chromium.launch({headless:true, ...(process.env.CHROMIUM_PAT
 const quotes=['trade-in-vs-separate-sale','voxy-80-used-check','n-box-jf1-used-check']
 const routes=['tanto-l375s-vs-la600s','solio-ma36s-vs-ma37s','alphard-20-vs-30']
 const results=[]
+const slugs=process.argv.includes("--parking-only")?["parking-clearance"]:[...quotes,...routes,"parking-clearance"]
 try {
- for(const slug of [...quotes,...routes]) for(const width of [375,390,430,1440]){
+ for(const slug of slugs) for(const width of [375,390,430,1440]){
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block'})
   await context.route('**/*',route=>new URL(route.request().url()).origin===origin.origin ? route.continue():route.abort())
   try {
@@ -16,7 +17,27 @@ try {
    const path='/'+slug+'.html'
    assert.equal((await page.goto(origin.origin+path,{waitUntil:'domcontentloaded'})).status(),200)
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://carvista.jp'+path)
-   if(quotes.includes(slug)){
+   if(slug==='parking-clearance'){
+    const form=page.locator('#parking-clearance-form')
+    for(const [name,val] of Object.entries({carLength:'4695',carWidth:'1730',carHeight:'1895',spaceLength:'5000',spaceWidth:'2500',limitHeight:'2000',sideMargin:'300',preferredSideMargin:'600',oppositeSideMargin:'150'}))await form.locator('[name='+name+']').fill(val)
+    await form.locator('button[type=submit]').click()
+    const result=page.locator('#parking-clearance-result')
+    await result.filter({hasText:'2,480 mm'}).waitFor()
+    assert.match(await result.innerText(),/幅の計算上は両方/)
+    assert.match(await result.innerText(),/620 mm/)
+    assert.match(await result.innerText(),/170 mm/)
+    await form.locator('[name=spaceWidth]').fill('2479')
+    assert.match(await result.innerText(),/確認し直して/)
+    await form.locator('button[type=submit]').click()
+    assert.match(await result.innerText(),/幅が不足/)
+    await form.locator('[name=oppositeSideMargin]').fill('')
+    await form.locator('button[type=submit]').click()
+    assert.match(await result.innerText(),/左右両方を入力/)
+    await form.locator('[name=preferredSideMargin]').fill('')
+    await form.locator('button[type=submit]').click()
+    assert.doesNotMatch(await result.innerText(),/片側を広くする場合の幅だけの計算/)
+    assert.match(await result.innerText(),/寸法の差/)
+   } else if(quotes.includes(slug)){
     const form=page.locator('#replacement-cost-form')
     for(const [name,val] of Object.entries({purchaseWithTrade:'250',purchaseWithoutTrade:'245',tradeIn:'80',separateSale:'65'}))await form.locator('[name='+name+']').fill(val)
     const result=page.locator('#replacement-cost-result')

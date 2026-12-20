@@ -1,7 +1,7 @@
 import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './parking-clearance.css'
-import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint } from './parking-clearance.js'
+import { parkingClearance, parkingFootprintClearance, hasVerifiedFootprint, parkingUnequalSideMargins } from './parking-clearance.js'
 import { verifiedVehicleRows, filterVerifiedVehicles } from './verified-vehicle-filter.js'
 import { readPlanningState, updatePlanningState, removePlanningValue } from './vehicle-planning-state.js'
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
@@ -103,6 +103,11 @@ if (form && result) {
       const heightKnown = form.elements.carHeight.value.trim() !== ''
       const clearance = heightKnown ? parkingClearance({ ...values, carHeight: Number(form.elements.carHeight.value) })
         : parkingFootprintClearance(values)
+      const preferred = form.elements.preferredSideMargin.value.trim(), opposite = form.elements.oppositeSideMargin.value.trim()
+      const unequal = preferred === '' && opposite === '' ? null : (() => {
+        if (preferred === '' || opposite === '') throw new RangeError('片側に広く余白を取る場合は左右両方を入力してください。不要なら両方空欄にします。')
+        return parkingUnequalSideMargins({...values,preferredSideMargin:Number(preferred),oppositeSideMargin:Number(opposite)})
+      })()
       const fmt = number => Number.isInteger(number) ? `${number.toLocaleString('ja-JP')} mm` : `${number.toLocaleString('ja-JP', { maximumFractionDigits: 1 })} mm`
       result.replaceChildren()
       const heading = document.createElement('h2'); heading.textContent = '寸法の差'; result.append(heading)
@@ -122,6 +127,19 @@ if (form && result) {
       const weightNote = document.createElement('p')
       weightNote.textContent = chosen?.spec.weight != null ? `メーカー資料の車両重量は${chosen.spec.weight.toLocaleString('ja-JP')} kgです。機械式駐車場の重量制限と装着品を別に確認してください。` : '機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。'
       result.append(weightNote)
+      if (unequal) {
+        const h = document.createElement('h3'); h.textContent = '片側を広くする場合の幅だけの計算'; result.append(h)
+        const p = document.createElement('p')
+        p.textContent = `左右の希望余白を合計すると必要な幅は${fmt(unequal.requiredWidthMm)}。実測枠との差は${fmt(unequal.widthDifferenceMm)}で、${unequal.meetsBothInWidthOnly ? '幅の計算上は両方の希望余白を同時に取れます' : '両方の希望余白を同時に取るには幅が不足します'}。`
+        result.append(p)
+        const limits = document.createElement('p')
+        const label = n=>n===null?'この条件では確保できません':fmt(n)
+        limits.textContent = `反対側の希望余白を残した場合の広い側の最大値：${label(unequal.preferredSideMaxIfOppositeReservedMm)}。広い側の希望余白を残した場合の反対側の最大値：${label(unequal.oppositeSideMaxIfPreferredReservedMm)}。`
+        result.append(limits)
+        const safety = document.createElement('p')
+        safety.textContent = '車体の全幅と長方形の実測枠だけの計算です。ミラー・柱・ドア開閉・切り返し・高さ・前後・重量は別条件で、実車の乗降や駐車可否を保証しません。'
+        result.append(safety)
+      }
     } catch (error) {
       result.replaceChildren()
       const p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = error instanceof Error ? error.message : '入力を確認してください'; result.append(p)
