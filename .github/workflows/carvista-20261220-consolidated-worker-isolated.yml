@@ -1,0 +1,157 @@
+name: CarVista consolidated 1018 / 64 Worker-only isolated proof
+on:
+  push:
+    branches: ['codex/carvista-consolidated-worker-qa-20261220']
+    paths: ['.github/workflows/carvista-20261220-consolidated-worker-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-20261220-consolidated-worker-isolated
+  cancel-in-progress: false
+jobs:
+  worker:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/codex/carvista-consolidated-worker-qa-20261220' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: cae54c445678a48a7eed7b8a489aed426393a21c
+      REVIEW: ${{ github.sha }}
+      WRANGLER_SEND_METRICS: 'false'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cae54c445678a48a7eed7b8a489aed426393a21c
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: review
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm official runner and exact source before any build
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C review rev-parse HEAD)" = "$REVIEW"
+          test "${GITHUB_RUN_ATTEMPT}" = 1
+          mkdir -p evidence
+          node --input-type=module <<'NODE' > evidence/runtime.json
+          import os from 'node:os'
+          const interfaces=Object.keys(os.networkInterfaces())
+          if (!interfaces.length) throw Error('network interface enumeration failed')
+          console.log(JSON.stringify({node:process.version,platform:process.platform,arch:process.arch,osRelease:os.release(),networkEnumeration:true,interfaceCount:interfaces.length,source:process.env.SOURCE,workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT}))
+          NODE
+          npm --version
+          uname -sm
+      - name: Reconstruct fixed production repair package from locked source
+        run: |
+          set -euo pipefail
+          cd candidate
+          node scripts/render-powertrain-guides.mjs --slug=voxy-90-gas-vs-hybrid-choice --check
+          node scripts/render-powertrain-guides.mjs --slug=sienta-10-gas-vs-hybrid-choice --check
+          npm ci
+          npm run build:cloudflare > "$RUNNER_TEMP/carvista-build.log" 2>&1 || { grep -A10 -B2 '^not ok' "$RUNNER_TEMP/carvista-build.log" | head -60 || true; tail -12 "$RUNNER_TEMP/carvista-build.log"; exit 1; }
+          sha256sum --check --status docs/operations/approved-asset-sha256.txt
+          sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
+          sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
+          test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+          grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/carvista-build.log" | tail -3 > ../evidence/build-summary.txt
+          cd ..
+          curl --fail --location --retry 2 --max-time 20 https://carvista.jp/sitemap.xml -o evidence/live-sitemap.xml
+          node candidate/scripts/staged-release-candidate.mjs repair evidence/live-sitemap.xml candidate/dist/sitemap.xml candidate/dist candidate/release-staged "$SOURCE" candidate/docs/operations/production-baseline.json
+          RELEASE_DIST=candidate/release-staged node candidate/scripts/audit-adsense-ownership.mjs
+          node candidate/scripts/release-diff.mjs evidence/live-sitemap.xml candidate/release-staged/sitemap.xml evidence
+          cp candidate/release-staged/phase-n-release-manifest.json evidence/
+          cp candidate/release-staged/sitemap.xml evidence/staged-sitemap.xml
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          import {strictPaths,verifyManifest,verifyDiff,packageDigest} from './review/scripts/insurance-growth-production-evidence.mjs'
+          const load=p=>JSON.parse(readFileSync(p,'utf8'))
+          const live=strictPaths(readFileSync('evidence/live-sitemap.xml','utf8'))
+          assert.deepEqual(strictPaths(readFileSync('evidence/staged-sitemap.xml','utf8')).sort(),live.sort())
+          const selection=load('candidate/docs/operations/phase-v-1018-night-fixed-selection.json')
+          verifyManifest(load('evidence/phase-n-release-manifest.json'),process.env.SOURCE,live,selection.deferred)
+          verifyDiff(load('evidence/release-diff.json'))
+          const pkg=await packageDigest('candidate/release-staged')
+          assert.equal(pkg.files,1596)
+          writeFileSync('evidence/package-proof.json',JSON.stringify({source:process.env.SOURCE,review:process.env.REVIEW,workflowSha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,packageHash:pkg,packageDigestAlgorithm:'review/scripts/insurance-growth-production-evidence.mjs packageDigest (manifest excluded)',publicationPerformed:false,formalProductionPreapproval:false}))
+          NODE
+          rm candidate/release-staged/phase-n-release-manifest.json
+      - name: Install isolated Chromium reviewer
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+      - name: Verify exact Worker runtime without secrets or deployment
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          npm exec --yes --package=wrangler@4.169.0 -- wrangler --version
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          const cfg=JSON.parse(readFileSync('wrangler.staged.deploy.jsonc','utf8'))
+          assert.equal(cfg.name,'carvista-static')
+          assert.equal(cfg.assets.directory,'./release-staged')
+          assert.equal(cfg.workers_dev,false)
+          assert.equal(cfg.preview_urls,false)
+          NODE
+          npm exec --yes --package=wrangler@4.169.0 -- wrangler dev --local --ip 127.0.0.1 --port 4183 --config wrangler.staged.deploy.jsonc > "$RUNNER_TEMP/carvista-worker.log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4183/sitemap.xml >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if test "$ready" -ne 1; then tail -20 "$RUNNER_TEMP/carvista-worker.log"; exit 1; fi
+          # HTTP checker reads the audit-only manifest kept outside the served asset root.
+          mkdir -p ../audit-manifest
+          cp ../evidence/phase-n-release-manifest.json ../audit-manifest/
+          cp ../evidence/staged-sitemap.xml ../audit-manifest/sitemap.xml
+          cp release-staged/phase-n-visibility.js ../audit-manifest/phase-n-visibility.js
+          timeout 240s node scripts/staged-release-http-gate.mjs ../audit-manifest http://127.0.0.1:4183 | tee ../evidence/worker-http.json
+          timeout 240s env RELEASE_ORIGIN=http://127.0.0.1:4183 RELEASE_DIST=release-staged VERIFY_LIVE_IMAGES=1 node scripts/verify-live-release.mjs | tee ../evidence/worker-images-canonical.json
+          timeout 600s node scripts/staged-release-browser-gate.mjs ../audit-manifest http://127.0.0.1:4183 | tee ../evidence/worker-browser.json
+          timeout 360s node scripts/managed-affiliate-authorized-gate.mjs http://127.0.0.1:4183 ../audit-manifest 48 4 | tee ../evidence/worker-ads.json
+          timeout 240s env MOBILE_QA_ORIGIN=http://127.0.0.1:4183 node scripts/audit-purchase-break-even-local.mjs | tee ../evidence/worker-decisions.json
+          cp ../review/scripts/carvista-evening-content-browser.mjs scripts/
+          timeout 180s node scripts/carvista-evening-content-browser.mjs http://127.0.0.1:4183 | tee ../evidence/worker-evening-content.json
+          timeout 240s node scripts/staged-reviewed-routes-browser.mjs http://127.0.0.1:4183 | tee ../evidence/worker-reviewed-routes.json
+          node ../review/scripts/affiliate-growth-production-gate.mjs absent docs/operations/phase-v-1018-night-fixed-selection.json http://127.0.0.1:4183
+          node ../review/scripts/affiliate-growth-production-gate.mjs alias-http http://127.0.0.1:4183 | tee ../evidence/worker-aliases.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          import {verifyHttp,verifyAliases,packageDigest} from '../review/scripts/insurance-growth-production-evidence.mjs'
+          const load=p=>JSON.parse(readFileSync('../evidence/'+p,'utf8'))
+          verifyHttp(load('worker-http.json'))
+          verifyAliases(load('worker-aliases.json'),'http://127.0.0.1:4183')
+          const worker=load('worker-images-canonical.json')
+          assert.deepEqual([worker.urls,worker.fontFiles,worker.checkedImages,worker.errors,worker.edgeFailures],[1018,3,364,[],[]])
+          const browser=load('worker-browser.json'), ads=load('worker-ads.json'), decisions=load('worker-decisions.json'), routes=load('worker-reviewed-routes.json')
+          assert.deepEqual([browser.stagedPages,browser.deferredPages,browser.failureCount],[1018,25,0])
+          assert.deepEqual([ads.authorizedStockPages,ads.authorizedAdditionalValuationPages,ads.authorizedInsurancePages,ads.legacyValuationPages,ads.mobileConditions,ads.realAdClicks,ads.realImpressions],[48,6,4,6,192,0,0])
+          assert.equal(decisions.results.length,40);assert(decisions.results.every(x=>x.passed===true))
+          assert.deepEqual([routes.pages,routes.clicks,routes.externalAllowed,routes.adClicks,routes.failures],[46,66,0,0,[]])
+          const extra=load('worker-evening-content.json')
+          assert.deepEqual([extra.pageChecks,extra.routeChecks,extra.externalAllowed,extra.realAdClicks,extra.realImpressions,extra.failures],[8,10,0,0,0,[]])
+          const proof=load('package-proof.json')
+          assert.deepEqual(await packageDigest('release-staged'),proof.packageHash)
+          writeFileSync('../evidence/worker-proof.json',JSON.stringify({...proof,workerRuntimePassed:true,workerBrowser:1018,adConditions:192,decisionConditions:40,routeClicks:66,eveningPageConditions:8,eveningRouteConditions:10,publicUrls:1018,heldUrls:25,images:364,fonts:3,aliasesPassed:true,productionChanged:false,realAdClicks:0,realImpressions:0}))
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: carvista-20261220-consolidated-worker-isolated-proof
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
+
