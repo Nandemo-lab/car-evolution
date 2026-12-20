@@ -47,11 +47,27 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
     reviewed.set(r.path,r)
   }
   const search=new Map(gsc.rows.map(([path,clicks,impressions,ctrPercent,position])=>[path,{clicks,impressions,ctrPercent,position}]))
+  // Selected saved GSC examples carry an explicit editorial observation lock.
+  // Absence of a lock in this partial export is NOT permission to edit metadata.
+  const lock=gsc.additionalSource
+  const lockedPaths=new Set(),alreadyReviewedPaths=new Set()
+  if(lock!==undefined){
+    if(!lock||!text(lock.path)||!/^([a-f0-9]{40})$/.test(lock.blobSha??'')||
+       !Array.isArray(lock.metadataObservationPriorityPaths)||!Array.isArray(lock.existingPurchaseDecisionReviewPaths))throw Error('Invalid saved search review provenance')
+    for(const [list,target] of [[lock.metadataObservationPriorityPaths,lockedPaths],[lock.existingPurchaseDecisionReviewPaths,alreadyReviewedPaths]])for(const path of list){
+      if(!search.has(path)||lockedPaths.has(path)||alreadyReviewedPaths.has(path))throw Error('Unknown or duplicate saved search review status')
+      target.add(path)
+    }
+  }
+  const metadataReviewState=path=>lockedPaths.has(path)?'observe-existing-metadata':alreadyReviewedPaths.has(path)?'existing-purchase-decision-reviewed':'review-history-required'
+  const searchQueue=[...search].filter(([,r])=>r.position>=4&&r.position<=20)
+    .sort((a,b)=>b[1].impressions-a[1].impressions||a[1].ctrPercent-b[1].ctrPercent||a[0].localeCompare(b[0]))
+    .map(([path,r])=>({path,...r,ga4PageViews:ga.rows.find(([p])=>p===path)?.[1]??null,metadataReviewState:metadataReviewState(path),authorizeMetadataEdit:false}))
   const rows=top.map(([path,pv],index)=>{
     const r=reviewed.get(path);if(!r)throw Error('Missing top entry review')
     const gsc=search.get(path)??null
     return {rank:index+1,path,pv,programs:memberships.get(path)??[],organicSearch:gsc,
-      position4to20:gsc!==null?gsc.position>=4&&gsc.position<=20:null,
+      position4to20:gsc!==null?gsc.position>=4&&gsc.position<=20:null,metadataReviewState:gsc===null?null:metadataReviewState(path),
       intent:r.intent,action:r.action,sourceFiles:r.sourceFiles,routes:r.routes,reason:r.reason,authorizePlacement:false}
   })
   const grouped=Object.fromEntries(actions.map(action=>{
@@ -66,7 +82,7 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
     uniquePinnedPages:memberships.size,programMemberships:Object.values(programs).reduce((n,k)=>n+pin[k].length,0),
     overlappingPinnedPaths:[...memberships].filter(([,p])=>p.length>1).map(([path,programs])=>({path,programs})),
     totalReportedPageViews:ga.reportedPageViews,topPages:rows.length,topPageViews:sum(rows),topPlacedPages:placed.length,topPlacedPageViews:sum(placed),
-    topUnplacedPages:unplaced.length,topUnplacedPageViews:sum(unplaced),cutoffTiesOutsideReview,grouped,rows,
+    topUnplacedPages:unplaced.length,topUnplacedPageViews:sum(unplaced),cutoffTiesOutsideReview,grouped,rows,searchQueue,
     // Intent is editorial evidence, not a score derived from visits. GSC is
     // a separate saved window, and none of these reports proves attribution.
     proposedRoutes:rows.flatMap(r=>r.routes.filter(x=>x.state==='candidate-added-not-published').map(x=>({from:r.path,pv:r.pv,organicSearch:r.organicSearch,...x,authorizePlacement:false}))),

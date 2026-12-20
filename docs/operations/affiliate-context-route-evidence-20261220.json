@@ -4,14 +4,14 @@
     "start": "2026-11-20",
     "end": "2026-12-17"
   },
-  "source": "Saved official Search Console web page rows, impression rank 26–50, read 2026-12-19 JST; not GA4 PV or A8 impressions",
+  "source": "Saved official Search Console web page rows, 25 rows impression rank 26–50 and 8 selected rows from top 25, same 2026-11-20–12-17 window read 2026-12-19 JST; not a complete top 50 or GA4 PV or A8 impressions",
   "rows": [
     [
       "/prius-30-vs-50.html",
       5,
       267,
       1.9,
-      9.0
+      9
     ],
     [
       "/cars/roomy.html",
@@ -38,7 +38,7 @@
       "/cars/alphard.html",
       5,
       248,
-      2.0,
+      2,
       10.6
     ],
     [
@@ -88,7 +88,7 @@
       1,
       189,
       0.5,
-      10.0
+      10
     ],
     [
       "/cars/insight.html",
@@ -137,7 +137,7 @@
       0,
       145,
       0,
-      7.0
+      7
     ],
     [
       "/harrier-30-vs-60.html",
@@ -158,7 +158,7 @@
       1,
       109,
       0.9,
-      8.0
+      8
     ],
     [
       "/voxy-90-gas-vs-hybrid-choice.html",
@@ -178,8 +178,64 @@
       "/serena-c27-zenki-kouki.html",
       5,
       100,
-      5.0,
+      5,
       10.2
+    ],
+    [
+      "/cars/spacia.html",
+      8,
+      934,
+      0.9,
+      8
+    ],
+    [
+      "/rav4-50-vs-60.html",
+      5,
+      830,
+      0.6,
+      7.4
+    ],
+    [
+      "/cars/n-box.html",
+      7,
+      562,
+      1.2,
+      7.6
+    ],
+    [
+      "/cars/cx-5.html",
+      5,
+      425,
+      1.2,
+      12.2
+    ],
+    [
+      "/cars/prius.html",
+      4,
+      413,
+      1,
+      13.3
+    ],
+    [
+      "/n-box-jf1-zenki-kouki.html",
+      19,
+      578,
+      3.3,
+      7.3
+    ],
+    [
+      "/tanto-la600s-zenki-kouki.html",
+      16,
+      447,
+      3.6,
+      7.8
+    ],
+    [
+      "/noah-80-vs-90.html",
+      13,
+      488,
+      2.7,
+      6.3
     ]
   ],
   "reviewedRoutes": [
@@ -309,5 +365,26 @@
       "reason": "GA4 18PV、GSC保存25行では未測定。既存データ上の維持費案内を共通表示上限の明示的拡張で復元。",
       "from": "/cars/forester.html"
     }
-  ]
+  ],
+  "additionalSource": {
+    "path": "docs/operations/carvista-owner-auth-runbook-20261219.md",
+    "blobSha": "4a9a93cce985346a312828931e2aafca7a20df11",
+    "lines": [
+      52,
+      53
+    ],
+    "selection": "eight explicitly saved top-25 page examples; no new Search Console request",
+    "metadataObservationPriorityPaths": [
+      "/cars/spacia.html",
+      "/rav4-50-vs-60.html",
+      "/cars/n-box.html",
+      "/cars/cx-5.html",
+      "/cars/prius.html"
+    ],
+    "existingPurchaseDecisionReviewPaths": [
+      "/n-box-jf1-zenki-kouki.html",
+      "/tanto-la600s-zenki-kouki.html",
+      "/noah-80-vs-90.html"
+    ]
+  }
 }

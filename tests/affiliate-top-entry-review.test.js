@@ -69,3 +69,27 @@ test('four model entry links are unique in the actual guide-card selector and tw
   assert.doesNotMatch(html,/https?:|<img|data-partner|data-referral|data-managed-program/)
  }
 })
+
+test('selected same-period search rows preserve observation locks, separate GA4 and never authorize metadata edits',()=>{
+ const supplemented={...gsc,rows:[[p(1),5,100,5,7],[p(2),3,300,1,12],[p(3),2,200,1,18],[p(4),1,100,1,25]],
+  additionalSource:{path:'docs/saved.md',blobSha:'c'.repeat(40),metadataObservationPriorityPaths:[p(2)],existingPurchaseDecisionReviewPaths:[p(3)]}}
+ const x=topEntryMonetizationReview(xml,pin,supplemented,ga,review)
+ assert.deepEqual(x.searchQueue.map(r=>r.path),[p(2),p(3),p(1)])
+ assert.deepEqual(x.searchQueue.map(r=>r.metadataReviewState),['observe-existing-metadata','existing-purchase-decision-reviewed','review-history-required'])
+ assert.equal(x.searchQueue[0].ga4PageViews,98)
+ assert.equal(x.rows[2].metadataReviewState,'observe-existing-metadata')
+ assert(x.searchQueue.every(r=>!r.authorizeMetadataEdit))
+ for(const metadataObservationPriorityPaths of [[p(2),p(2)],[p(3)],[p(9)]]){
+   assert.throws(()=>topEntryMonetizationReview(xml,pin,{...supplemented,additionalSource:{...supplemented.additionalSource,metadataObservationPriorityPaths}},ga,review))
+ }
+})
+test('saved GSC selected top-25 examples complement the previous 25 rows without duplicates or widening the date window',()=>{
+ const saved=JSON.parse(readFileSync(new URL('../docs/operations/affiliate-context-route-evidence-20261220.json',import.meta.url),'utf8'))
+ assert.deepEqual(saved.period,{start:'2026-11-20',end:'2026-12-17'})
+ assert.equal(saved.rows.length,33)
+ assert.equal(new Set(saved.rows.map(r=>r[0])).size,33)
+ assert.deepEqual(saved.rows.find(r=>r[0]==='/rav4-50-vs-60.html'),['/rav4-50-vs-60.html',5,830,0.6,7.4])
+ assert.equal(saved.additionalSource.metadataObservationPriorityPaths.length,5)
+ assert.equal(saved.additionalSource.existingPurchaseDecisionReviewPaths.length,3)
+ assert(saved.rows.every(r=>r[4]>=4&&r[4]<=20))
+})

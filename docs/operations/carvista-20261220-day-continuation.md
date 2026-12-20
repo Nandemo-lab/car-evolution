@@ -22,3 +22,6 @@ scripts/trend-radar-scheduled-evidence.mjs は読み取り専用。同一の正�
 node scripts/trend-radar-scheduled-evidence.mjs 2026-12-23 run.json artifact.json result.json review-packet.json official-sources.json
 ```
 実行前なので定期実績は未取得。追加4/4、選択取得済み差分81/81。CI追加0。取得した管理画面情報と予約試算を docs/operations/trend-radar-preflight-20261220.json に記録。ローカル環境には全体ビルド依存と実ブラウザ実体が揃わず、全体QA未実施。
+
+## 保存GSC上位実測との再結合
+前項のGSC25行に、既存 docs/operations/carvista-owner-auth-runbook-20261219.md の52–53行（blob 4a9a93cce985346a312828931e2aafca7a20df11）から同一期間の上位25中明記済み8行を追加し、選択保存33行（重複0、すべて順位4〜20、全50件取得ではない）へ更新。GA4上位30との重なりは6→13、流入合計1,251/広告なし792PVは不変。Spacia 934表示、RAV4 830、N-BOX 562、CX-5 425、Prius 413は既存metadata観測優先。JF1、LA600S、ノア80/90は既存購入判断レビュー済み。残り25の変更履歴が未照合な場合も自動再編集しない。既存収益導線CLIのsearchQueueで表示回数順、検索クリック/CTR/順位、別期間のGA4 PV、観測状態を明示し、全件authorizeMetadataEdit=false。今回の検索実測更新ではなく前回保存証拠の再結合。追加2/2、選択差分83/83、本番変更・CI起動0。
