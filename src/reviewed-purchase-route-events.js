@@ -1,6 +1,7 @@
-// Only 25 reviewed editorial entry pages and 40 internal route pairs.
+// Only 25 reviewed editorial entry pages and 43 internal route pairs.
 // The 2026-12-20 top-entry review remains the original 23/33 cohort; the
-// later FREED and comparison-tool extensions are measured only after their own release.
+// later FREED and comparison-tool extensions and TANTO purchase/KICKS insurance routes each
+// require their own actual release cohort; never broaden historical measurements.
 // Keep in sync with docs/operations/affiliate-top-entry-review-20261220.json;
 // no user input, query, fragment, affiliate URL or tracking identifier is sent.
 const reviewedRoutes = new Map(Object.entries({
@@ -10,7 +11,9 @@ const reviewedRoutes = new Map(Object.entries({
     "/used-car-estimate-repair-warranty-total.html"
   ],
   "/tanto-la600s-zenki-kouki.html": [
-    "/tanto-la600s-vs-la650s.html"
+    "/tanto-la600s-vs-la650s.html",
+    "/used-car-estimate-repair-warranty-total.html",
+    "/inspection-before-replacement-repair-or-sell.html"
   ],
   "/cx-5-kf-vs-km.html": [
     "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html"
@@ -19,7 +22,8 @@ const reviewedRoutes = new Map(Object.entries({
     "/used-car-estimate-repair-warranty-total.html"
   ],
   "/cars/kicks.html": [
-    "/used-car-estimate-repair-warranty-total.html"
+    "/used-car-estimate-repair-warranty-total.html",
+    "/used-car-delivery-cash-optional-insurance-loan.html"
   ],
   "/cars/n-box.html": [
     "/n-box-jf1-used-check.html",
@@ -115,7 +119,13 @@ export function reviewedPurchaseRouteClickDetails(link, pagePath, pageOrigin) {
 }
 
 // A fresh array prevents callers from mutating the browser allowlist.
-export function reviewedPurchaseRoutePairs() {
+export const REVIEWED_ROUTE_SCOPES=Object.freeze({fixed:'fixed-40',extension:'tanto-kicks-43'})
+const tantoExtension=new Set(['/used-car-estimate-repair-warranty-total.html','/inspection-before-replacement-repair-or-sell.html'])
+export function reviewedPurchaseRoutePairs(scope=REVIEWED_ROUTE_SCOPES.extension) {
+  if(!Object.values(REVIEWED_ROUTE_SCOPES).includes(scope))throw Error('Unknown reviewed route scope')
   return [...reviewedRoutes].flatMap(([source, destinations]) =>
-    [...destinations].map(destination => ({source,destination})))
+    [...destinations].filter(destination=>scope!==REVIEWED_ROUTE_SCOPES.fixed||
+      !((source==='/tanto-la600s-zenki-kouki.html'&&tantoExtension.has(destination))||
+        (source==='/cars/kicks.html'&&destination==='/used-car-delivery-cash-optional-insurance-loan.html'))).map(destination => ({source,destination})))
 }
+

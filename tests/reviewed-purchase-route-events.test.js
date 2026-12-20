@@ -32,7 +32,7 @@ test('FREED comparison extension measures existing three editorial routes only',
  const from='/freed-gen1-vs-gen2.html'
  const expected=['/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html','/used-car-estimate-repair-warranty-total.html','/freed-gb5-used-check.html']
  const pairs=reviewedPurchaseRoutePairs()
- assert.equal(pairs.length,40);assert.equal(new Set(pairs.map(p=>p.source)).size,25)
+ assert.equal(pairs.length,43);assert.equal(new Set(pairs.map(p=>p.source)).size,25)
  assert.deepEqual(pairs.filter(r=>r.source===from).map(r=>r.destination),expected)
  for(const to of expected)assert.deepEqual(details(anchor(to+'?private=1#quote'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})
  assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
@@ -46,4 +46,31 @@ test('comparison tool four conditional editorial routes, no ad click or query in
  assert.deepEqual(reviewedPurchaseRoutePairs().filter(r=>r.source===from).map(r=>r.destination),expected)
  for(const to of expected){assert.equal(html.split('href="'+to+'"').length,2);assert.deepEqual(details(anchor(to+'?private=123#form'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})}
  assert(!/px\.a8\.net|www\d+\.a8\.net/.test(html));assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
+})
+
+
+test('TANTO and KICKS decisions measured only in the new 43-pair cohort',()=>{
+ const from='/tanto-la600s-zenki-kouki.html'
+ const old=reviewedPurchaseRoutePairs('fixed-40'), next=reviewedPurchaseRoutePairs('tanto-kicks-43')
+ assert.equal(old.length,40);assert.equal(next.length,43)
+ const added=next.filter(x=>!old.some(y=>x.source===y.source&&x.destination===y.destination))
+ assert.deepEqual(added,[{source:from,destination:'/used-car-estimate-repair-warranty-total.html'},{source:from,destination:'/inspection-before-replacement-repair-or-sell.html'},{source:'/cars/kicks.html',destination:'/used-car-delivery-cash-optional-insurance-loan.html'}])
+ for(const {source,destination} of added){
+  assert.equal(details(anchor(destination+'?private=oops#quote'),source,origin).parameters.destination,destination)
+  assert.equal(details(anchor(destination,true),source,origin),null)
+ }
+ assert.throws(()=>reviewedPurchaseRoutePairs('other'))
+})
+
+import kicks from '../src/cars/kicks.js'
+import tanto from '../src/data/comparisons/tanto-la600s-zenki-kouki.js'
+test('TANTO existing neutral links and the KICKS new insurance guide are exact and text-only',()=>{
+ for(const href of ['/used-car-estimate-repair-warranty-total.html','/inspection-before-replacement-repair-or-sell.html'])assert.equal(tanto.purchaseLinks.filter(x=>x.href===href).length,1)
+ const href='/used-car-delivery-cash-optional-insurance-loan.html'
+ const guides=kicks.guides.filter(x=>x.href===href);assert.equal(guides.length,1)
+ assert.deepEqual(Object.keys(guides[0]),['href','label','description'])
+ assert.match(guides[0].description,/シエンタの計算例/)
+ assert.match(guides[0].description,/補償開始日と初回保険料の支払日/)
+ assert.doesNotMatch(JSON.stringify(guides[0]),/a8\.net|data-managed-program|a8mat/)
+ assert.equal(kicks.guides[2].href,'/used-car-estimate-repair-warranty-total.html')
 })

@@ -3,7 +3,11 @@ import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseCompar
 import { planAffiliateProfit, planAffiliateFunnel, planMixedAffiliateFunnel } from '../src/affiliate-profit-scenarios.js'
 import { summarizeCarvistaGrowthMilestones } from '../src/carvista-growth-milestones.js'
 import { triageAffiliatePlacements } from '../src/affiliate-placement-triage.js'
-if(process.argv[2]==='--clean-observation') {
+if(process.argv[2]==='--seo-snippet-cohort') {
+  if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --seo-snippet-cohort daily-gsc.json')
+  const {summarizeSeoSnippetCohort}=await import('../src/seo-snippet-cohort.js')
+  console.log(JSON.stringify(summarizeSeoSnippetCohort(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
+} else if(process.argv[2]==='--clean-observation') {
   if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --clean-observation daily-observations.json')
   const { summarizeAffiliateCleanObservation } = await import('../src/affiliate-clean-observation.js')
   console.log(JSON.stringify(summarizeAffiliateCleanObservation(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))

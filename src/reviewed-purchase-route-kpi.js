@@ -1,11 +1,13 @@
-import {reviewedPurchaseRoutePairs} from './reviewed-purchase-route-events.js'
+import {reviewedPurchaseRoutePairs,REVIEWED_ROUTE_SCOPES} from './reviewed-purchase-route-events.js'
 
 const safeDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
   Number.isFinite(Date.parse(x+'T00:00:00Z')) && new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const count = n => Number.isSafeInteger(n) && n>=0
 const safeSum = xs => {const n=xs.reduce((a,b)=>a+b,0);return count(n)?n:null}
-const pairs = reviewedPurchaseRoutePairs()
-const sources = [...new Set(pairs.map(x=>x.source))]
+const sources = [...new Set(reviewedPurchaseRoutePairs(REVIEWED_ROUTE_SCOPES.fixed).map(x=>x.source))]
+// A missing scope field retains the previously supported fixed 40-pair cohort.
+// Opt in to new TANTO/KICKS tracking ONLY for its own verified release, not the fixed candidate.
+const scopeOf=release=>Object.hasOwn(release,'scopeId')?release.scopeId:REVIEWED_ROUTE_SCOPES.fixed
 const devices = new Set(['desktop','mobile','tablet','unknown'])
 const key = (...xs) => JSON.stringify(xs)
 const isComplete = r => r?.status==='retrieved' && Array.isArray(r.rows) &&
@@ -15,7 +17,8 @@ const isComplete = r => r?.status==='retrieved' && Array.isArray(r.rows) &&
 // Date and release reference are supplied by the operator, not authenticated here.
 // Exclude deployment day: previous versions could not emit this event.
 export function validateReviewedRouteWindow(release,window) {
-  if(!release || Object.keys(release).some(k=>!['liveDay','runId','sourceSha'].includes(k)) ||
+  if(!release || Object.keys(release).some(k=>!['liveDay','runId','sourceSha','scopeId'].includes(k)) ||
+    !Object.values(REVIEWED_ROUTE_SCOPES).includes(scopeOf(release)) ||
     !safeDay(release.liveDay)||typeof release.runId!=='string'||!/^\d{1,20}$/.test(release.runId)||
     typeof release.sourceSha!=='string'||! /^[a-f0-9]{40}$/.test(release.sourceSha)||
     !safeDay(window?.start)||!safeDay(window?.end)||window.start<=release.liveDay||window.end<window.start||
@@ -29,6 +32,7 @@ export function reviewedRouteSourceFilter() {
 // Return only reviewed paths and counts, not arbitrary dimension values.
 export function summarizeReviewedRouteKpi({release,window,pages,base,joint,destinationRegistered}) {
   validateReviewedRouteWindow(release,window)
+  const routeScopeId=scopeOf(release), pairs=reviewedPurchaseRoutePairs(routeScopeId)
   const parsed=(r,metric,width)=>{
     if(r?.status!=='retrieved'||!Array.isArray(r.rows))return null
     const seen=new Set()
@@ -63,7 +67,7 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
         byDevice:Object.fromEntries([...devices].map(d=>[d,reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[1]===d&&r.keys[2]===destination),'eventCount')]))}))}
   })
   const scope='GA4 internal-link event counts; not unique visitors, navigation completion, ad views, affiliate clicks or conversions'
-  return {site:'carvista.jp',release:{...release},window:{start:window.start,end:window.end},scope,releaseReferenceAuthenticated:false,
+  return {site:'carvista.jp',release:{...release},routeScopeId,window:{start:window.start,end:window.end},scope,releaseReferenceAuthenticated:false,
     status:!p||!b?'unavailable':!destinationRegistered?'destination-dimension-unverified':!pComplete||!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
     sourceCount:sources.length,routeCount:pairs.length,sourcePvReported:reported(pKnown,'screenPageViews'),routeEventsReported:reported(bKnown,'eventCount'),
     verifiedDestinationEventsReported:reported(jKnown,'eventCount'),
@@ -73,3 +77,4 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
     reportedRowsReconciled:reconciled,perSource,
     note:'Absent rows stay null even with a complete report; repeated events may exceed PV. No causal lift or individual attribution.'}
 }
+

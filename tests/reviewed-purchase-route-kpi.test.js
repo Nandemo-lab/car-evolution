@@ -64,3 +64,16 @@ test('pre-release invalid options reject before any API request and unregistered
  }})
  assert.equal(r.details.reviewedPurchaseRoutes.status,'destination-dimension-unverified')
 })
+
+
+test('TANTO extension uses a separate explicit release cohort and cannot contaminate fixed 40-pair report',()=>{
+ const from='/tanto-la600s-zenki-kouki.html',to='/inspection-before-replacement-repair-or-sell.html'
+ const input2={...input,pages:report([row([from],'screenPageViews',10)]),base:report([row([from,'mobile'],'eventCount',3)]),joint:report([row([from,'mobile',to],'eventCount',3)])}
+ const fixed=summary(input2)
+ assert.equal(fixed.routeScopeId,'fixed-40');assert.equal(fixed.routeCount,40)
+ assert.equal(fixed.unrecognizedDestinationEvents,3);assert.equal(fixed.reportedRowsReconciled,false)
+ const next=summary({...input2,release:{...release,scopeId:'tanto-kicks-43'}})
+ assert.equal(next.routeScopeId,'tanto-kicks-43');assert.equal(next.routeCount,43)
+ assert.equal(next.verifiedDestinationEventsReported,3);assert.equal(next.reportedRowsReconciled,true)
+ assert.throws(()=>summary({...input2,release:{...release,scopeId:'unknown'}}))
+})
