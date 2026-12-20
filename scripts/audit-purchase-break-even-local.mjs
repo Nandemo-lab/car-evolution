@@ -4,7 +4,7 @@ const origin=new URL(process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173')
 if (origin.protocol!=='http:' || !['127.0.0.1','localhost'].includes(origin.hostname) || origin.pathname!=='/' || origin.username || origin.password || origin.search || origin.hash) throw Error('Loopback only')
 const browser=await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH}: {})})
 const quotes=['trade-in-vs-separate-sale','voxy-80-used-check','n-box-jf1-used-check']
-const routes=['tanto-l375s-vs-la600s','solio-ma36s-vs-ma37s','alphard-20-vs-30']
+const routes=['tanto-l375s-vs-la600s','solio-ma36s-vs-ma37s','alphard-20-vs-30','harrier-30-vs-60','noah-70-vs-80','n-box-jf1-vs-jf3']
 const results=[]
 const slugs=process.argv.includes("--parking-only")?["parking-clearance"]:[...quotes,...routes,"parking-clearance"]
 try {
