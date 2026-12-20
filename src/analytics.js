@@ -2,6 +2,7 @@
 // deployment environment. This lets the site ship event definitions before
 // any visitor data is collected.
 import { purchaseToolClickDetails } from './referral-events.js'
+import { reviewedPurchaseRouteClickDetails } from './reviewed-purchase-route-events.js'
 import { bindLegacyAffiliateVisibility } from './legacy-affiliate-visibility.js'
 import { decisionContextForEvent } from './decision-click-context.js'
 const measurementId = import.meta.env?.VITE_GA_MEASUREMENT_ID
@@ -52,7 +53,8 @@ export function trackEvent(name, parameters = {}) {
 if (browserWindow) document.addEventListener('click', event => {
   const link = event.target?.closest?.('a[href]')
   const details = purchaseToolClickDetails(link, browserWindow.location.pathname,
-    browserWindow.location.origin)
+    browserWindow.location.origin) || reviewedPurchaseRouteClickDetails(link,
+    browserWindow.location.pathname, browserWindow.location.origin)
   if (details) trackEvent(details.name, details.parameters)
 })
 

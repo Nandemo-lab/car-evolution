@@ -1,0 +1,102 @@
+// Only the 23 editorial entry pages and 33 reviewed internal route pairs.
+// Keep in sync with docs/operations/affiliate-top-entry-review-20261220.json;
+// no user input, query, fragment, affiliate URL or tracking identifier is sent.
+const reviewedRoutes = new Map(Object.entries({
+  "/n-box-jf1-zenki-kouki.html": [
+    "/n-box-jf1-used-check.html",
+    "/nbox-jf1-2015-turbo-slide-rear-seat-used.html",
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/tanto-la600s-zenki-kouki.html": [
+    "/tanto-la600s-vs-la650s.html"
+  ],
+  "/cx-5-kf-vs-km.html": [
+    "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html"
+  ],
+  "/cars/vezel.html": [
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/cars/kicks.html": [
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/cars/n-box.html": [
+    "/n-box-jf1-used-check.html",
+    "/n-box-jf3-used-check.html",
+    "/n-box-jf5-used-check.html"
+  ],
+  "/cars/corolla-cross.html": [
+    "/corollacross-2026-z-adventure-exterior-used.html"
+  ],
+  "/cars/cx-5.html": [
+    "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html"
+  ],
+  "/cars/prius.html": [
+    "/prius-30-50-used-check.html",
+    "/prius-phv-2017-four-vs-2019-five-seat-used.html"
+  ],
+  "/cars/hustler.html": [
+    "/car-tax-insurance-maintenance-budget.html"
+  ],
+  "/cars/vellfire.html": [
+    "/seven-seat-compact-vs-minivan-total-budget.html"
+  ],
+  "/delica-mini-b3-vs-ba.html": [
+    "/tanto-la650-delicamini-b3-used-family.html"
+  ],
+  "/vezel-ru-vs-rv.html": [
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/cars/delica-mini.html": [
+    "/car-tax-insurance-maintenance-budget.html",
+    "/tanto-la650-delicamini-b3-used-family.html"
+  ],
+  "/cars/sienta.html": [
+    "/second-car-household-first-year-overlapping-cost.html",
+    "/sienta-freed-family-compare.html"
+  ],
+  "/cars/spacia.html": [
+    "/spacia-mk53s-used-check.html",
+    "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html"
+  ],
+  "/cars/freed.html": [
+    "/freed-2024-seats-used-check.html",
+    "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+    "/sienta-freed-family-compare.html"
+  ],
+  "/vezel-2024-vs-2026.html": [
+    "/used-car-delivery-cash-optional-insurance-loan.html"
+  ],
+  "/cars/n-one.html": [
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/cars/alphard.html": [
+    "/alphard-30-2015-vs-2018-v6-eight-speed-used.html"
+  ],
+  "/cars/aqua.html": [
+    "/aqua-nhp10-2011-l-vs-s-ff-used-value.html"
+  ],
+  "/cars/forester.html": [
+    "/car-tax-insurance-maintenance-budget.html"
+  ],
+  "/cars/raize.html": [
+    "/used-car-delivery-cash-optional-insurance-loan.html"
+  ]
+}).map(([from, paths]) => [from, new Set(paths)]))
+
+export function reviewedPurchaseRouteClickDetails(link, pagePath, pageOrigin) {
+  const routes = reviewedRoutes.get(pagePath)
+  if (!routes || !link?.getAttribute || link.hasAttribute?.('data-commerce-step')) return null
+  const href = link.getAttribute('href')
+  if (!href) return null
+  try {
+    const origin = new URL(pageOrigin)
+    const destination = new URL(href, origin)
+    if (!['http:', 'https:'].includes(origin.protocol) || destination.origin !== origin.origin ||
+        destination.username || destination.password || !routes.has(destination.pathname) ||
+        destination.pathname === pagePath) return null
+    return { name: 'open_reviewed_purchase_route', parameters: {
+      page_path: pagePath, destination: destination.pathname, placement: 'editorial',
+      placement_slot: 'reviewed-purchase-route',
+    } }
+  } catch { return null }
+}
