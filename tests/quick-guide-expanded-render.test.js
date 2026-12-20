@@ -63,8 +63,8 @@ test('expanded grid remains single column by default and two columns on wide vie
 test('NOAH and VOXY link only to specific budget and temporary cash decisions without advertising attributes', () => {
   for(const [car,href] of [[noah,'/seven-seat-compact-vs-minivan-total-budget.html'],[voxy,'/second-car-household-first-year-overlapping-cost.html']]) {
     assert.equal(car.guides.filter(x=>x.href===href).length,1)
-    assert.equal(car.guides[1].href,href)
-    const link=car.guides[1]
+    assert.equal(car.guides[2].href,href)
+    const link=car.guides[2]
     assert.deepEqual(Object.keys(link),['href','label','description'])
     assert.match(link.description,/比較/)
   }
