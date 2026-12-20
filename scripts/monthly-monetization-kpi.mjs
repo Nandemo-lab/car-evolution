@@ -1,8 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { summarizeMonthlyKpi, compareMonthlyKpi, summarizeAffiliateReleaseComparison } from '../src/monetization-kpi.js'
 import { planAffiliateProfit, planAffiliateFunnel, planMixedAffiliateFunnel } from '../src/affiliate-profit-scenarios.js'
+import { summarizeCarvistaGrowthMilestones } from '../src/carvista-growth-milestones.js'
 import { triageAffiliatePlacements } from '../src/affiliate-placement-triage.js'
-if(process.argv[2]==='--profit-mixed') {
+if(process.argv[2]==='--growth-milestones') {
+  if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --growth-milestones observed.json')
+  console.log(JSON.stringify(summarizeCarvistaGrowthMilestones(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
+} else if(process.argv[2]==='--profit-mixed') {
   if(process.argv.length!==4) throw new Error('Usage: node scripts/monthly-monetization-kpi.mjs --profit-mixed scenario.json')
   console.log(JSON.stringify(planMixedAffiliateFunnel(JSON.parse(await readFile(process.argv[3],'utf8'))),null,2))
 } else if(process.argv[2]==='--profit-funnel') {

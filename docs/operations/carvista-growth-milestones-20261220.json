@@ -1,0 +1,17 @@
+{
+  "site": "carvista.jp",
+  "month": "2026-12",
+  "asOf":"2026-12-20",
+  "trailingTraffic": {
+    "site":"carvista.jp",
+    "source":"GA4",
+    "status":"retrieved",
+    "complete":false,
+    "window":{"start":"2026-11-22","end":"2026-12-19"},
+    "pageViews":1897
+  },
+  "monthlyTraffic":null,
+  "monthlyConfirmed":null,
+  "monthlyCosts":null,
+  "lifetimeAffiliate":null
+}
