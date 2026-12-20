@@ -1,0 +1,300 @@
+{
+  "site": "https://carvista.jp/",
+  "observedAtJst": "2026-12-20",
+  "productionSha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "sourceRun": "50613549802",
+  "note": "Read-only reports; no production ad pixels or advertising click requests made by this investigation.",
+  "a8": {
+    "source": "Authenticated A8 program and material reports 12/01–12/20; Carnext creative 016 daily; other program daily rows not re-read, totals only",
+    "requestedWindow": {
+      "start": "2026-12-01",
+      "end": "2026-12-20"
+    },
+    "programs": [
+      {
+        "name": "カーネクスト",
+        "id": "s00000014380003",
+        "dailyImpressions": [
+          270,
+          214,
+          573,
+          1484,
+          127,
+          14,
+          24,
+          3957,
+          10,
+          21,
+          295,
+          18,
+          15,
+          5586,
+          8,
+          1464,
+          802,
+          234,
+          19,
+          0
+        ],
+        "dailyClicks": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "totalImpressions": 15135,
+        "totalClicks": 3
+      },
+      {
+        "name": "ガリバー",
+        "id": "s00000001263004",
+        "dailyImpressions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "dailyClicks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "totalImpressions": 4,
+        "totalClicks": 0
+      },
+      {
+        "name": "インズウェブ",
+        "id": "s00000000352007",
+        "dailyImpressions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "dailyClicks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "totalImpressions": 16,
+        "totalClicks": 0
+      }
+    ],
+    "definition": "https://support.a8.net/a8/as/faq/2011/08/post_69.html",
+    "asDisplayedNotFinal": true,
+    "settledThrough": null,
+    "latestReleaseDay": "2026-12-20",
+    "historicalCutoff": "2026-12-16"
+  },
+  "gscHistorical": {
+    "source": "GSC URL-prefix Web 28d report 11/19–12/16 page table all 440 displayed; exact paths from c6f42fe source allowlists, first matching URL per exact normalized path, absent rows unknown. This window mostly predates the 48-slot launch and entirely predates Insweb live. Observed search result clicks, not PV or affiliate clicks.",
+    "window": {
+      "start": "2026-11-19",
+      "end": "2026-12-16"
+    },
+    "siteClicks": 553,
+    "groups": [
+      {
+        "name": "ガリバー",
+        "currentSlots": 48,
+        "reportedPages": 29,
+        "observedClicks": 5,
+        "observedImpressions": 262,
+        "topPages": [
+          [
+            "/sienta-freed-family-compare.html",
+            1,
+            62
+          ],
+          [
+            "/noah-voxy-80-used-compare.html",
+            0,
+            41
+          ],
+          [
+            "/noah-80-used-check.html",
+            0,
+            20
+          ]
+        ]
+      },
+      {
+        "name": "カーネクスト既存枠",
+        "currentSlots": 6,
+        "reportedPages": 5,
+        "observedClicks": 172,
+        "observedImpressions": 2431,
+        "topPages": [
+          [
+            "/cars/noah.html",
+            83,
+            891
+          ],
+          [
+            "/cars/voxy.html",
+            72,
+            897
+          ],
+          [
+            "/noah-80-vs-90.html",
+            13,
+            464
+          ]
+        ]
+      },
+      {
+        "name": "カーネクスト管理枠",
+        "currentSlots": 6,
+        "reportedPages": 4,
+        "observedClicks": 0,
+        "observedImpressions": 30
+      },
+      {
+        "name": "インズウェブ",
+        "currentSlots": 3,
+        "reportedPages": 3,
+        "observedClicks": 0,
+        "observedImpressions": 18
+      }
+    ]
+  },
+  "releaseEvidence": [
+    {
+      "dateJst": "2026-12-17",
+      "evidence": "Issue #733 comment 7792901618: 13 Gulliver URLs submitted by 11:29; prior 12/17 A8 total 14080 Carnext; initial exact release date unknown."
+    },
+    {
+      "dateJst": "2026-12-17",
+      "evidence": "Run 49966343509 33 slots; 50033161767 60 slots, Gulliver48 + Carnext12; Issue #733 comment 7804592278."
+    },
+    {
+      "dateJst": "2026-12-18",
+      "evidence": "Run 50296599135 production c6f42fe 63 slots, adds Insweb3; 12/18 is a partial/lagged comparison day, exclude it."
+    }
+  ],
+  "unverified": [
+    "Same-settled-day A8 data after 63-slot release, GA4 partner × page × device views/clicks, actual on-device exposures, A8 material-level splits, origin of Carnext peaks, initial Carnext release date, entire historical traffic (GSC excludes non-search), actual billing and net profit."
+  ],
+  "next": "Compare full settled days after release, no actual ad exposure tests; compare legacy vs managed only when GA4 registered dimensions permit. Investigate possible renderer/measurement difference with isolated local mock, never alter official creative.",
+  "ga4": {
+    "source": "GA4 CarVista event-name report and read-only standard secondary-dimension reports; 12/19 JST observation. Report list initially 11/20–12/17, after navigation auto-rolled to 11/21–12/18.",
+    "initialEventWindow": {
+      "start": "2026-11-20",
+      "end": "2026-12-17",
+      "rowCount": 38,
+      "pageViews": 1715,
+      "users": 1093,
+      "events": 8304,
+      "observedEvents": {
+        "click_vehicle_valuation": 1,
+        "view_legacy_affiliate": 1
+      },
+      "noVisibleRows": [
+        "click_used_car_search",
+        "click_auto_insurance_quote",
+        "view_managed_affiliate"
+      ]
+    },
+    "detailWindow": {
+      "start": "2026-11-21",
+      "end": "2026-12-18",
+      "event": "click_vehicle_valuation",
+      "eventTotal": 1,
+      "pageBreakdown": [
+        {
+          "pagePath": "/cars/voxy.html",
+          "eventCount": 1
+        }
+      ],
+      "deviceBreakdown": [
+        {
+          "device": "desktop",
+          "eventCount": 1
+        }
+      ],
+      "note": "Separate secondary-dimension tables, not joint event-level export; both one event. Event on legacy ads page; no A8 click identity match. 12/18 may be unsettled. No post-release comparison claimed."
+    }
+  }
+}

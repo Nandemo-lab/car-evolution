@@ -171,12 +171,292 @@
       "firstPartyWrites": 0
     },
     "browserTest": "fixture authored; local Chromium missing executable, no browser execution or full QA claim",
-    "release": "No deploy; no new CI. Historical workflow SHA scripts remain immutable; do not rerun old unguarded workflows. For a future release, pin the new helper with patched audit script and adapt any prior script-copy/string-rewrite helper (do not bypass or loosen gate). Old direct CDP legacy audit scripts not remediated; quarantine, don't run on production or real-ad builds without a reviewed guard."
+    "release": "No deploy; no new CI. Historical workflow SHA scripts remain immutable; do not rerun old unguarded workflows. For a future release, pin the new helper with patched audit script and adapt any prior script-copy/string-rewrite helper (do not bypass or loosen gate). Old direct CDP legacy audit scripts not remediated; quarantine, don't run on production or real-ad builds without a reviewed guard.",
+    "localQaVerifiedCopies": 2
   },
   "next": [
     "Record aligned daily A8/GA4 periods with page-level visible exposures and clicks, compare post-isolation baseline, collect actual conversion and approval separately; never simulate actual click or impression.",
     "Verify current 27 SEO locks before any edit; keep 25 deferred pages; do not alter 64 placements.",
     "Review exact Rakuten pilot scope, approved creative and PR disclosure, verify event mapping, full same-package QA, owner release authorization and submit real published URLs after deployment.",
     "Preserve 12/23 investigation, 12/24 editing, 12/31 partner checks; do not create duplicate schedules."
-  ]
+  ],
+  "samePeriodGa4": {
+    "source": "authenticated GA4 CarVista page and screens and event reports, one month-to-date range; 257/257 page path rows summed to displayed total",
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-20",
+      "partialLatestDay": true
+    },
+    "pageViews": 1541,
+    "activeUsers": 1060,
+    "eventUsers": 1061,
+    "sessionStartEvents": 1194,
+    "eventCount": 7590,
+    "purchaseToolOpenEvents": 13,
+    "managedAffiliateVisibleEvents": 2,
+    "legacyAffiliateVisibleEvents": 1,
+    "valuationClickEvents": 1,
+    "purchaseClickEvents": null,
+    "insuranceClickEvents": null,
+    "keyEvents": 0,
+    "ga4RevenueJpy": 0,
+    "scopeBasis": "latest 64 exactly distinct paths from c8c691e source; all 257 UA rows read; some ad slots first published in this window, so page access can predate ad appearance; missing path rows are not proof of zero total real traffic",
+    "pageGroups": [
+      {
+        "program": "カーネクスト",
+        "slots": 12,
+        "matchedPages": [
+          [
+            "/cars/voxy.html",
+            141
+          ],
+          [
+            "/cars/noah.html",
+            124
+          ],
+          [
+            "/noah-80-vs-90.html",
+            29
+          ],
+          [
+            "/cars/tanto.html",
+            26
+          ],
+          [
+            "/voxy-80-zenki-kouki.html",
+            19
+          ],
+          [
+            "/tanto-la600s-vs-la650s.html",
+            10
+          ]
+        ],
+        "observedPagePv": 349
+      },
+      {
+        "program": "ガリバー",
+        "slots": 48,
+        "matchedPages": [
+          [
+            "/freed-2024-seats-used-check.html",
+            3
+          ],
+          [
+            "/prius-30-50-used-check.html",
+            3
+          ],
+          [
+            "/sienta-freed-family-compare.html",
+            3
+          ],
+          [
+            "/voxy-80-used-check.html",
+            3
+          ],
+          [
+            "/noah-voxy-80-used-compare.html",
+            2
+          ],
+          [
+            "/serena-c28-seats-check.html",
+            2
+          ],
+          [
+            "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+            1
+          ],
+          [
+            "/levorg-vm-vn-eyesight-x-used.html",
+            1
+          ],
+          [
+            "/n-box-jf1-used-check.html",
+            1
+          ],
+          [
+            "/noah-80-used-check.html",
+            1
+          ],
+          [
+            "/rav4-50-2019-three-awd-systems-used-choice.html",
+            1
+          ],
+          [
+            "/serena-c27-powertrain-used-check.html",
+            1
+          ],
+          [
+            "/sienta-170-funbase-used-check.html",
+            1
+          ],
+          [
+            "/solio-family-used-check.html",
+            1
+          ],
+          [
+            "/voxy-90-grade-seats-check.html",
+            1
+          ]
+        ],
+        "observedPagePv": 25
+      },
+      {
+        "program": "インズウェブ",
+        "slots": 4,
+        "matchedPages": [
+          [
+            "/seven-seat-compact-vs-minivan-total-budget.html",
+            6
+          ]
+        ],
+        "observedPagePv": 6
+      }
+    ],
+    "scopePageViews": 380,
+    "scopeShare": 0.24659312134977288,
+    "carnextShareOfScopePageViews": 0.9184210526315789,
+    "carnextShareOfA8Impressions": 0.9986803035301881,
+    "top25Unplaced": {
+      "totalPv": 601,
+      "paths": [
+        {
+          "path": "/",
+          "pv": 52,
+          "locked": false
+        },
+        {
+          "path": "/cars/corolla-cross.html",
+          "pv": 37,
+          "locked": false
+        },
+        {
+          "path": "/n-box-jf1-zenki-kouki.html",
+          "pv": 37,
+          "locked": false
+        },
+        {
+          "path": "/tanto-la600s-zenki-kouki.html",
+          "pv": 35,
+          "locked": false
+        },
+        {
+          "path": "/cars/prius.html",
+          "pv": 32,
+          "locked": true
+        },
+        {
+          "path": "/cars/cx-5.html",
+          "pv": 31,
+          "locked": true
+        },
+        {
+          "path": "/cars/n-box.html",
+          "pv": 29,
+          "locked": true
+        },
+        {
+          "path": "/cx-5-kf-vs-km.html",
+          "pv": 29,
+          "locked": false
+        },
+        {
+          "path": "/cars/kicks.html",
+          "pv": 27,
+          "locked": false
+        },
+        {
+          "path": "/cars/vezel.html",
+          "pv": 26,
+          "locked": true
+        },
+        {
+          "path": "/cars/delica-mini.html",
+          "pv": 22,
+          "locked": true
+        },
+        {
+          "path": "/cars/hustler.html",
+          "pv": 22,
+          "locked": true
+        },
+        {
+          "path": "/choose-two-vehicles.html",
+          "pv": 22,
+          "locked": false
+        },
+        {
+          "path": "/cars/vellfire.html",
+          "pv": 19,
+          "locked": true
+        },
+        {
+          "path": "/cars/n-one.html",
+          "pv": 18,
+          "locked": false
+        },
+        {
+          "path": "/cars/spacia.html",
+          "pv": 18,
+          "locked": true
+        },
+        {
+          "path": "/delica-mini-b3-vs-ba.html",
+          "pv": 18,
+          "locked": false
+        },
+        {
+          "path": "/vezel-ru-vs-rv.html",
+          "pv": 18,
+          "locked": false
+        },
+        {
+          "path": "/cars/raize.html",
+          "pv": 17,
+          "locked": true
+        },
+        {
+          "path": "/cars/freed.html",
+          "pv": 16,
+          "locked": false
+        },
+        {
+          "path": "/cars/solio.html",
+          "pv": 16,
+          "locked": true
+        },
+        {
+          "path": "/cars/aqua.html",
+          "pv": 15,
+          "locked": false
+        },
+        {
+          "path": "/cars/sienta.html",
+          "pv": 15,
+          "locked": true
+        },
+        {
+          "path": "/freed-gen1-vs-gen2.html",
+          "pv": 15,
+          "locked": false
+        },
+        {
+          "path": "/vezel-2024-vs-2026.html",
+          "pv": 15,
+          "locked": false
+        }
+      ],
+      "note": "Traffic ranking only; not authorization to add ads or change SEO. Homepage and tools not suitable for automatic ads. Unlocked page candidate selection needs intent review."
+    },
+    "pilotPathsAppearedInReport": [],
+    "pilotNote": "Both candidate pages missing from displayed GA4 257 paths; do not infer high demand or activate merely by adding a slot. Existing two more relevant pages have ads already. Search query containing 車検 had 3 impressions, 0 clicks, avg position 71.7 over 28d; avoid arbitrary expansion."
+  },
+  "gscLatest": {
+    "source": "authenticated Search Console web 28d report",
+    "range": "2026-11-21/2026-12-18",
+    "clicks": 611,
+    "impressionsApprox": 22500,
+    "ctrPercent": 2.7,
+    "averagePosition": 8.8,
+    "apiConnection": "GSC Wizard list_sites and list_ga4_properties INVALID_ARGUMENT; direct official management screens authenticated and readable; no changes to auth or plans."
+  }
 }
