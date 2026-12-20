@@ -1,0 +1,45 @@
+{
+  "site": "carvista.jp",
+  "status": "prepared-inactive",
+  "partner": "楽天Car車検",
+  "approval": "verified approved in A8 authenticated management 2026-12-20",
+  "sourceMaterial": "002 text",
+  "approvedMat": "4BISV4 9DKSS2 52GW HVFKY",
+  "creativeHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" rel=\"nofollow\">【掲載店舗数No.1】車検は楽天がお得！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" alt=\"\">",
+  "payoutJpy": 750,
+  "conversion": "web booking followed by completed inspection within 90 days, subject to partner acceptance",
+  "confirmationApproxDays": 30,
+  "selfUse": "prohibited",
+  "disclosure": "PR・広告。外部サービスへ移動します。法定費用・整備費用・追加整備の条件をそろえて、店舗ごとの見積総額を確認してください。",
+  "approvedPlacementPaths": [],
+  "suggestedFirstReview": [
+    {
+      "path": "/car-loan-three-five-ten-year-ownership.html",
+      "reason": "車検満了月を初年度の資金計画に反映する内容、既存広告なし、27ページロック及び25保留リストと非重複",
+      "priority": "secondary; check active public manifest and traffic before using"
+    },
+    {
+      "path": "/hybrid-purchase-gap-total-ownership.html",
+      "reason": "双方の車検支払月を実見積書から確認する内容、既存広告なし、27ページロック及び25保留リストと非重複",
+      "priority": "secondary; check active public manifest and traffic before using"
+    }
+  ],
+  "doNotReplace": [
+    {
+      "path": "/inspection-before-replacement-repair-or-sell.html",
+      "reason": "existing Carnext placement"
+    },
+    {
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "reason": "existing Insweb placement"
+    }
+  ],
+  "activationRequirements": [
+    "Use existing managed affiliate layer; no separate insertion engine.",
+    "Keep official tag verbatim; validate creative identity and matching pixel. No test clicks, no live pixels in QA.",
+    "Review program's complete terms and exact publication scope, GA4 event validation and one-slot rule; no changes to protected scope, existing slots or SEO locks.",
+    "Verify live URL membership from exact production artifact; obtain full same-package QA and OWNER deployment authorization; submit final actual published URL to A8."
+  ],
+  "reviewByJst": "2026-12-31",
+  "productionEnabled": false
+}

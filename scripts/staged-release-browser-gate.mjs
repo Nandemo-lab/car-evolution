@@ -1,9 +1,11 @@
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const releaseDir = process.argv[2]
 const origin = process.argv[3] || 'http://127.0.0.1:4174'
+validateQaOrigin(origin)
 const expectedLive = Number(process.argv[4] ?? 111)
 const expectedAdded = Number(process.argv[5] ?? 150)
 const expectedDeferred = Number(process.argv[6] ?? 728)
@@ -28,7 +30,8 @@ assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CARVISTA_BROWSER_BIN || undefined })
 const failures = []
 try {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+  const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+  await installQaNetworkGuard(context, origin)
   const page = await context.newPage()
   for (const path of paths) {
     try {

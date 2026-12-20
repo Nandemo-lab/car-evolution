@@ -1,9 +1,11 @@
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const releaseDir = process.argv[2]
 const origin = process.argv[3] || 'http://127.0.0.1:4182'
+validateQaOrigin(origin)
 if (!releaseDir) throw new Error('release directory required')
 const manifest = JSON.parse(await readFile(`${releaseDir}/phase-n-release-manifest.json`, 'utf8'))
 assert.equal(manifest.releaseType, 'production-refresh-1000')
@@ -15,9 +17,8 @@ const paths = ['/', '/rav4-50-vs-60.html', '/voxy-90-grade-seats-check.html',
 const browser = await chromium.launch({ headless: true })
 try {
   for (const width of [375, 390, 430]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 } })
-    await context.route(/https:\/\/(?:px\.a8\.net|www\d+\.a8\.net|www\.googletagmanager\.com)\//,
-      route => route.fulfill({ status: 200, body: '' }))
+    const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height: 900 } })
+    await installQaNetworkGuard(context, origin)
     try {
       for (const path of paths) {
         const page = await context.newPage()

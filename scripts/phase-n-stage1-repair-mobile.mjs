@@ -1,11 +1,14 @@
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 import { chromium } from 'playwright'
 
 const origin = process.argv[2] || 'http://127.0.0.1:4177'
+validateQaOrigin(origin)
 const browser = await chromium.launch({ headless: true })
 const failures = []
 try {
   for (const width of [375, 390, 430]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 })
+    const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 })
+    await installQaNetworkGuard(context, origin)
     const page = await context.newPage()
     for (const path of ['/', '/cars/prius.html', '/cars/freed.html', '/cars/vezel.html']) {
       const response = await page.goto(origin + path, { waitUntil: 'load', timeout: 20000 })
