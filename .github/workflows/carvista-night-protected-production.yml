@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - uses: actions/checkout@v4
         with:
           ref: 7f541b8054e04752da6924e9f15b6b2e7e9e6797
@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - uses: actions/checkout@v4
         with:
           ref: 7f541b8054e04752da6924e9f15b6b2e7e9e6797
