@@ -1,0 +1,87 @@
+{
+  "source": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+  "review": "e79ad79783b00162ec5395ac076d733cb38c9e92",
+  "workflowSha": "9035f27e07f1804baba44252d21749e4ba51768f",
+  "runId": 50637314626,
+  "jobId": 156249392416,
+  "attempt": 1,
+  "runConclusion": "success",
+  "artifact": {
+    "id": 17371041017,
+    "sha256": "5e6c56c524cd1ecde4b3c23da21b89a446ce164c7c0165ddff943036e01c44b1",
+    "downloadHashVerified": true,
+    "files": 21,
+    "expires": "2026-12-27T14:33:31Z"
+  },
+  "packageHash": {
+    "files": 1596,
+    "digest": "06c43f2d180ee63fea879249a22c6d2b3a99a0e5680b8b2c5f6973a8387fec77",
+    "beforeAfterRuntimeEqual": true
+  },
+  "tests": {
+    "build": 1593,
+    "buildPassed": 1593,
+    "buildFailures": 0,
+    "localSelectedRegression": 77,
+    "localSelectedRegressionFailures": 0,
+    "http": 1043,
+    "published": 1018,
+    "held": 25,
+    "httpFailures": 0,
+    "hydratedBrowser": 1018,
+    "browserFailures": 0,
+    "browserRetries": 0,
+    "images": 364,
+    "fonts": 3,
+    "ads": {
+      "gulliver": 48,
+      "carnextAdditional": 6,
+      "carnextLegacy": 6,
+      "insweb": 4,
+      "rakuten": 0,
+      "slots": 64,
+      "viewportConditions": 192,
+      "blockedExternalRequests": 192,
+      "externalRequestsAllowed": 0,
+      "realAdClicks": 0,
+      "realImpressions": 0
+    },
+    "decisions": 40,
+    "reviewedRoutes": {
+      "pages": 50,
+      "clicks": 80,
+      "adClicks": 0,
+      "externalAllowed": 0,
+      "failures": 0
+    },
+    "native": {
+      "legacyPlacements": 6,
+      "keepReplaceConditions": 4,
+      "ownershipConditions": 33,
+      "handoffConditions": 3,
+      "phevConditions": 9,
+      "fundingConditions": 8,
+      "visibilityConditions": 12,
+      "aliases": 2,
+      "externalAllowed": 0,
+      "realAdClicks": 0
+    },
+    "network": "OS loopback-only isolated namespace",
+    "seoLockPages": 27,
+    "seoLockChanged": 0
+  },
+  "production": {
+    "unchanged": true,
+    "source": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+    "lastVerifiedWorkerVersion": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+    "formalProductionPreapproval": false,
+    "ownerApprovalRequired": true,
+    "oldFixedWorkflowRerunProhibited": true
+  },
+  "limitations": [
+    "Standalone candidate QA, not the protected production run's same-run preapproval or live rollback verification.",
+    "Rakuten creative remains inactive and is not in the 64-slot package.",
+    "Observed ad measurement normalization and conversions require settled post-change data; QA cannot prove real user measurement outcomes.",
+    "Free billing display has possible delay; no paid plan or settings changed."
+  ]
+}
