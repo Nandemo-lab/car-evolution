@@ -1,0 +1,44 @@
+{
+  "offlineArchiveChain": "verified",
+  "pins": {
+    "candidate": {
+      "run": 50561904193,
+      "artifact": 17339935643,
+      "sha256": "72ac4a8ce0885953477d733bd11e0dfeca204ef21b00dde521a28c563cb666cc",
+      "workflow": "f1cbc6022043f42ef70843ff39965fefc97cc579",
+      "source": "322ab9bf48d7e8d896a99a04a2b93c9a5c2c99db"
+    },
+    "production": {
+      "run": 50411849100,
+      "artifact": 17280238269,
+      "sha256": "050e8925b6907c010f1b4d856923fc19fe6b55cd55f7d332cf09fbd2f0ea6ed6",
+      "workflow": "a6b02701a3195e6a727a5517987e626cf4fe8750",
+      "source": "d1e6eb6465a6c5a66255acb163c2f3e621303bbf"
+    },
+    "previous_preapproval": {
+      "run": 50411849100,
+      "artifact": 17277218923,
+      "sha256": "57d703f3292f8bc78350796bbdba41b7b0c6ca695655fe27d17d824f79fc134b"
+    }
+  },
+  "protectedPathHash": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "publicPaths": 1018,
+  "heldPaths": 25,
+  "previousSlots": 64,
+  "candidateSlots": 64,
+  "candidateAdConditions": 192,
+  "localPackageBytesMatch": true,
+  "candidatePackageHash": {
+    "files": 1596,
+    "digest": "a4b35404d9e0438c14f54db648ad0714af4164a1dde18f649e8efa29faab13d0"
+  },
+  "workerRuntimePassed": true,
+  "previousApprovalProofByteIdentical": true,
+  "previousStageProofByteIdentical": true,
+  "lastVerifiedWorker": "1719941a-446a-49ab-ba9f-108af94e59cc",
+  "realAdClicks": 0,
+  "realImpressions": 0,
+  "formalProductionPreapproval": false,
+  "publicationPerformed": false,
+  "note": "Isolated Worker and prior release archive verification only; no current approval or publication."
+}
