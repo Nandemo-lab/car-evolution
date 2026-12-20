@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      SOURCE: cae54c445678a48a7eed7b8a489aed426393a21c
+      SOURCE: c8c691e7fc47df0e4b6baa8b8884818553fa29d0
       REVIEW: ${{ github.sha }}
       WRANGLER_SEND_METRICS: 'false'
       CI: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cae54c445678a48a7eed7b8a489aed426393a21c
+          ref: c8c691e7fc47df0e4b6baa8b8884818553fa29d0
           path: candidate
           persist-credentials: false
       - uses: actions/checkout@v4
