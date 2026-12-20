@@ -13,7 +13,7 @@ const joint=report([row([source,'desktop',destination],'eventCount',3)])
 const input={release,window,pages,base,joint,destinationRegistered:true}
 test('reconciles per-source/device and known destination without claiming conversion',()=>{
  const r=summary(input)
- assert.equal(r.status,'reported-events-reconciled');assert.equal(r.routeCount,33);assert.equal(r.sourceCount,23)
+ assert.equal(r.status,'reported-events-reconciled');assert.equal(r.routeCount,36);assert.equal(r.sourceCount,24)
  assert.equal(r.routeEventsReported,3);assert.equal(r.verifiedDestinationEventsReported,3)
  const x=r.perSource.find(x=>x.source===source);assert.equal(x.eventsPerPv,0.3);assert.equal(x.destinations[0].byDevice.desktop,3)
  assert.equal(r.perSource.find(x=>x.source!==source).reportedRouteEvents,null)
@@ -47,7 +47,7 @@ test('optional API collector is read-only, route queries scoped, GA4 only holds 
    return ok({rows:[{dimensionValues:d,metricValues:b.metrics.map(()=>({value:'3'}))}],rowCount:1,metadata:{timeZone:'Asia/Tokyo',subjectToThresholding:false,dataLossFromOtherRow:false}})
  }})
  const routeQueries=calls.filter(b=>b.dimensionFilter?.andGroup)
- assert.equal(routeQueries.length,2);assert.equal(routeQueries[0].dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length,23)
+ assert.equal(routeQueries.length,2);assert.equal(routeQueries[0].dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length,24)
  assert.equal(routeQueries[1].dimensions[2].name,'customEvent:destination')
  assert.equal(result.details.reviewedPurchaseRoutes.status,'reported-events-reconciled')
  assert(result.periods.every(p=>p.gsc.status==='skipped'))

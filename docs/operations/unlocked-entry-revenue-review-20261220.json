@@ -1,0 +1,361 @@
+{
+  "site": "carvista.jp",
+  "status": "candidate-only-not-published",
+  "sourceProduction": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "sourceCandidate": "0f01818b0782e7c0421655021a5665b3a951384e",
+  "ga4": {
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-20",
+      "partialLatestDay": true
+    },
+    "pageViews": 1541,
+    "top25Pv": 601,
+    "locked": 11,
+    "unlocked": 14,
+    "unlockedPv": 354
+  },
+  "rows": [
+    {
+      "path": "/",
+      "pv": 52,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "navigation",
+      "review": "総合入口・車種検索と比較から判断記事へ。広告を直置きする根拠はない。",
+      "routes": [],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "navigation-only"
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "pv": 37,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "model-overview",
+      "review": "年次・グレード・用品の比較。2026 Z AdventureとZを中古で照合する既存購入記事へ。",
+      "routes": [
+        {
+          "to": "/corollacross-2026-z-adventure-exterior-used.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "年次と仕様を個体ごとに確認"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/n-box-jf1-zenki-kouki.html",
+      "pv": 37,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 19,
+        "impressions": 578,
+        "ctrPercent": 3.3,
+        "avgPosition": 7.3
+      },
+      "intent": "generation-comparison",
+      "review": "前後期に絞った中古候補。個体条件・見積比較の既存購入導線を観測。",
+      "routes": [
+        {
+          "to": "/n-box-jf1-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "JF1中古個体の確認"
+        },
+        {
+          "to": "/nbox-jf1-2015-turbo-slide-rear-seat-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "2015年型の座席とターボ"
+        },
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "整備・保証込み見積比較"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "observe-existing-contextual-link"
+    },
+    {
+      "path": "/tanto-la600s-zenki-kouki.html",
+      "pv": 35,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 16,
+        "impressions": 447,
+        "ctrPercent": 3.6,
+        "avgPosition": 7.8
+      },
+      "intent": "generation-comparison",
+      "review": "同一LA600Sの前後期識別。LA650Sへの乗り換えを検討する利用者のみ別世代比較へ。",
+      "routes": [
+        {
+          "to": "/tanto-la600s-vs-la650s.html",
+          "program": "valuation",
+          "state": "present-in-reviewed-source",
+          "reason": "買い替え検討者の世代比較"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "observe-existing-contextual-link"
+    },
+    {
+      "path": "/cx-5-kf-vs-km.html",
+      "pv": 29,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 23,
+        "impressions": 249,
+        "ctrPercent": 9.2,
+        "avgPosition": 4.9
+      },
+      "intent": "generation-comparison",
+      "review": "保存GSC23クリック・順位4.9の比較入口。KF中古とKM新型の家族予算に一致する既存購入枠ページへテキスト導線を追加。",
+      "routes": [
+        {
+          "to": "/cx5-kf-2023-sports-vs-km-2026-l-ff-family-budget.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "新旧候補の現金・車庫・実車条件"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/cars/kicks.html",
+      "pv": 27,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "model-overview",
+      "review": "世代・グレード・荷室を比較。キックス固有の承認購入枠なし。車庫・燃費判断記事を優先。 P15中古だけを条件に、納車整備、保証対象と免責の整理。P16新車広告へ強制しない。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "P15中古だけを条件に、納車整備、保証対象と免責の整理。P16新車広告へ強制しない。"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "pv": 22,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "purchase-tool",
+      "review": "候補選択と共通仕様比較。既存の車庫・中古見積チェックへ中立に誘導。個人の購入意欲や広告案件は未確定。",
+      "routes": [],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "independent-editorial-review"
+    },
+    {
+      "path": "/cars/n-one.html",
+      "pv": 18,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 6,
+        "impressions": 183,
+        "ctrPercent": 3.3,
+        "avgPosition": 7.5
+      },
+      "intent": "model-overview",
+      "review": "型式と世代識別・低全高等の仕様確認。GSC順位7.5でも購入意欲や案件適合は未確認。 JG1/JG3中古の支払総額・保証範囲・納車整備。既存型式説明の後段。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "JG1/JG3中古の支払総額・保証範囲・納車整備。既存型式説明の後段。"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/delica-mini-b3-vs-ba.html",
+      "pv": 18,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "generation-comparison",
+      "review": "初代B3系中古を候補にする利用者向け。BA系との比較と混同せず、タントLA650との中古乗降比較を案内。",
+      "routes": [
+        {
+          "to": "/tanto-la650-delicamini-b3-used-family.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "初代B3系に限定した中古家族比較"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/vezel-ru-vs-rv.html",
+      "pv": 18,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "generation-comparison",
+      "review": "初代・2代目の世代選択。公式の装備・燃費を比較する記事、固有承認枠なし。 RU/RVの中古候補確定後に購入総額、保証と別途整備を揃えるための共通手順。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "RU/RVの中古候補確定後に購入総額、保証と別途整備を揃えるための共通手順。"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/cars/freed.html",
+      "pv": 16,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "model-overview",
+      "review": "中古GB/GT系の座席・動力・家族条件。既存中古比較へ。",
+      "routes": [
+        {
+          "to": "/freed-2024-seats-used-check.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "GT系座席"
+        },
+        {
+          "to": "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "世代別HEV方式"
+        },
+        {
+          "to": "/sienta-freed-family-compare.html",
+          "program": "purchase",
+          "state": "present-in-reviewed-source",
+          "reason": "家族候補比較"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "observe-existing-contextual-link"
+    },
+    {
+      "path": "/cars/aqua.html",
+      "pv": 15,
+      "locked": false,
+      "gscHistorical": null,
+      "intent": "model-overview",
+      "review": "初代と2代目の年次・動力。初代NHP10のL/S中古値・装備確認への直接リンクを追加。",
+      "routes": [
+        {
+          "to": "/aqua-nhp10-2011-l-vs-s-ff-used-value.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "初代L/Sの中古選び"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    },
+    {
+      "path": "/freed-gen1-vs-gen2.html",
+      "pv": 15,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 8,
+        "impressions": 245,
+        "ctrPercent": 3.3,
+        "avgPosition": 12.7
+      },
+      "intent": "generation-comparison",
+      "review": "Existing three related purchase links, now include in the existing route event allowlist; no HTML change",
+      "routes": [
+        {
+          "to": "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+          "program": "purchase"
+        },
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase"
+        },
+        {
+          "to": "/freed-gb5-used-check.html",
+          "program": "valuation"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "extend-existing-route-event"
+    },
+    {
+      "path": "/vezel-2024-vs-2026.html",
+      "pv": 15,
+      "locked": false,
+      "gscHistorical": {
+        "period": {
+          "start": "2026-11-20",
+          "end": "2026-12-17"
+        },
+        "clicks": 7,
+        "impressions": 201,
+        "ctrPercent": 3.5,
+        "avgPosition": 5.3
+      },
+      "intent": "generation-comparison",
+      "review": "年次の改良境界を正確に回答。GSC順位5.3の情報比較入口だが固有承認枠なし。 2024/2026仕様の中古を買う場合のみ任意保険とローン・購入時現金の見積手順。",
+      "routes": [
+        {
+          "to": "/used-car-delivery-cash-optional-insurance-loan.html",
+          "program": "insurance",
+          "state": "candidate-added-not-published",
+          "reason": "2024/2026仕様の中古を買う場合のみ任意保険とローン・購入時現金の見積手順。"
+        }
+      ],
+      "directAd": "hold; no additional ad placement authorization or evidence",
+      "action": "candidate-contextual-link"
+    }
+  ],
+  "cohort": {
+    "previousSources": 23,
+    "previousRoutePairs": 33,
+    "proposedSources": 24,
+    "proposedRoutePairs": 36,
+    "observeOnlyFromFullDayAfterExactApprovedRelease": true,
+    "noRetroactiveScopeChange": true
+  },
+  "adDecision": {
+    "directAdditionalSlots": 0,
+    "retainExisting64": true,
+    "rakuten": "approved 002, payout 750 JPY; prior two candidate pages absent in month-to-date displayed GA4; higher traffic entries are mainly generation identification. Do not place directly or replace Carnext/Insweb. FREED 15PV is used purchase comparison not inspection booking intent; existing related vehicle inspection guide has no observed row in GA4. Retain approved inactive pilot pending proof of qualified user intent and route-specific authorization."
+  },
+  "gates": {
+    "lock27Unchanged": true,
+    "held25Unchanged": true,
+    "adHtmlUnchanged": true,
+    "liveRelease": false
+  }
+}

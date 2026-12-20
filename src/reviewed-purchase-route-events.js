@@ -1,4 +1,6 @@
-// Only the 23 editorial entry pages and 33 reviewed internal route pairs.
+// Only 24 reviewed editorial entry pages and 36 internal route pairs.
+// The 2026-12-20 top-entry review remains the original 23/33 cohort; the
+// later FREED 3-route extension is measured only after its own release.
 // Keep in sync with docs/operations/affiliate-top-entry-review-20261220.json;
 // no user input, query, fragment, affiliate URL or tracking identifier is sent.
 const reviewedRoutes = new Map(Object.entries({
@@ -57,6 +59,11 @@ const reviewedRoutes = new Map(Object.entries({
   "/cars/spacia.html": [
     "/spacia-mk53s-used-check.html",
     "/spacia-mk54s-vs-mk94s-2023-custom-xs-used.html"
+  ],
+  "/freed-gen1-vs-gen2.html": [
+    "/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html",
+    "/used-car-estimate-repair-warranty-total.html",
+    "/freed-gb5-used-check.html"
   ],
   "/cars/freed.html": [
     "/freed-2024-seats-used-check.html",

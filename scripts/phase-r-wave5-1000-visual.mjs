@@ -1,3 +1,4 @@
+import { installQaNetworkGuard , qaFirstPartyUrl } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -18,9 +19,8 @@ const browser = await chromium.launch({ headless: true,
   ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) })
 try {
   for (const width of [375, 390, 430, 1440]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 } })
-    await context.route(/https:\/\/(?:px\.a8\.net|www\d+\.a8\.net|www\.googletagmanager\.com)\//,
-      route => route.fulfill({ status: 200, body: '' }))
+    const context = await browser.newContext({ serviceWorkers:'block', viewport: { width, height: 900 } })
+    await installQaNetworkGuard(context,origin)
     for (const path of inspected) {
       const page = await context.newPage()
       try {
@@ -52,10 +52,10 @@ try {
     }
     await context.close()
   }
-  const context = await browser.newContext()
+  const context = await browser.newContext({serviceWorkers:'block'})
   try {
     for (const path of manifest.deferredWithoutRedirect) {
-      const response = await context.request.get(new URL(path, origin).href, { maxRedirects: 0 })
+      const response = await context.request.get(qaFirstPartyUrl(origin,path), { maxRedirects: 0 })
       assert.equal(response.status(), 404, `${path}: unpublished URL exposed`)
     }
   } finally { await context.close() }

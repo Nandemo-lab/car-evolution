@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import { chromium } from 'playwright'
 import { mkdir } from 'node:fs/promises'
 
@@ -10,8 +11,10 @@ const browser = await chromium.launch({ headless: true })
 const results = []
 try {
   for (const width of widths) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1,
+    const context = await browser.newContext({ serviceWorkers:'block', viewport: { width, height: 900 }, deviceScaleFactor: 1,
       isMobile: width < 700, hasTouch: width < 700 })
+    await installQaNetworkGuard(context,base)
+    const page=await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const response = await page.goto(base + path, { waitUntil: 'networkidle' })
@@ -31,7 +34,7 @@ try {
     const passed = response?.status() === 200 && canonical === 'https://carvista.jp' + path &&
       overflow <= 1 && reversed && stale && errors.length === 0
     results.push({ width, status: response?.status(), canonical, overflow, reversed, stale, errors, passed })
-    await page.close()
+    await context.close()
   }
 } finally {
   await browser.close()

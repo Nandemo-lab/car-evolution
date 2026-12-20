@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const origin=process.argv[2]||'http://127.0.0.1:4391'
@@ -11,7 +12,7 @@ let blocked=0,conditions=0,links=0
 try{
  for(const width of [375,390,430,1440]){
   const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'})
-  await ctx.route('**/*',r=>{if(new URL(r.request().url()).origin===origin)return r.continue();blocked++;return r.abort()})
+  await installQaNetworkGuard(ctx,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
   for(const [path,expected] of Object.entries(targets)){
    const page=await ctx.newPage()
    assert.equal((await page.goto(origin+path,{waitUntil:'domcontentloaded'})).status(),200)
@@ -22,7 +23,7 @@ try{
    for(const destination of expected){
     const link=section.locator('a').filter({hasText:await section.locator('a[href="'+destination+'"]').textContent()})
     assert(await link.isVisible())
-    assert.equal((await ctx.request.get(origin+destination)).status(),200)
+    assert.equal((await ctx.request.get(origin+destination,{maxRedirects:0})).status(),200)
     links++
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+path+' '+width)

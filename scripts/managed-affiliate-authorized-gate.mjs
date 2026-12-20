@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -26,8 +27,8 @@ const browser=await chromium.launch({headless:true})
 let mobile=0,blocked=0
 try{
   for(const width of [375,390,430]){
-    const context=await browser.newContext({viewport:{width,height:844}})
-    await context.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();blocked++;return r.abort()})
+    const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:844}})
+    await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
     const page=await context.newPage()
     for(const offer of offers){
       assert.ok(offer)

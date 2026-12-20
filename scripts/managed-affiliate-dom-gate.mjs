@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -35,8 +36,9 @@ const browser=await chromium.launch({headless:true})
 let blocked=0
 try{
   for(const width of [375,390,430]){
-    const page=await browser.newPage({viewport:{width,height:844}})
-    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/'))return r.continue();blocked++;return r.abort()})
+    const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:844}})
+    await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
+    const page=await context.newPage()
     await page.goto(origin,{waitUntil:'load'})
     await page.waitForFunction(()=>window.fixture?.mounted===true)
     const state=await page.evaluate(()=>{
@@ -62,7 +64,7 @@ try{
     assert.equal(events.staleAllowed,false)
     assert.equal(events.remaining,0)
     assert.doesNotMatch(JSON.stringify(events.events),/a8mat|https:\/\//)
-    await page.close()
+    await context.close()
   }
   console.log(JSON.stringify({mobileConditions:3,fixtureOnly:true,externalRequestsIntercepted:blocked,outboundAdvertisingRequests:0,staleNavigationBlocked:true}))
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 // Run only against a locally served packaged candidate. Never navigate or
 // click the supplied advertiser link; abort analytics and all third-party requests.
 import assert from 'node:assert/strict'
@@ -14,11 +15,9 @@ try {
     ['/noah-80-vs-90.html','[data-referral="valuation"]','view_legacy_affiliate','comparison-before-more']
   ]
   for(const [path,selector,eventName,slot] of cases) for(const width of [375,390,1440]) {
-    const page=await browser.newPage({viewport:{width,height:900}})
-    await page.route('**/*',route=>{
-      if(route.request().url().startsWith(origin+'/')) return route.continue()
-      blocked++;return route.abort()
-    })
+    const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:900}})
+    await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
+    const page=await context.newPage()
     await page.addInitScript(()=>{
       window.__carvistaVisibilityQA=[]
       window.addEventListener('carvista:analytics',e=>{
@@ -57,10 +56,11 @@ try {
     assert.equal(events.filter(e=>e.name===eventName).length,1)
     assert.equal(events.filter(e=>['click_used_car_search','click_vehicle_valuation'].includes(e.name)).length,0)
     checked.push({path,width,eventName,slot,localDwellEvents:1,localClickEvents:0})
-    await page.close()
+    await context.close()
   }
-  const page=await browser.newPage({viewport:{width:390,height:900}})
-  await page.route('**/*',route=>{if(route.request().url().startsWith(origin+'/'))return route.continue();blocked++;return route.abort()})
+  const context=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:900}})
+  await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
+  const page=await context.newPage()
   await page.addInitScript(()=>{window.__carvistaVisibilityQA=[];window.addEventListener('carvista:analytics',e=>window.__carvistaVisibilityQA.push(e.detail))})
   await page.goto(origin+'/voxy-90-gas-vs-hybrid-choice.html')
   const form=page.locator('form[data-ownership-calculator]')
@@ -75,6 +75,6 @@ try {
   assert.equal(followup[0].parameters.decision_context,'recent_tool')
   assert.doesNotMatch(JSON.stringify(followup),/14235|181\.5|3012345|3354321/)
   assert.equal((await page.evaluate(()=>window.__carvistaVisibilityQA)).filter(e=>['click_used_car_search','click_vehicle_valuation'].includes(e.name)).length,0)
-  await page.close()
+  await context.close()
   console.log(JSON.stringify({checked,decisionContextChecked:true,externalRequestsBlocked:blocked,externalRequestsAllowed:0,realAdClicks:0,realAdImpressions:0}))
 } finally { await browser.close() }

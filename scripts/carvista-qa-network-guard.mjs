@@ -20,36 +20,61 @@ export function qaNetworkAction(origin, url, method, type) {
     return 'deny'
   } catch { return 'deny' }
 }
-export async function installQaNetworkGuard(context, origin) {
+// The shared policy is installed on a service-worker-blocked context, before any page exists.
+export async function installQaNetworkGuard(context, origin, onDecision = () => {}) {
   validateQaOrigin(origin)
+  return installReadOnlyGuard(context, req => qaNetworkAction(origin, req.url(), req.method(), req.resourceType()), onDecision)
+}
+// Official-source discovery has an explicit manufacturer/delegated-host allowlist,
+// never the site's affiliate/analytics domains. No browser traffic is followed
+// across an HTTP redirect; an unexpected redirect is an acquisition hold.
+export async function installOfficialResearchNetworkGuard(context, allowOfficial) {
+  if (typeof allowOfficial !== 'function') throw Error('Official research allowlist required')
+  return installReadOnlyGuard(context, req => {
+    try {
+      const u=new URL(req.url())
+      if (!['GET','HEAD'].includes(req.method()) || u.protocol!=='https:' || u.username || u.password || u.port ||
+          /(^|\.)(?:a8\.net|google-analytics\.com|googletagmanager\.com|cloudflareinsights\.com)$/.test(u.hostname)) return 'deny'
+      return allowOfficial(u.href)===true ? 'first-party' : 'deny'
+    } catch { return 'deny' }
+  })
+}
+async function installReadOnlyGuard(context, classify, onDecision = () => {}) {
   const stats = { firstParty: 0, mockedPixel: 0, mockedScript: 0, denied: 0, deniedRedirect: 0, fetchFailure: 0 }
   if (typeof context.routeWebSocket !== 'function') throw new Error('QA requires WebSocket interception support')
-  await context.routeWebSocket('**/*', ws => { stats.denied++; ws.close() })
+  await context.routeWebSocket('**/*', ws => { stats.denied++; onDecision('deny-websocket', null); return ws.close() })
   await context.route('**/*', async route => {
     const req = route.request()
-    const action = qaNetworkAction(origin, req.url(), req.method(), req.resourceType())
+    const action = classify(req)
     if (action === 'pixel') {
-      stats.mockedPixel++
+      stats.mockedPixel++; onDecision('pixel', req)
       return route.fulfill({status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64')})
     }
     if (action === 'script') {
-      stats.mockedScript++
+      stats.mockedScript++; onDecision('script', req)
       return route.fulfill({status: 200, contentType: 'application/javascript', body: ''})
     }
     if (action === 'first-party') {
       let response
       try { response = await route.fetch({maxRedirects: 0, maxRetries: 0}) }
-      catch { stats.fetchFailure++; return route.abort('failed') }
+      catch { stats.fetchFailure++; onDecision('fetch-failure', req); return route.abort('failed') }
       if (response.status() >= 300 && response.status() < 400 && response.headers().location) {
-        stats.deniedRedirect++
+        stats.deniedRedirect++; onDecision('deny-redirect', req)
         await response.dispose()
         return route.abort('blockedbyclient')
       }
-      stats.firstParty++
+      stats.firstParty++; onDecision('first-party', req)
       try { return await route.fulfill({response}) } finally { await response.dispose() }
     }
-    stats.denied++
+    stats.denied++; onDecision('deny', req)
     return route.abort('blockedbyclient')
   })
   return stats
+}
+
+export function qaFirstPartyUrl(origin,path){
+  validateQaOrigin(origin)
+  const url=new URL(path,origin)
+  if(url.origin!==origin||url.username||url.password)throw Error('Non-first-party QA API URL')
+  return url.href
 }

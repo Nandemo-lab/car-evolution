@@ -16,7 +16,7 @@ const local = await start((req,res)=>{
   res.setHeader('Content-Type','text/html')
   res.end('<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/asset.js"></script><img src="https://www10.a8.net/0.gif?fixture=1"><img src="https://www19.a8.net/0.gif?fixture=1"><img src="https://www15.a8.net/0.gif?fixture=1"><img src="https://www12.a8.net/0.gif?fixture=1"><img src="'+external.origin+'/pixel"><img src="/bounce"><script src="https://www.googletagmanager.com/gtag/js?fixture=1"></script><a href="https://px.a8.net/fixture">never click</a><script>fetch("/write",{method:"POST"}).catch(()=>{});fetch("'+external.origin+'/analytics").catch(()=>{});try{new WebSocket("'+external.origin.replace('http','ws')+'/socket")}catch{}</script>')
 })
-const browser = await chromium.launch({headless:true, executablePath:process.env.CARVISTA_BROWSER_BIN || undefined})
+const browser = await chromium.launch({headless:true, args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'], executablePath:process.env.CARVISTA_BROWSER_BIN || undefined})
 try {
   assert.equal(validateQaOrigin('https://carvista.jp'),'https://carvista.jp')
   for(const bad of ['https://carvista.jp.evil.invalid','https://carvista.jp/','http://carvista.jp','https://evil.invalid']) assert.throws(()=>validateQaOrigin(bad))

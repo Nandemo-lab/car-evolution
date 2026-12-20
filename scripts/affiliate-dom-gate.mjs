@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -14,9 +15,9 @@ const creative = '4BGVY4+36WOJ6+32YG+HYFLU'
 const browser = await chromium.launch({ headless: true, ...(process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE
   ? { executablePath: process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  const context = await browser.newContext({ serviceWorkers:'block', viewport: { width: 390, height: 844 } })
   // The test inspects the approved markup without sending affiliate impressions.
-  await context.route(/https:\/\/(?:px\.a8\.net|www\d+\.a8\.net)\//, route => route.fulfill({ status: 200, body: '' }))
+  await installQaNetworkGuard(context,origin)
   for (const path of pages) {
     if (standalone.has(path)) {
       const html = await readFile('dist' + path, 'utf8')

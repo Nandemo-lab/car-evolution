@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import { chromium } from 'playwright'
 import { mkdir, writeFile } from 'node:fs/promises'
 
@@ -53,8 +54,8 @@ const browser = await chromium.launch({ headless: true, ...(process.env.MOBILE_Q
   ? { executablePath: process.env.MOBILE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
   for (const width of widths) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
-    if (production) await context.route('**/googletagmanager.com/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
+    const context = await browser.newContext({serviceWorkers:'block', viewport: { width, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })
+    await installQaNetworkGuard(context,base)
     for (const path of pages) {
       const page = await context.newPage()
       await page.addInitScript(() => {
@@ -584,7 +585,8 @@ try {
   if (!production) {
     const pcWidth = Number(process.env.MOBILE_QA_PC_WIDTH || 1280)
     if (!Number.isInteger(pcWidth) || pcWidth < 320 || pcWidth > 2000) throw new Error('Invalid PC QA width')
-    const context = await browser.newContext({ viewport: { width: pcWidth, height: 900 }, deviceScaleFactor: 1 })
+    const context = await browser.newContext({serviceWorkers:'block', viewport: { width: pcWidth, height: 900 }, deviceScaleFactor: 1 })
+    await installQaNetworkGuard(context,base)
     const pcPages = process.env.MOBILE_QA_PC_PATHS?.split(',') || ['/', '/sienta-10-model-codes.html', '/noah-60-vs-70.html', '/cars/noah.html', '/voxy-80-used-check.html', '/n-box-jf1-used-check.html', '/noah-voxy-80-used-compare.html', '/used-car-estimate-compare.html']
     for (const path of pcPages) {
       const page = await context.newPage()

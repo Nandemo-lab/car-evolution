@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {reviewedPurchaseRouteClickDetails as details} from '../src/reviewed-purchase-route-events.js'
+import {reviewedPurchaseRouteClickDetails as details, reviewedPurchaseRoutePairs} from '../src/reviewed-purchase-route-events.js'
 const origin='https://carvista.jp'
 const anchor=(href, commerce=false)=>({getAttribute:n=>n==='href'?href:null,hasAttribute:n=>commerce&&n==='data-commerce-step'})
 const review=JSON.parse(readFileSync(new URL('../docs/operations/affiliate-top-entry-review-20261220.json',import.meta.url),'utf8'))
@@ -26,4 +26,15 @@ test('reject external, non-reviewed, credential-bearing, commerce and unknown li
 test('existing purchase-tool listener has precedence and no duplicate analytics dispatch',()=>{
   const code=readFileSync(new URL('../src/analytics.js',import.meta.url),'utf8')
   assert.match(code,/purchaseToolClickDetails\(link,[\s\S]*?\|\| reviewedPurchaseRouteClickDetails\(link,[\s\S]*?if \(details\) trackEvent\(details.name, details.parameters\)/)
+})
+
+test('FREED comparison extension measures existing three editorial routes only',()=>{
+ const from='/freed-gen1-vs-gen2.html'
+ const expected=['/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html','/used-car-estimate-repair-warranty-total.html','/freed-gb5-used-check.html']
+ const pairs=reviewedPurchaseRoutePairs()
+ assert.equal(pairs.length,36);assert.equal(new Set(pairs.map(p=>p.source)).size,24)
+ assert.deepEqual(pairs.filter(r=>r.source===from).map(r=>r.destination),expected)
+ for(const to of expected)assert.deepEqual(details(anchor(to+'?private=1#quote'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})
+ assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
+ assert.equal(details(anchor('/cars/freed.html'),from,origin),null)
 })
