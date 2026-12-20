@@ -1,6 +1,6 @@
 {
   "site": "carvista.jp",
-  "reviewedSourceSha": "f4b61bea2f2001336013bf90e062f7e122140820",
+  "reviewedSourceSha": "b726175b6d4ded8ac415214cb01d7b1d9ddb69a9",
   "period": {
     "start": "2026-11-22",
     "end": "2026-12-19"
@@ -65,7 +65,18 @@
         "index.html"
       ],
       "reason": "総合入口・車種検索と比較から判断記事へ。広告を直置きする根拠はない。",
-      "routes": []
+      "routes": [],
+      "placementDecision": {
+        "type": "no-ad",
+        "directPlacementAuthorized": false,
+        "decisionStage": "navigation",
+        "directPlacementReason": "中立的な総合入口または比較機能。特定案件の意思を推測せず直接広告を掲載しない。",
+        "userValue": "比較・検索・選択を妨げず、ユーザーの判断を優先。",
+        "intendedPosition": "none",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/n-box-jf1-zenki-kouki.html",
@@ -94,7 +105,18 @@
           "state": "present-in-reviewed-source",
           "reason": "整備・保証込み見積比較"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/tanto-la600s-zenki-kouki.html",
@@ -111,7 +133,18 @@
           "state": "present-in-reviewed-source",
           "reason": "買い替え検討者の世代比較"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/noah-80-vs-90.html",
@@ -146,29 +179,76 @@
           "state": "candidate-added-not-published",
           "reason": "新旧候補の現金・車庫・実車条件"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/vezel.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/vezel.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "初代と2代目・改良差・駆動の確認。ヴェゼル固有の既存承認購入枠なし。まず仕様比較を維持し、広告を無理に合わせない。",
-      "routes": []
+      "reason": "初代と2代目・改良差・駆動の確認。ヴェゼル固有の既存承認購入枠なし。まず仕様比較を維持し、広告を無理に合わせない。 中古RU/RVの年式・動力を確定後、見積・保証の共通手順。車種固有価格と誤認させない。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "中古RU/RVの年式・動力を確定後、見積・保証の共通手順。車種固有価格と誤認させない。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/kicks.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/kicks.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "世代・グレード・荷室を比較。キックス固有の承認購入枠なし。車庫・燃費判断記事を優先。",
-      "routes": []
+      "reason": "世代・グレード・荷室を比較。キックス固有の承認購入枠なし。車庫・燃費判断記事を優先。 P15中古だけを条件に、納車整備、保証対象と免責の整理。P16新車広告へ強制しない。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "P15中古だけを条件に、納車整備、保証対象と免責の整理。P16新車広告へ強制しない。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/n-box.html",
@@ -198,7 +278,18 @@
           "state": "present-in-reviewed-source",
           "reason": "3代目中古"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/corolla-cross.html",
@@ -216,7 +307,18 @@
           "state": "candidate-added-not-published",
           "reason": "年次と仕様を個体ごとに確認"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/voxy-80-zenki-kouki.html",
@@ -252,7 +354,18 @@
           "state": "candidate-added-not-published",
           "reason": "家族予算・車庫条件"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/prius.html",
@@ -276,29 +389,76 @@
           "state": "present-in-reviewed-source",
           "reason": "PHV座席年次を確認"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/hustler.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/hustler.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "NA/ターボ・2WD/4WDの用途・年額費用を先に比較。固有の承認購入枠なし。",
-      "routes": []
+      "reason": "NA/ターボ・2WD/4WDの用途・年額費用を先に比較。固有の承認購入枠なし。 購入後の2WD/4WD・冬タイヤ・車検・保険の年額比較。個別保険料の断定なし。",
+      "routes": [
+        {
+          "to": "/car-tax-insurance-maintenance-budget.html",
+          "program": "insurance",
+          "state": "candidate-added-not-published",
+          "reason": "購入後の2WD/4WD・冬タイヤ・車検・保険の年額比較。個別保険料の断定なし。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/vellfire.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/vellfire.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "世代・動力・座席。兄弟車だけを理由に他車種向け広告を勧めない。比較の独自価値を維持。",
-      "routes": []
+      "reason": "世代・動力・座席。兄弟車だけを理由に他車種向け広告を勧めない。比較の独自価値を維持。 7人乗り用途だけに共通予算・保有費の比較例。6人PHEVは適用外。",
+      "routes": [
+        {
+          "to": "/seven-seat-compact-vs-minivan-total-budget.html",
+          "program": "insurance",
+          "state": "candidate-added-not-published",
+          "reason": "7人乗り用途だけに共通予算・保有費の比較例。6人PHEVは適用外。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/tanto.html",
@@ -334,17 +494,46 @@
           "state": "candidate-added-not-published",
           "reason": "初代B3系に限定した中古家族比較"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/vezel-ru-vs-rv.html",
       "intent": "generation-comparison",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/data/comparisons/vezel-ru-vs-rv.js"
       ],
-      "reason": "初代・2代目の世代選択。公式の装備・燃費を比較する記事、固有承認枠なし。",
-      "routes": []
+      "reason": "初代・2代目の世代選択。公式の装備・燃費を比較する記事、固有承認枠なし。 RU/RVの中古候補確定後に購入総額、保証と別途整備を揃えるための共通手順。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "RU/RVの中古候補確定後に購入総額、保証と別途整備を揃えるための共通手順。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/delica-mini.html",
@@ -368,7 +557,18 @@
           "state": "candidate-added-not-published",
           "reason": "初代中古の乗降確認"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/sienta.html",
@@ -392,7 +592,18 @@
           "state": "present-in-reviewed-source",
           "reason": "乗り換え時の2台費用"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/spacia.html",
@@ -416,7 +627,18 @@
           "state": "present-in-reviewed-source",
           "reason": "現行駆動と装備の確認"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/choose-two-vehicles.html",
@@ -427,7 +649,18 @@
         "src/compare-your-cars.js"
       ],
       "reason": "候補選択と共通仕様比較。既存の車庫・中古見積チェックへ中立に誘導。個人の購入意欲や広告案件は未確定。",
-      "routes": []
+      "routes": [],
+      "placementDecision": {
+        "type": "no-ad",
+        "directPlacementAuthorized": false,
+        "decisionStage": "neutral-comparison-tool",
+        "directPlacementReason": "中立的な総合入口または比較機能。特定案件の意思を推測せず直接広告を掲載しない。",
+        "userValue": "比較・検索・選択を妨げず、ユーザーの判断を優先。",
+        "intendedPosition": "none",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/freed.html",
@@ -457,28 +690,75 @@
           "state": "present-in-reviewed-source",
           "reason": "家族候補比較"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/vezel-2024-vs-2026.html",
       "intent": "generation-comparison",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/data/comparisons/vezel-2024-vs-2026.js"
       ],
-      "reason": "年次の改良境界を正確に回答。GSC順位5.3の情報比較入口だが固有承認枠なし。",
-      "routes": []
+      "reason": "年次の改良境界を正確に回答。GSC順位5.3の情報比較入口だが固有承認枠なし。 2024/2026仕様の中古を買う場合のみ任意保険とローン・購入時現金の見積手順。",
+      "routes": [
+        {
+          "to": "/used-car-delivery-cash-optional-insurance-loan.html",
+          "program": "insurance",
+          "state": "candidate-added-not-published",
+          "reason": "2024/2026仕様の中古を買う場合のみ任意保険とローン・購入時現金の見積手順。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "generation-identification-then-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "関連ガイド・判断情報に続くテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/n-one.html",
       "intent": "model-overview",
-      "action": "independent-editorial-review",
+      "action": "candidate-contextual-link",
       "sourceFiles": [
         "src/cars/n-one.js",
         "src/related-editorial-guides.js"
       ],
-      "reason": "型式と世代識別・低全高等の仕様確認。GSC順位7.5でも購入意欲や案件適合は未確認。",
-      "routes": []
+      "reason": "型式と世代識別・低全高等の仕様確認。GSC順位7.5でも購入意欲や案件適合は未確認。 JG1/JG3中古の支払総額・保証範囲・納車整備。既存型式説明の後段。",
+      "routes": [
+        {
+          "to": "/used-car-estimate-repair-warranty-total.html",
+          "program": "purchase",
+          "state": "candidate-added-not-published",
+          "reason": "JG1/JG3中古の支払総額・保証範囲・納車整備。既存型式説明の後段。"
+        }
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/alphard.html",
@@ -496,7 +776,18 @@
           "state": "present-in-reviewed-source",
           "reason": "30系中古V6改良差"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/aqua.html",
@@ -514,7 +805,18 @@
           "state": "candidate-added-not-published",
           "reason": "初代L/Sの中古選び"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/forester.html",
@@ -532,7 +834,18 @@
           "state": "candidate-added-not-published",
           "reason": "既存の年額維持費案内を実際の静的・動的HTMLで表示する修正（新規文言・新規広告ではない）"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     },
     {
       "path": "/cars/raize.html",
@@ -550,7 +863,18 @@
           "state": "present-in-reviewed-source",
           "reason": "納車現金と任意保険の別見積"
         }
-      ]
+      ],
+      "placementDecision": {
+        "type": "internal-link-only",
+        "directPlacementAuthorized": false,
+        "decisionStage": "model-identification-then-use-or-purchase-review",
+        "directPlacementReason": "一般的な車種・世代選択入口。正規承認済みの別ページへ任意の購入判断導線を置けるが、このURLの直接広告掲載条件・許可は未確認。",
+        "userValue": "型式・仕様の判断を終えた人が、価格・維持費・売却等の次の条件を自分で検討。",
+        "intendedPosition": "既存購入判断ガイドまたは既存関連ガイド内のテキスト導線",
+        "mobileVisibility": "candidate-specific-browser-qa-required",
+        "disclosure": "既存掲載先の広告開示を変更しない。今回の導線自体は広告タグを持たない。",
+        "approval": "A8再認証・追加直接掲載条件・必要な掲載URL提出が確認されるまで新規素材展開不可。"
+      }
     }
   ]
 }

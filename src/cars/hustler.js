@@ -51,6 +51,7 @@ export default {
   guides: [
     { href: '/hustler-2014-vs-2026-exterior.html', label: '初代と2026年型の顔と側面', description: '丸い灯火が共通でも2020年の世代交代と2026年改良は異なります。' },
     { href: '/cars/spacia.html', label: 'SPACIAの歴代を見る', title: 'SPACIA 歴代・型式', description: '同じスズキ軽でも、室内高とスライドドアを優先する候補。', image: '/images/cars/spacia/top-card-front-right-v2.png' },
+    { href: '/car-tax-insurance-maintenance-budget.html', label: '購入後の保有費と保険を年額にする', description: '2WD・4WDとターボを決めたら、冬タイヤ・税・車検・保険の費用を自分の条件で整理。リンク先のルーミーは費用計算の例です。' },
     { href: '/cars/jimny.html', label: 'JIMNY系を見る', title: 'JIMNY／SIERRA／NOMADE', description: '悪路性能とボディ区分を優先する場合の比較候補。', image: '/images/cars/jimny/top-card-front-right-v2.png' },
   ],
   seo: { title: 'ハスラー歴代の違い｜MR31S・MR92Sと2024・2026年改良 | CarVista', description: '初代MR31S／MR41S、2代目MR52S／MR92Sを写真と型式で判別。2024年・2026年改良後の違い、GとX、自然吸気とターボ、2WDと4WDを中古車選びの条件別に比較します。' },

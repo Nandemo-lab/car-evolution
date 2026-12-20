@@ -27,6 +27,7 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
   if(review?.site!=='carvista.jp'||!/^([a-f0-9]{40})$/.test(review?.reviewedSourceSha??'')||
      review?.period?.start!==ga.period.start||review?.period?.end!==ga.period.end||
      !Array.isArray(review?.rows)||review.rows.length!==top.length)throw Error('Review scope or period mismatch')
+  const explicitDecisions=review.rows.some(r=>r?.placementDecision!==undefined)
   const reviewed=new Map()
   for(const r of review.rows){
     if(!r||reviewed.has(r.path)||!intents.includes(r.intent)||!actions.includes(r.action)||
@@ -44,6 +45,14 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
     if(r.action==='candidate-contextual-link'&&!r.routes.some(x=>x.state==='candidate-added-not-published'))throw Error('Missing proposed route')
     if(r.action==='observe-existing-contextual-link'&&!r.routes.some(x=>x.state==='present-in-reviewed-source'))throw Error('Missing reviewed route')
     if(['navigation-only','independent-editorial-review'].includes(r.action)&&r.routes.length)throw Error('Unjustified route')
+    const d=r.placementDecision
+    if(explicitDecisions){
+      if(placed&&d!==undefined)throw Error('Existing placements cannot be reauthorized by an unplaced review')
+      if(!placed&&(!d||d.type!==(r.routes.length?'internal-link-only':'no-ad')||d.directPlacementAuthorized!==false||
+        !['navigation','neutral-comparison-tool','generation-identification-then-purchase-review','model-identification-then-use-or-purchase-review'].includes(d.decisionStage)||
+        ![d.directPlacementReason,d.userValue,d.intendedPosition,d.disclosure,d.approval].every(text)||
+        d.mobileVisibility!=='candidate-specific-browser-qa-required'||(d.type==='no-ad')!==(d.intendedPosition==='none')))throw Error('Invalid individual unplaced-page decision')
+    }
     reviewed.set(r.path,r)
   }
   const search=new Map(gsc.rows.map(([path,clicks,impressions,ctrPercent,position])=>[path,{clicks,impressions,ctrPercent,position}]))
@@ -68,13 +77,24 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
     const gsc=search.get(path)??null
     return {rank:index+1,path,pv,programs:memberships.get(path)??[],organicSearch:gsc,
       position4to20:gsc!==null?gsc.position>=4&&gsc.position<=20:null,metadataReviewState:gsc===null?null:metadataReviewState(path),
-      intent:r.intent,action:r.action,sourceFiles:r.sourceFiles,routes:r.routes,reason:r.reason,authorizePlacement:false}
+      intent:r.intent,action:r.action,placementDecision:r.placementDecision??null,sourceFiles:r.sourceFiles,routes:r.routes,reason:r.reason,authorizePlacement:false}
   })
   const grouped=Object.fromEntries(actions.map(action=>{
     const list=rows.filter(r=>r.action===action)
     return [action,{pages:list.length,pv:sum(list),paths:list.map(r=>r.path)}]
   }))
   const placed=rows.filter(r=>r.programs.length),unplaced=rows.filter(r=>!r.programs.length)
+  const unplacedDecisions=explicitDecisions?Object.fromEntries(['internal-link-only','no-ad'].map(type=>{
+    const list=unplaced.filter(r=>r.placementDecision.type===type)
+    return [type,{pages:list.length,pageViews:sum(list)}]
+  })):null
+  const pinnedObserved=prior.currentPinnedTraffic.observedPageViewSubtotal
+  const coverageScenario=pinnedObserved!==null&&ga.reportedPageViews>0&&pinnedObserved+sum(unplaced)<=ga.reportedPageViews?{
+    reportedPinnedPageViews:pinnedObserved,reportedPinnedPageViewShare:pinnedObserved/ga.reportedPageViews,
+    hypotheticalIfAllTopUnplacedWerePlaced:pinnedObserved+sum(unplaced),
+    hypotheticalShare:(pinnedObserved+sum(unplaced))/ga.reportedPageViews,
+    plannedNewDirectPlacements:0,guaranteesExposureOrRevenue:false
+  }:null
   const cutoff=rows.at(-1)?.pv??null
   const cutoffTiesOutsideReview=measured.slice(top.length).filter(([,pv])=>pv===cutoff).map(([path,pv])=>({path,pv}))
   return {status:'offline-editorial-review',reviewedSourceSha:review.reviewedSourceSha,productionSourceSha:pin.sourceSha,
@@ -82,7 +102,7 @@ export function topEntryMonetizationReview(xml,pin,gsc,ga,review){
     uniquePinnedPages:memberships.size,programMemberships:Object.values(programs).reduce((n,k)=>n+pin[k].length,0),
     overlappingPinnedPaths:[...memberships].filter(([,p])=>p.length>1).map(([path,programs])=>({path,programs})),
     totalReportedPageViews:ga.reportedPageViews,topPages:rows.length,topPageViews:sum(rows),topPlacedPages:placed.length,topPlacedPageViews:sum(placed),
-    topUnplacedPages:unplaced.length,topUnplacedPageViews:sum(unplaced),cutoffTiesOutsideReview,grouped,rows,searchQueue,
+    topUnplacedPages:unplaced.length,topUnplacedPageViews:sum(unplaced),cutoffTiesOutsideReview,grouped,rows,searchQueue,unplacedDecisions,coverageScenario,
     // Intent is editorial evidence, not a score derived from visits. GSC is
     // a separate saved window, and none of these reports proves attribution.
     proposedRoutes:rows.flatMap(r=>r.routes.filter(x=>x.state==='candidate-added-not-published').map(x=>({from:r.path,pv:r.pv,organicSearch:r.organicSearch,...x,authorizePlacement:false}))),

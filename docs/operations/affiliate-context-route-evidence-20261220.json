@@ -364,6 +364,55 @@
       "linkState": "candidate-added-not-published",
       "reason": "GA4 18PV、GSC保存25行では未測定。既存データ上の維持費案内を共通表示上限の明示的拡張で復元。",
       "from": "/cars/forester.html"
+    },
+    {
+      "from": "/cars/vezel.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "中古RU/RVの年式・動力を確定後、見積・保証の共通手順。車種固有価格と誤認させない。"
+    },
+    {
+      "from": "/cars/kicks.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "P15中古だけを条件に、納車整備、保証対象と免責の整理。P16新車広告へ強制しない。"
+    },
+    {
+      "from": "/cars/hustler.html",
+      "to": "/car-tax-insurance-maintenance-budget.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "購入後の2WD/4WD・冬タイヤ・車検・保険の年額比較。個別保険料の断定なし。"
+    },
+    {
+      "from": "/cars/vellfire.html",
+      "to": "/seven-seat-compact-vs-minivan-total-budget.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "7人乗り用途だけに共通予算・保有費の比較例。6人PHEVは適用外。"
+    },
+    {
+      "from": "/cars/n-one.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "JG1/JG3中古の支払総額・保証範囲・納車整備。既存型式説明の後段。"
+    },
+    {
+      "from": "/vezel-ru-vs-rv.html",
+      "to": "/used-car-estimate-repair-warranty-total.html",
+      "program": "purchase",
+      "linkState": "candidate-added-not-published",
+      "reason": "RU/RVの中古候補確定後に購入総額、保証と別途整備を揃えるための共通手順。"
+    },
+    {
+      "from": "/vezel-2024-vs-2026.html",
+      "to": "/used-car-delivery-cash-optional-insurance-loan.html",
+      "program": "insurance",
+      "linkState": "candidate-added-not-published",
+      "reason": "2024/2026仕様の中古を買う場合のみ任意保険とローン・購入時現金の見積手順。"
     }
   ],
   "additionalSource": {

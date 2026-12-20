@@ -58,6 +58,7 @@ export default {
     { title: '2025年変更を混ぜない', text: '2025年10月はG／X／HuNTへのCONNECT関連オプション追加と、e:HEV RSの追加。2026年改良とは別です。' },
     { title: '販売店で最終確認', text: '2024年と2026年のe:HEV Z・FF代表は同じRV5で、外寸4,340×1,790×1,590mmです。高さ1,600mmの車庫なら両方数値上10mmで、外装加飾の変更は入庫条件を改善しません。2025年の他グレード向けCONNECT追加やRS設定をZへ流用せず、車台番号で製造時期と装備票を照合。現車で通信機能・画面と必要なサービス条件を確認し、オプション、タイヤ、保証と売却手取りを含む総額を同日に見積もります。' },
   ],
+  purchaseLinks: [{ href: '/used-car-delivery-cash-optional-insurance-loan.html', title: '改良前後の候補購入に必要な現金を整理', text: '中古2024年仕様と2026年仕様を比較する場合、購入個体の見積書に任意保険とローン精算条件を反映。リンク先はシエンタを例にした手順で、ヴェゼルの保険料や価格ではありません。' }],
   links: [
     { title: 'VEZEL歴代・型式', text: '初代RU系と2代目RV系の進化を見る。', href: '/cars/vezel.html', image: '/images/cars/vezel/gen1-2013-hybrid-z-ff-v1.png' },
     { title: '型式から探す', text: 'RU／RVの型式から世代を絞り込む。', href: '/#model-finder', image: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png' },

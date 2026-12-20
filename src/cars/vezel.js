@@ -133,6 +133,7 @@ export default {
   guides: [
 {"href":"/vezel-ru-vs-rv.html","label":"発売時Z・FFの実車比較へ","title":"ヴェゼルRU系とRV系の違い","description":"2013年HYBRID Zと2021年e:HEV Zの寸法、駆動方式、購入個体の照合へ進む。","image":"/images/cars/vezel/rv5-2021-ehev-z.webp"},
     { href: '/vezel-2024-vs-2026.html', label: '2024年仕様・2026年改良の違い', description: 'e:HEV Z・FFを固定し、外装色と装備差を公式資料で確認する。', image: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png' },
+    { href: '/used-car-estimate-repair-warranty-total.html', label: '中古ヴェゼルの見積書を比べる前に', description: 'RU・RVの候補を絞ったら、支払総額・保証の対象や免責・別途整備を同じ条件に。リンク先はシエンタの例を使った共通の確認手順です。' },
   ],
   seo: {
     title: 'ヴェゼルRV系とは？ RU系との違い・RV3/RV4・RV5/RV6の型式と年式 | CarVista',

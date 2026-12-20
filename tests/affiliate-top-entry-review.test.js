@@ -9,6 +9,13 @@ import cx5 from '../src/cars/cx-5.js'
 import corolla from '../src/cars/corolla-cross.js'
 import delica from '../src/cars/delica-mini.js'
 import aqua from '../src/cars/aqua.js'
+import vezel from '../src/cars/vezel.js'
+import kicks from '../src/cars/kicks.js'
+import hustler from '../src/cars/hustler.js'
+import vellfire from '../src/cars/vellfire.js'
+import nOne from '../src/cars/n-one.js'
+import vezelRu from '../src/data/comparisons/vezel-ru-vs-rv.js'
+import vezelYears from '../src/data/comparisons/vezel-2024-vs-2026.js'
 import cx5Comparison from '../src/data/comparisons/cx-5-kf-vs-km.js'
 import delicaComparison from '../src/data/comparisons/delica-mini-b3-vs-ba.js'
 const p=i=>'/cars/demo-'+String(i).padStart(2,'0')+'.html'
@@ -42,13 +49,13 @@ test('review rejects scope mismatch, duplicate entry, unmatched program, unsuppo
   {...review,rows:review.rows.map((r,i)=>i===2?{...r,action:'publish-ad'}:r)},
  ])assert.throws(()=>topEntryMonetizationReview(xml,pin,gsc,ga,changed))
 })
-test('actual saved top-30 review exactly matches the independent GA4 page ordering and seven pending rendered routes',()=>{
+test('actual saved top-30 review exactly matches the independent GA4 page ordering and fourteen pending rendered routes',()=>{
  const saved=JSON.parse(readFileSync(new URL('../docs/operations/affiliate-top-entry-review-20261220.json',import.meta.url),'utf8'))
  const traffic=JSON.parse(readFileSync(new URL('../docs/operations/free-kpi-ga4-page-evidence-20261220.json',import.meta.url),'utf8'))
  const top=[...traffic.rows].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30)
  assert.deepEqual(saved.rows.map(x=>x.path),top.map(x=>x[0]))
  assert.equal(top.reduce((n,x)=>n+x[1],0),1251)
- assert.equal(saved.rows.flatMap(r=>r.routes).filter(r=>r.state==='candidate-added-not-published').length,7)
+ assert.equal(saved.rows.flatMap(r=>r.routes).filter(r=>r.state==='candidate-added-not-published').length,14)
 })
 test('four model entry links are unique in the actual guide-card selector and two comparisons emit text-only links',()=>{
  for(const [car,slug,href] of [
@@ -92,4 +99,37 @@ test('saved GSC selected top-25 examples complement the previous 25 rows without
  assert.equal(saved.additionalSource.metadataObservationPriorityPaths.length,5)
  assert.equal(saved.additionalSource.existingPurchaseDecisionReviewPaths.length,3)
  assert(saved.rows.every(r=>r[4]>=4&&r[4]<=20))
+})
+
+test('each unplaced high-traffic page has an explicit no-direct-ad decision, 23 useful internal routes and 2 neutral pages',()=>{
+ const saved=JSON.parse(readFileSync(new URL('../docs/operations/affiliate-top-entry-review-20261220.json',import.meta.url),'utf8'))
+ const ga=JSON.parse(readFileSync(new URL('../docs/operations/free-kpi-ga4-page-evidence-20261220.json',import.meta.url),'utf8'))
+ const views=new Map(ga.rows)
+ const unplaced=saved.rows.filter(r=>r.action!=='observe-existing-placement')
+ assert.equal(unplaced.length,25)
+ assert(unplaced.every(r=>r.placementDecision?.directPlacementAuthorized===false))
+ const internal=unplaced.filter(r=>r.placementDecision.type==='internal-link-only')
+ assert.equal(internal.length,23);assert.equal(internal.reduce((s,r)=>s+views.get(r.path),0),661)
+ const neutral=unplaced.filter(r=>r.placementDecision.type==='no-ad')
+ assert.deepEqual(neutral.map(r=>r.path),['/','/choose-two-vehicles.html'])
+ assert.equal(neutral.reduce((s,r)=>s+views.get(r.path),0),131)
+})
+test('new generic purchase and insurance guides are unique, text-only, and disclose the different example vehicle',()=>{
+ const warranty='/used-car-estimate-repair-warranty-total.html'
+ for(const [car,slug,href,example] of [
+ [vezel,'vezel',warranty,/シエンタ/],[kicks,'kicks',warranty,/シエンタ/],
+ [hustler,'hustler','/car-tax-insurance-maintenance-budget.html',/ルーミー/],
+ [vellfire,'vellfire','/seven-seat-compact-vs-minivan-total-budget.html',/シエンタとノア/],
+ [nOne,'n-one',warranty,/シエンタ/],
+ ]){
+ const links=[...car.guides,...relatedEditorialGuides(car,slug)]
+ assert.equal(links.filter(x=>x.href===href).length,1)
+ assert.equal(car.guides[2].href,href)
+ assert.deepEqual(Object.keys(car.guides[2]),['href','label','description'])
+ assert.match(car.guides[2].description,example)
+ }
+ for(const [data,href] of [[vezelRu,warranty],[vezelYears,'/used-car-delivery-cash-optional-insurance-loan.html']]){
+ const html=purchaseDecisionLinks(data)
+ assert(html.includes('href="'+href+'"'));assert.match(html,/シエンタ/);assert.doesNotMatch(html,/https?:|<img|data-partner|data-referral|data-managed-program/)
+ }
 })

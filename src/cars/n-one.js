@@ -33,6 +33,7 @@ export default {
   guides: [
     { href: '/cars/n-box.html', label: 'N-BOXの歴代を見る', title: 'N-BOX 歴代・型式', description: '同じHonda軽の世代と型式を比較。', image: '/images/cars/n-box/top-card-front-right-v2.png' },
     { href: '/cars/wagon-r-smile.html', label: 'ワゴンRスマイルを見る', title: 'WAGON R SMILE 歴代・型式', description: '丸目とスライドドアを持つ軽ワゴンを確認。', image: '/images/cars/wagon-r-smile/mx91s-2024-hybrid-x-ff-v1.png' },
+    { href: '/used-car-estimate-repair-warranty-total.html', label: '中古N-ONEの保証と納車整備を確認', description: 'JG1／JG3の候補個体を選んだ後、支払総額・保証範囲・別途整備を見積書で比較。リンク先のシエンタは共通手順の例です。' },
   ],
   seo: { title: 'N-ONE 歴代・型式｜JG1/JG2とJG3/JG4の違い | CarVista', description: 'Honda N-ONEのガソリン車、初代JG1/JG2と2代目JG3/JG4を整理。N-ONE e:を分け、型式、外観と中古車確認手順を公式資料で解説します。' },
   defaultIndex: 1, generations,
