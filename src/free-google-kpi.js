@@ -1,3 +1,4 @@
+import {collectDailyGa4AdObservation,validateDailyAdRequest} from './daily-ga4-ad-observation.js'
 import {reviewedRouteSourceFilter,summarizeReviewedRouteKpi,validateReviewedRouteWindow} from './reviewed-purchase-route-kpi.js'
 // CarVista only. No browser cookies, no writes to Google, no third-party services.
 export const CARVISTA_SITE = 'https://carvista.jp/'
@@ -102,7 +103,12 @@ export function summarizeGa4AffiliateAttribution(base,placement,dimensions=[]){
   })
   return {status:hasJoint?'reported-rows':'base-report-only',dimensions,scope,events,completeEventInventoryProven:false,conversionDetermined:false}
 }
-export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,reviewedRouteRelease=null,fetcher=fetch}={}){
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,reviewedRouteRelease=null,dailyAdObservation=false,fetcher=fetch}={}){
+  if(typeof dailyAdObservation!=='boolean')throw Error('Invalid daily ad observation flag')
+  if(dailyAdObservation){
+    if(ga4DetailsStart===null||!includeDetails||probeOnly)throw Error('Daily ad observation requires explicit detail dates')
+    validateDailyAdRequest({start:ga4DetailsStart,end:ga4End},asOfDate,ga4SettledThrough)
+  }
   if(reviewedRouteRelease!==null){
     if(ga4DetailsStart===null||!includeDetails||probeOnly)throw Error('Reviewed route measurement requires explicit post-release detail dates')
     validateReviewedRouteWindow(reviewedRouteRelease,{start:ga4DetailsStart,end:ga4End})
@@ -148,6 +154,9 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     const calculationRegistered=names.includes('customEvent:calculation_scope')
     const ga4CalculationEvents=calculationRegistered?await run(gw,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
     result.details={gscWindow:w.gsc,ga4Window:gw,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4PageDevices,ga4Events,ga4PlacementEvents,ga4CalculationEvents,ga4PlacementCoverage:summarizeGa4AffiliateAttribution(ga4Events,ga4PlacementEvents,optional),placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
+    // Existing read-only collector, opt-in, one set of bounded daily queries.
+    // No new scheduled job, no A8 request, no guess for an absent row.
+    if(dailyAdObservation)result.details.dailyGa4AdObservation=await collectDailyGa4AdObservation({run,window:gw,asOfDate,settledThrough:ga4SettledThrough,partnerRegistered:names.includes('customEvent:partner')})
     // Opt-in only after the separate instrumentation has passed production
     // QA. Keep route events out of the affiliate event filter and totals.
     if(reviewedRouteRelease!==null){
@@ -202,6 +211,7 @@ export function acquisitionHealth(result){
     if(result.details.metadataStatus!=='retrieved')issues.push({source:'ga4',section:'metadata',reason:result.details.metadataReason??'unavailable'})
     if(result.details.reviewedPurchaseRoutes&&result.details.reviewedPurchaseRoutes.status!=='reported-events-reconciled')
       issues.push({source:'ga4',section:'reviewed-purchase-routes',reason:result.details.reviewedPurchaseRoutes.status})
+    if(result.details.dailyGa4AdObservation&&result.details.dailyGa4AdObservation.status!=='reported-daily-rows-complete')issues.push({source:'ga4',section:'daily-ad-observation',reason:result.details.dailyGa4AdObservation.status})
     if(result.details.placementDimensions.length!==3)issues.push({source:'ga4',section:'placement-dimensions',reason:'custom-dimensions-not-verified'})
   }
   for(const [i,row] of (result.inspection??[]).entries())check('gsc','inspection-'+(i+1),row)
@@ -223,3 +233,4 @@ export function acquisitionHealth(result){
   if(issues.length&&!actions.length)actions.push('hold-incomplete-data')
   return {status:issues.length?'hold':'retrieved',issues,actions,notifyOwner:issues.length>0,providerScope:ga4Only?'ga4-only':'gsc-and-ga4',heldSources:ga4Only?['gsc']:[],scope:'retrieval-health-only; not monthly settlement, attribution, or success of scheduled automation'}
 }
+

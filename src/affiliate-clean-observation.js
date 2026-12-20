@@ -82,17 +82,10 @@ function collectWindow(w, rowsByDay, asOfDate, expectedScope, expectedSource){
     eligibleForCleanReview:closed&&sameScope&&guardCounts.verifiedZero===w.days&&ga4.complete&&a8.complete&&
       ga4.programs.every(r=>gaKeys.every(k=>r[k]!==null))&&a8.programs.every(r=>a8Keys.every(k=>r[k]!==null))}
 }
-export function summarizeAffiliateCleanObservation(input){
-  keys(input,['site','timezone','asOfDate','mitigationDay','qaRunId','sourceSha','productionSha','scopeId','days'],'observation')
-  const p=CLEAN_OBSERVATION_PIN
-  check(input.site==='carvista.jp'&&input.timezone==='Asia/Tokyo'&&date(input.asOfDate)&&input.asOfDate>=p.mitigationDay&&
-    input.mitigationDay===p.mitigationDay&&input.qaRunId===p.qaRunId&&input.sourceSha===p.sourceSha&&input.productionSha===p.productionSha&&input.scopeId===p.scopeId,'Unrecognized operational mitigation scope')
-  check(Array.isArray(input.days),'Daily aggregates required')
-  const rowsByDay=new Map()
-  for(const raw of input.days){const r=validateDay(raw,input.asOfDate);check(!rowsByDay.has(r.day),'Duplicate day');rowsByDay.set(r.day,r)}
-  const windows=[7,28].map(size=>{
-    const before=collectWindow({start:shift(p.mitigationDay,-size),end:shift(p.mitigationDay,-1),days:size},rowsByDay,input.asOfDate,p.scopeId,p.productionSha)
-    const after=collectWindow({start:shift(p.mitigationDay,1),end:shift(p.mitigationDay,size),days:size},rowsByDay,input.asOfDate,p.scopeId,p.productionSha)
+function compareWindows(rowsByDay,asOfDate,scopeId,previousSha,nextSha,beforeDay,afterDay){
+  return [7,28].map(size=>{
+    const before=collectWindow({start:shift(beforeDay,-size),end:shift(beforeDay,-1),days:size},rowsByDay,asOfDate,scopeId,previousSha)
+    const after=collectWindow({start:shift(afterDay,1),end:shift(afterDay,size),days:size},rowsByDay,asOfDate,scopeId,nextSha)
     const gaComparable=before.sameScope&&after.sameScope&&before.ga4.complete&&after.ga4.complete&&before.ga4.definitionId===after.ga4.definitionId
     const a8Comparable=before.sameScope&&after.sameScope&&before.a8.complete&&after.a8.complete&&before.a8.definitionId===after.a8.definitionId
     const programComparison=PROGRAMS.map((partner,i)=>{
@@ -104,6 +97,8 @@ export function summarizeAffiliateCleanObservation(input){
         // A8's reported tracking impressions / current ad-page PV is an
         // aggregate discrepancy diagnostic; never a human visibility rate.
         reportedImpressionsPerAdPageView:after.eligibleForCleanReview?ratio(aA.reportedImpressions,aG.adPageViews):null,
+        ga4DwellEventsPerAdPageView:after.eligibleForCleanReview?ratio(aG.dwellEvents,aG.adPageViews):null,
+        ga4ClickEventsPerAdPageView:after.eligibleForCleanReview?ratio(aG.clickEvents,aG.adPageViews):null,
         a8MinusGa4ClickEvents:after.eligibleForCleanReview?difference(aG.clickEvents,aA.reportedClicks):null,
       }}
     })
@@ -112,9 +107,74 @@ export function summarizeAffiliateCleanObservation(input){
         !after.sameScope?'scope-or-day-coverage-incomplete':after.guardCounts.unsafe>0?'contaminated':
         after.guardCounts.verifiedZero!==size?'guard-review-incomplete':'provider-data-incomplete'}
   })
+}
+export function summarizeAffiliateCleanObservation(input){
+  keys(input,['site','timezone','asOfDate','mitigationDay','qaRunId','sourceSha','productionSha','scopeId','days'],'observation')
+  const p=CLEAN_OBSERVATION_PIN
+  check(input.site==='carvista.jp'&&input.timezone==='Asia/Tokyo'&&date(input.asOfDate)&&input.asOfDate>=p.mitigationDay&&
+    input.mitigationDay===p.mitigationDay&&input.qaRunId===p.qaRunId&&input.sourceSha===p.sourceSha&&input.productionSha===p.productionSha&&input.scopeId===p.scopeId,'Unrecognized operational mitigation scope')
+  check(Array.isArray(input.days),'Daily aggregates required')
+  const rowsByDay=new Map()
+  for(const raw of input.days){const r=validateDay(raw,input.asOfDate);check(!rowsByDay.has(r.day),'Duplicate day');rowsByDay.set(r.day,r)}
+  const windows=compareWindows(rowsByDay,input.asOfDate,p.scopeId,p.productionSha,p.productionSha,p.mitigationDay,p.mitigationDay)
   return {site:input.site,timezone:input.timezone,asOfDate:input.asOfDate,mitigationDay:p.mitigationDay,
     firstFullPostDay:shift(p.mitigationDay,1),productionSha:p.productionSha,
     scopeId:p.scopeId,qaRunId:p.qaRunId,windows,normalizationDetermined:false,
     caveat:'Operations guard cohort, not a site release. Do not infer human impressions, individual attribution or causation. A changed production or ad scope starts a distinct cohort; this wrapper does not authenticate reports.',
     outboundRequests:0}
+}
+
+// The publication cohort is deliberately independent of the operational
+// mitigation cohort. An actual successful run's receipt is required, but the
+// offline reporter cannot authenticate a user-supplied JSON file: authenticate
+// the original run and ZIP with carvista-night-next-operations-pin.py first.
+const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
+const PATH_SHA='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6'
+const PACKAGE_SHA='06c43f2d180ee63fea879249a22c6d2b3a99a0e5680b8b2c5f6973a8387fec77'
+const PREVIOUS_VERSION='9b06fcfb-3f79-4880-bef2-586826cdb11c'
+const utc = s=>{check(typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(s)&&date(s.slice(0,10))&&Number.isFinite(Date.parse(s)),'Invalid UTC publication boundary');return Date.parse(s)}
+const jst = t=>new Date(t+9*3600000).toISOString().slice(0,10)
+function validatePublication(receipt, run, asOfDate){
+  const p=CLEAN_OBSERVATION_PIN
+  check(receipt&&run&&receipt.site==='carvista.jp'&&receipt.sourceSha===p.sourceSha&&receipt.previousSourceSha===p.productionSha&&
+    receipt.publicUrls===1018&&receipt.heldUrls===25&&receipt.adSlots===64&&receipt.inspectionSlots===0&&
+    receipt.publishedPathsSha256===PATH_SHA&&receipt.affiliateSourceBlobSha==='9bc2e274d02fda37fb17d60f45710080b5dca0a6'&&
+    receipt.packageHash?.files===1596&&receipt.packageHash?.digest===PACKAGE_SHA&&receipt.worker==='carvista-static'&&
+    receipt.previousVersion===PREVIOUS_VERSION&&typeof receipt.newVersion==='string'&&UUID.test(receipt.newVersion)&&receipt.newVersion!==PREVIOUS_VERSION&&
+    typeof receipt.newDeploymentId==='string'&&UUID.test(receipt.newDeploymentId)&&receipt.routeScopeId==='fixed-40'&&
+    receipt.postDeployChecksPassed===true&&receipt.requiresSuccessfulWorkflowConclusion===true&&receipt.normalizationDetermined===false&&
+    receipt.realAdClicksFromQa===0&&receipt.realAdImpressionsFromQa===0,'Invalid fixed publication receipt')
+  check(run.repository?.full_name==='Nandemo-lab/car-evolution'&&run.head_repository?.full_name==='Nandemo-lab/car-evolution'&&
+    run.path?.split('@',1)[0]==='.github/workflows/carvista-night-protected-production.yml'&&run.status==='completed'&&run.conclusion==='success'&&
+    run.event==='workflow_dispatch'&&run.head_branch==='main'&&run.run_attempt===1&&receipt.attempt==='1'&&
+    sha(run.head_sha)&&receipt.workflowSha===run.head_sha&&typeof receipt.runId==='string'&&/^[1-9]\d{0,19}$/.test(receipt.runId)&&receipt.runId===String(run.id)&&receipt.runId!==p.qaRunId,
+    'Actual successful protected run required')
+  const start=utc(receipt.deployAttemptStartedAtUtc),active=utc(receipt.firstVerifiedActiveAtUtc),checked=utc(receipt.fullLiveVerificationCompletedAtUtc)
+  const beforeDay=jst(start),afterDay=jst(active)
+  check(start<=active&&active<=checked&&jst(checked)<=asOfDate&&beforeDay>=p.mitigationDay&&
+    receipt.liveDay===afterDay&&receipt.firstFullObservationDayJst===shift(afterDay,1),'Invalid publication chronology or JST boundary')
+  return {beforeDay,afterDay}
+}
+export function summarizeAffiliatePublicationObservation(input){
+  const p=CLEAN_OBSERVATION_PIN
+  keys(input,['site','timezone','asOfDate','scopeId','publicationReceipt','successfulRun','days'],'publication observation')
+  check(input.site==='carvista.jp'&&input.timezone==='Asia/Tokyo'&&date(input.asOfDate)&&input.asOfDate>=p.mitigationDay&&input.scopeId===p.scopeId&&Array.isArray(input.days),'Invalid fixed publication observation scope')
+  const common={site:input.site,timezone:input.timezone,asOfDate:input.asOfDate,scopeId:input.scopeId,cohort:'fixed-publication-64',normalizationDetermined:false,publicationReferenceAuthenticated:false,outboundRequests:0}
+  if(input.publicationReceipt===null){
+    check(input.successfulRun===null&&input.days.length===0,'No publication measurements before successful protected release')
+    return {...common,status:'waiting-for-protected-production-release',windows:[]}
+  }
+  const {beforeDay,afterDay}=validatePublication(input.publicationReceipt,input.successfulRun,input.asOfDate)
+  const rowsByDay=new Map()
+  for(const raw of input.days){
+    const r=validateDay(raw,input.asOfDate)
+    check(!rowsByDay.has(r.day),'Duplicate day')
+    // Mixed and excluded-date rows remain unavailable to window calculations.
+    rowsByDay.set(r.day,r)
+  }
+  const windows=compareWindows(rowsByDay,input.asOfDate,input.scopeId,p.productionSha,p.sourceSha,beforeDay,afterDay)
+  return {...common,publicationRunId:input.publicationReceipt.runId,previousProductionSha:p.productionSha,productionSha:p.sourceSha,
+    excludedBoundaryDays:{from:beforeDay,through:afterDay},firstFullPostDay:shift(afterDay,1),windows,
+    status:windows.every(w=>w.after.eligibleForCleanReview)?'post-windows-eligible-for-human-review':'hold-incomplete-windows',
+    caveat:'Authenticate actual successful run and artifact ZIP independently; this offline report verifies shape and matching scope only. Before-report tracking impressions are not human impressions; even settled complete windows do not prove normalization or causation.'}
 }
