@@ -64,7 +64,7 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
   })
   const scope='GA4 internal-link event counts; not unique visitors, navigation completion, ad views, affiliate clicks or conversions'
   return {site:'carvista.jp',release:{...release},window:{start:window.start,end:window.end},scope,releaseReferenceAuthenticated:false,
-    status:!p||!b?'unavailable':!destinationRegistered?'destination-dimension-unverified':!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
+    status:!p||!b?'unavailable':!destinationRegistered?'destination-dimension-unverified':!pComplete||!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
     sourceCount:sources.length,routeCount:pairs.length,sourcePvReported:reported(pKnown,'screenPageViews'),routeEventsReported:reported(bKnown,'eventCount'),
     verifiedDestinationEventsReported:reported(jKnown,'eventCount'),
     unrecognizedSourceDeviceEvents:b?reported(b.filter(r=>!validSourceDevice(r)),'eventCount'):null,

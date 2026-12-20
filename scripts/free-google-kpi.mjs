@@ -2,6 +2,7 @@ import {writeFile,lstat,readFile} from 'node:fs/promises'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {collectCarvistaGoogle} from '../src/free-google-kpi.js'
+import {validateReviewedRouteWindow} from '../src/reviewed-purchase-route-kpi.js'
 const args=process.argv.slice(2)
 const opts=Object.fromEntries(args.map(x=>{const i=x.indexOf('=');return i>0?[x.slice(0,i),x.slice(i+1)]:[x,true]}))
 const flags=['--totals-only','--probe-only','--adc','--ga4-only']
@@ -19,6 +20,7 @@ if((ga4Only?(opts['--gsc-end']!==undefined||opts['--inspect']!==undefined):!opts
     const releaseArg=opts['--reviewed-route-release']
     if(releaseArg!==undefined&&(typeof releaseArg!=='string'||!opts['--ga4-detail-start']||opts['--probe-only']||opts['--totals-only']))throw Error('Explicit post-release dates required')
     const reviewedRouteRelease=releaseArg===undefined?null:JSON.parse(await readFile(releaseArg,'utf8'))
+    if(releaseArg!==undefined)validateReviewedRouteWindow(reviewedRouteRelease,{start:opts['--ga4-detail-start'],end:opts['--ga4-end']})
     let gscToken=ga4Only?undefined:process.env.CARVISTA_GSC_ACCESS_TOKEN,ga4Token=process.env.CARVISTA_GA4_ACCESS_TOKEN
     let credentialStatus='provided-environment-or-unconfigured'
     if(opts['--adc']){

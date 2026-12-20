@@ -26,6 +26,7 @@ test('no observed rows, absent custom dimension, invalid destinations, incomplet
  const unexpected=summary({...input,joint:report([row([source,'desktop','/unreviewed?private=1'],'eventCount',3)])})
  assert.equal(unexpected.unrecognizedDestinationEvents,3);assert.equal(unexpected.reportedRowsReconciled,false)
  assert(!JSON.stringify(unexpected).includes('private=1'))
+ assert.equal(summary({...input,pages:{...pages,rowsTruncated:true}}).status,'hold-unreconciled-or-partial')
  assert.equal(summary({...input,base:{...base,rowsTruncated:true}}).perSource.find(x=>x.source===source).eventsPerPv,null)
  assert.equal(summary({...input,base:report([...base.rows,...base.rows])}).status,'unavailable')
  assert.equal(summary({...input,joint:report([row([source,'mobile',destination],'eventCount',3)])}).reportedRowsReconciled,false)
