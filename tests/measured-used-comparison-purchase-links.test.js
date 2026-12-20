@@ -1,0 +1,16 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
+import roox from '../src/data/comparisons/roox-b4-vs-bb.js'
+import voxy from '../src/data/comparisons/voxy-60-vs-70.js'
+import {purchaseDecisionLinks} from '../src/comparison-next-links.js'
+import {generationComparisonHtml} from '../src/generation-comparison-html.js'
+const cases=[[roox,['/used-car-estimate-repair-warranty-total.html','/car-tax-insurance-maintenance-budget.html']],[voxy,['/used-car-estimate-repair-warranty-total.html','/trade-in-vs-separate-sale.html']]]
+for(const [d,expected] of cases)test(d.vehicle+' two context-specific purchase links are text only and render in generated comparison',()=>{
+ const html=purchaseDecisionLinks(d)
+ assert.deepEqual(d.purchaseLinks.map(x=>x.href),expected)
+ assert.equal((html.match(/<a /g)||[]).length,2)
+ assert.doesNotMatch(html,/px\.a8\.net|<img|data-affiliate|onclick/)
+ assert.ok(generationComparisonHtml(d).includes(html))
+ for(const path of expected)assert.ok(existsSync(new URL('..'+path,import.meta.url)))
+})
