@@ -1,4 +1,4 @@
-import { approvedCarnextPartner, approvedCarnextSlots } from './carnext-attribution.js'
+import { approvedCarnextPartner, approvedCarnextSlots } from './carnext-attribution-scope.js'
 // Same-source GA4 aggregate only: a viewport-dwell event is not an A8 impression.
 // Clicks may occur before the dwell threshold or be repeated; never label their
 // quotient a view-through CTR. No visitor IDs or advertiser URLs are accepted.
