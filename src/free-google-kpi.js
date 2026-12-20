@@ -1,3 +1,4 @@
+import {reviewedRouteSourceFilter,summarizeReviewedRouteKpi,validateReviewedRouteWindow} from './reviewed-purchase-route-kpi.js'
 // CarVista only. No browser cookies, no writes to Google, no third-party services.
 export const CARVISTA_SITE = 'https://carvista.jp/'
 export const CARVISTA_GA4_PROPERTY = '549213202'
@@ -101,7 +102,11 @@ export function summarizeGa4AffiliateAttribution(base,placement,dimensions=[]){
   })
   return {status:hasJoint?'reported-rows':'base-report-only',dimensions,scope,events,completeEventInventoryProven:false,conversionDetermined:false}
 }
-export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,fetcher=fetch}={}){
+export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,inspectPaths=[],includeDetails=true,month=null,asOfDate=null,ga4SettledThrough=null,probeOnly=false,ga4Only=false,ga4DetailsStart=null,reviewedRouteRelease=null,fetcher=fetch}={}){
+  if(reviewedRouteRelease!==null){
+    if(ga4DetailsStart===null||!includeDetails||probeOnly)throw Error('Reviewed route measurement requires explicit post-release detail dates')
+    validateReviewedRouteWindow(reviewedRouteRelease,{start:ga4DetailsStart,end:ga4End})
+  }
   if(ga4DetailsStart!==null&&(!includeDetails||probeOnly||!day(ga4DetailsStart)||!day(ga4End)||ga4DetailsStart>ga4End||(Date.parse(ga4End)-Date.parse(ga4DetailsStart))/DAY>=90))throw Error('GA4 detail window must have 1–90 days and enabled details')
   if(typeof ga4Only!=='boolean'||ga4Only&&(gscEnd!=null||inspectPaths?.length))throw Error('GA4-only excludes GSC dates and inspection')
   const held=()=>({status:'skipped',reason:'owner-paused-gsc-api'})
@@ -143,6 +148,19 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     const calculationRegistered=names.includes('customEvent:calculation_scope')
     const ga4CalculationEvents=calculationRegistered?await run(gw,['eventName','customEvent:calculation_scope'],['eventCount']):unavailable('custom-dimensions-not-verified')
     result.details={gscWindow:w.gsc,ga4Window:gw,gscPages,gscQueries,gscPageQueries,ga4Pages,ga4PageDevices,ga4Events,ga4PlacementEvents,ga4CalculationEvents,ga4PlacementCoverage:summarizeGa4AffiliateAttribution(ga4Events,ga4PlacementEvents,optional),placementDimensions:optional,calculationRegistered,metadataStatus:md.status,metadataReason:md.reason??null}
+    // Opt-in only after the separate instrumentation has passed production
+    // QA. Keep route events out of the affiliate event filter and totals.
+    if(reviewedRouteRelease!==null){
+      const sourceFilter=reviewedRouteSourceFilter()
+      const routeFilter={andGroup:{expressions:[sourceFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'open_reviewed_purchase_route',caseSensitive:true}}}]}}
+      const dims=['pagePath','deviceCategory']
+      const pages=await run(gw,['pagePath'],['screenPageViews'],sourceFilter)
+      const base=await run(gw,dims,['eventCount'],routeFilter)
+      const destinationRegistered=names.includes('customEvent:destination')
+      const joint=destinationRegistered?await run(gw,[...dims,'customEvent:destination'],['eventCount'],routeFilter):unavailable('custom-dimensions-not-verified')
+      result.details.reviewedPurchaseRoutes=summarizeReviewedRouteKpi({release:reviewedRouteRelease,window:gw,pages,base,joint,destinationRegistered})
+    }
+
   }
   for(const path of inspectPaths){
     const r=await g(INSPECT,{inspectionUrl:new URL(path,CARVISTA_SITE).href,siteUrl:CARVISTA_SITE,languageCode:'ja-JP'})
@@ -182,6 +200,8 @@ export function acquisitionHealth(result){
   if(result.details){
     for(const key of ['gscPages','gscQueries','gscPageQueries','ga4Pages','ga4PageDevices','ga4Events','ga4PlacementEvents','ga4CalculationEvents'])check(key.startsWith('gsc')?'gsc':'ga4',key,result.details[key])
     if(result.details.metadataStatus!=='retrieved')issues.push({source:'ga4',section:'metadata',reason:result.details.metadataReason??'unavailable'})
+    if(result.details.reviewedPurchaseRoutes&&result.details.reviewedPurchaseRoutes.status!=='reported-events-reconciled')
+      issues.push({source:'ga4',section:'reviewed-purchase-routes',reason:result.details.reviewedPurchaseRoutes.status})
     if(result.details.placementDimensions.length!==3)issues.push({source:'ga4',section:'placement-dimensions',reason:'custom-dimensions-not-verified'})
   }
   for(const [i,row] of (result.inspection??[]).entries())check('gsc','inspection-'+(i+1),row)
