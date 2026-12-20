@@ -1,0 +1,208 @@
+{
+  "recordedAtJst": "2026-12-20T19:16:00+09:00",
+  "source": "Official GA4, Search Console, AdSense, Cloudflare and GitHub billing management screens; local read-only API credential probe; not an API collection",
+  "productionAtObservation": {
+    "sha": "322ab9bf48d7e8d896a99a04a2b93c9a5c2c99db",
+    "workerVersion": "f916af2a-3c6c-40f4-9733-9580ba0184c9",
+    "publicUrls": 1018,
+    "adSlots": 64,
+    "heldUrls": 25
+  },
+  "searchConsole": {
+    "start": "2026-11-21",
+    "end": "2026-12-18",
+    "clicks": 611,
+    "impressionsDisplayApprox": 22500,
+    "ctrDisplay": 0.027,
+    "positionDisplay": 8.8,
+    "reportedPageRows": 680,
+    "reportedPageRowsAreNotIndexedCount": true,
+    "queryReportRowCap": 1000,
+    "queryTopTen": [
+      {
+        "query": "ノア 歴代 顔",
+        "clicks": 30,
+        "impressions": 135,
+        "ctrDisplay": 0.222,
+        "positionDisplay": 2.4
+      },
+      {
+        "query": "ヴォクシー 歴代 顔",
+        "clicks": 27,
+        "impressions": 134,
+        "ctrDisplay": 0.201,
+        "positionDisplay": 3.6
+      },
+      {
+        "query": "ヴォクシー歴代 顔",
+        "clicks": 7,
+        "impressions": 64,
+        "ctrDisplay": 0.109,
+        "positionDisplay": 4
+      },
+      {
+        "query": "ヴォクシー 顔 歴代",
+        "clicks": 4,
+        "impressions": 28,
+        "ctrDisplay": 0.143,
+        "positionDisplay": 3.8
+      },
+      {
+        "query": "ノア 60系 70系 違い",
+        "clicks": 4,
+        "impressions": 19,
+        "ctrDisplay": 0.211,
+        "positionDisplay": 2.9
+      },
+      {
+        "query": "ヴォクシー 顔 違い",
+        "clicks": 4,
+        "impressions": 7,
+        "ctrDisplay": 0.571,
+        "positionDisplay": 2
+      },
+      {
+        "query": "n-box jf1 前期と後期の違い",
+        "clicks": 3,
+        "impressions": 131,
+        "ctrDisplay": 0.023,
+        "positionDisplay": 8.9
+      },
+      {
+        "query": "ヴェゼル ru rv 違い",
+        "clicks": 3,
+        "impressions": 35,
+        "ctrDisplay": 0.086,
+        "positionDisplay": 3.2
+      },
+      {
+        "query": "タント la600s 前期 後期 違い",
+        "clicks": 3,
+        "impressions": 18,
+        "ctrDisplay": 0.167,
+        "positionDisplay": 8.8
+      },
+      {
+        "query": "ノア 顔 歴代",
+        "clicks": 3,
+        "impressions": 15,
+        "ctrDisplay": 0.2,
+        "positionDisplay": 2.2
+      }
+    ],
+    "candidatePage": {
+      "path": "/n-box-jf1-zenki-kouki.html",
+      "clicks": 23,
+      "impressions": 595,
+      "ctrDisplay": 0.039,
+      "positionDisplay": 7.3,
+      "queryToPageAttributionVerified": false
+    },
+    "nextAction": "After release, check N-BOX JF1 article change history and filtered page/query attribution before editing. Preserve all 27 observation locks, and prevent cannibalization of the existing Noah/VOXY face/history pages. Do not claim lift from overlapping rolling windows."
+  },
+  "ga4": {
+    "start": "2026-11-22",
+    "end": "2026-12-19",
+    "pageViews": 1897,
+    "pageViewsByDevice": {
+      "mobile": 1174,
+      "desktop": 707,
+      "tablet": 16
+    },
+    "managedAdView": {
+      "total": 2,
+      "desktop": 2
+    },
+    "legacyAdView": {
+      "total": 1,
+      "mobile": 1
+    },
+    "valuationClick": {
+      "total": 1,
+      "desktop": 1
+    },
+    "toolOpen": {
+      "total": 13,
+      "desktop": 7,
+      "mobile": 5,
+      "tablet": 1
+    },
+    "genericClick": {
+      "total": 37,
+      "desktop": 26,
+      "mobile": 11
+    },
+    "note": "GA4 event counts are not A8 material impressions, affiliate clicks, unique converters, approved sales or a cohort funnel. GSC and GA4 periods differ. No synthetic production ad activity."
+  },
+  "a8": {
+    "current": {
+      "clicks": null,
+      "impressions": null,
+      "occurredRewardJpy": null,
+      "confirmedRewardJpy": null,
+      "partnershipStatus": null,
+      "netProfitJpy": null
+    },
+    "historical": {
+      "impressions": 14883,
+      "carnextImpressions": 14882,
+      "clicks": 2,
+      "occurredRewardJpy": 0,
+      "confirmedRewardJpy": 0
+    },
+    "authorization": "not re-established; prior sign-in obstacle, exact cause unconfirmed",
+    "officialLogin": "https://media-console.a8.net/login",
+    "officialLoginMigration": "https://support.a8.net/a8/as/faq/2026/post_3046.html",
+    "nextAction": "Use registered email, new password and email verification-code flow; migration only if still on old ID. Export same-period dated/program/material report independently if automated access is blocked. Do not recreate account, submit ads or contact support without authorization."
+  },
+  "googleApi": {
+    "localReadOnlyProbe": {
+      "gsc": "authorization-not-configured",
+      "ga4": "authorization-not-configured"
+    },
+    "actualApiDataRetrieved": false,
+    "scheduledRunObserved": false,
+    "dashboardAccess": "verified",
+    "nextAction": "Use existing Google Cloud project, enable Search Console API and Analytics Data API only, grant webmasters.readonly and analytics.readonly; secure ADC/token injection in runtime only, never commit credentials. Manual management screen remains usable."
+  },
+  "adsense": {
+    "site": "carvista.jp",
+    "siteStatus": "準備中",
+    "adsTxt": "承認済み",
+    "adsTxtObservedTimestampJst": "2026-12-19T11:48:00+09:00",
+    "adActivationPerformed": false
+  },
+  "freeTierAtObservation": {
+    "actions": {
+      "includedUsdEquivalent": 12,
+      "usedUsdEquivalent": 7.73,
+      "remainingUsdEquivalent": 4.27,
+      "additionalChargeUsd": 0,
+      "recheckedAtJst": "2026-12-20T19:25:46+09:00",
+      "resetDisplay": "12 days",
+      "budgetEstimateUsdEquivalent": {
+        "scheduledReservation": 1.41,
+        "sharedReserve": 1.0,
+        "twoIsolatedMax": 0.36,
+        "formalWorkflowMax": 0.9,
+        "remainingAfterReservations": 0.6,
+        "assumedLinuxRatePerMinute": 0.006,
+        "note": "conservative planning cap, not forecast actual billing; dashboard may lag"
+      }
+    },
+    "cloudflareSharedDailyRequests": 145,
+    "cloudflareDailyLimit": 100000,
+    "monthlyNetProfitJpy": null,
+    "vercelUsage": null
+  },
+  "trendRadar": {
+    "workflowUtc": "17 0 * * 3",
+    "nextEligibleJst": "2026-12-23T09:17:00+09:00",
+    "manufacturers": 8,
+    "ledgerEntries": 12,
+    "editingTaskDate": "2026-12-24",
+    "affiliateReviewDate": "2026-12-31",
+    "scheduleModified": false,
+    "actualScheduledSuccessVerified": false
+  }
+}
