@@ -6,9 +6,9 @@ const safeDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
   Number.isFinite(Date.parse(x+'T00:00:00Z')) && new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const count = n => Number.isSafeInteger(n) && n>=0
 const safeSum = xs => {const n=xs.reduce((a,b)=>a+b,0);return count(n)?n:null}
-const sources = [...new Set(reviewedPurchaseRoutePairs(REVIEWED_ROUTE_SCOPES.fixed).map(x=>x.source))]
+const sourcesFor = scope=>[...new Set(reviewedPurchaseRoutePairs(scope).map(x=>x.source))]
 // A missing scope field retains the previously supported fixed 40-pair cohort.
-// Opt in to new TANTO/KICKS tracking ONLY for its own verified release, not the fixed candidate.
+// Opt in to extended tracking ONLY for its own verified release, not the fixed candidate.
 const scopeOf=release=>Object.hasOwn(release,'scopeId')?release.scopeId:REVIEWED_ROUTE_SCOPES.fixed
 const devices = new Set(['desktop','mobile','tablet','unknown'])
 const key = (...xs) => JSON.stringify(xs)
@@ -26,7 +26,8 @@ export function validateReviewedRouteWindow(release,window) {
     !safeDay(window?.start)||!safeDay(window?.end)||window.start<=release.liveDay||window.end<window.start||
     (Date.parse(window.end)-Date.parse(window.start))/86400000>=90)throw Error('Require a verified measurement-release reference and 1–90 full post-release days')
 }
-export function reviewedRouteSourceFilter() {
+export function reviewedRouteSourceFilter(scope=REVIEWED_ROUTE_SCOPES.fixed) {
+  const sources=sourcesFor(scope)
   return {andGroup:{expressions:[
     {filter:{fieldName:'hostName',inListFilter:{values:[DAILY_AD_HOST],caseSensitive:true}}},
     {filter:{fieldName:'pagePath',inListFilter:{values:[...sources],caseSensitive:true}}}
@@ -39,6 +40,7 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
   validateReviewedRouteWindow(release,window)
   const canonicalDefinition=reportDefinitionId===REVIEWED_ROUTE_REPORT_DEFINITION
   const routeScopeId=scopeOf(release), pairs=reviewedPurchaseRoutePairs(routeScopeId)
+  const sources=sourcesFor(routeScopeId)
   const parsed=(r,metric,width)=>{
     if(r?.status!=='retrieved'||!Array.isArray(r.rows))return null
     const seen=new Set()

@@ -160,7 +160,7 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
     // Opt-in only after the separate instrumentation has passed production
     // QA. Keep route events out of the affiliate event filter and totals.
     if(reviewedRouteRelease!==null){
-      const sourceFilter=reviewedRouteSourceFilter()
+      const sourceFilter=reviewedRouteSourceFilter(reviewedRouteRelease.scopeId)
       const routeFilter={andGroup:{expressions:[sourceFilter,{filter:{fieldName:'eventName',stringFilter:{matchType:'EXACT',value:'open_reviewed_purchase_route',caseSensitive:true}}}]}}
       const dims=['pagePath','deviceCategory']
       const pages=await run(gw,['pagePath'],['screenPageViews'],sourceFilter)

@@ -1,4 +1,5 @@
-// Only 25 reviewed editorial entry pages and 43 internal route pairs.
+// Reviewed editorial routes: fixed 25/40, TANTO/KICKS 25/43,
+// and a separate PRIUS ownership-cost candidate 26/44.
 // The 2026-12-20 top-entry review remains the original 23/33 cohort; the
 // later FREED and comparison-tool extensions and TANTO purchase/KICKS insurance routes each
 // require their own actual release cohort; never broaden historical measurements.
@@ -97,6 +98,9 @@ const reviewedRoutes = new Map(Object.entries({
   ],
   "/cars/raize.html": [
     "/used-car-delivery-cash-optional-insurance-loan.html"
+  ],
+  "/prius-30-vs-50.html": [
+    "/car-loan-three-five-ten-year-ownership.html"
   ]
 }).map(([from, paths]) => [from, new Set(paths)]))
 
@@ -119,12 +123,12 @@ export function reviewedPurchaseRouteClickDetails(link, pagePath, pageOrigin) {
 }
 
 // A fresh array prevents callers from mutating the browser allowlist.
-export const REVIEWED_ROUTE_SCOPES=Object.freeze({fixed:'fixed-40',extension:'tanto-kicks-43'})
+export const REVIEWED_ROUTE_SCOPES=Object.freeze({fixed:'fixed-40',extension:'tanto-kicks-43',inspectionOwnership:'prius-ownership-44'})
 const tantoExtension=new Set(['/used-car-estimate-repair-warranty-total.html','/inspection-before-replacement-repair-or-sell.html'])
 export function reviewedPurchaseRoutePairs(scope=REVIEWED_ROUTE_SCOPES.extension) {
   if(!Object.values(REVIEWED_ROUTE_SCOPES).includes(scope))throw Error('Unknown reviewed route scope')
   return [...reviewedRoutes].flatMap(([source, destinations]) =>
-    [...destinations].filter(destination=>scope!==REVIEWED_ROUTE_SCOPES.fixed||
+    [...destinations].filter(()=>scope===REVIEWED_ROUTE_SCOPES.inspectionOwnership||source!=='/prius-30-vs-50.html').filter(destination=>scope!==REVIEWED_ROUTE_SCOPES.fixed||
       !((source==='/tanto-la600s-zenki-kouki.html'&&tantoExtension.has(destination))||
         (source==='/cars/kicks.html'&&destination==='/used-car-delivery-cash-optional-insurance-loan.html'))).map(destination => ({source,destination})))
 }

@@ -1,0 +1,178 @@
+{
+  "site": "carvista.jp",
+  "reviewedAtJst": "2026-12-21",
+  "sourceSha": "75e42b77ba14d11688c26609bd64139cdf714ed1",
+  "status": "candidate-neutral-route-only-not-published",
+  "ga4": {
+    "file": "free-kpi-ga4-page-evidence-20261220.json",
+    "period": {
+      "start": "2026-11-22",
+      "end": "2026-12-19"
+    },
+    "reportedPageViews": 1888,
+    "settled": false,
+    "missingRowsAreZero": false
+  },
+  "gsc": {
+    "file": "carvista-20261220-midday-observation.json",
+    "period": {
+      "start": "2026-11-21",
+      "end": "2026-12-18"
+    },
+    "columns": [
+      "clicks",
+      "impressions",
+      "ctrPercent",
+      "averagePosition"
+    ],
+    "selectedRows": 50,
+    "settled": false,
+    "queryLevelNotAvailable": true
+  },
+  "relatedMeasuredReportedPv": 157,
+  "rows": [
+    {
+      "path": "/n-box-jf1-zenki-kouki.html",
+      "sourceFile": "src/data/comparisons/n-box-jf1-zenki-kouki.js",
+      "sourceEvidence": "車検の有効期限、納車時の車検整備",
+      "reportedPv": 59,
+      "gscSelectedRow": [
+        23,
+        595,
+        3.9,
+        7.3
+      ],
+      "decision": "purchase-context-only",
+      "reason": "中古車の見積に含まれる整備。独立した車検予約の意図は未確認。",
+      "directPlacement": false
+    },
+    {
+      "path": "/tanto-la600s-zenki-kouki.html",
+      "sourceFile": "src/data/comparisons/tanto-la600s-zenki-kouki.js",
+      "sourceEvidence": "車検前に今の車を維持するか",
+      "reportedPv": 42,
+      "gscSelectedRow": [
+        16,
+        447,
+        3.6,
+        7.7
+      ],
+      "decision": "retention-vs-replacement-review",
+      "reason": "現車維持と乗換えの判断が明示され、既存の査定導線を維持。予約意図の追加実測待ち。",
+      "directPlacement": false
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "sourceFile": "choose-two-vehicles.html",
+      "sourceEvidence": "車検支払月も含めて3・5・10年の保有費を比較する",
+      "reportedPv": 22,
+      "gscSelectedRow": null,
+      "decision": "existing-neutral-route",
+      "reason": "既存の中立的保有費ルートを観測。広告追加なし。",
+      "directPlacement": false
+    },
+    {
+      "path": "/freed-gen1-vs-gen2.html",
+      "sourceFile": "src/data/comparisons/freed-gen1-vs-gen2.js",
+      "sourceEvidence": "定員、車検残",
+      "reportedPv": 17,
+      "gscSelectedRow": [
+        8,
+        255,
+        3.1,
+        12.6
+      ],
+      "decision": "purchase-context-only",
+      "reason": "中古購入候補の車検残。予約意図は未確認。",
+      "directPlacement": false
+    },
+    {
+      "path": "/prius-30-vs-50.html",
+      "sourceFile": "src/data/comparisons/prius-30-vs-50.js",
+      "sourceEvidence": "補機バッテリーと車検時期を個体ごとに確認",
+      "reportedPv": 16,
+      "gscSelectedRow": [
+        6,
+        272,
+        2.2,
+        9
+      ],
+      "decision": "new-neutral-ownership-route",
+      "reason": "車検残と次回支払月を比較する既存保有費ガイドへの中立リンク1件。直接広告ではない。",
+      "directPlacement": false
+    },
+    {
+      "path": "/rav4-50-x-gas-hybrid-fuel-cost.html",
+      "sourceFile": "src/data/vehicle-cost-guides.js",
+      "sourceEvidence": "車検残、タイヤ交換見積り、動力系統の保証範囲",
+      "reportedPv": 1,
+      "gscSelectedRow": null,
+      "decision": "purchase-context-only",
+      "reason": "購入時の見積比較、実測流入1PV。優先度低、直接広告なし。",
+      "directPlacement": false
+    }
+  ],
+  "priorPilotPaths": [
+    {
+      "path": "/car-loan-three-five-ten-year-ownership.html",
+      "reportedPv": null,
+      "activated": false
+    },
+    {
+      "path": "/hybrid-purchase-gap-total-ownership.html",
+      "reportedPv": null,
+      "activated": false
+    }
+  ],
+  "protectedExistingPlacements": [
+    {
+      "path": "/inspection-before-replacement-repair-or-sell.html",
+      "reportedPv": null,
+      "decision": "preserve"
+    },
+    {
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "reportedPv": null,
+      "decision": "preserve"
+    },
+    {
+      "path": "/seven-seat-compact-vs-minivan-total-budget.html",
+      "reportedPv": 6,
+      "decision": "preserve"
+    },
+    {
+      "path": "/noah-80-used-check.html",
+      "reportedPv": 1,
+      "decision": "preserve"
+    }
+  ],
+  "adContract": {
+    "previouslyVerifiedApproved": true,
+    "productionEnabledSlots": 0,
+    "payoutJpy": 750,
+    "conversion": "web booking followed by completed inspection within 90 days, subject to partner acceptance",
+    "selfUse": "prohibited",
+    "directAdsAdded": 0
+  },
+  "candidate": {
+    "source": "/prius-30-vs-50.html",
+    "destination": "/car-loan-three-five-ten-year-ownership.html",
+    "measurementScope": "prius-ownership-44",
+    "previousScope": "tanto-kicks-43",
+    "directAffiliateLinks": 0
+  },
+  "measurementNote": "157 is a subtotal of six previously reported page-level PV rows, neither incremental traffic nor booking demand. No query-level intent, conversion or effect is inferred. Keep previous 40 and 43 route scope definitions. Only after verified publication compare complete settled days; absent reports remain null. New route browser checks must still run in an isolated, ad-blocked local origin. Existing protected placements and all 27 locks unchanged; inspect current manifest and eligibility again before any separate direct placement.",
+  "validation": {
+    "localNetworkDeniedFixtureTestsPassed": 91,
+    "browserCandidateExpected": {
+      "viewports": [
+        390,
+        1440
+      ],
+      "pages": 52,
+      "internalSyntheticClicks": 88
+    },
+    "actualRenderedBrowserTest": "not-run; pinned build dependencies unavailable locally",
+    "workflowDispatchesForThisIndependentChange": 0
+  }
+}

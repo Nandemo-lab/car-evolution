@@ -74,3 +74,14 @@ test('TANTO existing neutral links and the KICKS new insurance guide are exact a
  assert.doesNotMatch(JSON.stringify(guides[0]),/a8\.net|data-managed-program|a8mat/)
  assert.equal(kicks.guides[2].href,'/used-car-estimate-repair-warranty-total.html')
 })
+
+test('PRIUS neutral next-step route is measured in a separately versioned 44-pair cohort',()=>{
+ const from='/prius-30-vs-50.html',to='/car-loan-three-five-ten-year-ownership.html'
+ const old=reviewedPurchaseRoutePairs('tanto-kicks-43'),next=reviewedPurchaseRoutePairs('prius-ownership-44')
+ assert.equal(old.length,43);assert.equal(next.length,44)
+ assert.equal(new Set(next.map(x=>x.source)).size,26)
+ assert.deepEqual(next.filter(x=>!old.some(y=>x.source===y.source&&x.destination===y.destination)),[{source:from,destination:to}])
+ assert.deepEqual(details(anchor(to+'?private=omit#month'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})
+ assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
+ assert.equal(details(anchor(to,true),from,origin),null)
+})
