@@ -1,8 +1,8 @@
-import {collectDailyGa4AdObservation,validateDailyAdRequest} from './daily-ga4-ad-observation.js'
+import {collectDailyGa4AdObservation,validateDailyAdRequest,DAILY_AD_GA4_PROPERTY} from './daily-ga4-ad-observation.js'
 import {reviewedRouteSourceFilter,summarizeReviewedRouteKpi,validateReviewedRouteWindow} from './reviewed-purchase-route-kpi.js'
 // CarVista only. No browser cookies, no writes to Google, no third-party services.
 export const CARVISTA_SITE = 'https://carvista.jp/'
-export const CARVISTA_GA4_PROPERTY = '549213202'
+export const CARVISTA_GA4_PROPERTY = DAILY_AD_GA4_PROPERTY
 const GSC='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(CARVISTA_SITE)+'/searchAnalytics/query'
 const GA='https://analyticsdata.googleapis.com/v1beta/properties/'+CARVISTA_GA4_PROPERTY
 const INSPECT='https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'

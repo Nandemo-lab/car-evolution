@@ -1,5 +1,6 @@
 // Aggregate daily provider reports only. The QA mitigation date is not a
 // production-release date; never infer people, conversions, or causation.
+import { DAILY_AD_DEFINITION } from './daily-ga4-ad-observation.js'
 const PROGRAMS = Object.freeze(['a8_s00000014380003','a8_s00000001263004','a8_s00000000352007'])
 export const CLEAN_OBSERVATION_PIN = Object.freeze({
   mitigationDay:'2026-12-20',
@@ -79,14 +80,14 @@ function collectWindow(w, rowsByDay, asOfDate, expectedScope, expectedSource){
   // production differs they are not the basis for a rate or matched delta.
   const ga4=provider(rows,'ga4',gaKeys),a8=provider(rows,'a8',a8Keys)
   return {...w,closed,completeDays,sameScope,guardCounts,ga4,a8,
-    eligibleForCleanReview:closed&&sameScope&&guardCounts.verifiedZero===w.days&&ga4.complete&&a8.complete&&
+    eligibleForCleanReview:closed&&sameScope&&guardCounts.verifiedZero===w.days&&ga4.complete&&ga4.definitionId===DAILY_AD_DEFINITION&&a8.complete&&
       ga4.programs.every(r=>gaKeys.every(k=>r[k]!==null))&&a8.programs.every(r=>a8Keys.every(k=>r[k]!==null))}
 }
 function compareWindows(rowsByDay,asOfDate,scopeId,previousSha,nextSha,beforeDay,afterDay){
   return [7,28].map(size=>{
     const before=collectWindow({start:shift(beforeDay,-size),end:shift(beforeDay,-1),days:size},rowsByDay,asOfDate,scopeId,previousSha)
     const after=collectWindow({start:shift(afterDay,1),end:shift(afterDay,size),days:size},rowsByDay,asOfDate,scopeId,nextSha)
-    const gaComparable=before.sameScope&&after.sameScope&&before.ga4.complete&&after.ga4.complete&&before.ga4.definitionId===after.ga4.definitionId
+    const gaComparable=before.sameScope&&after.sameScope&&before.ga4.complete&&after.ga4.complete&&before.ga4.definitionId===DAILY_AD_DEFINITION&&after.ga4.definitionId===DAILY_AD_DEFINITION
     const a8Comparable=before.sameScope&&after.sameScope&&before.a8.complete&&after.a8.complete&&before.a8.definitionId===after.a8.definitionId
     const programComparison=PROGRAMS.map((partner,i)=>{
       const bG=before.ga4.programs[i],aG=after.ga4.programs[i],bA=before.a8.programs[i],aA=after.a8.programs[i]
@@ -105,7 +106,8 @@ function compareWindows(rowsByDay,asOfDate,scopeId,previousSha,nextSha,beforeDay
     return {days:size,before,after,matchingDefinitions:{ga4:gaComparable,a8:a8Comparable},programComparison,
       status:after.eligibleForCleanReview?'eligible-for-human-review':!after.closed?'post-window-not-complete':
         !after.sameScope?'scope-or-day-coverage-incomplete':after.guardCounts.unsafe>0?'contaminated':
-        after.guardCounts.verifiedZero!==size?'guard-review-incomplete':'provider-data-incomplete'}
+        after.guardCounts.verifiedZero!==size?'guard-review-incomplete':
+        after.ga4.complete&&after.ga4.definitionId!==DAILY_AD_DEFINITION?'noncanonical-ga4-definition':'provider-data-incomplete'}
   })
 }
 export function summarizeAffiliateCleanObservation(input){

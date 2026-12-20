@@ -1,5 +1,8 @@
 // Freeze exact reviewed 64-placement inventory. This file does not render ads.
 export const DAILY_AD_SCOPE='carvista-1018-64-20261220'
+export const DAILY_AD_HOST='carvista.jp'
+export const DAILY_AD_GA4_PROPERTY='549213202'
+export const DAILY_AD_DEFINITION='ga4-64-canonical-host-path-partner-date-v2'
 const groups = [
   {
     "partner": "a8_s00000014380003",
@@ -127,7 +130,9 @@ export async function collectDailyGa4AdObservation({run,window,asOfDate,settledT
  if(typeof run!=='function'||typeof partnerRegistered!=='boolean')throw Error('Existing read-only GA4 runner and metadata required')
  const reportGroups=[]
  for(const g of DAILY_AD_GROUPS){
-   const path=inList('pagePath',g.paths)
+   // The same path can also exist on preview/Worker or unrelated hosts.
+   // Count only the canonical production hostname, never a test host.
+   const path=and(inList('hostName',[DAILY_AD_HOST]),inList('pagePath',g.paths))
    const pv=await run(window,['date'],['screenPageViews'],path)
    const attribution=eventNames=>and(path,inList('eventName',eventNames),inList('customEvent:partner',[g.ga4Partner]))
    const dwell=partnerRegistered?await run(window,['date'],['eventCount'],attribution(g.viewEvents)):null
@@ -137,8 +142,8 @@ export async function collectDailyGa4AdObservation({run,window,asOfDate,settledT
  const days=[]
  for(let d=window.start;d<=window.end;d=next(d)){
   const programs=reportGroups.map(g=>({partner:g.partner,adPageViews:g.pv.get(d)??null,dwellEvents:g.dwell.get(d)??null,clickEvents:g.clicks.get(d)??null}))
-  days.push({day:d,ga4:{definitionId:'ga4-64-path-partner-date-v1',settledThrough,complete:programs.every(g=>count(g.adPageViews)&&count(g.dwellEvents)&&count(g.clickEvents)),programs}})
+  days.push({day:d,ga4:{definitionId:DAILY_AD_DEFINITION,settledThrough,complete:programs.every(g=>count(g.adPageViews)&&count(g.dwellEvents)&&count(g.clickEvents)),programs}})
  }
- return {scopeId:DAILY_AD_SCOPE,window,timezone:'Asia/Tokyo',partnerRegistered,days,status:days.every(r=>r.ga4.complete)?'reported-daily-rows-complete':'hold-missing-or-unreconciled-daily-rows',
-    note:'Exact 64 approved placement paths and registered GA4 partner filtered per program. These are provider event counts, not human views. Confirm actual daily production and ad scope separately; never assume missing or thresholded rows are zeros. No ad requests; A8 and guard records require separate verified evidence.'}
+ return {site:DAILY_AD_HOST,ga4Property:DAILY_AD_GA4_PROPERTY,scopeId:DAILY_AD_SCOPE,window,timezone:'Asia/Tokyo',partnerRegistered,days,status:days.every(r=>r.ga4.complete)?'reported-daily-rows-complete':'hold-missing-or-unreconciled-daily-rows',
+    note:'Canonical CarVista hostname, exact 64 approved placement paths and registered GA4 partner filtered per program. These are provider event counts, not human views. Confirm actual daily production and ad scope separately; never assume missing or thresholded rows are zeros. No ad requests; A8 and guard records require separate verified evidence.'}
 }

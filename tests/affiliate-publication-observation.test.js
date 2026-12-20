@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {CLEAN_OBSERVATION_PIN as p,summarizeAffiliatePublicationObservation as summarize} from '../src/affiliate-clean-observation.js'
+import {DAILY_AD_DEFINITION} from '../src/daily-ga4-ad-observation.js'
 // All times, run IDs, version IDs and provider counts in these fixtures are artificial.
 const base=()=>({site:'carvista.jp',timezone:'Asia/Tokyo',asOfDate:'2027-01-05',scopeId:p.scopeId,publicationReceipt:null,successfulRun:null,days:[]})
 const fixture=()=>({...base(),publicationReceipt:{
@@ -12,7 +13,7 @@ const fixture=()=>({...base(),publicationReceipt:{
  attempt:'1',runId:'999',workflowSha:'a'.repeat(40),deployAttemptStartedAtUtc:'2026-12-22T14:59:00+00:00',firstVerifiedActiveAtUtc:'2026-12-22T15:03:00+00:00',fullLiveVerificationCompletedAtUtc:'2026-12-22T15:05:00+00:00',liveDay:'2026-12-23',firstFullObservationDayJst:'2026-12-24'},
  successfulRun:{repository:{full_name:'Nandemo-lab/car-evolution'},head_repository:{full_name:'Nandemo-lab/car-evolution'},path:'.github/workflows/carvista-night-protected-production.yml',status:'completed',conclusion:'success',event:'workflow_dispatch',head_branch:'main',run_attempt:1,head_sha:'a'.repeat(40),id:999}})
 const row=(day,productionSha,guard={state:'verified-zero',evidenceId:'synthetic-log'})=>({day,productionSha,scopeId:p.scopeId,guard,
- ga4:{definitionId:'test-ga',settledThrough:'2027-01-04',complete:true,programs:p.partnerIds.map(partner=>({partner,adPageViews:10,dwellEvents:2,clickEvents:1}))},
+ ga4:{definitionId:DAILY_AD_DEFINITION,settledThrough:'2027-01-04',complete:true,programs:p.partnerIds.map(partner=>({partner,adPageViews:10,dwellEvents:2,clickEvents:1}))},
  a8:{definitionId:'test-a8',settledThrough:'2027-01-04',complete:true,programs:p.partnerIds.map(partner=>({partner,reportedImpressions:12,reportedClicks:0,generatedYen:0,confirmedYen:0}))}})
 const completed=()=>{const f=fixture();f.days=Array.from({length:7},(_,i)=>row('2026-12-'+(24+i),p.sourceSha));return f}
 test('real unstarted input has no dates, no zeros, no success',()=>{const r=summarize(base());assert.equal(r.status,'waiting-for-protected-production-release');assert.equal(r.normalizationDetermined,false);assert.deepEqual(r.windows,[])})

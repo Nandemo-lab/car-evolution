@@ -3,6 +3,7 @@
   "targetNetYen": 30000,
   "totalPvBenchmarks": [
     1897,
+    5000,
     10000
   ],
   "scenarios": [

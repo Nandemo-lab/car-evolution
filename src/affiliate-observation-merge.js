@@ -1,6 +1,7 @@
 // Offline bridge from existing authenticated aggregate exports. No API calls,
 // no ad rendering, no update of production, and no inferential zero filling.
 import { CLEAN_OBSERVATION_PIN as pin } from './affiliate-clean-observation.js'
+import { DAILY_AD_HOST,DAILY_AD_GA4_PROPERTY,DAILY_AD_DEFINITION } from './daily-ga4-ad-observation.js'
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
 const inc=x=>new Date(Date.parse(x+'T00:00:00Z')+86400000).toISOString().slice(0,10)
 const count=n=>n===null||(Number.isSafeInteger(n)&&n>=0)
@@ -51,11 +52,11 @@ export function mergeObservationInput(input){
  const gaMap=new Map(),a8Map=new Map()
  if(input.ga4Daily!==null){
    const g=input.ga4Daily
-   check(g.scopeId===pin.scopeId&&g.timezone==='Asia/Tokyo'&&Array.isArray(g.days),'GA4 daily report exact scope required')
-   for(const r of g.days){check(date(r.day)&&r.day<asOf&&!gaMap.has(r.day)&&r.ga4&&typeof r.ga4==='object','Duplicate or invalid GA4 daily row');gaMap.set(r.day,r.ga4)}
+   check(g.site===DAILY_AD_HOST&&g.ga4Property===DAILY_AD_GA4_PROPERTY&&g.scopeId===pin.scopeId&&g.timezone==='Asia/Tokyo'&&Array.isArray(g.days),'Canonical CarVista GA4 site, property and daily scope required')
+   for(const r of g.days){check(date(r.day)&&r.day<asOf&&!gaMap.has(r.day)&&r.ga4&&r.ga4.definitionId===DAILY_AD_DEFINITION,'Duplicate, invalid or legacy non-canonical GA4 daily row');gaMap.set(r.day,r.ga4)}
  }
  if(input.a8Daily!==null)for(const r of normalizeA8DailyReport(input.a8Daily,asOf))a8Map.set(r.day,r.a8)
- const seen=new Set()
+ const seen=new Set(), compatible=new Set()
  const days=input.dailyScope.map(r=>{
   check(only(r,['day','productionSha','scopeId','guard'])&&date(r.day)&&r.day<asOf&&!seen.has(r.day)&&typeof r.productionSha==='string'&&/^[a-f0-9]{40}$/.test(r.productionSha)&&id(r.scopeId),'Independent exact daily production attestation required')
   check(only(r.guard,['state','evidenceId'])&&['verified-zero','unsafe-or-contaminated','unknown'].includes(r.guard.state)&&
@@ -63,9 +64,12 @@ export function mergeObservationInput(input){
   seen.add(r.day)
   // Provider exports from a different slot scope must never be joined.
   const knownScope=r.scopeId===pin.scopeId
+  if(knownScope)compatible.add(r.day)
   return {...r,ga4:knownScope?gaMap.get(r.day)??null:null,a8:knownScope?a8Map.get(r.day)??null:null}
  }).sort((a,b)=>a.day.localeCompare(b.day))
  return {observation:{...input.observation,days},joinCoverage:{attestedDays:days.length,ga4Days:gaMap.size,a8Days:a8Map.size,
-  ga4WithoutAttestation:[...gaMap.keys()].filter(d=>!seen.has(d)).length,a8WithoutAttestation:[...a8Map.keys()].filter(d=>!seen.has(d)).length},
+  ga4WithoutAttestation:[...gaMap.keys()].filter(d=>!seen.has(d)).length,a8WithoutAttestation:[...a8Map.keys()].filter(d=>!seen.has(d)).length,
+  ga4WithDifferentScope:[...gaMap.keys()].filter(d=>seen.has(d)&&!compatible.has(d)).length,a8WithDifferentScope:[...a8Map.keys()].filter(d=>seen.has(d)&&!compatible.has(d)).length,
+  ga4JoinedDays:[...gaMap.keys()].filter(d=>compatible.has(d)).length,a8JoinedDays:[...a8Map.keys()].filter(d=>compatible.has(d)).length},
   note:'Private aggregate bridge only. A8 daily generated and confirmed values use provider reporting dates, not matched click cohorts. Independently verify provider definitions and daily production/guard evidence. No absent metric or day is represented as zero.',outboundRequests:0}
 }

@@ -1,0 +1,9 @@
+# CarVista 13 unlocked entry pages — independent candidate scope check
+
+Historical GA4 top-25 snapshot (2026-12-01–20; partial latest day): 14 unlocked unmonetized entries / 354 PV. Exclude homepage / 52 PV; it already has neutral “2車種を比較” navigation links, and does not yet justify direct ads or a new event scope. Remaining 13 / 302 PV, with zero overlap with the existing 27 SEO locks and zero direct placements in the 64-slot inventory.
+
+The 43-pair candidate event allowlist covers all 13 pages via 25 pairs: 24 lead to currently approved ad-page paths, one (comparison tool to ownership loan guide) is editorial-only. Specifically, 13 of 13 have at least one approved purchase, valuation or insurance destination. Do not count the ownership guide as a Rakuten placement; zero Rakuten slots and no material expansion until approved source/conditions and destination evidence. Source-level tests compare the review ledger, allowlist and exact 64-slot path inventory. This does not prove rendered anchors, real GA4 delivery, visitor transitions, or revenue. Preserve the distinct fixed-40 and tanto-kicks-43 measurement scopes; no candidate or production changes outside this independent branch, no new advertising calls.
+
+The first 33 routes' prior local browser result remains separate; the current extended 43 require a future staged-rendered browser verification when pinned dependencies are available. No additional Actions dispatch authorized. At actual publication, record successful run, exact SHA and verified full JST observation windows for TANTO and FREED. Do not edit the existing 27 observation locks or claim effects before observed results.
+
+Local targeted regression at 07:43 JST: 68/68 tests (Node v24.24.0 available locally; mocked GA4/A8 data, no live calls). No change to dependency manifest or lockfile. The formal workflow uses the pinned Node version, not this local environment.
