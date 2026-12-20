@@ -44,3 +44,17 @@ export function compareReplacementCosts({ purchaseWithTrade, purchaseWithoutTrad
   }
   return result
 }
+
+// Equal final burden is independent of payment dates and loans. Quote amounts
+// are already net sale proceeds, so do not deduct fees/residual debt twice.
+export function replacementSaleBreakEven({purchaseWithTrade,purchaseWithoutTrade,tradeIn,separateSale}) {
+  const [withTrade,withoutTrade,trade,sale]=[purchaseWithTrade,purchaseWithoutTrade,tradeIn,separateSale].map(parseManYen)
+  const mathematicalThreshold=withoutTrade-withTrade+trade
+  return {
+    equalBurdenNetSaleMan:mathematicalThreshold/10000,
+    minimumNonNegativeNetSaleMan:Math.max(0,mathematicalThreshold)/10000,
+    signedMarginMan:(sale-mathematicalThreshold)/10000,
+    extraNetSaleToEqualMan:Math.max(0,mathematicalThreshold-sale)/10000,
+    separateAlwaysLowerAtNonNegativeNetSale:mathematicalThreshold<0,
+  }
+}

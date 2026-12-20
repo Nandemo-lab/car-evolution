@@ -3,9 +3,12 @@ import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import roox from '../src/data/comparisons/roox-b4-vs-bb.js'
 import voxy from '../src/data/comparisons/voxy-60-vs-70.js'
+import tanto from '../src/data/comparisons/tanto-l375s-vs-la600s.js'
+import solio from '../src/data/comparisons/solio-ma36s-vs-ma37s.js'
+import alphard from '../src/data/comparisons/alphard-20-vs-30.js'
 import {purchaseDecisionLinks} from '../src/comparison-next-links.js'
 import {generationComparisonHtml} from '../src/generation-comparison-html.js'
-const cases=[[roox,['/used-car-estimate-repair-warranty-total.html','/car-tax-insurance-maintenance-budget.html']],[voxy,['/used-car-estimate-repair-warranty-total.html','/trade-in-vs-separate-sale.html']]]
+const cases=[[roox,['/used-car-estimate-repair-warranty-total.html','/car-tax-insurance-maintenance-budget.html']],[voxy,['/used-car-estimate-repair-warranty-total.html','/trade-in-vs-separate-sale.html']], [tanto,['/used-car-estimate-repair-warranty-total.html','/trade-in-vs-separate-sale.html']], [solio,['/car-tax-insurance-maintenance-budget.html','/used-car-estimate-compare.html']], [alphard,['/seven-seat-compact-vs-minivan-total-budget.html','/trade-in-vs-separate-sale.html']]]
 for(const [d,expected] of cases)test(d.vehicle+' two context-specific purchase links are text only and render in generated comparison',()=>{
  const html=purchaseDecisionLinks(d)
  assert.deepEqual(d.purchaseLinks.map(x=>x.href),expected)
