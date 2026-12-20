@@ -1,5 +1,5 @@
 import {collectDailyGa4AdObservation,validateDailyAdRequest,DAILY_AD_GA4_PROPERTY} from './daily-ga4-ad-observation.js'
-import {reviewedRouteSourceFilter,summarizeReviewedRouteKpi,validateReviewedRouteWindow} from './reviewed-purchase-route-kpi.js'
+import {reviewedRouteSourceFilter,summarizeReviewedRouteKpi,validateReviewedRouteWindow,REVIEWED_ROUTE_REPORT_DEFINITION} from './reviewed-purchase-route-kpi.js'
 // CarVista only. No browser cookies, no writes to Google, no third-party services.
 export const CARVISTA_SITE = 'https://carvista.jp/'
 export const CARVISTA_GA4_PROPERTY = DAILY_AD_GA4_PROPERTY
@@ -167,7 +167,7 @@ export async function collectCarvistaGoogle({gscEnd,ga4End,gscToken,ga4Token,ins
       const base=await run(gw,dims,['eventCount'],routeFilter)
       const destinationRegistered=names.includes('customEvent:destination')
       const joint=destinationRegistered?await run(gw,[...dims,'customEvent:destination'],['eventCount'],routeFilter):unavailable('custom-dimensions-not-verified')
-      result.details.reviewedPurchaseRoutes=summarizeReviewedRouteKpi({release:reviewedRouteRelease,window:gw,pages,base,joint,destinationRegistered})
+      result.details.reviewedPurchaseRoutes=summarizeReviewedRouteKpi({release:reviewedRouteRelease,window:gw,pages,base,joint,destinationRegistered,reportDefinitionId:REVIEWED_ROUTE_REPORT_DEFINITION})
     }
 
   }

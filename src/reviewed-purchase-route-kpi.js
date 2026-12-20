@@ -1,4 +1,6 @@
 import {reviewedPurchaseRoutePairs,REVIEWED_ROUTE_SCOPES} from './reviewed-purchase-route-events.js'
+import {DAILY_AD_HOST} from './daily-ga4-ad-observation.js'
+export const REVIEWED_ROUTE_REPORT_DEFINITION='ga4-canonical-host-reviewed-route-v2'
 
 const safeDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
   Number.isFinite(Date.parse(x+'T00:00:00Z')) && new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x
@@ -25,13 +27,17 @@ export function validateReviewedRouteWindow(release,window) {
     (Date.parse(window.end)-Date.parse(window.start))/86400000>=90)throw Error('Require a verified measurement-release reference and 1–90 full post-release days')
 }
 export function reviewedRouteSourceFilter() {
-  return {filter:{fieldName:'pagePath',inListFilter:{values:[...sources],caseSensitive:true}}}
+  return {andGroup:{expressions:[
+    {filter:{fieldName:'hostName',inListFilter:{values:[DAILY_AD_HOST],caseSensitive:true}}},
+    {filter:{fieldName:'pagePath',inListFilter:{values:[...sources],caseSensitive:true}}}
+  ]}}
 }
 
 // Reports are already sanitized aggregate GA4 rows, never raw click/session IDs.
 // Return only reviewed paths and counts, not arbitrary dimension values.
-export function summarizeReviewedRouteKpi({release,window,pages,base,joint,destinationRegistered}) {
+export function summarizeReviewedRouteKpi({release,window,pages,base,joint,destinationRegistered,reportDefinitionId=null}) {
   validateReviewedRouteWindow(release,window)
+  const canonicalDefinition=reportDefinitionId===REVIEWED_ROUTE_REPORT_DEFINITION
   const routeScopeId=scopeOf(release), pairs=reviewedPurchaseRoutePairs(routeScopeId)
   const parsed=(r,metric,width)=>{
     if(r?.status!=='retrieved'||!Array.isArray(r.rows))return null
@@ -55,20 +61,21 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
   const jComplete=!!(j&&isComplete(joint)&&jKnown.length===j.length)
   const byCommon=new Map()
   for(const r of jKnown){const k=key(...r.keys.slice(0,2));byCommon.set(k,(byCommon.get(k)??0)+r.values.eventCount)}
-  const reconciled=!!(bComplete&&jComplete&&bKnown.length&&jKnown.length&&byCommon.size===bKnown.length&&
+  const reconciled=!!(canonicalDefinition&&bComplete&&jComplete&&bKnown.length&&jKnown.length&&byCommon.size===bKnown.length&&
     bKnown.every(r=>byCommon.get(key(...r.keys))===r.values.eventCount))
   const reported=(rows,field)=>rows.length?safeSum(rows.map(x=>x.values[field])):null
   const perSource=sources.map(source=>{
     const pv=reported(pKnown.filter(r=>r.keys[0]===source),'screenPageViews')
     const events=reported(bKnown.filter(r=>r.keys[0]===source),'eventCount')
-    return {source,sourceReportedPv:pv,reportedRouteEvents:events,eventsPerPv:pComplete&&bComplete&&pv>0&&events!=null?events/pv:null,
+    return {source,sourceReportedPv:pv,reportedRouteEvents:events,eventsPerPv:canonicalDefinition&&pComplete&&bComplete&&pv>0&&events!=null?events/pv:null,
       destinations:pairs.filter(x=>x.source===source).map(({destination})=>({destination,
         reportedEvents:reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[2]===destination),'eventCount'),
         byDevice:Object.fromEntries([...devices].map(d=>[d,reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[1]===d&&r.keys[2]===destination),'eventCount')]))}))}
   })
   const scope='GA4 internal-link event counts; not unique visitors, navigation completion, ad views, affiliate clicks or conversions'
   return {site:'carvista.jp',release:{...release},routeScopeId,window:{start:window.start,end:window.end},scope,releaseReferenceAuthenticated:false,
-    status:!p||!b?'unavailable':!destinationRegistered?'destination-dimension-unverified':!pComplete||!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
+    reportDefinitionId:canonicalDefinition?REVIEWED_ROUTE_REPORT_DEFINITION:null,reportDefinitionAuthenticated:false,
+    status:!p||!b?'unavailable':!canonicalDefinition?'hold-noncanonical-report-definition':!destinationRegistered?'destination-dimension-unverified':!pComplete||!reconciled?'hold-unreconciled-or-partial':'reported-events-reconciled',
     sourceCount:sources.length,routeCount:pairs.length,sourcePvReported:reported(pKnown,'screenPageViews'),routeEventsReported:reported(bKnown,'eventCount'),
     verifiedDestinationEventsReported:reported(jKnown,'eventCount'),
     unrecognizedSourceDeviceEvents:b?reported(b.filter(r=>!validSourceDevice(r)),'eventCount'):null,

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {summarizeReviewedRouteKpi as summary,validateReviewedRouteWindow} from '../src/reviewed-purchase-route-kpi.js'
+import {summarizeReviewedRouteKpi as summary,validateReviewedRouteWindow,REVIEWED_ROUTE_REPORT_DEFINITION} from '../src/reviewed-purchase-route-kpi.js'
 import {collectCarvistaGoogle} from '../src/free-google-kpi.js'
 const release={liveDay:'2026-12-21',runId:'1234',sourceSha:'a'.repeat(40)}
 const window={start:'2026-12-22',end:'2026-12-28'}
@@ -10,7 +10,7 @@ const report=rows=>({status:'retrieved',rows,rowCount:rows.length,rowsTruncated:
 const pages=report([row([source],'screenPageViews',10)])
 const base=report([row([source,'desktop'],'eventCount',3)])
 const joint=report([row([source,'desktop',destination],'eventCount',3)])
-const input={release,window,pages,base,joint,destinationRegistered:true}
+const input={release,window,pages,base,joint,destinationRegistered:true,reportDefinitionId:REVIEWED_ROUTE_REPORT_DEFINITION}
 test('reconciles per-source/device and known destination without claiming conversion',()=>{
  const r=summary(input)
  assert.equal(r.status,'reported-events-reconciled');assert.equal(r.routeCount,40);assert.equal(r.sourceCount,25)
@@ -47,11 +47,21 @@ test('optional API collector is read-only, route queries scoped, GA4 only holds 
    return ok({rows:[{dimensionValues:d,metricValues:b.metrics.map(()=>({value:'3'}))}],rowCount:1,metadata:{timeZone:'Asia/Tokyo',subjectToThresholding:false,dataLossFromOtherRow:false}})
  }})
  const routeQueries=calls.filter(b=>b.dimensionFilter?.andGroup)
- assert.equal(routeQueries.length,2);assert.equal(routeQueries[0].dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length,25)
- assert.equal(routeQueries[1].dimensions[2].name,'customEvent:destination')
+ assert.equal(routeQueries.length,3)
+ const pathFilter=routeQueries[0].dimensionFilter.andGroup.expressions
+ assert.deepEqual(pathFilter[0].filter,{fieldName:'hostName',inListFilter:{values:['carvista.jp'],caseSensitive:true}})
+ assert.equal(pathFilter[1].filter.inListFilter.values.length,25)
+ for(const query of routeQueries.slice(1))assert.deepEqual(query.dimensionFilter.andGroup.expressions[0].andGroup.expressions,pathFilter)
+ assert.equal(routeQueries[2].dimensions[2].name,'customEvent:destination')
  assert.equal(result.details.reviewedPurchaseRoutes.status,'reported-events-reconciled')
+ assert.equal(result.details.reviewedPurchaseRoutes.reportDefinitionId,REVIEWED_ROUTE_REPORT_DEFINITION)
  assert(result.periods.every(p=>p.gsc.status==='skipped'))
  assert.equal(result.details.ga4Events.status,'retrieved')
+})
+test('legacy aggregate report with no canonical hostname definition cannot establish route rates',()=>{
+ const r=summary({...input,reportDefinitionId:null})
+ assert.equal(r.status,'hold-noncanonical-report-definition');assert.equal(r.reportedRowsReconciled,false)
+ assert.equal(r.routeEventsReported,3);assert.equal(r.perSource.find(x=>x.source===source).eventsPerPv,null)
 })
 test('pre-release invalid options reject before any API request and unregistered destination skips joint query',async()=>{
  let calls=0
