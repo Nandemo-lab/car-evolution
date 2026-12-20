@@ -1,0 +1,96 @@
+{
+  "workflow": "756488c9a9d2ae3c798a086a04dd1527be975b45",
+  "run": "50563184372",
+  "source": "322ab9bf48d7e8d896a99a04a2b93c9a5c2c99db",
+  "previousWorker": "1719941a-446a-49ab-ba9f-108af94e59cc",
+  "deployed": "f916af2a-3c6c-40f4-9733-9580ba0184c9",
+  "urls": 1018,
+  "held": 25,
+  "packageHash": {
+    "files": 1596,
+    "digest": "a4b35404d9e0438c14f54db648ad0714af4164a1dde18f649e8efa29faab13d0"
+  },
+  "liveHttp": 1018,
+  "images": 364,
+  "fonts": 3,
+  "browser": 1018,
+  "ads": 192,
+  "adSlots": 64,
+  "unplaced": 100,
+  "routeChecks": 132,
+  "cashChecks": 4,
+  "officialPages": 7,
+  "officialMobile": 24,
+  "realAdClicks": 0,
+  "realImpressions": 0,
+  "verified": true,
+  "deployedAt": "2026-12-20T01:27:55Z",
+  "confirmedAt": "2026-12-20T01:37:28Z",
+  "cloudflareDashboard": {
+    "activeVersion": "f916af2a",
+    "trafficPercent": 100,
+    "ready": true
+  },
+  "jobs": {
+    "preapproval": 156018156423,
+    "deploy": 156021787349,
+    "conclusions": [
+      "success",
+      "success"
+    ],
+    "rollback": "skipped-not-required"
+  },
+  "artifact": {
+    "id": 17341221458,
+    "sha256": "eb52e8ec6400d9e36f9a80fceb4d0b2ba7570fb535223ce281903c59831b392b",
+    "files": 26,
+    "preapprovalId": 17340516705,
+    "preapprovalSha256": "b77137017dc446928eb612f4c71ff507e0812e8e5ecf8452acd5b4c71bc50502",
+    "sameRunProofByteIdentical": true,
+    "stagedProofByteIdentical": true,
+    "sitemapByteIdentical": true,
+    "diffByteIdentical": true,
+    "indexingQueueByteIdenticalEmpty": true,
+    "manifestSameExceptGeneratedAt": true
+  },
+  "livePathHash": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "billing": {
+    "observedAt": "2026-12-20T01:37:28Z",
+    "includedUsd": 12,
+    "usedUsd": 7.73,
+    "remainingUsd": 4.27,
+    "billableUsd": 0,
+    "reservedScheduledUsd": 1.41,
+    "sharedBufferUsd": 1,
+    "displayedAvailableAfterReserveUsd": 1.86,
+    "displayMayLag": true
+  },
+  "guardrails": {
+    "newAds": 0,
+    "newUrls": 0,
+    "removedUrls": 0,
+    "newIndexingSubmissions": 0,
+    "ownerApprovedRunOnly": true,
+    "newCIStartedThisTurn": 0,
+    "existingSchedulesChanged": false,
+    "otherSitesChanged": false,
+    "apiAuthentication": "A8/GSC held; GA4 API live not verified",
+    "adsense": "pending last known"
+  },
+  "observation": {
+    "routeEntryRelease": "322ab9b",
+    "liveDayJst": "2026-12-20",
+    "baselineBefore7d": {
+      "start": "2026-12-13",
+      "end": "2026-12-19"
+    },
+    "after7d": {
+      "start": "2026-12-21",
+      "end": "2026-12-27"
+    },
+    "routeEventInstrumentation": "NOT in this release; requires next approved release",
+    "caveat": "Compare complete windows only; no causal claim or click-to-conversion inference. Latest GA4 1888 PV (11/22–12/19), GSC 581 previous; live release effect not yet observed."
+  },
+  "nextDevelopment": "c6fcb772d1dcd98df8e93aa9e5b5b51c7fcdaac1",
+  "opsBeforeMonitoring": "7e6fb42020c5b19f477dffeb26c0aca1481f02ca"
+}
