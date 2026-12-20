@@ -297,6 +297,9 @@ def main():
     p.add_argument("directory",type=Path)
     sub = p.add_subparsers(dest="command",required=True)
     sub.add_parser("archive-check")
+    inv=sub.add_parser("inventory-check")
+    for arg in ("manifest","diff","live","staged"):
+        inv.add_argument("--"+arg,type=Path,required=True)
     for mode in ("receipt-write","receipt-verify"):
         x = sub.add_parser(mode)
         for arg in ("workflow","run-id","attempt","ref","expected-sha","candidate-sha","rollback","live","package"):
@@ -306,6 +309,16 @@ def main():
     now = datetime.now(timezone.utc)
     if args.command=="archive-check":
         print(json.dumps(verify_archives(args.directory,now),indent=2))
+    elif args.command=="inventory-check":
+        verify_archives(args.directory,now)
+        qa=archive(args.directory/"qa.zip",PINS["qa"])
+        public=paths(args.live.read_bytes())
+        same(paths(args.staged.read_bytes()),public,"actual staged sitemap")
+        same(paths(qa["staged-sitemap.xml"]),public,"reviewed staged sitemap")
+        held=manifest(j(qa,"phase-n-release-manifest.json"),SOURCE,public)
+        manifest(read_json(args.manifest),SOURCE,public,held)
+        diff(read_json(args.diff))
+        print("Fresh manifest, exact held/public paths and release diff match verified candidate.")
     else:
         result = receipt(args.directory,now,args.workflow,args.run_id,args.attempt,args.ref,args.expected_sha,
                          args.candidate_sha,args.rollback,args.live,args.package)
