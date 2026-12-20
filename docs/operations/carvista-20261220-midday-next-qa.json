@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "observedAtJst": "2026-12-20T12:33:00+09:00",
+  "candidateSha": "53985e0d9f206eaeb605900a68c6b8f9e7f6df4a",
+  "currentProductionSha": "322ab9bf48d7e8d896a99a04a2b93c9a5c2c99db",
+  "scope": "Local generated and staged static package; not a deployed Cloudflare Worker or formal protected preapproval run.",
+  "build": {
+    "command": "npm run build:cloudflare",
+    "exitCode": 0,
+    "testsPassed": 1577,
+    "testsFailed": 0
+  },
+  "package": {
+    "candidateSha": "53985e0d9f206eaeb605900a68c6b8f9e7f6df4a",
+    "packageFileCount": 1597,
+    "packageBytes": 319026417,
+    "packageInventorySha256": "3079e9ba2ba8851a34a83177dc18d710a96ea282e40fce2e8446c7bba735a83c",
+    "algorithm": "sorted relative path + NUL + lowercase sha256 + LF, then SHA256 of concatenation",
+    "manifestSha256": "1bcb9ed2799b4363363d6736991fa048cc321479e4f034d4d25f02380f91736c",
+    "sitemapSha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48",
+    "stagedUrlCount": 1018,
+    "deferredUrlCount": 25,
+    "publicationPerformed": false,
+    "approvalState": "OWNER_APPROVAL_REQUIRED"
+  },
+  "preservation": {
+    "existingPublishedUrls": 1018,
+    "deferredUrls": 25,
+    "sitemapMatchesPreviousPackage": true,
+    "unchangedImageFilesByHash": 367,
+    "previousPackageFileCount": 1597,
+    "previousPackageBytes": 319009065,
+    "newPackageBytes": 319026417,
+    "newResourcesOrRoutes": 0
+  },
+  "localHttp": {
+    "published": 1018,
+    "excluded": 25,
+    "checked": 1043,
+    "failureCount": 0,
+    "failures": []
+  },
+  "httpInitialAttempt": {
+    "passed": false,
+    "failedRequests": 1043,
+    "note": "Initial local fetch connection failed; isolated new localhost port and concurrency 4 succeeded against same package. Retained here; not a production failure."
+  },
+  "localRealBrowser": {
+    "stagedPages": 1018,
+    "deferredPages": 25,
+    "selectedInbound": {},
+    "browserFailures": [],
+    "failureCount": 0
+  },
+  "decisionBrowser": {
+    "conditions": 40,
+    "results": [
+      {
+        "slug": "trade-in-vs-separate-sale",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "trade-in-vs-separate-sale",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "trade-in-vs-separate-sale",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "trade-in-vs-separate-sale",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "voxy-80-used-check",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "voxy-80-used-check",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "voxy-80-used-check",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "voxy-80-used-check",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-used-check",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-used-check",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-used-check",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-used-check",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "tanto-l375s-vs-la600s",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "tanto-l375s-vs-la600s",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "tanto-l375s-vs-la600s",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "tanto-l375s-vs-la600s",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "solio-ma36s-vs-ma37s",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "solio-ma36s-vs-ma37s",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "solio-ma36s-vs-ma37s",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "solio-ma36s-vs-ma37s",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "alphard-20-vs-30",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "alphard-20-vs-30",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "alphard-20-vs-30",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "alphard-20-vs-30",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "harrier-30-vs-60",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "harrier-30-vs-60",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "harrier-30-vs-60",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "harrier-30-vs-60",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "noah-70-vs-80",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "noah-70-vs-80",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "noah-70-vs-80",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "noah-70-vs-80",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-vs-jf3",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-vs-jf3",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-vs-jf3",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "n-box-jf1-vs-jf3",
+        "width": 1440,
+        "passed": true
+      },
+      {
+        "slug": "parking-clearance",
+        "width": 375,
+        "passed": true
+      },
+      {
+        "slug": "parking-clearance",
+        "width": 390,
+        "passed": true
+      },
+      {
+        "slug": "parking-clearance",
+        "width": 430,
+        "passed": true
+      },
+      {
+        "slug": "parking-clearance",
+        "width": 1440,
+        "passed": true
+      }
+    ]
+  },
+  "ads": {
+    "authorizedStockPages": 48,
+    "authorizedAdditionalValuationPages": 6,
+    "authorizedInsurancePages": 4,
+    "legacyValuationPages": 6,
+    "mobileConditions": 192,
+    "blockedExternalRequests": 192,
+    "realAdClicks": 0,
+    "realImpressions": 0
+  },
+  "revenueRouteBrowser": {
+    "pages": 46,
+    "expectedPages": 46,
+    "clicks": 66,
+    "expectedClicks": 66,
+    "externalBlocked": 0,
+    "externalAllowed": 0,
+    "adClicks": 0,
+    "failures": []
+  },
+  "staticLinks": {
+    "pages": 1018,
+    "internalLinkReferences": 13254,
+    "uniqueReferencedImagePaths": 217,
+    "failureCount": 0,
+    "failures": []
+  },
+  "externalMeasurementRequestsBlocked": true,
+  "newCiRuns": 0,
+  "releaseDecision": "LOCAL_QA_PASS_PINNED_SOURCE; FORMAL_WORKER_PREAPPROVAL_QA_PENDING; OWNER_APPROVAL_REQUIRED; NO_DEPLOYMENT",
+  "limitations": [
+    "Local static HTTP/Chromium checks do not establish live Worker runtime behavior or formal approval evidence.",
+    "No deliberate production ad views or test clicks; no live affiliate conversion or revenue verification.",
+    "GitHub Actions shared reserve preserved; do not trigger extra CI solely to repeat local evidence."
+  ]
+}
