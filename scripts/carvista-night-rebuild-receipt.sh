@@ -35,6 +35,9 @@ if test "$mode" = receipt-write; then test ! -e "$receipt_path"; else test -f "$
   sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
   sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
   test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
+  # Exact GitHub source blob is identical to the already-published 64-slot
+  # affiliate configuration; prepared inspection program remains inactive.
+  test "$(git hash-object src/affiliate.js)" = 9bc2e274d02fda37fb17d60f45710080b5dca0a6
 )
 grep -E '^# (tests|pass|fail) ' "$evidence/build.log" | tail -3 > "$evidence/build-summary.txt"
 printf '# tests 1593\n# pass 1593\n# fail 0\n' | cmp - "$evidence/build-summary.txt"

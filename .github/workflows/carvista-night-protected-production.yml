@@ -215,6 +215,7 @@ jobs:
           assert.equal(c.assets.directory,'./release-staged')
           assert.equal(c.workers_dev,false); assert.equal(c.preview_urls,false)
           NODE
+          date -u +%Y-%m-%dT%H:%M:%SZ > ../release-evidence/deploy-attempt-started-at.txt
           touch "$RUNNER_TEMP/carvista-deployment-attempted"
           timeout 300s "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/wrangler" deploy --config wrangler.staged.deploy.jsonc | tee "$RUNNER_TEMP/carvista-deploy.log"
           version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{36\}\).*/\1/p' "$RUNNER_TEMP/carvista-deploy.log" | tail -1)"
@@ -230,6 +231,7 @@ jobs:
         run: |
           sleep 20
           node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-published.json
+          date -u +%Y-%m-%dT%H:%M:%SZ > release-evidence/first-active-verified-at.txt
       - name: Verify live all 1018 pages, 25 withheld, exact approved ads and decision paths
         run: |
           bash review/scripts/carvista-night-live-checks.sh candidate review release-evidence published release-evidence/published
@@ -242,6 +244,8 @@ jobs:
         run: |
           node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-final.json
           cmp release-evidence/worker-published.json release-evidence/worker-final.json
+      - name: Record successful deployment observation boundary and scope
+        run: python review/scripts/carvista-night-publication-receipt.py release-evidence
       - name: Restore captured version only after this authorized deployment attempt fails
         id: rollback
         if: ${{ always() && (failure() || cancelled()) && (steps.deploy.outcome == 'failure' || steps.deploy.outcome == 'success' || steps.deploy.outcome == 'cancelled') && steps.baseline.outputs.version != '' }}
