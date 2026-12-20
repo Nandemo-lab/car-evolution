@@ -1,0 +1,60 @@
+{
+  "site": "carvista.jp",
+  "status": "awaiting-first-full-settled-day",
+  "operationQaMitigationDayJst": "2026-12-20",
+  "firstFullObservationDayJst": "2026-12-21",
+  "productionSha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "qaVerifiedMain": "6c81ec452a9ff07cde3b1b569bd50dd2d0eb7640",
+  "isolatedChromiumRun": 50634229361,
+  "currentDevelopmentCandidate": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+  "before": {
+    "window": {
+      "start": "2026-12-01",
+      "end": "2026-12-20",
+      "timezone": "Asia/Tokyo",
+      "settled": false
+    },
+    "ga4": {
+      "pageViews": 1541,
+      "existingAdPageViews": 380,
+      "unlockedTopEntryViews": 354
+    },
+    "a8": {
+      "reportedImpressions": 15155,
+      "reportedClicks": 3,
+      "generatedYen": 0,
+      "confirmedYen": 0
+    },
+    "note": "historical aggregate only; cannot attribute all impression disparity to automated checks"
+  },
+  "post": {
+    "firstSettledDay": null,
+    "ga4Rows": null,
+    "a8Rows": null,
+    "confirmedSourceCoverage": false,
+    "normalizationDetermined": false,
+    "firstRevenueAchieved": false
+  },
+  "rules": [
+    "Compare settled complete full JST days only from 2026-12-21; no same-day traffic inference.",
+    "Keep operations-only mitigation separate from the eventual new site package release; exclude its partial release day in a distinct 25/40 route cohort.",
+    "Review Actions logs for any unguarded historical workflow invocation; if any unknown or unsafe run occurs, hold the clean-period claim and document the last confirmed mitigation.",
+    "Keep A8 impressions, clicks, generated and confirmed amounts separately from GA4 dwell/route events and GSC; missing values null, not zero.",
+    "Collect per program/day, GA4 page/device/slot, report lag and exact inventory. Do not call network with real creatives from QA, or infer causation from concentration.",
+    "Do not activate Rakuten pilot without exact placement scope and full package review. No new schedule; reuse 12/31 advertising reconfirmation and 12/23/24 existing Trend Radar."
+  ],
+  "automation": {
+    "siteHealth": "HTTP fetch only, redirect error; no browser or page subresource requests",
+    "trendRadar": "explicit manufacturer allowlist and no redirect; 29 local fixture conditions previously passed, first scheduled execution pending",
+    "historicalFixedWorkflows": "do not rerun old unguarded pinned source or use old rewrite helper with native guarded candidate"
+  },
+  "releaseGate": {
+    "status": "isolated full package QA needed; no production approval yet",
+    "candidate": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+    "existingUrlCount": 1018,
+    "held": 25,
+    "existingAdSlots": 64,
+    "seoObservationLocks": 27,
+    "guardEvidence": 50634229361
+  }
+}
