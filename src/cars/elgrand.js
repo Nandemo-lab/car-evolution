@@ -23,6 +23,7 @@ export default {
   heroImage:'/images/cars/elgrand/elgrand-2026-studio-v1.webp',homeCardImage:'/images/top-cards/elgrand.webp',
   generationGuide:{title:'ELGRANDの4世代',intro:'世代を選び、型式と発売時期、フロント意匠を照合します。旧世代は画像を推測で補いません。',layout:'chronology',items:generations.map(g=>({title:`${g.era} ${g.title}`,description:g.facelift.note,meta:`${g.code} · ${g.period}`}))},
   quickGuide: {
+    expanded: true,
     title: 'エルグランドはE52とE53、席と装備を現車で比べる',
     intro: 'E50／E51の後輪駆動系、2010年E52の前輪駆動系、2026年E53のe-POWER・e-4ORCEは別の世代です。掲載E53画像はG代表で、Xの運転支援を一律に示しません。',
     items: [

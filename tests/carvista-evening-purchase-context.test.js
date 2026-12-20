@@ -5,6 +5,7 @@ import tanto from '../src/data/comparisons/tanto-la600s-zenki-kouki.js'
 import noah from '../src/data/comparisons/noah-80-vs-90.js'
 import roomy from '../src/cars/roomy.js'
 import elgrand from '../src/cars/elgrand.js'
+import {selectQuickGuideContent,staticQuickGuide} from '../src/static-quick-guide.js'
 import {purchaseDecisionLinks} from '../src/comparison-next-links.js'
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)))
 const data=read('docs/operations/seo-growth-27-lock-review-20261220.json')
@@ -30,4 +31,14 @@ test('Roomy and Elgrand show example costs without presenting prices as official
  assert(roomy.quickGuide.links.some(x=>x.href==='/car-tax-insurance-maintenance-budget.html'))
  assert(elgrand.quickGuide.links.some(x=>x.href==='/trade-in-vs-separate-sale.html'))
  for (const car of [roomy,elgrand]) {const a=car.quickGuide.links.map(x=>x.href);assert.equal(new Set(a).size,a.length);assert(a.every(x=>!held.has(x)&&/^\/[a-z0-9/-]+\.html$/.test(x)))}
+})
+
+test('all three Elgrand routes survive both quick guide renderer limits; Roomy still shows both',()=>{
+ for(const car of [roomy,elgrand]){
+  const picked=selectQuickGuideContent(car.quickGuide)
+  assert.deepEqual(picked.links,car.quickGuide.links)
+  const html=staticQuickGuide(car)
+  for(const row of car.quickGuide.links)assert(html.includes('href="'+row.href+'"'))
+ }
+ assert.equal(selectQuickGuideContent(elgrand.quickGuide).links.length,3)
 })
