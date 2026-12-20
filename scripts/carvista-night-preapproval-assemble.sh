@@ -27,38 +27,12 @@ case "$evidence/" in "$candidate/"*) echo 'evidence must be outside source/packa
 mkdir -p "$evidence"
 node "$review/scripts/fetch-carvista-night-pinned-evidence.mjs" "$evidence/pinned"
 python "$review/scripts/verify-carvista-night-qa-reuse.py" "$evidence/pinned" archive-check > "$evidence/archive-check.json"
-# Reproduce the exact reviewed build. The existing build command runs the
-# repository's mandatory tests; do not run a duplicate full browser sweep.
-(
-  cd "$candidate"
-  unset GH_TOKEN GITHUB_TOKEN
-  node scripts/render-powertrain-guides.mjs --slug=voxy-90-gas-vs-hybrid-choice --check
-  node scripts/render-powertrain-guides.mjs --slug=sienta-10-gas-vs-hybrid-choice --check
-  npm ci
-  node scripts/generate-buyer-decision-guides.mjs --check
-  npm run build:cloudflare > "$evidence/build.log" 2>&1
-  sha256sum --check --status docs/operations/approved-asset-sha256.txt
-  sha256sum --check --status docs/operations/top-reviewed-assets-sha256.txt
-  sha256sum --check --status docs/operations/top-hero-asset-sha256.txt
-  test "$(git hash-object src/design-system.css)" = ff2b3ac75fe66016f0bc44030a62dfdcbb0ae3c6
-)
-grep -E '^# (tests|pass|fail) ' "$evidence/build.log" | tail -3 > "$evidence/build-summary.txt"
-# Plain sitemap HTTP fetch only; no browser or third-party subresources.
-curl --fail --proto '=https' --max-redirs 0 --retry 1 --max-time 20 https://carvista.jp/sitemap.xml -o "$evidence/live-sitemap.xml"
-node "$candidate/scripts/staged-release-candidate.mjs" repair "$evidence/live-sitemap.xml" "$candidate/dist/sitemap.xml" "$candidate/dist" "$candidate/release-staged" "$source" "$candidate/docs/operations/production-baseline.json"
-RELEASE_DIST="$candidate/release-staged" node "$candidate/scripts/audit-adsense-ownership.mjs"
-node "$candidate/scripts/release-diff.mjs" "$evidence/live-sitemap.xml" "$candidate/release-staged/sitemap.xml" "$evidence"
-cp "$candidate/release-staged/phase-n-release-manifest.json" "$evidence/phase-n-release-manifest.json"
-cp "$candidate/release-staged/sitemap.xml" "$evidence/staged-sitemap.xml"
-python "$review/scripts/verify-carvista-night-qa-reuse.py" "$evidence/pinned" inventory-check --manifest "$evidence/phase-n-release-manifest.json" --diff "$evidence/release-diff.json" --live "$evidence/live-sitemap.xml" --staged "$evidence/staged-sitemap.xml"
-rm "$candidate/release-staged/phase-n-release-manifest.json"
-# Use fresh actual run variables and actual checkout, never the old run ID as
-# a new approval. The Python receipt compares every package byte by digest.
+# Both jobs run the exact same rebuild procedure.
 receipt="$evidence/qa-reuse-receipt.json"
+bash "$review/scripts/carvista-night-rebuild-receipt.sh" "$candidate" "$review" "$evidence" receipt-write "$receipt"
 args=(--workflow "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --ref "$GITHUB_REF"
       --expected-sha "$EXPECTED_SHA" --candidate-sha "$(git -C "$candidate" rev-parse HEAD)"
       --rollback "$EXPECTED_WORKER" --live "$evidence/live-sitemap.xml" --package "$candidate/release-staged" --receipt "$receipt")
-python "$review/scripts/verify-carvista-night-qa-reuse.py" "$evidence/pinned" receipt-write "${args[@]}"
 # Install only previously used versions; supplementary runner starts one local Worker.
 (
   unset GH_TOKEN GITHUB_TOKEN

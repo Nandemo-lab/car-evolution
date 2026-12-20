@@ -1,0 +1,290 @@
+name: Publish fixed CarVista guarded 1018 / 64 (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed main workflow SHA
+        required: true
+        type: string
+      successful_stage_run_id:
+        description: Exact isolated QA run 50637314626
+        required: true
+        type: string
+      expected_previous_worker_version:
+        description: Full reviewed active rollback Worker version
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+env:
+  EXPECTED_SHA: ${{ inputs.expected_sha }}
+  EXPECTED_WORKER: ${{ inputs.expected_previous_worker_version }}
+  STAGE_RUN_ID: ${{ inputs.successful_stage_run_id }}
+  WRANGLER_SEND_METRICS: 'false'
+jobs:
+  preapproval:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    outputs:
+      handoff_sha: ${{ steps.handoff.outputs.sha }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f541b8054e04752da6924e9f15b6b2e7e9e6797
+          path: candidate
+          persist-credentials: false
+      - name: Rebuild exact fixed package and bind isolated and supplementary evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash review/scripts/carvista-night-preapproval-assemble.sh candidate review evidence "$RUNNER_TEMP/carvista-playwright"
+      - name: Capture and inspect actual live baseline with guarded reviewers
+        run: |
+          unzip -p evidence/pinned/previous.zip phase-n-release-manifest.json > "$RUNNER_TEMP/previous-manifest.json"
+          node review/scripts/carvista-night-capture-baseline.mjs evidence/live-baseline evidence/live-sitemap.xml "$RUNNER_TEMP/previous-manifest.json"
+          bash review/scripts/carvista-night-live-checks.sh candidate review evidence baseline evidence/baseline-reports
+          python review/scripts/verify-carvista-night-live.py baseline evidence/baseline-reports
+      - name: Bind exact same-run handoff and refuse changed main
+        id: handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/Nandemo-lab/car-evolution/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          python review/scripts/verify-carvista-night-qa-reuse.py evidence/pinned receipt-verify --workflow "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --ref "$GITHUB_REF" --expected-sha "$EXPECTED_SHA" --candidate-sha "$(git -C candidate rev-parse HEAD)" --rollback "$EXPECTED_WORKER" --live evidence/live-sitemap.xml --package candidate/release-staged --receipt evidence/qa-reuse-receipt.json
+          python review/scripts/verify-carvista-night-live.py write evidence
+          printf 'sha=%s\n' "$(sha256sum evidence/same-run-handoff.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: carvista-night-guarded-same-run-preapproval
+          path: |
+            evidence/archive-check.json
+            evidence/qa-reuse-receipt.json
+            evidence/supplemental-proof.json
+            evidence/build-summary.txt
+            evidence/live-sitemap.xml
+            evidence/staged-sitemap.xml
+            evidence/phase-n-release-manifest.json
+            evidence/release-diff.json
+            evidence/supplemental/*.json
+            evidence/baseline-reports/*.json
+            evidence/live-baseline/
+            evidence/same-run-handoff.json
+          if-no-files-found: error
+          retention-days: 7
+  deploy:
+    needs: preapproval
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f541b8054e04752da6924e9f15b6b2e7e9e6797
+          path: candidate
+          persist-credentials: false
+      - name: Check immutable same-run artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.preapproval.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.preapproval.outputs.artifact_digest }}
+        run: |
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          test "$(git -C review rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api repos/Nandemo-lab/car-evolution/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          [[ "$ARTIFACT_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/Nandemo-lab/car-evolution/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/handoff-artifact.json"
+          node --input-type=module - "$RUNNER_TEMP/handoff-artifact.json" <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          const m=JSON.parse(readFileSync(process.argv[2],'utf8'))
+          assert.equal(String(m.id),process.env.ARTIFACT_ID)
+          assert.equal(String(m.workflow_run.id),process.env.GITHUB_RUN_ID)
+          assert.equal(m.workflow_run.head_sha,process.env.GITHUB_SHA)
+          assert.equal(m.name,'carvista-night-guarded-same-run-preapproval')
+          assert.equal(m.expired,false)
+          assert.equal(m.digest,'sha256:'+process.env.ARTIFACT_DIGEST)
+          NODE
+      - uses: actions/download-artifact@v4
+        with:
+          name: carvista-night-guarded-same-run-preapproval
+          path: preapproval
+      - name: Validate handoff and independently acquire original pinned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HANDOFF_SHA: ${{ needs.preapproval.outputs.handoff_sha }}
+        run: |
+          [[ "$HANDOFF_SHA" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$HANDOFF_SHA" preapproval/same-run-handoff.json | sha256sum --check --status
+          python review/scripts/verify-carvista-night-live.py verify preapproval
+          python review/scripts/verify-carvista-night-supplemental.py verify preapproval/supplemental --receipt preapproval/qa-reuse-receipt.json --workflow-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --proof preapproval/supplemental-proof.json
+          mkdir release-evidence
+          node review/scripts/fetch-carvista-night-pinned-evidence.mjs release-evidence/pinned
+          python review/scripts/verify-carvista-night-qa-reuse.py release-evidence/pinned archive-check > release-evidence/archive-check.json
+          cmp preapproval/archive-check.json release-evidence/archive-check.json
+      - name: Confirm exact active 100 percent Worker and available rollback version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-before-rebuild.json
+      - name: Rebuild identical locked package and independently verify same-run receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash review/scripts/carvista-night-rebuild-receipt.sh candidate review release-evidence receipt-verify preapproval/qa-reuse-receipt.json
+          for file in live-sitemap.xml staged-sitemap.xml release-diff.json build-summary.txt; do cmp "preapproval/$file" "release-evidence/$file"; done
+          # Audit-only generatedAt differs between independent builds; every
+          # other manifest field must agree exactly, and all published bytes
+          # have already been compared independently by the 1596-file hash.
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          manifests=[json.loads(Path(p).read_bytes()) for p in ("preapproval/phase-n-release-manifest.json","release-evidence/phase-n-release-manifest.json")]
+          for m in manifests:
+              if not isinstance(m.pop("generatedAt"),str): raise ValueError("manifest timestamp absent")
+          if manifests[0]!=manifests[1]: raise ValueError("manifest semantic mismatch")
+          PYCODE
+          unzip -p release-evidence/pinned/previous.zip phase-n-release-manifest.json | cmp - preapproval/live-baseline/phase-n-release-manifest.json
+          cmp preapproval/live-baseline/sitemap.xml release-evidence/live-sitemap.xml
+          cp -r preapproval/live-baseline release-evidence/live-baseline
+          cp preapproval/same-run-handoff.json preapproval/qa-reuse-receipt.json preapproval/supplemental-proof.json release-evidence/
+      - name: Install exact approved browser and deployment utility versions
+        run: |
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false playwright@1.64.1 wrangler@4.169.0
+          ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" candidate/node_modules/playwright
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium
+      - name: Fresh protected predeployment HTTP and asset inventory
+        run: |
+          bash review/scripts/carvista-night-live-checks.sh candidate review release-evidence predeploy release-evidence/predeploy
+          python review/scripts/verify-carvista-night-live.py predeploy release-evidence/predeploy
+      - name: Recheck exact package, main, media expiry and captured active Worker immediately before deploy
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          test "$(gh api repos/Nandemo-lab/car-evolution/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          curl --fail --proto '=https' --max-redirs 0 --max-time 20 https://carvista.jp/sitemap.xml -o "$RUNNER_TEMP/recheck.xml"
+          cmp release-evidence/live-sitemap.xml "$RUNNER_TEMP/recheck.xml"
+          python review/scripts/verify-carvista-night-qa-reuse.py release-evidence/pinned receipt-verify --workflow "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --ref "$GITHUB_REF" --expected-sha "$EXPECTED_SHA" --candidate-sha "$(git -C candidate rev-parse HEAD)" --rollback "$EXPECTED_WORKER" --live "$RUNNER_TEMP/recheck.xml" --package candidate/release-staged --receipt preapproval/qa-reuse-receipt.json
+          test "$(date -u +%s)" -lt "$(date -u -d '2026-12-30T23:09:00Z' +%s)"
+          node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-immediately-before.json
+          cmp release-evidence/worker-before-rebuild.json release-evidence/worker-immediately-before.json
+          echo "version=$EXPECTED_WORKER" >> "$GITHUB_OUTPUT"
+      - name: Deploy only the verified fixed package after protected approval
+        id: deploy
+        working-directory: candidate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          CAPTURED_WORKER: ${{ steps.baseline.outputs.version }}
+        run: |
+          test "$CAPTURED_WORKER" = "$EXPECTED_WORKER"
+          test ! -e release-staged/phase-n-release-manifest.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {readFileSync} from 'node:fs'
+          const c=JSON.parse(readFileSync('wrangler.staged.deploy.jsonc','utf8'))
+          assert.equal(c.name,'carvista-static')
+          assert.equal(c.assets.directory,'./release-staged')
+          assert.equal(c.workers_dev,false); assert.equal(c.preview_urls,false)
+          NODE
+          touch "$RUNNER_TEMP/carvista-deployment-attempted"
+          timeout 300s "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/wrangler" deploy --config wrangler.staged.deploy.jsonc | tee "$RUNNER_TEMP/carvista-deploy.log"
+          version="$(sed -n 's/.*Current Version ID: \([a-f0-9-]\{36\}\).*/\1/p' "$RUNNER_TEMP/carvista-deploy.log" | tail -1)"
+          [[ "$version" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          test "$version" != "$CAPTURED_WORKER"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "$version" > ../release-evidence/deployed-worker-version.txt
+      - name: Require new version at 100 percent before live inspection
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_WORKER: ${{ steps.deploy.outputs.version }}
+        run: |
+          sleep 20
+          node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-published.json
+      - name: Verify live all 1018 pages, 25 withheld, exact approved ads and decision paths
+        run: |
+          bash review/scripts/carvista-night-live-checks.sh candidate review release-evidence published release-evidence/published
+          python review/scripts/verify-carvista-night-live.py published release-evidence/published
+      - name: Reconfirm sole new version after live verification
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          EXPECTED_WORKER: ${{ steps.deploy.outputs.version }}
+        run: |
+          node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-final.json
+          cmp release-evidence/worker-published.json release-evidence/worker-final.json
+      - name: Restore captured version only after this authorized deployment attempt fails
+        id: rollback
+        if: ${{ always() && (failure() || cancelled()) && (steps.deploy.outcome == 'failure' || steps.deploy.outcome == 'success' || steps.deploy.outcome == 'cancelled') && steps.baseline.outputs.version != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+          CAPTURED_WORKER: ${{ steps.baseline.outputs.version }}
+          DEPLOYED_WORKER: ${{ steps.deploy.outputs.version }}
+        run: |
+          test -f "$RUNNER_TEMP/carvista-deployment-attempted"
+          test "$CAPTURED_WORKER" = "$EXPECTED_WORKER"
+          # If deployment never changed production, do not issue a rollback.
+          if node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-unchanged.json; then
+            echo "restore=unchanged" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Never overwrite an unknown/concurrent deployment. A failed deploy
+          # with unidentifiable resulting version requires OWNER recovery.
+          test -n "$DEPLOYED_WORKER"
+          EXPECTED_WORKER="$DEPLOYED_WORKER" node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-before-rollback.json
+          cd candidate
+          timeout 120s "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/wrangler" rollback "$CAPTURED_WORKER" --name carvista-static --message 'Restore verified prior 1018 / 64 version'
+          sleep 20
+          cd ..
+          node review/scripts/carvista-night-worker-read.mjs > release-evidence/worker-restored.json
+          echo "restore=restored" >> "$GITHUB_OUTPUT"
+      - name: Verify unchanged or restored baseline, including actual live guarded ads
+        if: ${{ always() && steps.rollback.outcome == 'success' && steps.rollback.outputs.restore != '' }}
+        run: |
+          bash review/scripts/carvista-night-live-checks.sh candidate review release-evidence restored release-evidence/restored
+          python review/scripts/verify-carvista-night-live.py restored release-evidence/restored
+      - name: Save release evidence without build logs or credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carvista-night-guarded-production-evidence
+          path: |
+            release-evidence/*.json
+            release-evidence/*.txt
+            release-evidence/*.xml
+            release-evidence/predeploy/*.json
+            release-evidence/published/*.json
+            release-evidence/published/supplemental/*.json
+            release-evidence/restored/*.json
+          if-no-files-found: ignore
+          retention-days: 7
