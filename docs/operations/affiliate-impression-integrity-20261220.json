@@ -1,0 +1,182 @@
+{
+  "site": "carvista.jp",
+  "observedDateJst": "2026-12-20",
+  "source": {
+    "productionSha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+    "workerVersion": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+    "releaseRun": 50613549802,
+    "operationsBaseSha": "02ce2cd27fc81130852e148b691eacf63cbaa35a",
+    "publishedUrls": 1018,
+    "existingSlots": 64,
+    "deferredUrls": 25,
+    "seoLocks": 27
+  },
+  "a8": {
+    "period": "2026-12-01/2026-12-20 JST (partial month)",
+    "source": "Authenticated A8 program and creative reports (read only)",
+    "impressions": 15155,
+    "clicks": 3,
+    "generatedJpy": 0,
+    "confirmedJpy": 0,
+    "reportedCtrPercent": 0.01979544704717915,
+    "campaigns": [
+      {
+        "program": "カーネクスト",
+        "creative": "016 text",
+        "impressions": 15135,
+        "clicks": 3
+      },
+      {
+        "program": "ガリバー",
+        "creative": "011 text",
+        "impressions": 4,
+        "clicks": 0
+      },
+      {
+        "program": "インズウェブ",
+        "creative": "003 text",
+        "impressions": 16,
+        "clicks": 0
+      }
+    ],
+    "deviceBreakdown": "no data returned; not zero by device",
+    "carnextDailyImpressions": [
+      270,
+      214,
+      573,
+      1484,
+      127,
+      14,
+      24,
+      3957,
+      10,
+      21,
+      295,
+      18,
+      15,
+      5586,
+      8,
+      1464,
+      802,
+      234,
+      19,
+      0
+    ],
+    "carnextDailyClicks": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "carnextThroughDec16": 14080,
+    "carnextPeaksDec8Dec14": 9543,
+    "carnextSharePercent": 99.86803035301881
+  },
+  "conclusions": {
+    "confirmed": [
+      "All three text creatives include one official impression pixel; none missing in the verified source.",
+      "Legacy and managed Carnext share creative 016; A8 cannot distinguish these placements via its creative report.",
+      "Legacy static and managed client render trigger pixels without requiring viewability; GA4 view_managed_affiliate is a separate visible-link event (50% / 1 second).",
+      "Historical staged QA lacks third-party isolation; historical mobile live QA mocked analytics but not A8. Successful actual runs below make QA-induced impression traffic possible.",
+      "Gulliver/Insweb came later: 93.03% of Carnext December impressions occurred on or before Dec 16, before the later expansion; two peaks alone constitute 63.05%."
+    ],
+    "unproven": [
+      "Individual A8 impression-to-request mapping, bot attribution, historical duplicate impressions, true human view CTR, device and page conversion.",
+      "No attribution of all 15,135 impressions to QA or humans; A8 monthly creative totals and previous GA4 28-day periods/metrics are not equivalent.",
+      "No evidence of a missing pixel or campaign-specific browser malfunction from source inspection alone."
+    ],
+    "priorGa4": {
+      "window": "previous 28 days; not matched to A8 month",
+      "pv": 1897,
+      "affiliatePagePv": 498,
+      "carnextPagePv": 469,
+      "affiliateViewEventCount": 3,
+      "affiliateClickEventCount": 1
+    },
+    "historicalGsc": {
+      "window": "2026-11-19/2026-12-16",
+      "legacy6Clicks": 172,
+      "gulliver48Clicks": 5,
+      "managedValuation6GuideClicks": 0
+    }
+  },
+  "historicalActions": [
+    {
+      "run": 47958489157,
+      "job": 147114444851,
+      "head": "5b7722b9bf0287084092dc2f409bde71692fcd1d",
+      "checkedPages": 461,
+      "conclusion": "success",
+      "defect": "no external request guard in staged-release-browser-gate.mjs"
+    },
+    {
+      "run": 49182926981,
+      "job": 151299850174,
+      "head": "6a04520bdedb77be543bab3cbda5094cc01b14f0",
+      "conclusion": "success",
+      "defect": "local mobile unguarded; live mobile analytics mocked but A8 not blocked"
+    }
+  ],
+  "partnerStates": {
+    "楽天Car車検": "approved; material 002 reviewed",
+    "インズウェブ": "approved",
+    "MOTA": "pending",
+    "定額カルモくん": "pending",
+    "CTN": "pending",
+    "TIREHOOD": "pending"
+  },
+  "billing": {
+    "usedIncludedUsd": 7.73,
+    "includedUsd": 12,
+    "remainingUsd": 4.27,
+    "billableUsd": 0
+  },
+  "adsense": {
+    "state": "準備中",
+    "adsTxt": "承認済み",
+    "lastUpdatedJst": "2026-12-19 11:48"
+  },
+  "fix": {
+    "scope": [
+      "operations main staged-release-browser-gate",
+      "operations main phase-n-stage1-repair-mobile",
+      "operations main phase-s-1000-refresh-visual",
+      "production-derived staged-release-browser-gate"
+    ],
+    "policy": "exact origin, GET/HEAD only, block service workers and WebSockets, supply inert A8 1px fixtures and analytics script, fetch first party with zero redirects, refuse redirect responses, deny everything else; official live markup unchanged",
+    "transportTests": {
+      "dispatchChecks": 36,
+      "firstParty": 3,
+      "mockedPixels": 12,
+      "mockedScripts": 3,
+      "denied": 15,
+      "deniedRedirects": 3,
+      "externalFixtureHits": 0,
+      "firstPartyWrites": 0
+    },
+    "browserTest": "fixture authored; local Chromium missing executable, no browser execution or full QA claim",
+    "release": "No deploy; no new CI. Historical workflow SHA scripts remain immutable; do not rerun old unguarded workflows. For a future release, pin the new helper with patched audit script and adapt any prior script-copy/string-rewrite helper (do not bypass or loosen gate). Old direct CDP legacy audit scripts not remediated; quarantine, don't run on production or real-ad builds without a reviewed guard."
+  },
+  "next": [
+    "Record aligned daily A8/GA4 periods with page-level visible exposures and clicks, compare post-isolation baseline, collect actual conversion and approval separately; never simulate actual click or impression.",
+    "Verify current 27 SEO locks before any edit; keep 25 deferred pages; do not alter 64 placements.",
+    "Review exact Rakuten pilot scope, approved creative and PR disclosure, verify event mapping, full same-package QA, owner release authorization and submit real published URLs after deployment.",
+    "Preserve 12/23 investigation, 12/24 editing, 12/31 partner checks; do not create duplicate schedules."
+  ]
+}

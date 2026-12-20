@@ -1,9 +1,11 @@
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const releaseDir = process.argv[2]
 const origin = process.argv[3] || 'http://127.0.0.1:4174'
+validateQaOrigin(origin)
 if (!releaseDir) throw new Error('usage: node scripts/staged-release-browser-gate.mjs RELEASE_DIR [ORIGIN]')
 const manifest = JSON.parse(await readFile(releaseDir + '/phase-n-release-manifest.json', 'utf8'))
 const sitemap = await readFile(releaseDir + '/sitemap.xml', 'utf8')
@@ -51,8 +53,9 @@ const browser = await chromium.launch({ headless: true,
 const failures = []
 const selectedInbound = new Map((manifest.releaseType === 'staged-expansion-1018' ? manifest.selectedPaths : []).map(path=>[path,0]))
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
-  if (origin.startsWith('http://127.0.0.1:')) await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort())
+  const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })
+  await installQaNetworkGuard(context, origin)
+  const page = await context.newPage()
   for (const path of paths) {
     try {
       const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded', timeout: 20000 })
