@@ -12,7 +12,7 @@ const [origin='http://127.0.0.1:4182']=process.argv.slice(2)
 assert(['http://127.0.0.1:4182','https://carvista.jp'].includes(origin),'Exact review origin required')
 const entries=[
   ['prius',prius,['MXWH60は2.0L HEV','ZVW60は1.8L HEV','MXWH61は2.0L PHEV'],['/prius-60-hev-vs-phev-choice.html','/prius-30-vs-50.html']],
-  ['cx-5',cx5,['整備履歴','同じ保有年数','車庫の開口部'],['/cx-5-kf-vs-km.html','/cx5-kf-gas-vs-diesel-2020.html']],
+  ['cx-5',cx5,['整備履歴','同じ保有年数','車庫の開口部'],['/cx-5-kf-vs-km.html','/cx5-kf-gas-vs-diesel-2020.html','/cx5-ke-2012-vs-2015-front-face.html','/cx5-kf-2017-vs-2021-face.html']],
   ['hustler',hustler,['燃料代、支払総額、整備費','対象グレード','冬タイヤ'],['/hustler-mr92-2026-x-na-vs-turbo-ff-cost.html','/hustler-mr92-2026-g-vs-x-safety-cabin.html']],
   ['solio',solio,['MA47S','5AA-MAD7S','標準車MZ・バンディットMVに限られる'],['/solio-2020-mild-vs-2022-hybrid.html','/solio-2025-mx-vs-mz-option-budget.html']],
   ['vellfire',vellfire,['TAHA40W','AAHH40W','6人乗りPHEVがAAHP45W'],['/vellfire-30-zenki-kouki.html','/vellfire-40-z-premier-turbo-hybrid-five-year-cost.html']],
