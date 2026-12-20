@@ -1,6 +1,6 @@
 {
   "site": "carvista.jp",
-  "status": "prepared-inactive",
+  "status": "implementation-prepared-inactive",
   "partner": "楽天Car車検",
   "approval": "verified approved in A8 authenticated management 2026-12-20",
   "sourceMaterial": "002 text",
@@ -41,5 +41,33 @@
     "Verify live URL membership from exact production artifact; obtain full same-package QA and OWNER deployment authorization; submit final actual published URL to A8."
   ],
   "reviewByJst": "2026-12-31",
-  "productionEnabled": false
+  "productionEnabled": false,
+  "programId": "s00000023648003",
+  "verifiedAtJst": "2026-12-20 (night management-screen recheck)",
+  "accountNetworkApprovalRatePercent": 60.07,
+  "accountNetworkApprovalRateIsCarvistaActual": false,
+  "listingRestrictions": [
+    "No paid listing terms 楽天 or 車検",
+    "No own use, false registrations, unauthorized creative edits, or fabricated conversions",
+    "Clear advertising disclosure and submit actual public page URL after publication"
+  ],
+  "proposedPilotPath": "/car-loan-three-five-ten-year-ownership.html",
+  "proposedRecord": {
+    "state": "verified-active",
+    "partner": "a8_s00000023648003",
+    "evidence": "a8-20261220-carvista-approved-material-002",
+    "verifiedAt": "2026-12-20T14:17:34Z",
+    "reviewBy": "2026-12-31T00:00:00Z",
+    "expiresAt": null,
+    "approvedMat": "4BISV4 9DKSS2 52GW HVFKY",
+    "creativeHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" rel=\"nofollow\">【掲載店舗数No.1】車検は楽天がお得！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" alt=\"\">",
+    "scope": {
+      "paths": [
+        "/car-loan-three-five-ten-year-ownership.html"
+      ],
+      "autoIntents": []
+    }
+  },
+  "candidateActivation": false,
+  "note": "The renderer/analytics and exact 002 verification are implemented; proposed record is documentation and unit-test input only, not imported into managedCampaigns. No new active slot until release-specific scope approval, fixed package and 65-slot QA. Existing 64 slots remain unchanged. 28d GA4 related rows include limited used/fuel guides, no stronger direct inspection intent; choose-two-vehicles (22 PV, Dec 1-20) now links naturally to the primary candidate and existing inspection comparison. Do not force an ad into comparison tool, displace insured/valuation placements, or infer intent from traffic alone."
 }

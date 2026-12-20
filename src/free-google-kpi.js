@@ -5,7 +5,7 @@ export const CARVISTA_GA4_PROPERTY = '549213202'
 const GSC='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(CARVISTA_SITE)+'/searchAnalytics/query'
 const GA='https://analyticsdata.googleapis.com/v1beta/properties/'+CARVISTA_GA4_PROPERTY
 const INSPECT='https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'
-export const AFFILIATE_EVENTS=['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','view_legacy_affiliate','view_managed_affiliate']
+export const AFFILIATE_EVENTS=['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','click_vehicle_inspection_quote','view_legacy_affiliate','view_managed_affiliate']
 const DAY=86400000
 const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s
 export function calendarWindow(end,days) {

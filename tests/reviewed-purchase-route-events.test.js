@@ -32,9 +32,18 @@ test('FREED comparison extension measures existing three editorial routes only',
  const from='/freed-gen1-vs-gen2.html'
  const expected=['/freed-gb7-2016-idcd-vs-gt-2024-ehev-used.html','/used-car-estimate-repair-warranty-total.html','/freed-gb5-used-check.html']
  const pairs=reviewedPurchaseRoutePairs()
- assert.equal(pairs.length,36);assert.equal(new Set(pairs.map(p=>p.source)).size,24)
+ assert.equal(pairs.length,40);assert.equal(new Set(pairs.map(p=>p.source)).size,25)
  assert.deepEqual(pairs.filter(r=>r.source===from).map(r=>r.destination),expected)
  for(const to of expected)assert.deepEqual(details(anchor(to+'?private=1#quote'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})
  assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
  assert.equal(details(anchor('/cars/freed.html'),from,origin),null)
+})
+
+test('comparison tool four conditional editorial routes, no ad click or query info',()=>{
+ const from='/choose-two-vehicles.html'
+ const expected=['/used-car-estimate-repair-warranty-total.html','/inspection-before-replacement-repair-or-sell.html','/car-tax-insurance-maintenance-budget.html','/car-loan-three-five-ten-year-ownership.html']
+ const html=readFileSync(new URL('../choose-two-vehicles.html',import.meta.url),'utf8')
+ assert.deepEqual(reviewedPurchaseRoutePairs().filter(r=>r.source===from).map(r=>r.destination),expected)
+ for(const to of expected){assert.equal(html.split('href="'+to+'"').length,2);assert.deepEqual(details(anchor(to+'?private=123#form'),from,origin),{name:'open_reviewed_purchase_route',parameters:{page_path:from,destination:to,placement:'editorial',placement_slot:'reviewed-purchase-route'}})}
+ assert(!/px\.a8\.net|www\d+\.a8\.net/.test(html));assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
 })

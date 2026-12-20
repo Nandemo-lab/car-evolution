@@ -1,19 +1,23 @@
+import { navigateQaInteraction } from './carvista-qa-navigation.mjs'
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 // Browser gate for local packaged CarVista; never allow third-party requests.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
-const origin=process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182'
-if(!/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+$/.test(origin)) throw Error('Local origin required')
+const origin=validateQaOrigin(process.argv[2]||process.env.CARVISTA_TEST_ORIGIN||'http://127.0.0.1:4182')
 const browser=await chromium.launch({headless:true,...(process.env.CARVISTA_CHROMIUM_PATH?{executablePath:process.env.CARVISTA_CHROMIUM_PATH}: {})})
 const path='/car-loan-three-five-ten-year-ownership.html'
 const leasePath='/car-tax-insurance-maintenance-budget.html'
 const checked=[]
+const navigationRetries=[]
 let externalRequestsBlocked=0
 try {
   for(const width of [375,390,430,1440]){
-    const page=await browser.newPage({viewport:{width,height:900}})
-    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue(); externalRequestsBlocked++; return r.abort()})
+    const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'})
+    await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')externalRequestsBlocked++})
+    const page=await context.newPage()
+
     await page.addInitScript(()=>{window.__loanQA=[];window.addEventListener('carvista:analytics',e=>{if(['use_loan_comparison','use_lease_ownership_comparison'].includes(e.detail.name)) window.__loanQA.push(e.detail.parameters)})})
-    await page.goto(origin+path)
+    await navigateQaInteraction({page,origin,url:origin+path,retries:navigationRetries})
     const form=page.locator('[data-balloon-loan-form]'), result=page.locator('[data-balloon-loan-result]')
     const button=form.getByRole('button',{name:'同じ期間の支出と最終回を比較する'})
     assert.equal(await form.count(),1)
@@ -39,7 +43,7 @@ try {
       assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
     }
     checked.push({path,width,validCalculation:true,returnVsSale:true,invalidBalloonRejected:true,missingInputRejected:true,privateInputsExcludedFromEvent:true,noOverflow:true})
-    await page.goto(origin+leasePath)
+    await navigateQaInteraction({page,origin,url:origin+leasePath,retries:navigationRetries})
     const leaseForm=page.locator('[data-lease-ownership-form]')
     const leaseResult=page.locator('[data-lease-ownership-result]')
     const leaseButton=leaseForm.getByRole('button',{name:'満了までの負担と走行距離を比較'})
@@ -61,7 +65,7 @@ try {
       assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
     }
     checked.push({path:leasePath,width,leaseCompare:true,excessKm:true,unknownLimit:true,missingInputRejected:true,privateInputsExcludedFromEvent:true,noOverflow:true})
-    await page.close()
+    await context.close()
   }
-  console.log(JSON.stringify({checked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
+  console.log(JSON.stringify({checked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0,navigationRetries}))
 } finally {await browser.close()}

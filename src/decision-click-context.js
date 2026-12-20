@@ -3,7 +3,7 @@
 const KEY='carvista.recent-decision-event.v1'
 const MAX_AGE_MS=30*60*1000
 const decisionEvents=new Set(['use_ownership_calculator','use_multi_vehicle_ownership','use_loan_comparison','use_lease_ownership_comparison','use_phev_cost_comparison'])
-const affiliateEvents=new Set(['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','view_managed_affiliate','view_legacy_affiliate'])
+const affiliateEvents=new Set(['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','click_vehicle_inspection_quote','view_managed_affiliate','view_legacy_affiliate'])
 export function decisionContextForEvent(name,storage,now=Date.now()){
   if(!Number.isSafeInteger(now)||now<=0)return affiliateEvents.has(name)?'unavailable':null
   if(decisionEvents.has(name)){

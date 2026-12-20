@@ -1,3 +1,4 @@
+import { openGuardedManagedPage } from './carvista-qa-navigation.mjs'
 import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -12,6 +13,7 @@ const pages = [
 const standalone = new Set(['/voxy-80-zenki-kouki.html', '/tanto-la600s-vs-la650s.html'])
 const expectedValuation = Boolean(affiliatePublication.enabled && affiliateDestinations.valuation.enabled)
 const creative = '4BGVY4+36WOJ6+32YG+HYFLU'
+const navigationRetries=[]
 const browser = await chromium.launch({ headless: true, ...(process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE
   ? { executablePath: process.env.AFFILIATE_QA_CHROMIUM_EXECUTABLE } : {}) })
 try {
@@ -24,9 +26,10 @@ try {
       assert.equal((html.match(/data-referral="valuation"/g) ?? []).length, expectedValuation ? 1 : 0, `${path}: initial creative`)
       assert.match(html, /data-prerendered="true"/, `${path}: static render flag`)
     }
-    const page = await context.newPage()
+    let page = await context.newPage()
     try {
-      const response = await page.goto(new URL(path, origin).href, { waitUntil: 'networkidle', timeout: 30000 })
+      const opened=await openGuardedManagedPage({origin,path,width:390,page,context,retries:navigationRetries,localWaitUntil:'networkidle'});page=opened.page;const response=opened.response
+      if(origin==='https://carvista.jp')await page.waitForFunction(expected=>window.__carvistaStageGuardReady===true&&document.fonts.status==='loaded'&&document.querySelectorAll('[data-referral="valuation"]').length===Number(expected),expectedValuation,{timeout:10000})
       assert.equal(response?.status(), 200, `${path}: HTTP`)
       const state = await page.evaluate(() => ({
         placements: [...document.querySelectorAll('[data-referral="valuation"]')].map(node => ({
@@ -70,5 +73,5 @@ try {
       }
     } finally { await page.close() }
   }
-  console.log(JSON.stringify({ hydratedApprovedPlacements: expectedValuation ? pages.length : 0, duplicatePlacements: 0, gulliverPlacements: 0 }))
+  console.log(JSON.stringify({ hydratedApprovedPlacements: expectedValuation ? pages.length : 0, duplicatePlacements: 0, gulliverPlacements: 0, externalRequestsAllowed:0, realAdClicks:0, realImpressions:0, navigationRetries }))
 } finally { await browser.close() }

@@ -1,19 +1,24 @@
+import { navigateQaInteraction } from './carvista-qa-navigation.mjs'
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 // Real-browser gate for packaged CarVista only: external analytics/affiliate traffic is blocked.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
-const origin='http://127.0.0.1:4182'
+const origin=validateQaOrigin(process.argv[2]||'http://127.0.0.1:4182')
 const browser=await chromium.launch({headless:true})
 const checked=[]
+const navigationRetries=[]
 const handoffChecked=[]
 const phevChecked=[]
 let externalRequestsBlocked=0
 try{
   for (const width of [375,390,1440]) {
-    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
-    await page.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(r.request().method())) return r.continue(); externalRequestsBlocked++; return r.abort()})
+    const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'})
+    await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')externalRequestsBlocked++})
+    const page=await context.newPage()
+
     await page.addInitScript(()=>{window.__ownershipQA=[];window.addEventListener('carvista:analytics',e=>{if(e.detail.name==='use_ownership_calculator') window.__ownershipQA.push(e.detail.parameters)})})
     for(const [path,gasEconomy,hybridEconomy,hub] of [['/voxy-90-gas-vs-hybrid-choice.html',15,23,'voxy'],['/sienta-10-gas-vs-hybrid-choice.html',18.3,28.2,'sienta'],['/stepwgn-2022-gas-vs-ehev-choice.html',13.7,19.6,'stepwgn'],['/serena-c28-gas-vs-epower-choice.html',13,19.3,'serena'],['/nbox-jf5-na-vs-turbo-choice.html',21.5,20.3,'n-box'],['/freed-2024-gas-vs-ehev-choice.html',16.5,25.6,'freed'],['/yaris-2020-gas-vs-hybrid-choice.html',21.4,35.8,'yaris'],['/corolla-cross-2025-z-vs-gr-sport.html',26.4,23.3,'corolla-cross'],['/aqua-2021-ff-vs-efour-choice.html',33.6,30,'aqua']]){
-      await page.goto(origin+'/cars/'+hub+'.html')
+      await navigateQaInteraction({page,origin,url:origin+'/cars/'+hub+'.html',retries:navigationRetries})
       const decisionLink=hub==='corolla-cross' ? page.locator('section[aria-label="カローラクロスの購入費と維持費"] a[href="'+path+'"]') : hub==='aqua' ? page.locator('section[aria-label="アクアの中古購入で確認する項目"] a[href="'+path+'"]') : page.locator('section[aria-label="購入費・維持費の比較"] a')
       assert.equal(await decisionLink.count(),1)
       assert.equal(await decisionLink.getAttribute('href'),path)
@@ -25,7 +30,7 @@ try{
         assert(await batteryGuide.isVisible())
       }
       await decisionLink.click()
-      await page.waitForURL(origin+path)
+      await page.waitForURL(origin+path,{waitUntil:'domcontentloaded',timeout:30000})
       const form=page.locator('form[data-ownership-calculator]')
       const result=page.locator('[data-ownership-result]')
       assert.equal(Number(await form.locator('[name=gasEconomy]').inputValue()),gasEconomy)
@@ -78,7 +83,7 @@ try{
       assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
       checked.push({path,width,ownership:true,ownershipCrossover:true,horizons:true,mileageScenarios:4,usageEvent:true,hubLink:true,invalidInputRejected:true})
     }
-    await page.goto(origin+'/freed-2024-seats-used-check.html')
+    await navigateQaInteraction({page,origin,url:origin+'/freed-2024-seats-used-check.html',retries:navigationRetries})
     const root=page.locator('#freed-family-decision')
     const submit=root.getByRole('button',{name:'候補を絞る'})
     await submit.click()
@@ -95,7 +100,7 @@ try{
     const bounds=await root.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}))
     assert.ok(bounds.scroll<=bounds.client+1,JSON.stringify(bounds))
     checked.push({path:'/freed-2024-seats-used-check.html',width,conditions:true,invalidInputRejected:true})
-    await page.goto(origin+'/rav4-50-vs-60.html')
+    await navigateQaInteraction({page,origin,url:origin+'/rav4-50-vs-60.html',retries:navigationRetries})
     const parking=page.locator('#rav4-parking-size-check')
     await parking.waitFor({state:'visible'})
     const jump=page.locator('[aria-label="結論"] a[href="#rav4-parking-size-check"]')
@@ -113,7 +118,7 @@ try{
     checked.push({path:'/rav4-50-vs-60.html',width,parkingEnvelope:true,invalidInputRejected:true})
     // A visitor can keep shared usage conditions when replacing a verified
     // grade, but the quote and resale amount must not be copied to another car.
-    await page.goto(origin+'/voxy-90-gas-vs-hybrid-choice.html')
+    await navigateQaInteraction({page,origin,url:origin+'/voxy-90-gas-vs-hybrid-choice.html',retries:navigationRetries})
     const sourceForm=page.locator('form[data-ownership-calculator]')
     const handoff=page.getByRole('button',{name:'走行距離・燃料単価を引き継いで別の車種と比較'})
     await handoff.click()
@@ -122,7 +127,7 @@ try{
     await sourceForm.locator('[name=fuelPrice]').fill('168.5')
     await sourceForm.locator('[name=gasTotal]').fill('2400000')
     await handoff.click()
-    await page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning')
+    await page.waitForURL(origin+'/choose-two-vehicles.html#buyer-planning',{waitUntil:'domcontentloaded',timeout:30000})
     const planner=page.locator('#buyer-planning[open]')
     assert.equal(await planner.locator('[name=distanceKm]').inputValue(),'14500')
     assert.equal(await planner.locator('[name=yenPerLitre]').inputValue(),'168.5')
@@ -149,7 +154,7 @@ try{
     assert.ok(hb.scroll<=hb.client+1,JSON.stringify(hb))
     handoffChecked.push({width,sharedUsageRetained:true,privateQuoteNotTransferred:true,gradeReplacementScoped:true,noOverflow:true})
     for(const path of ['/prius-60-hev-vs-phev-choice.html','/rav4-50-hybrid-vs-phv-choice.html','/harrier-80-hev-vs-phev-2022.html']){
-      await page.goto(origin+path)
+      await navigateQaInteraction({page,origin,url:origin+path,retries:navigationRetries})
       const section=page.locator('[data-phev-section]')
       const form=section.locator('form')
       const result=section.locator('output')
@@ -175,7 +180,7 @@ try{
       assert.ok(pb.scroll<=pb.client+1,JSON.stringify(pb))
       phevChecked.push({path,width,energyCosts:true,incompleteNetRefused:true,invalidInputRejected:true,noOverflow:true})
     }
-    await page.close()
+    await context.close()
   }
-  console.log(JSON.stringify({checked,handoffChecked,phevChecked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0}))
+  console.log(JSON.stringify({checked,handoffChecked,phevChecked,externalRequestsAllowed:0,externalRequestsBlocked,realAdClicks:0,navigationRetries}))
 } finally {await browser.close()}

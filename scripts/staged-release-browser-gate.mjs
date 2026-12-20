@@ -1,3 +1,4 @@
+import { retryGuardedHydration } from './carvista-qa-navigation.mjs'
 import { installQaNetworkGuard, validateQaOrigin , qaFirstPartyUrl } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -51,13 +52,14 @@ assert.equal(manifest.checks.runtimeDeferredLinksFiltered, true)
 const browser = await chromium.launch({ headless: true,
   ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) })
 const failures = []
+const browserRetries = []
 const selectedInbound = new Map((manifest.releaseType === 'staged-expansion-1018' ? manifest.selectedPaths : []).map(path=>[path,0]))
 try {
   const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })
   await installQaNetworkGuard(context, origin)
   const page = await context.newPage()
   for (const path of paths) {
-    try {
+    const inspect = async page => {
       const response = await page.goto(new URL(path, origin).href, { waitUntil: 'domcontentloaded', timeout: 20000 })
       if (response?.status() !== 200) throw new Error('HTTP ' + response?.status())
       await page.waitForFunction(() => window.__carvistaStageGuardReady === true, null, { timeout: 10000 })
@@ -77,7 +79,12 @@ try {
         if ((url.origin === origin || url.origin === 'https://carvista.jp') && omitted.has(url.pathname))
           throw new Error('deferred href: ' + href)
       }
-    } catch (error) { failures.push(path + ': ' + error.message) }
+    }
+    try { await inspect(page) }
+    catch (error) {
+      try { await retryGuardedHydration({origin,path,error,inspect,freshPage:()=>context.newPage(),retries:browserRetries}) }
+      catch (retryError) { failures.push(path + ': ' + retryError.message) }
+    }
   }
   for (const path of manifest.deferredWithoutRedirect) {
     const response = await page.request.get(qaFirstPartyUrl(origin,path), { maxRedirects: 0 })
@@ -85,5 +92,5 @@ try {
   }
 } finally { await browser.close() }
 for (const [path,count] of selectedInbound) if (!count) failures.push(path+': no hydrated inbound link from baseline')
-console.log(JSON.stringify({ stagedPages: paths.length, deferredPages: omitted.size, selectedInbound: Object.fromEntries(selectedInbound), browserFailures: failures.slice(0, 20), failureCount: failures.length }))
+console.log(JSON.stringify({ stagedPages: paths.length, deferredPages: omitted.size, selectedInbound: Object.fromEntries(selectedInbound), browserFailures: failures.slice(0, 20), failureCount: failures.length, browserRetries }))
 if (failures.length) process.exitCode = 1

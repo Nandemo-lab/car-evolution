@@ -1,11 +1,13 @@
-import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
+import { navigateQaInteraction } from './carvista-qa-navigation.mjs'
+import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
 // Run only against a locally served packaged candidate. Never navigate or
 // click the supplied advertiser link; abort analytics and all third-party requests.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-const origin='http://127.0.0.1:4182'
+const origin=validateQaOrigin(process.argv[2]||'http://127.0.0.1:4182')
 const browser=await chromium.launch({headless:true})
 const checked=[]
+const navigationRetries=[]
 let blocked=0
 try {
   const cases=[
@@ -24,7 +26,7 @@ try {
         window.__carvistaVisibilityQA.push(e.detail)
       })
     })
-    await page.goto(origin+path)
+    await navigateQaInteraction({page,origin,url:origin+path,retries:navigationRetries})
     const wrapper=page.locator(selector)
     const anchor=wrapper.locator('a[href]')
     await anchor.waitFor({state:'visible'})
@@ -62,12 +64,12 @@ try {
   await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')blocked++})
   const page=await context.newPage()
   await page.addInitScript(()=>{window.__carvistaVisibilityQA=[];window.addEventListener('carvista:analytics',e=>window.__carvistaVisibilityQA.push(e.detail))})
-  await page.goto(origin+'/voxy-90-gas-vs-hybrid-choice.html')
+  await navigateQaInteraction({page,origin,url:origin+'/voxy-90-gas-vs-hybrid-choice.html',retries:navigationRetries})
   const form=page.locator('form[data-ownership-calculator]')
   for(const [key,value] of Object.entries({distance:14235,fuelPrice:181.5,gasTotal:3012345,hybridTotal:3354321,holdingYears:5}))await form.locator('[name='+key+']').fill(String(value))
   await form.locator('button[type=submit]').click()
   await page.waitForFunction(()=>window.__carvistaVisibilityQA.some(e=>e.name==='use_ownership_calculator'))
-  await page.goto(origin+'/rav4-50-x-gas-ff-vs-4wd-used.html')
+  await navigateQaInteraction({page,origin,url:origin+'/rav4-50-x-gas-ff-vs-4wd-used.html',retries:navigationRetries})
   await page.locator('[data-managed-program="usedCarSearch"] a[href]').scrollIntoViewIfNeeded()
   await page.waitForFunction(()=>window.__carvistaVisibilityQA.some(e=>e.name==='view_managed_affiliate'))
   const followup=await page.evaluate(()=>window.__carvistaVisibilityQA.filter(e=>e.name==='view_managed_affiliate'))
@@ -76,5 +78,5 @@ try {
   assert.doesNotMatch(JSON.stringify(followup),/14235|181\.5|3012345|3354321/)
   assert.equal((await page.evaluate(()=>window.__carvistaVisibilityQA)).filter(e=>['click_used_car_search','click_vehicle_valuation'].includes(e.name)).length,0)
   await context.close()
-  console.log(JSON.stringify({checked,decisionContextChecked:true,externalRequestsBlocked:blocked,externalRequestsAllowed:0,realAdClicks:0,realAdImpressions:0}))
+  console.log(JSON.stringify({checked,decisionContextChecked:true,externalRequestsBlocked:blocked,externalRequestsAllowed:0,realAdClicks:0,navigationRetries,realAdImpressions:0}))
 } finally { await browser.close() }

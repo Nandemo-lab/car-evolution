@@ -7,9 +7,11 @@ const partnerPattern = /^[a-z0-9_-]{1,40}$/
 const pagePattern = /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/
 const slots = new Set(['car-before-back-home','comparison-before-more','guide-decision'])
 const devices = new Set(['mobile','desktop','tablet','unknown'])
-const events = new Set(['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote'])
+const events = new Set(['click_vehicle_valuation','click_used_car_search','click_auto_insurance_quote','click_vehicle_inspection_quote'])
 // Exact approved InsWeb program, matching the recorded managed affiliate event.
 const insuranceQuotePartner = 'a8_s00000000352007'
+const inspectionQuotePartner = 'a8_s00000023648003'
+const inspectionPilotPaths = new Set(['/car-loan-three-five-ten-year-ownership.html','/hybrid-purchase-gap-total-ownership.html'])
 const monthlySources = ['ga4','gsc','a8','adsense','operatingCost']
 const netSources = ['a8','adsense','operatingCost']
 const definitionIdPattern = /^[a-z0-9][a-z0-9_.-]{0,79}$/
@@ -94,6 +96,8 @@ export function summarizeMonthlyKpi(data) {
     // Do not let a quote event be attributed to another advertiser or placement.
     const isInsuranceEvent=row.event==='click_auto_insurance_quote'
     if(isInsuranceEvent!==(row.partner===insuranceQuotePartner) || (isInsuranceEvent&&row.slot!=='guide-decision')) throw new Error('Invalid insurance quote attribution')
+    const isInspectionEvent=row.event==='click_vehicle_inspection_quote'
+    if(isInspectionEvent!==(row.partner===inspectionQuotePartner) || (isInspectionEvent&&(row.slot!=='guide-decision'||!inspectionPilotPaths.has(row.pagePath)))) throw new Error('Invalid inspection quote attribution')
     count(row.clicks,'GA4 clicks',false)
     const key = [row.partner,row.event,row.pagePath,row.slot,row.device].join('|')
     if (ga4Seen.has(key)) throw new Error('Duplicate GA4 aggregate')

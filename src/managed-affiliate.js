@@ -8,12 +8,16 @@ import { affiliateDestinations, affiliatePublication, isAuthenticA8Creative, pur
 export { managedCampaigns } from './affiliate.js'
 
 const reviewWindowMs = 14 * 24 * 60 * 60 * 1000
+// Prepared only: no record in managedCampaigns, so no real placement can render.
+const inspectionPilotCreative = "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" rel=\"nofollow\">【掲載店舗数No.1】車検は楽天がお得！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" alt=\"\">"
 const known = Object.freeze({
   usedCarSearch: new Set(purchasePages),
   valuation: new Set(pendingValuationPages),
+  inspectionQuote: new Set(['/car-loan-three-five-ten-year-ownership.html','/hybrid-purchase-gap-total-ownership.html']),
   insuranceQuote: new Set(['/car-tax-insurance-maintenance-budget.html', '/used-car-delivery-cash-optional-insurance-loan.html', '/second-car-household-first-year-overlapping-cost.html', '/seven-seat-compact-vs-minivan-total-budget.html']),
 })
 const expected = Object.freeze({
+  inspectionQuote: { partner: 'a8_s00000023648003', offer: 'vehicle-inspection-quote', placement: 'inspection-decision', event: 'click_vehicle_inspection_quote', intent: 'inspection-check', title: '車検費用を見積りで確かめるとき', advice: '車検満了日、法定費用、検査・基本整備料、追加整備の範囲をそろえ、店舗ごとの見積総額を確認しましょう。予約・車検実施は任意です。' },
   insuranceQuote: { partner: 'a8_s00000000352007', offer: 'auto-insurance-quote',
     placement: 'insurance-decision', event: 'click_auto_insurance_quote', intent: 'insurance-check',
     title: '任意保険の年額を見積もるとき', advice: '運転者の範囲、年齢条件、年間走行距離、車両保険の有無・免責額、補償額をそろえ、補償内容と見積りの年額を比較しましょう。見積りは契約ではありません。' },
@@ -109,7 +113,7 @@ export function inspectManagedCampaign(key, record, now = Date.now()) {
       !scope || !Array.isArray(scope.paths) || !Array.isArray(scope.autoIntents) ||
       !scope.paths.every(path => guidePath(path) && known[key].has(path)) ||
       new Set(scope.paths).size !== scope.paths.length ||
-      (key==='insuranceQuote' && scope.autoIntents.length !== 0) ||
+      (['insuranceQuote','inspectionQuote'].includes(key) && scope.autoIntents.length !== 0) ||
       !scope.autoIntents.every(intent => intent===spec.intent) ||
       new Set(scope.autoIntents).size !== scope.autoIntents.length ||
       !scope.paths.length && !scope.autoIntents.length) return {state:'invalid-approved-scope',active:false}
@@ -118,6 +122,7 @@ export function inspectManagedCampaign(key, record, now = Date.now()) {
   const creative = record.creativeHtml
   const urls = parsedCreative(creative)
   if (!urls || typeof record.approvedMat !== 'string' || record.approvedMat!==urls.mat ||
+      (key==='inspectionQuote' && creative!==inspectionPilotCreative) ||
       key==='valuation' && urls.mat!==new URL(affiliateDestinations.valuation.creativeHtml.match(/href=["']([^"']+)["']/i)[1]).searchParams.get('a8mat')) return {state:'invalid-creative',active:false}
   return { state:'verified-active',active:true,cutoff,creative,urls,scope,spec }
 }
@@ -127,7 +132,7 @@ export function selectManagedAffiliate(pagePath, { pageKind='guide', campaigns=m
   if (publicationEnabled!==true || pageKind!=='guide' || !guidePath(pagePath)) return null
   // One contextual placement maximum. Prioritize purchase intent on the two
   // overlapping reviewed guides, not the highest payout.
-  for (const key of ['usedCarSearch','valuation','insuranceQuote']) {
+  for (const key of ['usedCarSearch','valuation','insuranceQuote','inspectionQuote']) {
     if (isProgramStopped(key,now,campaigns)) continue
     const result = inspectManagedCampaign(key,campaigns[key],now)
     if (!result.active) continue
