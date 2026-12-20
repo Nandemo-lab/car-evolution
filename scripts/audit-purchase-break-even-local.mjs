@@ -1,7 +1,8 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=new URL(process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173')
-if (origin.protocol!=='http:' || !['127.0.0.1','localhost'].includes(origin.hostname) || origin.pathname!=='/' || origin.username || origin.password || origin.search || origin.hash) throw Error('Loopback only')
+if (origin.protocol!=='http:' || origin.hostname!=='127.0.0.1' || origin.pathname!=='/' || origin.username || origin.password || origin.search || origin.hash) throw Error('Loopback only')
 const browser=await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH}: {})})
 const quotes=['trade-in-vs-separate-sale','voxy-80-used-check','n-box-jf1-used-check']
 const routes=['tanto-l375s-vs-la600s','solio-ma36s-vs-ma37s','alphard-20-vs-30','harrier-30-vs-60','noah-70-vs-80','n-box-jf1-vs-jf3']
@@ -10,7 +11,7 @@ const slugs=process.argv.includes("--parking-only")?["parking-clearance"]:[...qu
 try {
  for(const slug of slugs) for(const width of [375,390,430,1440]){
   const context=await browser.newContext({viewport:{width,height:900},isMobile:width<700,hasTouch:width<700,serviceWorkers:'block'})
-  await context.route('**/*',route=>new URL(route.request().url()).origin===origin.origin ? route.continue():route.abort())
+  await installQaNetworkGuard(context,origin.origin)
   try {
    const page=await context.newPage(), errors=[]
    page.on('pageerror',e=>errors.push(e.message))
