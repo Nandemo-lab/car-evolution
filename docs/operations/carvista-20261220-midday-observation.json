@@ -1,0 +1,457 @@
+{
+  "site": "carvista.jp",
+  "observedAtJst": "2026-12-20T12:23:00+09:00",
+  "sourceMethod": "manual official dashboards; no API authentication or scheduled collection asserted",
+  "gsc": {
+    "property": "https://carvista.jp/",
+    "type": "standard performance report (search-type selector not re-recorded)",
+    "start": "2026-11-21",
+    "end": "2026-12-18",
+    "clicks": 611,
+    "displayedImpressions": "2.25万",
+    "approximateImpressions": 22500,
+    "ctrPercent": 2.7,
+    "averagePosition": 8.8,
+    "pageRowsReported": 680,
+    "selectedRows": 50,
+    "sort": "impressions descending",
+    "settled": false,
+    "columns": [
+      "path",
+      "clicks",
+      "impressions",
+      "ctrPercent",
+      "averagePosition"
+    ],
+    "rows": [
+      [
+        "/cars/noah.html",
+        86,
+        969,
+        8.9,
+        6.6
+      ],
+      [
+        "/cars/spacia.html",
+        8,
+        953,
+        0.8,
+        8.2
+      ],
+      [
+        "/cars/voxy.html",
+        78,
+        950,
+        8.2,
+        6.2
+      ],
+      [
+        "/rav4-50-vs-60.html",
+        5,
+        836,
+        0.6,
+        7.3
+      ],
+      [
+        "/cars/n-box.html",
+        9,
+        605,
+        1.5,
+        7.7
+      ],
+      [
+        "/n-box-jf1-zenki-kouki.html",
+        23,
+        595,
+        3.9,
+        7.3
+      ],
+      [
+        "/cars/vezel.html",
+        10,
+        555,
+        1.8,
+        8.1
+      ],
+      [
+        "/noah-80-vs-90.html",
+        13,
+        499,
+        2.6,
+        6.2
+      ],
+      [
+        "/cars/corolla-cross.html",
+        14,
+        496,
+        2.8,
+        6.6
+      ],
+      [
+        "/cars/sienta.html",
+        9,
+        479,
+        1.9,
+        9.3
+      ],
+      [
+        "/cars/freed.html",
+        13,
+        471,
+        2.8,
+        9.8
+      ],
+      [
+        "/tanto-la600s-zenki-kouki.html",
+        16,
+        447,
+        3.6,
+        7.7
+      ],
+      [
+        "/cars/cx-5.html",
+        5,
+        442,
+        1.1,
+        12.1
+      ],
+      [
+        "/cars/prius.html",
+        4,
+        435,
+        0.9,
+        13.4
+      ],
+      [
+        "/delica-mini-b3-vs-ba.html",
+        16,
+        426,
+        3.8,
+        6.1
+      ],
+      [
+        "/cars/vellfire.html",
+        8,
+        422,
+        1.9,
+        9.1
+      ],
+      [
+        "/cars/kicks.html",
+        11,
+        412,
+        2.7,
+        6.8
+      ],
+      [
+        "/cars/solio.html",
+        6,
+        391,
+        1.5,
+        8.1
+      ],
+      [
+        "/vezel-ru-vs-rv.html",
+        12,
+        380,
+        3.2,
+        6.4
+      ],
+      [
+        "/cars/aqua.html",
+        7,
+        339,
+        2.1,
+        13.6
+      ],
+      [
+        "/cars/levorg.html",
+        4,
+        320,
+        1.3,
+        8.2
+      ],
+      [
+        "/cars/hustler.html",
+        3,
+        307,
+        1,
+        9.9
+      ],
+      [
+        "/cars/raize.html",
+        5,
+        304,
+        1.6,
+        5.9
+      ],
+      [
+        "/cars/forester.html",
+        6,
+        298,
+        2,
+        9.1
+      ],
+      [
+        "/cars/serena.html",
+        4,
+        293,
+        1.4,
+        12.5
+      ],
+      [
+        "/cars/alphard.html",
+        5,
+        277,
+        1.8,
+        9.6
+      ],
+      [
+        "/prius-30-vs-50.html",
+        6,
+        272,
+        2.2,
+        9
+      ],
+      [
+        "/cars/roomy.html",
+        8,
+        263,
+        3,
+        8.2
+      ],
+      [
+        "/freed-gen1-vs-gen2.html",
+        8,
+        255,
+        3.1,
+        12.6
+      ],
+      [
+        "/roox-b4-vs-bb.html",
+        7,
+        252,
+        2.8,
+        6
+      ],
+      [
+        "/cx-5-kf-vs-km.html",
+        23,
+        248,
+        9.3,
+        4.8
+      ],
+      [
+        "/cars/delica-d5.html",
+        1,
+        224,
+        0.4,
+        10
+      ],
+      [
+        "/cars/stepwgn.html",
+        3,
+        221,
+        1.4,
+        13.7
+      ],
+      [
+        "/cars/tanto.html",
+        6,
+        219,
+        2.7,
+        7.5
+      ],
+      [
+        "/vezel-2024-vs-2026.html",
+        8,
+        208,
+        3.8,
+        5.3
+      ],
+      [
+        "/cars/esquire.html",
+        3,
+        208,
+        1.4,
+        12.2
+      ],
+      [
+        "/cars/harrier.html",
+        1,
+        207,
+        0.5,
+        11.9
+      ],
+      [
+        "/cars/roox.html",
+        1,
+        198,
+        0.5,
+        9.1
+      ],
+      [
+        "/cars/insight.html",
+        4,
+        195,
+        2.1,
+        9.6
+      ],
+      [
+        "/cars/n-one.html",
+        6,
+        187,
+        3.2,
+        7.6
+      ],
+      [
+        "/cars/wagon-r-smile.html",
+        3,
+        179,
+        1.7,
+        9.4
+      ],
+      [
+        "/cars/crosstrek.html",
+        1,
+        172,
+        0.6,
+        7.8
+      ],
+      [
+        "/cars/elgrand.html",
+        4,
+        166,
+        2.4,
+        8.1
+      ],
+      [
+        "/cars/delica-mini.html",
+        0,
+        150,
+        0,
+        7.1
+      ],
+      [
+        "/harrier-30-vs-60.html",
+        3,
+        123,
+        2.4,
+        5.8
+      ],
+      [
+        "/jimny-sierra-vs-nomade.html",
+        0,
+        111,
+        0,
+        13.8
+      ],
+      [
+        "/cars/cr-v.html",
+        0,
+        110,
+        0,
+        8.5
+      ],
+      [
+        "/cars/legacy.html",
+        0,
+        109,
+        0,
+        10.3
+      ],
+      [
+        "/prius-50-vs-60.html",
+        1,
+        108,
+        0.9,
+        8.2
+      ],
+      [
+        "/voxy-90-gas-vs-hybrid-choice.html",
+        0,
+        108,
+        0,
+        7.8
+      ]
+    ],
+    "ninetyDay": {
+      "start": "2026-09-19",
+      "end": "2026-12-18",
+      "clicks": 802,
+      "displayedImpressions": "2.86万",
+      "ctrPercent": 2.8,
+      "averagePosition": 8.9
+    }
+  },
+  "ga4": {
+    "propertyId": "549213202",
+    "start": "2026-11-22",
+    "end": "2026-12-19",
+    "settled": false,
+    "pageViews": 1897,
+    "activeUsers": 1225,
+    "eventCount": 9123,
+    "keyEvents": 0,
+    "ga4ReportedRevenueYen": 0,
+    "pageViewsByDevice": {
+      "mobile": 1174,
+      "desktop": 707,
+      "tablet": 16
+    },
+    "purchaseToolEventsByDevice": {
+      "mobile": 5,
+      "desktop": 7,
+      "tablet": 1
+    },
+    "affiliateEventRows": [
+      {
+        "name": "view_managed_affiliate",
+        "device": "desktop",
+        "events": 2
+      },
+      {
+        "name": "view_legacy_affiliate",
+        "device": "mobile",
+        "events": 1
+      },
+      {
+        "name": "click_vehicle_valuation",
+        "device": "desktop",
+        "events": 1
+      }
+    ],
+    "eventReportVisibleRows": 80,
+    "organicSearchSessions7Day": {
+      "count": 445,
+      "reportedChangePercent": 17.1
+    },
+    "caveat": "GA4 event counts (not A8 impression, unique ad exposure, click cohort, or commission); no production evidence for next-cycle 23 source/33 route events. Previous desktop valuation click page VOXY was observed, unassigned partner; current device-event table is not a joint route or partner attribution. No page-level complete refresh; previous 246-row export is a separate observation of the same provisional date window."
+  },
+  "a8": {
+    "status": "held-not-retrieved",
+    "reason": "Existing authentication hold and browser access denied; no attempt to bypass. Last stored 2 clicks/14883 impressions, generated and confirmed 0 yen, not current."
+  },
+  "githubActions": {
+    "period": "2026-12-01 to 2026-12-31",
+    "includedComputeUsedUsd": 7.73,
+    "includedComputeLimitUsd": 12,
+    "includedComputeRemainingUsd": 4.27,
+    "billableUsd": 0,
+    "includedStorageUsedGb": 0,
+    "sharedAccount": true
+  },
+  "cloudflare": {
+    "scope": "shared account; dashboard displayed current UTC day, reporting delay possible",
+    "requestsUsed": 93,
+    "dailyLimit": 100000,
+    "observabilityEvents": 0,
+    "observabilityDailyLimit": 200000,
+    "carvistaStaticRequestCount": null,
+    "activeWorkerShortVersion": "f916af2a",
+    "trafficPercent": 100
+  },
+  "currentNetProfitYen": null,
+  "monthlyOperatingCostYen": null,
+  "timeNote": "Approximate observation time during 12:21–12:25 JST dashboard session"
+}
