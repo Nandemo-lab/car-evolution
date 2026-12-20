@@ -16,9 +16,10 @@ test('Aqua hub preserves both generation identities and distinguishes 2021 B bat
 })
 test('Aqua hub adds an existing battery decision guide without removing prior connections', () => {
   assert.deepEqual(aqua.guides.map(g=>g.href),[
+    '/aqua-nhp10-2011-l-vs-s-ff-used-value.html',
     '/aqua-2021-ff-vs-efour-choice.html','/aqua-2011-vs-2021-exterior.html',
     '/aqua-nhp10-2011-vs-mxpk-2021-battery-power.html','/cars/prius.html','/cars/yaris.html',
   ])
-  assert.match(aqua.guides[0].description,/見積もりによる保有費/)
+  assert.match(aqua.guides[1].description,/見積もりによる保有費/)
   assert.ok(aqua.references.items.some(r=>r.url==='https://global.toyota/jp/newsroom/toyota/35550666.html'))
 })

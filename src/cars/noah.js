@@ -225,8 +225,8 @@ export default {
   ],
   guides: [
     { href: '/noah-80-used-check.html', label: '80系中古車の確認順', description: '2017年改良前後の外観・座席・USB・ドアを実車で照合。', image: '/images/cars/noah/gen3-2014.webp' },
-    { href: '/seven-seat-compact-vs-minivan-total-budget.html', label: '7人乗りを家族の購入・維持予算で比較', description: 'シエンタとノアを例に支払総額、実燃費、任意保険、3列目を使う条件を分けて比較。' },
     { href: '/noah-voxy-90-used-check.html', label: '90系の座席・装備を現車確認', description: '7人・8人乗り、ステップ、スライドドアの選択条件を候補車ごとに確認。' },
+    { href: '/seven-seat-compact-vs-minivan-total-budget.html', label: '7人乗りを家族の購入・維持予算で比較', description: 'シエンタとノアを例に支払総額、実燃費、任意保険、3列目を使う条件を分けて比較。' },
     { href: '/noah-voxy-2026-efour-sx-sg-seven-used.html', label: '2026年ノアS-XとヴォクシーS-Gの7人E-Four', description: '同じ型式・外寸の兄弟車をグレードと装備の現車確認で比較。' },
     { href: '/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html', label: '90系S-Gの4WD・8人とE-Four・7人', description: '2022年S-Gのガソリン4WDとハイブリッドE-Fourを定員・車庫・家族の荷物で比較。' },
     { href: '/noah90-sienta10-efour-seven-garage-family.html', label: 'シエンタと7人E-Fourで比較', description: '2022年型ノア・シエンタの7人仕様を車庫と3列目の使い方で選ぶ。' },

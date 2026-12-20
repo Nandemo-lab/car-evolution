@@ -14,6 +14,6 @@ test('Existing snippet and guides preserved; only verified purchase paths added'
   assert.equal(car.seo.title,'カローラクロスの年式・型式・2023/2025年改良の違い｜中古車と用品選び | CarVista')
   assert.equal(car.seo.description,'カローラクロス10系の2021年・2023年・2025年の年式差、型式、外観とグレードを公式資料で比較。中古車予算、タイヤ、フロアマット等の用品購入前に適合・工賃を確認する手順も解説します。')
   assert.deepEqual(car.quickGuide.links.map(x=>x.href),['/corolla-cross-2023-vs-2025.html','/corolla-cross-2025-z-vs-gr-sport.html','/corollacross-2025-hybrid-g-vs-s-ff-wheel-budget.html','/corollacross-2026-z-adventure-accessory-cost.html','/choose-two-vehicles.html'])
-  assert.equal(car.guides.length,4)
+  assert.deepEqual(car.guides.map(x=>x.href),['/corollacross-2026-z-adventure-exterior-used.html','/crv-rs-corollacross-2025-family-suv.html','/corolla-cross-2025-z-vs-gr-sport.html','/corolla-cross-2023-vs-2025.html','/rav4-50-vs-60.html'])
   assert.equal(car.generations.length,1)
 })

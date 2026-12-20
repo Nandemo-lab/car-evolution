@@ -59,6 +59,8 @@ test('high-traffic hubs expose existing reader purchase checks, not new ads',()=
  const targets=car=>car.guides.slice(0,2).map(x=>x.href)
  for(const link of ['/noah-80-used-check.html','/noah-voxy-90-used-check.html'])assert(targets(noah).includes(link))
  for(const link of ['/voxy-90-grade-seats-check.html','/noah-voxy-80-used-compare.html'])assert(targets(voxy).includes(link))
+ assert.equal(noah.guides[2].href,'/seven-seat-compact-vs-minivan-total-budget.html')
+ assert.equal(voxy.guides[2].href,'/second-car-household-first-year-overlapping-cost.html')
  for(const car of [solio,noah,voxy]){assert.equal(car.quickGuide.items.length,3);assert.equal(car.quickGuide.links.length,2)}
  for(const car of [vellfire,hustler])assert.equal(car.quickGuide.items.length,3)
  assert.equal(directPlacementCount(e),4)
