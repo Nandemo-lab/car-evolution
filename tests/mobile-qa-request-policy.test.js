@@ -9,6 +9,7 @@ test('browser gate allows only first-party read-only traffic and mocks exact pix
   assert.equal(qaRequestAction(origin,'https://www10.a8.net/0.gif?sample=none','GET','image'),'mock-pixel')
   assert.equal(qaRequestAction(origin,'https://www19.a8.net/0.gif','GET','image'),'mock-pixel')
   assert.equal(qaRequestAction(origin,'https://www15.a8.net/0.gif','GET','image'),'mock-pixel')
+  assert.equal(qaRequestAction(origin,'https://www12.a8.net/0.gif','GET','image'),'mock-pixel')
   assert.equal(qaRequestAction(origin,'https://www15.a8.net/0.gif','POST','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www15.a8.net/other','GET','image'),'deny')
   assert.equal(qaRequestAction(origin,'https://www10.a8.net/other','GET','image'),'deny')
@@ -32,14 +33,14 @@ test('managed baseline expects only authorized nonlegacy slots before expiry',()
 
 test('installed guard never continues a third-party click or impression request',async()=>{
   let handler
-  const counts=await installMobileQaNetworkGuard({route:async(pattern,callback)=>{assert.equal(pattern,'**/*');handler=callback}},origin)
+  const counts=await installMobileQaNetworkGuard({routeWebSocket:async()=>{},route:async(pattern,callback)=>{assert.equal(pattern,'**/*');handler=callback}},origin)
   const actions=[]
-  const req=(url,method,type)=>handler({request:()=>({url:()=>url,method:()=>method,resourceType:()=>type}),continue:()=>{actions.push('continued')},fulfill:opts=>{actions.push(opts.contentType)},abort:()=>{actions.push('denied')}})
+  const req=(url,method,type)=>handler({request:()=>({url:()=>url,method:()=>method,resourceType:()=>type}),fetch:async opts=>{assert.equal(opts.maxRedirects,0);return {status:()=>200,headers:()=>({}),dispose:async()=>{}}},fulfill:opts=>{actions.push(opts.response?'first-party-fulfilled':opts.contentType)},abort:()=>{actions.push('denied')}})
   await req(origin+'/cars/voxy.html','GET','document')
   await req('https://www19.a8.net/0.gif','GET','image')
   await req('https://px.a8.net/svt/ejp','GET','document')
   await req('https://www.googletagmanager.com/gtag/js','GET','script')
-  assert.deepEqual(actions,['continued','image/gif','denied','application/javascript'])
+  assert.deepEqual(actions,['first-party-fulfilled','image/gif','denied','application/javascript'])
   assert.deepEqual(counts,{allowedFirstParty:1,mockedScript:1,mockedPixel:1,denied:1,deniedResources:['px.a8.net document GET'],mockIntegrityErrors:0,externalRequestsAllowed:0})
 })
 

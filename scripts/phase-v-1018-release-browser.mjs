@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import { chromium } from 'playwright'
 import { reviewedTerms } from './phase-v-1018-candidate-gate.mjs'
 
@@ -14,9 +15,9 @@ const official = {
 }
 const browser = await chromium.launch({headless:true})
 const test = async (entries,width,expand=false) => {
-  const page=await browser.newPage({viewport:{width,height:844}})
-  // Block all external ad/analytics requests, even in live checks.
-  await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+  const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'})
+  await installQaNetworkGuard(context,origin)
+  const page=await context.newPage()
   try {
     for(const [path,terms] of Object.entries(entries)) {
       const response=await page.goto(origin+path,{waitUntil:'load'})
@@ -36,7 +37,7 @@ const test = async (entries,width,expand=false) => {
       }))
       if(response?.status()!==200 || state.overflow || state.broken || state.canonical!=='https://carvista.jp'+path || !terms.every(t=>state.body.includes(t))) throw Error(path+' '+width+'px: rendered facts, canonical, image or mobile layout failed')
     }
-  } finally {await page.close()}
+  } finally {await context.close()}
 }
 try {
   if(mode==='selected'||mode==='all') {

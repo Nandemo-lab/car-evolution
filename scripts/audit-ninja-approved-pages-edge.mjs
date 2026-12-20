@@ -1,3 +1,5 @@
+// Quarantined: direct CDP launch lacks the reviewed network gate. No browser is started.
+throw new Error('Legacy CDP audit quarantined; use the reviewed guarded Playwright release/mobile gate instead')
 import { spawn } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'

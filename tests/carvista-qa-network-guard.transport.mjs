@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { qaNetworkAction, validateQaOrigin, installQaNetworkGuard } from '../scripts/carvista-qa-network-guard.mjs'
+import { qaNetworkAction, validateQaOrigin, installQaNetworkGuard, qaFirstPartyUrl } from '../scripts/carvista-qa-network-guard.mjs'
 let externalHits=0,writes=0
 const start=async handler=>{
  const server=createServer(handler);await new Promise(r=>server.listen(0,'127.0.0.1',r))
@@ -16,6 +16,9 @@ let routeHandler,wsHandler
 const ctx={route:async(pattern,handler)=>{assert.equal(pattern,'**/*');routeHandler=handler},routeWebSocket:async(pattern,handler)=>{assert.equal(pattern,'**/*');wsHandler=handler}}
 try{
  assert.equal(validateQaOrigin('https://carvista.jp'),'https://carvista.jp')
+ assert.equal(qaFirstPartyUrl(local.origin,'/path'),local.origin+'/path')
+ assert.throws(()=>qaFirstPartyUrl(local.origin,'//example.invalid/'),/Non-first-party/)
+ assert.throws(()=>qaFirstPartyUrl(local.origin,external.origin+'/redirect'),/Non-first-party/)
  for(const bad of ['https://carvista.jp.evil.invalid','https://carvista.jp/','http://carvista.jp','https://evil.invalid','http://127.0.0.1:8177/path'])assert.throws(()=>validateQaOrigin(bad))
  await assert.rejects(installQaNetworkGuard({},local.origin),/WebSocket/)
  const stats=await installQaNetworkGuard(ctx,local.origin)

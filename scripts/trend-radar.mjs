@@ -1,3 +1,4 @@
+import { installOfficialResearchNetworkGuard } from './carvista-qa-network-guard.mjs'
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -181,11 +182,12 @@ if (fixture) {
           const { chromium }=await import(process.env.RADAR_PLAYWRIGHT_MODULE);
           const browser=await chromium.launch({headless:true});
           try {
-            const page=await browser.newPage();
-            await page.route('**/*', route=>{
-              const request = new URL(route.request().url());
-              return officialUrl(request.href,source.url) || (request.protocol==='https:' && request.hostname===delegated && !request.port && !request.username && !request.password) ? route.continue():route.abort();
+            const context=await browser.newContext({serviceWorkers:'block'});
+            await installOfficialResearchNetworkGuard(context, href=>{
+              const request=new URL(href);
+              return Boolean(officialUrl(request.href,source.url)) || (request.protocol==='https:' && request.hostname===delegated && !request.port && !request.username && !request.password);
             });
+            const page=await context.newPage();
             await page.goto(listing.href,{waitUntil:'domcontentloaded',timeout:30000});
             const links=page.locator('a[href^="https://search-mmc.dga.jp/api/search_result_api.php?go="]');
             await links.first().waitFor({timeout:30000});

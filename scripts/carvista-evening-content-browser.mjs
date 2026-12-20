@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=process.argv[2]
@@ -13,7 +14,7 @@ let pageChecks=0,routeChecks=0,externalBlocked=0;const failures=[]
 try {
  for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'})
-  await context.route('**/*',route=>{const r=route.request();if(new URL(r.url()).origin===origin&&['GET','HEAD'].includes(r.method()))return route.continue();externalBlocked++;return route.abort()})
+  await installQaNetworkGuard(context,origin,action=>{if(action!=='first-party'&&action!=='fetch-failure')externalBlocked++})
   const page=await context.newPage()
   for(const row of pages){
    try{

@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=process.argv[2]
@@ -7,7 +8,7 @@ const report={source:'d1e6eb6465a6c5a66255acb163c2f3e621303bbf',carHubs:0,additi
 try {
   for(const width of [375,390,430]){
     const context=await browser.newContext({viewport:{width,height:812},isMobile:true,hasTouch:true,serviceWorkers:'block'})
-    await context.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())
+    await installQaNetworkGuard(context,origin)
     const page=await context.newPage()
     for(const [path,title,copy] of [
       ['/cars/levorg.html',/レヴォーグ/,/VM/],

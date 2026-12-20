@@ -1,4 +1,4 @@
-import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
+import { installQaNetworkGuard, validateQaOrigin , qaFirstPartyUrl } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -64,7 +64,7 @@ try {
     } catch (error) { failures.push(path + ': ' + error.message) }
   }
   for (const path of [manifest.deferredWithoutRedirect[0], manifest.deferredWithoutRedirect[Math.floor(expectedDeferred / 2)], manifest.deferredWithoutRedirect[expectedDeferred - 1]]) {
-    const response = await page.request.get(new URL(path, origin).href, { maxRedirects: 0 })
+    const response = await page.request.get(qaFirstPartyUrl(origin,path), { maxRedirects: 0 })
     if (response.status() !== 404) failures.push(path + ': expected 404, got ' + response.status())
   }
 } finally { await browser.close() }

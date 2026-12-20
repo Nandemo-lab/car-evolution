@@ -1,3 +1,4 @@
+import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=process.argv[2]
@@ -18,8 +19,9 @@ if(scope==='gsc'){
   const browser=await chromium.launch({headless:true});const results=[]
   try {
     for(const path of paths) for(const width of [375,390,1440]){
-      const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
-      await page.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())
+      const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'})
+      await installQaNetworkGuard(context,origin)
+      const page=await context.newPage()
       const response=await open(page,path,width)
       assert.equal(response.status(),200,path)
       await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
@@ -39,7 +41,7 @@ if(scope==='gsc'){
               if(path==='/cars/sienta.html'){assert.match(state.text,/MXPC10Gはガソリン2WD、MXPL10Gはハイブリッド2WD、MXPL15GはハイブリッドE-Four/);assert.match(state.text,/型式だけでは5人・7人乗りやグレードは確定しません/);await checkLink('/sienta-10-model-codes.html');await checkLink('/sienta-gen1-vs-gen2.html');await checkLink('/sienta-2025-z-efour-five-vs-seven-cargo.html')}
               if(path==='/n-box-jf1-zenki-kouki.html'){assert.match(state.title,/JF1 前期と後期の違い/);assert.match(state.text,/仮例：前期67万円・後期71万円/);await checkLink('/used-car-estimate-repair-warranty-total.html')}
               if(path==='/used-car-estimate-repair-warranty-total.html'){assert.match(state.text,/仮定の金額と利用者自身の二つの見積書を区別/);assert.match(state.text,/実際の販売・成約データではなく/);assert.match(state.text,/未確定の作業は0円扱いにせず/);assert.equal(await page.locator('.offer-compare input[required]').count(),6);assert(await page.locator('.offer-compare button[type="submit"]').isVisible())}
-      results.push({path,width,noOverflow:true,metadata:true});await page.close()
+      results.push({path,width,noOverflow:true,metadata:true});await context.close()
     }
   }finally{await browser.close()}
   console.log(JSON.stringify({origin,checked:results,externalRequestsAllowed:0,realAdClicks:0,navigationRetries}))
@@ -49,8 +51,9 @@ if(scope==='entries'){
   const browser=await chromium.launch({headless:true});const results=[]
   try {
     for(const path of paths) for(const width of [375,390,1440]){
-      const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
-      await page.route('**/*',route=>route.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort())
+      const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'})
+      await installQaNetworkGuard(context,origin)
+      const page=await context.newPage()
       const response=await open(page,path,width)
       assert.equal(response.status(),200,path)
       await page.waitForFunction(()=>window.__carvistaStageGuardReady===true,null,{timeout:10000})
@@ -64,7 +67,7 @@ if(scope==='entries'){
         assert(await val.isVisible());assert.match(await val.innerText(),/手放す/);assert(await val.locator('a[data-commerce-step="valuation-precheck"]').isVisible())
       }
       results.push({path,width,noOverflow:true,metadata:true})
-      await page.close()
+      await context.close()
     }
   }finally{await browser.close()}
   console.log(JSON.stringify({origin,checked:results,externalRequestsAllowed:0,realAdClicks:0,navigationRetries}))

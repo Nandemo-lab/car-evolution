@@ -1,0 +1,69 @@
+name: CarVista isolated anti-impression Chromium regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carvista-qa-network-regression
+  cancel-in-progress: false
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            scripts/carvista-qa-network-guard.mjs
+            scripts/mobile-qa-request-policy.mjs
+            tests/mobile-qa-request-policy.test.js
+            tests/carvista-qa-network-guard.browser.mjs
+            tests/carvista-qa-network-guard.transport.mjs
+            tests/carvista-official-research-network.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          ref: 92bcdc11ee1d7416fc82b32e860d5152bcdcf152
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            scripts/carvista-qa-network-guard.mjs
+            tests/carvista-qa-network-guard.browser.mjs
+            tests/carvista-qa-network-guard.transport.mjs
+            tests/carvista-official-research-network.test.mjs
+            src/reviewed-purchase-route-events.js
+            src/analytics.js
+            src/reviewed-purchase-route-kpi.js
+            src/free-google-kpi.js
+            tests/reviewed-purchase-route-events.test.js
+            tests/reviewed-purchase-route-kpi.test.js
+            docs/operations/affiliate-top-entry-review-20261220.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check identical guards and local regression
+        run: |
+          set -eu
+          cmp scripts/carvista-qa-network-guard.mjs candidate/scripts/carvista-qa-network-guard.mjs
+          cmp tests/carvista-qa-network-guard.browser.mjs candidate/tests/carvista-qa-network-guard.browser.mjs
+          node --test tests/mobile-qa-request-policy.test.js tests/carvista-official-research-network.test.mjs candidate/tests/reviewed-purchase-route-events.test.js candidate/tests/reviewed-purchase-route-kpi.test.js
+          node tests/carvista-qa-network-guard.transport.mjs
+          node candidate/tests/carvista-qa-network-guard.transport.mjs
+      - name: Reuse Chrome or install only the required browser
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/carvista-qa" --no-save --package-lock=false playwright@1.64.1
+          mkdir -p node_modules
+          ln -s "$RUNNER_TEMP/carvista-qa/node_modules/playwright" node_modules/playwright
+          BROWSER="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$BROWSER" ]; then "$RUNNER_TEMP/carvista-qa/node_modules/.bin/playwright" install chromium; fi
+          printf 'CARVISTA_BROWSER_BIN=%s\n' "$BROWSER" >> "$GITHUB_ENV"
+      - name: Chromium regression inside loopback-only network namespace
+        run: |
+          set -eu
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip -brief link; exec runuser -u "$1" -- env CARVISTA_BROWSER_BIN="$2" "$3" tests/carvista-qa-network-guard.browser.mjs' _ "$(id -un)" "$CARVISTA_BROWSER_BIN" "$(command -v node)"
