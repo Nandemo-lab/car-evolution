@@ -1,0 +1,84 @@
+{
+  "githubObservedAt": "2026-12-21T12:51:00+09:00",
+  "identity": {
+    "repository": "Nandemo-lab/car-evolution",
+    "workflowId": 461823285,
+    "workflowPath": ".github/workflows/carvista-night-protected-production.yml",
+    "workflowActive": true,
+    "defaultBranch": "main",
+    "mainSha": "b27b0e4a4d2a9518361afed604e98e9dd865b541",
+    "candidateSha": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+    "previousSha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+    "previousWorkerVersion": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+    "stageRunId": "50637314626",
+    "publicUrls": 1018,
+    "adSlots": 64,
+    "heldUrls": 25,
+    "seoLocks": 27,
+    "standardPublicRunner": true,
+    "workflowTimeoutMinutes": 150
+  },
+  "protection": {
+    "environment": "carvista-production",
+    "ownerRequiredReviewer": true,
+    "adminBypassDisabled": true,
+    "mainOnly": true,
+    "rollbackPreserved": true,
+    "noDeployBeforeOwnerApproval": true,
+    "verifiedAt": "2026-12-21T11:03:00+09:00"
+  },
+  "billing": {
+    "observedAt": "2026-12-21T12:51:30+09:00",
+    "remainingCents": 418,
+    "cycleCommittedCents": 0,
+    "reserveOtherSitesCents": 318,
+    "projectedRunCents": 90,
+    "billableCents": 0,
+    "zeroAdditionalChargeVerified": false,
+    "cycleLedgerVerified": true,
+    "storageUsedUpperBoundBytes": null,
+    "storageReserveOtherSitesBytes": null,
+    "storageProjectedUpperBoundBytes": null,
+    "storageLimitBytes": 500000000
+  },
+  "history": {
+    "allActiveRunsChecked": true,
+    "activeRunCount": 0,
+    "matchingRunRequiringFollowupCount": 0,
+    "pendingDispatchReceipt": true,
+    "sameIncidentAdditionalRetries": 0,
+    "causeVerified": false,
+    "repairAndLocalTestsVerified": false
+  },
+  "authenticatedReceiptDispatchAvailable": false,
+  "latestProtectedCompletionAt": null,
+  "artifacts": [
+    {
+      "id": 17371041017,
+      "digest": "sha256:5e6c56c524cd1ecde4b3c23da21b89a446ce164c7c0165ddff943036e01c44b1",
+      "sizeBytes": 44759,
+      "expired": false,
+      "expiresAt": "2026-12-27T14:33:31Z"
+    },
+    {
+      "id": 17366324475,
+      "digest": "sha256:98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a",
+      "sizeBytes": 37053,
+      "expired": false,
+      "expiresAt": "2026-12-27T12:55:29Z"
+    },
+    {
+      "id": 17360978513,
+      "digest": "sha256:4f71dc4b2da895abcccfd2ef01b390bdc0c95979c3ef3fd311d1c82d87b20e38",
+      "sizeBytes": 38787,
+      "expired": false,
+      "expiresAt": "2026-12-27T10:45:34Z"
+    }
+  ],
+  "notes": [
+    "Recorded billing display: 7.82/12 USD, billable 0 USD, displayed storage 0/0.5 GB, reset in 11 days. Numeric storage bound is unavailable; null is not zero.",
+    "Reserve of 318 cents is a conservative planning choice from 418 remaining less approved 100-cap, not a verified forecast of other sites' spend.",
+    "Main and pinned inventory are record references, not a new live deployment verification. Protection attestation is the prior 11:03 checkpoint; refresh required before dispatch.",
+    "Prior UI dispatch acceptance unresolved; repeat not authorized until cause and duplicate risk are resolved. No authenticated gh CLI or dispatch-capable connector. No new job started."
+  ]
+}
