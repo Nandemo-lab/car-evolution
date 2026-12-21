@@ -10,6 +10,14 @@ const sourcesFor = scope=>[...new Set(reviewedPurchaseRoutePairs(scope).map(x=>x
 // A missing scope field retains the previously supported fixed 40-pair cohort.
 // Opt in to extended tracking ONLY for its own verified release, not the fixed candidate.
 const scopeOf=release=>Object.hasOwn(release,'scopeId')?release.scopeId:REVIEWED_ROUTE_SCOPES.fixed
+// Exact source contents checked on GitHub, not evidence of a live deployment.
+// c8c691e has the historical 23/33 cohort, unsupported by this 40+ report.
+// 7f541b8 contains exactly the fixed 25/40 routes; ac26d02 contains 28/48.
+const knownSourceScopes=new Map([
+  ['c8c691e7fc47df0e4b6baa8b8884818553fa29d0',null],
+  ['7f541b8054e04752da6924e9f15b6b2e7e9e6797',REVIEWED_ROUTE_SCOPES.fixed],
+  ['ac26d028925c4f96926db50c59da5def3f9ffb62',REVIEWED_ROUTE_SCOPES.olderFamilyEntry],
+])
 // Destination classes refer only to the frozen, reviewed 64-slot inventory.
 // Membership is not proof that an ad was served or that navigation completed.
 const referencePartnerByPath=new Map()
@@ -29,10 +37,12 @@ const isComplete = r => r?.status==='retrieved' && Array.isArray(r.rows) &&
 export function validateReviewedRouteWindow(release,window) {
   if(!release || Object.keys(release).some(k=>!['liveDay','runId','sourceSha','scopeId'].includes(k)) ||
     !Object.values(REVIEWED_ROUTE_SCOPES).includes(scopeOf(release)) ||
-    !safeDay(release.liveDay)||typeof release.runId!=='string'||!/^\d{1,20}$/.test(release.runId)||
+    !safeDay(release.liveDay)||typeof release.runId!=='string'||!/^[1-9]\d{0,19}$/.test(release.runId)||
     typeof release.sourceSha!=='string'||! /^[a-f0-9]{40}$/.test(release.sourceSha)||
     !safeDay(window?.start)||!safeDay(window?.end)||window.start<=release.liveDay||window.end<window.start||
     (Date.parse(window.end)-Date.parse(window.start))/86400000>=90)throw Error('Require a verified measurement-release reference and 1–90 full post-release days')
+  if(knownSourceScopes.has(release.sourceSha)&&knownSourceScopes.get(release.sourceSha)!==scopeOf(release))
+    throw Error('Measurement cohort conflicts with known release source; use the exact reviewed scope and verified deployment evidence')
 }
 export function reviewedRouteSourceFilter(scope=REVIEWED_ROUTE_SCOPES.fixed) {
   const sources=sourcesFor(scope)
@@ -66,9 +76,9 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
   const pKnown=p?.filter(r=>sources.includes(r.keys[0]))??[]
   const bKnown=b?.filter(validSourceDevice)??[]
   const jKnown=j?.filter(validPair)??[]
-  const pComplete=!!(p&&isComplete(pages)&&pKnown.length===p.length)
-  const bComplete=!!(b&&isComplete(base)&&bKnown.length===b.length)
-  const jComplete=!!(j&&isComplete(joint)&&jKnown.length===j.length)
+  const pComplete=!!(p&&isComplete(pages)&&pKnown.length===p.length&&safeSum(pKnown.map(r=>r.values.screenPageViews))!==null)
+  const bComplete=!!(b&&isComplete(base)&&bKnown.length===b.length&&safeSum(bKnown.map(r=>r.values.eventCount))!==null)
+  const jComplete=!!(j&&isComplete(joint)&&jKnown.length===j.length&&safeSum(jKnown.map(r=>r.values.eventCount))!==null)
   const byCommon=new Map()
   for(const r of jKnown){const k=key(...r.keys.slice(0,2));byCommon.set(k,(byCommon.get(k)??0)+r.values.eventCount)}
   const reconciled=!!(canonicalDefinition&&bComplete&&jComplete&&bKnown.length&&jKnown.length&&byCommon.size===bKnown.length&&

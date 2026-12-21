@@ -180,3 +180,34 @@ test('VOXY ROOX existing links cannot count retroactively; new 48 cohort separat
  assert.equal(r.destinationBreakdown.byReferencePartner.find(x=>x.partner==='a8_s00000000352007').reportedInternalClicks,2)
  assert(reviewedRouteSourceFilter(scopeId).andGroup.expressions[1].filter.inListFilter.values.includes(from))
 })
+
+test('known production and fixed source cannot be substituted for future measurement scopes',()=>{
+ const prod='c8c691e7fc47df0e4b6baa8b8884818553fa29d0'
+ const fixed='7f541b8054e04752da6924e9f15b6b2e7e9e6797'
+ const independent='ac26d028925c4f96926db50c59da5def3f9ffb62'
+ const scopes=['fixed-40','tanto-kicks-43','prius-ownership-44','inspection-entry-45','voxy-roox-entry-48']
+ for(const scopeId of scopes){
+  assert.throws(()=>validateReviewedRouteWindow({...release,sourceSha:prod,scopeId},window),/cohort conflicts/)
+  if(scopeId!=='fixed-40')assert.throws(()=>validateReviewedRouteWindow({...release,sourceSha:fixed,scopeId},window),/cohort conflicts/)
+  if(scopeId!=='voxy-roox-entry-48')assert.throws(()=>validateReviewedRouteWindow({...release,sourceSha:independent,scopeId},window),/cohort conflicts/)
+ }
+ assert.equal(summary({...input,release:{...release,sourceSha:fixed}}).releaseReferenceAuthenticated,false)
+ assert.equal(summary({...input,release:{...release,sourceSha:independent,scopeId:'voxy-roox-entry-48'}}).releaseReferenceAuthenticated,false)
+ for(const runId of ['0','0000','01234'])assert.throws(()=>validateReviewedRouteWindow({...release,runId},window))
+})
+test('known incompatible source scope refuses all report requests before network access',async()=>{
+ let requests=0
+ await assert.rejects(collectCarvistaGoogle({ga4Only:true,ga4Token:'mock',ga4End:window.end,ga4DetailsStart:window.start,reviewedRouteRelease:{...release,sourceSha:'7f541b8054e04752da6924e9f15b6b2e7e9e6797',scopeId:'voxy-roox-entry-48'},fetcher:async()=>{requests++;throw Error('not permitted')}}),/cohort conflicts/)
+ assert.equal(requests,0)
+})
+test('overflow in complete-looking totals fails closed instead of marking reconciled',()=>{
+ const big=Number.MAX_SAFE_INTEGER
+ const b=report([row([source,'desktop'],'eventCount',big),row([source,'mobile'],'eventCount',1)])
+ const j=report([row([source,'desktop',destination],'eventCount',big),row([source,'mobile',destination],'eventCount',1)])
+ const r=summary({...input,base:b,joint:j})
+ assert.equal(r.sourceEventRowsComplete,false);assert.equal(r.destinationRowsComplete,false)
+ assert.equal(r.reportedRowsReconciled,false);assert.equal(r.destinationBreakdown.status,'hold-unreconciled-or-partial')
+ assert.equal(r.destinationBreakdown.inReferenceInventory.reportedInternalClicks,null);assert.equal(r.routeEventsReported,null)
+ const q=summary({...input,pages:report([row([source],'screenPageViews',big),row(['/cars/n-box.html'],'screenPageViews',1)])})
+ assert.equal(q.pageRowsComplete,false);assert.equal(q.sourcePvReported,null);assert.equal(q.perSource.find(x=>x.source===source).eventsPerPv,null)
+})
