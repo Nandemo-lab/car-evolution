@@ -1,0 +1,39 @@
+{
+  "site": "carvista.jp",
+  "purpose": "Original artifact byte-preserving recovery archive; no replacement for an unexpired authenticated GitHub Actions artifact. No release authorization.",
+  "entries": [
+    {
+      "artifactId": 17371041017,
+      "file": "carvista-proof-17371041017.zip",
+      "sha256": "5e6c56c524cd1ecde4b3c23da21b89a446ce164c7c0165ddff943036e01c44b1",
+      "sizeBytes": 44759,
+      "entries": 21,
+      "expiresAt": "2026-12-27T14:33:31Z"
+    },
+    {
+      "artifactId": 17366324475,
+      "file": "carvista-proof-17366324475.zip",
+      "sha256": "98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a",
+      "sizeBytes": 37053,
+      "entries": 29,
+      "expiresAt": "2026-12-27T12:55:29Z"
+    },
+    {
+      "artifactId": 17360978513,
+      "file": "carvista-proof-17360978513.zip",
+      "sha256": "4f71dc4b2da895abcccfd2ef01b390bdc0c95979c3ef3fd311d1c82d87b20e38",
+      "sizeBytes": 38787,
+      "entries": 32,
+      "expiresAt": "2026-12-27T10:45:34Z"
+    }
+  ],
+  "checkedAtJst": "2026-12-21T13:15:00+09:00",
+  "backupFile": "CarVista-verified-release-evidence-20261221.zip",
+  "backupSizeBytes": 122144,
+  "backupSha256": "35a83b3b98ad099c0ea8fca35fd519f5a9e1cd38c7f6a7974996a18c39f570ef",
+  "allZipCrcValidated": true,
+  "archiveScope": "private retained recovery checkpoint; exact original bytes",
+  "earliestArtifactExpiryJst": "2026-12-27T19:45:34+09:00",
+  "formalReuseRequiresOriginalUnexpiredGitHubArtifacts": true,
+  "noNewGitHubActions": true
+}

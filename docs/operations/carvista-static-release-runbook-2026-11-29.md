@@ -42,3 +42,6 @@ Cloudflareの正常な直前versionが保持されていれば、対象version I
 - OWNER承認を受けた固定候補 `8573baf161e99f1cd02734d5acd06cdafa38d997` を既存Workerへ配信。Worker version `0369868e-637d-4241-a02b-156312e4f098`。実行は GitHub Actions run `46839101114`。111 URLのHTTP・canonical、357+7画像のSHA256、VOXYメイン3形式のバイト一致を配信後に検査し、エラー0。外部アクセスで新TOPを確認。異常による切り戻しは発生していない。
 - 次回の通常公開では承認済みのmain先端SHAを `expected_sha`、承認済みサイトマップ件数を `expected_url_count` に指定し、`carvista-production` のRequired reviewerがその実行を承認する。サイトマップが111件未満、入力件数と不一致、既存357画像または新規7画像・VOXYメイン画像のハッシュ不一致、採用TOPのCSS差分、AdSense識別子・canonical・主要TOP機能の欠落なら公開しない。配信後に全URL・画像を照合し、失敗時は記録したWorker versionへ切り戻す。
 - この通常公開経路は採用TOPを含むmain候補が審査・統合されるまで実行しない。PR #114や後続成果はこの公開で混入していない。トークンの実際の有効期限はGitHub Secretから読めないため、Cloudflare発行時の設定をOWNERの非秘密の運用記録で確認し、期限があれば満了前に同範囲で更新する。
+
+## 2026-12-21 OWNER条件付き包括承認（優先方針）
+[OWNER恒久方針](https://github.com/Nandemo-lab/car-evolution/issues/733#issuecomment-7901010360) と [条件付き包括承認・正規受付実行器](carvista-owner-standing-authorization-20261221.md) を先に参照。旧記録の通常CI起動・通常統合ごとの個別承認は明示された包括範囲内のみ置換。実デプロイ保護とOWNER承認、固定候補/証拠検査は置換しない。b27b0e4の運用専用後継main SHAはIssueから exact verify、別の公開や変更を混入しない。以前の受付不明runを機械的に繰り返さない。
