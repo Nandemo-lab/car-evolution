@@ -1,4 +1,5 @@
-import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
+import { installQaNetworkGuard } from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=process.argv[2]
@@ -36,9 +37,9 @@ try {
     }
    }catch(e){failures.push({path:row.path,width,error:String(e.message).slice(0,250)})}
   }
-  await context.close()
+  await closeGuardedContext(context)
  }
-}finally{await browser.close()}
+}finally{await closeGuardedBrowser(browser)}
 console.log(JSON.stringify({origin,pageChecks,routeChecks,externalBlocked,externalAllowed:0,realAdClicks:0,realImpressions:0,failures},null,2))
 assert.deepEqual([pageChecks,routeChecks,failures],[8,10,[]])
 

@@ -2,7 +2,8 @@
 // Worker, without sending an advertiser/analytics request or clicking ads.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import {installQaNetworkGuard,validateQaOrigin} from './carvista-qa-network-guard.mjs'
+import {installQaNetworkGuard,validateQaOrigin} from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedPage,closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 import prius from '../src/cars/prius.js'
 import cx5 from '../src/cars/cx-5.js'
 import hustler from '../src/cars/hustler.js'
@@ -36,7 +37,7 @@ try{
             if(origin!=='https://carvista.jp'||error?.name!=='TimeoutError'||!/^page\.goto: Timeout 30000ms exceeded\.?(?:\n|$)/.test(error.message)||navigationRetries.length>=3)throw error
             const record={path,width,reason:'navigation-timeout',passed:false}
             navigationRetries.push(record)
-            await page.close()
+            await closeGuardedPage(page)
             page=await context.newPage()
             response=await go()
             record.passed=true
@@ -61,11 +62,11 @@ try{
           if(name==='cx-5')for(const href of ['/cx5-ke-2012-vs-2015-front-face.html','/cx5-kf-2017-vs-2021-face.html'])assert(await page.locator('[data-vehicle-guide][href="'+href+'"]').first().isVisible(),href)
           assert(state.noOverflow,path+' overflow')
           checked.push({path,width,terms:terms.length,links:links.length,metadata:true,canonical:true,noOverflow:true})
-        }finally{await page.close()}
+        }finally{await closeGuardedPage(page)}
       }
-    }finally{await context.close()}
+    }finally{await closeGuardedContext(context)}
   }
   console.log(JSON.stringify({origin,checked,navigationRetries,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}))
-}finally{await browser.close()}
+}finally{await closeGuardedBrowser(browser)}
 
 

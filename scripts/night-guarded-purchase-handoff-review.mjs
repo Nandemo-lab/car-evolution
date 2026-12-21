@@ -2,7 +2,8 @@
 // Tests only page and links, never follows advertiser links or transmits inputs.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
-import {installQaNetworkGuard,validateQaOrigin} from './carvista-qa-network-guard.mjs'
+import {installQaNetworkGuard,validateQaOrigin} from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 const origin=process.argv[2]
 validateQaOrigin(origin)
 const pages=[
@@ -25,8 +26,8 @@ try {
       assert(state.width<=state.viewport+2)
       assert.match(state.text,item.term)
       checked.push({path:item.path,width,links:item.links.length,noOverflow:true})
-    }finally{await context.close()}
+    }finally{await closeGuardedContext(context)}
   }
-}finally{await browser.close()}
+}finally{await closeGuardedBrowser(browser)}
 console.log(JSON.stringify({checked,externalRequestsAllowed:0,realAdClicks:0}))
 

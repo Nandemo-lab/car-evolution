@@ -34,6 +34,10 @@ for name in official seo-hub unplaced-entry purchase-handoff priority evening 64
 done
 # Use only the known exact source's shared guard, not any older helper.
 git -C "$candidate" diff --exit-code HEAD -- scripts/carvista-qa-network-guard.mjs
+# Reviewer lifecycle adapter is outside the exact rebuilt public package.
+cp "$review/scripts/night-qa-guard-lifecycle.mjs" "$candidate/scripts/"
+cmp "$review/scripts/night-qa-guard-lifecycle.mjs" "$candidate/scripts/night-qa-guard-lifecycle.mjs"
+node --check "$candidate/scripts/night-qa-guard-lifecycle.mjs"
 node --input-type=module - "$candidate" <<'NODE'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'

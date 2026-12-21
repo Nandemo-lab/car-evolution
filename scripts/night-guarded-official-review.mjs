@@ -1,4 +1,5 @@
-import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
+import { installQaNetworkGuard } from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 import { chromium } from 'playwright'
 import { reviewedTerms } from './phase-v-1018-candidate-gate.mjs'
 
@@ -37,7 +38,7 @@ const test = async (entries,width,expand=false) => {
       }))
       if(response?.status()!==200 || state.overflow || state.broken || state.canonical!=='https://carvista.jp'+path || !terms.every(t=>state.body.includes(t))) throw Error(path+' '+width+'px: rendered facts, canonical, image or mobile layout failed')
     }
-  } finally {await context.close()}
+  } finally {await closeGuardedContext(context)}
 }
 try {
   if(mode==='selected'||mode==='all') {
@@ -46,5 +47,5 @@ try {
   }
   if(mode==='official'||mode==='all') await test(official,390,true)
   console.log(JSON.stringify({origin,selectedMobileConditions:mode==='official'?0:24,officialRenderedPages:mode==='selected'?0:7,failures:0,externalRequestsBlocked:true,externalRequestsAllowed:0,realAdClicks:0,realImpressions:0}))
-} finally {await browser.close()}
+} finally {await closeGuardedBrowser(browser)}
 

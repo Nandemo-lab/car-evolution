@@ -1,4 +1,5 @@
-import { installQaNetworkGuard } from './carvista-qa-network-guard.mjs'
+import { installQaNetworkGuard } from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=process.argv[2]
@@ -99,9 +100,9 @@ try {
     for(const value of ['ガリバー','カーネクスト','インズウェブ','50％以上で1秒以上']) assert(policyText.includes(value),'Missing privacy disclosure: '+value)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     report.privacyWidths++
-    await context.close()
+    await closeGuardedContext(context)
   }
-} finally {await browser.close()}
+} finally {await closeGuardedBrowser(browser)}
 assert.deepEqual([report.carHubs,report.additionalHubWidths,report.indexValueWidths,report.privacyWidths,report.twoCarWidths,report.familyBudgetWidths,report.externalRequestsAllowed,report.realAdClicks,report.realImpressions],[15,39,6,3,3,3,0,0,0])
 console.log(JSON.stringify(report))
 

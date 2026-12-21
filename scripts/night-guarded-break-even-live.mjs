@@ -1,4 +1,5 @@
-import { installQaNetworkGuard, validateQaOrigin } from './carvista-qa-network-guard.mjs'
+import { installQaNetworkGuard, validateQaOrigin } from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const origin=new URL(process.env.MOBILE_QA_ORIGIN || 'http://127.0.0.1:4173')
@@ -69,9 +70,9 @@ try {
    assert.deepEqual(errors,[])
    results.push({slug,width,passed:true})
   }catch(err){results.push({slug,width,passed:false,error:String(err).slice(0,320)})}
-  finally{await context.close()}
+  finally{await closeGuardedContext(context)}
  }
-}finally{await browser.close()}
+}finally{await closeGuardedBrowser(browser)}
 console.log(JSON.stringify({results},null,2))
 if(results.some(x=>!x.passed))process.exitCode=1
 

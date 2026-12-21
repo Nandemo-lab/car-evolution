@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright'
-import {installQaNetworkGuard,validateQaOrigin} from './carvista-qa-network-guard.mjs'
+import {installQaNetworkGuard,validateQaOrigin} from './night-qa-guard-lifecycle.mjs'
+import {closeGuardedContext,closeGuardedBrowser} from './night-qa-guard-lifecycle.mjs'
 const origin=process.argv[2]||'http://127.0.0.1:4183'
 validateQaOrigin(origin)
 const data=JSON.parse(await readFile(new URL('../docs/operations/affiliate-top-entry-review-20261220.json',import.meta.url),'utf8'))
@@ -54,9 +55,9 @@ try{
    assert.match(await root.innerText(),/初年度に入らない売却代金 550,000円/)
    cashChecks++
   }catch(error){failures.push({path:'/second-car-household-first-year-overlapping-cost.html',width,error:String(error.message).slice(0,250)})}
-  await context.close()
+  await closeGuardedContext(context)
  }
-}finally{await browser.close()}
+}finally{await closeGuardedBrowser(browser)}
 console.log(JSON.stringify({checked,expected:rows.length*widths.length,routeChecks,cashChecks,expectedCashChecks:widths.length,externalRequestsAllowed:0,externalRequestsBlocked:blocked,realAdClicks:0,failureCount:failures.length,failures}))
 if(failures.length)process.exitCode=1
 

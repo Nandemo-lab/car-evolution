@@ -20,6 +20,12 @@ for file in "$review"/scripts/night-guarded-*.mjs; do
 done
 cp "$review"/scripts/night-live-release-{static,transport}.mjs "$candidate/scripts/"
 git -C "$candidate" diff --exit-code HEAD -- scripts/carvista-qa-network-guard.mjs
+# Reviewer lifecycle adapter is outside the exact rebuilt public package.
+cp "$review/scripts/night-qa-guard-lifecycle.mjs" "$candidate/scripts/"
+cmp "$review/scripts/night-qa-guard-lifecycle.mjs" "$candidate/scripts/night-qa-guard-lifecycle.mjs"
+node --check "$candidate/scripts/night-qa-guard-lifecycle.mjs"
+node "$review/scripts/carvista-night-live-browser-overlay.mjs" "$candidate/scripts"
+for file in "$candidate"/scripts/night-reviewed-*.mjs; do node --check "$file"; done
 cd "$candidate"
 case "$mode" in
   baseline|predeploy|restored)
@@ -44,8 +50,8 @@ node "$review/scripts/affiliate-growth-production-gate.mjs" alias-http "$origin"
 # Predeploy repeats only fresh static inventory. The same-run baseline browser
 # report has already passed and Worker revalidation follows immediately.
 if test "$mode" = predeploy; then exit 0; fi
-timeout 600s node scripts/staged-release-browser-gate.mjs "$audit" "$origin" > "$reports/browser.json"
-timeout 360s node scripts/managed-affiliate-authorized-gate.mjs "$origin" "$audit" 48 4 0 > "$reports/ads.json"
+timeout 600s node scripts/night-reviewed-staged-release-browser-gate.mjs "$audit" "$origin" > "$reports/browser.json"
+timeout 360s node scripts/night-reviewed-managed-affiliate-authorized-gate.mjs "$origin" "$audit" 48 4 0 > "$reports/ads.json"
 # Standalone HTML checks use actual baseline HTML (pre-deploy/restored) or
 # exact rebuilt package after activation, not the unfiltered 1043 dist.
 old_dist=''
@@ -62,15 +68,15 @@ else
 fi
 restore_dist(){ rm -f dist; mv dist-source dist; if test -n "$old_dist"; then rm -rf "$old_dist"; fi; }
 trap restore_dist EXIT
-timeout 180s node scripts/affiliate-dom-gate.mjs "$origin" > "$reports/legacy-ads.json"
+timeout 180s node scripts/night-reviewed-affiliate-dom-gate.mjs "$origin" > "$reports/legacy-ads.json"
 if test "$mode" != published; then
   timeout 180s node scripts/night-guarded-official-review.mjs "$origin" official > "$reports/official.json"
   exit 0
 fi
-timeout 150s node scripts/staged-keep-replace-interactions.mjs "$origin" > "$reports/keep-replace.json"
-timeout 240s node scripts/staged-decision-interactions.mjs "$origin" > "$reports/ownership.json"
-timeout 150s node scripts/staged-balloon-loan-interactions.mjs "$origin" > "$reports/funding.json"
-timeout 180s node scripts/staged-affiliate-visibility-gate.mjs "$origin" > "$reports/visibility.json"
+timeout 150s node scripts/night-reviewed-staged-keep-replace-interactions.mjs "$origin" > "$reports/keep-replace.json"
+timeout 240s node scripts/night-reviewed-staged-decision-interactions.mjs "$origin" > "$reports/ownership.json"
+timeout 150s node scripts/night-reviewed-staged-balloon-loan-interactions.mjs "$origin" > "$reports/funding.json"
+timeout 180s node scripts/night-reviewed-staged-affiliate-visibility-gate.mjs "$origin" > "$reports/visibility.json"
 timeout 240s env MOBILE_QA_ORIGIN="$origin" node scripts/night-guarded-break-even-live.mjs > "$reports/decisions.json"
 timeout 240s node scripts/night-guarded-reviewed-routes-live.mjs "$origin" > "$reports/reviewed-routes.json"
 mkdir -p "$reports/supplemental"
