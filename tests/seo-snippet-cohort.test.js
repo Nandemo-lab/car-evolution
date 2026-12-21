@@ -9,3 +9,12 @@ test('uses PT rather than JST and excludes both possible deployment days',()=>{c
 test('missing, incomplete or unsettled data remains null, not zero',()=>{const r=summary({...start,release,settledThrough:'2026-12-29',rows:makeRows().slice(1)});assert.equal(r.windows[0].paths[0].before.clicks,null);assert.equal(r.windows[0].paths[0].after.clicks,null)})
 test('weighted average position (not mean of daily positions)',()=>{const rows=makeRows();rows[0].impressions=100;rows[0].position=20;const p=summary({...start,release,settledThrough:'2026-12-30',rows}).windows[0].paths[0];assert.equal(p.before.averagePosition,(100*20+60*8)/160)})
 test('wrong report timezone, historical fixed SHA, duplicate or unrelated paths reject',()=>{assert.throws(()=>summary({...start,timezone:'Asia/Tokyo'}));assert.throws(()=>summary({...start,release:{...release,sourceSha:'7f541b8054e04752da6924e9f15b6b2e7e9e6797'}}));const rows=makeRows();assert.throws(()=>summary({...start,release,rows:[...rows,rows[0]]}));assert.throws(()=>summary({...start,release,rows:[{...rows[0],path:'/cars/n-box.html'}]}))})
+
+test('PRIUS has an explicit separate cohort and does not change the previous two-page report',()=>{
+ const prius='/prius-30-vs-50.html',input={...start,scopeId:'unlocked-prius-30-50-snippet-1'}
+ assert.deepEqual(summary(input).paths,[prius]);assert.deepEqual(summary(start).paths,paths)
+ const rows=makeRows().filter(r=>r.path===paths[0]).map(r=>({...r,path:prius}))
+ const observed=summary({...input,release,settledThrough:'2026-12-30',rows})
+ assert.equal(observed.windows[0].paths.length,1);assert.equal(observed.windows[0].paths[0].before.clicks,7);assert.equal(observed.windows[0].paths[0].after.clicks,14)
+ assert.throws(()=>summary({...start,release,rows}));assert.throws(()=>summary({...input,release,rows:makeRows()}));assert.throws(()=>summary({...input,scopeId:'constructor'}));assert.throws(()=>summary({...input,release:{...release,sourceSha:'7f541b8054e04752da6924e9f15b6b2e7e9e6797'}}))
+})
