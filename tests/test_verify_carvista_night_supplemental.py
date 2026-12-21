@@ -23,7 +23,9 @@ class StaticGuard(unittest.TestCase):
                 path=ROOT/"scripts"/("night-guarded-"+name+".mjs")
                 raw=path.read_text()
                 self.assertIn("serviceWorkers:'block'",raw)
-                self.assertIn("./carvista-qa-network-guard.mjs",raw)
+                self.assertIn("./night-qa-guard-lifecycle.mjs",raw)
+                self.assertIn("closeGuardedBrowser(browser)",raw)
+                self.assertNotRegex(raw,r"await (?:page|context|browser)\.close\(")
                 self.assertIn("await installQaNetworkGuard(context,origin",raw)
                 # No custom route.continue(), page.route() or context.route() bypass.
                 self.assertNotIn("route.continue(",raw)
@@ -31,6 +33,20 @@ class StaticGuard(unittest.TestCase):
                 self.assertNotIn("context.route(",raw)
                 self.assertLess(raw.index("await installQaNetworkGuard"),raw.index("context.newPage"))
                 subprocess.run(["node","--check",str(path)],check=True)
+
+    def test_reviewer_adapter_preserves_fixed_transport_until_drain(self):
+        raw=(ROOT/"scripts/night-qa-guard-lifecycle.mjs").read_text()
+        self.assertIn("from './carvista-qa-network-guard.mjs'",raw)
+        self.assertIn("installFixedGuard(facade,origin,onDecision)",raw)
+        self.assertIn("await Promise.all([...state.pending])",raw)
+        self.assertIn("route.abort('blockedbyclient')",raw)
+        self.assertNotRegex(raw,r"\.(?:unroute|unrouteAll|continue)\(")
+        self.assertLess(raw.index("state.phase=phase"),raw.index("await Promise.all([...state.pending])"))
+        self.assertLess(raw.index("await Promise.all([...state.pending])"),raw.index("await close()"))
+        for name in ("carvista-night-supplemental-run.sh","carvista-night-live-checks.sh"):
+            shell=(ROOT/"scripts"/name).read_text()
+            self.assertIn('git -C "$candidate" diff --exit-code HEAD -- scripts/carvista-qa-network-guard.mjs',shell)
+            self.assertIn('cmp "$review/scripts/night-qa-guard-lifecycle.mjs" "$candidate/scripts/night-qa-guard-lifecycle.mjs"',shell)
 
     def test_live_break_even_api_reads_are_same_site_no_redirect(self):
         raw=(ROOT/"scripts/night-guarded-break-even-live.mjs").read_text()
