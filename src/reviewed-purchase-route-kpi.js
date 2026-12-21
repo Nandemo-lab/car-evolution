@@ -1,5 +1,5 @@
 import {reviewedPurchaseRoutePairs,REVIEWED_ROUTE_SCOPES} from './reviewed-purchase-route-events.js'
-import {DAILY_AD_HOST} from './daily-ga4-ad-observation.js'
+import {DAILY_AD_HOST,DAILY_AD_SCOPE,DAILY_AD_GROUPS} from './daily-ga4-ad-observation.js'
 export const REVIEWED_ROUTE_REPORT_DEFINITION='ga4-canonical-host-reviewed-route-v2'
 
 const safeDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
@@ -10,6 +10,14 @@ const sourcesFor = scope=>[...new Set(reviewedPurchaseRoutePairs(scope).map(x=>x
 // A missing scope field retains the previously supported fixed 40-pair cohort.
 // Opt in to extended tracking ONLY for its own verified release, not the fixed candidate.
 const scopeOf=release=>Object.hasOwn(release,'scopeId')?release.scopeId:REVIEWED_ROUTE_SCOPES.fixed
+// Destination classes refer only to the frozen, reviewed 64-slot inventory.
+// Membership is not proof that an ad was served or that navigation completed.
+const referencePartnerByPath=new Map()
+for(const group of DAILY_AD_GROUPS)for(const path of group.paths){
+  if(referencePartnerByPath.has(path))throw Error('Ambiguous reference ad destination')
+  referencePartnerByPath.set(path,group.partner)
+}
+const referencePlacement=destination=>referencePartnerByPath.get(destination)??null
 const devices = new Set(['desktop','mobile','tablet','unknown'])
 const key = (...xs) => JSON.stringify(xs)
 const isComplete = r => r?.status==='retrieved' && Array.isArray(r.rows) &&
@@ -66,11 +74,24 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
   const reconciled=!!(canonicalDefinition&&bComplete&&jComplete&&bKnown.length&&jKnown.length&&byCommon.size===bKnown.length&&
     bKnown.every(r=>byCommon.get(key(...r.keys))===r.values.eventCount))
   const reported=(rows,field)=>rows.length?safeSum(rows.map(x=>x.values[field])):null
+  const destinationBreakdownReady=!!(pComplete&&reconciled)
+  const breakdown=(matchingPairs,matchingRows)=>({
+    reviewedRoutes:matchingPairs.length,
+    reportedInternalClicks:destinationBreakdownReady?reported(matchingRows,'eventCount'):null,
+  })
+  const destinationBreakdown={
+    referenceAdScopeId:DAILY_AD_SCOPE,referenceInventoryAuthenticated:false,
+    status:destinationBreakdownReady?'reported-internal-events-reconciled':'hold-unreconciled-or-partial',
+    inReferenceInventory:breakdown(pairs.filter(x=>referencePlacement(x.destination)),jKnown.filter(r=>referencePlacement(r.keys[2]))),
+    outsideReferenceInventory:breakdown(pairs.filter(x=>!referencePlacement(x.destination)),jKnown.filter(r=>!referencePlacement(r.keys[2]))),
+    byReferencePartner:DAILY_AD_GROUPS.map(g=>({partner:g.partner,...breakdown(pairs.filter(x=>referencePlacement(x.destination)===g.partner),jKnown.filter(r=>referencePlacement(r.keys[2])===g.partner))})),
+    note:'Internal link events by destination membership in the frozen 64-placement reference only. Not arrivals, ad impressions, ad clicks, or conversions; the proposed 65th placement is outside this reference. Absent rows remain null.'
+  }
   const perSource=sources.map(source=>{
     const pv=reported(pKnown.filter(r=>r.keys[0]===source),'screenPageViews')
     const events=reported(bKnown.filter(r=>r.keys[0]===source),'eventCount')
     return {source,sourceReportedPv:pv,reportedRouteEvents:events,eventsPerPv:canonicalDefinition&&pComplete&&bComplete&&pv>0&&events!=null?events/pv:null,
-      destinations:pairs.filter(x=>x.source===source).map(({destination})=>({destination,
+      destinations:pairs.filter(x=>x.source===source).map(({destination})=>({destination,referencePartner:referencePlacement(destination),
         reportedEvents:reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[2]===destination),'eventCount'),
         byDevice:Object.fromEntries([...devices].map(d=>[d,reported(jKnown.filter(r=>r.keys[0]===source&&r.keys[1]===d&&r.keys[2]===destination),'eventCount')]))}))}
   })
@@ -83,7 +104,7 @@ export function summarizeReviewedRouteKpi({release,window,pages,base,joint,desti
     unrecognizedSourceDeviceEvents:b?reported(b.filter(r=>!validSourceDevice(r)),'eventCount'):null,
     unrecognizedDestinationEvents:j?reported(j.filter(r=>!validPair(r)),'eventCount'):null,
     pageRowsComplete:pComplete,sourceEventRowsComplete:bComplete,destinationRowsComplete:jComplete,
-    reportedRowsReconciled:reconciled,perSource,
+    reportedRowsReconciled:reconciled,destinationBreakdown,perSource,
     note:'Absent rows stay null even with a complete report; repeated events may exceed PV. No causal lift or individual attribution.'}
 }
 

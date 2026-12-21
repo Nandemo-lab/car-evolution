@@ -126,3 +126,44 @@ test('N-BOX inspection-entry pair from new candidate cannot silently enter the e
  const next=summary({...fixture,release:{...release,scopeId:'inspection-entry-45'}})
  assert.equal(next.routeCount,45);assert.equal(next.sourceCount,26);assert.equal(next.verifiedDestinationEventsReported,2);assert.equal(next.reportedRowsReconciled,true)
 })
+
+test('reconciled internal clicks split into exact reference inventory partners and editorial-only candidate',()=>{
+ const from='/choose-two-vehicles.html',toOutside='/car-loan-three-five-ten-year-ownership.html'
+ const r=summary({...input,release:{...release,scopeId:'inspection-entry-45'},pages:report([row([from],'screenPageViews',20)]),base:report([row([from,'mobile'],'eventCount',12)]),joint:report([
+  row([from,'mobile','/used-car-estimate-repair-warranty-total.html'],'eventCount',4),
+  row([from,'mobile','/inspection-before-replacement-repair-or-sell.html'],'eventCount',2),
+  row([from,'mobile','/car-tax-insurance-maintenance-budget.html'],'eventCount',3),
+  row([from,'mobile',toOutside],'eventCount',3)
+ ])})
+ const d=r.destinationBreakdown
+ assert.equal(d.status,'reported-internal-events-reconciled');assert.equal(d.referenceAdScopeId,'carvista-1018-64-20261220');assert.equal(d.referenceInventoryAuthenticated,false)
+ assert.deepEqual(d.inReferenceInventory,{reviewedRoutes:42,reportedInternalClicks:9})
+ assert.deepEqual(d.outsideReferenceInventory,{reviewedRoutes:3,reportedInternalClicks:3})
+ assert.deepEqual(d.byReferencePartner.map(x=>[x.partner,x.reviewedRoutes,x.reportedInternalClicks]),[
+  ['a8_s00000014380003',4,2],['a8_s00000001263004',29,4],['a8_s00000000352007',9,3]
+ ])
+ assert.equal(r.perSource.find(x=>x.source===from).destinations.find(x=>x.destination===toOutside).referencePartner,null)
+ assert.match(d.note,/Not arrivals, ad impressions, ad clicks, or conversions/)
+})
+test('reference route counts are fixed by cohort; absent partner rows stay null',()=>{
+ const o=summary(input).destinationBreakdown
+ assert.deepEqual(o.inReferenceInventory,{reviewedRoutes:39,reportedInternalClicks:3})
+ assert.deepEqual(o.outsideReferenceInventory,{reviewedRoutes:1,reportedInternalClicks:null})
+ assert.deepEqual(o.byReferencePartner.map(x=>x.reportedInternalClicks),[null,3,null])
+ assert.deepEqual(['fixed-40','tanto-kicks-43','prius-ownership-44','inspection-entry-45'].map(scopeId=>{const d=summary({...input,release:{...release,scopeId}}).destinationBreakdown;return[d.inReferenceInventory.reviewedRoutes,d.outsideReferenceInventory.reviewedRoutes]}),[[39,1],[42,1],[42,2],[42,3]])
+})
+test('incomplete, noncanonical, unknown or unreconciled rows suppress all class click totals',()=>{
+ for(const candidate of [
+  {...input,pages:{...pages,rowsTruncated:true}},
+  {...input,reportDefinitionId:null},
+  {...input,destinationRegistered:false},
+  {...input,base:report([]),joint:report([])},
+  {...input,joint:report([row([source,'desktop',destination],'eventCount',4)])},
+  {...input,joint:report([row([source,'desktop','/unknown?private=1'],'eventCount',3)])}
+ ]){
+  const d=summary(candidate).destinationBreakdown
+  assert.equal(d.status,'hold-unreconciled-or-partial')
+  assert.equal(d.inReferenceInventory.reportedInternalClicks,null);assert.equal(d.outsideReferenceInventory.reportedInternalClicks,null)
+  assert(d.byReferencePartner.every(x=>x.reportedInternalClicks===null))
+ }
+})
