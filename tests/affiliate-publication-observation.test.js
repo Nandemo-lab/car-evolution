@@ -26,3 +26,12 @@ test('pre/post aggregate deltas need full same ad scope and definitions; no caus
 test('same-run successful prior proof is required; not isolated QA or retry',()=>{for(const patch of [{conclusion:'failure'},{run_attempt:2},{head_sha:'b'.repeat(40)},{id:50637314626}]){const f=fixture();Object.assign(f.successfulRun,patch);assert.throws(()=>summarize(f),/successful protected run required/)}})
 test('wrong package, scope, prior Worker or live-day mismatch rejected',()=>{for(const patch of [{packageHash:{files:1596,digest:'0'.repeat(64)}},{inspectionSlots:1},{previousVersion:'11111111-1111-1111-1111-111111111111'},{firstFullObservationDayJst:'2026-12-23'}]){const f=fixture();Object.assign(f.publicationReceipt,patch);assert.throws(()=>summarize(f),/receipt|chronology/)}})
 test('invalid or future chronology cannot silently open cohort',()=>{const f=fixture();f.publicationReceipt.deployAttemptStartedAtUtc='2026-12-24T14:59:00Z';assert.throws(()=>summarize(f),/chronology/);f.publicationReceipt.deployAttemptStartedAtUtc='2026-02-30T14:59:00Z';assert.throws(()=>summarize(f),/UTC/)})
+test('first clean day excludes the entire JST date of full verification even after activation',()=>{
+ const f=fixture();f.publicationReceipt.fullLiveVerificationCompletedAtUtc='2026-12-23T15:01:00Z'
+ f.days=[row('2026-12-24',p.sourceSha),...Array.from({length:7},(_,i)=>row('2026-12-'+(25+i),p.sourceSha))]
+ const r=summarize(f);assert.equal(r.liveDay,'2026-12-23');assert.deepEqual(r.excludedBoundaryDays,{from:'2026-12-22',through:'2026-12-24'})
+ assert.equal(r.firstFullPostDay,'2026-12-25');assert.equal(r.windows[0].after.completeDays,7);assert.equal(r.windows[0].after.ga4.programs[0].adPageViews,70)
+})
+test('noncanonical UTC hour cannot normalize into another deployment date',()=>{
+ const f=fixture();f.publicationReceipt.fullLiveVerificationCompletedAtUtc='2026-12-22T24:00:00Z';assert.throws(()=>summarize(f),/Invalid UTC/)
+})

@@ -134,7 +134,7 @@ const UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 const PATH_SHA='98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6'
 const PACKAGE_SHA='06c43f2d180ee63fea879249a22c6d2b3a99a0e5680b8b2c5f6973a8387fec77'
 const PREVIOUS_VERSION='9b06fcfb-3f79-4880-bef2-586826cdb11c'
-const utc = s=>{check(typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(s)&&date(s.slice(0,10))&&Number.isFinite(Date.parse(s)),'Invalid UTC publication boundary');return Date.parse(s)}
+const utc = s=>{check(typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(s)&&date(s.slice(0,10))&&Number.isFinite(Date.parse(s)),'Invalid UTC publication boundary');return Date.parse(s)}
 const jst = t=>new Date(t+9*3600000).toISOString().slice(0,10)
 function validatePublication(receipt, run, asOfDate){
   const p=CLEAN_OBSERVATION_PIN
@@ -152,10 +152,14 @@ function validatePublication(receipt, run, asOfDate){
     sha(run.head_sha)&&receipt.workflowSha===run.head_sha&&typeof receipt.runId==='string'&&/^[1-9]\d{0,19}$/.test(receipt.runId)&&receipt.runId===String(run.id)&&receipt.runId!==p.qaRunId,
     'Actual successful protected run required')
   const start=utc(receipt.deployAttemptStartedAtUtc),active=utc(receipt.firstVerifiedActiveAtUtc),checked=utc(receipt.fullLiveVerificationCompletedAtUtc)
-  const beforeDay=jst(start),afterDay=jst(active)
-  check(start<=active&&active<=checked&&jst(checked)<=asOfDate&&beforeDay>=p.mitigationDay&&
-    receipt.liveDay===afterDay&&receipt.firstFullObservationDayJst===shift(afterDay,1),'Invalid publication chronology or JST boundary')
-  return {beforeDay,afterDay}
+  const beforeDay=jst(start),liveDay=jst(active),afterDay=jst(checked)
+  check(start<=active&&active<=checked&&afterDay<=asOfDate&&beforeDay>=p.mitigationDay&&
+    receipt.liveDay===liveDay&&receipt.firstFullObservationDayJst===shift(liveDay,1),'Invalid publication chronology or JST boundary')
+  // A receipt records first verified activation; the observation is stricter.
+  // If the full post-deploy verification crosses JST midnight, exclude every
+  // affected day instead of combining incompletely verified traffic with the
+  // first settled clean window. Preserve the receipt's actual live date.
+  return {beforeDay,afterDay,liveDay}
 }
 export function summarizeAffiliatePublicationObservation(input){
   const p=CLEAN_OBSERVATION_PIN
@@ -166,7 +170,7 @@ export function summarizeAffiliatePublicationObservation(input){
     check(input.successfulRun===null&&input.days.length===0,'No publication measurements before successful protected release')
     return {...common,status:'waiting-for-protected-production-release',windows:[]}
   }
-  const {beforeDay,afterDay}=validatePublication(input.publicationReceipt,input.successfulRun,input.asOfDate)
+  const {beforeDay,afterDay,liveDay}=validatePublication(input.publicationReceipt,input.successfulRun,input.asOfDate)
   const rowsByDay=new Map()
   for(const raw of input.days){
     const r=validateDay(raw,input.asOfDate)
@@ -176,7 +180,7 @@ export function summarizeAffiliatePublicationObservation(input){
   }
   const windows=compareWindows(rowsByDay,input.asOfDate,input.scopeId,p.productionSha,p.sourceSha,beforeDay,afterDay)
   return {...common,publicationRunId:input.publicationReceipt.runId,previousProductionSha:p.productionSha,productionSha:p.sourceSha,
-    excludedBoundaryDays:{from:beforeDay,through:afterDay},firstFullPostDay:shift(afterDay,1),windows,
+    liveDay,excludedBoundaryDays:{from:beforeDay,through:afterDay},firstFullPostDay:shift(afterDay,1),windows,
     status:windows.every(w=>w.after.eligibleForCleanReview)?'post-windows-eligible-for-human-review':'hold-incomplete-windows',
     caveat:'Authenticate actual successful run and artifact ZIP independently; this offline report verifies shape and matching scope only. Before-report tracking impressions are not human impressions; even settled complete windows do not prove normalization or causation.'}
 }
