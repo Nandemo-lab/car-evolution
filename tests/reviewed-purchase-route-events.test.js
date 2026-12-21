@@ -85,3 +85,24 @@ test('PRIUS neutral next-step route is measured in a separately versioned 44-pai
  assert.equal(details(anchor('https://px.a8.net/svt/ejp'),from,origin),null)
  assert.equal(details(anchor(to,true),from,origin),null)
 })
+
+import voxy6070 from '../src/data/comparisons/voxy-60-vs-70.js'
+import rooxb4bb from '../src/data/comparisons/roox-b4-vs-bb.js'
+test('VOXY and ROOX measure three existing neutral decision links only in the 48-pair cohort',()=>{
+ const old=reviewedPurchaseRoutePairs('inspection-entry-45'),next=reviewedPurchaseRoutePairs('voxy-roox-entry-48')
+ const added=[{source:'/voxy-60-vs-70.html',destination:'/used-car-estimate-repair-warranty-total.html'},{source:'/roox-b4-vs-bb.html',destination:'/used-car-estimate-repair-warranty-total.html'},{source:'/roox-b4-vs-bb.html',destination:'/car-tax-insurance-maintenance-budget.html'}]
+ assert.equal(next.length,48);assert.equal(new Set(next.map(x=>x.source)).size,28)
+ assert.deepEqual(next.filter(x=>!old.some(y=>x.source===y.source&&x.destination===y.destination)),added)
+ for(const x of added){const data=x.source.startsWith('/voxy')?voxy6070:rooxb4bb;assert.equal(data.purchaseLinks.filter(link=>link.href===x.destination).length,1);assert.equal(details(anchor(x.destination+'?private=1#form'),x.source,origin).parameters.destination,x.destination);assert.equal(details(anchor(x.destination,true),x.source,origin),null)}
+ assert.equal(details(anchor('/trade-in-vs-separate-sale.html'),'/voxy-60-vs-70.html',origin),null)
+ assert.equal(details(anchor('https://px.a8.net/svt/ejp'),'/roox-b4-vs-bb.html',origin),null)
+})
+
+test('new measurement sources and destinations are already pinned public paths outside source SEO locks',()=>{
+ const pinned=JSON.parse(readFileSync(new URL('../docs/operations/rakuten-pilot-pinned-public-paths-20261221.json',import.meta.url),'utf8'))
+ const locks=JSON.parse(readFileSync(new URL('../docs/operations/seo-growth-27-lock-review-20261220.json',import.meta.url),'utf8')).lockReview.map(x=>x.path)
+ const old=reviewedPurchaseRoutePairs('inspection-entry-45')
+ const added=reviewedPurchaseRoutePairs('voxy-roox-entry-48').filter(x=>!old.some(y=>x.source===y.source&&x.destination===y.destination))
+ assert.equal(pinned.paths.length,1018);assert.equal(locks.length,27);assert.equal(added.length,3)
+ for(const {source,destination} of added){assert(pinned.paths.includes(source));assert(pinned.paths.includes(destination));assert(!locks.includes(source))}
+})

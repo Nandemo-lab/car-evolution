@@ -167,3 +167,16 @@ test('incomplete, noncanonical, unknown or unreconciled rows suppress all class 
   assert(d.byReferencePartner.every(x=>x.reportedInternalClicks===null))
  }
 })
+
+test('VOXY ROOX existing links cannot count retroactively; new 48 cohort separates partner reference totals',()=>{
+ const from='/roox-b4-vs-bb.html',to='/car-tax-insurance-maintenance-budget.html'
+ const fixture={...input,pages:report([row([from],'screenPageViews',14)]),base:report([row([from,'mobile'],'eventCount',2)]),joint:report([row([from,'mobile',to],'eventCount',2)])}
+ for(const scopeId of ['fixed-40','tanto-kicks-43','prius-ownership-44','inspection-entry-45']){
+  const r=summary({...fixture,release:{...release,scopeId}});assert.equal(r.reportedRowsReconciled,false);assert.equal(r.destinationBreakdown.inReferenceInventory.reportedInternalClicks,null);assert(!reviewedRouteSourceFilter(scopeId).andGroup.expressions[1].filter.inListFilter.values.includes(from))
+ }
+ const scopeId='voxy-roox-entry-48',r=summary({...fixture,release:{...release,scopeId}})
+ assert.equal(r.sourceCount,28);assert.equal(r.routeCount,48);assert.equal(r.reportedRowsReconciled,true)
+ assert.deepEqual(r.destinationBreakdown.inReferenceInventory,{reviewedRoutes:45,reportedInternalClicks:2});assert.equal(r.destinationBreakdown.outsideReferenceInventory.reviewedRoutes,3)
+ assert.equal(r.destinationBreakdown.byReferencePartner.find(x=>x.partner==='a8_s00000000352007').reportedInternalClicks,2)
+ assert(reviewedRouteSourceFilter(scopeId).andGroup.expressions[1].filter.inListFilter.values.includes(from))
+})

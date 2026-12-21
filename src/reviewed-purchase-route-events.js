@@ -1,5 +1,6 @@
 // Reviewed editorial routes: fixed 25/40, TANTO/KICKS 25/43,
-// separate PRIUS ownership-cost 26/44 and N-BOX inspection entry 26/45 candidates.
+// separate PRIUS ownership-cost 26/44, N-BOX inspection entry 26/45,
+// and VOXY/ROOX existing editorial routes 28/48 candidates.
 // The 2026-12-20 top-entry review remains the original 23/33 cohort; the
 // later FREED and comparison-tool extensions and TANTO purchase/KICKS insurance routes each
 // require their own actual release cohort; never broaden historical measurements.
@@ -102,6 +103,13 @@ const reviewedRoutes = new Map(Object.entries({
   ],
   "/prius-30-vs-50.html": [
     "/car-loan-three-five-ten-year-ownership.html"
+  ],
+  "/voxy-60-vs-70.html": [
+    "/used-car-estimate-repair-warranty-total.html"
+  ],
+  "/roox-b4-vs-bb.html": [
+    "/used-car-estimate-repair-warranty-total.html",
+    "/car-tax-insurance-maintenance-budget.html"
   ]
 }).map(([from, paths]) => [from, new Set(paths)]))
 
@@ -124,12 +132,12 @@ export function reviewedPurchaseRouteClickDetails(link, pagePath, pageOrigin) {
 }
 
 // A fresh array prevents callers from mutating the browser allowlist.
-export const REVIEWED_ROUTE_SCOPES=Object.freeze({fixed:'fixed-40',extension:'tanto-kicks-43',inspectionOwnership:'prius-ownership-44',inspectionEntry:'inspection-entry-45'})
+export const REVIEWED_ROUTE_SCOPES=Object.freeze({fixed:'fixed-40',extension:'tanto-kicks-43',inspectionOwnership:'prius-ownership-44',inspectionEntry:'inspection-entry-45',olderFamilyEntry:'voxy-roox-entry-48'})
 const tantoExtension=new Set(['/used-car-estimate-repair-warranty-total.html','/inspection-before-replacement-repair-or-sell.html'])
 export function reviewedPurchaseRoutePairs(scope=REVIEWED_ROUTE_SCOPES.extension) {
   if(!Object.values(REVIEWED_ROUTE_SCOPES).includes(scope))throw Error('Unknown reviewed route scope')
   return [...reviewedRoutes].flatMap(([source, destinations]) =>
-    [...destinations].filter(()=>[REVIEWED_ROUTE_SCOPES.inspectionOwnership,REVIEWED_ROUTE_SCOPES.inspectionEntry].includes(scope)||source!=='/prius-30-vs-50.html').filter(destination=>scope===REVIEWED_ROUTE_SCOPES.inspectionEntry||!(source==='/n-box-jf1-zenki-kouki.html'&&destination==='/car-loan-three-five-ten-year-ownership.html')).filter(destination=>scope!==REVIEWED_ROUTE_SCOPES.fixed||
+    [...destinations].filter(()=>[REVIEWED_ROUTE_SCOPES.inspectionOwnership,REVIEWED_ROUTE_SCOPES.inspectionEntry,REVIEWED_ROUTE_SCOPES.olderFamilyEntry].includes(scope)||source!=='/prius-30-vs-50.html').filter(destination=>[REVIEWED_ROUTE_SCOPES.inspectionEntry,REVIEWED_ROUTE_SCOPES.olderFamilyEntry].includes(scope)||!(source==='/n-box-jf1-zenki-kouki.html'&&destination==='/car-loan-three-five-ten-year-ownership.html')).filter(()=>scope===REVIEWED_ROUTE_SCOPES.olderFamilyEntry||!['/voxy-60-vs-70.html','/roox-b4-vs-bb.html'].includes(source)).filter(destination=>scope!==REVIEWED_ROUTE_SCOPES.fixed||
       !((source==='/tanto-la600s-zenki-kouki.html'&&tantoExtension.has(destination))||
         (source==='/cars/kicks.html'&&destination==='/used-car-delivery-cash-optional-insurance-loan.html'))).map(destination => ({source,destination})))
 }
