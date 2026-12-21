@@ -118,3 +118,11 @@ test('collector uses new release scope for all three route queries without incre
  assert.equal(result.details.reviewedPurchaseRoutes.reportedRowsReconciled,true)
  assert.equal(result.details.reviewedPurchaseRoutes.verifiedDestinationEventsReported,2)
 })
+test('N-BOX inspection-entry pair from new candidate cannot silently enter the existing 44-route cohort',()=>{
+ const from='/n-box-jf1-zenki-kouki.html',to='/car-loan-three-five-ten-year-ownership.html'
+ const fixture={...input,pages:report([row([from],'screenPageViews',59)]),base:report([row([from,'mobile'],'eventCount',2)]),joint:report([row([from,'mobile',to],'eventCount',2)])}
+ const old=summary({...fixture,release:{...release,scopeId:'prius-ownership-44'}})
+ assert.equal(old.routeCount,44);assert.equal(old.unrecognizedDestinationEvents,2);assert.equal(old.reportedRowsReconciled,false)
+ const next=summary({...fixture,release:{...release,scopeId:'inspection-entry-45'}})
+ assert.equal(next.routeCount,45);assert.equal(next.sourceCount,26);assert.equal(next.verifiedDestinationEventsReported,2);assert.equal(next.reportedRowsReconciled,true)
+})

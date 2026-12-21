@@ -1,0 +1,91 @@
+{
+  "site": "carvista.jp",
+  "asOf": "2026-12-21T01:00:00.000Z",
+  "status": "offline-candidate-ready-not-activated",
+  "previousSource": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "pathHash": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
+  "publishedPathCount": 1018,
+  "heldCount": 25,
+  "seoLockCount": 27,
+  "currentAdScope": "carvista-1018-64-20261220",
+  "oldSlots": 64,
+  "candidateSlots": 65,
+  "candidatePath": "/car-loan-three-five-ten-year-ownership.html",
+  "relatedHistoricalReportedPv": 157,
+  "relatedEntries": [
+    {
+      "path": "/n-box-jf1-zenki-kouki.html",
+      "reportedPv": 59,
+      "directPlacement": false
+    },
+    {
+      "path": "/tanto-la600s-zenki-kouki.html",
+      "reportedPv": 42,
+      "directPlacement": false
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "reportedPv": 22,
+      "directPlacement": false
+    },
+    {
+      "path": "/freed-gen1-vs-gen2.html",
+      "reportedPv": 17,
+      "directPlacement": false
+    },
+    {
+      "path": "/prius-30-vs-50.html",
+      "reportedPv": 16,
+      "directPlacement": false
+    },
+    {
+      "path": "/rav4-50-x-gas-hybrid-fuel-cost.html",
+      "reportedPv": 1,
+      "directPlacement": false
+    }
+  ],
+  "proposedSlot": {
+    "partner": "a8_s00000023648003",
+    "record": {
+      "state": "verified-active",
+      "partner": "a8_s00000023648003",
+      "evidence": "a8-20261220-carvista-approved-material-002",
+      "verifiedAt": "2026-12-20T14:17:34Z",
+      "reviewBy": "2026-12-31T00:00:00Z",
+      "expiresAt": null,
+      "approvedMat": "4BISV4 9DKSS2 52GW HVFKY",
+      "creativeHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" rel=\"nofollow\">【掲載店舗数No.1】車検は楽天がお得！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BISV4+9DKSS2+52GW+HVFKY\" alt=\"\">",
+      "scope": {
+        "paths": [
+          "/car-loan-three-five-ten-year-ownership.html"
+        ],
+        "autoIntents": []
+      }
+    },
+    "officialCreativeSha256": "142390106091d995474ba33b726fb585e71a56ab5dc7e580046444c4be04ed69",
+    "placeholderOnly": true,
+    "syntheticEvent": {
+      "name": "click_vehicle_inspection_quote",
+      "parameters": {
+        "offer": "vehicle-inspection-quote",
+        "partner": "a8_s00000023648003",
+        "page_path": "/car-loan-three-five-ten-year-ownership.html",
+        "placement": "inspection-decision",
+        "placement_slot": "guide-decision"
+      }
+    }
+  },
+  "guard": {
+    "defaultActive": false,
+    "existingSlotsPreserved": true,
+    "expiredBlocked": true,
+    "killSwitchBlocked": true,
+    "realAdRequests": 0,
+    "realAdClicks": 0
+  },
+  "freshLiveManifestRequired": true,
+  "fullDistinct65SlotQaRequired": true,
+  "ownerReleaseScopeApprovalRequired": true,
+  "ownerDeploymentApprovalRequired": true,
+  "actualPublishedUrlSubmissionRequired": true
+}
