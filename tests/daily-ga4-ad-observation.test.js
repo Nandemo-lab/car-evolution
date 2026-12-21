@@ -46,3 +46,12 @@ test('no new real request without existing authorization, collector emits unknow
  let calls=0;const r=await collectCarvistaGoogle({ga4Only:true,ga4End:w.end,ga4DetailsStart:w.start,dailyAdObservation:true,asOfDate:base.asOfDate,ga4SettledThrough:w.end,fetcher:async()=>{calls++}})
  assert.equal(calls,0);assert.equal(r.details.dailyGa4AdObservation.status,'hold-missing-or-unreconciled-daily-rows');assert.equal(r.details.dailyGa4AdObservation.days[0].ga4.programs[0].adPageViews,null);assert.equal(r.health.status,'hold')
 })
+
+test('daily clean-measurement input requires positively confirmed quality flags',async()=>{
+ const clean={timezone:'Asia/Tokyo',thresholded:false,dataLossFromOtherRow:false,samplingMetadataPresent:false}
+ for(const quality of [{...clean,thresholded:null},{...clean,dataLossFromOtherRow:null},{...clean,thresholded:undefined},{...clean,dataLossFromOtherRow:undefined},{...clean,thresholded:true},{...clean,dataLossFromOtherRow:true}]){
+  const r=await collect({...base,run:async(_w,_d,m)=>report(m[0],undefined,{quality})})
+  assert.equal(r.status,'hold-missing-or-unreconciled-daily-rows')
+  assert(r.days.every(d=>d.ga4.programs.every(g=>g.adPageViews===null&&g.dwellEvents===null&&g.clickEvents===null)))
+ }
+})

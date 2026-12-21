@@ -115,7 +115,7 @@ export function validateDailyAdRequest(window,asOfDate,settledThrough){
 function dailyValues(report,metric,window){
  const values=new Map()
  if(report?.status!=='retrieved'||report.rowsTruncated!==false||!Array.isArray(report.rows)||report.rowCount!==report.rows.length||
-    report.quality?.timezone!=='Asia/Tokyo'||report.quality.thresholded===true||report.quality.dataLossFromOtherRow===true||report.quality.samplingMetadataPresent!==false)return values
+    report.quality?.timezone!=='Asia/Tokyo'||report.quality.thresholded!==false||report.quality.dataLossFromOtherRow!==false||report.quality.samplingMetadataPresent!==false)return values
  for(const r of report.rows){
   const k=r.keys?.[0]
   if(r.keys?.length!==1||typeof k!=='string'||!/^\d{8}$/.test(k)||!count(r.values?.[metric]))return new Map()
