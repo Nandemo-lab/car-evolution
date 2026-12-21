@@ -106,3 +106,29 @@ test('new measurement sources and destinations are already pinned public paths o
  assert.equal(pinned.paths.length,1018);assert.equal(locks.length,27);assert.equal(added.length,3)
  for(const {source,destination} of added){assert(pinned.paths.includes(source));assert(pinned.paths.includes(destination));assert(!locks.includes(source))}
 })
+
+import roomy from '../src/cars/roomy.js'
+import noah7080 from '../src/data/comparisons/noah-70-vs-80.js'
+import {DAILY_AD_GROUPS} from '../src/daily-ga4-ad-observation.js'
+test('ROOMY and NOAH measure four existing purchase/insurance links only in new 52-pair cohort',()=>{
+ const previous=reviewedPurchaseRoutePairs('voxy-roox-entry-48'),next=reviewedPurchaseRoutePairs('roomy-noah-entry-52')
+ const added=[{source:'/cars/roomy.html',destination:'/used-car-estimate-repair-warranty-total.html'},{source:'/cars/roomy.html',destination:'/car-tax-insurance-maintenance-budget.html'},{source:'/noah-70-vs-80.html',destination:'/seven-seat-compact-vs-minivan-total-budget.html'},{source:'/noah-70-vs-80.html',destination:'/noah-80-used-check.html'}]
+ assert.equal(next.length,52);assert.equal(new Set(next.map(x=>x.source)).size,30)
+ assert.deepEqual(next.filter(x=>!previous.some(y=>x.source===y.source&&x.destination===y.destination)),added)
+ const pinned=JSON.parse(readFileSync(new URL('../docs/operations/rakuten-pilot-pinned-public-paths-20261221.json',import.meta.url),'utf8'))
+ const locks=JSON.parse(readFileSync(new URL('../docs/operations/seo-growth-27-lock-review-20261220.json',import.meta.url),'utf8')).lockReview.map(x=>x.path)
+ assert.equal(pinned.paths.length,1018);assert.equal(locks.length,27)
+ for(const x of added){
+  const links=x.source==='/cars/roomy.html'?roomy.quickGuide.links:[...noah7080.purchaseLinks,...noah7080.links]
+  assert.equal(links.filter(link=>link.href===x.destination).length,1)
+  const partner=DAILY_AD_GROUPS.find(g=>g.paths.includes(x.destination))
+  assert.equal(partner.partner,x.destination.includes('budget')?'a8_s00000000352007':'a8_s00000001263004')
+  assert(!DAILY_AD_GROUPS.some(g=>g.paths.includes(x.source)))
+  assert(pinned.paths.includes(x.source));assert(pinned.paths.includes(x.destination));assert(!locks.includes(x.source))
+  assert.equal(details(anchor(x.destination+'?private=1#form'),x.source,origin).parameters.destination,x.destination)
+  assert.equal(details(anchor(x.destination,true),x.source,origin),null)
+ }
+ // The NOAH 70 used guide has a sale-oriented partner, not matched to this purchase intent.
+ assert.equal(details(anchor('/noah-70-used-check.html'),'/noah-70-vs-80.html',origin),null)
+ assert.equal(details(anchor('https://px.a8.net/svt/ejp'),'/cars/roomy.html',origin),null)
+})

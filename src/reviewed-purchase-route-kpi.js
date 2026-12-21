@@ -12,11 +12,12 @@ const sourcesFor = scope=>[...new Set(reviewedPurchaseRoutePairs(scope).map(x=>x
 const scopeOf=release=>Object.hasOwn(release,'scopeId')?release.scopeId:REVIEWED_ROUTE_SCOPES.fixed
 // Exact source contents checked on GitHub, not evidence of a live deployment.
 // c8c691e has the historical 23/33 cohort, unsupported by this 40+ report.
-// 7f541b8 contains exactly the fixed 25/40 routes; ac26d02 contains 28/48.
+// 7f541b8 contains exactly the fixed 25/40 routes; ac26d02 and 5c80a1a contain 28/48.
 const knownSourceScopes=new Map([
   ['c8c691e7fc47df0e4b6baa8b8884818553fa29d0',null],
   ['7f541b8054e04752da6924e9f15b6b2e7e9e6797',REVIEWED_ROUTE_SCOPES.fixed],
   ['ac26d028925c4f96926db50c59da5def3f9ffb62',REVIEWED_ROUTE_SCOPES.olderFamilyEntry],
+  ['5c80a1a74cfdd4c80114b3eee46794fff6c6e98b',REVIEWED_ROUTE_SCOPES.olderFamilyEntry],
 ])
 // Destination classes refer only to the frozen, reviewed 64-slot inventory.
 // Membership is not proof that an ad was served or that navigation completed.

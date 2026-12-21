@@ -211,3 +211,20 @@ test('overflow in complete-looking totals fails closed instead of marking reconc
  const q=summary({...input,pages:report([row([source],'screenPageViews',big),row(['/cars/n-box.html'],'screenPageViews',1)])})
  assert.equal(q.pageRowsComplete,false);assert.equal(q.sourcePvReported,null);assert.equal(q.perSource.find(x=>x.source===source).eventsPerPv,null)
 })
+
+test('52-route cohort separates ROOMY/NOAH purchase and insurance clicks without retroactive attribution',()=>{
+ const from='/cars/roomy.html',to='/car-tax-insurance-maintenance-budget.html'
+ const fixture={...input,pages:report([row([from],'screenPageViews',11)]),base:report([row([from,'mobile'],'eventCount',2)]),joint:report([row([from,'mobile',to],'eventCount',2)])}
+ for(const scopeId of ['fixed-40','tanto-kicks-43','prius-ownership-44','inspection-entry-45','voxy-roox-entry-48']){
+  const r=summary({...fixture,release:{...release,scopeId}})
+  assert.equal(r.reportedRowsReconciled,false);assert.equal(r.destinationBreakdown.inReferenceInventory.reportedInternalClicks,null)
+  assert(!reviewedRouteSourceFilter(scopeId).andGroup.expressions[1].filter.inListFilter.values.includes(from))
+ }
+ const scopeId='roomy-noah-entry-52',r=summary({...fixture,release:{...release,scopeId}})
+ assert.equal(r.sourceCount,30);assert.equal(r.routeCount,52);assert.equal(r.reportedRowsReconciled,true)
+ assert.deepEqual(r.destinationBreakdown.inReferenceInventory,{reviewedRoutes:49,reportedInternalClicks:2})
+ assert.equal(r.destinationBreakdown.outsideReferenceInventory.reviewedRoutes,3)
+ assert.equal(r.destinationBreakdown.byReferencePartner.find(x=>x.partner==='a8_s00000000352007').reportedInternalClicks,2)
+ assert(reviewedRouteSourceFilter(scopeId).andGroup.expressions[1].filter.inListFilter.values.includes(from))
+ for(const sourceSha of ['ac26d028925c4f96926db50c59da5def3f9ffb62','5c80a1a74cfdd4c80114b3eee46794fff6c6e98b'])assert.throws(()=>validateReviewedRouteWindow({...release,sourceSha,scopeId},window),/cohort conflicts/)
+})
