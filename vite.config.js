@@ -1,3 +1,4 @@
+import { uxRenewalPlugin } from './scripts/ux-renewal.mjs'
 import { relatedCars } from './src/discovery.js'
 import { staticQuickGuide } from './src/static-quick-guide.js'
 import { newModelPages } from './src/data/new-model-pages.js'
@@ -1854,7 +1855,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes

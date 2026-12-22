@@ -1,0 +1,16 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { applyUxRenewal, lockedPaths } from '../scripts/ux-renewal.mjs'
+const doc = body => '<html><head><title>Original</title><link rel="canonical" href="https://carvista.jp/parking-clearance.html"><script type="application/ld+json">{"x":"<ok>"}</script></head><body>'+body+'</body></html>'
+const form = '<section><h2>外寸と駐車枠の入力</h2><form><label>幅<input name="width"></label><button>計算</button></form></section>'
+const answer = '<section class="guide-answer"><h2>先に結論</h2><p>実車の条件を確認。</p></section>'
+const explanation = '<section><h2>条件の説明</h2><p>数値の条件。</p></section>'
+const sources = '<section><h2>メーカー公式資料</h2><p>'+('対象年次の仕様を現車と確認。'.repeat(20))+'</p><a href="https://example.com/source">資料</a></section>'
+const guide = (contents) => doc('<main class="sibling-guide"><header><h1>駐車</h1></header>'+contents+'</main>')
+test('all 27 locks and paths outside pinned public sitemap are byte-identical',()=>{for(const path of [...lockedPaths,'/held-never-live.html'])assert.equal(applyUxRenewal(guide(answer+explanation+form),path),guide(answer+explanation+form))})
+test('calculator: whole form moved directly after answer, original SEO and source intact',()=>{const before=guide(answer+explanation+form+sources);const after=applyUxRenewal(before,'/parking-clearance.html');assert.ok(after.includes('data-cv-ux="calculator"'));assert.ok(after.indexOf(form)<after.indexOf(explanation));assert.ok(after.includes('<title>Original</title>'));assert.ok(after.includes('{"x":"<ok>"}'));assert.ok(after.includes(sources));assert.ok(after.includes('公式資料・出典を開く'));assert.equal(applyUxRenewal(after,'/parking-clearance.html'),after)})
+test('does not move past ad or wrap any ad in details',()=>{const ad='<section><h2>公式資料</h2><div data-managed-affiliate-root></div><p>'+('注意'.repeat(100))+'</p></section>';const before=guide(answer+ad+form);const after=applyUxRenewal(before,'/parking-clearance.html');assert.ok(after.indexOf(ad)<after.indexOf(form));assert.ok(!after.includes('公式資料・出典を開く'))})
+test('exact boilerplate rewritten, original unique number and source link retained',()=>{const before=guide(answer+'<section><h2>資料</h2><p>画像の完全照合は未確認です。装備は現車と型式・年次別の公式資料で確定してください。</p><p>全幅1695mm。</p><a href="/cars/voxy.html">車種</a></section>');const after=applyUxRenewal(before,'/parking-clearance.html');assert.ok(after.includes('画像未照合。'));assert.ok(after.includes('全幅1695mm。'));assert.ok(after.includes('href="/cars/voxy.html"'))})
+test('locked preview opt-in exists but default remains unchanged',()=>{const p=[...lockedPaths][0];assert.ok(applyUxRenewal(guide(answer),p,{includeLocked:true}).includes('data-cv-ux='))})
+test('preserves anchor IDs and form attributes',()=>{const anchored='<section id="references"><h2>公式資料</h2><p>'+('公式'.repeat(130))+'</p></section>';const after=applyUxRenewal(guide(answer+form+anchored),'/parking-clearance.html');assert.ok(after.includes(anchored));assert.ok(!after.includes('公式資料・出典を開く'));assert.ok(after.includes(form))})
+test('unbalanced HTML gets scoped styling only; no reorder',()=>{const input=guide(answer+explanation+'<section><p>任意の閉じタグ省略</section>'+form);const after=applyUxRenewal(input,'/parking-clearance.html');assert.ok(after.includes(explanation+'<section><p>任意の閉じタグ省略</section>'+form))})

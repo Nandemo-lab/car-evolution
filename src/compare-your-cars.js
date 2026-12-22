@@ -80,7 +80,7 @@ if (form) {
     <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。絞り込み条件はこのタブ内で引き継ぎます。</p>
     <div class="vehicle-filter-controls">
       <label>車名・型式・世代・グレード <input name="vehicleQuery" type="search" autocomplete="off" placeholder="例：ヴォクシー ZRR80W"></label>
-      <label>メーカー <select name="maker"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.car.brand || row.car.maker))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
+      <details class="cv-ux-advanced"><summary>条件で絞り込む（メーカー・定員・寸法など）</summary><label>メーカー <select name="maker"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.car.brand || row.car.maker))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
       <label>乗車定員 <select name="seats"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.seats).filter(Number.isInteger))].sort((a, b) => a - b).map(value => `<option value="${value}">${value}人</option>`).join('')}</select></label>
       <label>駆動方式 <select name="drive"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.spec.drive).filter(Boolean))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
       <label>動力方式 <select name="powertrain"><option value="">指定なし</option>${powertrainOptions.map(category => `<option>${category}</option>`).join('')}</select></label>
@@ -91,10 +91,25 @@ if (form) {
       <label>全高の上限（mm） <input name="heightMax" type="number" min="1100" max="3500" inputmode="numeric" placeholder="例：1900"></label>
       <label>最小回転半径の上限（m） <input name="turningRadiusMax" type="number" min="3" max="9" step="0.1" inputmode="decimal" placeholder="例：5.5"></label>
       <label>燃費の測定方式 <select name="fuelCycle"><option value="">指定なし</option><option value="WLTC">WLTC公表値</option><option value="JC08">JC08公表値</option><option value="10・15">旧10・15公表値</option></select></label>
-      <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label>
+      <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label></details>
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
     <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
   form.after(finder)
+  const modeLinks = [...document.querySelectorAll('[data-compare-mode]')]
+  function setMode(purchase) {
+    for (const link of modeLinks) {
+      if ((link.dataset.compareMode === 'purchase') === purchase) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    }
+  }
+  setMode(finder.open)
+  for (const link of modeLinks) link.addEventListener('click', () => {
+    const purchase = link.dataset.compareMode === 'purchase'
+    finder.open = purchase
+    setMode(purchase)
+    if (purchase) requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
+  })
+  finder.addEventListener('toggle', () => setMode(finder.open))
   const revealFinder = () => {
     if (['#verified-vehicle-finder', '#buyer-planning'].includes(location.hash)) {
       finder.open = true
@@ -370,8 +385,9 @@ if (form) {
       .map(({ side, href }) => `<a href="${safe(href)}">${side}の対象仕様で現車チェック</a>`)
       .join(' ／ ') || '<a href="/used-car-condition-checklist.html">現車確認の項目を見る</a>'
     const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ ${checklistLinks}</p></section>`
-    result.innerHTML = `<h2>比較結果</h2><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
-      ${row('代表画像', compared.map(item => item.image ? `<figure class="guide-visual"><img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy"><figcaption>比較用の制作画像。実車の仕様は証明できません。</figcaption></figure>` : '<span>制作画像は外観不一致のため掲載停止。メーカー公式写真で対象年式を確認してください。</span>'))}
+    const imagePair = `<div class="cv-ux-image-pair">${compared.map(item => `<figure class="guide-visual"><figcaption><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
+    const quickDiff = [['全長', numericDifference('length')], ['全幅', numericDifference('width')], ['燃費', economyDifference]].map(([label, value]) => `<li><span>${label}</span><strong>${safe(value)}</strong></li>`).join('')
+    result.innerHTML = `<h2>比較結果</h2>${imagePair}<ul class="cv-ux-quick-diff">${quickDiff}</ul>${visualRows.length ? `<div class="size-visual"><h3>車体・諸元の比較</h3><p class="cv-ux-note">横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。</p><ul>${visualRows.join('')}</ul></div>` : ''}<details class="cv-ux-detail"><summary>全スペック・対象仕様・メーカー資料</summary><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
       ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
       ${row('外観の手がかり', compared.map(item => safe(item.features.join('／') || '車種ページの公式資料を確認')))}
@@ -396,7 +412,7 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div>${visualRows.length ? `<div class="size-visual"><h3>諸元の差を軸ごとに見る</h3><p>各行の横棒は、その行で大きい値を基準にした比率です。車両写真の縮尺や駐車に必要な空間を示しません。</p><ul>${visualRows.join('')}</ul></div>` : ''}${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    </tbody></table></div></details>${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
     const fuelForm = result.querySelector('[data-fuel-planning]')
     if (fuelForm) bindResultFreshness(fuelForm, result.querySelector('[data-fuel-result]'), '入力条件が変わりました。燃料費を計算し直してください。')
     const syncPlanningAssumption = field => {
@@ -455,7 +471,10 @@ if (form) {
     event.preventDefault()
     const selection = selectedVehicles()
     render(selection, true)
-    if (compareSelection(...selection)) history.replaceState(null, '', sharedQuery(selection))
+    if (compareSelection(...selection)) {
+      history.replaceState(null, '', sharedQuery(selection))
+      result.scrollIntoView({ block: 'start', behavior: 'auto' })
+    }
   })
   swap?.addEventListener('click', () => {
     const previous = selectors.map(({ car, generation, spec }) => [car.value, generation.value, spec.value])
