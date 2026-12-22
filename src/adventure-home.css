@@ -274,3 +274,6 @@
  #home.home-roadbook .home-adventure-paths .home-path--compare{min-height:63px!important}
  #home.home-roadbook .home-path--compare .home-path-copy{font-size:12px}
 }
+@media(min-width:700px){
+ #home.home-roadbook .home-hero picture::after{background:linear-gradient(90deg,#091321 0%,#091321 50%,#09132100 73%)}
+}
