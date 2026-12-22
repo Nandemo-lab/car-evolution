@@ -1,0 +1,13 @@
+{
+  "paired_pages": 43,
+  "baseline_pages": 43,
+  "candidate_pages": 43,
+  "new_quick_nav_pages": 20,
+  "links_without_rendered_target": [],
+  "primary_y_before_median": 676,
+  "primary_y_after_median": 544,
+  "improved": 20,
+  "same": 23,
+  "regressed": 0,
+  "scope": "vehicle primary action defined as new dedicated action nav top, else first enabled generation control, else detail top. Navigation affordance vs actual destination position, not tested user task time."
+}

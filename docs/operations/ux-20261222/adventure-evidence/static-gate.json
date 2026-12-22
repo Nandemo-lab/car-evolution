@@ -1,0 +1,105 @@
+{
+  "candidate_source_sha": "4e3d7a066713fdb8d348ef6010ce50a0bc00eeb3 (stage log provenance)",
+  "scope": "Independent static reading of provided staged build; no deployment or active ads/browser network; source SHA not independently retrieved in this gate.",
+  "sitemap_public_count": 1018,
+  "sitemap_staged_count": 1018,
+  "sitemap_url_set_match": true,
+  "sitemap_order_match": true,
+  "base_staged_sitemap_bytes_match": true,
+  "held_count": 25,
+  "held_html_present": [],
+  "held_links_found": [],
+  "missing_public_html": [],
+  "unexpected_html_besides_404": [],
+  "locked_count": 27,
+  "locked_html_byte_differences": [],
+  "locked_direct_asset_refs": 390,
+  "locked_direct_asset_unique": 52,
+  "locked_direct_asset_differences": [],
+  "support_file_byte_differences": [],
+  "marker_counts": {
+    "data-affiliate-page-disclosure": {
+      "before": 64,
+      "after": 64,
+      "before_pages": 64,
+      "after_pages": 64
+    },
+    "data-managed-affiliate-root": {
+      "before": 58,
+      "after": 58,
+      "before_pages": 58,
+      "after_pages": 58
+    },
+    "data-cv-phase2-editorial": {
+      "before": 105,
+      "after": 105,
+      "before_pages": 105,
+      "after_pages": 105
+    },
+    "data-cv-phase2-visual": {
+      "before": 334,
+      "after": 334,
+      "before_pages": 161,
+      "after_pages": 161
+    },
+    "data-referral": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    },
+    "data-partner": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    }
+  },
+  "ad_marker_count_differences_pages": [],
+  "editorial_expected_pages": 105,
+  "editorial_actual_pages": 105,
+  "editorial_missing": [],
+  "editorial_extra": [],
+  "editorial_multiple_nodes_pages": [],
+  "visual_expected_pages": 161,
+  "visual_actual_pages": 161,
+  "visual_missing": [],
+  "visual_extra": [],
+  "visual_kind_mismatch": [],
+  "visual_kind_nodes": {
+    "bar": 95,
+    "table-bars": 230,
+    "matrix": 9
+  },
+  "visual_kind_pages": {
+    "bar": 95,
+    "table-bars": 57,
+    "matrix": 9
+  },
+  "preservation_gate_status": "PASS",
+  "limitations": "No hydrated DOM, placement rules runtime, ad creative requests, visual/graph fidelity, keyboard, scrolling, rendered CLS/LCP/INP or user tests. Static markers and source-distance text are not ad visibility or actual user experience.",
+  "adventure_css_routes_before": 0,
+  "adventure_css_routes_after": 991,
+  "adventure_css_hashes": {
+    "3a885337bbd4060e6592a93949f51cfc1ec600f262dd5d1c92c6e550dd6e85a7": 830,
+    "8ad302959e7fd3f010afe8925d56cabee2b11e770b06f1cbcdb1a727ff4f6667": 161
+  },
+  "adventure_css_sizes_utf8": {
+    "21950": 830,
+    "23716": 161
+  },
+  "adventure_css_main_kind": {
+    "reference": 4,
+    "guide": 790,
+    "cost": 92,
+    "comparison": 57,
+    "calculator": 26,
+    "vehicle": 20,
+    "hub": 1,
+    "directory": 1
+  },
+  "adventure_css_unexpected_routes": [],
+  "adventure_css_missing_unlocked": [],
+  "adventure_css_held": [],
+  "status": "PASS"
+}

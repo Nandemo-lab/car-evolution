@@ -1,0 +1,82 @@
+{
+  "candidate_source_sha": "72e264f0db59a7047391736c7caa0b8dacec6a5e (provided staged build provenance by root)",
+  "scope": "Independent static reading of provided staged build; no deployment or active ads/browser network; source SHA not independently retrieved in this gate.",
+  "sitemap_public_count": 1018,
+  "sitemap_staged_count": 1018,
+  "sitemap_url_set_match": true,
+  "sitemap_order_match": true,
+  "base_staged_sitemap_bytes_match": true,
+  "held_count": 25,
+  "held_html_present": [],
+  "held_links_found": [],
+  "missing_public_html": [],
+  "unexpected_html_besides_404": [],
+  "locked_count": 27,
+  "locked_html_byte_differences": [],
+  "locked_direct_asset_refs": 390,
+  "locked_direct_asset_unique": 52,
+  "locked_direct_asset_differences": [],
+  "support_file_byte_differences": [],
+  "marker_counts": {
+    "data-affiliate-page-disclosure": {
+      "before": 64,
+      "after": 64,
+      "before_pages": 64,
+      "after_pages": 64
+    },
+    "data-managed-affiliate-root": {
+      "before": 58,
+      "after": 58,
+      "before_pages": 58,
+      "after_pages": 58
+    },
+    "data-cv-phase2-editorial": {
+      "before": 0,
+      "after": 105,
+      "before_pages": 0,
+      "after_pages": 105
+    },
+    "data-cv-phase2-visual": {
+      "before": 0,
+      "after": 334,
+      "before_pages": 0,
+      "after_pages": 161
+    },
+    "data-referral": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    },
+    "data-partner": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    }
+  },
+  "ad_marker_count_differences_pages": [],
+  "editorial_expected_pages": 105,
+  "editorial_actual_pages": 105,
+  "editorial_missing": [],
+  "editorial_extra": [],
+  "editorial_multiple_nodes_pages": [],
+  "visual_expected_pages": 161,
+  "visual_actual_pages": 161,
+  "visual_missing": [],
+  "visual_extra": [],
+  "visual_kind_mismatch": [],
+  "visual_kind_nodes": {
+    "bar": 95,
+    "table-bars": 230,
+    "matrix": 9
+  },
+  "visual_kind_pages": {
+    "bar": 95,
+    "table-bars": 57,
+    "matrix": 9
+  },
+  "preservation_gate_status": "PASS",
+  "limitations": "No hydrated DOM, placement rules runtime, ad creative requests, visual/graph fidelity, keyboard, scrolling, rendered CLS/LCP/INP or user tests. Static markers and source-distance text are not ad visibility or actual user experience.",
+  "status": "PASS"
+}

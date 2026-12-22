@@ -1,0 +1,362 @@
+{
+  "シミュレーター・入力機能": {
+    "pages": 27,
+    "totals": {
+      "main_chars": {
+        "before": 81750,
+        "after": 81543
+      },
+      "initial_source_chars": {
+        "before": 77685,
+        "after": 71659
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 0,
+        "after": 0
+      },
+      "img_count": {
+        "before": 31,
+        "after": 31
+      },
+      "figure_count": {
+        "before": 31,
+        "after": 31
+      },
+      "table_count": {
+        "before": 52,
+        "after": 51
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 31,
+        "after": 31
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 8,
+        "after": 8
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 1595,
+      "after": 437
+    }
+  },
+  "一覧・検索": {
+    "pages": 1,
+    "totals": {
+      "main_chars": {
+        "before": 6735,
+        "after": 6735
+      },
+      "initial_source_chars": {
+        "before": 857,
+        "after": 857
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 0,
+        "after": 0
+      },
+      "img_count": {
+        "before": 47,
+        "after": 47
+      },
+      "figure_count": {
+        "before": 0,
+        "after": 0
+      },
+      "table_count": {
+        "before": 0,
+        "after": 0
+      },
+      "svg_count": {
+        "before": 3,
+        "after": 3
+      },
+      "forms": {
+        "before": 2,
+        "after": 2
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 40,
+      "after": 40
+    }
+  },
+  "維持費・売却・中古車ガイド": {
+    "pages": 91,
+    "totals": {
+      "main_chars": {
+        "before": 173674,
+        "after": 174703
+      },
+      "initial_source_chars": {
+        "before": 173674,
+        "after": 165259
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 0,
+        "after": 0
+      },
+      "img_count": {
+        "before": 44,
+        "after": 44
+      },
+      "figure_count": {
+        "before": 44,
+        "after": 53
+      },
+      "table_count": {
+        "before": 118,
+        "after": 118
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 28,
+        "after": 28
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 296,
+      "after": 288.0
+    }
+  },
+  "購入判断ガイド": {
+    "pages": 339,
+    "totals": {
+      "main_chars": {
+        "before": 598404,
+        "after": 595529
+      },
+      "initial_source_chars": {
+        "before": 597175,
+        "after": 568689
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 392,
+        "after": 356
+      },
+      "img_count": {
+        "before": 326,
+        "after": 326
+      },
+      "figure_count": {
+        "before": 306,
+        "after": 330
+      },
+      "table_count": {
+        "before": 395,
+        "after": 395
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 7,
+        "after": 7
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 265.0,
+      "after": 255.5
+    }
+  },
+  "車種・グレード比較ガイド": {
+    "pages": 463,
+    "totals": {
+      "main_chars": {
+        "before": 772982,
+        "after": 772351
+      },
+      "initial_source_chars": {
+        "before": 772982,
+        "after": 736226
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 891,
+        "after": 0
+      },
+      "img_count": {
+        "before": 178,
+        "after": 178
+      },
+      "figure_count": {
+        "before": 179,
+        "after": 254
+      },
+      "table_count": {
+        "before": 542,
+        "after": 542
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 16,
+        "after": 16
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 352.0,
+      "after": 325
+    }
+  },
+  "車種・世代": {
+    "pages": 43,
+    "totals": {
+      "main_chars": {
+        "before": 151141,
+        "after": 151549
+      },
+      "initial_source_chars": {
+        "before": 151141,
+        "after": 124114
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 22,
+        "after": 22
+      },
+      "img_count": {
+        "before": 235,
+        "after": 235
+      },
+      "figure_count": {
+        "before": 0,
+        "after": 0
+      },
+      "table_count": {
+        "before": 0,
+        "after": 0
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 3,
+        "after": 3
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "車種・世代比較": {
+    "pages": 50,
+    "totals": {
+      "main_chars": {
+        "before": 172391,
+        "after": 172948
+      },
+      "initial_source_chars": {
+        "before": 98212,
+        "after": 94592
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 1794,
+        "after": 1794
+      },
+      "img_count": {
+        "before": 266,
+        "after": 266
+      },
+      "figure_count": {
+        "before": 2,
+        "after": 2
+      },
+      "table_count": {
+        "before": 46,
+        "after": 46
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": 1256.0,
+      "after": 1261.0
+    }
+  },
+  "運営・ポリシー": {
+    "pages": 4,
+    "totals": {
+      "main_chars": {
+        "before": 4753,
+        "after": 4753
+      },
+      "initial_source_chars": {
+        "before": 4753,
+        "after": 4753
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 0,
+        "after": 0
+      },
+      "img_count": {
+        "before": 0,
+        "after": 0
+      },
+      "figure_count": {
+        "before": 0,
+        "after": 0
+      },
+      "table_count": {
+        "before": 0,
+        "after": 0
+      },
+      "svg_count": {
+        "before": 0,
+        "after": 0
+      },
+      "forms": {
+        "before": 0,
+        "after": 0
+      },
+      "static_affiliate_page_disclosures": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "source_first_feature_chars_median": {
+      "before": null,
+      "after": null
+    }
+  }
+}

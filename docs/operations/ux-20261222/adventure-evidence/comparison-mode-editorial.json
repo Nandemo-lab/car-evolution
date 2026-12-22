@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "path": "choose-two-vehicles.html",
+  "main_text_diff": [
+    "--- phase2\n",
+    "+++ phase3-final\n",
+    "@@ -5,5 +5,5 @@\n",
+    " 世代・画像を比較",
+    " 2台の外観と型式",
+    "-購入費・維持費を比較",
+    "+購入費・維持費",
+    " 最大3台・3/5/7/10年",
+    " 比較する2台を選ぶ"
+  ],
+  "controls": {
+    "//form": {
+      "before": 1,
+      "after": 1,
+      "attributes_match": true
+    },
+    "//select": {
+      "before": 4,
+      "after": 4,
+      "attributes_match": true
+    },
+    "//input": {
+      "before": 0,
+      "after": 0,
+      "attributes_match": true
+    },
+    "//button": {
+      "before": 3,
+      "after": 3,
+      "attributes_match": true
+    },
+    "//a[@data-compare-mode]": {
+      "before": 2,
+      "after": 2,
+      "attributes_match": true
+    }
+  },
+  "modes": [
+    {
+      "mode": "generation",
+      "href": "#custom-compare",
+      "label": "世代・画像を比較",
+      "description": "2台の外観と型式"
+    },
+    {
+      "mode": "purchase",
+      "href": "#verified-vehicle-finder",
+      "label": "購入費・維持費",
+      "description": "最大3台・3/5/7/10年"
+    }
+  ],
+  "nav_aria_label": [
+    "比較方法"
+  ],
+  "assessment": "Only redundant verb を比較 removed under 比較方法; purchase/maintenance scope and original max 3 cars/3,5,7,10 years maintained. No material fact loss; actual interaction remains separate browser QA."
+}
