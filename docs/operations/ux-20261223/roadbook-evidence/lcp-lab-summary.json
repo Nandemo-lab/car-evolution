@@ -1,0 +1,236 @@
+{
+  "scope": "Sequential single-worker, alternating candidate order, fresh browser contexts, same 390x844, 250ms settle, local-only synthetic route guard. Not field LCP/CLS; not CPU guarantees for other host activity; representative subset only; does not overturn full-sweep observation. INP not measured. Historical labels phase2/phase3 refer to the actual stages in actual_stage_mapping for this repeat.",
+  "samples": 42,
+  "repetitions": 3,
+  "pages": {
+    "/": {
+      "phase2": {
+        "lcp_samples_ms": [
+          244,
+          176,
+          188
+        ],
+        "lcp_median_ms": 188,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          192,
+          244,
+          156
+        ],
+        "lcp_median_ms": 192,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/about.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          92,
+          88,
+          80
+        ],
+        "lcp_median_ms": 88,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          144,
+          72,
+          84
+        ],
+        "lcp_median_ms": 84,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/choose-two-vehicles.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          232,
+          164,
+          1040
+        ],
+        "lcp_median_ms": 232,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          148,
+          672,
+          132
+        ],
+        "lcp_median_ms": 148,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/cars/voxy.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          468,
+          1284,
+          392
+        ],
+        "lcp_median_ms": 468,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          504,
+          396,
+          1308
+        ],
+        "lcp_median_ms": 504,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/voxy-80-zenki-kouki.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          248,
+          160,
+          196
+        ],
+        "lcp_median_ms": 196,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          220,
+          216,
+          172
+        ],
+        "lcp_median_ms": 216,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/parking-clearance.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          176,
+          544,
+          188
+        ],
+        "lcp_median_ms": 188,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          1068,
+          172,
+          196
+        ],
+        "lcp_median_ms": 196,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    },
+    "/car-tax-insurance-maintenance-budget.html": {
+      "phase2": {
+        "lcp_samples_ms": [
+          152,
+          148,
+          168
+        ],
+        "lcp_median_ms": 152,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      },
+      "phase3": {
+        "lcp_samples_ms": [
+          152,
+          152,
+          1332
+        ],
+        "lcp_median_ms": 152,
+        "cls_samples": [
+          0,
+          0,
+          0
+        ],
+        "cls_max": 0,
+        "failures": 0
+      }
+    }
+  },
+  "gate_failures": 0,
+  "actual_stage_mapping": {
+    "phase2": "staged-adventure-final-local (prior Phase3 adventure baseline)",
+    "phase3": "staged-roadbook-release-local (final Roadbook candidate SHA 2f4431288c77f472440b6b0a03477a387cf66499)"
+  }
+}

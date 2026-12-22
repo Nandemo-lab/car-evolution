@@ -1,0 +1,92 @@
+{
+  "scope": "Sequential, fresh contexts, randomized fixed seed, same browser, 390x844 and wait after load + fonts readiness; only local synthetic route fulfilment. Device lab measure, no network/cache realism or real-user inference. CDP durations seconds.",
+  "settle_ms": 600,
+  "records": 6,
+  "pages": {
+    "/parking-clearance.html": {
+      "control": {
+        "lcp_median": 544,
+        "fcp_median": 544,
+        "RecalcStyleDuration_median": 0.05,
+        "LayoutDuration_median": 0.789,
+        "ScriptDuration_median": 0.178,
+        "TaskDuration_median": 1.22,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          284,
+          544,
+          852
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 260,
+        "fcp_median": 260,
+        "RecalcStyleDuration_median": 0.014,
+        "LayoutDuration_median": 0.056,
+        "ScriptDuration_median": 0.072,
+        "TaskDuration_median": 0.206,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          260,
+          352,
+          212
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 11.683,
+          "mean_rgb_abs_diff": 5.087
+        },
+        "signature_equal": false
+      }
+    }
+  }
+}
