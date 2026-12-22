@@ -119,3 +119,7 @@ main[data-cv-ux=hub] .cv-ux-selection fieldset:nth-child(2){border-top:3px solid
 main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child legend{color:var(--cv-sky)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:nth-child(2) legend{color:var(--cv-sun)}
 main[data-cv-ux=hub] .cv-ux-form-actions button[type=submit]{min-height:48px}
+/* Keep nonselected generation text readable; selection is conveyed by the
+   existing current state plus image treatment and outline. */
+main[data-cv-ux=vehicle] .timeline-item .timeline-tag {opacity:1}
+main[data-cv-ux=vehicle] .timeline-item[aria-current=true] {outline:2px solid var(--cv-mint);outline-offset:2px}
