@@ -1,0 +1,627 @@
+{
+  "date_jst": "2026-12-22",
+  "base_sha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "source": "live HTML via GET (no browser, no ad requests), offline transform of retained HTML; not a fresh Vite build",
+  "fetch_count": 1018,
+  "fetch_failed": 0,
+  "default_candidate_changed": 991,
+  "locked_html_exact": 27,
+  "static_gate": {
+    "status": "PASS",
+    "scope": "Offline static HTML only. Computed CSS/hydrated DOM, scroll, LCP/CLS/INP, keyboard, screenshots and user timing NOT measured.",
+    "expected_urls": 1018,
+    "audited_pairs": 1018,
+    "parsed_pairs": 1018,
+    "lock_count": 27,
+    "locked_byte_identical": 27,
+    "affiliate_anchors_before": 3,
+    "affiliate_anchors_after": 3,
+    "managed_roots_before": 58,
+    "managed_roots_after": 58,
+    "file_problems": {
+      "raw_missing": [],
+      "candidate_missing": [],
+      "raw_extra": [],
+      "candidate_extra": [],
+      "lock_outside_sitemap": []
+    },
+    "page_problem_counts": {},
+    "totals": {
+      "visible_text_chars": {
+        "before": 1909670,
+        "after": 1802120
+      },
+      "duplicate_sentence_chars": {
+        "before": 11197,
+        "after": 10997
+      },
+      "duplicate_block_chars": {
+        "before": 5383,
+        "after": 5180
+      },
+      "paragraphs": {
+        "before": 12452,
+        "after": 11960
+      },
+      "max_paragraph_chars": {
+        "before": 198783,
+        "after": 198622
+      },
+      "visible_images": {
+        "before": 1124,
+        "after": 1122
+      },
+      "visible_tables": {
+        "before": 1152,
+        "after": 1151
+      },
+      "visible_svg": {
+        "before": 3,
+        "after": 3
+      },
+      "visible_meters": {
+        "before": 0,
+        "after": 650
+      },
+      "visible_forms": {
+        "before": 31,
+        "after": 31
+      },
+      "closed_details": {
+        "before": 349,
+        "after": 1016
+      },
+      "visible_h1": {
+        "before": 1018,
+        "after": 1018
+      }
+    }
+  },
+  "comparison": {
+    "before_urls": 1018,
+    "after_urls": 1018,
+    "before_only": [],
+    "after_only": [],
+    "valid_comparison_pages": 1018,
+    "incomplete_pages": [],
+    "metric_total": {
+      "main_chars": {
+        "before": 1961830,
+        "after": 1948099,
+        "change_percent": -0.7
+      },
+      "initial_source_chars": {
+        "before": 1876479,
+        "after": 1768891,
+        "change_percent": -5.73
+      },
+      "duplicate_exact_paragraph_chars": {
+        "before": 3099,
+        "after": 3099,
+        "change_percent": 0.0
+      }
+    },
+    "metadata_differences": {
+      "canonicals": [],
+      "title": [],
+      "jsonld_sha256": [],
+      "internal_linkset_sha256": [],
+      "external_linkset_sha256": [],
+      "image_srcset_sha256": [],
+      "static_managed_affiliate_roots": [],
+      "static_affiliate_page_disclosures": []
+    },
+    "lock_html_differences": [],
+    "source_first_feature_median": {
+      "before": 327.0,
+      "after": 326.0
+    },
+    "method_limit": "Metadata hash differences require review; match does not verify visual, JS behavior, shared CSS, ad slot count, SEO ranking, Web Vitals or user comprehension."
+  },
+  "groups_before": {
+    "一覧・検索": {
+      "pages": 1,
+      "total_main_chars": 6735,
+      "median_main_chars": 6735,
+      "max_main_chars": 6735,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 0,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 1,
+      "median_chars_before_first_feature": 40,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "運営・ポリシー": {
+      "pages": 4,
+      "total_main_chars": 4753,
+      "median_main_chars": 907.5,
+      "max_main_chars": 2500,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 0,
+      "without_figures_tables_or_images": 4,
+      "with_forms": 0,
+      "median_chars_before_first_feature": null,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "購入判断ガイド": {
+      "pages": 339,
+      "total_main_chars": 598404,
+      "median_main_chars": 1758,
+      "max_main_chars": 3215,
+      "total_exact_duplicate_chars": 392,
+      "total_cross_page_shared_exact_chars": 53622,
+      "without_figures_tables_or_images": 23,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 265.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 6,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 1
+    },
+    "車種・グレード比較ガイド": {
+      "pages": 463,
+      "total_main_chars": 772982,
+      "median_main_chars": 1642,
+      "max_main_chars": 2923,
+      "total_exact_duplicate_chars": 891,
+      "total_cross_page_shared_exact_chars": 74713,
+      "without_figures_tables_or_images": 75,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 352.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 16,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "維持費・売却・中古車ガイド": {
+      "pages": 91,
+      "total_main_chars": 173674,
+      "median_main_chars": 1727,
+      "max_main_chars": 3934,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 7800,
+      "without_figures_tables_or_images": 8,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 296,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 28,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "シミュレーター・入力機能": {
+      "pages": 27,
+      "total_main_chars": 81750,
+      "median_main_chars": 3096,
+      "max_main_chars": 4047,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 2454,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 27,
+      "median_chars_before_first_feature": 1595,
+      "canonical_mismatch": 0,
+      "locked_pages": 1,
+      "static_affiliate_roots": 8,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "車種・世代比較": {
+      "pages": 50,
+      "total_main_chars": 172391,
+      "median_main_chars": 3368.5,
+      "max_main_chars": 5329,
+      "total_exact_duplicate_chars": 1794,
+      "total_cross_page_shared_exact_chars": 8433,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 1256.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 3,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 166
+    },
+    "車種・世代": {
+      "pages": 43,
+      "total_main_chars": 151141,
+      "median_main_chars": 3427,
+      "max_main_chars": 5958,
+      "total_exact_duplicate_chars": 22,
+      "total_cross_page_shared_exact_chars": 4773,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 0,
+      "canonical_mismatch": 0,
+      "locked_pages": 23,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 138
+    }
+  },
+  "groups_after": {
+    "一覧・検索": {
+      "pages": 1,
+      "total_main_chars": 6735,
+      "median_main_chars": 6735,
+      "max_main_chars": 6735,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 0,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 1,
+      "median_chars_before_first_feature": 40,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "運営・ポリシー": {
+      "pages": 4,
+      "total_main_chars": 4753,
+      "median_main_chars": 907.5,
+      "max_main_chars": 2500,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 0,
+      "without_figures_tables_or_images": 4,
+      "with_forms": 0,
+      "median_chars_before_first_feature": null,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "購入判断ガイド": {
+      "pages": 339,
+      "total_main_chars": 594192,
+      "median_main_chars": 1744,
+      "max_main_chars": 3206,
+      "total_exact_duplicate_chars": 392,
+      "total_cross_page_shared_exact_chars": 46000,
+      "without_figures_tables_or_images": 23,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 265.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 6,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 1
+    },
+    "車種・グレード比較ガイド": {
+      "pages": 463,
+      "total_main_chars": 763491,
+      "median_main_chars": 1620,
+      "max_main_chars": 2923,
+      "total_exact_duplicate_chars": 891,
+      "total_cross_page_shared_exact_chars": 60524,
+      "without_figures_tables_or_images": 75,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 352.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 16,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "維持費・売却・中古車ガイド": {
+      "pages": 91,
+      "total_main_chars": 173341,
+      "median_main_chars": 1716,
+      "max_main_chars": 3944,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 6581,
+      "without_figures_tables_or_images": 8,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 296,
+      "canonical_mismatch": 0,
+      "locked_pages": 0,
+      "static_affiliate_roots": 28,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "シミュレーター・入力機能": {
+      "pages": 27,
+      "total_main_chars": 80965,
+      "median_main_chars": 3096,
+      "max_main_chars": 4047,
+      "total_exact_duplicate_chars": 0,
+      "total_cross_page_shared_exact_chars": 2349,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 27,
+      "median_chars_before_first_feature": 437,
+      "canonical_mismatch": 0,
+      "locked_pages": 1,
+      "static_affiliate_roots": 8,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 0
+    },
+    "車種・世代比較": {
+      "pages": 50,
+      "total_main_chars": 173073,
+      "median_main_chars": 3379.5,
+      "max_main_chars": 5351,
+      "total_exact_duplicate_chars": 1794,
+      "total_cross_page_shared_exact_chars": 8433,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 1256.0,
+      "canonical_mismatch": 0,
+      "locked_pages": 3,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 166
+    },
+    "車種・世代": {
+      "pages": 43,
+      "total_main_chars": 151549,
+      "median_main_chars": 3450,
+      "max_main_chars": 5981,
+      "total_exact_duplicate_chars": 22,
+      "total_cross_page_shared_exact_chars": 4773,
+      "without_figures_tables_or_images": 0,
+      "with_forms": 0,
+      "median_chars_before_first_feature": 0,
+      "canonical_mismatch": 0,
+      "locked_pages": 23,
+      "static_affiliate_roots": 0,
+      "invalid_jsonld_blocks": 0,
+      "h1_not_one": 0,
+      "images_with_empty_or_missing_alt": 138
+    }
+  },
+  "flags_before": {
+    "form_late_over_800_source_chars": 22,
+    "long_source_main_over_2500_chars": 153,
+    "shared_text_over_150_chars": 519,
+    "check_empty_missing_alt_for_intent": 87,
+    "in_page_exact_repeat": 57,
+    "no_static_visual_candidate": 106
+  },
+  "flags_after": {
+    "long_source_main_over_2500_chars": 153,
+    "form_late_over_800_source_chars": 1,
+    "shared_text_over_150_chars": 369,
+    "check_empty_missing_alt_for_intent": 87,
+    "in_page_exact_repeat": 57,
+    "no_static_visual_candidate": 106
+  },
+  "shared_template_chars_before": 151795,
+  "shared_template_chars_after": 128660,
+  "forms_farthest_before": [
+    {
+      "url": "https://carvista.jp/car-tax-insurance-maintenance-budget.html",
+      "chars_before_form": 2632,
+      "h_before_form": 13
+    },
+    {
+      "url": "https://carvista.jp/voxy-90-gas-vs-hybrid-choice.html",
+      "chars_before_form": 2498,
+      "h_before_form": 11
+    },
+    {
+      "url": "https://carvista.jp/car-loan-three-five-ten-year-ownership.html",
+      "chars_before_form": 2474,
+      "h_before_form": 12
+    },
+    {
+      "url": "https://carvista.jp/serena-c28-gas-vs-epower-choice.html",
+      "chars_before_form": 2124,
+      "h_before_form": 11
+    },
+    {
+      "url": "https://carvista.jp/second-car-household-first-year-overlapping-cost.html",
+      "chars_before_form": 2098,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/nbox-jf5-na-vs-turbo-choice.html",
+      "chars_before_form": 2098,
+      "h_before_form": 11
+    },
+    {
+      "url": "https://carvista.jp/sienta-10-gas-vs-hybrid-choice.html",
+      "chars_before_form": 1997,
+      "h_before_form": 10
+    },
+    {
+      "url": "https://carvista.jp/stepwgn-2022-gas-vs-ehev-choice.html",
+      "chars_before_form": 1982,
+      "h_before_form": 10
+    },
+    {
+      "url": "https://carvista.jp/used-car-warranty-end-before-ownership-term.html",
+      "chars_before_form": 1963,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/inspection-before-replacement-repair-or-sell.html",
+      "chars_before_form": 1763,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/yaris-2020-gas-vs-hybrid-choice.html",
+      "chars_before_form": 1749,
+      "h_before_form": 10
+    },
+    {
+      "url": "https://carvista.jp/prius-60-hev-vs-phev-choice.html",
+      "chars_before_form": 1707,
+      "h_before_form": 10
+    },
+    {
+      "url": "https://carvista.jp/used-car-estimate-repair-warranty-total.html",
+      "chars_before_form": 1684,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/freed-2024-gas-vs-ehev-choice.html",
+      "chars_before_form": 1595,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/rav4-50-hybrid-vs-phv-choice.html",
+      "chars_before_form": 1569,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/aqua-2021-ff-vs-efour-choice.html",
+      "chars_before_form": 1496,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/harrier-80-hev-vs-phev-2022.html",
+      "chars_before_form": 1470,
+      "h_before_form": 9
+    },
+    {
+      "url": "https://carvista.jp/repair-before-selling-car-as-is-replacement-cost.html",
+      "chars_before_form": 1433,
+      "h_before_form": 8
+    },
+    {
+      "url": "https://carvista.jp/n-box-jf1-used-check.html",
+      "chars_before_form": 1395,
+      "h_before_form": 7
+    },
+    {
+      "url": "https://carvista.jp/voxy-80-used-check.html",
+      "chars_before_form": 1324,
+      "h_before_form": 6
+    }
+  ],
+  "forms_farthest_after": [
+    {
+      "url": "https://carvista.jp/voxy-90-gas-vs-hybrid-choice.html",
+      "chars_before_form": 2498,
+      "h_before_form": 11
+    },
+    {
+      "url": "https://carvista.jp/second-car-household-first-year-overlapping-cost.html",
+      "chars_before_form": 777,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/used-car-estimate-compare.html",
+      "chars_before_form": 562,
+      "h_before_form": 4
+    },
+    {
+      "url": "https://carvista.jp/rav4-50-hybrid-vs-phv-choice.html",
+      "chars_before_form": 511,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/harrier-80-hev-vs-phev-2022.html",
+      "chars_before_form": 507,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/car-loan-three-five-ten-year-ownership.html",
+      "chars_before_form": 495,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/prius-60-hev-vs-phev-choice.html",
+      "chars_before_form": 484,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/car-tax-insurance-maintenance-budget.html",
+      "chars_before_form": 480,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/trade-in-vs-separate-sale.html",
+      "chars_before_form": 469,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/used-car-warranty-end-before-ownership-term.html",
+      "chars_before_form": 460,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/stepwgn-2022-gas-vs-ehev-choice.html",
+      "chars_before_form": 445,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/used-car-condition-checklist.html",
+      "chars_before_form": 441,
+      "h_before_form": 4
+    },
+    {
+      "url": "https://carvista.jp/aqua-2021-ff-vs-efour-choice.html",
+      "chars_before_form": 440,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/corolla-cross-2025-z-vs-gr-sport.html",
+      "chars_before_form": 437,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/serena-c28-gas-vs-epower-choice.html",
+      "chars_before_form": 429,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/n-box-jf1-used-check.html",
+      "chars_before_form": 417,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/freed-2024-gas-vs-ehev-choice.html",
+      "chars_before_form": 405,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/nbox-jf5-na-vs-turbo-choice.html",
+      "chars_before_form": 396,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/yaris-2020-gas-vs-hybrid-choice.html",
+      "chars_before_form": 388,
+      "h_before_form": 3
+    },
+    {
+      "url": "https://carvista.jp/repair-before-selling-car-as-is-replacement-cost.html",
+      "chars_before_form": 386,
+      "h_before_form": 3
+    }
+  ],
+  "meter_pages": 157,
+  "not_measured": [
+    "full Vite build on exact candidate",
+    "browser rendering, screenshot, viewport geometry",
+    "LCP, CLS, INP, keyboard/touch UX",
+    "live dynamic advertisement 64 slots",
+    "human 3/10/30 second test"
+  ]
+}

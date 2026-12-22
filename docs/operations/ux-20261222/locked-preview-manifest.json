@@ -1,0 +1,191 @@
+[
+  {
+    "path": "/cars/alphard.html",
+    "production_mirror_sha256": "e8489acdbae1b980667d19c61aa553e322b541fde2be869cba3cbea5b29c6a03",
+    "default_candidate_sha256": "e8489acdbae1b980667d19c61aa553e322b541fde2be869cba3cbea5b29c6a03",
+    "review_only_preview_sha256": "38c9db1e04070b909067c91e8e61a0839721cfeac8d95d1321ecb31811b9b0e1",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/cr-v.html",
+    "production_mirror_sha256": "505f99fa51c1d9a267f86b680fbb29f849e8b807f845e22150d08de989b4eee2",
+    "default_candidate_sha256": "505f99fa51c1d9a267f86b680fbb29f849e8b807f845e22150d08de989b4eee2",
+    "review_only_preview_sha256": "7592a256deabd654005bb6c5d321df1403338a1e4f64531032fd521b31abf3aa",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/crosstrek.html",
+    "production_mirror_sha256": "864f9282df19b4647d5631a6eab4aaeb08ab0c7800a4d336f623efca7f857f61",
+    "default_candidate_sha256": "864f9282df19b4647d5631a6eab4aaeb08ab0c7800a4d336f623efca7f857f61",
+    "review_only_preview_sha256": "017fe57669fedf144fecc7ad6736a098de9c0f239f8ca19fed596e5fe39a68f7",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/cx-5.html",
+    "production_mirror_sha256": "5216fb8a07b07b3a22ebec85805ad046c9c8b110d52ba9b9a68d9e264ff13782",
+    "default_candidate_sha256": "5216fb8a07b07b3a22ebec85805ad046c9c8b110d52ba9b9a68d9e264ff13782",
+    "review_only_preview_sha256": "51f7503f7808354c67c5d05632bad26aea73237ab044b71cedc27f9aae231acd",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/delica-d5.html",
+    "production_mirror_sha256": "46ec933ea8daa290c5da2deeb75e4aea5dfaa6380a51f71ca416b08c27ff91cb",
+    "default_candidate_sha256": "46ec933ea8daa290c5da2deeb75e4aea5dfaa6380a51f71ca416b08c27ff91cb",
+    "review_only_preview_sha256": "ef4afeba1908d878739c83473dfc191b8c69610e43e45f771652df137411de27",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/delica-mini.html",
+    "production_mirror_sha256": "aeb064116c32a3462d7162df44884c84d38ca7ad302baaae69007d167a6e3f60",
+    "default_candidate_sha256": "aeb064116c32a3462d7162df44884c84d38ca7ad302baaae69007d167a6e3f60",
+    "review_only_preview_sha256": "3c922a0aeeed77535bb86a3c84960737152f9cdde8833c50f1ff27ec2fefcb0a",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/esquire.html",
+    "production_mirror_sha256": "fbe765e8c19130c70bbaebdcd60b5bfae64cf23b54726422ea56c199c2e8ed8a",
+    "default_candidate_sha256": "fbe765e8c19130c70bbaebdcd60b5bfae64cf23b54726422ea56c199c2e8ed8a",
+    "review_only_preview_sha256": "f401c5bc3cd1c4be126ecd3e52fe75d6142f37d8bc39c7c29833c76b7464b77a",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/harrier.html",
+    "production_mirror_sha256": "789f3293d628a06ca2ea9467be6b098c09d20d2cf2414e5329f0e4ddca56f9e1",
+    "default_candidate_sha256": "789f3293d628a06ca2ea9467be6b098c09d20d2cf2414e5329f0e4ddca56f9e1",
+    "review_only_preview_sha256": "10a0330d23c62da20175c7d0855807a34966fed691dfedae47c580acff9a3ae8",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/hustler.html",
+    "production_mirror_sha256": "5bdba84428bb73405e32e28660648ccc35eb8c76da6545e098f0430b6bd63c84",
+    "default_candidate_sha256": "5bdba84428bb73405e32e28660648ccc35eb8c76da6545e098f0430b6bd63c84",
+    "review_only_preview_sha256": "abff460703858ba20b9ea4a5b1e3d6e879fb574d9b12ee8b36e1c2aede99b8d5",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/legacy.html",
+    "production_mirror_sha256": "895154ed8d395f4b37923daa69f355e12a54d07df82446558403e6172adcf396",
+    "default_candidate_sha256": "895154ed8d395f4b37923daa69f355e12a54d07df82446558403e6172adcf396",
+    "review_only_preview_sha256": "d649afebf87a2cce6de346fe5d293d72a109c8a7bbf9a732c7643d8179376ab4",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/levorg.html",
+    "production_mirror_sha256": "0bcc8d910b89f3a377071c80eb04f1d9d53319e9762e771135596bf2c690755e",
+    "default_candidate_sha256": "0bcc8d910b89f3a377071c80eb04f1d9d53319e9762e771135596bf2c690755e",
+    "review_only_preview_sha256": "52f05418e2556136e8bb582613d10ea27629d1d2c15ea9ee3b765fac16ec2547",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/n-box.html",
+    "production_mirror_sha256": "15e06f5b801adbd82a65a0dd41b7b90e65f9e6a91a910271a9aa3ef678e7f8f7",
+    "default_candidate_sha256": "15e06f5b801adbd82a65a0dd41b7b90e65f9e6a91a910271a9aa3ef678e7f8f7",
+    "review_only_preview_sha256": "59d8d04506c778d185ba5022d3361713e0c57809090356f4d9665525e83d55be",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/prius.html",
+    "production_mirror_sha256": "845b31312cf46902b1274910997e679c58f00ab7d585ae3a53bfa0e237a0ebf8",
+    "default_candidate_sha256": "845b31312cf46902b1274910997e679c58f00ab7d585ae3a53bfa0e237a0ebf8",
+    "review_only_preview_sha256": "b8536d76b132bb968f6cb4c7512276d1d87f11e54822203815cd9f1af7219b0f",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/raize.html",
+    "production_mirror_sha256": "5ca4c3f1997ffbfc01b6502002e98a26aabc901b23533438b426e8fcc69a3fb2",
+    "default_candidate_sha256": "5ca4c3f1997ffbfc01b6502002e98a26aabc901b23533438b426e8fcc69a3fb2",
+    "review_only_preview_sha256": "0cac2a0964043a8b18667c3c534956b800c166eec2657764cd798769882f3fc4",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/roox.html",
+    "production_mirror_sha256": "512f16d39d312f387d44a1918be3f6dc5f06f4b6eb2a1513a08e67661c031466",
+    "default_candidate_sha256": "512f16d39d312f387d44a1918be3f6dc5f06f4b6eb2a1513a08e67661c031466",
+    "review_only_preview_sha256": "faeca97c7c2bd5290605e9b4525d0a41cb9588e345efd74599eb7aafaa1438f3",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/serena.html",
+    "production_mirror_sha256": "6e3bb0d493c12373b58f8f27e45a6ae5e996857b4b7b9caf8caae9941db6b4b7",
+    "default_candidate_sha256": "6e3bb0d493c12373b58f8f27e45a6ae5e996857b4b7b9caf8caae9941db6b4b7",
+    "review_only_preview_sha256": "f28abaeb509ff0e5d4e829427b2fc1bfaadd2e503e28eae3660ad4c000ffcea1",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/sienta.html",
+    "production_mirror_sha256": "9b772b7a4870987a09fada73b99c8b09db191394a722d1cfdc3bc2839fdb7361",
+    "default_candidate_sha256": "9b772b7a4870987a09fada73b99c8b09db191394a722d1cfdc3bc2839fdb7361",
+    "review_only_preview_sha256": "8974e2e6092010feccabbe60ae15b65655e0873d6f685eb1bbf3fc176f45c458",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/solio.html",
+    "production_mirror_sha256": "893c5f2c811b959a48fbf99fb010bd59ec242d0db4b0d48e829a11cd00421259",
+    "default_candidate_sha256": "893c5f2c811b959a48fbf99fb010bd59ec242d0db4b0d48e829a11cd00421259",
+    "review_only_preview_sha256": "c1e87744a6718a850892bbfae7c63a2d3f7537e559f6e9ed4d24479436b00188",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/spacia.html",
+    "production_mirror_sha256": "3df6ea334aa3f3319aae204f5961a09b7be891ec762ede4043dd9b72b646b601",
+    "default_candidate_sha256": "3df6ea334aa3f3319aae204f5961a09b7be891ec762ede4043dd9b72b646b601",
+    "review_only_preview_sha256": "2cd4915eb6dfe57a4e28025158d6b49a41a59806221b0c1ff7a1480ffac52558",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/stepwgn.html",
+    "production_mirror_sha256": "aa5aacf8d9b6a56a55d7cb6689a42b7a509d591aefe636779c350b009aca8d8f",
+    "default_candidate_sha256": "aa5aacf8d9b6a56a55d7cb6689a42b7a509d591aefe636779c350b009aca8d8f",
+    "review_only_preview_sha256": "6f096bb1a3bfa95f1210d714e4600f5b48de495df0267bc45dccccf09c3966d1",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/vellfire.html",
+    "production_mirror_sha256": "d0af55368c8921a24f6d60b234db1976b48e1bc28c080b29d4e1eeec00c9ff3d",
+    "default_candidate_sha256": "d0af55368c8921a24f6d60b234db1976b48e1bc28c080b29d4e1eeec00c9ff3d",
+    "review_only_preview_sha256": "bc9b0ad66155e7e856d55ffeea1b7b9a0040fa52b3b13757915d56bd639f46ef",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/vezel.html",
+    "production_mirror_sha256": "d589d68e19fe20e59f2ba3ca7092e1deafd309ae3c130a04b293e688c483494f",
+    "default_candidate_sha256": "d589d68e19fe20e59f2ba3ca7092e1deafd309ae3c130a04b293e688c483494f",
+    "review_only_preview_sha256": "25cce7f7523d5be7ee10bf075700488ddc41701954881d8a0bf67413875f2a7b",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/cars/wagon-r-smile.html",
+    "production_mirror_sha256": "7429f94fcc8fd064fc38efdc028e7a81be2a73f2214b397ddd7df99e7da9def2",
+    "default_candidate_sha256": "7429f94fcc8fd064fc38efdc028e7a81be2a73f2214b397ddd7df99e7da9def2",
+    "review_only_preview_sha256": "394077ec4988965ade282cbe1e4fd3075df6baa66df57128f4ebc332a65f4255",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/jimny-sierra-vs-nomade.html",
+    "production_mirror_sha256": "bf06812916edfc16a45d8d8f97118889c65c54e10d1ca6e6f1d97d7f0daede2b",
+    "default_candidate_sha256": "bf06812916edfc16a45d8d8f97118889c65c54e10d1ca6e6f1d97d7f0daede2b",
+    "review_only_preview_sha256": "ddf3fcca198906e6f6a64a0c3c4e1ec54e2a587405bf328e3ace0399035c018a",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/prius-50-vs-60.html",
+    "production_mirror_sha256": "ba8d83bb9a3dc49f300d98ecf0f4a6c97851e3d104ce696d8c19210564ac4e73",
+    "default_candidate_sha256": "ba8d83bb9a3dc49f300d98ecf0f4a6c97851e3d104ce696d8c19210564ac4e73",
+    "review_only_preview_sha256": "0a41b52748a2b3a35eeaad8601f8ff575e6f5ea2dddd269753a825287d7e3e51",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/rav4-50-vs-60.html",
+    "production_mirror_sha256": "766e7bd27175e49bcb3a797c506e099e18a36dcaa1e73bbeffc09bcb10cd9cde",
+    "default_candidate_sha256": "766e7bd27175e49bcb3a797c506e099e18a36dcaa1e73bbeffc09bcb10cd9cde",
+    "review_only_preview_sha256": "a54a18190db822631ab52c23bff15fd1c385c5fccc826993d8ad3f69e14989c1",
+    "isolation": "preview only; not production candidate"
+  },
+  {
+    "path": "/voxy-90-gas-vs-hybrid-choice.html",
+    "production_mirror_sha256": "a4b230eb8286b5cd80c6693c498ae3d73219e541f0b8fa47ff54f3b9fd6b6063",
+    "default_candidate_sha256": "a4b230eb8286b5cd80c6693c498ae3d73219e541f0b8fa47ff54f3b9fd6b6063",
+    "review_only_preview_sha256": "16deccfab256c4db9b0cc4e9cf4b6294c6f688fe3d7a58794470655300ff3f0d",
+    "isolation": "preview only; not production candidate"
+  }
+]

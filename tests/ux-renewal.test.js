@@ -14,3 +14,27 @@ test('exact boilerplate rewritten, original unique number and source link retain
 test('locked preview opt-in exists but default remains unchanged',()=>{const p=[...lockedPaths][0];assert.ok(applyUxRenewal(guide(answer),p,{includeLocked:true}).includes('data-cv-ux='))})
 test('preserves anchor IDs and form attributes',()=>{const anchored='<section id="references"><h2>公式資料</h2><p>'+('公式'.repeat(130))+'</p></section>';const after=applyUxRenewal(guide(answer+form+anchored),'/parking-clearance.html');assert.ok(after.includes(anchored));assert.ok(!after.includes('公式資料・出典を開く'));assert.ok(after.includes(form))})
 test('unbalanced HTML gets scoped styling only; no reorder',()=>{const input=guide(answer+explanation+'<section><p>任意の閉じタグ省略</section>'+form);const after=applyUxRenewal(input,'/parking-clearance.html');assert.ok(after.includes(explanation+'<section><p>任意の閉じタグ省略</section>'+form))})
+test('same-unit verified table rows gain proportional visual bars, values and source stay intact',()=>{
+ const table='<section><h2>寸法</h2><table><tbody><tr><th>全幅</th><td>1,695 mm</td><td>1,750 mm</td></tr><tr><th>燃費</th><td>WLTC 16.0 km/L</td><td>JC08 20.0 km/L</td></tr><tr><th>全高</th><td>未確認</td><td>1800 mm</td></tr></tbody></table><a href="https://example.com">仕様</a></section>'
+ const result=applyUxRenewal(guide(answer+table),'/parking-clearance.html')
+ assert.equal((result.match(/<meter class="cv-ux-meter"/g)||[]).length,2)
+ assert.ok(result.includes('1,695 mm<meter class="cv-ux-meter" min="0" max="1750" value="1695"'))
+ assert.ok(result.includes('WLTC 16.0 km/L</td>'))
+ assert.ok(result.includes('未確認</td>'))
+})
+test('fuel bars require same measurement cycle and no PHEV',()=>{
+ const table='<section><table><tr><th>燃費</th><td>WLTC 16.0 km/L</td><td>WLTC 20.0 km/L</td></tr></table></section>'
+ assert.equal((applyUxRenewal(guide(answer+table),'/parking-clearance.html').match(/<meter class="cv-ux-meter"/g)||[]).length,2)
+ assert.equal((applyUxRenewal(guide(answer+'<p>PHEV</p>'+table),'/parking-clearance.html').match(/<meter class="cv-ux-meter"/g)||[]).length,0)
+})
+test('HTML comments that mention main cannot steal the real main attribute',()=>{
+ const before=guide(answer).replace('<main','<!-- do not edit inside <main>. --><main')
+ const after=applyUxRenewal(before,'/parking-clearance.html')
+ assert.ok(after.includes('<!-- do not edit inside <main>. --><main data-cv-ux="guide"'))
+})
+test('exact linked caution shortened without altering manufacturer source',()=>{
+ const link='<a href="https://example.com/source" rel="noopener noreferrer">メーカー公式発表の写真を確認</a>'
+ const p='<p>照合済み制作画像はありません。'+link+'し、発表年次と商談車の車台番号・正式グレードを対応づけてください。公式写真の色・用品・オプションが現車の標準装備と同じとは限りません。</p>'
+ const after=applyUxRenewal(guide(answer+'<section>'+p+'</section>'),'/parking-clearance.html')
+ assert.ok(after.includes('照合済み制作画像なし。'+link))
+})

@@ -70,3 +70,5 @@ main[data-cv-ux=hub] .cv-ux-advanced summary { grid-column: 1 / -1; }
  main[data-cv-ux=hub] .cv-ux-quick-diff { grid-template-columns: 1fr; gap:4px; }
  main[data-cv-ux=hub] .cv-ux-quick-diff li { display:grid; grid-template-columns: 54px minmax(0,1fr); gap:8px; }
 }
+main[data-cv-ux] meter.cv-ux-meter { display:block; width:100%; max-width:112px; height:9px; margin:4px 0 0; accent-color:var(--cv-gold,#d6bd83); }
+main[data-cv-ux] .cv-ux-meter-hint { display:block; text-align:left; color:var(--cv-secondary,#b7b9b6); font-size:12px; padding:5px 0; }

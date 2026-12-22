@@ -71,17 +71,68 @@ const conciseCopy = new Map([
  ['発売資料・モデル年別一覧は発表時点の設定を示します。初度登録年だけで装着を断定できず、グレード・オプション・車台番号・整備状態で個体差があります。運転支援の作動を保証する記事ではありません。','発表時点の設定です。装着は初度登録年だけでなく、グレード・オプション・車台番号・整備状態を確認。運転支援の作動は保証しません。'],
  ['中古車は同じ車名でも仕様と状態が異なります。候補の個体について整備記録、修復歴、保証範囲と追加費用を販売店に確認してください。','中古車は個体ごとに仕様・状態が異なります。整備記録・修復歴・保証範囲・追加費用を販売店で確認。'],
  ['掲載した方法は購入判断のための編集上の提案です。実際の見積額、契約条件、売却額や運用費を保証しません。','編集部の購入判断案です。見積額・契約条件・売却額・運用費は保証しません。'],
+ ['異なる外装系統の代表画像は未用意です。以下のメーカー公式資料から同じ年次・グレードの実車写真を開き、フロント、側面、後端を比較してください。制作画像を純正外装や実寸の証明にしません。','代表画像は未用意。年次・グレードをそろえた公式写真で前・側面・後ろを比較。制作画像は純正外装・実寸の証明ではありません。'],
+ ['外形寸法だけで駐車可否は保証できません。ミラー、ドア開閉、車高を変える用品、機械式駐車場の重量などを管理者と確認してください。購入総額は車両価格に諸費用、保証、整備を加えた同じ条件で比べます。','駐車可否は外寸だけでは保証できません。ミラー・ドア開閉・車高用品・機械式の重量を管理者に確認。総額は諸費用・保証・整備込みで比較。'],
+ ['現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。','現車確認は編集部の提案。公表値は試験条件で、実燃費・積載・雪道の安全・購入費用を保証しません。'],
+ ['画像は外観を見比べる入口です。灯火、ドア、窓まわりの特徴は、同じ年式・グレードの公式写真および現車で照合してください。画像の表示倍率から実際の車体寸法、荷室、座席や安全装備は判断できません。','灯火・ドア・窓は同年式・グレードの公式写真と現車で照合。画像の倍率で外寸・荷室・座席・安全装備は判断できません。'],
+
 ])
 function shortenTemplates(html,main) {
  const edits=[]
  function visit(n) {
-   if(n.tag==='p'&&!n.children.length&&!promo(range(html,n))){
-     const replacement=conciseCopy.get(inner(html,n).trim())
-     if(replacement)edits.push({start:n.contentStart,end:n.close,value:replacement})
+   if(n.tag==='p'&&!promo(range(html,n))){
+     if(!n.children.length){
+       const replacement=conciseCopy.get(inner(html,n).trim())
+       if(replacement)edits.push({start:n.contentStart,end:n.close,value:replacement})
+     }else if(n.children.length===1&&n.children[0].tag==='a'&&plain(inner(html,n))==='照合済み制作画像はありません。メーカー公式発表の写真を確認し、発表年次と商談車の車台番号・正式グレードを対応づけてください。公式写真の色・用品・オプションが現車の標準装備と同じとは限りません。'){
+       // Exact linked variant: preserve original anchor markup verbatim.
+       const link=range(html,n.children[0])
+       edits.push({start:n.contentStart,end:n.close,value:'照合済み制作画像なし。'+link+'し、年次・車台番号・正式グレードを照合。色・用品・オプションは標準装備とは限りません。'})
+     }
    }
    for(const c of n.children)visit(c)
  }
  visit(main)
+ return edits
+}
+// A graphic appears only when a published table has an exact same-unit pair.
+ // Bars use zero-to-row-maximum, not a physical vehicle silhouette or a clinical threshold.
+function compareMeters(html,main) {
+ const edits=[]
+ const dimensions=new Map([['全長','mm'],['全幅','mm'],['全高','mm'],['車両重量','kg'],['ホイールベース','mm'],['最小回転半径','m']])
+ function tableRows(n){
+   if(n.tag==='table'){
+     if(promo(range(html,n)))return
+     const excludeFuel=/PHEV|PHV|プラグイン|電気自動車/i.test(range(html,main))
+     const prior=edits.length
+     function visitRows(r){
+       if(r.tag==='tr'){
+         const cells=r.children.filter(c=>c.tag==='td'||c.tag==='th')
+         if(cells.length!==3||cells.some(c=>c.children.length||/colspan|rowspan/i.test(c.raw)))return
+         const label=plain(inner(html,cells[0]))
+         const unit=dimensions.get(label)
+         const fuel=label==='燃費'&&!excludeFuel
+         if(!unit&&!fuel)return
+         const values=cells.slice(1).map(c=>plain(inner(html,c)))
+         const matched=values.map(v=>fuel ? /^(WLTC|JC08|10・15)\s+(\d+(?:\.\d+)?)\s*km\/L$/.exec(v) : new RegExp('^(\\d[\\d,]*(?:\\.\\d+)?)\\s*'+unit+'$').exec(v))
+         if(matched.some(m=>!m)||fuel&&matched[0][1]!==matched[1][1])return
+         const nums=matched.map(m=>Number(m[fuel?2:1].replaceAll(',','')))
+         if(nums.some(v=>!Number.isFinite(v)||v<=0)||nums[0]===nums[1])return
+         const max=Math.max(...nums)
+         cells.slice(1).forEach((cell,i)=>edits.push({start:cell.close,end:cell.close,value:'<meter class="cv-ux-meter" min="0" max="'+max+'" value="'+nums[i]+'" aria-label="'+label+'：この行の最大値を基準にした比率"></meter>'}))
+       }else for(const c of r.children)visitRows(c)
+     }
+     visitRows(n)
+     if(edits.length>prior){
+       const caption=n.children.find(c=>c.tag==='caption')
+       const hint='<span class="cv-ux-meter-hint">横棒は項目ごとの最大値を基準にした比率です。</span>'
+       edits.push(caption?{start:caption.close,end:caption.close,value:hint}:{start:n.contentStart,end:n.contentStart,value:'<caption>'+hint+'</caption>'})
+     }
+     return
+   }
+   for(const c of n.children)tableRows(c)
+ }
+ tableRows(main)
  return edits
 }
 function foldSources(html,main) {
@@ -112,6 +163,7 @@ function vehicleDetails(html,main) {
 }
 /* Move only a whole direct section whose primary form is identified by its
  * heading, and only past static text. Never move ads or another form. */
+const editorialToolHeadings = new Set(['旧車を残す月と売る月の現金を分ける','保証書の上限と自分の保有予定を重ねる','二つの見積書で別料金だけを加える','今の車を売って買い替える差額'])
 function moveFirstTool(html,main) {
   const children=main.children
   const answer=children.findIndex(n=>hasClass(n,'guide-answer'))
@@ -119,7 +171,7 @@ function moveFirstTool(html,main) {
   const formAt=children.findIndex(n=>n.tag==='section'&&find(n,c=>c.tag==='form'))
   if(formAt<=answer+1)return []
   const tool=children[formAt], prior=children.slice(answer+1,formAt)
-  if(!/入力|試算|計算|比較|比べる|シミュレー/.test(heading(html,tool)))return []
+  if(!/入力|試算|計算|比較|比べる|シミュレー/.test(heading(html,tool))&&!editorialToolHeadings.has(heading(html,tool)))return []
   if(prior.some(n=>n.tag!=='section'||promo(range(html,n))||find(n,c=>['form','script','input','button','select','iframe'].includes(c.tag))))return []
   if(promo(range(html,tool)))return []
   let end=tool.end
@@ -135,9 +187,11 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   if(!publicPaths.has(path)||(!includeLocked&&lockedPaths.has(path)))return html
   if(html.includes('data-cv-ux='))return html
   // Parse just the main element: optional head markup cannot affect rewriting.
-  const mainMatch=/<main\b[^>]*>[\s\S]*?<\/main\s*>/i.exec(html)
+  const mainTokens=/<!--[\s\S]*?-->|<(script|style|textarea|title)\b[\s\S]*?<\/\1\s*>|(<main\b[^>]*>[\s\S]*?<\/main\s*>)/gi
+  let mainMatch
+  for(let m;(m=mainTokens.exec(html));)if(m[2]){mainMatch=m;break}
   if(!mainMatch)return html
-  const block=mainMatch[0]
+  const block=mainMatch[2]
   let tree=parse(block), main=tree?.children[0]
   // Keep CSS-only fallback for layouts whose optional HTML syntax is not losslessly parsed.
   const kind=main ? kindFor(path,main,block) : path.startsWith('/cars/')?'vehicle':path==='/'?'directory':path==='/choose-two-vehicles.html'?'hub':'reference'
@@ -153,6 +207,8 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
     }
     if(main&&['guide','calculator','cost'].includes(kind))updated=replaceSpans(updated,foldSources(updated,main))
     else if(main&&kind==='vehicle')updated=replaceSpans(updated,vehicleDetails(updated,main))
+    main=parse(updated)?.children[0]
+    if(main&&['guide','cost','comparison'].includes(kind))updated=replaceSpans(updated,compareMeters(updated,main))
   }
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
