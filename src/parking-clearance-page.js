@@ -7,7 +7,7 @@ import { readPlanningState, updatePlanningState, removePlanningValue } from './v
 import { readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
 import { routeCandidatesForSpec } from './vehicle-selection-journey.js'
 import { bindResultFreshness } from './calculation-freshness.js'
-import { setSelectedVehicleDimensions, parkingPickerChoices } from './parking-vehicle-selection.js'
+import { setSelectedVehicleDimensions, parkingPickerWindow } from './parking-vehicle-selection.js'
 
 const modules = import.meta.glob('./cars/*.js', { eager: true })
 const cars = Object.entries(modules).map(([path, mod]) => ({ ...mod.default, slug: path.split('/').pop().slice(0, -3) }))
@@ -36,19 +36,30 @@ if (form && result) {
   const verified = rows.filter(row => hasVerifiedFootprint(row.spec))
   const query = document.querySelector('#parking-spec-query')
   const count = document.querySelector('#parking-spec-count')
-  // Preserve the active selection and dimensions when merely narrowing choices.
-  // The query is outside the form so it cannot invalidate an existing calculation.
-  function renderPicker() {
-    const selected = picker.value
+  // Search narrows the same verified data, not a reduced data set.
+  // The initial select is bounded; the full matching list is opt-in.
+  const requestedSpec = new URLSearchParams(location.search).get('spec')
+  const expand = document.createElement('button')
+  expand.type = 'button'
+  expand.className = 'parking-expand-specs'
+  expand.setAttribute('aria-controls', 'parking-verified-spec')
+  count?.after(expand)
+  let showAll = false
+  function renderPicker(selected = picker.value) {
     const matching = query?.value.trim() ? filterVerifiedVehicles(verified, { vehicleQuery: query.value }) : verified
-    const choices = parkingPickerChoices(verified, matching, selected)
-    picker.replaceChildren(new Option('自分で入力する', ''))
-    for (const row of choices.rows) picker.add(new Option(`${row.key === choices.retainedKey ? '選択中：' : ''}${row.car.vehicleName} ${row.spec.grade}`, row.key))
+    const choices = parkingPickerWindow(verified, matching, selected, showAll)
+    const options = document.createDocumentFragment()
+    options.append(new Option('自分で入力する', ''))
+    for (const row of choices.rows) options.append(new Option(`${row.key === choices.retainedKey ? '選択中：' : ''}${row.car.vehicleName} ${row.spec.grade}`, row.key))
+    picker.replaceChildren(options)
     picker.value = choices.selectedKey
-    if (count) count.textContent = `一致する仕様 ${matching.length.toLocaleString('ja-JP')} 件／全 ${verified.length.toLocaleString('ja-JP')} 件${choices.retainedKey ? '（選択中の仕様を保持）' : ''}${matching.length === 0 ? '。車名や型式を短くして再検索してください。' : ''}`
+    if (count) count.textContent = `一致する仕様 ${choices.matchingCount.toLocaleString('ja-JP')} 件／全 ${verified.length.toLocaleString('ja-JP')} 件${choices.truncated ? `（先頭${choices.shownMatches}件を表示。検索で絞れます）` : ''}${choices.retainedKey ? '（選択中の仕様を保持）' : ''}${matching.length === 0 ? '。車名や型式を短くして再検索してください。' : ''}`
+    expand.hidden = !choices.truncated
+    expand.textContent = `一致する全${choices.matchingCount.toLocaleString('ja-JP')}件を表示`
   }
-  renderPicker()
-  query?.addEventListener('input', renderPicker)
+  expand.addEventListener('click', () => { showAll = true; renderPicker() })
+  renderPicker(requestedSpec ?? '')
+  query?.addEventListener('input', () => { showAll = false; renderPicker() })
   let chosen = null
   let journeyChoice = null
   const next = document.createElement('p')
@@ -81,7 +92,6 @@ if (form && result) {
     const a = document.createElement('a'); a.href = chosen.spec.source; a.rel = 'noopener noreferrer'; a.textContent = 'メーカー公表の対象諸元'; source.append(a)
     updateNext()
   })
-  const requestedSpec = new URLSearchParams(location.search).get('spec')
   if (verified.some(row => row.key === requestedSpec)) {
     picker.value = requestedSpec
     picker.dispatchEvent(new Event('change'))

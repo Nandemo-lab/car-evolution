@@ -17,3 +17,13 @@ export function parkingPickerChoices(verified, matching, selectedKey = '') {
     retainedKey: retained?.key ?? null,
   }
 }
+
+// Keep initial DOM small even with thousands of verified grades. Every
+// matching row remains searchable, and the visitor can explicitly expand
+// the entire matching set. A deep-linked or active grade is retained.
+export function parkingPickerWindow(verified, matching, selectedKey = '', showAll = false, limit = 60) {
+  if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError('invalid picker limit')
+  const window = showAll ? matching : matching.slice(0, limit)
+  return { ...parkingPickerChoices(verified, window, selectedKey), matchingCount: matching.length,
+    shownMatches: window.length, truncated: window.length < matching.length }
+}
