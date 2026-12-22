@@ -52,7 +52,7 @@
 #home.home-adventure .home-year-disclosure{width:min(calc(100% - 72px),1224px);margin:16px auto 0}
 #home.home-adventure .home-year-disclosure[open]{display:block;background:var(--ad-panel);padding:14px 16px;border-radius:8px;border:1px solid var(--ad-line)}
 #home.home-adventure .home-year-disclosure .year-finder{margin:0}
-#home.home-adventure .home-adventure-timeline {width:min(calc(100% - 72px),1224px);position:relative;border:0;margin:34px auto 0;background:none;padding:0 0 22px;}
+#home.home-adventure .home-evolution {width:min(calc(100% - 72px),1224px);position:relative;border:0;margin:34px auto 0;background:none;padding:0 0 22px;}
 #home.home-adventure .home-evolution-heading {display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin:0 0 14px;}
 #home.home-adventure :is(.home-evolution-heading h2,.all-cars-heading,.comparison-links h2){font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--ad-paper);letter-spacing:-.035em;line-height:1.25}
 #home.home-adventure :is(.home-evolution-heading h2,.all-cars-heading)::before{height:.7em;width:6px;transform:none;border-radius:2px;background:var(--ad-gold);margin-right:9px;}
@@ -103,7 +103,7 @@
  #home.home-adventure .home-hero{height:272px;min-height:0;border-bottom-width:4px;}
  #home.home-adventure .home-hero-image{height:100%;object-position:57% 50%;}
  #home.home-adventure .home-hero::after{background:linear-gradient(90deg,#0b1116e8 0%,#0b1116aa 38%,#0b11160f 82%);}
- #home.home-adventure .home-hero-inner,#home.home-adventure .home-discovery,#home.home-adventure .home-adventure-timeline,#home.home-adventure .all-cars,#home.home-adventure .comparison-links,#home.home-adventure .about,#home.home-adventure .policy,#home.home-adventure .home-year-disclosure{width:calc(100% - 32px);}
+ #home.home-adventure .home-hero-inner,#home.home-adventure .home-discovery,#home.home-adventure .home-evolution,#home.home-adventure .all-cars,#home.home-adventure .comparison-links,#home.home-adventure .about,#home.home-adventure .policy,#home.home-adventure .home-year-disclosure{width:calc(100% - 32px);}
  #home.home-adventure .home-topbar{height:61px;flex:0 0 61px;}
  #home.home-adventure .home-logo{font-size:29px;}
  #home.home-adventure .home-logo::after{width:28px;height:4px;margin-top:5px;}
@@ -129,7 +129,7 @@
  #home.home-adventure .home-path-cars img:first-child{top:0;}
  #home.home-adventure .home-path-cars img:last-child{bottom:0;}
  #home.home-adventure .home-path--compare .home-path-copy{font-size:18px;}
- #home.home-adventure .home-adventure-timeline{margin-top:28px;padding-bottom:17px;}
+ #home.home-adventure .home-evolution{margin-top:28px;padding-bottom:17px;}
  #home.home-adventure .home-evolution-heading{gap:7px;margin-bottom:11px;}
  #home.home-adventure .home-evolution-heading h2{font-size:20px;}
  #home.home-adventure .home-evolution-heading>a{font-size:12px;gap:3px;}
