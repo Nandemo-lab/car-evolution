@@ -1,0 +1,319 @@
+{
+  "app_source_sha": "c82e4326e0683e7522b39178c9079933406c4663",
+  "archive_ref_used": "60a9ee2e433a6de5db9486b90b5cb7af3edce17b",
+  "archive_entries": 3689,
+  "archive_crc_errors": 0,
+  "archive_bytes": 322301008,
+  "tested_changed_source_blobs_verified": true,
+  "npm_ci": "passed; install scripts disabled",
+  "npm_run_build_exit": 0,
+  "existing_and_added_node_tests_passed": 1600,
+  "node_tests_failed": 0,
+  "quality_gate": "PASS",
+  "audits": {
+    "audited": {
+      "audited": 1038,
+      "failures": []
+    },
+    "auditedUrls": {
+      "auditedUrls": 1043,
+      "failures": [],
+      "warnings": []
+    },
+    "adsenseOwnershipPages": {
+      "adsenseOwnershipPages": 1043,
+      "failures": []
+    },
+    "orphans": {
+      "orphans": []
+    },
+    "placements": {
+      "builtPagesChecked": 1047,
+      "errors": [],
+      "legacy_static": 6,
+      "managed_static": 58,
+      "total_static": 64
+    },
+    "generationCount": {
+      "generationCount": 140,
+      "exactSpecs": 3169,
+      "errors": []
+    },
+    "sourceImages": {
+      "sourceImages": 364,
+      "errors": []
+    },
+    "stagedModels": {
+      "stagedModels": 18,
+      "errors": []
+    },
+    "count": {
+      "count": 1623,
+      "totalBytes": 326901973,
+      "errors": []
+    }
+  },
+  "initial_regressions": [
+    "two original unit tests (image withholding label and H1/omitted resale copy)",
+    "seven pages below 900 editorial source-text floor after shortening"
+  ],
+  "resolution": "preserved original safety phrases/title; restored unique details behind collapse, added conservative exact-template floor excluding nav/header/footer; original test/audit gate unchanged; added 12 UX tests",
+  "actual_build": {
+    "source_archive_sha256": "1a1e8cd03407f6868330db9ea6b533a495d3f5ffaa7b36c7f950e7f52aa9ed4a",
+    "base_sitemap_count": 1043,
+    "candidate_sitemap_count": 1043,
+    "candidate_sitemap_differences": [],
+    "public_count": 1018,
+    "held_count": 25,
+    "held_paths": [
+      "/car-insurance-deductible-compare.html",
+      "/cx5-kf-2017-feb-aug-safety.html",
+      "/first-year-car-cash-calendar.html",
+      "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+      "/move-la850-2025-l-vs-x-slide-door.html",
+      "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+      "/move-la850-2025-x-vs-g-parking-hold.html",
+      "/new-vs-used-ownership-cost.html",
+      "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+      "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html",
+      "/replacement-sale-offer-range.html",
+      "/rex-raize-2026-hybrid-grade-price.html",
+      "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+      "/sale-loan-balance-purchase-cash.html",
+      "/tanto-2022-funcross-vs-custom.html",
+      "/tanto-la650-2019-l-safety-vs-delete.html",
+      "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+      "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+      "/tanto-la650-2025-x-limited-dual-power-door.html",
+      "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+      "/used-car-contract-cancellation-timing.html",
+      "/used-car-mileage-meter-replacement-check.html",
+      "/used-car-recall-status-before-purchase.html",
+      "/used-car-recycling-fee-estimate-check.html",
+      "/used-car-repair-history-display-check.html"
+    ],
+    "locked_html_differing": [],
+    "held_html_differing": [],
+    "marker_failures": [],
+    "locked_direct_asset_refs_count": 390,
+    "locked_direct_asset_differences": [],
+    "html_changed_including_held": 991,
+    "base_non_html_assets": 575,
+    "candidate_non_html_assets": 575,
+    "asset_removed": [
+      "assets/choose-two-vehicles-Da4piEF5.js"
+    ],
+    "asset_added": [
+      "assets/choose-two-vehicles-UZGfvYge.js"
+    ],
+    "retained_asset_byte_differences": [],
+    "scope": "Both actual Vite builds from same exact production-source archive with only three active source file reversions for base, original base SHA blobs verified. No deployment. Raw build sitemap includes 25 held in both: official staged filter still required."
+  },
+  "actual_build_public_gate": {
+    "status": "PASS",
+    "scope": "Offline static HTML only. Computed CSS/hydrated DOM, scroll, LCP/CLS/INP, keyboard, screenshots and user timing NOT measured.",
+    "expected_urls": 1018,
+    "audited_pairs": 1018,
+    "parsed_pairs": 1018,
+    "lock_count": 27,
+    "locked_byte_identical": 27,
+    "affiliate_anchors_before": 3,
+    "affiliate_anchors_after": 3,
+    "managed_roots_before": 58,
+    "managed_roots_after": 58,
+    "file_problems": {
+      "raw_missing": [],
+      "candidate_missing": [],
+      "raw_extra": [],
+      "candidate_extra": [],
+      "lock_outside_sitemap": []
+    },
+    "page_problem_counts": {},
+    "totals": {
+      "visible_text_chars": {
+        "before": 1909670,
+        "after": 1805616
+      },
+      "duplicate_sentence_chars": {
+        "before": 11197,
+        "after": 10997
+      },
+      "duplicate_block_chars": {
+        "before": 5383,
+        "after": 5180
+      },
+      "paragraphs": {
+        "before": 12452,
+        "after": 11960
+      },
+      "max_paragraph_chars": {
+        "before": 198783,
+        "after": 198622
+      },
+      "visible_images": {
+        "before": 1124,
+        "after": 1122
+      },
+      "visible_tables": {
+        "before": 1152,
+        "after": 1151
+      },
+      "visible_svg": {
+        "before": 3,
+        "after": 3
+      },
+      "visible_meters": {
+        "before": 0,
+        "after": 650
+      },
+      "visible_forms": {
+        "before": 31,
+        "after": 31
+      },
+      "closed_details": {
+        "before": 349,
+        "after": 1016
+      },
+      "visible_h1": {
+        "before": 1018,
+        "after": 1018
+      }
+    }
+  },
+  "actual_stage": {
+    "stage_public_count": 1018,
+    "stage_html_including_404": 1019,
+    "stage_sitemap_bytes_equal_live": true,
+    "stage_sitemap_bytes_equal_baseline_stage": true,
+    "held_paths_absent_count": 25,
+    "locked_html_bytes_equal": 27,
+    "visibility_guard_bytes_equal": true,
+    "support_404_bytes_equal": true,
+    "baseline_removed_deferred_links": 80,
+    "candidate_removed_deferred_links": 80,
+    "publicationPerformed": false,
+    "candidate_sha": "c82e4326e0683e7522b39178c9079933406c4663"
+  },
+  "actual_stage_public_gate": {
+    "status": "PASS",
+    "scope": "Offline static HTML only. Computed CSS/hydrated DOM, scroll, LCP/CLS/INP, keyboard, screenshots and user timing NOT measured.",
+    "expected_urls": 1018,
+    "audited_pairs": 1018,
+    "parsed_pairs": 1018,
+    "lock_count": 27,
+    "locked_byte_identical": 27,
+    "affiliate_anchors_before": 3,
+    "affiliate_anchors_after": 3,
+    "managed_roots_before": 58,
+    "managed_roots_after": 58,
+    "file_problems": {
+      "raw_missing": [],
+      "candidate_missing": [],
+      "raw_extra": [],
+      "candidate_extra": [],
+      "lock_outside_sitemap": []
+    },
+    "page_problem_counts": {},
+    "totals": {
+      "visible_text_chars": {
+        "before": 1909670,
+        "after": 1805616
+      },
+      "duplicate_sentence_chars": {
+        "before": 11197,
+        "after": 10997
+      },
+      "duplicate_block_chars": {
+        "before": 5383,
+        "after": 5180
+      },
+      "paragraphs": {
+        "before": 12452,
+        "after": 11960
+      },
+      "max_paragraph_chars": {
+        "before": 198783,
+        "after": 198622
+      },
+      "visible_images": {
+        "before": 1124,
+        "after": 1122
+      },
+      "visible_tables": {
+        "before": 1152,
+        "after": 1151
+      },
+      "visible_svg": {
+        "before": 3,
+        "after": 3
+      },
+      "visible_meters": {
+        "before": 0,
+        "after": 650
+      },
+      "visible_forms": {
+        "before": 31,
+        "after": 31
+      },
+      "closed_details": {
+        "before": 349,
+        "after": 1016
+      },
+      "visible_h1": {
+        "before": 1018,
+        "after": 1018
+      }
+    }
+  },
+  "stage_local_receipt": {
+    "generatedAt": "2026-12-22T14:26:34.332Z",
+    "candidateSha": "c82e4326e0683e7522b39178c9079933406c4663",
+    "releaseType": "production-repair",
+    "approvalState": "OWNER_APPROVAL_REQUIRED",
+    "publicationPerformed": false,
+    "indexingPerformed": false,
+    "liveUrlCount": 1018,
+    "addedUrlCount": 0,
+    "stagedUrlCount": 1018,
+    "deferredUrlCount": 25,
+    "selectedPaths": [],
+    "deferredRedirects": 0,
+    "deferredWithoutRedirect": [
+      "/rex-raize-2026-hybrid-grade-price.html",
+      "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+      "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+      "/tanto-la650-2019-l-safety-vs-delete.html",
+      "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+      "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+      "/move-la850-2025-x-vs-g-parking-hold.html",
+      "/tanto-la650-2025-x-limited-dual-power-door.html",
+      "/cx5-kf-2017-feb-aug-safety.html",
+      "/replacement-sale-offer-range.html",
+      "/sale-loan-balance-purchase-cash.html",
+      "/first-year-car-cash-calendar.html",
+      "/car-insurance-deductible-compare.html",
+      "/new-vs-used-ownership-cost.html",
+      "/used-car-repair-history-display-check.html",
+      "/used-car-mileage-meter-replacement-check.html",
+      "/used-car-recall-status-before-purchase.html",
+      "/used-car-contract-cancellation-timing.html",
+      "/used-car-recycling-fee-estimate-check.html",
+      "/move-la850-2025-l-vs-x-slide-door.html",
+      "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+      "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+      "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+      "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html",
+      "/tanto-2022-funcross-vs-custom.html"
+    ],
+    "removedDeferredLinks": 80,
+    "checks": {
+      "liveUrlsPreserved": true,
+      "selfCanonical": true,
+      "noNoindex": true,
+      "localImagesPresent": true,
+      "runtimeDeferredLinksFiltered": true
+    }
+  },
+  "browser": "NOT TESTED: chromium executable absent, official Playwright Chromium download 403; no screenshots/performance/touch/interaction/dynamic ad impressions",
+  "deploy": "none"
+}

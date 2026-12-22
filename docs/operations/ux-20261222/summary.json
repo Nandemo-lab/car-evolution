@@ -1,7 +1,8 @@
 {
   "date_jst": "2026-12-22",
   "base_sha": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
-  "source": "live HTML via GET (no browser, no ad requests), offline transform of retained HTML; not a fresh Vite build",
+  "app_source_sha": "c82e4326e0683e7522b39178c9079933406c4663",
+  "source": "live HTML via GET (no browser/ad requests) and independently compiled source builds with local stage package, no runtime/browser",
   "fetch_count": 1018,
   "fetch_failed": 0,
   "default_candidate_changed": 991,
@@ -29,7 +30,7 @@
     "totals": {
       "visible_text_chars": {
         "before": 1909670,
-        "after": 1802120
+        "after": 1805616
       },
       "duplicate_sentence_chars": {
         "before": 11197,
@@ -87,13 +88,13 @@
     "metric_total": {
       "main_chars": {
         "before": 1961830,
-        "after": 1948099,
-        "change_percent": -0.7
+        "after": 1952086,
+        "change_percent": -0.5
       },
       "initial_source_chars": {
         "before": 1876479,
-        "after": 1768891,
-        "change_percent": -5.73
+        "after": 1772384,
+        "change_percent": -5.55
       },
       "duplicate_exact_paragraph_chars": {
         "before": 3099,
@@ -293,11 +294,11 @@
     },
     "購入判断ガイド": {
       "pages": 339,
-      "total_main_chars": 594192,
+      "total_main_chars": 595140,
       "median_main_chars": 1744,
       "max_main_chars": 3206,
       "total_exact_duplicate_chars": 392,
-      "total_cross_page_shared_exact_chars": 46000,
+      "total_cross_page_shared_exact_chars": 46948,
       "without_figures_tables_or_images": 23,
       "with_forms": 0,
       "median_chars_before_first_feature": 265.0,
@@ -310,11 +311,11 @@
     },
     "車種・グレード比較ガイド": {
       "pages": 463,
-      "total_main_chars": 763491,
-      "median_main_chars": 1620,
+      "total_main_chars": 765795,
+      "median_main_chars": 1622,
       "max_main_chars": 2923,
       "total_exact_duplicate_chars": 891,
-      "total_cross_page_shared_exact_chars": 60524,
+      "total_cross_page_shared_exact_chars": 62828,
       "without_figures_tables_or_images": 75,
       "with_forms": 0,
       "median_chars_before_first_feature": 352.0,
@@ -327,11 +328,11 @@
     },
     "維持費・売却・中古車ガイド": {
       "pages": 91,
-      "total_main_chars": 173341,
+      "total_main_chars": 173570,
       "median_main_chars": 1716,
       "max_main_chars": 3944,
       "total_exact_duplicate_chars": 0,
-      "total_cross_page_shared_exact_chars": 6581,
+      "total_cross_page_shared_exact_chars": 6810,
       "without_figures_tables_or_images": 8,
       "with_forms": 0,
       "median_chars_before_first_feature": 296,
@@ -344,7 +345,7 @@
     },
     "シミュレーター・入力機能": {
       "pages": 27,
-      "total_main_chars": 80965,
+      "total_main_chars": 81471,
       "median_main_chars": 3096,
       "max_main_chars": 4047,
       "total_exact_duplicate_chars": 0,
@@ -405,13 +406,13 @@
   "flags_after": {
     "long_source_main_over_2500_chars": 153,
     "form_late_over_800_source_chars": 1,
-    "shared_text_over_150_chars": 369,
+    "shared_text_over_150_chars": 407,
     "check_empty_missing_alt_for_intent": 87,
     "in_page_exact_repeat": 57,
     "no_static_visual_candidate": 106
   },
   "shared_template_chars_before": 151795,
-  "shared_template_chars_after": 128660,
+  "shared_template_chars_after": 132141,
   "forms_farthest_before": [
     {
       "url": "https://carvista.jp/car-tax-insurance-maintenance-budget.html",
@@ -617,11 +618,11 @@
     }
   ],
   "meter_pages": 157,
+  "actual_build_and_stage": "actual-build-and-stage.json",
   "not_measured": [
-    "full Vite build on exact candidate",
     "browser rendering, screenshot, viewport geometry",
     "LCP, CLS, INP, keyboard/touch UX",
-    "live dynamic advertisement 64 slots",
+    "dynamic advertisement visibility/interaction, although static 64 placements verified",
     "human 3/10/30 second test"
   ]
 }
