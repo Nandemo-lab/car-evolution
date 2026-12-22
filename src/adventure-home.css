@@ -153,3 +153,94 @@
 @media(prefers-reduced-motion:reduce){#home.home-adventure .home-adventure-paths .home-path,#home.home-adventure .mini-card{transition:none;transform:none!important;}}
 
 #home.home-adventure .home-adventure-tagline{color:var(--ad-gold)}
+
+/* CarVista Roadbook: an original photo-led editorial journey.
+   The classes isolate this experiment; no new dependencies or image requests. */
+#home.home-roadbook {--rb-paper:#f0eee6;--rb-ink:#12252c;--rb-orange:#f9a044;--rb-gold:#ffcf57;--rb-ocean:#204652;--rb-mint:#b7e4c8;background:var(--ad-ink)}
+#home.home-roadbook .home-hero{height:clamp(340px,34vw,490px);border-bottom:0;background:#0c191e}
+#home.home-roadbook .home-hero-image{object-position:50% 66%}
+#home.home-roadbook .home-hero::after{background:linear-gradient(90deg,#0c191ee0 0%,#0c191eaa 22%,#0c191e00 66%)}
+#home.home-roadbook .home-hero-copy{margin-bottom:38px;width:49%;max-width:650px}
+#home.home-roadbook .home-hero-title{font-size:clamp(34px,4.8vw,69px)}
+#home.home-roadbook .home-hero-desc{font-weight:500;margin-top:16px}
+#home.home-roadbook .roadbook-hero-cta{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:10px 18px;margin-top:18px;border-radius:4px;color:#0c191e;background:var(--rb-gold);text-decoration:none;font-size:15px;font-weight:800;text-shadow:none}
+#home.home-roadbook .roadbook-hero-cta span{font-size:20px}
+#home.home-roadbook .home-discovery{width:min(calc(100% - 72px),1224px);margin-top:0;padding:25px 0 0;}
+#home.home-roadbook .home-search-row{background:#fffdfa;border:0;box-shadow:none}
+#home.home-roadbook .home-adventure-paths{grid-template-columns:1fr 1fr 1.45fr;gap:10px}
+#home.home-roadbook .home-adventure-paths .home-path{border:1px solid #40545b!important;border-radius:6px;box-shadow:none;min-height:95px;}
+#home.home-roadbook .home-adventure-paths .home-path--year{background:#d8edfa}
+#home.home-roadbook .home-adventure-paths .home-path--maker{background:#b7e4c8}
+#home.home-roadbook .home-adventure-paths .home-path--compare{background:var(--rb-gold);border-color:var(--rb-gold)!important}
+#home.home-roadbook .home-path-cars{width:105px;height:70px;order:0}
+#home.home-roadbook .home-path-cars img{width:66px;height:47px;box-shadow:0 3px 5px #17292e67}
+#home.home-roadbook .home-path-cars img:first-child{left:0;top:2px;transform:rotate(-7deg)}
+#home.home-roadbook .home-path-cars img:last-child{right:0;bottom:3px;transform:rotate(6deg)}
+#home.home-roadbook .home-evolution{margin-top:26px;padding:26px 26px 22px;border-radius:5px;background:var(--rb-paper);color:var(--rb-ink);border:0;box-shadow:none}
+#home.home-roadbook .home-evolution-heading h2{color:var(--rb-ink);font-size:clamp(24px,3vw,38px);font-weight:900}
+#home.home-roadbook .home-evolution-heading h2::before{display:none}
+#home.home-roadbook .home-evolution-heading>a,#home.home-roadbook .home-evolution-heading>a strong{color:#254d5b}
+#home.home-roadbook .roadbook-story{display:flex;align-items:center;gap:17px;font-size:17px;margin:3px 0 16px;color:#29424a;font-weight:600;line-height:1.45}
+#home.home-roadbook .roadbook-story strong{white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:850;color:#0e3947;font-size:23px;}
+#home.home-roadbook .home-evolution-grid{gap:5px}
+#home.home-roadbook .home-evolution-era{display:block;background:#f0eee6;color:var(--rb-ink);border:0;border-radius:0;text-decoration:none;padding:0 0 5px}
+#home.home-roadbook .home-evolution-photo{border-radius:2px 2px 0 0;aspect-ratio:1.72;background:#1b252a;}
+#home.home-roadbook .home-evolution-era img{object-fit:cover;object-position:50% 57%;filter:brightness(1.13)}
+#home.home-roadbook .home-evolution-era>span{display:flex;gap:9px;align-items:baseline;font-family:Inter,system-ui,sans-serif;position:relative;color:var(--rb-ink);font-weight:800;border-top:5px solid var(--rb-ocean);padding:12px 9px 5px}
+#home.home-roadbook .home-evolution-era--80>span{border-color:#ba742d}
+#home.home-roadbook .home-evolution-era--90>span{border-color:#447a63}
+#home.home-roadbook .home-evolution-era strong{color:var(--rb-ink);font-size:25px;margin:0}
+#home.home-roadbook .roadbook-story-action{display:block;padding:0 8px 8px;min-height:28px;color:#294d59;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;line-height:1.35;}
+#home.home-roadbook .roadbook-story-action span{display:inline;color:inherit;font:inherit}
+#home.home-roadbook .home-evolution-era:hover .roadbook-story-action{color:#10252e}
+#home.home-roadbook .home-evolution-era:focus-visible{outline-color:#174b62}
+#home.home-roadbook .home-evolution-link{border:0;border-radius:3px;background:#214b59;color:#fffdfa;font-size:16px;padding:11px 14px;margin-top:8px;}
+#home.home-roadbook .home-evolution-link:hover{background:#163941}
+#home.home-roadbook .home-evolution-link:focus-visible{outline-color:#174b62}
+#home.home-roadbook .all-cars{margin-top:24px;}
+@media(max-width:699px){
+ #home.home-roadbook .home-hero{height:auto;min-height:0;display:block;background:#0d191e;}
+ #home.home-roadbook .home-hero picture{position:absolute;top:55px;left:0;right:0;bottom:auto;height:166px;overflow:hidden;}
+ #home.home-roadbook .home-hero-image{object-position:100% 71%;height:100%;width:100%;object-fit:cover}
+ #home.home-roadbook .home-hero::after{display:none}
+ #home.home-roadbook .home-hero-inner{height:auto;min-height:0;width:calc(100% - 32px);overflow:visible}
+ #home.home-roadbook .home-topbar{height:55px;flex:0 0 55px}
+ #home.home-roadbook .home-logo{font-size:27px}
+ #home.home-roadbook .home-logo::after{width:25px;height:3px;margin-top:3px}
+ #home.home-roadbook .home-menu-toggle{min-height:44px;min-width:44px;box-shadow:none}
+ #home.home-roadbook .home-hero-copy{margin:166px 0 0;padding:14px 0 13px;width:100%;max-width:none;text-shadow:none;}
+ #home.home-roadbook .home-hero-title{font-size:clamp(24px,6.4vw,29px);line-height:1.22}
+ #home.home-roadbook .home-hero-title br{display:none}
+ #home.home-roadbook .home-hero-desc{max-width:none;font-size:13px;line-height:1.4;margin:6px 0 0}
+ #home.home-roadbook .roadbook-hero-cta{margin-top:9px;min-height:44px;padding:9px 13px;font-size:13px;gap:10px}
+ #home.home-roadbook .roadbook-hero-cta span{font-size:18px}
+ #home.home-roadbook .home-discovery{width:calc(100% - 32px);padding-top:8px;}
+ #home.home-roadbook .home-adventure-paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #home.home-roadbook .home-adventure-paths .home-path{min-height:64px;padding:8px;gap:6px}
+ #home.home-roadbook .home-path-copy{font-size:15px}
+ #home.home-roadbook .home-path--compare{min-height:79px!important}
+ #home.home-roadbook .home-path-cars{width:89px;height:54px}
+ #home.home-roadbook .home-path-cars img{width:56px;height:40px;}
+ #home.home-roadbook .home-path--compare .home-path-copy{font-size:18px}
+ #home.home-roadbook .home-evolution{padding:14px 11px 11px;width:calc(100% - 24px);margin-top:20px;}
+ #home.home-roadbook .home-evolution-heading{margin:0 0 5px;gap:8px}
+ #home.home-roadbook .home-evolution-heading h2{font-size:20px!important}
+ #home.home-roadbook .home-evolution-heading>a{font-size:11px}
+ #home.home-roadbook .roadbook-story{display:block;line-height:1.34;margin:0 0 11px;font-size:13px}
+ #home.home-roadbook .roadbook-story strong{display:block;font-size:21px;margin-bottom:5px}
+ #home.home-roadbook .home-evolution-grid{gap:4px}
+ #home.home-roadbook .home-evolution-photo{aspect-ratio:1.4}
+ #home.home-roadbook .home-evolution-era>span{display:block;padding:6px 4px 4px;font-size:12px;border-top-width:4px}
+ #home.home-roadbook .home-evolution-era strong{font-size:18px}
+ #home.home-roadbook .roadbook-story-action{font-size:12px;min-height:37px;padding:0 4px 4px;overflow-wrap:anywhere}
+ #home.home-roadbook .home-evolution-link{min-height:44px;font-size:13px;margin-top:5px}
+ #home.home-roadbook .all-cars{margin-top:14px}
+}
+@media(max-width:360px){#home.home-roadbook .home-hero-title{font-size:21px}#home.home-roadbook .home-path-copy{font-size:14px}}
+/* The supplied image already provides a dark left half. On wide screens
+   retain the whole car instead of enlarging the grille into a hard crop. */
+@media(min-width:700px){
+ #home.home-roadbook .home-hero picture{left:23%}
+ #home.home-roadbook .home-hero-image{object-position:100% 57%}
+ #home.home-roadbook .home-hero::after{background:linear-gradient(90deg,#0c191e 0%,#0c191ef0 28%,#0c191e19 56%,#0c191e00 70%)}
+}

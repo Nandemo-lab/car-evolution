@@ -3,6 +3,7 @@ import { relative } from 'node:path'
 import { createHash } from 'node:crypto'
 import { specificFigureFor } from './ux-phase2-specific.mjs'
 import { applyPhase2Visual, PHASE2_VISUAL_CSS } from './ux-phase2-visual.mjs'
+import { cachedRouteCss, prioritizeVehicleHero } from './ux-performance.mjs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 const css = read('../src/ux-renewal.css')
@@ -329,8 +330,10 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   }
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
+  html=html.replace(/<body(?=[\s>])/i,'<body data-cv-adventure')
+  if(kind==='vehicle')html=prioritizeVehicleHero(html,path)
   if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
-  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+(visualApplied?PHASE2_VISUAL_CSS:'')+adventureCss+'</style></head>')
+  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+cachedRouteCss(css+(visualApplied?PHASE2_VISUAL_CSS:'')+adventureCss,kind,visualApplied)+'</style></head>')
 }
 export function uxRenewalPlugin(root){
   return { name:'carvista-ux-renewal-independent', transformIndexHtml:{ order:'post', handler(html,ctx){

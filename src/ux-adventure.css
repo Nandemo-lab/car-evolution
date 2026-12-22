@@ -1,7 +1,7 @@
 /* CarVista Driving Adventure — independent route-gated visual language.
  * Original motorsport wayfinding, not a reproduction of another website.
  * No remote assets, no layout/visibility changes to affiliate creatives. */
-body:has(main[data-cv-ux]) {
+body[data-cv-adventure] {
   background:#0d1b29;
   --cv-paper:#0d1b29; --cv-surface:#172d3d; --cv-ink:#f8f7ef;
   --cv-secondary:#c5d5db; --cv-line:#416172; --cv-gold:#92f2cd;
@@ -22,8 +22,7 @@ main[data-cv-ux] :is(a,button,input,select,textarea,summary):focus-visible{
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) {
   position:relative; isolation:isolate;
-  background:linear-gradient(120deg,#203b50 0%,#142a3b 68%,#1d3b45 100%);
-  border-radius:18px; border:1px solid #416172; border-left:5px solid var(--cv-accent);
+  border-radius:18px;
   padding:clamp(16px,3vw,30px);
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{

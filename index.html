@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="/src/adventure-home.css" />
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript></head>
   <body>
-    <main id="home" class="home-refresh home-adventure">
+    <main id="home" class="home-refresh home-adventure home-roadbook">
       <header class="home-hero">
         <picture>
           <source media="(max-width: 699px)" srcset="/src/assets/home/voxy-90-forest-20261202-mobile.webp" />
@@ -40,7 +40,7 @@
           </div>
           <div class="home-hero-copy">
             <h1 class="home-hero-title">クルマの進化が、<br /><span class="home-adventure-tagline">見てわかる。</span></h1>
-            <p class="home-hero-desc">歴代モデルの外観・年式・型式を比較。</p>
+            <p class="home-hero-desc">歴代モデルの外観・年式・型式を比較。</p><a class="roadbook-hero-cta" href="#home-evolution">VOXYの15年を見にいく <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </header>
@@ -58,7 +58,7 @@
           <nav class="home-shortcuts home-adventure-paths" aria-label="探し方">
             <a class="home-path home-path--year" href="#year-finder" data-open-year><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="2"></rect><path d="M9 3v8M23 3v8M4 13h24M10 18h3M18 18h3M10 23h3"></path></svg><span class="home-path-copy">年式から探す<small>初度登録年で絞る</small></span><b aria-hidden="true">›</b></a>
             <a class="home-path home-path--maker" href="#maker-filter"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 17 2-8h16l2 8 2 2v7H4v-7zM9 9l2-5h10l2 5M4 17h24M8 21h4M20 21h4M7 26v3M25 26v3"></path></svg><span class="home-path-copy">メーカー別<small>車種一覧から選ぶ</small></span><b aria-hidden="true">›</b></a>
-            <a class="home-path home-path--compare" href="/choose-two-vehicles.html"><span class="home-path-cars" aria-hidden="true"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" /><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" /></span><span class="home-path-copy">クルマを比較<small>燃費・サイズ・保有費</small></span><b aria-hidden="true">›</b></a>
+            <a class="home-path home-path--compare" href="/choose-two-vehicles.html"><span class="home-path-cars" aria-hidden="true"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" fetchpriority="low" /><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" fetchpriority="low" /></span><span class="home-path-copy">クルマを比較<small>燃費・サイズ・保有費</small></span><b aria-hidden="true">›</b></a>
           </nav>
         </div>
         <details class="home-year-disclosure" id="year-finder"><summary>年式から探す</summary>
@@ -74,10 +74,10 @@
             <h2 id="home-evolution-title">歴代モデルを見比べる</h2>
             <a href="/cars/voxy.html">TOYOTA <strong>VOXY</strong><span aria-hidden="true">›</span></a>
           </div>
-          <div class="home-evolution-grid">
-            <div class="home-evolution-era home-evolution-era--70"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2007年の70系を描いた制作ビジュアル" /></div><span>2007<strong>70系</strong></span></div>
-            <div class="home-evolution-era home-evolution-era--80"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-80-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2014年の80系を描いた制作ビジュアル" /></div><span>2014<strong>80系</strong></span></div>
-            <div class="home-evolution-era home-evolution-era--90"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2022年の90系を描いた制作ビジュアル" /></div><span>2022<strong>90系</strong></span></div>
+          <p class="roadbook-story"><strong>2007 → 2022</strong><span>15年で、顔つきはどう変わった？ ライトとグリルに注目。</span></p><div class="home-evolution-grid">
+            <a class="home-evolution-era home-evolution-era--70" href="/voxy-70-2007-vs-2010-face.html"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2007年の70系を描いた制作ビジュアル" fetchpriority="low" /></div><span>2007<strong>70系</strong></span><small class="roadbook-story-action">前期・改良後</small></a>
+            <a class="home-evolution-era home-evolution-era--80" href="/voxy-80-zenki-kouki.html"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-80-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2014年の80系を描いた制作ビジュアル" fetchpriority="low" /></div><span>2014<strong>80系</strong></span><small class="roadbook-story-action">前期・後期</small></a>
+            <a class="home-evolution-era home-evolution-era--90" href="/cars/voxy.html#compare"><div class="home-evolution-photo"><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="VOXY 2022年の90系を描いた制作ビジュアル" fetchpriority="low" /></div><span>2022<strong>90系</strong></span><small class="roadbook-story-action">歴代画像の比較</small></a>
           </div>
           <a class="home-evolution-link" href="/cars/voxy.html">VOXYの歴代モデルを詳しく見る <span aria-hidden="true">›</span></a>
         </section>
