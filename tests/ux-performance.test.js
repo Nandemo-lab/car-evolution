@@ -29,3 +29,16 @@ test('performance page hook only applies to unlocked public routes',()=>{
  assert.match(applyUxRenewal(page,'/'),/data-cv-adventure/)
  for(const path of [...lockedPaths,'/private-never-published.html'])assert.equal(applyUxRenewal(page,path),page)
 })
+
+test('only a single used critical font is preloaded for text-led pages, not image heroes', async()=>{
+ const {prioritizeTextFont}=await import('../scripts/ux-performance.mjs')
+ const main='<main><h1>題名</h1><p>説明</p></main>'
+ const html='<html><head><meta charset="UTF-8"><style>@font-face{src:url(/fonts/ZenKakuGothicNew-Regular.woff2)}@font-face{src:url(/fonts/ZenKakuGothicNew-Bold.woff2)}</style></head><body>'+main+'</body></html>'
+ const text=prioritizeTextFont(html,'guide',main)
+ assert.match(text,/href="\/fonts\/ZenKakuGothicNew-Regular.woff2" crossorigin="anonymous" data-cv-critical-font/)
+ assert.equal((text.match(/data-cv-critical-font/g)||[]).length,1)
+ assert.equal(prioritizeTextFont(text,'guide',main),text)
+ assert.match(prioritizeTextFont(html,'hub',main),/href="\/fonts\/ZenKakuGothicNew-Bold.woff2"/)
+ assert.equal(prioritizeTextFont(html,'guide',main.replace('</main>','<img src="/image.webp"></main>')),html)
+ assert.equal(prioritizeTextFont(html,'vehicle',main),html)
+})

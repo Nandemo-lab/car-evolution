@@ -50,3 +50,20 @@ export function prioritizeVehicleHero(html, path) {
  const replacement=selected.replace(/\bhref="[^"]+"/i,'href="'+image+'"').replace(/\s*\/?>$/, ' data-cv-runtime-hero>')
  return html.replace(selected,replacement)
 }
+
+// Text-led eligible pages get one early font request. Never compete with
+// already-prioritized image heroes, never preload all three font weights,
+// and retain font-display:swap. Avoid any change on locked/outside routes
+// (the caller's route gate runs first).
+export function prioritizeTextFont(html,kind,mainBlock) {
+ const regular=['reference','guide','calculator','cost']
+ if(kind!=='hub'&&!regular.includes(kind))return html
+ if(!/<h1\b/i.test(mainBlock)||/<link\b[^>]*\brel=["']preload["'][^>]*\bas=["'](?:image|font)["']/i.test(html))return html
+ const eager=[...mainBlock.matchAll(/<img\b[^>]*>/gi)].some(([img])=>/\bsrc=["']\//i.test(img)&&(!/\bloading=["']lazy["']/i.test(img)||/\bfetchpriority=["']high["']/i.test(img)))
+ if(eager)return html
+ const file='/fonts/ZenKakuGothicNew-'+(kind==='hub'?'Bold':'Regular')+'.woff2'
+ if(!html.includes(file)||!existsSync(new URL('../public'+file,import.meta.url)))return html
+ const link='<link rel="preload" as="font" type="font/woff2" href="'+file+'" crossorigin="anonymous" data-cv-critical-font>'
+ if(/<meta\b[^>]*\bcharset=["'][^"']+["'][^>]*>/i.test(html))return html.replace(/<meta\b[^>]*\bcharset=["'][^"']+["'][^>]*>/i,tag=>tag+link)
+ return html.replace(/<head\b[^>]*>/i,tag=>tag+link)
+}
