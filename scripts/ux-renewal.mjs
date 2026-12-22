@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
+import { specificFigureFor } from './ux-phase2-specific.mjs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 const css = read('../src/ux-renewal.css')
+const vehicleRuntime = read('../src/ux-vehicle-runtime.js')
 const publicPaths = new Set(JSON.parse(read('../docs/operations/ux-20261222-public-paths.json')))
 const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-review-20261220.json'))
 export const lockedPaths = new Set(lockDocument.lockReview.map(item => item.path))
@@ -76,15 +78,31 @@ const conciseCopy = new Map([
  ['現車での試し方は編集部の提案です。公表値は試験条件であり、実燃費、積載可能な荷物、雪道の安全、購入費用を保証しません。','現車確認は編集部の提案。公表値は試験条件で、実燃費・積載・雪道の安全・購入費用を保証しません。'],
  ['画像は外観を見比べる入口です。灯火、ドア、窓まわりの特徴は、同じ年式・グレードの公式写真および現車で照合してください。画像の表示倍率から実際の車体寸法、荷室、座席や安全装備は判断できません。','灯火・ドア・窓は同年式・グレードの公式写真と現車で照合。画像の倍率で外寸・荷室・座席・安全装備は判断できません。'],
 
+
+
 ])
-function shortenTemplates(html,main) {
+const phase2Copy = new Map([
+ ["リンク先は記載された発売・改良時点の資料です。ここで記した現車確認の手順は編集部の提案であり、メーカーによる特定の購入判断や積載・駐車の保証ではありません。購入車の装備は該当年次の公式諸元と実車を優先してください。", "出典は発売・改良時点。現車確認は編集部の提案で、メーカーによる購入判断・積載・駐車の保証ではありません。装備は該当年次の公式諸元と実車で確認。"],
+ ["改良前後の実車写真はメーカー公式資料のリンクから確認できます。写真は同じ外装系列、年次、グレード、駆動で揃えます。掲載する代表制作画像の車種・年次・細部の完全照合は未確認であり、純正部品・実寸・安全装備の証明ではありません。", "改良前後は外装系列・年次・グレード・駆動を揃えた公式写真で確認。制作画像の車種・年次・細部は完全照合未確認。純正部品・実寸・安全装備の証明ではありません。"],
+ ["ここで示す購入額、税・保険、金利、売却額はメーカー公表値ではありません。実際の見積書と契約条件に置き換え、候補の装備と現車状態を確認してください。", "購入額・税・保険・金利・売却額はメーカー公表値ではありません。見積書・契約条件に置き換え、装備と現車状態を確認。"],
+ ["発売日はメーカー発表時点の境界です。中古車の初度登録年月だけで製造時の仕様を断定できず、販売時の用品や交換部品も含まれます。", "発売日はメーカー発表時点の境界。初度登録年月だけで製造時の仕様は断定不可。販売時の用品・交換部品も確認。"],
+ ["メーカーの発表内容は発売時点です。後年の改良や対象個体の装着状態は、車台番号と取扱説明書・販売店で確認してください。", "発売時点の発表内容です。後年改良・個体の装着状態は車台番号・取扱説明書・販売店で確認。"],
+ ["中古車では写真に写らない装備や後付け部品があり得ます。見分けたい外観の特徴と、購入上の仕様・状態を別に照合してください。年式だけを根拠に定員や安全装備を確定しません。", "写真にない装備・後付け部品に注意。外観と購入時の仕様・状態は別に照合し、定員・安全装備は年式だけで断定しません。"],
+ ["発売・改良時の資料であり、表示画像は比較用の制作物です。価格、寸法、装備を判断する場合は候補の発売年・グレード・駆動方式を固定した公式諸元と販売店の現車で確認してください。", "資料は発売・改良時点、画像は比較用制作物。価格・寸法・装備は発売年・グレード・駆動方式を固定した公式諸元と現車で確認。"],
+ ["表の金額・期間は購入判断の仮定でありメーカー公表値ではありません。上の公式諸元は対象仕様の識別に使い、査定・保証・保険・借入の実額は契約書で置き換えてください。", "表の金額・期間は仮定で、メーカー公表値ではありません。公式諸元は仕様の識別用。査定・保証・保険・借入の実額は契約書で確認。"],
+ ["同じ条件で世代を変えて検討する場合は任意比較で対象世代を選べます。寸法が駐車枠に収まるかは公式仕様を確認してから実測値と照らします。", "世代変更は任意比較から。公式寸法を駐車枠の実測値と照合してください。"],
+ ["初度登録月や外観だけで断定せず、外装交換・特別仕様・メーカーオプションを含めて販売店へ確認します。", "初度登録月・外観だけで断定せず、外装交換・特別仕様・メーカーオプションを販売店で確認。"],
+ ["中古車情報を見ながらチェックできます。内容は外部へ送信しません。「この端末に保存」を選んだ場合だけ、このブラウザ内に残ります。", "中古車情報を見ながらチェック。外部送信はしません。「この端末に保存」を選んだ場合だけブラウザ内に残ります。"],
+ ["保存・ダウンロードにはJavaScriptが必要です。確認項目はこのまま読めます。", "確認項目は閲覧可。保存・ダウンロードはJavaScriptが必要です。"],
+])
+function shortenTemplates(html,main,copy=conciseCopy) {
  const edits=[]
  function visit(n) {
    if(n.tag==='p'&&!promo(range(html,n))){
      if(!n.children.length){
-       const replacement=conciseCopy.get(inner(html,n).trim())
+       const replacement=copy.get(inner(html,n).trim())
        if(replacement)edits.push({start:n.contentStart,end:n.close,value:replacement})
-     }else if(n.children.length===1&&n.children[0].tag==='a'&&plain(inner(html,n))==='照合済み制作画像はありません。メーカー公式発表の写真を確認し、発表年次と商談車の車台番号・正式グレードを対応づけてください。公式写真の色・用品・オプションが現車の標準装備と同じとは限りません。'){
+     }else if(copy===conciseCopy&&n.children.length===1&&n.children[0].tag==='a'&&plain(inner(html,n))==='照合済み制作画像はありません。メーカー公式発表の写真を確認し、発表年次と商談車の車台番号・正式グレードを対応づけてください。公式写真の色・用品・オプションが現車の標準装備と同じとは限りません。'){
        // Exact linked variant: preserve original anchor markup verbatim.
        const link=range(html,n.children[0])
        edits.push({start:n.contentStart,end:n.close,value:'照合済み制作画像はありません。'+link+'し、年次・車台番号・正式グレードを照合。色・用品・オプションは標準装備とは限りません。'})
@@ -134,6 +152,25 @@ function compareMeters(html,main) {
  }
  tableRows(main)
  return edits
+}
+// Six reviewed duplicate sections in published pages. Retain the first
+// byte-identical section and all original destinations. Fail closed on drift.
+const duplicateReviewed = new Map([
+  ['/aqua-nhp10-2011-vs-2014-face.html','安全装備をモデル年で確認'],
+  ['/aqua-nhp10-2014-vs-2017-face.html','安全装備をモデル年で確認'],
+  ['/harrier-30-2003-vs-2007-grille.html','安全装備をモデル年で確認'],
+  ['/move-2014-vs-2025-sliding-door.html','ドア以外の車庫条件も同時に確認'],
+  ['/roomy-2016-vs-2020-face.html','安全装備をモデル年で確認'],
+  ['/roox-b4-2020-vs-2023-face.html','安全装備をモデル年で確認'],
+])
+function removeExactReviewedDuplicate(html,main,path) {
+  const expected=duplicateReviewed.get(path)
+  if(!expected)return []
+  const matching=main.children.filter(n=>n.tag==='section'&&heading(html,n)===expected)
+  if(matching.length!==2||range(html,matching[0])!==range(html,matching[1]))return []
+  const block=range(html,matching[1])
+  if(promo(block)||/<(?:script|form|button|input|select|iframe|details)\b/i.test(block)||/\bid\s*=/i.test(block))return []
+  return [{start:matching[1].start,end:matching[1].end,value:''}]
 }
 function foldSources(html,main) {
   const changes=[]
@@ -213,9 +250,25 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
     else if(main&&kind==='vehicle')updated=replaceSpans(updated,vehicleDetails(updated,main))
     main=parse(updated)?.children[0]
     if(main&&['guide','cost','comparison'].includes(kind))updated=replaceSpans(updated,compareMeters(updated,main))
+    // Phase 2 is deliberately applied after the known phase-1 transformation.
+    main=parse(updated)?.children[0]
+    if(main){
+      const concise=replaceSpans(updated,shortenTemplates(updated,main,phase2Copy))
+      const retained=plain(concise.replace(/<!--[\s\S]*?-->|<(script|style|header|footer|nav)\b[\s\S]*?<\/\1\s*>/gi,'').replace(/&[^;]+;/g,' '))
+      if(retained.length>=950)updated=concise
+      main=parse(updated)?.children[0]
+      if(main)updated=replaceSpans(updated,removeExactReviewedDuplicate(updated,main,path))
+      main=parse(updated)?.children[0]
+      const specific=specificFigureFor(path,updated)
+      // Use the existing first-answer block; never interrupt the form or ads.
+      const firstAnswer=kind==='calculator' ? main?.children.find(n=>n.tag==='section'&&find(n,c=>c.tag==='form')) : main?.children.find(n=>hasClass(n,'guide-answer'))
+      if(specific&&firstAnswer&&!promo(range(updated,firstAnswer)))updated=replaceSpans(updated,[{start:firstAnswer.end,end:firstAnswer.end,value:specific}])
+
+    }
   }
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
+  if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
   return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+'</style></head>')
 }
 export function uxRenewalPlugin(root){

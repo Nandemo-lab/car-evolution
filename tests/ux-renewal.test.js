@@ -45,3 +45,27 @@ test('already short guides retain original copy rather than weakening existing q
  const result=applyUxRenewal(guide(answer+'<section>'+paragraph+'</section>'),'/parking-clearance.html')
  assert.ok(result.includes(paragraph))
 })
+
+test('only six reviewed paths lose a second byte-identical section, preserving the first source link',()=>{
+ const duplicate='<section><h2>安全装備をモデル年で確認</h2><p>装備は年次・型式で確認。</p><p><a href="/aqua-nhp10-2015-2018-safety-sense-pedestrian.html">公式確認表</a></p></section>'
+ const body=guide(answer+longEnough+duplicate+duplicate)
+ const changed=applyUxRenewal(body,'/aqua-nhp10-2014-vs-2017-face.html')
+ assert.equal(changed.split(duplicate).length-1,1)
+ assert.equal(applyUxRenewal(body,'/parking-clearance.html').split(duplicate).length-1,2)
+ const changedSecond=duplicate.replace('装備は','安全装備は')
+ assert.ok(applyUxRenewal(guide(answer+duplicate+changedSecond),'/aqua-nhp10-2014-vs-2017-face.html').includes(changedSecond))
+})
+test('runtime injection stays on eligible vehicle HTML, not other pages or SEO locks',()=>{
+ const car=doc('<main id="car-page"><h1>車種</h1></main>')
+ const eligible=applyUxRenewal(car,'/cars/noah.html')
+ assert.ok(eligible.includes('data-cv-ux-vehicle-runtime'))
+ assert.ok(!applyUxRenewal(guide(answer),'/parking-clearance.html').includes('data-cv-ux-vehicle-runtime'))
+ for(const path of lockedPaths)assert.equal(applyUxRenewal(car,path),car)
+})
+test('specific seat and parking visuals are fail-closed and do not infer individual seat layout', async()=>{
+ const {specificFigureFor}=await import('../scripts/ux-phase2-specific.mjs')
+ const a='2022年8月発売の3代目シエンタには5人乗りと7人乗りがあります。5人乗りの荷室と7人乗りの3列目は用途が違う'
+ assert.ok(specificFigureFor('/sienta-10-seats-used-check.html',a).includes('列数の概念図'))
+ assert.equal(specificFigureFor('/sienta-10-seats-used-check.html','5人乗り'), '')
+ assert.equal(specificFigureFor('/held-never-live.html',a), '')
+})

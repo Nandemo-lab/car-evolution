@@ -72,3 +72,87 @@ main[data-cv-ux=hub] .cv-ux-advanced summary { grid-column: 1 / -1; }
 }
 main[data-cv-ux] meter.cv-ux-meter { display:block; width:100%; max-width:112px; height:9px; margin:4px 0 0; accent-color:var(--cv-gold,#d6bd83); }
 main[data-cv-ux] .cv-ux-meter-hint { display:block; text-align:left; color:var(--cv-secondary,#b7b9b6); font-size:12px; padding:5px 0; }
+
+/* Phase 2: shorter interactive vehicle hero; the car engine still supplies
+   the actual source-derived generation timeline and model imagery. */
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap: 8px; width: min(calc(100% - 44px),1120px); margin: 12px auto 0;
+}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a {
+  display: grid; place-items: center; min-height: 44px; text-align: center;
+  padding: 7px 5px; border: 1px solid #79715b; border-radius: 6px;
+  text-decoration: none; font-size: 14px; font-weight: 600; color: #f4f3f0;
+}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a:first-child {
+  color: #141414; background: #d6bd83;
+}
+main[data-cv-ux=vehicle] .cv-ux-visual-policy {
+  width: min(calc(100% - 44px),1120px); margin: 8px auto; color: #b8bec7; font-size: 12px;
+}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-more { margin-top: 16px; }
+main[data-cv-ux=vehicle] .cv-ux-vehicle-more > div { margin-top: 12px; }
+main[data-cv-ux=vehicle] .hero { height: clamp(260px,42vh,440px); min-height: 260px; }
+@media(max-width:699px) {
+  main[data-cv-ux=vehicle] .hero { height: clamp(220px,30vh,300px); min-height: 220px; }
+  main[data-cv-ux=vehicle] .hero-copy { bottom: 15px; }
+  main[data-cv-ux=vehicle] .hero-image { object-fit: contain; object-position: 50% 10%; }
+  main[data-cv-ux=vehicle] .timeline { padding-top: 14px; }
+  main[data-cv-ux=vehicle] .cv-ux-vehicle-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main[data-cv-ux=vehicle] .timeline-heading { gap: 8px; }
+  main[data-cv-ux=vehicle] .hero-copy h1 { font-size: clamp(26px,8vw,36px); white-space: normal; }
+  main[data-cv-ux=directory].home-refresh .home-hero { height: 224px; }
+  main[data-cv-ux=directory].home-refresh .home-hero-image { height: 224px; }
+}
+
+/* Give optional tools separation without introducing new cards or ornaments. */
+main[data-cv-ux=hub] .comparison-notebook {
+  margin-block: 10px; border: 1px solid #42464b; border-radius: 6px;
+}
+main[data-cv-ux=hub] .comparison-notebook > summary {
+  min-height: 44px; padding: 10px 12px; cursor: pointer; font-size: 14px; line-height: 1.5;
+}
+main[data-cv-ux=hub] .comparison-notebook[open] > summary {
+  border-bottom: 1px solid #42464b;
+}
+main[data-cv-ux=hub] .cv-ux-form-actions { margin-top: 4px; margin-bottom: 14px; }
+main[data-cv-ux=hub] .cv-ux-form-actions button { border-radius: 5px; min-height: 48px; line-height: 1.35; }
+main[data-cv-ux=hub] .cv-ux-selection select { border-radius: 5px; padding-inline: 8px; }
+main[data-cv-ux=hub] .cv-ux-selection fieldset legend { font-size: 15px; }
+main[data-cv-ux=hub] .cv-ux-modes a { border-radius: 7px; }
+main[data-cv-ux=hub] .cv-ux-modes strong { font-size: 15px; }
+@media(max-width:699px) {
+  /* Real Chromium confirmed the fixed header is hidden until scroll.
+     Reclaim its unused initial reserved area only on eligible guides. */
+  main[data-cv-ux].sibling-guide { padding-top: 20px; }
+  main[data-cv-ux] .guide-table-wrap { min-width: 0; max-width: 100%; }
+  main[data-cv-ux] .guide-table-wrap table:not(:has(tr > :nth-child(4))) {
+    min-width: 0; width: 100%; table-layout: auto;
+  }
+  main[data-cv-ux] .guide-table-wrap table:not(:has(tr > :nth-child(4))) :is(th,td) {
+    padding: 8px 6px; font-size: 14px; overflow-wrap: anywhere;
+  }
+}
+
+/* Individual, data-anchored schematic diagrams. */
+main[data-cv-ux] .cv-ux-specific-figure {
+  margin: 18px 0 24px; padding: 16px; border: 1px solid #45484d; border-radius: 8px; background: #17191b;
+}
+main[data-cv-ux] .cv-ux-specific-figure figcaption { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+main[data-cv-ux] .cv-ux-specific-figure p { color: #bcc1c6; font-size: 12px; margin-block: 10px 0; }
+main[data-cv-ux] .cv-ux-seat-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+main[data-cv-ux] .cv-ux-seat-grid > div { min-width:0; display:grid; align-content:start; gap:8px; }
+main[data-cv-ux] .cv-ux-seat-grid strong { font-size: 16px; color:#e7d3a0; line-height:1.4; }
+main[data-cv-ux] .cv-ux-seat-grid > div > span { color:#d3d6d9; font-size: 13px; }
+main[data-cv-ux] .cv-ux-seat-rows { display:grid; gap:5px; border:1px solid #79715b; border-radius:12px; padding:9px; }
+main[data-cv-ux] .cv-ux-seat-rows span { display:block; background:#303238; border-radius:5px; padding: 7px; text-align:center; font-size:13px; }
+main[data-cv-ux] .cv-ux-garage-legend { display:flex; justify-content:space-between; gap:6px; color:#c6cbcf; font-size:12px; margin-bottom:13px; }
+main[data-cv-ux] .cv-ux-garage-row { margin-block:14px; }
+main[data-cv-ux] .cv-ux-garage-row > div:first-child { display:flex; justify-content:space-between; gap:8px; font-size:13px; }
+main[data-cv-ux] .cv-ux-garage-track { background:#303238; position:relative; height:20px; margin-top:7px; border-radius:4px; }
+main[data-cv-ux] .cv-ux-garage-width { display:block; height:100%; background:#bba36d; border-radius:4px; }
+main[data-cv-ux] .cv-ux-garage-limit { position:absolute; top:-4px; height:28px; width:2px; background:#f7f7f7; border-radius:2px; box-shadow:0 0 0 1px #161616; }
+main[data-cv-ux] .cv-ux-garage-figure p.cv-ux-garage-result { color:#f2dbac; font-weight:700; font-size:15px; }
+main[data-cv-ux] ol.steps { list-style:decimal; padding-left:1.75rem; }
+main[data-cv-ux] ol.steps > li { padding: 6px 0 10px; border-bottom:1px solid #45484d; margin-block:8px; }
+main[data-cv-ux] ol.steps > li::marker { color:#d6bd83; font-weight:700; }
