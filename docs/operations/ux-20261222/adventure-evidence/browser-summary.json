@@ -1,0 +1,55 @@
+{
+  "source_sha": "4e3d7a066713fdb8d348ef6010ce50a0bc00eeb3",
+  "build_exit": 0,
+  "tests": {
+    "pass": 1605,
+    "fail": 0
+  },
+  "stage_summary": {
+    "candidateSha": "4e3d7a066713fdb8d348ef6010ce50a0bc00eeb3",
+    "live": 1018,
+    "added": 0,
+    "staged": 1018,
+    "deferred": 25,
+    "redirects": 0,
+    "removedDeferredLinks": 80
+  },
+  "adventure-final-mobile": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 1018,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www10.a8.net": 54,
+      "www15.a8.net": 4,
+      "www19.a8.net": 6
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 64,
+    "visible_ad_anchors": 64,
+    "managed_roots": 58,
+    "interactions_passed": 0,
+    "interactions_total": 0
+  },
+  "adventure-final-representative": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 48,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www19.a8.net": 16,
+      "www15.a8.net": 8
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 24,
+    "visible_ad_anchors": 24,
+    "managed_roots": 8,
+    "interactions_passed": 8,
+    "interactions_total": 8
+  },
+  "limitations": "Lab local only. Original and phase2 mobile sweeps used different simultaneous load than phase3; LCP/CLS not field data. Main innerText contains select option strings, not exact human-visible characters. No INP or task completion test with users."
+}

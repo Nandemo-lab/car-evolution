@@ -1,0 +1,69 @@
+{
+  "scope": "Computed using sRGB relative luminance formula. Solid-palette main colors and representative timeline tag alpha composition only; no full WCAG conformance claim. Phase2/intermediate opacity values observed in Chromium computed style; final opacity from local generated CSS; final screenshot is separate verification. Gradient and photo backgrounds not represented.",
+  "pairs": [
+    {
+      "name": "heading",
+      "foreground": "#122b35",
+      "background": "#d7f2eb",
+      "ratio": 12.5
+    },
+    {
+      "name": "heading",
+      "foreground": "#122b35",
+      "background": "#ffcf74",
+      "ratio": 10.14
+    },
+    {
+      "name": "heading",
+      "foreground": "#122b35",
+      "background": "#ffe2a7",
+      "ratio": 11.73
+    },
+    {
+      "name": "heading",
+      "foreground": "#122b35",
+      "background": "#cfe3ff",
+      "ratio": 11.31
+    },
+    {
+      "name": "heading",
+      "foreground": "#122b35",
+      "background": "#ffcebb",
+      "ratio": 10.4
+    },
+    {
+      "name": "link",
+      "foreground": "#153e54",
+      "background": "#cfe3ff",
+      "ratio": 8.7
+    },
+    {
+      "name": "link",
+      "foreground": "#153e54",
+      "background": "#ffcebb",
+      "ratio": 8.0
+    },
+    {
+      "name": "mode label",
+      "foreground": "#f5f9f7",
+      "background": "#1a3547",
+      "ratio": 12.03
+    },
+    {
+      "name": "primary label",
+      "foreground": "#10212d",
+      "background": "#ffcf74",
+      "ratio": 11.3
+    }
+  ],
+  "timeline_tag": {
+    "model": {
+      "phase2-and-intermediate": 4.15,
+      "adventure-final-style": 9.08
+    },
+    "year": {
+      "phase2-and-intermediate": 3.86,
+      "adventure-final-style": 8.29
+    }
+  }
+}
