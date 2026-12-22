@@ -1,124 +1,122 @@
-/* CarVista Driving Adventure — independent route-gated visual language.
+/* CarVista Heritage D — independent route-gated visual language.
  * Original motorsport wayfinding, not a reproduction of another website.
  * No remote assets, no layout/visibility changes to affiliate creatives. */
 body[data-cv-adventure] {
-  background:#0d1b29;
-  --cv-paper:#0d1b29; --cv-surface:#172d3d; --cv-ink:#f8f7ef;
-  --cv-secondary:#c5d5db; --cv-line:#416172; --cv-gold:#92f2cd;
-  --cv-radius:14px; color:var(--cv-ink);
+  background:#091321;
+  --cv-paper:#091321; --cv-surface:#14253b; --cv-ink:#f1f5fb;
+  --cv-secondary:#c2cedb; --cv-line:#455b73; --cv-gold:#d9ff52;
+  --cv-radius:6px; color:var(--cv-ink);
 }
 main[data-cv-ux] {
-  --cv-road:#0d1b29; --cv-panel:#172d3d; --cv-mint:#92f2cd;
-  --cv-sun:#ffca69; --cv-sky:#a4c7ff; --cv-coral:#ffa78e;
-  --cv-accent:var(--cv-mint); --cv-ux-line:#416172;
+  --cv-road:#091321; --cv-panel:#14253b; --cv-mint:#d9ff52;
+  --cv-sun:#ffcb70; --cv-sky:#a4c7ff; --cv-coral:#ffb29a;
+  --cv-accent:var(--cv-mint); --cv-ux-line:#455b73;
   color:var(--cv-ink);
 }
-main[data-cv-ux="hub"],main[data-cv-ux="comparison"]{--cv-accent:var(--cv-sun)}
-main[data-cv-ux="guide"],main[data-cv-ux="reference"]{--cv-accent:var(--cv-sky)}
-main[data-cv-ux="calculator"],main[data-cv-ux="cost"]{--cv-accent:var(--cv-coral)}
-main[data-cv-ux] :is(h1,h2,h3){font-weight:800;letter-spacing:-.025em}
+main[data-cv-ux] :is(h1,h2,h3){font-weight:700;letter-spacing:-.025em}
 main[data-cv-ux] :is(a,button,input,select,textarea,summary):focus-visible{
   outline:3px solid var(--cv-accent);outline-offset:3px;
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) {
   position:relative; isolation:isolate;
-  border-radius:18px;
+  border-radius:8px;
   padding:clamp(16px,3vw,30px);
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{
-  color:#fffaf1; font-weight:850; text-wrap:balance;
+  color:#f5f8ff; font-weight:800; text-wrap:balance;
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(.guide-eyebrow,.comparison-eyebrow) {
   color:var(--cv-accent);opacity:1;
 }
-main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(p,.comparison-intro){color:#d5e4e7}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(p,.comparison-intro){color:#c2cedb}
 main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) {
-  background:#183849; border:1px solid #46697b; border-left:5px solid var(--cv-accent);
-  border-radius:14px;padding:16px; color:#f7f8f1;
+  background:#172b43; border:1px solid #536781; border-left:5px solid var(--cv-accent);
+  border-radius:6px;padding:16px; color:#f1f5fb;
 }
 main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) :is(h2,h3,strong) {color:var(--cv-accent)}
-main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) p {color:#f3f7f5}
-main[data-cv-ux] :is(.guide-nav,.comparison-actions) a:not([data-managed-affiliate]){color:#d0e3ed}
+main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) p {color:#f1f5fb}
+main[data-cv-ux] :is(.guide-nav,.comparison-actions) a:not([data-managed-affiliate]){color:#c2cedb}
 main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a) {
-  border-radius:12px; border-color:#5b7788; color:#f7f7f0;background:#1c3648;
+  border-radius:6px; border-color:#536781; color:#f1f5fb;background:#1c3550;
 }
 main[data-cv-ux] .cv-ux-modes a[aria-current=true],
 main[data-cv-ux] .cv-ux-form-actions button[type=submit],
 main[data-cv-ux] .cv-ux-vehicle-actions a:first-child{
-  background:var(--cv-accent);color:#10212d;border:1px solid var(--cv-accent);font-weight:800;
-  box-shadow:0 3px 0 #456474;
+  background:var(--cv-accent);color:#111f28;border:1px solid var(--cv-accent);font-weight:800;
+  box-shadow:0 3px 0 #30455f;
 }
-main[data-cv-ux] .cv-ux-form-actions button[type=submit]{border-radius:12px}
-main[data-cv-ux] .cv-ux-modes a[aria-current=true] span{color:#233947}
-main[data-cv-ux] .cv-ux-selection fieldset {border-radius:12px}
+main[data-cv-ux] .cv-ux-form-actions button[type=submit]{border-radius:6px}
+main[data-cv-ux] .cv-ux-modes a[aria-current=true] span{color:#111f28}
+main[data-cv-ux] .cv-ux-selection fieldset {border-radius:6px}
 main[data-cv-ux] .cv-ux-selection legend {color:var(--cv-accent);font-size:15px}
-main[data-cv-ux] .cv-ux-selection select{color:#f6f7ef;background:#172d3d;border:1px solid #658399;border-radius:10px}
-main[data-cv-ux] .cv-ux-detail{border-color:#416172}
+main[data-cv-ux] .cv-ux-selection select{color:#f6f7ef;background:#14253b;border:1px solid #657b94;border-radius:5px}
+main[data-cv-ux] .cv-ux-detail{border-color:#455b73}
 main[data-cv-ux] .cv-ux-detail>summary,main[data-cv-ux] .cv-ux-advanced>summary {color:var(--cv-accent)}
 main[data-cv-ux] :is(.comparison-card,.static-generation-grid>article,.cv-ux-specific-figure) {
-  background:#172d3d;border:1px solid #416172;border-radius:15px;
+  background:#14253b;border:1px solid #455b73;border-radius:8px;
 }
-main[data-cv-ux] :is(.comparison-card,.static-generation-grid>article) img {border-radius:12px 12px 0 0}
-main[data-cv-ux] .cv-ux-specific-figure{color:#f7f8f1}
+main[data-cv-ux] :is(.comparison-card,.static-generation-grid>article) img {border-radius:6px 12px 0 0}
+main[data-cv-ux] .cv-ux-specific-figure{color:#f1f5fb}
 main[data-cv-ux] :is(.cv-ux-seat-grid strong,.cv-ux-garage-figure p.cv-ux-garage-result){color:var(--cv-accent)}
-main[data-cv-ux] .cv-ux-seat-rows{border-color:#658399}
-main[data-cv-ux] :is(.cv-ux-seat-rows span,.cv-ux-garage-track){background:#28495e}
+main[data-cv-ux] .cv-ux-seat-rows{border-color:#657b94}
+main[data-cv-ux] :is(.cv-ux-seat-rows span,.cv-ux-garage-track){background:#243b57}
 main[data-cv-ux] .cv-ux-garage-width{background:var(--cv-mint)}
 main[data-cv-ux] .cv-ux-quick-diff strong{color:var(--cv-accent);font-weight:800}
-main[data-cv-ux] .cv-ux-quick-diff li{border-color:#517285}
-main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-bar{background:#37566a}
+main[data-cv-ux] .cv-ux-quick-diff li{border-color:#536781}
+main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-bar{background:#30455f}
 main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-optimum-value{background:var(--cv-sun)}
 main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-moz-meter-bar{background:var(--cv-sun)}
 main[data-cv-ux] .size-bars>div:first-child meter::-webkit-meter-optimum-value{background:var(--cv-sky)}
 main[data-cv-ux] .size-bars>div:first-child meter::-moz-meter-bar{background:var(--cv-sky)}
 main[data-cv-ux] ol.steps>li::marker{color:var(--cv-accent)}
-main[data-cv-ux=vehicle] .hero {background:#172b3a;border-bottom:3px solid var(--cv-mint)}
+main[data-cv-ux=vehicle] .hero {background:#14253b;border-bottom:3px solid var(--cv-mint)}
 main[data-cv-ux=vehicle] .timeline-heading h2{color:var(--cv-mint)}
-main[data-cv-ux=vehicle] .hero-copy h1{font-weight:850}
-main[data-cv-ux=directory] :is(.home-search-form,.home-search-row) {border-radius:15px}
-main[data-cv-ux=directory] .home-search-row button {background:var(--cv-mint);color:#10212d;font-weight:800}
-main[data-cv-ux=directory] .mini-card{border:1px solid #416172;background:#172d3d;border-radius:14px}
-main[data-cv-ux=directory] .comparison-links-grid a{color:#cfe0ed}
+main[data-cv-ux=vehicle] .hero-copy h1{font-weight:800}
+main[data-cv-ux=directory] :is(.home-search-form,.home-search-row) {border-radius:8px}
+main[data-cv-ux=directory] .home-search-row button {background:var(--cv-mint);color:#111f28;font-weight:800}
+main[data-cv-ux=directory] .mini-card{border:1px solid #455b73;background:#14253b;border-radius:6px}
+main[data-cv-ux=directory] .comparison-links-grid a{color:#c2cedb}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a,.cv-ux-form-actions button,.comparison-card,.mini-card){
    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
  }
  main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a,.cv-ux-form-actions button,.comparison-card,.mini-card):hover{
-   transform:translateY(-2px);border-color:var(--cv-accent);box-shadow:0 5px 0 #274655;
+   transform:translateY(-2px);border-color:var(--cv-accent);box-shadow:0 5px 0 #172b43;
  }
 }
 @media(max-width:699px){
- main[data-cv-ux] :is(.guide-hero,.comparison-hero){border-radius:14px;padding:13px 14px}
+ main[data-cv-ux] :is(.guide-hero,.comparison-hero){border-radius:6px;padding:13px 14px}
  main[data-cv-ux=comparison] .comparison-hero{margin-inline:12px}
  main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer){padding:12px}
 }
-/* Daylight panels: category-colored wayfinding separates tasks from the
-   midnight road backdrop. Keep tables, source notes and ad creatives calm. */
+/* D: one family, distinct information architecture. Existing creatives stay untouched. */
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) {
-  --cv-day:#d7f2eb;
-  background:var(--cv-day);
-  border:0; border-bottom:5px solid #80bdaf; border-left:0;
-  color:#122b35; box-shadow:0 4px 0 #0a1520;
+  background:linear-gradient(115deg,#1a304a,#122339 74%);border:1px solid #536781;
+  border-bottom:3px solid var(--cv-accent);box-shadow:none;
 }
-main[data-cv-ux=hub] .guide-hero{--cv-day:#ffcf74;border-bottom-color:#c58d37}
-main[data-cv-ux=comparison] :is(.guide-hero,.comparison-hero){--cv-day:#ffe2a7;border-bottom-color:#c58d37}
-main[data-cv-ux=guide] .guide-hero,main[data-cv-ux=reference] .guide-hero{--cv-day:#cfe3ff;border-bottom-color:#819fc9}
-main[data-cv-ux=calculator] .guide-hero,main[data-cv-ux=cost] .guide-hero{--cv-day:#ffcebb;border-bottom-color:#c88770}
-main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(h1,h2,h3,strong,p,.comparison-intro,.guide-eyebrow,.comparison-eyebrow){color:#122b35}
-main[data-cv-ux] :is(.guide-hero,.comparison-hero) a:not([data-managed-affiliate]){color:#153e54}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a{color:#f5f9f7;background:#1a3547;border-color:#1a3547}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true]{color:#152c35;background:#fff9e9;border-color:#fff9e9;box-shadow:0 3px 0 #b78a45}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a:not([aria-current=true]) :is(strong,span){color:#f5f9f7}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true] :is(strong,span){color:#122b35}
-main[data-cv-ux=hub] .cv-ux-selection fieldset{
-  background:#1d3547;padding:10px; border:1px solid #456a80;
-}
-main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child {border-top:3px solid var(--cv-sky)}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1 {font-size:clamp(26px,4.3vw,44px);line-height:1.24;}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) a:not([data-managed-affiliate]){color:#d9ff52}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a{color:#f5f8ff;background:#1c3550;border-color:#536781}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true]{color:#111f28;background:#d9ff52;border-color:#d9ff52;box-shadow:none}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true] :is(strong,span){color:#111f28}
+main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#14253b;padding:10px;border:1px solid #536781}
+main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child{border-top:3px solid var(--cv-sky)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:nth-child(2){border-top:3px solid var(--cv-sun)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child legend{color:var(--cv-sky)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:nth-child(2) legend{color:var(--cv-sun)}
 main[data-cv-ux=hub] .cv-ux-form-actions button[type=submit]{min-height:48px}
-/* Keep nonselected generation text readable; selection is conveyed by the
-   existing current state plus image treatment and outline. */
-main[data-cv-ux=vehicle] .timeline-item .timeline-tag {opacity:1}
-main[data-cv-ux=vehicle] .timeline-item[aria-current=true] {outline:2px solid var(--cv-mint);outline-offset:2px}
+main[data-cv-ux=vehicle] .hero{border-bottom:3px solid var(--cv-mint)}
+main[data-cv-ux=vehicle] .timeline-item .timeline-tag{opacity:1}
+main[data-cv-ux=vehicle] .timeline-item[aria-current=true]{outline:2px solid var(--cv-mint);outline-offset:2px}
+main[data-cv-ux=vehicle] .timeline-item[aria-current=true] :is(.timeline-year,.timeline-numeral){color:var(--cv-mint)}
+main[data-cv-ux=vehicle] .detail-image-wrap{border:1px solid #536781;border-radius:6px}
+main[data-cv-ux=vehicle] .detail-eyebrow{color:var(--cv-mint)}
+main[data-cv-ux=comparison] .comparison-card-meta{color:#c2cedb;opacity:1}
+main[data-cv-ux=comparison] .comparison-card-copy{padding:12px}
+main[data-cv-ux=calculator] .cv-ux-primary-tool{border-top-color:#d9ff52}
+@media(max-width:699px){
+ main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{font-size:clamp(24px,6.8vw,33px);overflow-wrap:anywhere}
+ main[data-cv-ux=comparison] .comparison-card-copy{padding:9px}
+}
+main[data-cv-ux=comparison] .comparison-hero .comparison-eyebrow{margin:22px 0 12px;color:var(--cv-accent);opacity:1}
+main[data-cv-ux=comparison] .comparison-hero .comparison-home{color:#c2cedb;opacity:1}
