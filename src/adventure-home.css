@@ -21,7 +21,7 @@
 #home.home-adventure .home-menu {z-index:10;background:var(--ad-panel);border:1px solid var(--ad-line);min-width:235px;border-radius:10px}
 #home.home-adventure .home-menu[hidden]{display:none}
 #home.home-adventure .home-hero-copy {position:relative;inset:auto;max-width:620px;margin:auto 0 42px;text-shadow:0 2px 8px #061017c2;text-align:left;}
-#home.home-adventure .home-hero-title {font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-size:clamp(37px,5.2vw,73px);line-height:1.12;letter-spacing:-.045em;font-weight:800;white-space:normal;margin:0;color:var(--ad-paper)}
+#home.home-adventure .home-hero-title {font-family:var(--cv-font,'Noto Sans JP',sans-serif);font-size:clamp(37px,5.2vw,73px);line-height:1.12;letter-spacing:-.045em;font-weight:800;white-space:normal;margin:0;color:var(--ad-paper)}
 #home.home-adventure .home-hero-desc {position:static;max-width:420px;width:auto;white-space:normal;font-size:clamp(16px,1.8vw,20px);line-height:1.5;font-weight:600;margin:18px 0 0;color:#f5f3eb;opacity:1}
 #home.home-adventure .home-dark-content {background:var(--ad-ink)}
 #home.home-adventure .home-discovery {position:relative;width:min(calc(100% - 72px),1224px);z-index:1;margin:20px auto 0;padding:0;}
@@ -108,8 +108,8 @@
  #home.home-adventure .home-logo{font-size:29px;}
  #home.home-adventure .home-logo::after{width:28px;height:4px;margin-top:5px;}
  #home.home-adventure .home-menu{top:55px;}
- #home.home-adventure .home-hero-copy{margin:auto 0 22px;max-width:235px;}
- #home.home-adventure .home-hero-title{font-size:clamp(26px,8.5vw,34px);line-height:1.19;}
+ #home.home-adventure .home-hero-copy{margin:auto 0 22px;max-width:min(100%,310px);}
+ #home.home-adventure .home-hero-title{font-size:clamp(25px,7.35vw,31px);line-height:1.19;}
  #home.home-adventure .home-hero-desc{margin:12px 0 0;font-size:14px;line-height:1.4;max-width:210px;}
  #home.home-adventure .home-discovery{margin-top:12px;}
  #home.home-adventure .home-search-form{margin-bottom:12px;}
@@ -151,3 +151,5 @@
 }
 @media(max-width:359px){#home.home-adventure .home-hero{height:251px;}#home.home-adventure .home-path svg{width:21px;height:21px;}#home.home-adventure .home-adventure-paths .home-path{gap:5px;padding:11px 7px;}#home.home-adventure .home-path-copy{font-size:14px;}#home.home-adventure .home-path-copy small{font-size:10px;}#home.home-adventure .home-path b{font-size:21px;}#home.home-adventure .home-evolution-heading h2{font-size:18px;}}
 @media(prefers-reduced-motion:reduce){#home.home-adventure .home-adventure-paths .home-path,#home.home-adventure .mini-card{transition:none;transform:none!important;}}
+
+#home.home-adventure .home-adventure-tagline{color:var(--ad-gold)}
