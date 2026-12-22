@@ -1,0 +1,234 @@
+{
+  "records": [
+    {
+      "variant": "before",
+      "bounded_expected": false,
+      "initial": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件",
+        "matched": 3135,
+        "total": 3135,
+        "options": 3136,
+        "value": "",
+        "expand_visible": false
+      },
+      "expanded": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件",
+        "matched": 3135,
+        "total": 3135,
+        "options": 3136,
+        "value": "",
+        "expand_visible": false
+      },
+      "all_keys_sha256": "0c7f3e8645ebd7ed0a7ed10ad5c1988213d5ab87db57650e33199c9d64782ffc",
+      "deep_key": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+      "search": {
+        "count_text": "一致する仕様 27 件／全 3,135 件",
+        "matched": 27,
+        "total": 3135,
+        "options": 28,
+        "value": "",
+        "expand_visible": false
+      },
+      "matching_keys_sha256": "24b634d3d69f974b740bd38bf7c9330762f683a6623a2e86e93d6504e4d5543b",
+      "selected": {
+        "value": "noah:3:representative",
+        "label": "NOAH 2022年1月 S-G ガソリン 2WD・7人乗り",
+        "dimensions": {
+          "carLength": "4695",
+          "carWidth": "1730",
+          "carHeight": "1895"
+        },
+        "source_text": "選択した仕様：NOAH 2022年1月 S-G ガソリン 2WD・7人乗り（6BA-MZRA90W）。車高：1,895 mm。車両重量：1,600 kg。メーカー公表の対象諸元",
+        "source_links": [
+          "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141645/"
+        ]
+      },
+      "narrowed": {
+        "count_text": "一致する仕様 0 件／全 3,135 件（選択中の仕様を保持）。車名や型式を短くして再検索してください。",
+        "matched": 0,
+        "total": 3135,
+        "options": 2,
+        "value": "noah:3:representative",
+        "expand_visible": false
+      },
+      "manual": {
+        "value": "",
+        "label": "自分で入力する",
+        "dimensions": {
+          "carLength": "",
+          "carWidth": "",
+          "carHeight": ""
+        },
+        "source_text": "数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。",
+        "source_links": []
+      },
+      "reset": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件",
+        "matched": 3135,
+        "total": 3135,
+        "options": 3136,
+        "value": "",
+        "expand_visible": false
+      },
+      "deep_state": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件",
+        "matched": 3135,
+        "total": 3135,
+        "options": 3136,
+        "value": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+        "expand_visible": false
+      },
+      "deep_selection": {
+        "value": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+        "label": "YARIS / VITZ 2026年3月 ハイブリッドX・1.5L・E-Four・5人乗り",
+        "dimensions": {
+          "carLength": "3950",
+          "carWidth": "1695",
+          "carHeight": "1510"
+        },
+        "source_text": "選択した仕様：YARIS / VITZ 2026年3月 ハイブリッドX・1.5L・E-Four・5人乗り（6AA-MXPH17）。車高：1,510 mm。車両重量：1,160 kg。メーカー公表の対象諸元",
+        "source_links": [
+          "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202603/10162187/"
+        ]
+      },
+      "calculation": "寸法の差\n\n前後方向の差：300 mm\n\n左右方向の差：400 mm\n\n中央に置いた場合の片側の差：200 mm\n\n高さ制限との差：200 mm\n\n入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。\n\n機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。",
+      "stale_invalidated": true,
+      "passed": true,
+      "network": {
+        "blocked": {},
+        "missing": {},
+        "fulfilled": {
+          ".html": 2,
+          ".js": 32,
+          ".css": 6,
+          ".woff2": 6,
+          ".webp": 4
+        },
+        "page_errors": []
+      }
+    },
+    {
+      "variant": "after",
+      "bounded_expected": true,
+      "initial": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件（先頭60件を表示。検索で絞れます）",
+        "matched": 3135,
+        "total": 3135,
+        "options": 61,
+        "value": "",
+        "expand_visible": true
+      },
+      "expanded": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件",
+        "matched": 3135,
+        "total": 3135,
+        "options": 3136,
+        "value": "",
+        "expand_visible": false
+      },
+      "all_keys_sha256": "0c7f3e8645ebd7ed0a7ed10ad5c1988213d5ab87db57650e33199c9d64782ffc",
+      "deep_key": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+      "search": {
+        "count_text": "一致する仕様 27 件／全 3,135 件",
+        "matched": 27,
+        "total": 3135,
+        "options": 28,
+        "value": "",
+        "expand_visible": false
+      },
+      "matching_keys_sha256": "24b634d3d69f974b740bd38bf7c9330762f683a6623a2e86e93d6504e4d5543b",
+      "selected": {
+        "value": "noah:3:representative",
+        "label": "NOAH 2022年1月 S-G ガソリン 2WD・7人乗り",
+        "dimensions": {
+          "carLength": "4695",
+          "carWidth": "1730",
+          "carHeight": "1895"
+        },
+        "source_text": "選択した仕様：NOAH 2022年1月 S-G ガソリン 2WD・7人乗り（6BA-MZRA90W）。車高：1,895 mm。車両重量：1,600 kg。メーカー公表の対象諸元",
+        "source_links": [
+          "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/202201/10141645/"
+        ]
+      },
+      "narrowed": {
+        "count_text": "一致する仕様 0 件／全 3,135 件（選択中の仕様を保持）。車名や型式を短くして再検索してください。",
+        "matched": 0,
+        "total": 3135,
+        "options": 2,
+        "value": "noah:3:representative",
+        "expand_visible": false
+      },
+      "manual": {
+        "value": "",
+        "label": "自分で入力する",
+        "dimensions": {
+          "carLength": "",
+          "carWidth": "",
+          "carHeight": ""
+        },
+        "source_text": "数値は手入力です。メーカーの対象年式・グレードの諸元表と照合してください。",
+        "source_links": []
+      },
+      "reset": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件（先頭60件を表示。検索で絞れます）",
+        "matched": 3135,
+        "total": 3135,
+        "options": 61,
+        "value": "",
+        "expand_visible": true
+      },
+      "deep_state": {
+        "count_text": "一致する仕様 3,135 件／全 3,135 件（先頭60件を表示。検索で絞れます）（選択中の仕様を保持）",
+        "matched": 3135,
+        "total": 3135,
+        "options": 62,
+        "value": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+        "expand_visible": true
+      },
+      "deep_selection": {
+        "value": "yaris:3:toyota-202603-yaris-hybrid-x-10162187",
+        "label": "選択中：YARIS / VITZ 2026年3月 ハイブリッドX・1.5L・E-Four・5人乗り",
+        "dimensions": {
+          "carLength": "3950",
+          "carWidth": "1695",
+          "carHeight": "1510"
+        },
+        "source_text": "選択した仕様：YARIS / VITZ 2026年3月 ハイブリッドX・1.5L・E-Four・5人乗り（6AA-MXPH17）。車高：1,510 mm。車両重量：1,160 kg。メーカー公表の対象諸元",
+        "source_links": [
+          "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-YARIS/202603/10162187/"
+        ]
+      },
+      "calculation": "寸法の差\n\n前後方向の差：300 mm\n\n左右方向の差：400 mm\n\n中央に置いた場合の片側の差：200 mm\n\n高さ制限との差：200 mm\n\n入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。\n\n機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。",
+      "stale_invalidated": true,
+      "passed": true,
+      "network": {
+        "blocked": {},
+        "missing": {},
+        "fulfilled": {
+          ".html": 2,
+          ".woff2": 6,
+          ".js": 32,
+          ".css": 6,
+          ".webp": 4
+        },
+        "page_errors": []
+      }
+    }
+  ],
+  "preservation": {
+    "all_keys_sha256_identical": true,
+    "matching_keys_sha256_identical": true,
+    "calculation_identical": true,
+    "deep_key_identical": true,
+    "selected_value_identical": true,
+    "selected_dimensions_identical": true,
+    "selected_source_links_identical": true,
+    "selected_source_text_identical": true,
+    "deep_selection_value_identical": true,
+    "deep_selection_dimensions_identical": true,
+    "deep_selection_source_links_identical": true,
+    "deep_selection_source_text_identical": true,
+    "total_identical": true
+  },
+  "passed": true
+}

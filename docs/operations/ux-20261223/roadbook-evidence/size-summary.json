@@ -1,0 +1,31 @@
+{
+  "source_sha": "2f4431288c77f472440b6b0a03477a387cf66499",
+  "scope": "991 eligible HTML files; local file byte and deterministic gzip measurements, not HTTP network speed.",
+  "eligible": 991,
+  "html": {
+    "before": 52475260,
+    "after": 40889843,
+    "change_pct": -22.08,
+    "median_before": 51932,
+    "median_after": 40204,
+    "decreased_pages": 991
+  },
+  "gzip": {
+    "before": 13735052,
+    "after": 11225885,
+    "change_pct": -18.27,
+    "median_before": 13566,
+    "median_after": 10987,
+    "decreased_pages": 991
+  },
+  "inline_ux_css": {
+    "before": 22036776,
+    "after": 10308517,
+    "change_pct": -53.22,
+    "median_before": 21950,
+    "median_after": 10058,
+    "decreased_pages": 991
+  },
+  "critical_font_routes": 893,
+  "runtime_hero_routes": 20
+}

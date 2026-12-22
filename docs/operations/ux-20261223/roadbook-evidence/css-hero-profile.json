@@ -1,0 +1,910 @@
+{
+  "scope": "Sequential, fresh contexts, randomized fixed seed, same browser, 390x844 and wait after load + fonts readiness; only local synthetic route fulfilment. Device lab measure, no network/cache realism or real-user inference. CDP durations seconds.",
+  "settle_ms": 600,
+  "records": 63,
+  "pages": {
+    "/cars/voxy.html": {
+      "phase2": {
+        "lcp_median": 988,
+        "fcp_median": 292,
+        "RecalcStyleDuration_median": 0.014,
+        "LayoutDuration_median": 0.476,
+        "ScriptDuration_median": 0.082,
+        "TaskDuration_median": 0.774,
+        "RecalcStyleCount_median": 7,
+        "LayoutCount_median": 8,
+        "lcp_samples": [
+          988,
+          444,
+          996
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 62.464,
+          "mean_rgb_abs_diff": 6.938
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 640,
+        "fcp_median": 484,
+        "RecalcStyleDuration_median": 0.013,
+        "LayoutDuration_median": 0.325,
+        "ScriptDuration_median": 0.077,
+        "TaskDuration_median": 0.545,
+        "RecalcStyleCount_median": 7,
+        "LayoutCount_median": 8,
+        "lcp_samples": [
+          632,
+          640,
+          1296
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 648,
+        "fcp_median": 324,
+        "RecalcStyleDuration_median": 0.018,
+        "LayoutDuration_median": 0.33,
+        "ScriptDuration_median": 0.071,
+        "TaskDuration_median": 0.48,
+        "RecalcStyleCount_median": 6,
+        "LayoutCount_median": 7,
+        "lcp_samples": [
+          524,
+          648,
+          1108
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "hero-image",
+            "cls": "hero-image",
+            "text": "VOXY",
+            "src": "http://carvista.test/images/top-cards/reviewed-20261202/voxy.webp"
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/choose-two-vehicles.html": {
+      "phase2": {
+        "lcp_median": 228,
+        "fcp_median": 228,
+        "RecalcStyleDuration_median": 0.019,
+        "LayoutDuration_median": 0.076,
+        "ScriptDuration_median": 0.129,
+        "TaskDuration_median": 0.44,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          228,
+          208,
+          804
+        ],
+        "lcp_elements": [
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 99.981,
+          "mean_rgb_abs_diff": 67.0896
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 228,
+        "fcp_median": 228,
+        "RecalcStyleDuration_median": 0.017,
+        "LayoutDuration_median": 0.109,
+        "ScriptDuration_median": 0.103,
+        "TaskDuration_median": 0.294,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          228,
+          184,
+          392
+        ],
+        "lcp_elements": [
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 228,
+        "fcp_median": 228,
+        "RecalcStyleDuration_median": 0.023,
+        "LayoutDuration_median": 0.077,
+        "ScriptDuration_median": 0.12,
+        "TaskDuration_median": 0.387,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          220,
+          228,
+          420
+        ],
+        "lcp_elements": [
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/about.html": {
+      "phase2": {
+        "lcp_median": 104,
+        "fcp_median": 104,
+        "RecalcStyleDuration_median": 0.002,
+        "LayoutDuration_median": 0.054,
+        "ScriptDuration_median": 0.011,
+        "TaskDuration_median": 0.116,
+        "RecalcStyleCount_median": 3,
+        "LayoutCount_median": 4,
+        "lcp_samples": [
+          76,
+          104,
+          288
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 100.0,
+          "mean_rgb_abs_diff": 1.5607
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 148,
+        "fcp_median": 148,
+        "RecalcStyleDuration_median": 0.003,
+        "LayoutDuration_median": 0.06,
+        "ScriptDuration_median": 0.023,
+        "TaskDuration_median": 0.191,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          148,
+          104,
+          492
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 240,
+        "fcp_median": 240,
+        "RecalcStyleDuration_median": 0.003,
+        "LayoutDuration_median": 0.185,
+        "ScriptDuration_median": 0.012,
+        "TaskDuration_median": 0.275,
+        "RecalcStyleCount_median": 3,
+        "LayoutCount_median": 4,
+        "lcp_samples": [
+          124,
+          284,
+          240
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/parking-clearance.html": {
+      "phase2": {
+        "lcp_median": 480,
+        "fcp_median": 480,
+        "RecalcStyleDuration_median": 0.047,
+        "LayoutDuration_median": 1.195,
+        "ScriptDuration_median": 0.333,
+        "TaskDuration_median": 1.802,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          688,
+          232,
+          480
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 98.409,
+          "mean_rgb_abs_diff": 72.4978
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 204,
+        "fcp_median": 204,
+        "RecalcStyleDuration_median": 0.04,
+        "LayoutDuration_median": 0.733,
+        "ScriptDuration_median": 0.139,
+        "TaskDuration_median": 1.024,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          180,
+          204,
+          500
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 356,
+        "fcp_median": 356,
+        "RecalcStyleDuration_median": 0.063,
+        "LayoutDuration_median": 0.858,
+        "ScriptDuration_median": 0.274,
+        "TaskDuration_median": 1.51,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          356,
+          328,
+          656
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/": {
+      "phase2": {
+        "lcp_median": 460,
+        "fcp_median": 460,
+        "RecalcStyleDuration_median": 0.017,
+        "LayoutDuration_median": 0.324,
+        "ScriptDuration_median": 0.144,
+        "TaskDuration_median": 0.731,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 12,
+        "lcp_samples": [
+          252,
+          1012,
+          460
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 96.656,
+          "mean_rgb_abs_diff": 68.0564
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 368,
+        "fcp_median": 368,
+        "RecalcStyleDuration_median": 0.019,
+        "LayoutDuration_median": 0.301,
+        "ScriptDuration_median": 0.122,
+        "TaskDuration_median": 0.718,
+        "RecalcStyleCount_median": 6,
+        "LayoutCount_median": 6,
+        "lcp_samples": [
+          284,
+          368,
+          416
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 436,
+        "fcp_median": 436,
+        "RecalcStyleDuration_median": 0.023,
+        "LayoutDuration_median": 0.245,
+        "ScriptDuration_median": 0.11,
+        "TaskDuration_median": 0.637,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 9,
+        "lcp_samples": [
+          192,
+          436,
+          640
+        ],
+        "lcp_elements": [
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          },
+          {
+            "tag": "IMG",
+            "id": "",
+            "cls": "home-hero-image",
+            "text": "黒いVOXY 90系を左前から描いた制作ビジュアル",
+            "src": "http://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp"
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/voxy-80-zenki-kouki.html": {
+      "phase2": {
+        "lcp_median": 508,
+        "fcp_median": 508,
+        "RecalcStyleDuration_median": 0.009,
+        "LayoutDuration_median": 0.276,
+        "ScriptDuration_median": 0.064,
+        "TaskDuration_median": 0.446,
+        "RecalcStyleCount_median": 7,
+        "LayoutCount_median": 9,
+        "lcp_samples": [
+          236,
+          556,
+          508
+        ],
+        "lcp_elements": [
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 85.595,
+          "mean_rgb_abs_diff": 66.0339
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 556,
+        "fcp_median": 556,
+        "RecalcStyleDuration_median": 0.011,
+        "LayoutDuration_median": 0.383,
+        "ScriptDuration_median": 0.052,
+        "TaskDuration_median": 0.584,
+        "RecalcStyleCount_median": 7,
+        "LayoutCount_median": 9,
+        "lcp_samples": [
+          220,
+          620,
+          556
+        ],
+        "lcp_elements": [
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 224,
+        "fcp_median": 224,
+        "RecalcStyleDuration_median": 0.006,
+        "LayoutDuration_median": 0.126,
+        "ScriptDuration_median": 0.042,
+        "TaskDuration_median": 0.227,
+        "RecalcStyleCount_median": 6,
+        "LayoutCount_median": 8,
+        "lcp_samples": [
+          212,
+          796,
+          224
+        ],
+        "lcp_elements": [
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "cls": "",
+            "text": "ZSはスポーティーなエアロ外装のグレードです。2017年7月前後の登録月や交換済みのバンパーだけで判定せず、車台番号に対応する製造時期と年式別装備表、販売個体の型式を販売店で照合してください。",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    },
+    "/car-tax-insurance-maintenance-budget.html": {
+      "phase2": {
+        "lcp_median": 228,
+        "fcp_median": 228,
+        "RecalcStyleDuration_median": 0.017,
+        "LayoutDuration_median": 0.189,
+        "ScriptDuration_median": 0.018,
+        "TaskDuration_median": 0.316,
+        "RecalcStyleCount_median": 5,
+        "LayoutCount_median": 7,
+        "lcp_samples": [
+          228,
+          464,
+          136
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "同じ車・利用期間・補償条件を選び、購入は期間末の売却、リースは満了時の返却として比べます。リース料金に含まれる税、車検、整備などは別払い欄に重ねて足さないでください。購入の車両代は現金購入なら購入総額",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "同じ車・利用期間・補償条件を選び、購入は期間末の売却、リースは満了時の返却として比べます。リース料金に含まれる税、車検、整備などは別払い欄に重ねて足さないでください。購入の車両代は現金購入なら購入総額",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "同じ車・利用期間・補償条件を選び、購入は期間末の売却、リースは満了時の返却として比べます。リース料金に含まれる税、車検、整備などは別払い欄に重ねて足さないでください。購入の車両代は現金購入なら購入総額",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 99.998,
+          "mean_rgb_abs_diff": 83.7415
+        },
+        "signature_equal": false
+      },
+      "control": {
+        "lcp_median": 252,
+        "fcp_median": 252,
+        "RecalcStyleDuration_median": 0.016,
+        "LayoutDuration_median": 0.375,
+        "ScriptDuration_median": 0.024,
+        "TaskDuration_median": 0.483,
+        "RecalcStyleCount_median": 5,
+        "LayoutCount_median": 7,
+        "lcp_samples": [
+          152,
+          940,
+          252
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "parent-opt": {
+        "lcp_median": 176,
+        "fcp_median": 176,
+        "RecalcStyleDuration_median": 0.025,
+        "LayoutDuration_median": 0.169,
+        "ScriptDuration_median": 0.018,
+        "TaskDuration_median": 0.325,
+        "RecalcStyleCount_median": 5,
+        "LayoutCount_median": 7,
+        "lcp_samples": [
+          176,
+          440,
+          172
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          }
+        ],
+        "passes": 3,
+        "pixel_diff_vs_control": {
+          "pixel_changed_pct": 0.0,
+          "mean_rgb_abs_diff": 0.0
+        },
+        "signature_equal": true
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "candidate_source_sha": "2f4431288c77f472440b6b0a03477a387cf66499 (stage log provenance)",
+  "scope": "Independent static reading of provided staged build; no deployment or active ads/browser network; source SHA not independently retrieved in this gate.",
+  "sitemap_public_count": 1018,
+  "sitemap_staged_count": 1018,
+  "sitemap_url_set_match": true,
+  "sitemap_order_match": true,
+  "base_staged_sitemap_bytes_match": true,
+  "held_count": 25,
+  "held_html_present": [],
+  "held_links_found": [],
+  "missing_public_html": [],
+  "unexpected_html_besides_404": [],
+  "locked_count": 27,
+  "locked_html_byte_differences": [],
+  "locked_direct_asset_refs": 390,
+  "locked_direct_asset_unique": 52,
+  "locked_direct_asset_differences": [],
+  "support_file_byte_differences": [],
+  "marker_counts": {
+    "data-affiliate-page-disclosure": {
+      "before": 64,
+      "after": 64,
+      "before_pages": 64,
+      "after_pages": 64
+    },
+    "data-managed-affiliate-root": {
+      "before": 58,
+      "after": 58,
+      "before_pages": 58,
+      "after_pages": 58
+    },
+    "data-cv-phase2-editorial": {
+      "before": 105,
+      "after": 105,
+      "before_pages": 105,
+      "after_pages": 105
+    },
+    "data-cv-phase2-visual": {
+      "before": 334,
+      "after": 334,
+      "before_pages": 161,
+      "after_pages": 161
+    },
+    "data-referral": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    },
+    "data-partner": {
+      "before": 3,
+      "after": 3,
+      "before_pages": 3,
+      "after_pages": 3
+    }
+  },
+  "ad_marker_count_differences_pages": [],
+  "editorial_expected_pages": 105,
+  "editorial_actual_pages": 105,
+  "editorial_missing": [],
+  "editorial_extra": [],
+  "editorial_multiple_nodes_pages": [],
+  "visual_expected_pages": 161,
+  "visual_actual_pages": 161,
+  "visual_missing": [],
+  "visual_extra": [],
+  "visual_kind_mismatch": [],
+  "visual_kind_nodes": {
+    "table-bars": 230,
+    "bar": 95,
+    "matrix": 9
+  },
+  "visual_kind_pages": {
+    "table-bars": 57,
+    "bar": 95,
+    "matrix": 9
+  },
+  "preservation_gate_status": "PASS",
+  "limitations": "No hydrated DOM, placement rules runtime, ad creative requests, visual/graph fidelity, keyboard, scrolling, rendered CLS/LCP/INP or user tests. Static markers and source-distance text are not ad visibility or actual user experience.",
+  "adventure_css_routes_before": 991,
+  "adventure_css_routes_after": 991,
+  "adventure_css_hashes": {
+    "aa3a5e22cdb5476bce39046ca125a09accb0521849743dada17b50a90144e99d": 4,
+    "3b2169b95344b355441754fc76334dfb726f84c646b56b9199d63557442334cd": 681,
+    "0cdd2a85736688fb3e365ebead58ba89def440e1ec4566ae21d25e869fc3154c": 81,
+    "295c5fb5e12a3567cf485e4f700d6c1dee3ca1f07fba0bfd78b398c67805abeb": 109,
+    "0b96d84a4b1c44fc100eff00d889d0d0d73b8b6baccdacc61e314ba03792dec9": 29,
+    "8b7d03c492cc79089e43f53857e7e55fd27b3cbc21b2d84a8a856404ef83bbfc": 28,
+    "f30beb5531a26d02bebe1783d19a37d90a5f99ce20cb8c810c2e1c99a3faa17b": 12,
+    "1e39776863c3966ab9406c87eb5305527849486a16a0d28f6f5901857eedd578": 11,
+    "6a3f6f1daa2019ee5494f2b52bc716a57c8d559937a10248d9c8dc5368e00278": 14,
+    "b4efed3f26e61c912848ee1e5ce710573174334591d3edf79512d2405cc9825c": 20,
+    "d0a1044afdee40bf3d5bc01a1094486526a5a4402845f7323f61446d9d2a0489": 1,
+    "01a6545c474b2327754e860d71933fe99f99632b1b207832cb713092ac8739f0": 1
+  },
+  "adventure_css_sizes_utf8": {
+    "9993": 4,
+    "10058": 681,
+    "10057": 81,
+    "11795": 109,
+    "12057": 29,
+    "10320": 28,
+    "11916": 12,
+    "11794": 11,
+    "10179": 14,
+    "11952": 20,
+    "15419": 1,
+    "10471": 1
+  },
+  "adventure_css_main_kind": {
+    "reference": 4,
+    "guide": 790,
+    "cost": 92,
+    "comparison": 57,
+    "calculator": 26,
+    "vehicle": 20,
+    "hub": 1,
+    "directory": 1
+  },
+  "adventure_css_unexpected_routes": [],
+  "adventure_css_missing_unlocked": [],
+  "adventure_css_held": [],
+  "adventure_body_marker_count": 991,
+  "adventure_body_marker_mismatch": [],
+  "css_marker_failures": [],
+  "critical_font_hints_pages": 893,
+  "critical_font_hints_by_file": {
+    "/fonts/ZenKakuGothicNew-Regular.woff2": 892,
+    "/fonts/ZenKakuGothicNew-Bold.woff2": 1
+  },
+  "runtime_hero_hints_pages": 20,
+  "runtime_hero_hints": {
+    "cars/aqua.html": "/images/top-cards/aqua.webp",
+    "cars/corolla-cross.html": "/images/top-cards/corolla-cross.webp",
+    "cars/e-sky.html": "/images/top-cards/e-sky.webp",
+    "cars/elgrand.html": "/images/top-cards/elgrand.webp",
+    "cars/forester.html": "/images/top-cards/forester.webp",
+    "cars/freed.html": "/images/top-cards/freed.webp",
+    "cars/insight.html": "/images/top-cards/insight.webp",
+    "cars/jimny.html": "/images/top-cards/jimny.webp",
+    "cars/kicks.html": "/images/top-cards/kicks.webp",
+    "cars/land-cruiser-fj.html": "/images/top-cards/land-cruiser-fj.webp",
+    "cars/move.html": "/images/top-cards/move.webp",
+    "cars/n-one.html": "/images/top-cards/n-one.webp",
+    "cars/noah.html": "/images/top-cards/reviewed-20261202/noah.webp",
+    "cars/pajero.html": "/images/top-cards/pajero.webp",
+    "cars/rav4.html": "/images/top-cards/rav4.webp",
+    "cars/roomy.html": "/images/top-cards/roomy.webp",
+    "cars/super-one.html": "/images/top-cards/super-one.webp",
+    "cars/tanto.html": "/images/top-cards/tanto.webp",
+    "cars/voxy.html": "/images/top-cards/reviewed-20261202/voxy.webp",
+    "cars/yaris.html": "/images/top-cards/yaris.webp"
+  },
+  "preload_failures": [],
+  "preload_unapproved_images": [],
+  "approved_asset_registry_count": 364,
+  "approved_stage_failures": [],
+  "font_stage_failures": [],
+  "status": "PASS",
+  "preload_changes_count": 913
+}

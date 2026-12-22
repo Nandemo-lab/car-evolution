@@ -1,0 +1,36 @@
+{
+  "candidateSha": "2f4431288c77f472440b6b0a03477a387cf66499",
+  "source": "exact-checkout/staged-roadbook-release-local",
+  "algorithm": "sha256 of UTF-8 text manifest sorted lexicographically by POSIX relative path; each line: hex SHA256, 2 spaces, path, LF. Evidence phase-n-release-manifest.json excluded, stage unchanged.",
+  "payload_files": 1596,
+  "payload_bytes": 329797964,
+  "payload_sha256": "e0293f9ed97aeecd746a272bcdea4e1b478797258fb95ab70582c1b50c7eb04d",
+  "stage_total_files": 1597,
+  "excluded_evidence_manifest_sha256": "17904c70a71a9f5a9638140fb1f9768e4f537b072afbf84dc085dd03e68f6e65",
+  "payload_symlinks": [],
+  "held_paths_in_manifest": 25,
+  "manifest_held_set_equal": true,
+  "held_paths_in_payload": [],
+  "manifest_summary": {
+    "releaseType": "production-repair",
+    "approvalState": "OWNER_APPROVAL_REQUIRED",
+    "publicationPerformed": false,
+    "indexingPerformed": false,
+    "liveUrlCount": 1018,
+    "addedUrlCount": 0,
+    "stagedUrlCount": 1018,
+    "deferredUrlCount": 25,
+    "deferredRedirects": 0,
+    "removedDeferredLinks": 80,
+    "checks": {
+      "liveUrlsPreserved": true,
+      "selfCanonical": true,
+      "noNoindex": true,
+      "localImagesPresent": true,
+      "runtimeDeferredLinksFiltered": true
+    }
+  },
+  "max_asset_bytes": 2315482,
+  "production_sitemap_sha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48",
+  "evidence_scope": "local package only, not a protected deploy receipt or authenticated live observation"
+}

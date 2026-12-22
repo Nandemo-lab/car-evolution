@@ -1,0 +1,327 @@
+{
+  "scope": "Sequential, fresh contexts, randomized fixed seed, same browser, 390x844 and wait after load + fonts readiness; only local synthetic route fulfilment. Device lab measure, no network/cache realism or real-user inference. CDP durations seconds.",
+  "settle_ms": 600,
+  "records": 24,
+  "pages": {
+    "/about.html": {
+      "parent-opt": {
+        "lcp_median": 208,
+        "fcp_median": 208,
+        "RecalcStyleDuration_median": 0.002,
+        "LayoutDuration_median": 0.058,
+        "ScriptDuration_median": 0.011,
+        "TaskDuration_median": 0.194,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          116,
+          268,
+          208
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "font-preload": {
+        "lcp_median": 132,
+        "fcp_median": 132,
+        "RecalcStyleDuration_median": 0.003,
+        "LayoutDuration_median": 0.046,
+        "ScriptDuration_median": 0.023,
+        "TaskDuration_median": 0.157,
+        "RecalcStyleCount_median": 3,
+        "LayoutCount_median": 4,
+        "lcp_samples": [
+          128,
+          132,
+          172
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "about-text",
+            "text": "CarVistaが独立して編集・運営しています。メーカーの公式サイトや販売店ではありません。記事の訂正、画像の指摘、サイトの不具合は、公開しているお問い合わせ窓口から対象URLと該当箇所をお知らせくだ",
+            "src": null
+          }
+        ],
+        "passes": 3
+      }
+    },
+    "/choose-two-vehicles.html": {
+      "parent-opt": {
+        "lcp_median": 224,
+        "fcp_median": 224,
+        "RecalcStyleDuration_median": 0.016,
+        "LayoutDuration_median": 0.06,
+        "ScriptDuration_median": 0.059,
+        "TaskDuration_median": 0.189,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          224,
+          232,
+          184
+        ],
+        "lcp_elements": [
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "font-preload": {
+        "lcp_median": 180,
+        "fcp_median": 180,
+        "RecalcStyleDuration_median": 0.01,
+        "LayoutDuration_median": 0.046,
+        "ScriptDuration_median": 0.124,
+        "TaskDuration_median": 0.281,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          180,
+          264,
+          172
+        ],
+        "lcp_elements": [
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          },
+          {
+            "tag": "H1",
+            "id": "",
+            "cls": "",
+            "text": "車種・グレード比較と保有費シミュレーター",
+            "src": null
+          }
+        ],
+        "passes": 3
+      }
+    },
+    "/parking-clearance.html": {
+      "parent-opt": {
+        "lcp_median": 240,
+        "fcp_median": 240,
+        "RecalcStyleDuration_median": 0.035,
+        "LayoutDuration_median": 0.651,
+        "ScriptDuration_median": 0.129,
+        "TaskDuration_median": 0.915,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          196,
+          240,
+          256
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "font-preload": {
+        "lcp_median": 208,
+        "fcp_median": 208,
+        "RecalcStyleDuration_median": 0.033,
+        "LayoutDuration_median": 0.192,
+        "ScriptDuration_median": 0.133,
+        "TaskDuration_median": 0.497,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 5,
+        "lcp_samples": [
+          164,
+          208,
+          244
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "車両の全長・全幅・全高を、購入する個体に対応するメーカーの仕様表で確認してください。駐車場の幅・奥行きと、屋根やゲートの高さを実測し、寸法の差を表示します。",
+            "src": null
+          }
+        ],
+        "passes": 3
+      }
+    },
+    "/car-tax-insurance-maintenance-budget.html": {
+      "parent-opt": {
+        "lcp_median": 172,
+        "fcp_median": 172,
+        "RecalcStyleDuration_median": 0.012,
+        "LayoutDuration_median": 0.168,
+        "ScriptDuration_median": 0.023,
+        "TaskDuration_median": 0.307,
+        "RecalcStyleCount_median": 5,
+        "LayoutCount_median": 7,
+        "lcp_samples": [
+          148,
+          172,
+          384
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          }
+        ],
+        "passes": 3
+      },
+      "font-preload": {
+        "lcp_median": 156,
+        "fcp_median": 156,
+        "RecalcStyleDuration_median": 0.009,
+        "LayoutDuration_median": 0.087,
+        "ScriptDuration_median": 0.109,
+        "TaskDuration_median": 0.376,
+        "RecalcStyleCount_median": 4,
+        "LayoutCount_median": 6,
+        "lcp_samples": [
+          156,
+          128,
+          256
+        ],
+        "lcp_elements": [
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          },
+          {
+            "tag": "P",
+            "id": "",
+            "cls": "",
+            "text": "公式のJC08燃費は仕様を固定して計算できます。一方、保険料は運転者条件と補償、整備費は個体状態、税金は登録時期などで変わります。これらをメーカー諸元から勝手に補わず、見積りと自分の仮定で年額を入力し",
+            "src": null
+          }
+        ],
+        "passes": 3
+      }
+    }
+  }
+}
