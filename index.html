@@ -16,9 +16,10 @@
          build+dev time by the seo-inject Vite plugin (see vite.config.js),
          which aggregates every src/cars/*.js file for the JSON-LD list of
          published vehicles. Do not hand-add SEO tags here. -->
+    <link rel="stylesheet" href="/src/adventure-home.css" />
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript></head>
   <body>
-    <main id="home" class="home-refresh">
+    <main id="home" class="home-refresh home-adventure">
       <header class="home-hero">
         <picture>
           <source media="(max-width: 699px)" srcset="/src/assets/home/voxy-90-forest-20261202-mobile.webp" />
@@ -54,9 +55,10 @@
             </div>
             <div id="model-results" data-model-results aria-live="polite"></div>
           </form>
-          <nav class="home-shortcuts" aria-label="探し方">
-            <a href="#year-finder" data-open-year><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="2"></rect><path d="M9 3v8M23 3v8M4 13h24M10 18h3M18 18h3M10 23h3"></path></svg><span>年式から探す</span><b aria-hidden="true">›</b></a>
-            <a href="#maker-filter"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 17 2-8h16l2 8 2 2v7H4v-7zM9 9l2-5h10l2 5M4 17h24M8 21h4M20 21h4M7 26v3M25 26v3"></path></svg><span>メーカーから探す</span><b aria-hidden="true">›</b></a>
+          <nav class="home-shortcuts home-adventure-paths" aria-label="探し方">
+            <a class="home-path home-path--year" href="#year-finder" data-open-year><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="2"></rect><path d="M9 3v8M23 3v8M4 13h24M10 18h3M18 18h3M10 23h3"></path></svg><span class="home-path-copy">年式から探す<small>初度登録年で絞る</small></span><b aria-hidden="true">›</b></a>
+            <a class="home-path home-path--maker" href="#maker-filter"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 17 2-8h16l2 8 2 2v7H4v-7zM9 9l2-5h10l2 5M4 17h24M8 21h4M20 21h4M7 26v3M25 26v3"></path></svg><span class="home-path-copy">メーカーから探す<small>メーカー別の車種一覧</small></span><b aria-hidden="true">›</b></a>
+            <a class="home-path home-path--compare" href="/choose-two-vehicles.html"><span class="home-path-cars" aria-hidden="true"><img src="/images/cars/voxy/top-70-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" /><img src="/images/cars/voxy/top-90-standard-v3.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" /></span><span class="home-path-copy">クルマを比較<small>燃費・サイズ・保有費</small></span><b aria-hidden="true">›</b></a>
           </nav>
         </div>
         <details class="home-year-disclosure" id="year-finder"><summary>年式から探す</summary>
@@ -67,7 +69,7 @@
           <noscript><p class="year-finder-noscript">JavaScriptを使わない場合は、下の「掲載中の型式を一覧から探す」から各車種の販売期間と型式を確認できます。</p></noscript>
         </section>
         </details>
-        <section class="home-evolution" id="home-evolution" aria-labelledby="home-evolution-title">
+        <section class="home-evolution home-adventure-timeline" id="home-evolution" aria-labelledby="home-evolution-title">
           <div class="home-evolution-heading">
             <h2 id="home-evolution-title">歴代モデルを見比べる</h2>
             <a href="/cars/voxy.html">TOYOTA <strong>VOXY</strong><span aria-hidden="true">›</span></a>

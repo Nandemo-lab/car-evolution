@@ -6,6 +6,7 @@ import { applyPhase2Visual, PHASE2_VISUAL_CSS } from './ux-phase2-visual.mjs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 const css = read('../src/ux-renewal.css')
+const adventureCss = read('../src/ux-adventure.css')
 const editorialManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-editorial.json')).pages.map(entry=>[entry.path==='index.html'?'/':'/'+entry.path,entry]))
 const visualManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-visual.json')).entries.map(entry=>['/'+entry.path,entry]))
 const vehicleRuntime = read('../src/ux-vehicle-runtime.js')
@@ -329,7 +330,7 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
   if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
-  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+(visualApplied?PHASE2_VISUAL_CSS:'')+'</style></head>')
+  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+(visualApplied?PHASE2_VISUAL_CSS:'')+adventureCss+'</style></head>')
 }
 export function uxRenewalPlugin(root){
   return { name:'carvista-ux-renewal-independent', transformIndexHtml:{ order:'post', handler(html,ctx){
