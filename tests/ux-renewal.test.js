@@ -69,3 +69,25 @@ test('specific seat and parking visuals are fail-closed and do not infer individ
  assert.equal(specificFigureFor('/sienta-10-seats-used-check.html','5人乗り'), '')
  assert.equal(specificFigureFor('/held-never-live.html',a), '')
 })
+test('reviewed child disclosure needs exact text hash, preserves retained heading, and refuses protected elements',async()=>{
+ const {foldReviewedEditorial}=await import('../scripts/ux-renewal.mjs')
+ const {createHash}=await import('node:crypto')
+ const html='<main><section><h2>見出し</h2><p>個別根拠</p><p><a href="/x.html">出典</a></p></section></main>'
+ const sha=createHash('sha256').update('見出し個別根拠出典').digest('hex')
+ const entry={scope:'release_candidate',status:'candidate',target:{built_xpath:'/html/body/main/section',built_text_sha256:sha,fold_child_xpaths_built:['/html/body/main/section/p[1]'],retain_child_xpaths_built:['/html/body/main/section/h2','/html/body/main/section/p[2]'],summary_label:'詳細根拠'}}
+ let result=foldReviewedEditorial(html,entry)
+ assert.ok(result.applied)
+ assert.ok(result.html.includes('<summary>詳細根拠</summary><p>個別根拠</p></details><p><a href="/x.html">出典</a>'))
+ assert.equal(foldReviewedEditorial(html.replace('個別根拠','変更'),entry).html,html.replace('個別根拠','変更'))
+ assert.equal(foldReviewedEditorial(html,{...entry,scope:'locked_preview_only'}).html,html)
+ assert.ok(!foldReviewedEditorial(html,{...entry,target:{...entry.target,fold_child_xpaths_built:['/html/body/main/section/p[2]'],retain_child_xpaths_built:[]}}).applied)
+})
+test('phase2 visual requires retained sources and conclusion proof, refuses SEO lock by default',async()=>{
+ const {applyPhase2Visual}=await import('../scripts/ux-phase2-visual.mjs')
+ const input='<main><section class="guide-answer"><h2>先に結論</h2><p>Aは100mm、Bは200mm。</p><a href="https://example.com/spec">公式諸元</a></section></main>'
+ const entry={status:'ready-candidate',seoLock:false,sources:[{label:'公式諸元',url:'https://example.com/spec'}],proof:'Aは100mm、Bは200mm。',candidate:{kind:'bar',title:'幅の比較',note:'比較の条件',rows:[{label:'A',display:'100mm',value:100},{label:'B',display:'200mm',value:200}]}}
+ assert.ok(applyPhase2Visual(input,entry).applied)
+ assert.equal(applyPhase2Visual(input,{...entry,seoLock:true}).html,input)
+ assert.equal(applyPhase2Visual(input.replace('200mm','300mm'),entry).applied,false)
+ assert.equal(applyPhase2Visual(input.replace('公式諸元','資料'),entry).applied,false)
+})

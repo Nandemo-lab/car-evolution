@@ -1,9 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
+import { createHash } from 'node:crypto'
 import { specificFigureFor } from './ux-phase2-specific.mjs'
+import { applyPhase2Visual, PHASE2_VISUAL_CSS } from './ux-phase2-visual.mjs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 const css = read('../src/ux-renewal.css')
+const editorialManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-editorial.json')).pages.map(entry=>[entry.path==='index.html'?'/':'/'+entry.path,entry]))
+const visualManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-visual.json')).entries.map(entry=>['/'+entry.path,entry]))
 const vehicleRuntime = read('../src/ux-vehicle-runtime.js')
 const publicPaths = new Set(JSON.parse(read('../docs/operations/ux-20261222-public-paths.json')))
 const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-review-20261220.json'))
@@ -50,6 +54,59 @@ const promo = s => /(?:data-(?:referral|offer|partner|placement|slot|managed-aff
 function replaceSpans(html, changes) {
   for (const item of changes.sort((a,b)=>b.start-a.start)) html = html.slice(0,item.start)+item.value+html.slice(item.end)
   return html
+}
+const entityDecode = value => value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi,(literal,t)=>{
+  const known={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',yen:'¥',times:'×',middot:'·',ndash:'–',mdash:'—',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“'}
+  if(t[0]==='#'){
+    const cp=t[1]?.toLowerCase()==='x'?parseInt(t.slice(2),16):parseInt(t.slice(1),10)
+    return Number.isInteger(cp)&&cp>=0&&cp<=0x10ffff?String.fromCodePoint(cp):literal
+  }
+  return known[t.toLowerCase()]??literal
+})
+const textHash=value=>createHash('sha256').update(entityDecode(value.replace(/<!--[\s\S]*?-->/g,'').replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim(),'utf8').digest('hex')
+const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+function resolveRelativeXPath(main,xpath) {
+  if(typeof xpath!=='string'||!xpath.startsWith('/html/body/main'))return null
+  let node=main
+  for(const segment of xpath.replace(/^\/html\/body\/main(?:\[1\])?\/?/,'').split('/').filter(Boolean)){
+    const m=/^([a-z][a-z0-9-]*)(?:\[(\d+)\])?$/i.exec(segment)
+    if(!m)return null
+    const children=node.children.filter(n=>n.tag===m[1])
+    if(!m[2]&&children.length!==1)return null
+    node=children[Number(m[2]||1)-1]
+    if(!node)return null
+  }
+  return node
+}
+// Each selection is editorially reviewed, exact text hash-checked and
+// additionally guarded against burying any link, graphic, ID, control,
+// ad, source table or pre-existing disclosure. Keep heading and facts.
+export function foldReviewedEditorial(html,entry,{includeLocked=false}={}){
+  if(!entry||entry.status!=='candidate'||(entry.scope==='locked_preview_only'&&!includeLocked)||!entry.target)return {html,applied:false,reason:'not-eligible'}
+  const target=entry.target, main=parse(html)?.children[0]
+  if(!main||main.tag!=='main')return {html,applied:false,reason:'main-parse'}
+  const node=resolveRelativeXPath(main,target.built_xpath)
+  if(!node||!['section','article','div'].includes(node.tag)||textHash(range(html,node))!==target.built_text_sha256)return {html,applied:false,reason:'target-hash'}
+  const selected=(target.fold_child_xpaths_built||[]).map(x=>resolveRelativeXPath(main,x))
+  if(!selected.length||new Set(selected).size!==selected.length||selected.some(n=>!n||!node.children.includes(n)))return {html,applied:false,reason:'child-path'}
+  const retained=(target.retain_child_xpaths_built||[]).map(x=>resolveRelativeXPath(main,x))
+  if(retained.some(n=>!n||selected.includes(n)))return {html,applied:false,reason:'retain-path'}
+  const headingNode=node.children.find(n=>['h2','h3','h4'].includes(n.tag))
+  if(!headingNode||selected.includes(headingNode)||!target.summary_label)return {html,applied:false,reason:'heading'}
+  const safeNode=n=>['p','ul','ol','dl','div','article'].includes(n.tag)&&!promo(range(html,n))&&!/<(?:a|img|picture|svg|video|audio|table|form|button|input|select|textarea|iframe|script|details|nav|meter)\b/i.test(range(html,n))&&!/\bid\s*=/i.test(range(html,n))
+  if(selected.some(n=>!safeNode(n)))return {html,applied:false,reason:'protected-content'}
+  const positions=selected.map(n=>node.children.indexOf(n)).sort((a,b)=>a-b)
+  const runs=[]
+  for(const i of positions){if(!runs.length||runs.at(-1).at(-1)+1!==i)runs.push([i]);else runs.at(-1).push(i)}
+  const changes=runs.map((indices,i)=>{
+    const start=node.children[indices[0]].start,end=node.children[indices.at(-1)].end
+    // Between selected adjacent child nodes, only whitespace is allowed.
+    for(let j=0;j<indices.length-1;j++)if(html.slice(node.children[indices[j]].end,node.children[indices[j+1]].start).trim())return null
+    const label=target.summary_label+(runs.length>1?'（'+(i+1)+'）':'')
+    return {start,end,value:'<details class="cv-ux-detail cv-ux-editorial" data-cv-phase2-editorial><summary>'+escapeText(label)+'</summary>'+html.slice(start,end)+'</details>'}
+  })
+  if(changes.some(c=>!c))return {html,applied:false,reason:'intervening-text'}
+  return {html:replaceSpans(html,changes),applied:true,reason:'applied'}
 }
 function kindFor(path,main,html) {
   if(path==='/')return 'directory'
@@ -232,7 +289,7 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   let tree=parse(block), main=tree?.children[0]
   // Keep CSS-only fallback for layouts whose optional HTML syntax is not losslessly parsed.
   const kind=main ? kindFor(path,main,block) : path.startsWith('/cars/')?'vehicle':path==='/'?'directory':path==='/choose-two-vehicles.html'?'hub':'reference'
-  let updated=block
+  let updated=block, visualApplied=false
   if(main){
     if(['guide','calculator','cost','comparison','vehicle'].includes(kind)){
       const shortened=replaceSpans(updated,shortenTemplates(updated,main))
@@ -251,6 +308,9 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
     main=parse(updated)?.children[0]
     if(main&&['guide','cost','comparison'].includes(kind))updated=replaceSpans(updated,compareMeters(updated,main))
     // Phase 2 is deliberately applied after the known phase-1 transformation.
+    updated=foldReviewedEditorial(updated,editorialManifest.get(path),{includeLocked}).html
+    const visual=applyPhase2Visual(updated,visualManifest.get(path),{includeLocked})
+    updated=visual.html;visualApplied=visual.applied
     main=parse(updated)?.children[0]
     if(main){
       const concise=replaceSpans(updated,shortenTemplates(updated,main,phase2Copy))
@@ -269,7 +329,7 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
   if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
-  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+'</style></head>')
+  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+css+(visualApplied?PHASE2_VISUAL_CSS:'')+'</style></head>')
 }
 export function uxRenewalPlugin(root){
   return { name:'carvista-ux-renewal-independent', transformIndexHtml:{ order:'post', handler(html,ctx){

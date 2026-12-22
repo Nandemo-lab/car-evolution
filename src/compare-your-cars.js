@@ -45,7 +45,8 @@ if (form) {
   function populateGenerations(pair) {
     const { car, generation } = pair
     const selected = bySlug.get(car.value)
-    generation.replaceChildren(new Option('世代を選ぶ', ''))
+    generation.replaceChildren(new Option(selected ? '世代を選ぶ' : '先に車種を選ぶ', ''))
+    generation.disabled = !selected
     for (const { index, generation: item } of chronologicalGenerationEntries(selected?.generations || [])) {
       generation.add(new Option(`${item.era} ${item.title}（${item.period}）`, String(index)))
     }
@@ -54,6 +55,7 @@ if (form) {
   for (const pair of selectors) {
     pair.car.add(new Option('車種を選ぶ', ''))
     for (const car of cars) pair.car.add(new Option(`${car.brand || car.maker} ${car.vehicleName}`, car.slug))
+    populateGenerations(pair)
     pair.car.addEventListener('change', () => { populateGenerations(pair); clearResult() })
     pair.generation.addEventListener('change', () => { populateSpecs(pair); clearResult() })
     pair.spec.addEventListener('change', clearResult)

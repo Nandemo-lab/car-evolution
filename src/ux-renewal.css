@@ -156,3 +156,14 @@ main[data-cv-ux] .cv-ux-garage-figure p.cv-ux-garage-result { color:#f2dbac; fon
 main[data-cv-ux] ol.steps { list-style:decimal; padding-left:1.75rem; }
 main[data-cv-ux] ol.steps > li { padding: 6px 0 10px; border-bottom:1px solid #45484d; margin-block:8px; }
 main[data-cv-ux] ol.steps > li::marker { color:#d6bd83; font-weight:700; }
+/* Paired dimension bars fit next to one another on a phone. Use the same
+   scale and visible units, rather than treating bars as physical footprints. */
+main[data-cv-ux=hub] .size-bars { grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; }
+main[data-cv-ux=hub] .size-bars meter { height:10px; margin-top:4px; }
+main[data-cv-ux=hub] .size-bars span { font-size:13px; overflow-wrap:anywhere; }
+main[data-cv-ux=hub] .size-visual li { padding:10px 0; }
+main[data-cv-ux] :is(.size-bars meter,meter.cv-ux-meter)::-webkit-meter-bar { background:#414449; border:0; border-radius:3px; }
+main[data-cv-ux] :is(.size-bars meter,meter.cv-ux-meter)::-webkit-meter-optimum-value { background:#d6bd83; border-radius:3px; }
+main[data-cv-ux] :is(.size-bars meter,meter.cv-ux-meter)::-moz-meter-bar { background:#d6bd83; border-radius:3px; }
+main[data-cv-ux=hub] .size-bars > div:first-child meter::-webkit-meter-optimum-value { background:#97a8bc; }
+main[data-cv-ux=hub] .size-bars > div:first-child meter::-moz-meter-bar { background:#97a8bc; }
