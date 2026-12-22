@@ -1,0 +1,41 @@
+{
+  "before_urls": 1018,
+  "after_urls": 1018,
+  "before_only": [],
+  "after_only": [],
+  "valid_comparison_pages": 1018,
+  "incomplete_pages": [],
+  "metric_total": {
+    "main_chars": {
+      "before": 1961830,
+      "after": 1960111,
+      "change_percent": -0.09
+    },
+    "initial_source_chars": {
+      "before": 1876479,
+      "after": 1766149,
+      "change_percent": -5.88
+    },
+    "duplicate_exact_paragraph_chars": {
+      "before": 3099,
+      "after": 2172,
+      "change_percent": -29.91
+    }
+  },
+  "metadata_differences": {
+    "canonicals": [],
+    "title": [],
+    "jsonld_sha256": [],
+    "internal_linkset_sha256": [],
+    "external_linkset_sha256": [],
+    "image_srcset_sha256": [],
+    "static_managed_affiliate_roots": [],
+    "static_affiliate_page_disclosures": []
+  },
+  "lock_html_differences": [],
+  "source_first_feature_median": {
+    "before": 327.0,
+    "after": 295.0
+  },
+  "method_limit": "Metadata hash differences require review; match does not verify visual, JS behavior, shared CSS, ad slot count, SEO ranking, Web Vitals or user comprehension."
+}

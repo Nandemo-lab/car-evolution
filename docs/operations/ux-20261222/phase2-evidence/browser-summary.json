@@ -1,0 +1,165 @@
+{
+  "baseline-mobile": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 1018,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www10.a8.net": 54,
+      "www15.a8.net": 4,
+      "www19.a8.net": 6
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 64,
+    "visible_ad_anchors": 64,
+    "managed_roots": 58,
+    "interactions_passed": 0,
+    "interactions_total": 0
+  },
+  "final-mobile": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 1018,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www10.a8.net": 54,
+      "www15.a8.net": 4,
+      "www19.a8.net": 6
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 64,
+    "visible_ad_anchors": 64,
+    "managed_roots": 58,
+    "interactions_passed": 0,
+    "interactions_total": 0
+  },
+  "baseline-representative": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 24,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www19.a8.net": 8,
+      "www15.a8.net": 4
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 12,
+    "visible_ad_anchors": 12,
+    "managed_roots": 4,
+    "interactions_passed": 4,
+    "interactions_total": 4
+  },
+  "final-representative": {
+    "browser": "158.0.8127.0",
+    "scope": "offline synthetic local staged resource routing; no external request permitted; lab-only LCP and layout-shift sum/max session-window, not CrUX; real-user INP not measured.",
+    "pages": 24,
+    "pages_with_failures": 0,
+    "failure_counts": {},
+    "external_requests_aborted": {
+      "www19.a8.net": 8,
+      "www15.a8.net": 4
+    },
+    "external_requests_permitted": 0,
+    "ad_links_clicked": 0,
+    "actual_ad_anchors": 12,
+    "visible_ad_anchors": 12,
+    "managed_roots": 4,
+    "interactions_passed": 4,
+    "interactions_total": 4
+  },
+  "representative_operations": {
+    "results": [
+      {
+        "variant": "before",
+        "car": {
+          "generation_selected": true,
+          "prior_title": "90系",
+          "new_title": "60系",
+          "quick_links": [],
+          "quick_links_all_targets_present": true,
+          "passed": true
+        },
+        "parking": {
+          "text": "寸法の差\n\n前後方向の差：300 mm\n\n左右方向の差：400 mm\n\n中央に置いた場合の片側の差：200 mm\n\n高さ制限との差：200 mm\n\n入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。\n\n機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。",
+          "passed": true
+        },
+        "lease": {
+          "text": "60か月の購入と満了返却を比較\n購入：期間中の現金支出 3,600,000円、仮の売却額を引いた負担 2,600,000円（月平均 43,333円）\nリース：契約の支払額 3,000,000円、別払い費用と返却精算を含む負担 3,000,000円（月平均 50,000円）\n差額（リース負担 − 購入負担）：400,000円\n予定走行距離：約50,000km。入力した走行距離の上限内です。返却条件全体を満たすことは保証しません。\n月平均は実際の請求月額ではありません。満了返却を前提とし、途中解約・買い取り・再リース・残価保証等は判定しません。",
+          "passed": true
+        },
+        "passed": true,
+        "network": {
+          "blocked": {
+            "www19.a8.net": 1,
+            "www15.a8.net": 1
+          },
+          "missing": {},
+          "fulfilled": {
+            ".html": 3,
+            ".js": 36,
+            ".css": 9,
+            ".webp": 10,
+            ".woff2": 8,
+            ".png": 1
+          },
+          "page_errors": []
+        }
+      },
+      {
+        "variant": "after",
+        "car": {
+          "generation_selected": true,
+          "prior_title": "90系",
+          "new_title": "60系",
+          "quick_links": [
+            "#timeline",
+            "#detail",
+            "#compare",
+            "#cv-ux-vehicle-guides"
+          ],
+          "quick_links_all_targets_present": true,
+          "quick_hash_ok": true,
+          "more_links_open": true,
+          "passed": true
+        },
+        "parking": {
+          "text": "寸法の差\n\n前後方向の差：300 mm\n\n左右方向の差：400 mm\n\n中央に置いた場合の片側の差：200 mm\n\n高さ制限との差：200 mm\n\n入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。\n\n機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。",
+          "passed": true
+        },
+        "lease": {
+          "text": "60か月の購入と満了返却を比較\n購入：期間中の現金支出 3,600,000円、仮の売却額を引いた負担 2,600,000円（月平均 43,333円）\nリース：契約の支払額 3,000,000円、別払い費用と返却精算を含む負担 3,000,000円（月平均 50,000円）\n差額（リース負担 − 購入負担）：400,000円\n予定走行距離：約50,000km。入力した走行距離の上限内です。返却条件全体を満たすことは保証しません。\n月平均は実際の請求月額ではありません。満了返却を前提とし、途中解約・買い取り・再リース・残価保証等は判定しません。",
+          "passed": true
+        },
+        "passed": true,
+        "network": {
+          "blocked": {
+            "www19.a8.net": 1,
+            "www15.a8.net": 1
+          },
+          "missing": {},
+          "fulfilled": {
+            ".html": 3,
+            ".js": 36,
+            ".css": 9,
+            ".webp": 11,
+            ".woff2": 8,
+            ".png": 1
+          },
+          "page_errors": []
+        }
+      }
+    ],
+    "comparison": {
+      "parking_calculation_identical": true,
+      "lease_calculation_identical": true
+    },
+    "pass": true
+  },
+  "source_sha": "72e264f0db59a7047391736c7caa0b8dacec6a5e"
+}
