@@ -151,7 +151,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
   if (enteredFromOwnership) section.open = true
   section.innerHTML = `<summary>候補の条件を引き継いで、入力した保有期間の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
-    <form data-planning-form><h3 class="cv-own-stage">共通条件</h3><div class="vehicle-filter-controls">
+    <p class="cv-own-eligibility" data-own-eligibility role="status" aria-live="polite" hidden></p><form data-planning-form><h3 class="cv-own-stage">共通条件</h3><div class="vehicle-filter-controls">
       ${planningNumberInput('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
       ${planningNumberInput('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
     </div><details class="cv-own-optional"><summary>駐車枠・購入予算も確認する（任意）</summary><div class="vehicle-filter-controls">
@@ -171,6 +171,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
   }
   const form = section.querySelector('[data-planning-form]')
+  const eligibilityNote = section.querySelector('[data-own-eligibility]')
   form.addEventListener('invalid', event => { const disclosure = event.target.closest('details'); if (disclosure) disclosure.open = true }, true)
   let reported=false
   const inputs = section.querySelector('[data-cost-inputs]')
@@ -225,8 +226,14 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       const rate = form.elements[`annualRatePercent${index}`]
       if (rate) rate.required = loanRateRequired(form.elements[`purchaseYen${index}`].value, form.elements[`downPaymentYen${index}`].value)
     })
-    form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)
-    result.textContent = eligibility || ''
+    // Show the actual source-data limitation before any long monetary form.
+    // Input values remain in the existing per-grade session state.
+    const incompatible=selected.length>=2&&Boolean(eligibility)
+    eligibilityNote.hidden=!incompatible
+    eligibilityNote.textContent=incompatible?eligibility:''
+    form.hidden=incompatible
+    form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)||incompatible
+    result.textContent = incompatible?'':eligibility || ''
     refreshProgress()
   }
   renderInputs()
