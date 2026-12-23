@@ -139,3 +139,11 @@ main.cv14-vehicle[data-cv-ux] .timeline-item :is(.timeline-item-title,.timeline-
  main.cv14-vehicle[data-cv-ux] .cv-generation-rail .timeline-options:not(:has(.timeline-item:nth-child(5)))>.timeline-item{width:100%!important;min-width:0!important;max-width:none!important;flex:auto!important}
  main.cv14-vehicle[data-cv-ux] .cv-generation-rail:has(.timeline-options:not(:has(.timeline-item:nth-child(5)))) :is(.timeline-scroll-hint,.cv-generation-rail-hint){display:none!important}
 }
+.cv14-comparison .cv14-conclusion{padding:14px 18px!important;margin:0 0 12px!important;border-left:3px solid #d8bc7f!important;background:#1b1c20!important}
+.cv14-comparison .cv14-conclusion>.comparison-eyebrow{display:none!important}
+.cv14-comparison .cv14-conclusion>strong{font-size:clamp(18px,2.2vw,27px)!important;line-height:1.45!important}
+.cv14-comparison .cv14-visual-context{margin:12px 0 26px!important;padding:14px 18px!important;background:#1b1c20!important;color:#dedbd3!important;border:1px solid #3d3b35;border-radius:4px;font-size:15px;line-height:1.65}
+.cv14-comparison .cv14-visual-context :is(a,p,span){color:#dedbd3!important;line-height:1.65}
+.cv14-comparison .cv14-visual-context a{color:#e6c37e!important}
+.cv14-comparison .lc-visual-first{margin-top:12px!important}
+@media(max-width:560px){.cv14-guide .cv14-intro-with-visual{display:flex!important;flex-direction:column;gap:12px}.cv14-guide .cv14-lead-visual{order:-1;width:100%}.cv14-guide .cv14-article-intro{padding:14px!important}.cv14-comparison .cv14-conclusion{padding:12px!important}.cv14-comparison .cv14-visual-context{padding:12px!important}}

@@ -142,6 +142,22 @@ def comparison(m):
     # start open; the reader may still close it. Retain all original markup.
     for x in m.xpath('.//*[contains(@class,"lc-visual-points")]/details'):
         x.set('open','')
+    # Put the existing short conclusion in the main reading flow, followed
+    # immediately by its comparison visual. Detailed definitions/links follow
+    # the visual instead of obscuring it on narrow screens. No text is lost.
+    answers=m.xpath('./section[contains(concat(" ",normalize-space(@class)," ")," lc-answer ") or contains(concat(" ",normalize-space(@class)," ")," facelift-answer ") or contains(concat(" ",normalize-space(@class)," ")," comparison-answer ")]')
+    if answers:
+        ans=answers[0]; visuals=[x for x in m.xpath('./section') if x is not ans and x.xpath('.//img') and not x.xpath('.//dialog')]
+        if visuals and ans.getnext() is visuals[0] and ans.xpath('./strong'):
+            lead=visuals[0]
+            detail=elem('section',data_cv14_generated_id='')
+            detail.set('class','cv14-visual-context')
+            # Preserve the actual conclusion label + strong; defer long explanations
+            # and existing internal links, in original order, immediately after visual.
+            for child in list(ans):
+                if child.tag=='strong' or (child.tag=='p' and child is list(ans)[0]):continue
+                detail.append(child)
+            if len(detail):lead.addnext(detail)
     # Gather existing answer and image sections into a meaningful editorial
     # comparison spread while keeping them as direct main children.
     for x in m.xpath('./section'):

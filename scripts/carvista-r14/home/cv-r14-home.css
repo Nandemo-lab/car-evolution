@@ -219,3 +219,14 @@ body:has(#home.cv14-home)>.mobile-site-header{display:none!important}
 #home.cv14-home .cv14-feature-photo figure{margin:0;min-width:0}
 #home.cv14-home .cv14-feature-photo figcaption{font-size:13px;color:var(--cv14-text);padding:4px 0;font-weight:500}
 #home.cv14-home .cv14-feature-photo small{grid-column:1/-1;display:block;font-size:11px;line-height:1.5;color:var(--cv14-muted)}
+/* R14.1 — actual search result surface; explicit readable states. */
+#home.cv14-home #model-results{background:#f5f0e5!important;border:1px solid #d1c4a8;color:#211f1b!important}
+#home.cv14-home #model-results:empty{display:none!important}
+#home.cv14-home #model-results :is(ul,li){background:transparent!important;color:#211f1b!important;margin:0;padding:0}
+#home.cv14-home #model-results li{border-bottom:1px solid #d9d0bb!important}
+#home.cv14-home #model-results :is(a,p){background:#fffaf0!important;color:#211f1b!important;margin:0}
+#home.cv14-home #model-results a :is(strong,span){color:#211f1b!important}
+#home.cv14-home #model-results a .model-result-kind{background:#e8ddc3!important;color:#654616!important}
+#home.cv14-home #model-results a[aria-selected=true],#home.cv14-home #model-results a:hover{background:#e9d8a9!important;box-shadow:none!important}
+#home.cv14-home .cv14-exhibit-photo{aspect-ratio:16/10}
+#home.cv14-home .cv14-hero-layout{gap:clamp(22px,3.7vw,48px)}

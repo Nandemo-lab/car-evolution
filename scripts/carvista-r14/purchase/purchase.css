@@ -114,3 +114,6 @@ main[data-cv14-purchase] .cv14-comparison-stages .cv-result-vehicles figure{disp
 @media(max-width:560px){
  .cv14-steps .cv14-step{flex-direction:column;gap:6px;word-break:keep-all;font-size:12px;padding:7px 2px 10px}
 }
+/* R14.1 status surfaces (the native progress text must remain readable at every step). */
+main[data-cv14-purchase] .cv14-comparison-stages #buyer-planning :is(.cv-own-progress,[data-own-progress],[data-own-eligibility],.cv-own-eligibility){background:#f0e8d7!important;color:#382d16!important;border-color:#b18d44!important}
+main[data-cv14-purchase] .cv14-comparison-stages :is(.cv-own-annual-list,.cv-own-annual-amounts,.cv-own-form-group){background:var(--d-panel)!important;color:var(--d-ink)!important;border-color:var(--d-edge)!important}

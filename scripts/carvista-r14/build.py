@@ -52,7 +52,7 @@ def main():
             # Cohesive brand/navigation on all transformed non-home routes.
             if parsed.xpath('//main') and not parsed.xpath('//main[@id="home"]'):
                 if not re.search(r'<body\b[^>]*>',s,re.I):raise ValueError(route)
-                header='<header class="cv14-site-nav" aria-label="CarVista ナビゲーション"><a class="cv14-brand" href="/" aria-label="CarVista ホーム">CARVISTA</a><nav aria-label="主要メニュー"><a href="/#all-cars">車種を探す</a><a href="/choose-two-vehicles.html">比較・購入</a></nav></header>'
+                header='<header class="cv14-site-nav" aria-label="CarVista ナビゲーション"><a class="cv14-brand" href="/" aria-label="CarVista ホーム">CarVista</a><nav aria-label="主要メニュー"><a href="/#all-cars">車種を探す</a><a href="/choose-two-vehicles.html">比較・購入</a></nav></header>'
                 s=re.sub(r'(<body\b[^>]*>)',lambda m:m.group(1)+header,s,count=1,flags=re.I)
                 s=s.replace('</head>','<link rel="stylesheet" href="/cv14-common.css"></head>',1)
                 if record['status']=='not-in-scope':record['status']='common-navigation-only'

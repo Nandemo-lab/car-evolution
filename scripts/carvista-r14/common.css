@@ -6,3 +6,25 @@
 .cv14-site-nav nav a:last-child{color:#e6c37e!important}
 .cv14-site-nav a:focus-visible{outline:2px solid #e6c37e;outline-offset:4px}
 @media(max-width:767px){.cv14-site-nav{width:calc(100% - 28px);min-height:54px;gap:8px}.cv14-site-nav .cv14-brand{font-size:19px}.cv14-site-nav nav{gap:10px}.cv14-site-nav nav a{font-size:12px}.mobile-site-header[data-mobile-site-header]{display:none!important}}
+/* R14.1: one shared logo, recognizable primary navigation and no inherited blue/lime palette. */
+body:has(.cv14-site-nav){background:#101113!important}
+body:has(.cv14-site-nav) main[data-cv-ux]{
+ --cv-paper:#101113;--cv-surface:#1b1c20;--cv-ink:#f5f2e9;--cv-secondary:#c8c3b8;--cv-line:#403e38;--cv-gold:#e6c37e;
+ --cv-road:#101113;--cv-panel:#1b1c20;--cv-mint:#e6c37e;--cv-sun:#e6c37e;--cv-sky:#bfae8a;--cv-coral:#e9a995;--cv-accent:#e6c37e;--cv-ux-line:#403e38;
+}
+body:has(.cv14-site-nav) .cv14-site-nav .cv14-brand{letter-spacing:0}
+body:has(.cv14-site-nav) main .comparison-hero>a.comparison-home[href="/"],
+body:has(.cv14-site-nav) main .guide-nav>a:first-child[href="/"],
+body:has(.cv14-site-nav) main#car-page .hero-eyebrow a[href="/"],
+body:has(.cv14-site-nav) main#car-page #hero-eyebrow a[href="/"]{display:none!important}
+body:has(.cv14-site-nav) main .guide-nav{min-height:0;padding-block:4px!important;border:0!important;margin:0 0 10px!important;display:flex;justify-content:flex-end;gap:10px}
+body:has(.cv14-site-nav) main .guide-nav>a{font-size:12px;font-weight:600}
+body:has(.cv14-site-nav) main .comparison-hero{padding-top:12px!important}
+body:has(.cv14-site-nav) main .comparison-hero .comparison-eyebrow{display:none!important}
+body:has(.cv14-site-nav) main.cv14-vehicle>.hero{background:#1b1c20!important;border-bottom:1px solid #d8bc7f!important}
+body:has(.cv14-site-nav) main.cv14-vehicle>.hero .hero-copy{background:transparent!important;box-shadow:none!important;border:0!important}
+body:has(.cv14-site-nav) main.cv14-vehicle>.hero .hero-copy :is(h1,.tagline){color:#f5f2e9!important}
+body:has(.cv14-site-nav) .cv14-vehicle .timeline-heading h2{color:#e6c37e!important}
+body:has(.cv14-site-nav) main.cv14-vehicle .hero :is(img[src*="/corolla-cross.webp"],img[src*="/delica-d5.webp"],img[src*="/esquire.webp"],img[src*="/land-cruiser-fj.webp"],img[src*="/legacy.webp"],img[src*="/prius.webp"],img[src*="/serena.webp"],img[src*="/stepwgn.webp"],img[src*="/vellfire.webp"],img[src*="/voxy.webp"]){filter:brightness(1.12) contrast(.96)!important}
+body:has(.cv14-site-nav) main.cv14-vehicle .timeline-item :is(.timeline-item-title,.timeline-tag,.timeline-item-meta){overflow-wrap:normal;word-break:keep-all}
+@media(max-width:767px){body:has(.cv14-site-nav) main .guide-nav{margin-bottom:4px!important}body:has(.cv14-site-nav) main .comparison-hero .cv-r8-comparison-nav{gap:7px;margin:4px 0 10px!important}body:has(.cv14-site-nav) main.cv14-vehicle #hero-eyebrow:has(a[href="/"]){display:none!important}body:has(.cv14-site-nav) main.cv14-vehicle .timeline-item .timeline-item-title{font-size:clamp(14px,4vw,17px)!important}}
