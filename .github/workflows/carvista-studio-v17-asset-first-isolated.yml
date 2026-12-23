@@ -14,7 +14,7 @@ env:
   WRANGLER_SEND_METRICS: 'false'
 jobs:
   isolated:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/review/studio-v17-asset-first-20261223' && github.event.before == 'aec6f59545e9bb8edefa092513ef588184d4dba1' && github.run_attempt == '1' && github.event.repository.private == false
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/review/studio-v17-asset-first-20261223' && github.event.before == '1c4b7857745d05e6547fb44e3661b6158717f1ea' && github.run_attempt == '1' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -54,6 +54,8 @@ jobs:
           CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
           curl -fsSL --max-time 120 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/Nandemo-lab/car-evolution/actions/artifacts/17638190318/zip" -o "$RUNNER_TEMP/official.zip"
           python "$CHECK/proof.py" official "$RUNNER_TEMP/official.zip" "$RUNNER_TEMP/official"
+      - name: Failure injection for protected release state machine (no credentials)
+        run: python review/scripts/studio-v17-protected/test-asset-first-release.py
       - name: Build exact A/B/C and all-asset compatibility
         run: |
           set -euo pipefail

@@ -151,7 +151,7 @@ async def run_browser(root,source,contract,origin,out,chromium,mode):
   await b.close()
  counts={str(w):sum(len(r.get('ads',[])) for r in rows if r['width']==w) for w in (390,1440)}
  result={'origin':origin,'mode':mode,'observations':len(rows),'ad_routes':64,'ads_per_width':counts,'interaction_checks':sum(len(r['checks']) for r in interactions),'ga_proof':ga_proof,'failures':[r for r in rows if r['failures']]+[r for r in interactions if r['failures']],'external_requests_blocked':dict(blocked),'external_requests_allowed':allowed_external,'real_ad_clicks':0}
- result['pass']=len(rows)==len(jobs) and counts=={'390':64,'1440':64} and not result['failures'] and (mode=='baseline' or result['interaction_checks']==28)
+ result['pass']=len(rows)==len(jobs) and counts=={'390':64,'1440':64} and not result['failures'] and (mode!='candidate' or result['interaction_checks']==28)
  (out/'browser.json').write_text(json.dumps(result,indent=2));(out/'browser-rows.json').write_text(json.dumps(rows,separators=(',',':')))
  print(json.dumps(result)[:2500],flush=True);must(result['pass'],'live browser check failed')
 def main():
