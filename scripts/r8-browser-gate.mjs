@@ -203,6 +203,14 @@ async function audit(browser,t){
          await out.locator('.cv-result-vehicles figure').first().waitFor();
          const cards=await out.locator('.cv-result-vehicles figure').count();
          const quick=await out.locator('.cv-ux-quick-diff li').count();
+         const valueGeometry=await out.locator('.cv-ux-quick-diff li').evaluateAll(rows=>rows.map(row=>{
+           const cells=[row.querySelector('.cv-diff-label'),...row.querySelectorAll('.cv-diff-pair > span'),row.querySelector('strong')];
+           const box=row.getBoundingClientRect();
+           return {rowWidth:box.width,cells:cells.map(el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,text:el.textContent,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,left:box.left,right:box.right}})}
+         }));
+         const noOverlap=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1;
+         r.metrics.comparisonValueGeometry=valueGeometry;
+         set('comparisonValueGeometry',valueGeometry.length===4&&valueGeometry.every(row=>row.cells.length===4&&row.cells.every((cell,i)=>cell.w>=30&&cell.x>=cell.left-1&&cell.x+cell.w<=cell.right+1&&cell.scrollWidth<=cell.clientWidth+1&&row.cells.slice(i+1).every(other=>noOverlap(cell,other)))&&row.cells[1].w>=54&&row.cells[2].w>=54));
          await out.scrollIntoViewIfNeeded();await screenshot('compare-result');
          return cards===2&&quick===4&&new URL(page.url()).search.length>0;
       });
