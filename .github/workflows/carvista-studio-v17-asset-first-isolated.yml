@@ -1,0 +1,124 @@
+name: CarVista Studio V17 asset-first isolated transition admission
+on:
+  push:
+    branches: [review/studio-v17-asset-first-20261223]
+    paths: ['.github/workflows/carvista-studio-v17-asset-first-isolated.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: carvista-studio-v17-asset-first-isolated
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+jobs:
+  isolated:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/review/studio-v17-asset-first-20261223' && github.event.before == 'aec6f59545e9bb8edefa092513ef588184d4dba1' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: previous
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Re-admit exact V17 isolated proof, no production credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C review rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_API_TOKEN:-}${CF_ACCOUNT_ID:-}"
+          mkdir -p "$RUNNER_TEMP/asset-first-result"
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          curl -fsSL --max-time 120 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/Nandemo-lab/car-evolution/actions/artifacts/17638190318/zip" -o "$RUNNER_TEMP/official.zip"
+          python "$CHECK/proof.py" official "$RUNNER_TEMP/official.zip" "$RUNNER_TEMP/official"
+      - name: Build exact A/B/C and all-asset compatibility
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          bash "$CHECK/build-protected.sh" candidate previous "$OPS" "$RUNNER_TEMP/verified" "$CHECK" "$RUNNER_TEMP/official"
+          python "$CHECK/asset-first.py" build "$RUNNER_TEMP/verified" | tee "$RUNNER_TEMP/asset-first-result/bridge-static.json"
+          cp "$RUNNER_TEMP/verified/"*-stage-inventory.json.gz "$RUNNER_TEMP/asset-first-result/"
+          cp "$RUNNER_TEMP/verified/static.json" "$RUNNER_TEMP/asset-first-result/original-static.json"
+      - name: Install only public local test tooling
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/test-runtime" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Actual local Workers A/B/C and cross-version Chromium
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          OUT="$RUNNER_TEMP/verified"
+          RESULTS="$RUNNER_TEMP/asset-first-result"
+          W="$RUNNER_TEMP/test-runtime/node_modules/.bin/wrangler"
+          PIDS=()
+          trap 'for pid in "${PIDS[@]}"; do kill "$pid" 2>/dev/null || true; done' EXIT
+          for pair in baseline:8763 bridge:8765 candidate:8766; do
+            stage="${pair%:*}"; port="${pair#*:}"
+            ( cd "$OUT/$stage-worker"; exec "$W" dev --local --ip 127.0.0.1 --port "$port" --inspector-port "$((port+400))" --config wrangler.staged.deploy.jsonc ) >"$RESULTS/$stage-worker.log" 2>&1 &
+            PIDS+=("$!")
+            for i in $(seq 1 90); do if curl -fsS "http://127.0.0.1:$port/" >/dev/null; then break; fi; sleep 1; done
+            curl -fsS "http://127.0.0.1:$port/" >/dev/null
+          done
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          for pair in baseline:8763 bridge:8765 candidate:8766; do
+            stage="${pair%:*}"; port="${pair#*:}"
+            python "$CHECK/live-check.py" --stage "$OUT/$stage-stage" --inventory "$OUT/$stage-stage-inventory.json.gz" --source candidate --contract "$OPS/ad-paths.json" --output "$RESULTS/$stage" --chromium "$CHROME" --mode "$stage" --loopback-port "$port"
+          done
+          python "$CHECK/asset-first-mixed.py" "$GITHUB_WORKSPACE/candidate" "$CHROME" "$RESULTS/mixed"
+      - name: Bind isolated receipt (not release permission)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,pathlib
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'asset-first-result'
+          read=lambda n:json.loads((out/n).read_text())
+          a,b,c=[read(f'{m}/http.json') for m in ('baseline','bridge','candidate')]
+          ads=[read(f'{m}/browser.json') for m in ('baseline','bridge','candidate')]
+          static=read('bridge-static.json');mix=read('mixed/mixed-summary.json')
+          assert all(x['pass'] for x in [a,b,c,*ads,static,mix])
+          assert [x['observations'] for x in [a,b,c]]==[1619,1661,1661]
+          assert [x['observations'] for x in ads]==[128,128,136]
+          assert all(x['ads_per_width']=={'390':64,'1440':64} and not x['external_requests_allowed'] and not x['real_ad_clicks'] for x in ads)
+          assert mix['total']==344 and mix['actualExternalRequests']==0
+          r={'status':'ASSET_FIRST_ISOLATED_PASS','runId':os.environ['GITHUB_RUN_ID'],'workflowSha':os.environ['GITHUB_SHA'],'source':'de64090f01a3f55bc449d6ba1bad2280bf117dc6','baseline':'391c0813e8c10af75e7298bd25c0e338e11e6a04','A':static['A'],'B':static['B'],'C':static['C'],'http':4941,'adBrowser':392,'mixedBrowser':344,'realAdClicks':0,'externalBrowserRequests':0,'publicationPerformed':False,'releaseAllowed':False}
+          (out/'asset-first-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+          print(r)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-studio-v17-asset-first-isolated-proof
+          path: ${{ runner.temp }}/asset-first-result/
+          if-no-files-found: error
+          retention-days: 2

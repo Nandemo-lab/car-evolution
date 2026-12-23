@@ -49,7 +49,7 @@ def observed_body(origin,path,body,is_html):
  return strip_verified_edge_beacon(body) if origin==CANON and is_html else body
 def run_http(root,inv,origin,out,mode):
  m=json.loads((root/'phase-n-release-manifest.json').read_text())
- must(m['candidateSha']==(BASE if mode=='baseline' else SOURCE),'source mismatch')
+ must(m['candidateSha']==(SOURCE if mode=='candidate' else BASE),'source mismatch')
  paths={x['path'] for x in m['evidence']}; held=set(m['deferredWithoutRedirect'])
  must(len(paths)==1018 and len(held)==25 and not paths&held,'route count')
  public={p:rel(p) for p in paths}
@@ -155,10 +155,11 @@ async def run_browser(root,source,contract,origin,out,chromium,mode):
  (out/'browser.json').write_text(json.dumps(result,indent=2));(out/'browser-rows.json').write_text(json.dumps(rows,separators=(',',':')))
  print(json.dumps(result)[:2500],flush=True);must(result['pass'],'live browser check failed')
 def main():
- p=argparse.ArgumentParser();p.add_argument('--stage',type=pathlib.Path,required=True);p.add_argument('--inventory',type=pathlib.Path,required=True);p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--contract',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--chromium',required=True);p.add_argument('--mode',choices=['baseline','candidate'],required=True);p.add_argument('--http-only',action='store_true');p.add_argument('--loopback-port',type=int);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--stage',type=pathlib.Path,required=True);p.add_argument('--inventory',type=pathlib.Path,required=True);p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--contract',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--chromium',required=True);p.add_argument('--mode',choices=['baseline','bridge','candidate'],required=True);p.add_argument('--http-only',action='store_true');p.add_argument('--loopback-port',type=int);a=p.parse_args()
  root=a.stage.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
  inv=load_inventory(a.inventory,a.mode);must(inv==inventory(root),'local stage differs from officially fixed inventory')
  origin=CANON if not a.loopback_port else f'http://127.0.0.1:{a.loopback_port}'
  run_http(root,inv,origin,out,a.mode)
  if not a.http_only:asyncio.run(run_browser(root,a.source,a.contract,origin,out,a.chromium,a.mode))
 if __name__=='__main__':main()
+
