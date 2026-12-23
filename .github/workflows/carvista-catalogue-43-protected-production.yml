@@ -21,7 +21,7 @@ env:
   PREVIOUS_WORKER: 6440df5b-accd-421f-91ae-51e3c257e21e
 jobs:
   same-run-preapproval:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == 'a32bbcc1890a6acac4df701e7652b8351131419f' && github.run_attempt == '1' && github.event.repository.private == false
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == 'd94c2d4171eb273e1052f548ce925691c14b9d94' && github.run_attempt == '1' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     steps:
@@ -114,12 +114,14 @@ jobs:
           path: |
             ${{ runner.temp }}/verified/*.json
             ${{ runner.temp }}/mixed/*.json
+            ${{ runner.temp }}/mixed/mixed-cards/viewport-*.png
+            ${{ runner.temp }}/mixed/mixed-cards/viewport-*.json
             ${{ runner.temp }}/live-before/*.json
           if-no-files-found: ignore
           retention-days: 2
   deploy-protected:
     needs: same-run-preapproval
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == 'a32bbcc1890a6acac4df701e7652b8351131419f' && github.run_attempt == '1' && github.event.repository.private == false && needs.same-run-preapproval.result == 'success'
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == 'd94c2d4171eb273e1052f548ce925691c14b9d94' && github.run_attempt == '1' && github.event.repository.private == false && needs.same-run-preapproval.result == 'success'
     environment: carvista-production
     runs-on: ubuntu-24.04
     timeout-minutes: 58
@@ -261,7 +263,7 @@ jobs:
         run: |
           set -euo pipefail
           RES="$RUNNER_TEMP/release-result"
-          python candidate/scripts/verify-studio-top-browser.py --source candidate --origin https://carvista.jp --chromium "$CARVISTA_CHROME" --output "$RES/catalogue-live.json" --screenshots "$RES/catalogue-screenshots" --widths 375 390 430 1440
+          python review/scripts/studio-catalogue-protected/browser-catalogue.py --source candidate --origin https://carvista.jp --chromium "$CARVISTA_CHROME" --output "$RES/catalogue-live.json" --screenshots "$RES/catalogue-screenshots" --widths 375 390 430 1440
           python candidate/scripts/verify-vehicle-hero-browser.py --source candidate --origin https://carvista.jp --chromium "$CARVISTA_CHROME" --output "$RES/hero-live.json" --screenshots "$RES/hero-screenshots" --widths 390 1440
       - name: Verify exact sole active Worker and record successful publication
         id: finalize

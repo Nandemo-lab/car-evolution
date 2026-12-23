@@ -56,7 +56,7 @@ def main():
    if name!='candidate-html-bridge-assets':
     r=asyncio.run(old_smoke(origin,a.chromium));(a.out/(name+'.json')).write_text(json.dumps(r,indent=2));assert r['pass'],name;summary.append({'scenario':name,'pass':True,'observations':6})
    else:
-    subprocess.run([sys.executable,str(a.source/'scripts/verify-studio-top-browser.py'),'--source',str(a.source),'--origin',origin,'--chromium',a.chromium,'--output',str(a.out/'mixed-catalogue.json'),'--screenshots',str(a.out/'mixed-cards'),'--widths','390','1440'],check=True)
+    subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name('browser-catalogue.py')),'--source',str(a.source),'--origin',origin,'--chromium',a.chromium,'--output',str(a.out/'mixed-catalogue.json'),'--screenshots',str(a.out/'mixed-cards'),'--widths','390','1440'],check=True)
     subprocess.run([sys.executable,str(a.source/'scripts/verify-vehicle-hero-browser.py'),'--source',str(a.source),'--origin',origin,'--chromium',a.chromium,'--output',str(a.out/'mixed-detail.json'),'--screenshots',str(a.out/'mixed-details'),'--widths','390','1440'],check=True)
     r=json.loads((a.out/'mixed-catalogue.json').read_text());d=json.loads((a.out/'mixed-detail.json').read_text());assert r['pass'] and d['pass'] and r['observations']==172 and d['observations']==86
     summary.append({'scenario':name,'pass':True,'observations':258})
