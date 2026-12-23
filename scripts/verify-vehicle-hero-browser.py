@@ -8,7 +8,7 @@ async def main(a):
  profiles=json.loads((a.source/'docs/operations/vehicle-hero-framing-20261223.json').read_text())['vehicles']
  targets={'voxy','noah','prius','kicks','stepwgn','vezel','cr-v','insight','super-one','delica-mini','pajero','solio','legacy'}
  edge_targets=targets|{'n-box','move','tanto','jimny','hustler','roox','spacia','e-sky'}
- widths=[390,1440,375,430,320,700,768,1024,1120]
+ widths=a.widths or [390,1440,375,430,320,700,768,1024,1120]
  rows=[]; blocked=0
  async with async_playwright() as p:
   for w in widths:
@@ -61,9 +61,10 @@ async def main(a):
    if r['slug'] in {'noah','stepwgn','serena','esquire'} and abs(r['bodyHeight']/ref['bodyHeight']-1)>.08:r['failures'].append('same-class full-size minivan body height mismatch')
    if abs(r['artWidth']-ref['artWidth'])>1 or abs(r['artHeight']-ref['artHeight'])>1 or abs(r['wheelPixels']-ref['wheelPixels'])>1:r['failures'].append('same-viewport art frame/baseline not equal to Voxy')
  failures=[r for r in rows if r['failures']]
- result={'pass':len(rows)==277 and not failures,'observations':len(rows),'failures':failures,'externalRequestsBlocked':blocked,'actualExternalRequests':0,'physicalDeviceTest':False,'scope':'loopback real Chromium, not field CWV','rows':rows}
+ expected=sum(43 if w in (390,1440,375,430) else len(edge_targets) for w in widths)
+ result={'pass':len(rows)==expected and not failures,'observations':len(rows),'failures':failures,'externalRequestsBlocked':blocked,'actualExternalRequests':0,'physicalDeviceTest':False,'scope':'loopback real Chromium, not field CWV','rows':rows}
  a.output.write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
  if not result['pass']:raise SystemExit(1)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--origin',required=True);p.add_argument('--chromium',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--screenshots',type=pathlib.Path);asyncio.run(main(p.parse_args()))
+ p=argparse.ArgumentParser();p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--origin',required=True);p.add_argument('--chromium',required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--screenshots',type=pathlib.Path);p.add_argument('--widths',type=int,nargs='+');asyncio.run(main(p.parse_args()))

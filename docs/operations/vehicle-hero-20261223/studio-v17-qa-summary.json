@@ -1,0 +1,35 @@
+{
+  "artScores": [
+    92,
+    93,
+    92
+  ],
+  "visualObservations": 86,
+  "browserObservations": 277,
+  "browserPass": true,
+  "staticPass": true,
+  "httpObservations": 1661,
+  "httpPass": true,
+  "unitTests": 1619,
+  "qualityGatePass": true,
+  "interactions": 28,
+  "interactionFailures": 0,
+  "advertisementRoutes": 64,
+  "advertisementByteIdentical": 61,
+  "changedAdBrowserObservations": 6,
+  "changedAdFailures": 0,
+  "sourceCommit": "8adc02bb062f41eee530b1f3f9e7750cbb6ce8a1",
+  "payload": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+  "rawV14Bytes": 18576704,
+  "r6Bytes": 1989048,
+  "studioBytes": 1758342,
+  "productionPublished": false,
+  "releaseAllowed": false,
+  "limitations": [
+    "No physical devices or manufacturer trim certification",
+    "Local build and lab measures only",
+    "Production isolation and admission pending",
+    "Some existing layout shifts; time measurements vary",
+    "Full ad-browser run resource interruption; all unchanged pages byte exact, changed pages separately passed"
+  ]
+}
