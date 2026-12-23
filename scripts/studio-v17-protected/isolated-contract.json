@@ -1,0 +1,10 @@
+{
+  "runId": 51271942410,
+  "workflowSha": "e989f285c208b575e9d6bda59252beec441bf41d",
+  "source": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "payload": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+  "artifactName": "carvista-studio-v17-isolated-proof",
+  "artifactId": 17638190318,
+  "archiveSHA256": "f4164414892d8588da38ce17750ec99080b2804908f6e024ba2134bc078e38b0",
+  "expiresAt": "2026-12-25T07:12:54Z"
+}
