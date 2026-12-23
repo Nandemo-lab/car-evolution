@@ -228,14 +228,16 @@ if (form) {
   function renderCandidates() {
     const filters = selectedFilters()
     const conflict = filterInputConflict(filters, yearLimits)
-    const candidates = conflict ? [] : filterVerifiedVehicles(verifiedRows, filters)
-    const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
     const hasFilters = Object.values(filters).some(value => Boolean(value))
     if (!hasFilters && !browseAllRequested && !conflict) {
+      // With no search conditions every verified row is eligible. Avoid a full
+      // catalog filter and pagination pass when the catalog is not displayed.
       candidateResults.innerHTML = '<p>車名や型式を入力すると、対象の仕様を表示します。</p><button type="button" data-browse-all-verified>すべての確認済み仕様から探す</button>'
-      updateCandidateList(candidates)
+      updateCandidateList(verifiedRows)
       return
     }
+    const candidates = conflict ? [] : hasFilters ? filterVerifiedVehicles(verifiedRows, filters) : verifiedRows
+    const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
     candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, VERIFIED_RESULT_PAGE_SIZE)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList(candidates)
   }
