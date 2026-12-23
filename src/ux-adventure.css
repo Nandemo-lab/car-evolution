@@ -343,3 +343,21 @@ main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)> :not(.hero):not(.c
 main[data-cv-ux=vehicle]>.cv-vehicle-load-status{display:none}
 main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#c2cedb;pointer-events:none}
 main[data-cv-ux=calculator] #parking-spec-query::placeholder{color:#c2cedb;opacity:1}
+
+/* R9 review polish: exact values, coherent titles, unobstructed form actions. */
+main[data-cv-ux=hub] .cv-ux-quick-diff {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+main[data-cv-ux=hub] .cv-ux-quick-diff li {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;min-width:0}
+main[data-cv-ux=hub] .cv-ux-quick-diff .cv-diff-label {font-size:14px;color:var(--cv-secondary)}
+main[data-cv-ux=hub] .cv-diff-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-variant-numeric:tabular-nums}
+main[data-cv-ux=hub] .cv-diff-pair>span {display:block;font-size:16px;color:var(--cv-ink);font-weight:700;overflow-wrap:anywhere}
+main[data-cv-ux=hub] .cv-diff-pair small {font-size:12px;color:var(--cv-secondary);font-weight:500}
+main[data-cv-ux=hub] .cv-ux-quick-diff strong {font-size:13px}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1 {text-wrap:pretty;word-break:normal;overflow-wrap:break-word;line-break:strict}
+main[data-cv-ux] .guide-nav>a:first-child[href="/"],main[data-cv-ux] .comparison-home {font-size:22px;font-weight:700;letter-spacing:-.04em;color:var(--cv-ink)}
+@media(max-width:699px){
+ main[data-cv-ux=hub] .cv-ux-quick-diff{grid-template-columns:minmax(0,1fr)}
+ /* Do not obscure numeric fields or submit buttons. Keep page-top navigation
+    available in the footer and normal browser scrolling. */
+ body[data-cv-adventure]:has(main[data-cv-ux=hub],main[data-cv-ux=calculator]) .mobile-scroll-top{position:static;margin:16px auto;display:block}
+ body[data-cv-adventure]:has(main[data-cv-ux=hub],main[data-cv-ux=calculator]) .mobile-scroll-top[aria-hidden=true]{display:none}
+}
