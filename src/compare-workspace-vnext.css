@@ -38,3 +38,23 @@
 .cv-comparison-workspace .cv-fuel-pair small{font-size:12px;font-weight:500;white-space:nowrap;}
 .cv-comparison-workspace .cv-fuel-pair meter{width:100%;height:10px;accent-color:var(--cv-cmp-lime);}
 @media(max-width:520px){.cv-comparison-workspace #custom-compare{padding:8px 10px 12px;}.cv-comparison-workspace .cv-fuel-answer{padding:12px;}.cv-comparison-workspace .cv-result-vehicles figcaption{padding:7px;}.cv-comparison-workspace .cv-ux-quick-diff li{padding:10px;}.cv-comparison-workspace .cv-result-actions{gap:7px;}.cv-comparison-workspace .cv-result-actions a{font-size:13px;padding-inline:6px;}}
+/* Round two: fix card alignment, readable actions, and direct access to the cost form. */
+main[data-cv-ux].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:850px){main[data-cv-ux].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main[data-cv-ux].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff{grid-template-columns:minmax(0,1fr)}}
+@supports(grid-template-rows:subgrid){
+  .cv-comparison-workspace .cv-result-vehicles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-items:stretch}
+  .cv-comparison-workspace .cv-result-vehicles figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;align-self:stretch;min-width:0}
+}
+main[data-cv-ux].cv-comparison-workspace :is(.cv-selected-shortlist,[data-verified-candidates]) button:not(.cv-open-catalog){background:#182c42;color:#f2f6fb;border:1px solid #6c8299;border-radius:5px;padding:8px 10px}
+main[data-cv-ux].cv-comparison-workspace :is(.cv-selected-shortlist,[data-verified-candidates]) button:disabled{opacity:.55}
+main[data-cv-ux].cv-comparison-workspace .cv-selected-shortlist a:not(.cv-direct-planning),main[data-cv-ux].cv-comparison-workspace [data-verified-candidates] a{color:#d7ff53}
+main[data-cv-ux].cv-comparison-workspace .cv-direct-planning{display:flex;min-height:46px;align-items:center;justify-content:center;text-align:center;border-radius:5px;background:#d7ff53;color:#142034;font-weight:700;text-decoration:none;padding:10px;margin:12px 0}
+main[data-cv-ux].cv-comparison-workspace :is(.guide-actions a,.cv-open-catalog){color:#142034}
+main[data-cv-ux].cv-comparison-workspace #verified-vehicle-finder>details{padding-inline:clamp(12px,2vw,22px)}
+main[data-cv-ux].cv-comparison-workspace [data-verified-candidates] ul{list-style:none;padding:0;display:grid;gap:12px}
+main[data-cv-ux].cv-comparison-workspace [data-verified-candidates] li{border:1px solid #536781;border-radius:6px;padding:12px;background:#142337;line-height:1.6;overflow-wrap:anywhere}
+main[data-cv-ux].cv-comparison-workspace [data-verified-candidates] li strong{display:block;margin-bottom:5px}
+main[data-cv-ux].cv-comparison-workspace [data-verified-candidates] li button{margin-block:6px}
+main[data-cv-ux].cv-comparison-workspace [data-planning-result]{scroll-margin-top:88px}
+@media(max-width:699px){body:has(.cv-comparison-workspace [data-planning-result][data-cv-on-screen]) .mobile-scroll-top:not(:focus){visibility:hidden!important;pointer-events:none!important}}
