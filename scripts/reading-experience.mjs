@@ -25,8 +25,10 @@ const homeCss=`
 #home.home-roadbook .cv-home-actions a:focus-visible{outline:2px solid #d9ff52;outline-offset:3px}
 #home.home-roadbook #model-results:not(:empty){max-height:min(44vh,400px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #home.home-roadbook #model-results [role=option]{min-height:48px}
+#home.home-roadbook :is(h1,h2,h3,input,select,button){font-family:var(--cv-font)}
+#home.home-roadbook .cv-home-image-note{margin:4px 0 0;padding-inline:var(--d-pad);text-align:right;font-size:12px;line-height:1.4;color:var(--cv-secondary)}
 @media(max-width:699px){#home.home-roadbook .home-hero{grid-template-rows:49px auto auto;gap:0}#home.home-roadbook .home-hero picture{width:100%;aspect-ratio:16/9;min-height:0;height:auto}#home.home-roadbook .home-hero-image{width:100%;height:100%;object-fit:contain;object-position:center;background:#091321}#home.home-roadbook .cv-home-actions{padding-inline:var(--d-pad);margin-top:8px;margin-bottom:12px}#home.home-roadbook .cv-home-actions a{padding:8px;font-size:13px;line-height:1.45}}
-@media(min-width:700px){#home.home-roadbook .home-discovery{align-items:start}#home.home-roadbook .cv-home-actions{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start;margin-top:12px;margin-bottom:18px}}
+@media(min-width:700px){#home.home-roadbook .home-discovery{align-items:start}#home.home-roadbook .cv-home-actions{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start;margin-top:10px;margin-bottom:18px;width:100%;max-width:none;margin-inline:0}}
 `;
 const voidTags=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 function parse(s){const root={tag:'#root',children:[],start:0,close:s.length,end:s.length},stack=[root];const re=/<!--[\s\S]*?-->|<![^>]*>|<\/?[A-Za-z][\w:-]*(?:"[^"]*"|'[^']*'|[^'">])*?>/g;for(let m;(m=re.exec(s));){const raw=m[0];if(raw.startsWith('<!'))continue;const tag=/^<\/?([\w:-]+)/.exec(raw)[1].toLowerCase();if(raw.startsWith('</')){const n=stack.pop();if(!n||n.tag!==tag)return null;n.close=m.index;n.end=re.lastIndex;continue}const n={tag,raw,start:m.index,contentStart:re.lastIndex,close:re.lastIndex,end:re.lastIndex,children:[]};stack.at(-1).children.push(n);if(voidTags.has(tag)||/\/\s*>$/.test(raw))continue;if(['script','style','textarea','title'].includes(tag)){const end=new RegExp('</'+tag+'\\s*>','ig');end.lastIndex=re.lastIndex;const close=end.exec(s);if(!close)return null;n.close=close.index;n.end=end.lastIndex;re.lastIndex=end.lastIndex;continue}stack.push(n)}return stack.length===1?root:null}
@@ -42,7 +44,7 @@ export function applyReadingExperience(html,path){
  if(!publicPaths.has(path)||protectedPaths.has(path)||custom.has(path)||['/editorial-policy.html','/privacy.html','/about.html','/contact.html'].includes(path)||html.includes('data-cv-reading'))return {html,report:{status:'preserved'}};
  if(path==='/'){
   const c=/<a class="roadbook-hero-cta" href="#home-evolution">[\s\S]*?<\/a>/.exec(html);if(!c)return {html,report:{status:'home-structure-mismatch'}};
-  html=html.replace(c[0],'').replace('</header>',`</header><div class="cv-home-actions" aria-label="クルマを探す"><a href="#home-evolution">VOXYの進化を見る <span aria-hidden="true">↓</span></a><a href="#all-cars">車種から探す <span aria-hidden="true">›</span></a></div>`);
+  html=html.replace(c[0],'').replace('</header>',`</header><p class="cv-home-image-note">制作ビジュアル（実車写真ではありません）</p><div class="cv-home-actions" aria-label="クルマを探す"><a href="#home-evolution">VOXYの進化を見る <span aria-hidden="true">↓</span></a><a href="#all-cars">車種から探す <span aria-hidden="true">›</span></a></div>`);
   return {html:addStyle(html,homeCss,'data-cv-reading-home'),report:{status:'home',changes:2}};
  }
  if(path.startsWith('/cars/')||!/<main\b[^>]*data-cv-ux="(?:guide|cost|calculator|comparison)"/.test(html))return {html,report:{status:'other'}};
@@ -113,4 +115,89 @@ export function repairFooterOrder(html,path){
  const fixCss='.cv-tail-guide,.cv-tail-related{margin:24px auto;padding:16px clamp(12px,3vw,24px);max-width:960px;border-top:1px solid #536781;line-height:1.65}.cv-tail-guide :is(h2,h3),.cv-tail-related :is(h2,h3){margin:0 0 10px;font-size:clamp(18px,2vw,23px)}.cv-tail-guide ul,.cv-tail-related ul{padding-inline-start:1.2em}.cv-tail-guide a,.cv-tail-related a{overflow-wrap:anywhere}';
  return {html:addStyle(html.slice(0,m.index)+rearranged+html.slice(m.index+raw.length),fixCss,'data-cv-footer-order'),changed:true,sections:tail.length};
 }
-export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){if(!ctx.filename)return html;const route='/'+relative(root,ctx.filename).replaceAll('\\','/');return applyDesignPolish(applyReadingExperience(repairFooterOrder(html,route).html,route).html,route).html}}}}
+
+/* Editorial wayfinding for explicitly inspected long-form pages. Labels are
+ * short editorial descriptions of existing headings, not new factual claims.
+ * Existing sections, text, calculators, source links and advertisements remain.
+ */
+const reviewedChapterPlans=new Map([
+ ['/voxy-80-used-check.html',{links:[
+  ['見積書2枚で乗り換え差額を比べる','見積もりの差を試算'],
+  ['候補車を同条件で比較する表','候補車の仕様を見比べる'],
+  ['安全装備をモデル年で確認','年式別の安全装備'],
+  ['80系の顔と実際の装備を照合','外観と装備を確認'],
+  ['80系ZSの2014年車と2019年車を同じ条件で見積もる','2014年・2019年の見積比較'],
+ ],next:['次に読む','関連する車種選び']}],
+ ['/noah-80-used-check.html',{links:[
+  ['改良の事実と、現車で見る場所','前期・後期の見分け方'],
+  ['年式・グレードを固定した公式諸元','公式寸法と仕様'],
+  ['家族の使用頻度で選び直す','家族・駐車環境で選ぶ'],
+  ['8人仕様と7人仕様を購入個体で分ける','7人・8人乗りの違い'],
+  ['80系Siの前後期は登録年と個体装備を固定する','中古の見積比較'],
+ ]}],
+ ['/trade-in-vs-separate-sale.html',{links:[
+  ['四つの見積もり額を入力','買い替え差額を試算'],
+  ['比べる車両の外観と仕様','対象車の外観・仕様'],
+  ['旧車の残債がある場合は二経路の精算日も比較','残債がある場合の試算'],
+  ['売却額がそのまま購入資金になるか','売却代金の入金条件'],
+  ['査定額と最終手取りの差を明細で確認','査定額と最終手取り'],
+ ]}],
+ ['/second-car-household-first-year-overlapping-cost.html',{links:[
+  ['旧車を残す月と売る月の現金を分ける','初年度の現金を試算'],
+  ['この例で固定する車両仕様','対象車と費用条件'],
+  ['年間走行距離を二台に配分する','2台の走行距離'],
+  ['二台を持つ期間だけ支払いを重ねる','重複する維持費'],
+  ['2台目の任意保険見積りを年間維持費に反映する','任意保険・駐車契約'],
+ ],next:['関連する判断と公式資料']}],
+ ['/car-loan-three-five-ten-year-ownership.html',{links:[
+  ['通常ローンと残価設定ローンを同じ保有期間で比較','ローンの比較試算'],
+  ['この例で固定する車両仕様','対象車の仕様'],
+  ['月額だけでなく売却時の手取りまで並べる','月額・売却時の手取り'],
+  ['借入元金・返済期間・売却日を揃える','借入条件を確認'],
+  ['同じ仕様を選んで3・5・10年を試算','3・5・10年の費用'],
+ ],next:['関連する判断と公式資料']}]
+]);
+const wayfindingCss=`
+main .cv-chapter-index {margin:20px 0 30px;border-top:1px solid var(--cv-line,#455b73);border-bottom:1px solid var(--cv-line,#455b73);padding:12px 0}
+main .cv-chapter-index h2 {font-size:17px;font-weight:700;margin:0 0 8px}
+main .cv-chapter-index ul {padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+main .cv-chapter-index a {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 0;color:var(--cv-ink,#f1f5fb);text-decoration:none;border-bottom:1px solid var(--cv-line,#455b73);font-size:14px;line-height:1.5}
+main .cv-chapter-index li:last-child a{border-bottom:0}
+main .cv-chapter-index a span {color:var(--cv-gold,#d9ff52);font-size:16px;flex:none}
+main :is(h2,h3)[id^="cv-chapter-"] {scroll-margin-top:88px}
+@media(max-width:699px){main .cv-chapter-index ul{grid-template-columns:minmax(0,1fr)}}
+`;
+export function applyReviewedChapterIndex(html,path){
+ const plan=reviewedChapterPlans.get(path);
+ if(!plan||!publicPaths.has(path)||protectedPaths.has(path)||html.includes('data-cv-chapter-index'))return {html,changed:false};
+ const m=/<main\b[^>]*>[\s\S]*?<\/main>/.exec(html);if(!m)return {html,changed:false};
+ let raw=m[0],tree=parse(raw),main=tree?.children.find(n=>n.tag==='main');if(!main)return {html,changed:false};
+ const heading=n=>{const h=n.children.find(c=>c.tag==='h2');return h?raw.slice(h.contentStart,h.close).replace(/<[^>]*>/g,'').trim():''};
+ if(plan.next){
+  const footer=main.children.find(x=>x.tag==='footer');
+  const moving=main.children.filter(x=>x.tag==='section'&&plan.next.includes(heading(x)));
+  // Don't move any form, script, ad, marked dependency, or crossing of one.
+  const unsafe=x=>/<(?:form|script|iframe)\b|\bdata-(?:referral|offer|partner|placement|slot|managed-affiliate)|\bPR・広告/i.test(raw.slice(x.start,x.end));
+  if(footer&&moving.length===plan.next.length&&moving.every(x=>x.end<footer.start&&!unsafe(x))&&main.children.filter(x=>x.start>=moving[0].start&&x.end<=footer.start).every(x=>!unsafe(x))){
+   const edits=moving.map(x=>({start:x.start,end:x.end,value:''}));
+   edits.push({start:footer.start,end:footer.start,value:moving.map(x=>raw.slice(x.start,x.end)).join('\n')+'\n'});
+   for(const e of edits.sort((a,b)=>b.start-a.start))raw=raw.slice(0,e.start)+e.value+raw.slice(e.end);
+   tree=parse(raw);main=tree?.children.find(n=>n.tag==='main');if(!main)return {html,changed:false};
+  }
+ }
+ const answer=main.children.find(x=>x.tag==='section'&&cls(x,'guide-answer'));if(!answer)return {html,changed:false};
+ const edits=[],links=[];
+ for(const [i,[actual,label]] of plan.links.entries()){
+  const section=main.children.find(x=>x.tag==='section'&&heading(x)===actual);
+  const h=section?.children.find(x=>x.tag==='h2');
+  if(!h)return {html,changed:false};
+  const existing=h.raw.match(/\bid="([^"]+)"/)?.[1]||section.raw.match(/\bid="([^"]+)"/)?.[1];
+  const id=existing||'cv-chapter-'+(i+1);
+  if(!existing){if(raw.includes('id="'+id+'"'))return {html,changed:false};edits.push({start:h.start,end:h.contentStart,value:h.raw.replace(/>$/,' id="'+id+'">')});}
+  links.push('<li><a href="#'+id+'">'+label+'<span aria-hidden="true">›</span></a></li>');
+ }
+ edits.push({start:answer.end,end:answer.end,value:'<nav class="cv-chapter-index" data-cv-chapter-index aria-label="このページで確認できること"><h2>知りたいことから読む</h2><ul>'+links.join('')+'</ul></nav>'});
+ for(const e of edits.sort((a,b)=>b.start-a.start))raw=raw.slice(0,e.start)+e.value+raw.slice(e.end);
+ return {html:addStyle(html.slice(0,m.index)+raw+html.slice(m.index+m[0].length),wayfindingCss,'data-cv-chapter-style'),changed:true};
+}
+export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){if(!ctx.filename)return html;const route='/'+relative(root,ctx.filename).replaceAll('\\','/');return applyReviewedChapterIndex(applyDesignPolish(applyReadingExperience(repairFooterOrder(html,route).html,route).html,route).html,route).html}}}}
