@@ -1,0 +1,226 @@
+{
+  "purpose": "R13.1 isolated decision UX follow-up, NOT production or final approved design.",
+  "parentReviewCommit": "644301ea5979629471398c6f98e8f0424927fc19",
+  "files": {
+    "followup.css": "/* R13.1 isolated follow-up: decision summaries from the original output, never recalculated. */\nbody[data-cv-r13] .r13-result-brief{margin:16px 0 10px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border:0;background:transparent}\nbody[data-cv-r13] .r13-result-brief article{padding:16px;background:#edf4fa;border:1px solid #b1cce1;border-radius:8px;min-width:0;color:#14243a}\nbody[data-cv-r13] .r13-result-brief article:first-child{border-left:4px solid #1265a4}\nbody[data-cv-r13] .r13-result-brief article span{display:block;font-size:14px;font-weight:650;color:#52667a}\nbody[data-cv-r13] .r13-result-brief article strong{display:block;margin:5px 0;font-size:clamp(22px,3vw,35px);line-height:1.25;letter-spacing:-.035em;color:#14243a;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}\nbody[data-cv-r13] .r13-result-brief article small{display:block;color:#52667a;font-size:12px}\nbody[data-cv-r13][data-cv-r12] main :is(#replacement-cost-result,.offer-compare>p[role=status]){background:#fff!important;color:#14243a!important;font-size:15px!important;line-height:1.85!important;padding:14px!important;border:1px solid #ccd6e1!important;border-radius:7px!important;white-space:normal!important}\nbody[data-cv-r13][data-cv-r12] main .r13-required-inputs,body[data-cv-r13][data-cv-r12] main .r13-optional-inputs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;grid-column:1/-1;margin:0;padding:14px;border:1px solid #ccd6e1;border-radius:7px;background:#fff;color:#14243a}\nbody[data-cv-r13] .r13-required-inputs legend{font-size:16px;font-weight:750;color:#14243a;padding:0 5px}\nbody[data-cv-r13][data-cv-r12] main .r13-optional-wrap{grid-column:1/-1;background:#edf2f6!important;border:1px solid #ccd6e1!important;border-radius:7px;min-width:0}\nbody[data-cv-r13][data-cv-r12] main .r13-optional-wrap summary{padding:12px;min-height:44px;color:#1265a4!important;background:transparent!important;font-weight:750;cursor:pointer}\nbody[data-cv-r13][data-cv-r12] main .offer-compare form :is(label,input),body[data-cv-r13][data-cv-r12] main #replacement-cost-form :is(label,input){color:#14243a!important;min-width:0}\nbody[data-cv-r13][data-cv-r12] main .offer-compare form input,body[data-cv-r13][data-cv-r12] main #replacement-cost-form input{background:#fff!important;color:#14243a!important;border:1px solid #9eafbf!important;border-radius:5px;min-height:44px;width:100%!important}\nbody[data-cv-r13][data-cv-r12] main .offer-compare form label{font-size:14px!important;line-height:1.45!important;display:flex;flex-direction:column;justify-content:space-between;gap:7px}\nbody[data-cv-r13][data-cv-r12] main .offer-compare form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px}\nbody[data-cv-r13][data-cv-r12] main .offer-compare form>button{width:100%;grid-column:1/-1;background:#1265a4!important;color:white!important;border-radius:6px}\nbody[data-cv-r13] #car-page .compare-hint{color:#fff!important;background:rgba(20,36,58,.88)!important;padding:5px 10px!important;border-radius:4px;font-size:12px!important}\nbody[data-cv-r13] #car-page .comparison-followups a{background:#edf4fa!important;color:#1265a4!important;border-color:#b1cce1!important}\nbody[data-cv-r13] #car-page .comparison-followups a b{color:#1265a4!important}\nbody[data-cv-r13] #home .home-shortcuts a{padding:10px!important}\n@media(max-width:600px){\n body[data-cv-r13] .r13-result-brief{gap:7px}\n body[data-cv-r13] .r13-result-brief article{padding:12px 8px}\n body[data-cv-r13] .r13-result-brief article strong{font-size:clamp(19px,6vw,25px)}\n body[data-cv-r13] .r13-result-brief article span{font-size:12px}\n body[data-cv-r13][data-cv-r12] main .r13-required-inputs,body[data-cv-r13][data-cv-r12] main .r13-optional-inputs{padding:10px;gap:10px}\n body[data-cv-r13][data-cv-r12] main .offer-compare form label{font-size:12px!important}\n body[data-cv-r13] #home .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}\n body[data-cv-r13] #home .home-shortcuts a:last-child{grid-column:1/-1}\n body[data-cv-r13] #home .home-shortcuts a{min-height:44px!important}\n}\n",
+    "followup.js": "/* R13.1: re-use original form and result nodes; derive visual summaries only from their verified text. */\ndocument.addEventListener('DOMContentLoaded',()=>{\n const main=document.querySelector('main'),kind=main?.dataset.r13Editorial;\n const el=(tag,cl,txt)=>{const e=document.createElement(tag);e.className=cl||'';if(txt)e.textContent=txt;return e};\n if(kind==='household'){\n  const root=main.querySelector('.offer-compare[data-existing-cash-decision=\"second-car-household-first-year-overlapping-cost\"]'),form=root?.querySelector('form'),status=root?.querySelector('p[role=status]');\n  if(form){\n   const labels=[...form.querySelectorAll(':scope > label')],map=new Map(labels.map(l=>[l.querySelector('input')?.name,l]));\n   const group=(caption,names)=>{const f=el('fieldset','r13-required-inputs');f.append(el('legend','',caption));for(let n of names){const l=map.get(n);if(l)f.append(l)}return f};\n   const loan=group('毎月の支払',['oldLoanMonthlyYen','oldLoanMonths','newLoanMonthlyYen','oldRunningMonthlyYen','parkingMonthlyYen']);\n   const sale=group('売却する場合の条件',['saleAfterMonths','payoffYen','saleProceedsYen']);\n   const optional=el('details','r13-optional-wrap'),inner=el('div','r13-optional-inputs');\n   optional.append(el('summary','','追加費用・入金日・手元資金（任意）'),inner);\n   for(const l of labels)if(l.parentElement===form)inner.append(l);\n   form.prepend(loan,sale,optional);\n   form.addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true},true);\n  }\n  if(status){\n   const box=el('div','r13-result-brief');box.setAttribute('aria-hidden','true');box.hidden=true;status.before(box);\n   const update=()=>{const text=status.textContent,keep=text.match(/旧車を12か月残す案の支払\\s*([\\d,]+円)/),sell=text.match(/初年度差引の現金支払\\s*(支払超過|受取超過)\\s*([\\d,]+円)/),peak=text.match(/入力項目だけの累積支払の最大値は(\\d+か月目)に\\s*([\\d,]+円)/);\n    box.replaceChildren();if(!keep||!sell){box.hidden=true;return}\n    const card=(label,value,desc)=>{const a=el('article');a.append(el('span','',label),el('strong','',value),el('small','',desc));return a};\n    box.append(card('旧車を残す案',keep[1],'初年度の支払'),card('売却する案',sell[2],'初年度の差引・'+sell[1]));\n    if(peak)box.append(card('売却案：累積支払の最大値',peak[2],peak[1]+'・入金前の条件'));\n    box.hidden=false;\n   };\n   new MutationObserver(update).observe(status,{childList:true,characterData:true,subtree:true});update();\n  }\n }\n if(kind==='used'){\n  const status=main.querySelector('#replacement-cost-result');if(status){\n   const box=el('div','r13-result-brief');box.setAttribute('aria-hidden','true');box.hidden=true;status.before(box);\n   const update=()=>{const text=status.textContent,res=text.match(/下取りなら実質負担([\\d,.]+万円)、別に売るなら実質負担([\\d,.]+万円)/);box.replaceChildren();if(!res){box.hidden=true;return}\n    for(const [name,value] of [['下取り',res[1]],['別に売る',res[2]]]){const a=el('article');a.append(el('span','',name),el('strong','',value),el('small','','売却手取りを反映した実質負担'));box.append(a)}box.hidden=false;\n   };new MutationObserver(update).observe(status,{childList:true,characterData:true,subtree:true});update();\n  }\n }\n});\n",
+    "build-followup.py": "from pathlib import Path\nimport os,shutil\nbase=Path('r13/final-candidate');dst=Path('r13/followup-candidate')\nif not dst.exists():shutil.copytree(base,dst,copy_function=os.link)\nfor f in ('followup.css','followup.js'):\n p=dst/('cv-r13-'+f);tmp=p.with_suffix('.tmp');shutil.copyfile('r13/'+f,tmp);os.replace(tmp,p)\nfor n in ['index.html','cars/voxy.html','cars/n-box.html','voxy-80-used-check.html','second-car-household-first-year-overlapping-cost.html']:\n d=dst/n;s=(base/n).read_text().replace('</head>','<link rel=\"stylesheet\" href=\"/cv-r13-followup.css\"></head>',1).replace('</body>','<script defer src=\"/cv-r13-followup.js\"></script></body>',1)\n tmp=d.with_suffix('.tmp');tmp.write_text(s);os.replace(tmp,d)\nprint('R13.1 isolated candidate')\n",
+    "followup-test.cjs": "const {start}=require('../r8/review-server.cjs'),fs=require('fs'),assert=require('assert/strict');\nconst routes=[['/second-car-household-first-year-overlapping-cost.html','form:has([name=oldLoanMonthlyYen])','p[role=status]',{oldLoanMonthlyYen:35000,oldLoanMonths:24,newLoanMonthlyYen:30000,oldRunningMonthlyYen:20000,newRunningMonthlyYen:18000,newInitialCashYen:500000,parkingMonthlyYen:10000,saleAfterMonths:3,payoffYen:600000,saleProceedsYen:900000,saleReceiptAfterMonths:3,availableCarCashYen:1000000,monthlyCarCashInflowYen:80000}],['/voxy-80-used-check.html','#replacement-cost-form','#replacement-cost-result',{purchaseWithTrade:300,purchaseWithoutTrade:320,tradeIn:100,separateSale:110,availableCash:200}]];\n(async()=>{let rows=[];fs.mkdirSync('r13/followup-evidence',{recursive:true});for(let [v,root] of [['R13','r13/final-candidate'],['R13.1','r13/followup-candidate']]){let s=await start(root);for(let w of [360,390,430,1440]){let c=await s.context(w);for(let [url,selector,result,values] of routes){let p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));try{await p.goto(s.origin+url,{waitUntil:'load'});let f=p.locator(selector);let optional=f.locator('.r13-optional-wrap');if(await optional.count())await optional.locator('summary').click();for(let [name,value] of Object.entries(values))await f.locator('[name='+name+']').fill(String(value));await f.locator('button[type=submit]').click();const status=p.locator(result).last(),text=await status.innerText();assert.match(text,/[\\d,]+(?:円|万円)/);assert.doesNotMatch(text,/NaN|Infinity/);const table=p.locator('[data-cash-calendar-rows]');let tableText=await table.count()?await table.innerText():null;let summary=p.locator('.r13-result-brief');let brief=await summary.count()?await summary.innerText():null;let dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);assert.ok(dims[1]<=dims[0]+1);assert.equal(errors.length,0);if(v==='R13.1'){assert.ok(brief&&brief.includes('円'));await summary.scrollIntoViewIfNeeded();await summary.screenshot({path:'r13/followup-evidence/result-'+w+'-'+url.split('/').pop()+'.jpg',type:'jpeg',quality:85});await f.scrollIntoViewIfNeeded();await p.screenshot({path:'r13/followup-evidence/form-'+w+'-'+url.split('/').pop()+'.jpg',type:'jpeg',quality:85});const baseline=rows.find(r=>r.v==='R13'&&r.w===w&&r.url===url);assert.equal(text,baseline.text);assert.equal(tableText,baseline.tableText)}rows.push({v,w,url,pass:true,text,tableText,brief,dims})}catch(e){rows.push({v,w,url,pass:false,error:String(e)})}await p.close();console.log(v,w,url,rows.at(-1).pass);fs.writeFileSync('r13/followup-evidence/results.json',JSON.stringify(rows,null,2))}await c.close()}await s.close()}console.log('passed',rows.filter(r=>r.pass).length,'/',rows.length)})()\n"
+  },
+  "sha256": {
+    "followup.css": "885e0805b3f412542b09b5cb7b59aa067944554fc46aa20622cd5d23e0f77664",
+    "followup.js": "88b2d85c4d42e0716ea337481fb205173a332ea6d056d49f280197c272912f1d",
+    "build-followup.py": "c30dec196f3d8a9bb3394cbca617ad551486421746afdf4119a1544277046511",
+    "followup-test.cjs": "ffb6cee14e2380b24391b18a8344eb325b8884280f1063ca154789945ab61fc7"
+  },
+  "results": [
+    {
+      "v": "R13",
+      "w": 360,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": null,
+      "dims": [
+        360,
+        360
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 360,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": null,
+      "dims": [
+        360,
+        360
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 390,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": null,
+      "dims": [
+        390,
+        390
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 390,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": null,
+      "dims": [
+        390,
+        390
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 430,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": null,
+      "dims": [
+        430,
+        430
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 430,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": null,
+      "dims": [
+        430,
+        430
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 1440,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": null,
+      "dims": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "v": "R13",
+      "w": 1440,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": null,
+      "dims": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 360,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": "旧車を残す案\n1,856,000円\n初年度の支払\n売却する案\n971,000円\n初年度の差引・支払超過\n売却案：累積支払の最大値\n1,439,000円\n3か月目・入金前の条件",
+      "dims": [
+        360,
+        360
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 360,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": "下取り\n200万円\n売却手取りを反映した実質負担\n別に売る\n210万円\n売却手取りを反映した実質負担",
+      "dims": [
+        360,
+        360
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 390,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": "旧車を残す案\n1,856,000円\n初年度の支払\n売却する案\n971,000円\n初年度の差引・支払超過\n売却案：累積支払の最大値\n1,439,000円\n3か月目・入金前の条件",
+      "dims": [
+        390,
+        390
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 390,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": "下取り\n200万円\n売却手取りを反映した実質負担\n別に売る\n210万円\n売却手取りを反映した実質負担",
+      "dims": [
+        390,
+        390
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 430,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": "旧車を残す案\n1,856,000円\n初年度の支払\n売却する案\n971,000円\n初年度の差引・支払超過\n売却案：累積支払の最大値\n1,439,000円\n3か月目・入金前の条件",
+      "dims": [
+        430,
+        430
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 430,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": "下取り\n200万円\n売却手取りを反映した実質負担\n別に売る\n210万円\n売却手取りを反映した実質負担",
+      "dims": [
+        430,
+        430
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 1440,
+      "url": "/second-car-household-first-year-overlapping-cost.html",
+      "pass": true,
+      "text": "初年度の月額予算と既知の支払・入金：旧車を12か月残す案の支払 1,856,000円。旧車を指定月に売る案は売却清算前の支払 1,271,000円、取引全体の売却金と残債清算の差 受取超過 300,000円、初年度入金 900,000円、初年度差引の現金支払 支払超過 971,000円。旧車を残す案の月額予算は最大 113,000円。売る案で重なる3か月の月額予算は最大 113,000円。売却後は月額 48,000円。追加車の月額維持費と初回現金支払を入力どおり含めています。 売る案の月末時点の累積差引支払は12か月目に最大 971,000円。売却入金をその月の支払後に置いた場合、入力項目だけの累積支払の最大値は3か月目に 1,439,000円（月末差引の最大値との差 468,000円）。給料、預金残高、未入力費用は含まず、必要な手元資金の保証ではありません。入力資金の試算（各月の支払後に売却金・月末追加現金を受取る前提）：残す案 入力範囲内に不足を示す月なし、売る案 3か月目から不足（最大 279,000円、3か月目）。12か月目末の差引残額は残す案 残り 104,000円、売る案 残り 989,000円。家計全体の資金計画や返済可能性は判定せず、実際の支払日・入金日を確認してください。売却月は残債清算 600,000円、売却入金予定は3か月目（入力された予定月）。支払日が入金日より先なら別の資金が必要です。 月末の差引額は月内の必要資金を保証しません。実際の保険料等の支払日は異なります。旧車を残す案では車の残存価値を含めず、総保有費の優劣は判定しません。",
+      "tableText": "購入時\t500,000\t500,000\t0\t0\t500,000\t500,000\n1か月目\t113,000\t113,000\t0\t0\t113,000\t613,000\n2か月目\t113,000\t113,000\t0\t0\t113,000\t726,000\n3か月目\t113,000\t113,000\t600,000\t900,000\t−187,000\t539,000\n4か月目\t113,000\t48,000\t0\t0\t48,000\t587,000\n5か月目\t113,000\t48,000\t0\t0\t48,000\t635,000\n6か月目\t113,000\t48,000\t0\t0\t48,000\t683,000\n7か月目\t113,000\t48,000\t0\t0\t48,000\t731,000\n8か月目\t113,000\t48,000\t0\t0\t48,000\t779,000\n9か月目\t113,000\t48,000\t0\t0\t48,000\t827,000\n10か月目\t113,000\t48,000\t0\t0\t48,000\t875,000\n11か月目\t113,000\t48,000\t0\t0\t48,000\t923,000\n12か月目\t113,000\t48,000\t0\t0\t48,000\t971,000",
+      "brief": "旧車を残す案\n1,856,000円\n初年度の支払\n売却する案\n971,000円\n初年度の差引・支払超過\n売却案：累積支払の最大値\n1,439,000円\n3か月目・入金前の条件",
+      "dims": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "v": "R13.1",
+      "w": 1440,
+      "url": "/voxy-80-used-check.html",
+      "pass": true,
+      "text": "下取りなら実質負担200万円、別に売るなら実質負担210万円。10万円の差で下取りの負担が小さくなります。別売却の手取りが1,200,000円なら、下取り案と最終負担が同じです。今の別売却見積からあと100,000円必要です。売却手取りの分岐額は仮の比較条件で、実査定額や入金日の保証ではありません。別売却の入金が購入後で、購入額を現金一括で払う場合は、売却代金の入金前に320万円を支払います。借入金が購入日までに実行され、下取りが当日に控除される場合、下取り案の当日支払額は200万円、手元資金との差は0万円です。別売却の入金が購入後なら、別売却案の当日支払額は320万円、手元資金との差は120万円です。借入元金と売却手取りは最終負担から再控除しません。これは上記の最終負担への追加費用ではありません。ローン残債、借入・入金・引き渡し条件も確認してください。",
+      "tableText": null,
+      "brief": "下取り\n200万円\n売却手取りを反映した実質負担\n別に売る\n210万円\n売却手取りを反映した実質負担",
+      "dims": [
+        1440,
+        1440
+      ]
+    }
+  ]
+}
