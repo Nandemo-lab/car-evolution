@@ -330,3 +330,15 @@ main[data-cv-ux=calculator] form[id],main[data-cv-ux=comparison] .facelift-compa
  main[data-cv-ux=vehicle] .timeline-item::before,
  main[data-cv-ux=vehicle] .timeline-item::after{transition:none!important;animation:none!important}
 }
+
+/* Keep the input hint legible on the same dark input surface. */
+main[data-cv-ux=calculator] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder,main[data-cv-ux=hub] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder{color:#c2cedb;opacity:1}
+main[data-cv-ux=comparison] .facelift-answer .comparison-eyebrow{font-size:12px}
+/* Seed the existing hero text before modules download. While the interactive
+   catalogue starts, do not flash the static crawler fallback and empty
+   interactive skeleton. Without JS (or on load failure) the fallback works. */
+main[data-cv-ux=vehicle] .hero-copy .eyebrow{min-height:44px;display:flex;align-items:center;font-size:20px;font-weight:700;color:#f1f5fb;letter-spacing:-.04em}
+@media(max-width:699px){main[data-cv-ux=vehicle] .hero-copy .eyebrow{font-size:16px}}
+main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)> :not(.hero):not(.cv-vehicle-load-status){visibility:hidden}
+main[data-cv-ux=vehicle]>.cv-vehicle-load-status{display:none}
+main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#c2cedb;pointer-events:none}

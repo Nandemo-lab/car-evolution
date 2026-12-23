@@ -10,6 +10,8 @@
     const detail = main.querySelector('#detail')
     if (!hero || !detail || !main.querySelector('#detail-title')?.textContent.trim()) return
     main.dataset.cvUxVehicleReady = 'true'
+    document.documentElement.removeAttribute('data-cv-vehicle-pending')
+    main.querySelector('.cv-vehicle-load-status')?.remove()
     // Keep the vehicle eyebrow text, making it a real home destination.
     const eyebrow=hero.querySelector('.hero-copy .eyebrow')
     if(eyebrow && !eyebrow.querySelector('a')){

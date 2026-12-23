@@ -40,6 +40,16 @@ for r in paths:
  if b'data-cv-ux="vehicle"' in w:
   if bz.count(b'<script data-cv-ux-vehicle-runtime>')!=1 or bw.count(b'<script data-cv-ux-vehicle-runtime>')!=1:err.append('vehicle runtime mismatch '+r)
   bz=script(bz,b'data-cv-ux-vehicle-runtime');bw=script(bw,b'data-cv-ux-vehicle-runtime')
+  if b'data-cv-vehicle-pending' in bw:
+   if bw.count(b'<script data-cv-vehicle-pending>')!=1:err.append('vehicle pending marker mismatch '+r)
+   bw=script(bw,b'data-cv-vehicle-pending')
+   bw=bw.replace(b'<p class="cv-vehicle-load-status" role="status">'+ '車種情報を読み込み中…'.encode()+b'</p>',b'',1)
+   bw=re.sub(rb'(id="hero-eyebrow">)<a href="/" aria-label="[^"]+">[^<]*</a>(</p>)',rb'\1\2',bw,count=1)
+   bw=re.sub(rb'(id="tagline">)[^<]*(</p>)',rb'\1\2',bw,count=1)
+   m=re.search(rb'<img[^>]*id="hero-image"[^>]* src="([^"]+)" data-cv-initial-hero>',bw)
+   if m:
+    if not re.search(rb'<link[^>]*href="'+re.escape(m[1])+rb'"[^>]*data-cv-runtime-hero',w):err.append('unapproved initial hero '+r)
+    bw=bw.replace(b' src="'+m[1]+b'" data-cv-initial-hero',b'',1)
  if b'data-cv-ux="calculator"' in w or b'data-cv-ux="comparison"' in w:
   if bw.count(b'<script data-cv-direct-navigation>')!=1:err.append('direct navigation runtime mismatch '+r)
   bw=script(bw,b'data-cv-direct-navigation')

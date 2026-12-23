@@ -17,6 +17,13 @@ const publicPaths = new Set(JSON.parse(read('../docs/operations/ux-20261222-publ
 const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-review-20261220.json'))
 export const lockedPaths = new Set(lockDocument.lockReview.map(item => item.path))
 if (publicPaths.size !== 1018 || lockedPaths.size !== 27 || [...lockedPaths].some(p => !publicPaths.has(p))) throw new Error('CarVista UX baseline mismatch')
+// The source data is already the authority for the live vehicle engine.
+const vehicleInitial = new Map(await Promise.all([...publicPaths].filter(path => path.startsWith('/cars/') && !lockedPaths.has(path)).map(async path => {
+  const slug = /^\/cars\/([a-z0-9-]+)\.html$/.exec(path)?.[1]
+  if (!slug) return [path, null]
+  try { return [path, (await import('../src/cars/'+slug+'.js')).default] }
+  catch { return [path, null] }
+})))
 const normalize = value => value === '/index.html' ? '/' : value
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '))
 /* Lossless spans, not a serializer: original attributed HTML, affiliate markup,
@@ -333,7 +340,19 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
   html=html.replace(/<body(?=[\s>])/i,'<body data-cv-adventure')
-  if(kind==='vehicle')html=prioritizeVehicleHero(html,path)
+  if(kind==='vehicle'){
+    html=prioritizeVehicleHero(html,path)
+    const config=vehicleInitial.get(path)
+    // Change only initially empty hero text, never metadata or source copy.
+    if(config && html.includes('id="hero-eyebrow"></p>') && html.includes('id="tagline"></p>')){
+      const hinted=/<link\b[^>]*href="(\/images\/top-cards\/[a-z0-9/-]+\.webp)"[^>]*data-cv-runtime-hero[^>]*>/i.exec(html)?.[1]
+      if(hinted)html=html.replace(/<img\b[^>]*id="hero-image"[^>]*>/i, tag => /\bsrc=/.test(tag)?tag:tag.replace(/\s*\/?>$/, ' src="'+hinted+'" data-cv-initial-hero>'))
+      html=html.replace('id="hero-eyebrow"></p>', 'id="hero-eyebrow"><a href="/" aria-label="CarVista ホームへ">'+escapeText(config.eyebrow)+'</a></p>')
+        .replace('id="tagline"></p>', 'id="tagline">'+escapeText(config.tagline)+'</p>')
+        .replace(/<\/header>/, '</header><p class="cv-vehicle-load-status" role="status">車種情報を読み込み中…</p>')
+        .replace(/<\/head\s*>/i,'<script data-cv-vehicle-pending>(function(){var root=document.documentElement;root.setAttribute("data-cv-vehicle-pending","");function done(){root.removeAttribute("data-cv-vehicle-pending")}window.addEventListener("error",function(e){if(e.target?.tagName==="SCRIPT"||e.target===window)done()},true);setTimeout(done,12000)})();</script></head>')
+    }
+  }
   else html=prioritizeTextFont(html,kind,updated)
   if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
   // When a sticky filter drastically shortens the catalogue, keep its result
