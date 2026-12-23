@@ -425,7 +425,14 @@ if (form) {
       .join(' ／ ') || '<a href="/used-car-condition-checklist.html">現車確認の項目を見る</a>'
     const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ ${checklistLinks}</p></section>`
     const imagePair = `<div class="cv-ux-image-pair cv-result-vehicles">${compared.map((item, index) => `<figure class="guide-visual"><figcaption><span>${index === 0 ? '左の車' : '右の車'}</span><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.spec?.grade || '仕様は未確認')} ${safe(item.spec?.drive || '')}</span><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
-    const quickDiff = [['全長', numericDifference('length')], ['全幅', numericDifference('width')], ['全高', numericDifference('height')], ['燃費', economyDifference]].map(([label, value]) => `<li><span>${label}</span><strong>${safe(value)}</strong></li>`).join('')
+    // Exact source-backed values always visible next to the difference. The
+    // original detailed table and incompatible-fuel rules remain authoritative.
+    const quickDiff = [['全長', 'length', numericDifference('length')], ['全幅','width',numericDifference('width')], ['全高','height',numericDifference('height')], ['燃費','fuel',economyDifference]].map(([label, key, value]) => {
+      const values = compared.map(item => key==='fuel'
+        ? item.spec?.fuelEconomy ? item.spec.fuelEconomy.kmPerL.toFixed(1)+' km/L（'+item.spec.fuelEconomy.cycle+'）' : '未確認・対象外'
+        : dimension(item,key))
+      return `<li><span class="cv-diff-label">${label}</span><div class="cv-diff-pair"><span><small>左</small> ${safe(values[0])}</span><span><small>右</small> ${safe(values[1])}</span></div><strong>${safe(value)}</strong></li>`
+    }).join('')
     result.innerHTML = `<h2>比較結果</h2>${imagePair}<ul class="cv-ux-quick-diff">${quickDiff}</ul><nav class="cv-result-actions" aria-label="次の確認"><a href="#buyer-planning" data-jump-ownership>保有費を試算する</a>${!fuelCostReason ? '<a href="#cv-annual-fuel">年間燃料費を試算する</a>' : ''}</nav>${visualRows.length ? `<details class="size-visual cv-ux-detail"><summary>車体・諸元の詳しい比較</summary><p class="cv-ux-note">横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。</p><ul>${visualRows.join('')}</ul></details>` : ''}<details class="cv-ux-detail"><summary>全スペック・対象仕様・メーカー資料</summary><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
       ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
