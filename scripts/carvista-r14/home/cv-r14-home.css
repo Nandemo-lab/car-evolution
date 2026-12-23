@@ -230,3 +230,21 @@ body:has(#home.cv14-home)>.mobile-site-header{display:none!important}
 #home.cv14-home #model-results a[aria-selected=true],#home.cv14-home #model-results a:hover{background:#e9d8a9!important;box-shadow:none!important}
 #home.cv14-home .cv14-exhibit-photo{aspect-ratio:16/10}
 #home.cv14-home .cv14-hero-layout{gap:clamp(22px,3.7vw,48px)}
+
+/* R14.2: respect intrinsic dimensions rather than the HTML height hint.
+   Preserve width/height attributes for loading; final images use responsive sizing.
+   Align hero children to the top so an expanded search result cannot shift the exhibit. */
+#home.cv14-home .cv14-feature-photo img{height:auto!important;width:100%!important;max-height:none!important;aspect-ratio:4/3;object-fit:contain}
+#home.cv14-home .cv14-feature-photo{align-items:start}
+#home.cv14-home .cv14-feature-photo figure{display:grid;align-content:start;gap:4px}
+#home.cv14-home .cv14-feature-photo figcaption{padding:0 2px 4px;text-align:center}
+@media(min-width:851px){
+ #home.cv14-home .cv14-hero-layout{align-items:start}
+ #home.cv14-home .cv14-intro{padding-top:20px}
+}
+@media(max-width:850px){
+ #home.cv14-home .cv14-feature-photo img{aspect-ratio:16/10}
+ #home.cv14-home .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #home.cv14-home .home-shortcuts .home-path--compare{grid-column:1/-1}
+ #home.cv14-home .home-shortcuts .home-path-copy{font-size:14px!important;white-space:nowrap!important}
+}
