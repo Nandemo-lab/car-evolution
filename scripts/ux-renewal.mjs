@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { createHash } from 'node:crypto'
+import { getDiscoveryImage } from '../src/discovery.js'
 import { specificFigureFor } from './ux-phase2-specific.mjs'
 import { applyPhase2Visual, PHASE2_VISUAL_CSS } from './ux-phase2-visual.mjs'
 import { cachedRouteCss, prioritizeVehicleHero, prioritizeTextFont } from './ux-performance.mjs'
@@ -11,10 +12,17 @@ const adventureCss = read('../src/ux-adventure.css')
 const editorialManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-editorial.json')).pages.map(entry=>[entry.path==='index.html'?'/':'/'+entry.path,entry]))
 const visualManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-visual.json')).entries.map(entry=>['/'+entry.path,entry]))
 const vehicleRuntime = read('../src/ux-vehicle-runtime.js')
+const galleryRuntime = read('../src/ux-heritage-gallery.js')
 const publicPaths = new Set(JSON.parse(read('../docs/operations/ux-20261222-public-paths.json')))
 const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-review-20261220.json'))
 export const lockedPaths = new Set(lockDocument.lockReview.map(item => item.path))
 if (publicPaths.size !== 1018 || lockedPaths.size !== 27 || [...lockedPaths].some(p => !publicPaths.has(p))) throw new Error('CarVista UX baseline mismatch')
+// Source-derived first-paint hero copy is exactly what the existing engine
+// renders. Load only eligible vehicle config modules; no change to locked routes.
+const vehicleConfigs=new Map(await Promise.all([...publicPaths].filter(p=>!lockedPaths.has(p)&&/^\/cars\/[a-z0-9-]+\.html$/.test(p)).map(async p=>{
+  const slug=p.split('/').at(-1).replace(/\.html$/,'')
+  return [p,{slug,config:(await import(new URL('../src/cars/'+slug+'.js',import.meta.url))).default}]
+})))
 const normalize = value => value === '/index.html' ? '/' : value
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '))
 /* Lossless spans, not a serializer: original attributed HTML, affiliate markup,
@@ -328,20 +336,74 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
 
     }
   }
+  // Existing article headings become a native, optional page index after the
+  // answer, not before it. Original content and existing anchors remain intact.
+  let sectionIndex=false
+  if(['guide','cost','reference','calculator'].includes(kind)&&path!=='/parking-clearance.html'&&!/(?:class|id)="[^"]*\b(?:toc|guide-toc|table-of-contents|section-index)\b/i.test(updated)){
+    const main=parse(updated)?.children[0]
+    const answer=main?.children.find(n=>n.tag==='section'&&hasClass(n,'guide-answer'))
+    const items=main?.children.filter(n=>n.tag==='section'&&n!==answer).map(n=>({section:n,h:n.children.find(c=>c.tag==='h2')})).filter(x=>x.h&&!promo(x.h.raw))??[]
+    if(answer&&items.length>=4){
+      const changes=[], links=[]
+      for(const [i,{h,section}] of items.entries()){
+        const title=plain(inner(updated,h));if(!title||title.length>130)continue
+        const existing=/\bid="([^"]+)"/.exec(h.raw)?.[1]||/\bid="([^"]+)"/.exec(section.raw)?.[1]
+        const id=existing||'cv-heritage-section-'+(i+1)
+        if(!existing&&updated.includes('id="'+id+'"'))continue
+        if(!existing)changes.push({start:h.start,end:h.contentStart,value:h.raw.replace('<h2','<h2 id="'+id+'"')})
+        links.push('<a href="#'+escapeText(id)+'">'+escapeText(entityDecode(title))+'</a>')
+      }
+      if(links.length>=4){
+        changes.push({start:answer.end,end:answer.end,value:'<details class="heritage-section-index" data-cv-heritage-index><summary>ページ内の項目</summary><nav aria-label="ページ内の項目">'+links.join('')+'</nav></details>'})
+        updated=replaceSpans(updated,changes);sectionIndex=true
+      }
+    }
+  }
   updated=updated.replace('<main','<main data-cv-ux="'+kind+'"')
   html=html.slice(0,mainMatch.index)+updated+html.slice(mainMatch.index+block.length)
   html=html.replace(/<body(?=[\s>])/i,'<body data-cv-adventure')
   if(kind==='vehicle')html=prioritizeVehicleHero(html,path)
   else html=prioritizeTextFont(html,kind,updated)
-  if(kind==='vehicle')html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
+  if(kind==='vehicle'){
+    const vehicle=vehicleConfigs.get(path)
+    if(vehicle){
+      const {slug,config}=vehicle
+      html=html.replace('<main data-cv-ux="vehicle"','<main data-cv-ux="vehicle" data-cv-heritage-count="'+config.generations.length+'"')
+      html=html.replace('<p class="eyebrow" id="hero-eyebrow"></p>','<p class="eyebrow" id="hero-eyebrow">'+escapeText(config.eyebrow||'')+'</p>')
+        .replace('<p class="tagline" id="tagline"></p>','<p class="tagline" id="tagline">'+escapeText(config.tagline||'')+'</p>')
+      const image=getDiscoveryImage({...config,slug})
+      if(image&&/^\/images\//.test(image)){
+        html=html.replace(/<img\b[^>]*\bid="hero-image"[^>]*>/i,tag=>{
+          // Do not replace any pre-existing approved image. Only populate the
+          // empty hero with the very same discovery visual used at hydration.
+          if(/\bsrc=/.test(tag))return tag
+          return tag.replace('alt=""','alt="'+escapeText(config.vehicleName)+'"').replace(/\s*\/?>$/,' src="'+escapeText(image)+'" fetchpriority="high" decoding="async" />')
+        })
+      }
+    }
+    const vehicleInit='<script data-cv-heritage-vehicle-initial>(function(){if(!("noModule" in document.createElement("script")))return;document.documentElement.classList.add("cv-vehicle-enhanced");function restore(){if(document.querySelector(".static-crawl-fallback"))document.documentElement.classList.remove("cv-vehicle-enhanced");}document.addEventListener("DOMContentLoaded",restore,{once:true});window.addEventListener("error",function(e){if(e.target instanceof HTMLScriptElement||e.target===window)restore();},true);})();</script>'
+    html=html.replace(/<meta\b[^>]*\bcharset=["'][^"']+["'][^>]*>/i,tag=>tag+vehicleInit)
+    html=html.replace(/<\/body\s*>/i,'<script data-cv-ux-vehicle-runtime>'+vehicleRuntime+'</script></body>')
+  }
   // When a sticky filter drastically shortens the catalogue, keep its result
   // in view. Do not alter the existing search/filter logic or route contents.
   if(path==='/') html=html.replace(/<\/body\s*>/i,`<script data-cv-heritage-filter>(function(){var filter=document.getElementById('maker-filter'),section=document.getElementById('all-cars');if(!filter||!section)return;filter.addEventListener('click',function(e){if(!e.target.closest('button[data-maker]'))return;var style=getComputedStyle(filter),top=parseFloat(style.top)||0;if(style.position!=='sticky'||filter.getBoundingClientRect().top>top+3)return;requestAnimationFrame(function(){var y=section.getBoundingClientRect().top+window.scrollY-top-8;window.scrollTo({top:Math.max(0,y),behavior:'instant'});});},true);})();</script></body>`)
+  // Progressive enhancement: existing links and image sources stay in place.
+  if(path==='/'){
+    // Legal line breaks only: the existing Japanese string is unchanged.
+    html=html.replace('燃費・サイズ・保有費','燃費・サイズ・<wbr>保有費')
+    const galleryInit='<script data-cv-heritage-initial>document.documentElement.classList.add("cv-gallery-enhanced");if(matchMedia("(max-width:699px)").matches)document.documentElement.classList.add("cv-gallery-single");</script>'
+    const galleryToolbar='<div class="heritage-gallery-toolbar" data-cv-heritage-controls><div class="heritage-gallery-modes" role="group" aria-label="画像の表示方法"><button type="button" data-gallery-mode="all" aria-pressed="true">横並び</button><button type="button" data-gallery-mode="single" aria-pressed="false">1台ずつ</button></div><div class="heritage-gallery-years" role="group" aria-label="表示する年式">'+['2007','2014','2022'].map((year,i)=>'<button type="button" data-gallery-index="'+i+'" aria-pressed="'+(i===0)+'">'+year+'</button>').join('')+'</div></div>'
+    html=html.replace(/<meta\b[^>]*\bcharset=["'][^"']+["'][^>]*>/i,tag=>tag+galleryInit)
+    html=html.replace('<div class="home-evolution-grid">','<button type="button" class="heritage-gallery-zoom" data-cv-heritage-zoom aria-pressed="false">顔つきを拡大</button>'+galleryToolbar+'<div class="home-evolution-grid">')
+    html=html.replace(/<\/body\s*>/i,'<script data-cv-heritage-gallery>'+galleryRuntime+'</script></body>')
+  }
+  if(path==='/parking-clearance.html')html=html.replace('車体寸法と駐車スペースを比べる</h1>','車体寸法と<wbr>駐車スペースを<wbr>比べる</h1>')
   // Native selects remain authoritative. Expose their selected option on a
   // wrapping line when a long label would otherwise be clipped on a phone.
   // Limited to the unlocked comparison hub; no external request or changed data.
   if(path==='/choose-two-vehicles.html') html=html.replace(/<\/body\s*>/i,`<script data-cv-heritage-select>(function(){function start(){var f=document.querySelector('#custom-compare');if(!f)return;var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');var renders=[];f.querySelectorAll('.cv-ux-selection select').forEach(function(s){var o=document.createElement('span');o.className='cv-selected-name';o.setAttribute('aria-hidden','true');o.hidden=true;s.after(o);function render(){var t=s.selectedOptions[0],text=t&&t.value?t.textContent:'';var c=getComputedStyle(s);if(ctx)ctx.font=c.font;var available=s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-28;var needs=text&&(!ctx||ctx.measureText(text).width>available);o.textContent=needs?text:'';o.hidden=!needs;}s.addEventListener('change',render);new MutationObserver(render).observe(s,{childList:true,subtree:true});renders.push(render);render();});function refresh(){renders.forEach(function(render){render();});}f.addEventListener('click',function(e){if(e.target.closest('#swap-comparison'))requestAnimationFrame(refresh);});window.addEventListener('resize',refresh,{passive:true});if(document.fonts)document.fonts.ready.then(refresh);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();</script></body>`)
-  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+cachedRouteCss(css+(visualApplied?PHASE2_VISUAL_CSS:'')+adventureCss,kind,visualApplied)+'</style></head>')
+  return html.replace(/<\/head\s*>/i,'<style data-cv-ux-style="20261222">'+cachedRouteCss(css+(visualApplied?PHASE2_VISUAL_CSS:'')+adventureCss,kind,visualApplied,{specific:updated.includes('class="cv-ux-specific-figure'),index:sectionIndex})+'</style></head>')
 }
 export function uxRenewalPlugin(root){
   return { name:'carvista-ux-renewal-independent', transformIndexHtml:{ order:'post', handler(html,ctx){

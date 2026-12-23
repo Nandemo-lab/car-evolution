@@ -121,8 +121,15 @@ if (form && result) {
       const fmt = number => Number.isInteger(number) ? `${number.toLocaleString('ja-JP')} mm` : `${number.toLocaleString('ja-JP', { maximumFractionDigits: 1 })} mm`
       result.replaceChildren()
       const heading = document.createElement('h2'); heading.textContent = '寸法の差'; result.append(heading)
+      const valuesGrid = document.createElement('div'); valuesGrid.className = 'heritage-dimension-values'; result.append(valuesGrid)
       for (const [label, value] of [['前後方向の差', clearance.lengthLeft], ['左右方向の差', clearance.widthLeft], ['中央に置いた場合の片側の差', clearance.eachSideIfCentered], ['高さ制限との差', heightKnown ? clearance.heightLeft : null]]) {
-        const p = document.createElement('p'); p.textContent = `${label}：${!heightKnown && label === '高さ制限との差' ? '車高未確認のため判定保留' : value === null ? '高さ制限の入力なし' : fmt(value)}`; result.append(p)
+        const p = document.createElement('p')
+        const title = document.createElement('span'); title.textContent = label + '：'
+        const reading = document.createElement('strong')
+        reading.textContent = !heightKnown && label === '高さ制限との差' ? '車高未確認のため判定保留' : value === null ? '高さ制限の入力なし' : fmt(value)
+        if (value === null) p.dataset.reading = 'unknown'
+        else if (value < 0) p.dataset.reading = 'negative'
+        p.append(title, reading); valuesGrid.append(p)
       }
       const note = document.createElement('p')
       note.textContent = !heightKnown ? clearance.exceedsFootprint

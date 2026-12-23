@@ -6,12 +6,39 @@ import { getDiscoveryImage } from '../src/discovery.js'
 // Only prune selectors that explicitly bind the *leading* main element to
 // another immutable page kind. Keep generic, complex and dynamic selectors.
 // No DOM-presence heuristics: hydration, dialogs and later states stay styled.
-export function compileRouteCss(raw, kind) {
+export function compileRouteCss(raw, kind, features = {}) {
   const root = postcss.parse(raw)
   root.walkRules(rule => {
     const retained=rule.selectors.filter(selector=>{
+      // These features are emitted only by the corresponding build transform;
+      // they cannot appear later through runtime hydration.
+      if(features.index===false && /(?:\.heritage-section-index|\[id\^="cv-heritage-section-")/.test(selector))return false
+      if(features.specific===false && /^main\[data-cv-ux\] (?:\.cv-ux-(?:specific-figure|seat-|garage-)|:is\(\.cv-ux-seat-(?:grid|rows))/.test(selector))return false
+      if(selector.includes("html.cv-vehicle-enhanced")&&kind!=="vehicle")return false
       const m=/^main\[data-cv-ux=(?:"([^"]+)"|'([^']+)'|([\w-]+))\]/.exec(selector.trim())
-      return !m||(m[1]||m[2]||m[3])===kind
+      if(m)return (m[1]||m[2]||m[3])===kind
+      // Explicit component ownership; never prune from current DOM presence.
+      // Dynamic components belong to the same immutable page family.
+      const family={
+        'cv-ux-selection':['hub'],'cv-ux-form-actions':['hub'],'cv-ux-modes':['hub'],'cv-ux-vehicle-actions':['vehicle'],
+        'comparison-card':['comparison'],'comparison-answer':['comparison'],'comparison-hero':['comparison'],'comparison-actions':['comparison'],
+        'mini-card':['directory'],'static-fast-answer':['vehicle'],'static-generation-grid':['vehicle'],
+        'guide-hero':['guide','reference','cost','calculator','hub'],'guide-answer':['guide','reference','cost','calculator','hub'],'guide-nav':['guide','reference','cost','calculator','hub'],
+        'cv-ux-specific-figure':features.specific===false?[]:null,
+      }
+      const firstIs=/^main\[data-cv-ux\]\s+:is\(([^()]+)\)/.exec(selector.trim())
+      if(firstIs){
+        const owned=firstIs[1].split(',').map(x=>family[/^\.([\w-]+)/.exec(x.trim())?.[1]])
+        if(owned.length&&owned.every(x=>Array.isArray(x)&&!x.includes(kind)))return false
+      }
+      const single=[
+        [/^main\[data-cv-ux\] \.cv-ux-(?:selection|form-actions|modes)(?:\b|[ >.:#])/,['hub','calculator']],
+        [/^main\[data-cv-ux\] \.cv-ux-vehicle-actions(?:\b|[ >.:#])/,['vehicle']],
+        [/^main\[data-cv-ux\] \.guide-(?:nav|hero|answer)(?:\b|[ >.:#])/,['guide','reference','calculator','hub','cost']],
+        [/^main\[data-cv-ux\] \.comparison-view-toggle(?:\b|[ >.:#])/,['comparison']],
+      ]
+      for(const [pattern,kinds] of single){if(pattern.test(selector.trim()))return kinds.includes(kind)}
+      return true
     })
     if(!retained.length)rule.remove()
     else if(retained.length!==rule.selectors.length)rule.selectors=retained
@@ -22,9 +49,9 @@ export function compileRouteCss(raw, kind) {
   return transformSync(root.toString(),{loader:'css',minifyWhitespace:true,target:'esnext',legalComments:'none'}).code
 }
 const compiled = new Map()
-export function cachedRouteCss(raw,kind,visual) {
- const key=kind+':'+Number(visual)
- if(!compiled.has(key))compiled.set(key,compileRouteCss(raw,kind))
+export function cachedRouteCss(raw,kind,visual,features={}) {
+ const key=kind+':'+Number(visual)+':'+Number(features.specific)+':'+Number(features.index)
+ if(!compiled.has(key))compiled.set(key,compileRouteCss(raw,kind,features))
  return compiled.get(key)
 }
 
