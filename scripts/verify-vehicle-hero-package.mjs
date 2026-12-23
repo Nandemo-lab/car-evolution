@@ -12,7 +12,15 @@ function inventory(root,dir=root){
  return readdirSync(dir).sort().flatMap(n=>{const p=join(dir,n);return statSync(p).isDirectory()?inventory(root,p):[relative(root,p).replaceAll('\\','/')]})
 }
 const A=inventory(base).filter(p=>p!=='phase-n-release-manifest.json'),B=inventory(next).filter(p=>p!=='phase-n-release-manifest.json')
-if(A.length!==1596||JSON.stringify(A)!==JSON.stringify(B))throw Error('package inventory changed')
+const profile=JSON.parse(readFileSync(new URL('../docs/operations/vehicle-hero-framing-20261223.json',import.meta.url)))
+const added=Object.values(profile.vehicles).filter(v=>v.image!==v.originalImage).map(v=>v.image.slice(1)).sort()
+if(added.length!==42)throw Error('expected 42 dedicated studio assets plus the unchanged Voxy master')
+const existing=B.filter(p=>!added.includes(p))
+if(A.length!==1596||JSON.stringify(A)!==JSON.stringify(existing)||added.some(p=>A.includes(p)||!B.includes(p)))throw Error('unexpected package inventory change')
+for(const v of Object.values(profile.vehicles)){
+ if(sha(read(next,v.image.slice(1)))!==v.sha256)throw Error('hero asset drift '+v.image)
+ if(sha(read(next,v.originalImage.slice(1)))!==v.originalSha256)throw Error('original asset drift '+v.originalImage)
+}
 const lock=JSON.parse(readFileSync(new URL('../docs/operations/seo-growth-27-lock-review-20261220.json',import.meta.url))).lockReview.map(x=>x.path)
 const guard='<script src="/phase-n-visibility.js"></script>'
 const removeGuard=x=>{if(x.split(guard).length!==2)throw Error('missing/duplicate visibility guard');return x.replace(guard,'')}
@@ -34,6 +42,6 @@ for(const p of A){
  changed.push('/'+p);htmlDelta+=b.length-a.length;gzipDelta+=gzipSync(b).length-gzipSync(a).length
 }
 if(changed.length!==43)throw Error('expected all 43 published vehicles, no other changes')
-const digest=root=>{const h=createHash('sha256');for(const p of A){const b=read(root,p);h.update(p+'\t'+b.length+'\t'+sha(b)+'\n')}return h.digest('hex')}
-const report={pass:true,public:1018,vehiclePages:43,held:25,assetCount:575,files:1596,changed,lockedHeroOnly:lock.filter(p=>changed.includes(p)),lockedOtherUnchanged:lock.filter(p=>!changed.includes(p)),allOriginalAssetsByteExact:true,allNonVehiclePagesByteExact:true,allOtherVehicleBytesExactExceptGuardOrder:true,htmlDelta,gzipDelta,initialHeroSourceBytesBefore:initialBase,initialHeroSourceBytesAfter:initialNew,sourcePayloadBefore:digest(base),sourcePayloadAfter:digest(next),publicationPerformed:false}
+const digest=(root,files)=>{const h=createHash('sha256');for(const p of files){const b=read(root,p);h.update(p+'\t'+b.length+'\t'+sha(b)+'\n')}return h.digest('hex')}
+const report={pass:true,public:1018,vehiclePages:43,held:25,assetCount:575+added.length,files:B.length,newHeroAssets:added,changed,lockedHeroOnly:lock.filter(p=>changed.includes(p)),lockedOtherUnchanged:lock.filter(p=>!changed.includes(p)),allOriginalAssetsByteExact:true,allNonVehiclePagesByteExact:true,allOtherVehicleBytesExactExceptGuardOrder:true,htmlDelta,gzipDelta,initialHeroSourceBytesBefore:initialBase,initialHeroSourceBytesAfter:initialNew,sourcePayloadBefore:digest(base,A),sourcePayloadAfter:digest(next,B),publicationPerformed:false}
 writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2))

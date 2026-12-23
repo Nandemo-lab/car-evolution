@@ -44,3 +44,13 @@ test('all local responsive, social and icon images are included in the built-fil
     '/images/cars/harrier/allowed.png', '/assets/social.png', '/apple-touch-icon.png',
   ])
 })
+
+test('dedicated generated studio illustration is constrained to its matching vehicle header and preload',()=>{
+ const path='/images/hero-studio-20261223/noah.webp'
+ const studio=new Map([[path,'/cars/noah.html']])
+ const html='<link rel="preload" as="image" href="'+path+'"><header class="hero" data-cv-hero-frame><picture><source type="image/webp" srcset="'+path+'"><img id="hero-image" src="'+path+'"></picture></header>'
+ assert.deepEqual(inspectPublicImageReferences(html,'/cars/noah.html',registry,studio),[])
+ assert.equal(inspectPublicImageReferences(html,'/cars/voxy.html',registry,studio)[0].type,'unregistered-or-wrong-studio-image')
+ assert.equal(inspectPublicImageReferences(html+'<meta property="og:image" content="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
+ assert.equal(inspectPublicImageReferences(html+'<img src="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
+})

@@ -2,527 +2,847 @@
   "reviewedAt": "2026-12-23",
   "reference": "voxy",
   "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
-  "measurement": "visually estimated normalized full-vehicle bounds [left, top, right, bottom]; wheels included, reflection excluded; source images not edited",
+  "measurement": "Visual estimate of whole body outline including wheels and antennas, excluding reflections; normalized 4:3 image. Area-based framing compensates for different projected body height without stretching; review real screenshots separately.",
   "vehicles": {
     "alphard": {
-      "image": "/images/top-cards/alphard.webp",
+      "image": "/images/hero-studio-20261223/alphard.webp",
       "bounds": [
-        0.06,
-        0.17,
-        0.89,
-        0.83
+        0.056,
+        0.208,
+        0.931,
+        0.8
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "8c8c8e8026b036df75d9ad12774f146ae204f1a69ade8b674dc19cbc03076ea6"
+      "width": 960,
+      "height": 720,
+      "sha256": "4442a844a30f093d83c0fde49a613414ec28f119e4e12cd6052cc5bd02a3955c",
+      "originalImage": "/images/top-cards/alphard.webp",
+      "originalSha256": "8c8c8e8026b036df75d9ad12774f146ae204f1a69ade8b674dc19cbc03076ea6",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5074,
+      "targetMobile": 0.78773,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9221
     },
     "aqua": {
-      "image": "/images/top-cards/aqua.webp",
+      "image": "/images/hero-studio-20261223/aqua.webp",
       "bounds": [
-        0.03,
-        0.2,
-        0.95,
-        0.77
+        0.066,
+        0.167,
+        0.947,
+        0.817
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "8586f9b4e29e94ebfa4a718c476e9fe60f3592fd1201224913d86c4e88f7d73d"
+      "width": 960,
+      "height": 720,
+      "sha256": "cd4b431ab387afb388c549974c509abc8cb939148a8d47978f3c17624f1e4103",
+      "originalImage": "/images/top-cards/aqua.webp",
+      "originalSha256": "8586f9b4e29e94ebfa4a718c476e9fe60f3592fd1201224913d86c4e88f7d73d",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5533,
+      "targetMobile": 0.75434,
+      "targetDesktop": 0.91744,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "corolla-cross": {
-      "image": "/images/top-cards/corolla-cross.webp",
+      "image": "/images/hero-studio-20261223/corolla-cross.webp",
       "bounds": [
-        0.05,
-        0.13,
-        0.95,
-        0.81
+        0.056,
+        0.15,
+        0.953,
+        0.833
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "0e800a0df8c8e7c7d8110702972025f4b3f10f19a83a9d02a8edab15acd9c5b0"
+      "width": 960,
+      "height": 720,
+      "sha256": "206f9e74002792ffdef164e86063f21905efeb089da0d3f528d292e7c881c406",
+      "originalImage": "/images/top-cards/corolla-cross.webp",
+      "originalSha256": "0e800a0df8c8e7c7d8110702972025f4b3f10f19a83a9d02a8edab15acd9c5b0",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5711,
+      "targetMobile": 0.74254,
+      "targetDesktop": 0.90309,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "cr-v": {
-      "image": "/images/top-cards/cr-v.webp",
+      "image": "/images/hero-studio-20261223/cr-v.webp",
       "bounds": [
-        0.17,
-        0.27,
-        0.82,
-        0.73
+        0.08,
+        0.185,
+        0.931,
+        0.821
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "08afeb839b18c2042b48e7bd45cf22fa796981a12ff46d96f6c955870391387e"
+      "width": 960,
+      "height": 720,
+      "sha256": "1a49ac41354ab24190d517ccdb7840506fd0954221482057346b7dd3996fc197",
+      "originalImage": "/images/top-cards/cr-v.webp",
+      "originalSha256": "08afeb839b18c2042b48e7bd45cf22fa796981a12ff46d96f6c955870391387e",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5605,
+      "targetMobile": 0.7495,
+      "targetDesktop": 0.91155,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "crosstrek": {
-      "image": "/images/top-cards/crosstrek.webp",
+      "image": "/images/hero-studio-20261223/crosstrek.webp",
       "bounds": [
-        0.0,
-        0.15,
-        1.0,
-        0.86
+        0.088,
+        0.179,
+        0.928,
+        0.796
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "b023f19a3be9b189c3a19277ed33fcba5438b8096d574e3324b3360faf5facdd"
+      "width": 960,
+      "height": 720,
+      "sha256": "faa1fa4689af9c171eb756381de31cbb7f11bd5cb16e4b8d7f58b1cb341be217",
+      "originalImage": "/images/top-cards/crosstrek.webp",
+      "originalSha256": "b023f19a3be9b189c3a19277ed33fcba5438b8096d574e3324b3360faf5facdd",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5509,
+      "targetMobile": 0.75602,
+      "targetDesktop": 0.91948,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "cx-5": {
-      "image": "/images/top-cards/cx-5.webp",
+      "image": "/images/hero-studio-20261223/cx-5.webp",
       "bounds": [
-        0.06,
-        0.13,
-        0.93,
-        0.8
+        0.066,
+        0.196,
+        0.933,
+        0.826
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "b87ec44c3d9e7868bc237059bea6da622bd237390d6280f8e99291a42b1d108c"
+      "width": 960,
+      "height": 720,
+      "sha256": "e1f6117e29b778d1261f6153f9d1f7b06541fa28aa3d248068c5ea98493fd7f2",
+      "originalImage": "/images/top-cards/cx-5.webp",
+      "originalSha256": "b87ec44c3d9e7868bc237059bea6da622bd237390d6280f8e99291a42b1d108c",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.545,
+      "targetMobile": 0.76011,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9904
     },
     "delica-d5": {
-      "image": "/images/top-cards/delica-d5.webp",
+      "image": "/images/hero-studio-20261223/delica-d5.webp",
       "bounds": [
-        0.07,
-        0.16,
-        0.91,
-        0.82
+        0.062,
+        0.179,
+        0.931,
+        0.825
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "5545930a8ccc4f957716caab767d6f6a81f40d82309914a5861cce8a6d0f02a4"
+      "width": 960,
+      "height": 720,
+      "sha256": "09763ba4b6f2e64547f6adb264ab2d2a752b1b6563fbe87f7608d3b7962e63e5",
+      "originalImage": "/images/top-cards/delica-d5.webp",
+      "originalSha256": "5545930a8ccc4f957716caab767d6f6a81f40d82309914a5861cce8a6d0f02a4",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5575,
+      "targetMobile": 0.7515,
+      "targetDesktop": 0.91399,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "delica-mini": {
-      "image": "/images/top-cards/reviewed-20261202/delica-mini.webp",
+      "image": "/images/hero-studio-20261223/delica-mini.webp",
       "bounds": [
-        0.05,
-        0.15,
-        0.97,
-        0.86
+        0.106,
+        0.025,
+        0.912,
+        0.877
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "d307ac9f8eec7a3f95ca97afc725de47e45c21636dd36884da7d51897fc291be"
+      "width": 960,
+      "height": 720,
+      "sha256": "1cf49e661d2f54e8935612c64675cbf1de6f11bbcdd8a0db7d21159b952069f2",
+      "originalImage": "/images/top-cards/reviewed-20261202/delica-mini.webp",
+      "originalSha256": "d307ac9f8eec7a3f95ca97afc725de47e45c21636dd36884da7d51897fc291be",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.7509,
+      "targetMobile": 0.64754,
+      "targetDesktop": 0.78755,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "e-sky": {
-      "image": "/images/top-cards/e-sky.webp",
+      "image": "/images/hero-studio-20261223/e-sky.webp",
       "bounds": [
-        0.1,
-        0.16,
-        0.87,
-        0.83
+        0.11,
+        0.063,
+        0.888,
+        0.863
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "baae81b62eecf8f7af6d20205898c697f3a58830cde6e5ec0b831dada75b2aae"
+      "width": 960,
+      "height": 720,
+      "sha256": "fd56874caabf99de272c431cd05d1b4f40c87b0ec11238dfc5fa8bee5ceb2752",
+      "originalImage": "/images/top-cards/e-sky.webp",
+      "originalSha256": "baae81b62eecf8f7af6d20205898c697f3a58830cde6e5ec0b831dada75b2aae",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.7076,
+      "targetMobile": 0.66708,
+      "targetDesktop": 0.81131,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "elgrand": {
-      "image": "/images/top-cards/elgrand.webp",
+      "image": "/images/hero-studio-20261223/elgrand.webp",
       "bounds": [
-        0.06,
-        0.17,
-        0.93,
-        0.8
+        0.056,
+        0.175,
+        0.928,
+        0.808
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "bc3fb86b127e1be2dce9fd35f965788696e193e9008734dd993178b33096be3a"
+      "width": 960,
+      "height": 720,
+      "sha256": "2995a97a8bb3812a8336a99b9b1bbc04dbdcd4426c28ce966ecb9400d9b6768f",
+      "originalImage": "/images/top-cards/elgrand.webp",
+      "originalSha256": "bc3fb86b127e1be2dce9fd35f965788696e193e9008734dd993178b33096be3a",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5444,
+      "targetMobile": 0.76049,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9894
     },
     "esquire": {
-      "image": "/images/top-cards/esquire.webp",
+      "image": "/images/hero-studio-20261223/esquire.webp",
       "bounds": [
-        0.07,
-        0.13,
-        0.92,
-        0.83
+        0.056,
+        0.171,
+        0.922,
+        0.804
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "b7fb27393f17b922b69f0ced0069c2944a5ba22ae7285a83579508598f50912d"
+      "width": 960,
+      "height": 720,
+      "sha256": "0e112d1e398fd74bb81b4d438c661a7f5c9a3d1d68963882383aa3efa2f856b3",
+      "originalImage": "/images/top-cards/esquire.webp",
+      "originalSha256": "b7fb27393f17b922b69f0ced0069c2944a5ba22ae7285a83579508598f50912d",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5482,
+      "targetMobile": 0.74,
+      "targetDesktop": 0.9,
+      "areaRatioMobile": 0.9534,
+      "areaRatioDesktop": 0.9534
     },
     "forester": {
-      "image": "/images/top-cards/forester.webp",
+      "image": "/images/hero-studio-20261223/forester.webp",
       "bounds": [
-        0.04,
-        0.13,
-        0.95,
-        0.83
+        0.041,
+        0.142,
+        0.944,
+        0.82
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "0f80289469ca939aaec1ca0a40bbad0b2af8242abe29f0de0b5c2d76d77ce9d3"
+      "width": 960,
+      "height": 720,
+      "sha256": "7f335e32ad68893f6cb839f93997851f086a0c67be3426254a46e2235804ab14",
+      "originalImage": "/images/top-cards/forester.webp",
+      "originalSha256": "0f80289469ca939aaec1ca0a40bbad0b2af8242abe29f0de0b5c2d76d77ce9d3",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5631,
+      "targetMobile": 0.74776,
+      "targetDesktop": 0.90944,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "freed": {
-      "image": "/images/top-cards/freed.webp",
+      "image": "/images/hero-studio-20261223/freed.webp",
       "bounds": [
-        0.06,
-        0.17,
-        0.89,
-        0.84
+        0.072,
+        0.167,
+        0.916,
+        0.821
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "6618d08371f0ec7d868726c83ff761329ed875c2726462b79f5c4c3cc4da99ca"
+      "width": 960,
+      "height": 720,
+      "sha256": "05b910d9a0dbb7a3560fc9a5c3b2805792e6694f8098d5f94c0ac4e508cc7031",
+      "originalImage": "/images/top-cards/freed.webp",
+      "originalSha256": "6618d08371f0ec7d868726c83ff761329ed875c2726462b79f5c4c3cc4da99ca",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5812,
+      "targetMobile": 0.73607,
+      "targetDesktop": 0.89522,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "harrier": {
-      "image": "/images/top-cards/harrier.webp",
+      "image": "/images/hero-studio-20261223/harrier.webp",
       "bounds": [
-        0.06,
-        0.15,
-        0.93,
-        0.79
+        0.063,
+        0.213,
+        0.934,
+        0.779
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "3647027e46effd12af49b49f8b3b442ededb92ded8ae36fba2a31cf20c258a6a"
+      "width": 960,
+      "height": 720,
+      "sha256": "6fa161d94be85e88cbe6904475591019fa7c45a76b6532cb1a66000c279eb7b1",
+      "originalImage": "/images/top-cards/harrier.webp",
+      "originalSha256": "3647027e46effd12af49b49f8b3b442ededb92ded8ae36fba2a31cf20c258a6a",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.4874,
+      "targetMobile": 0.80378,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.8857
     },
     "hustler": {
-      "image": "/images/top-cards/hustler.webp",
+      "image": "/images/hero-studio-20261223/hustler.webp",
       "bounds": [
-        0.08,
-        0.1,
-        0.9,
-        0.84
+        0.078,
+        0.075,
+        0.897,
+        0.846
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "898807277aec143156ac9726b16b6be21d518cea7478bc6a02dc7262a8418a9f"
+      "width": 960,
+      "height": 720,
+      "sha256": "f102b9be1307b2d22f621950201e49f5f07e15f9270caf8f39a79fa9f539dbe8",
+      "originalImage": "/images/top-cards/hustler.webp",
+      "originalSha256": "898807277aec143156ac9726b16b6be21d518cea7478bc6a02dc7262a8418a9f",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6639,
+      "targetMobile": 0.68866,
+      "targetDesktop": 0.83757,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "insight": {
-      "image": "/images/top-cards/insight.webp",
+      "image": "/images/hero-studio-20261223/insight.webp",
       "bounds": [
-        0.16,
-        0.29,
-        0.84,
-        0.73
+        0.067,
+        0.24,
+        0.927,
+        0.818
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "3ee75f63772e7004bd22ec0362709c38cf6765b7fb944a92a1e3ffaf9feb13cb"
+      "width": 960,
+      "height": 720,
+      "sha256": "050061744f1c9e50a4a6f1e5f3aae6459bd9d854ef33e4e9d5d87928d53996db",
+      "originalImage": "/images/top-cards/insight.webp",
+      "originalSha256": "3ee75f63772e7004bd22ec0362709c38cf6765b7fb944a92a1e3ffaf9feb13cb",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5041,
+      "targetMobile": 0.79035,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.916
     },
     "jimny": {
-      "image": "/images/top-cards/jimny.webp",
+      "image": "/images/hero-studio-20261223/jimny.webp",
       "bounds": [
         0.09,
-        0.11,
-        0.91,
-        0.85
+        0.096,
+        0.931,
+        0.863
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "04907dc2dbb99f01ab626a1f3126b668bd3fd9cc51eb1e6241b6d8766f18e1ba"
+      "width": 960,
+      "height": 720,
+      "sha256": "92227ffa4dc74a18b143b61f7b816a6092d692c58debb99faaa91c00fa198c9d",
+      "originalImage": "/images/top-cards/jimny.webp",
+      "originalSha256": "04907dc2dbb99f01ab626a1f3126b668bd3fd9cc51eb1e6241b6d8766f18e1ba",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6617,
+      "targetMobile": 0.68981,
+      "targetDesktop": 0.83896,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "kicks": {
-      "image": "/images/top-cards/kicks.webp",
+      "image": "/images/hero-studio-20261223/kicks.webp",
       "bounds": [
-        0.16,
-        0.25,
-        0.82,
-        0.75
+        0.08,
+        0.183,
+        0.92,
+        0.838
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "3874b3a4a9141fc1d71ab73d044158b6a282db8d5bb3571af08cc2faf078dc11"
+      "width": 960,
+      "height": 720,
+      "sha256": "b88dd4a54a20cb53ab2bf1f1d6e99e703547a8ee1277cfdc365930fb794a52bb",
+      "originalImage": "/images/top-cards/kicks.webp",
+      "originalSha256": "3874b3a4a9141fc1d71ab73d044158b6a282db8d5bb3571af08cc2faf078dc11",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5848,
+      "targetMobile": 0.73376,
+      "targetDesktop": 0.89241,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "land-cruiser-fj": {
-      "image": "/images/top-cards/land-cruiser-fj.webp",
+      "image": "/images/hero-studio-20261223/land-cruiser-fj.webp",
       "bounds": [
-        0.09,
-        0.15,
-        0.92,
-        0.82
+        0.078,
+        0.142,
+        0.916,
+        0.85
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "e1389b148aae78b07b31babf6b88970ac9a3a6f7b224d304966d51f4510e4a31"
+      "width": 960,
+      "height": 720,
+      "sha256": "b460b33e26f029e8d1d61f2d939facbbeb17c358ba420317a8f1f7ce24fd0a53",
+      "originalImage": "/images/top-cards/land-cruiser-fj.webp",
+      "originalSha256": "e1389b148aae78b07b31babf6b88970ac9a3a6f7b224d304966d51f4510e4a31",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6337,
+      "targetMobile": 0.70492,
+      "targetDesktop": 0.85734,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "legacy": {
-      "image": "/images/top-cards/legacy.webp",
+      "image": "/images/hero-studio-20261223/legacy.webp",
       "bounds": [
-        0.1,
-        0.26,
-        0.91,
-        0.77
+        0.055,
+        0.205,
+        0.941,
+        0.834
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "24d4c32fdce33bc11198d3c3d014244f75c7e8aaa466af9635aab0bf5a95e66e"
+      "width": 960,
+      "height": 720,
+      "sha256": "92affc4747586e7dc4840dcac5db025461ece1871fc33f169c5a89f98a86bc6d",
+      "originalImage": "/images/top-cards/legacy.webp",
+      "originalSha256": "24d4c32fdce33bc11198d3c3d014244f75c7e8aaa466af9635aab0bf5a95e66e",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5324,
+      "targetMobile": 0.769,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9676
     },
     "levorg": {
-      "image": "/images/top-cards/levorg.webp",
+      "image": "/images/hero-studio-20261223/levorg.webp",
       "bounds": [
-        0.03,
-        0.2,
-        0.95,
-        0.8
+        0.035,
+        0.192,
+        0.953,
+        0.821
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "c4915f84d6674ce7fe5813553d14f0e3008dc9c21d282af14d15a96554663547"
+      "width": 960,
+      "height": 720,
+      "sha256": "18a1559e73b9a7457ffffba18ba604c078aa9938d4e76575d20d91f0736ec386",
+      "originalImage": "/images/top-cards/levorg.webp",
+      "originalSha256": "c4915f84d6674ce7fe5813553d14f0e3008dc9c21d282af14d15a96554663547",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5139,
+      "targetMobile": 0.78276,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9339
     },
     "move": {
-      "image": "/images/top-cards/move.webp",
+      "image": "/images/hero-studio-20261223/move.webp",
       "bounds": [
-        0.09,
-        0.1,
-        0.9,
-        0.86
+        0.075,
+        0.071,
+        0.909,
+        0.846
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "a1ed17f3583ca93dd367a200f2e0e15da714dff4b556c1b095424f7bedf19001"
+      "width": 960,
+      "height": 720,
+      "sha256": "e78fa441d80fa98f864270ca2751991d992be76668baba7082c92531bb902b29",
+      "originalImage": "/images/top-cards/move.webp",
+      "originalSha256": "a1ed17f3583ca93dd367a200f2e0e15da714dff4b556c1b095424f7bedf19001",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.652,
+      "targetMobile": 0.69494,
+      "targetDesktop": 0.8452,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "n-box": {
-      "image": "/images/top-cards/n-box.webp",
+      "image": "/images/hero-studio-20261223/n-box.webp",
       "bounds": [
-        0.07,
-        0.13,
-        0.84,
-        0.86
+        0.094,
+        0.162,
+        0.869,
+        0.825
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "b1cefd681256f2229e55983e756f5b4ff09b9ad960535bc08e9ac3d2119c3d38"
+      "width": 960,
+      "height": 720,
+      "sha256": "69a58219a7524b001c883518cc948fc8297d68dd49c25fb5ce4a050ce43d8c9c",
+      "originalImage": "/images/top-cards/n-box.webp",
+      "originalSha256": "b1cefd681256f2229e55983e756f5b4ff09b9ad960535bc08e9ac3d2119c3d38",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6416,
+      "targetMobile": 0.70053,
+      "targetDesktop": 0.852,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "n-one": {
-      "image": "/images/top-cards/n-one.webp",
+      "image": "/images/hero-studio-20261223/n-one.webp",
       "bounds": [
-        0.06,
-        0.16,
-        0.91,
-        0.84
+        0.056,
+        0.158,
+        0.906,
+        0.854
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "d8cd140f0f8488cb3830089a8a7d5f20055795e9bf8496b930ec8f394c213f59"
+      "width": 960,
+      "height": 720,
+      "sha256": "9caece44456d514bbfaf1d15cd1cca214d23485887b6f9f20930d3e39014c083",
+      "originalImage": "/images/top-cards/n-one.webp",
+      "originalSha256": "d8cd140f0f8488cb3830089a8a7d5f20055795e9bf8496b930ec8f394c213f59",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6141,
+      "targetMobile": 0.71604,
+      "targetDesktop": 0.87086,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "noah": {
-      "image": "/images/top-cards/reviewed-20261202/noah.webp",
+      "image": "/images/hero-studio-20261223/noah.webp",
       "bounds": [
-        0.04,
-        0.2,
-        0.94,
-        0.79
+        0.045,
+        0.155,
+        0.955,
+        0.835
       ],
       "aspect": 1.3333333333333333,
       "width": 960,
       "height": 720,
-      "sha256": "ecd1f0237e0644d7036ca212bf7c0b6216e3670a6d40d18245161c331cb74a23"
+      "sha256": "e65f5fa9826e312e988486bce44d8a40aa08b54dc357a972225c22f3da27b0ba",
+      "originalImage": "/images/top-cards/reviewed-20261202/noah.webp",
+      "originalSha256": "ecd1f0237e0644d7036ca212bf7c0b6216e3670a6d40d18245161c331cb74a23",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5604,
+      "targetMobile": 0.74,
+      "targetDesktop": 0.9,
+      "areaRatioMobile": 0.9747,
+      "areaRatioDesktop": 0.9747
     },
     "pajero": {
-      "image": "/images/top-cards/pajero.webp",
+      "image": "/images/hero-studio-20261223/pajero.webp",
       "bounds": [
-        0.07,
-        0.16,
-        0.92,
-        0.83
-      ],
-      "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "144e6618e8a7f04c5198830eca860046d0049f5f1f6df8be22a88d8ca6849e40"
-    },
-    "prius": {
-      "image": "/images/top-cards/reviewed-20261202/prius.webp",
-      "bounds": [
-        0.05,
-        0.27,
-        0.95,
-        0.75
+        0.076,
+        0.171,
+        0.926,
+        0.825
       ],
       "aspect": 1.3333333333333333,
       "width": 960,
       "height": 720,
-      "sha256": "6ae49a15c0ed9d1e7deace76d60c26c23737624e145283f2ba5d4f6d96600143"
+      "sha256": "f22ce5a36f966ab4e31795a3e00e65ca3269e209ae1146c9f06bd6b374f510f9",
+      "originalImage": "/images/top-cards/pajero.webp",
+      "originalSha256": "144e6618e8a7f04c5198830eca860046d0049f5f1f6df8be22a88d8ca6849e40",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5771,
+      "targetMobile": 0.73868,
+      "targetDesktop": 0.89839,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
+    },
+    "prius": {
+      "image": "/images/hero-studio-20261223/prius.webp",
+      "bounds": [
+        0.06,
+        0.228,
+        0.935,
+        0.805
+      ],
+      "aspect": 1.3333333333333333,
+      "width": 960,
+      "height": 720,
+      "sha256": "5bbec5bd1d2c638e0dc61ec1df416bf9bd0cf2525ff9d52f99f9c361f65daffe",
+      "originalImage": "/images/top-cards/reviewed-20261202/prius.webp",
+      "originalSha256": "6ae49a15c0ed9d1e7deace76d60c26c23737624e145283f2ba5d4f6d96600143",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.4946,
+      "targetMobile": 0.7979,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.8988
     },
     "raize": {
-      "image": "/images/top-cards/raize.webp",
+      "image": "/images/hero-studio-20261223/raize.webp",
       "bounds": [
-        0.04,
-        0.17,
-        0.94,
-        0.81
+        0.038,
+        0.162,
+        0.944,
+        0.821
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "e2fe8cce695e486503da819e0c71ac9aeefe617e28d9c3540e3a11b5d2e2cb1c"
+      "width": 960,
+      "height": 720,
+      "sha256": "4fc648f096bcf50e891622c1a0b7405a6f7d61aded6ee461c6fce152c9a0330d",
+      "originalImage": "/images/top-cards/raize.webp",
+      "originalSha256": "e2fe8cce695e486503da819e0c71ac9aeefe617e28d9c3540e3a11b5d2e2cb1c",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5455,
+      "targetMobile": 0.75972,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9914
     },
     "rav4": {
-      "image": "/images/top-cards/rav4.webp",
+      "image": "/images/hero-studio-20261223/rav4.webp",
       "bounds": [
-        0.04,
-        0.17,
-        0.95,
-        0.78
+        0.072,
+        0.133,
+        0.938,
+        0.817
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "adeb6bee4187ab6c91d5c03381a68a584ba8cd8cefc8c13dd38cc2bcc0d71844"
+      "width": 960,
+      "height": 720,
+      "sha256": "79467154899be998908f8c2bb73d7692f38abff12223ee9e09b429eabbef73b2",
+      "originalImage": "/images/top-cards/rav4.webp",
+      "originalSha256": "adeb6bee4187ab6c91d5c03381a68a584ba8cd8cefc8c13dd38cc2bcc0d71844",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5924,
+      "targetMobile": 0.72906,
+      "targetDesktop": 0.8867,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "roomy": {
-      "image": "/images/top-cards/roomy.webp",
+      "image": "/images/hero-studio-20261223/roomy.webp",
       "bounds": [
         0.09,
-        0.16,
-        0.9,
-        0.81
+        0.125,
+        0.906,
+        0.821
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "670146fdbef718b0d825fe91765c529049359cb290635fc88880bb31701d74e9"
+      "width": 960,
+      "height": 720,
+      "sha256": "7e383b94da28359a18dd7ddbeb06b3aa9822b63c2f76f38310872d55f0a89071",
+      "originalImage": "/images/top-cards/roomy.webp",
+      "originalSha256": "670146fdbef718b0d825fe91765c529049359cb290635fc88880bb31701d74e9",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5974,
+      "targetMobile": 0.72598,
+      "targetDesktop": 0.88295,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "roox": {
-      "image": "/images/top-cards/roox.webp",
+      "image": "/images/hero-studio-20261223/roox.webp",
       "bounds": [
-        0.08,
-        0.1,
-        0.92,
-        0.85
+        0.106,
+        0.046,
+        0.9,
+        0.858
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "74eced2c76644c5a1e4c1e301cdfd390d456451cf1552c893ca13f444c1aa045"
+      "width": 960,
+      "height": 720,
+      "sha256": "39b3a1bf96a145580c842cac9c2a812183f03da5321511f9c23a663404e61fc1",
+      "originalImage": "/images/top-cards/roox.webp",
+      "originalSha256": "74eced2c76644c5a1e4c1e301cdfd390d456451cf1552c893ca13f444c1aa045",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.716,
+      "targetMobile": 0.66315,
+      "targetDesktop": 0.80653,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "serena": {
-      "image": "/images/top-cards/serena.webp",
+      "image": "/images/hero-studio-20261223/serena.webp",
       "bounds": [
-        0.08,
-        0.17,
-        0.87,
-        0.82
+        0.066,
+        0.171,
+        0.931,
+        0.829
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "00b420e914823143e78f7be2e2b371e5a5bcbbfd13b7d351e50c15d767cf29a5"
+      "width": 960,
+      "height": 720,
+      "sha256": "e6df683d85b70916be5076aaf57848c928d9872e2fa34c14ede9f2dc2ef761cf",
+      "originalImage": "/images/top-cards/serena.webp",
+      "originalSha256": "00b420e914823143e78f7be2e2b371e5a5bcbbfd13b7d351e50c15d767cf29a5",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5705,
+      "targetMobile": 0.74,
+      "targetDesktop": 0.9,
+      "areaRatioMobile": 0.9922,
+      "areaRatioDesktop": 0.9922
     },
     "sienta": {
-      "image": "/images/top-cards/sienta.webp",
+      "image": "/images/hero-studio-20261223/sienta.webp",
       "bounds": [
-        0.06,
-        0.16,
-        0.93,
-        0.82
+        0.063,
+        0.183,
+        0.925,
+        0.813
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "6ca885cfeb0814072bbd7067da13aa7518f777f3cf7c35b738c2e61c383f5ed6"
+      "width": 960,
+      "height": 720,
+      "sha256": "07e0552ffda1c326dfb5a12efc93907373cb96f15694b21df4da2ce893a941cd",
+      "originalImage": "/images/top-cards/sienta.webp",
+      "originalSha256": "6ca885cfeb0814072bbd7067da13aa7518f777f3cf7c35b738c2e61c383f5ed6",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5481,
+      "targetMobile": 0.75791,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9961
     },
     "solio": {
-      "image": "/images/top-cards/reviewed-20261202/solio.webp",
+      "image": "/images/hero-studio-20261223/solio.webp",
       "bounds": [
-        0.05,
-        0.15,
-        0.94,
-        0.87
+        0.087,
+        0.046,
+        0.915,
+        0.875
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "1b96a8f1deb70523f904aabf0849e79c5383634df4b70e371ff89ff96d24c658"
+      "width": 960,
+      "height": 720,
+      "sha256": "c768b1d853504b080e3022e75d7ceefe19f632d836b32d0fbd903ddfe663a193",
+      "originalImage": "/images/top-cards/reviewed-20261202/solio.webp",
+      "originalSha256": "1b96a8f1deb70523f904aabf0849e79c5383634df4b70e371ff89ff96d24c658",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.702,
+      "targetMobile": 0.66973,
+      "targetDesktop": 0.81454,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "spacia": {
-      "image": "/images/top-cards/spacia.webp",
+      "image": "/images/hero-studio-20261223/spacia.webp",
       "bounds": [
-        0.05,
-        0.13,
-        0.88,
-        0.87
+        0.091,
+        0.121,
+        0.888,
+        0.817
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "504684e33e31b9115ecdd95e5865003347f9a06542db2418c3bd83c24561c8c6"
+      "width": 960,
+      "height": 720,
+      "sha256": "f7c30af9b36208c951db7cf9f5271acaa3e19b5c06d907441f3999674d6d5661",
+      "originalImage": "/images/top-cards/spacia.webp",
+      "originalSha256": "504684e33e31b9115ecdd95e5865003347f9a06542db2418c3bd83c24561c8c6",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6117,
+      "targetMobile": 0.71748,
+      "targetDesktop": 0.87261,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "stepwgn": {
-      "image": "/images/top-cards/reviewed-20261202/stepwgn.webp",
+      "image": "/images/hero-studio-20261223/stepwgn.webp",
       "bounds": [
-        0.13,
-        0.26,
-        0.88,
-        0.78
+        0.064,
+        0.157,
+        0.939,
+        0.839
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "63e5a5ad11217ee511a23941dab5906c8cf778edc572a6539cedd58640b280ff"
+      "width": 960,
+      "height": 720,
+      "sha256": "4ee7c250bcb18fd8892d5c96253e048d7ddd94dba7102ad6b0a94ad5cdce4eec",
+      "originalImage": "/images/top-cards/reviewed-20261202/stepwgn.webp",
+      "originalSha256": "63e5a5ad11217ee511a23941dab5906c8cf778edc572a6539cedd58640b280ff",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5846,
+      "targetMobile": 0.74,
+      "targetDesktop": 0.9,
+      "areaRatioMobile": 1.0166,
+      "areaRatioDesktop": 1.0166
     },
     "super-one": {
-      "image": "/images/top-cards/super-one.webp",
+      "image": "/images/hero-studio-20261223/super-one.webp",
       "bounds": [
-        0.17,
-        0.24,
-        0.81,
-        0.74
+        0.08,
+        0.185,
+        0.903,
+        0.834
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "dfc036cb34e66181d02082d95dd5995d1c71a38674f228f53c7f34bab70045b6"
+      "width": 960,
+      "height": 720,
+      "sha256": "c2da6340b6fdcd6a2cba6a334756ff25f431c3f798745756b9b43f298d96a0db",
+      "originalImage": "/images/top-cards/super-one.webp",
+      "originalSha256": "dfc036cb34e66181d02082d95dd5995d1c71a38674f228f53c7f34bab70045b6",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5914,
+      "targetMobile": 0.72965,
+      "targetDesktop": 0.88741,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "tanto": {
-      "image": "/images/top-cards/tanto.webp",
+      "image": "/images/hero-studio-20261223/tanto.webp",
       "bounds": [
         0.09,
-        0.09,
-        0.88,
-        0.83
+        0.067,
+        0.894,
+        0.838
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "db6c888a4bdc983a8007c739afb94709f0262a34e32d37e3f6c1fb7e9a223f43"
+      "width": 960,
+      "height": 720,
+      "sha256": "166418eb3524600adc571fc161bfe55af3488c18836a134aea1a1658a5ffaca0",
+      "originalImage": "/images/top-cards/tanto.webp",
+      "originalSha256": "db6c888a4bdc983a8007c739afb94709f0262a34e32d37e3f6c1fb7e9a223f43",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6768,
+      "targetMobile": 0.68209,
+      "targetDesktop": 0.82957,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "vellfire": {
-      "image": "/images/top-cards/vellfire.webp",
+      "image": "/images/hero-studio-20261223/vellfire.webp",
       "bounds": [
-        0.06,
-        0.18,
-        0.9,
-        0.85
+        0.056,
+        0.175,
+        0.934,
+        0.825
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "27539a197e7067d588b315f77846aff3146558d01e122d2975fc09610ea74d9f"
+      "width": 960,
+      "height": 720,
+      "sha256": "915df4a088778fd228d78f5d0c7f996285ac23d33a5276db5e7d1196174d9d85",
+      "originalImage": "/images/top-cards/vellfire.webp",
+      "originalSha256": "27539a197e7067d588b315f77846aff3146558d01e122d2975fc09610ea74d9f",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5552,
+      "targetMobile": 0.75305,
+      "targetDesktop": 0.91588,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "vezel": {
-      "image": "/images/top-cards/reviewed-20261202/vezel.webp",
+      "image": "/images/hero-studio-20261223/vezel.webp",
       "bounds": [
-        0.13,
-        0.26,
-        0.88,
-        0.75
+        0.08,
+        0.185,
+        0.924,
+        0.808
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "8c13e9248f418c0d4c8a0a3578d1d62edc7c9b31aae3d795320830761d4812d6"
+      "width": 960,
+      "height": 720,
+      "sha256": "188cf9561778e233eaae4d88c1f80b83502251e45ecf7709689dcbcee0bf582f",
+      "originalImage": "/images/top-cards/reviewed-20261202/vezel.webp",
+      "originalSha256": "8c13e9248f418c0d4c8a0a3578d1d62edc7c9b31aae3d795320830761d4812d6",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5536,
+      "targetMobile": 0.75416,
+      "targetDesktop": 0.91722,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "voxy": {
       "image": "/images/top-cards/reviewed-20261202/voxy.webp",
@@ -535,33 +855,64 @@
       "aspect": 1.3333333333333333,
       "width": 960,
       "height": 720,
-      "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3"
+      "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+      "originalImage": "/images/top-cards/reviewed-20261202/voxy.webp",
+      "originalSha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+      "artStatus": "master",
+      "opticalHeightWidth": 0.575,
+      "targetMobile": 0.74,
+      "targetDesktop": 0.9,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
     },
     "wagon-r-smile": {
-      "image": "/images/top-cards/wagon-r-smile.webp",
+      "image": "/images/hero-studio-20261223/wagon-r-smile.webp",
       "bounds": [
-        0.12,
-        0.18,
-        0.88,
+        0.109,
+        0.1,
+        0.89,
+        0.838
+      ],
+      "aspect": 1.3333333333333333,
+      "width": 960,
+      "height": 720,
+      "sha256": "909989d0b6b0d188897ca616e869ddcb1ac20b81bc056a409e3a0f53c969848d",
+      "originalImage": "/images/top-cards/wagon-r-smile.webp",
+      "originalSha256": "9e318449f9a8904a41c2dc3e2ae5a5e289b3705b4290dd8c098cc7d22bccc75d",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.6684,
+      "targetMobile": 0.68637,
+      "targetDesktop": 0.83477,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 1.0
+    },
+    "yaris": {
+      "image": "/images/hero-studio-20261223/yaris.webp",
+      "bounds": [
+        0.044,
+        0.171,
+        0.934,
         0.81
       ],
       "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "9e318449f9a8904a41c2dc3e2ae5a5e289b3705b4290dd8c098cc7d22bccc75d"
-    },
-    "yaris": {
-      "image": "/images/top-cards/yaris.webp",
-      "bounds": [
-        0.04,
-        0.17,
-        0.93,
-        0.78
-      ],
-      "aspect": 1.3333333333333333,
-      "width": 800,
-      "height": 600,
-      "sha256": "ab7b14e277c75d99d7852bb2e0218f363e9a77ecec6c0c43f0e8de4d87d56cd9"
+      "width": 960,
+      "height": 720,
+      "sha256": "85aa5210b0474072463bfff630f765fc17baa2cc8a4c7210be91bb78aa2dce36",
+      "originalImage": "/images/top-cards/yaris.webp",
+      "originalSha256": "ab7b14e277c75d99d7852bb2e0218f363e9a77ecec6c0c43f0e8de4d87d56cd9",
+      "artStatus": "candidate",
+      "opticalHeightWidth": 0.5385,
+      "targetMobile": 0.76468,
+      "targetDesktop": 0.92,
+      "areaRatioMobile": 1.0,
+      "areaRatioDesktop": 0.9786
     }
-  }
+  },
+  "imageDesign": "HERITAGE studio camera and optical size; unchanged Voxy photographic reference, dedicated illustrative remakes of original vehicles. Artist interpretation, not official manufacturer photo.",
+  "referenceBodyHeightWidth": 0.575,
+  "referenceScale": {
+    "mobile": 0.74,
+    "desktop": 0.9
+  },
+  "sourceRevision": "R6 rejected by OWNER on 2026-12-23; camera and optical sizing changed."
 }

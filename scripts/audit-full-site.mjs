@@ -27,6 +27,11 @@ const imageRegistry = new Map((await Promise.all([
   readFile(join(root, 'docs/product/top-reviewed-image-verification.tsv'), 'utf8'),
 ])).flatMap(content => content.trimEnd().split(/\r?\n/).slice(1))
   .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
+// Separate illustrative hero lineage; existing verification registry is intact.
+const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
+const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
+if(studioRegistry.size!==42)failures.push({type:'dedicated-studio-registry-count',count:studioRegistry.size})
+
 
 const fileForPath = pathname => join(dist, pathname === '/' ? 'index.html' : pathname.replace(/^\//, ''))
 const getHtml = async pathname => {
@@ -63,7 +68,7 @@ for (const url of sitemapUrls) {
 }
 
 for (const [pathname, html] of htmlByPath) {
-  failures.push(...inspectPublicImageReferences(html, pathname, imageRegistry))
+  failures.push(...inspectPublicImageReferences(html, pathname, imageRegistry,studioRegistry))
   if (!live) {
     for (const asset of publicImageReferencePaths(html, pathname)) {
       if (!await exists(join(dist, asset.replace(/^\//, '')))) {

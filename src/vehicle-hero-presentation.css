@@ -1,7 +1,7 @@
-/* HERITAGE vehicle hero only. Existing studio imagery is never stretched,
-   flipped, re-rendered or replaced; the art window crops empty studio space. */
+/* HERITAGE vehicle hero only. Dedicated studio illustrations retain natural
+   proportions; existing discovery and generation images remain untouched. */
 #car-page > .hero[data-cv-hero-frame] {
-  --cv-hero-media-bg: #000;
+  --cv-hero-media-bg: #151515;
   box-sizing:border-box; position:relative; display:flex; flex-direction:column;
   width:100%; height:auto; min-height:0; max-height:none; margin:0;
   overflow:hidden; background:#14253b; border-bottom:2px solid #d8ff43;
