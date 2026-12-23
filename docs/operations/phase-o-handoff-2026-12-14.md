@@ -129,3 +129,9 @@
 - 修正前はこの25.9を汎用 `fuelEconomy` に置いていたため、同時期HEV G FFのWLTC28.4との `comparableFuelEconomy` が2.5km/Lを返し、比較画面のPHEV専用表示条件も働かず、HEV対PHEVの数値差を表示できる状態だった。購入時には充電費用等の条件が異なり、この差を費用判断の指標に使わない。
 - [#676](https://github.com/Nandemo-lab/car-evolution/pull/676) でこの2行の25.9を `phevWltcFuelEconomy` 専用欄へ移動。実数値・出典・型式・年式・車重は維持。HEVとの自動燃費差は `null`、共通単価の費用試算はPHEV対象外、個別公表WLTCは比較画面の専用行へ表示する。対象回帰と全Contentテスト **1,162/1,162** 成功、「Phase N staged browser gate」「Candidate mobile check」「Adopted TOP design regression」も成功。GitHub mergeable=true clean、最新開発本線との競合なしを確認し、dev `a6d6b0708fdd29a7f7a895f3a31ca8f40eb4a7b4` に統合。
 - **仕様新規+0、既存仕様修正2行、既存記事修正0、新規URL+0**。現開発候補1,039 URL・公式比較仕様3,155件・本番461 URL。第3弾新保護ジョブはOWNER判断待ちで、過去5件404の根本原因は未確定。本番・main・広告設定はこの変更で触っていない。
+
+## 追記：2026年11月改良RAV4 Adventureの公式個別仕様（2026-12-14）
+
+- [トヨタ2026年11月個別票10165499](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202611/10165499/)は、6AA-AXAN64・4WD・5人、全長4,620×全幅1,880×全高1,680mm、ホイールベース2,690mm、最小回転半径5.7m、車重1,710kg、A25A-FXS 2,487cc・無鉛レギュラー・電気式CVT、WLTC22.9km/Lの2026年11月Adventureを個別に示す。[2025年12月Adventure個別票10161353](https://toyota.jp/ucar/catalog/brand-TOYOTA/car-RAV4/202512/10161353/)では型式・主要寸法・重量・WLTCは同じ。新しい数値性能があると扱わない。
+- [トヨタ2026年11月2日の一部改良発表](https://global.toyota/jp/newsroom/toyota/44936457.html)とトヨタ公式車種一覧でマルチテレインセレクト新設の年次装備差を確認。2025年12月の個体へ新装備を転用せず、2026年11月版の車検証・装備を照合する購入判断に限定。検索実測では /rav4-50-vs-60.html は28日4クリック/728表示で、50系・60系の寸法検索も確認済み。検索順位向上・収益増加は未測定。
+- [#678](https://github.com/Nandemo-lab/car-evolution/pull/678) は src/phase12-toyota-more-specs.js にこの実グレード **1行** と対象テストを追加。候補調査は名称にRAV4を含むphase moduleと主要2026 moduleに限定し、「全moduleを手作業で調査済み」と主張しない。CIで実際に**全3,156行**の公式個別source ID事前検査を行い、distinct 1,921・duplicates 0。Contentテスト **1,162/1,162** とステージブラウザ・TOP回帰・モバイルの4系統が成功。GitHub mergeable=true clean／当時最新devと競合なしを確認し、dev SHA 85e0cfe9b46d37aeb3b44cfc15d5368863955607 に統合。**新規公式比較仕様+1（累計3,156、開始3,116から純増40）／新規記事URL+0（開発候補1,039）／本番公開+0（461のまま）**。第3弾の404根本原因と保護承認判断は未解決。本PRによるmain・本番・広告設定変更はない。
