@@ -80,7 +80,11 @@ async def main(a):
        snap=viewport.crop(tuple(round(v) for v in rect)).convert('RGB')
        snap.save(dest)
        spread=max(ImageStat.Stat(snap).stddev)
-       if spread<5:errors.append([w,js,slug,'blank viewport pixels despite decoded source',spread])
+       if spread<5:
+        errors.append([w,js,slug,'blank viewport pixels despite decoded source',spread])
+        viewport.save(a.screenshots/f'viewport-failure-{slug}-{w}.png')
+        diagnostic=await card.evaluate("""el=>{let a=[];for(let n=el;n;n=n.parentElement){let s=getComputedStyle(n);a.push({tag:n.tagName,id:n.id,cls:n.className,transform:s.transform,filter:s.filter,opacity:s.opacity,overflow:s.overflow,contentVisibility:s.contentVisibility,contain:s.contain,clipPath:s.clipPath,zIndex:s.zIndex,position:s.position})}let i=el.querySelector('img'),s=getComputedStyle(i);return {scrollY,rect:el.getBoundingClientRect().toJSON(),image:i.getBoundingClientRect().toJSON(),imgStyle:{display:s.display,visibility:s.visibility,filter:s.filter,transform:s.transform,opacity:s.opacity},ancestors:a}}""")
+        (a.screenshots/f'viewport-failure-{slug}-{w}.json').write_text(json.dumps(diagnostic,indent=2))
      await page.locator('#maker-groups').screenshot(path=str(a.screenshots/f'catalogue-{w}.png'),animations='disabled')
     if js:
      try:

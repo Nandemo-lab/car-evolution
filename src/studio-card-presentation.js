@@ -14,10 +14,12 @@ export function studioCardArt(slug) {
   // Fit natural silhouettes by perceived area; long/low cars are not stretched
   // and tall kei cars are not enlarged to the width of a low sedan.
   const target = Math.min(.92, p.targetMobile * 1.13)
+  const scale = target / width
+  const verticalScale = scale * (4/3) / p.aspect
   const vars = [
-    '--cv-card-width:' + round(target/width*100) + '%',
-    '--cv-card-x:-' + round((left+right)*50) + '%',
-    '--cv-card-y:-' + round(bottom*100) + '%'
+    '--cv-card-width:' + round(scale*100) + '%',
+    '--cv-card-left:' + round((.5-scale*(left+right)/2)*100) + '%',
+    '--cv-card-top:' + round((.84-verticalScale*bottom)*100) + '%'
   ].join(';')
   return { image: p.image, style: vars, sha256: p.sha256, target }
 }

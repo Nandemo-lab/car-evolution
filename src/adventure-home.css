@@ -652,16 +652,16 @@
 }
 #home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card::before{display:none}
 #home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card img{
-  position:absolute;display:block;inset:auto;left:50%;top:84%;
+  /* Direct layout coordinates rather than transforms keep all 43 images in
+     the normal painting path, even in long desktop catalogue sections. */
+  position:absolute;display:block;inset:auto;
+  left:var(--cv-card-left);top:var(--cv-card-top);
   width:var(--cv-card-width);height:auto;max-width:none;max-height:none;
   object-fit:contain;object-position:center;
-  transform:translate(var(--cv-card-x),var(--cv-card-y));transform-origin:center;
-  /* Avoid layered CSS masks on a grid of 43 images. Chromium can leave
-     composited image tiles unpainted although the resource has decoded. */
+  transform:none;filter:none!important;transition:none;will-change:auto;
   mask-image:none;mask-composite:add
 }
-#home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to right,#151515 0%,transparent 3.5%,transparent 96.5%,#151515 100%),linear-gradient(to bottom,#151515 0%,transparent 3%,transparent 97%,#151515 100%);
-}
-
+#home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card::after{display:none}
+#home.home-roadbook .maker-group .maker-cars>.mini-card:not(.mini-card--soon){transform:none!important;transition:none}
+#home.home-roadbook #maker-groups,#home.home-roadbook .maker-group,#home.home-roadbook .maker-cars,
+#home.home-roadbook .cv-studio-card{content-visibility:visible;contain:none}
