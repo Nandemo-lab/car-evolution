@@ -193,7 +193,7 @@ main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#c2cedb;m
 /* Review 2: shorten the path from choice to visible feedback. */
 main[data-cv-ux=vehicle] #detail{border-top:2px solid var(--cv-mint);scroll-margin-top:12px}
 main[data-cv-ux=vehicle] .timeline-item:active{border-color:var(--cv-mint);box-shadow:0 0 0 2px var(--cv-mint)}
-main[data-cv-ux=hub] #custom-compare-result:not([hidden]),main[data-cv-ux=calculator] #parking-clearance-result:not([hidden]){border-top-color:var(--cv-accent)}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:not([hidden]),main[data-cv-ux=calculator] #parking-clearance-result:not([hidden]){border-top-color:var(--cv-accent)}
 @media(max-width:699px){
  main[data-cv-ux=hub] .guide-nav{margin-bottom:0}
  main[data-cv-ux=hub] .guide-hero{padding:4px 0 12px;margin-bottom:12px}
@@ -221,12 +221,12 @@ main[data-cv-ux=hub] #custom-compare-result:not([hidden]),main[data-cv-ux=calcul
 /* Result feedback appears only once an actual result exists. The new heading
    is created by the existing calculation, so the state can be communicated
    without changing its data or the existing aria-live announcement. */
-main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff),
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff),
 main[data-cv-ux=calculator] #parking-clearance-result:has(>h2){border-top:2px solid var(--cv-accent);padding-top:10px}
-main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff)>h2,
 main[data-cv-ux=calculator] #parking-clearance-result>h2{color:var(--cv-accent)}
 @media(prefers-reduced-motion:no-preference){
- main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+ main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff)>h2,
  main[data-cv-ux=calculator] #parking-clearance-result>h2{animation:cv-result-arrive .15s ease-out both}
  @keyframes cv-result-arrive{from{color:#f1f5fb}to{color:var(--cv-accent)}}
 }
@@ -391,3 +391,19 @@ main[data-cv-ux=hub] .cv-catalog-actions button[data-verified-add]:not(:disabled
 main[data-cv-ux=hub] .cv-catalog-actions a{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
 #buyer-planning .cv-own-eligibility:not([hidden]){padding:12px;border-left:4px solid #ffcb70;background:var(--cv-surface,#14253b);line-height:1.7;color:var(--cv-ink,#f1f5fb)}
 main[data-cv-ux=hub] .cv-catalog-eligibility{font-size:12px;line-height:1.5;color:#c2cedb}
+
+/* The comparison bundle also provides a four-column desktop grid with an
+   ID-scoped selector. Keep result rows spanning the full width at every
+   breakpoint; otherwise the numeric pair can shrink to zero. */
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff{
+  grid-template-columns:minmax(0,1fr);
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff > li{
+  width:100%;min-width:0;
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-diff-pair{
+  min-width:0;align-items:baseline;
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-diff-pair > span{
+  min-width:0;overflow-wrap:normal;word-break:normal;
+}
