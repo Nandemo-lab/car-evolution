@@ -2,7 +2,7 @@
 """Protected two-stage publish and one compensation. NOT an activation.
 No automatic retries of any mutation. If C could ever have been served, A is
 permanently excluded from automated rollback for this run."""
-import argparse,importlib.util,json,os,pathlib,re,subprocess,time
+import argparse,concurrent.futures,importlib.util,json,os,pathlib,re,subprocess,time
 HERE=pathlib.Path(__file__).parent
 def load(name):
  s=importlib.util.spec_from_file_location(name,HERE/(name+'.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
@@ -75,13 +75,30 @@ def publish(stage,root,w,evidence):
  must(os.environ.get('GITHUB_REPOSITORY')=='Nandemo-lab/car-evolution' and os.environ.get('GITHUB_REF')=='refs/heads/main' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1','not protected one-shot main')
  must(not s['rollbackAttempted'],'rollback consumed')
  expected=ORIGINAL if stage=='bridge' else s.get('bridgeVersion')
- if stage=='bridge':must(not s['bridgeAttempted'] and not s['candidateAttempted'],'bridge write consumed')
+ if stage=='bridge':
+  must(not s['bridgeAttempted'] and not s['candidateAttempted'],'bridge write consumed')
+  require_active(expected)
+  base=live.inventory(root/'baseline-stage');bridge=live.inventory(root/'bridge-stage')
+  for p,n in [('/','index.html'),('/sitemap.xml','sitemap.xml')]:
+   st,_,body=live.http(live.CANON,p);body=live.observed_body(live.CANON,p,body,n.endswith('.html'))
+   must(st==200 and (len(body),live.sha(body))==base[n],'last-minute public baseline drift '+p)
+  names=[r[0] for r in a.CONTRACT['newImages']+a.CONTRACT['changedHTML']]
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(lambda n:a.classify(live.CANON,n,base,bridge),names))
+  json_write(evidence/'baseline-final-before-bridge.json',rows)
+  must(len(rows)==85 and all(r['classification']=='target' for r in rows),'baseline final probe mismatch')
  else:
   must(can_publish_candidate(s),'candidate requires confirmed bridge')
   # A successful, fresh bridge full gate AND exact 3-round convergence.
   assert_http_receipt(evidence/'bridge','bridge')
   require_convergence(evidence/'bridge-convergence.json','baseline','bridge')
-  must(time.time()-s['bridgeConfirmedAt']<=1200,'bridge confirmation stale')
+  must(0<=time.time()-s['bridgeConfirmedAt']<=1200,'bridge confirmation stale')
+  must(time.time()-s['bridgePublishedAt']>=180,'minimum bridge dwell not completed')
+  # Fresh ordinary URLs, no cache-bypass query; fail on any old or missing file.
+  b=live.inventory(root/'bridge-stage');old=live.inventory(root/'baseline-stage')
+  names=[r[0] for r in a.CONTRACT['newImages']+a.CONTRACT['changedHTML']]
+  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(lambda n:a.classify(live.CANON,n,b,old),names))
+  json_write(evidence/'bridge-final-before-candidate.json',rows)
+  must(len(rows)==85 and all(r['classification']=='target' and r['status']==200 for r in rows),'bridge final probe mismatch')
  require_active(expected)
  message=f"CarVista V17 asset-first {stage} run {os.environ['GITHUB_RUN_ID']}"
  s[stage+'Attempted']=True;s[stage+'Message']=message
@@ -96,6 +113,7 @@ def publish(stage,root,w,evidence):
   s[stage+'Version']=v;json_write(state,s)
  must(exitcode==0 and stage+'Version' in s,'deployment failed/ambiguous')
  confirm_active(s[stage+'Version'],message)
+ s[stage+'PublishedAt']=int(time.time());json_write(state,s)
  print(stage,'published as',s[stage+'Version'])
 def confirm_bridge(evidence):
  state=evidence/'release-state.json';s=state_read(state)
@@ -107,6 +125,12 @@ def confirm_bridge(evidence):
 def compensate(root,w,evidence):
  state=evidence/'release-state.json';s=state_read(state)
  active=cf.active();target,write=rollback_decision(s,active,attribution)
+ # A CLI timeout can be followed by late acceptance. If the old target
+ # is still active, wait on read-only queries before asserting no write.
+ if not write and s['bridgeAttempted']:
+  for _ in range(6):
+   time.sleep(10);active=cf.active();target,write=rollback_decision(s,active,attribution)
+   if write:break
  if not write:
   print('No compensation write needed; expected active',target)
  else:
@@ -120,6 +144,13 @@ def compensate(root,w,evidence):
  confirm_active(target)
  s=state_read(state);s['rollbackVerifiedActive']=target;json_write(state,s)
  print('Compensation active',target)
+def confirm_restored(evidence):
+ s=state_read(evidence/'release-state.json');target=version(s['rollbackVerifiedActive'])
+ mode='baseline' if target==ORIGINAL else 'bridge'
+ must((mode=='baseline' and not s['candidateAttempted']) or (mode=='bridge' and s['candidateAttempted'] and target==s['bridgeVersion']),'unsafe restored target')
+ require_convergence(evidence/'restored-convergence.json','bridge' if mode=='baseline' else 'candidate',mode)
+ assert_http_receipt(evidence/'restored',mode);require_active(target)
+ (evidence/'status.txt').write_text('RESTORED_'+mode.upper()+'_VERIFIED\n')
 def finalize(evidence):
  s=state_read(evidence/'release-state.json')
  must(s.get('candidateAttempted') and s.get('candidateVersion') and not s['rollbackAttempted'],'candidate state')
@@ -131,10 +162,11 @@ def finalize(evidence):
  require_active(s['candidateVersion']);must(attribution(s['candidateVersion'],s['candidateMessage']),'candidate attribution drift')
  (evidence/'status.txt').write_text('PUBLICATION_VERIFIED\n')
 def main():
- p=argparse.ArgumentParser();p.add_argument('action',choices=['publish-bridge','confirm-bridge','publish-candidate','compensate','finalize']);p.add_argument('root',type=pathlib.Path);p.add_argument('wrangler',type=pathlib.Path);p.add_argument('evidence',type=pathlib.Path);q=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('action',choices=['publish-bridge','confirm-bridge','publish-candidate','compensate','finalize','confirm-restored']);p.add_argument('root',type=pathlib.Path);p.add_argument('wrangler',type=pathlib.Path);p.add_argument('evidence',type=pathlib.Path);q=p.parse_args()
  q.evidence.mkdir(parents=True,exist_ok=True)
  if q.action=='confirm-bridge':confirm_bridge(q.evidence)
  elif q.action=='finalize':finalize(q.evidence)
+ elif q.action=='confirm-restored':confirm_restored(q.evidence)
  elif q.action=='compensate':compensate(q.root,q.wrangler.resolve(),q.evidence)
  else:publish(q.action.split('-')[1],q.root,q.wrangler.resolve(),q.evidence)
 if __name__=='__main__':main()

@@ -45,6 +45,7 @@ def classify(origin,n,target,previous):
  status,headers,body=live.http(origin,'/'+n)
  html=n.endswith('.html') or status==404
  normalized=live.observed_body(origin,'/'+n,body,html)
+ if n.startswith('images/hero-studio-20261223/') and status==200:must(headers.get('content-type','').split(';')[0].lower()=='image/webp','new image MIME drift '+n)
  obs=(status,len(normalized),live.sha(normalized))
  must(not html or all(headers.get(k)==v for k,v in [('x-content-type-options','nosniff'),('x-frame-options','DENY')]) and 'content-security-policy-report-only' in headers,'essential headers '+n)
  return {'path':'/'+n,'status':status,'sha256':obs[2],'bytes':obs[1],'classification':'target' if obs==expected(target,'',n) else ('previous' if obs==expected(previous,'',n) else 'unknown'),'ray':headers.get('cf-ray','')}
