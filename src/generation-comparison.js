@@ -5,6 +5,7 @@ import './facelift-detail-tools.css'
 import './facelift-detail-crop.css'
 import './comparison-visual-first.css'
 import { trackEvent } from './analytics.js'
+import { bindComparisonDisplay } from './comparison-view-controller.js'
 import { copySafely, shareSafely } from './safe-share.js'
 
 import { bindComparisonTools } from './comparison-tools.js'
@@ -46,16 +47,7 @@ export function renderGenerationComparison(data) {
 }
 
 export function bindComparisonViewToggle(root, data = {}) {
-  const target = root.querySelector('[data-comparison-view-target]')
-  const controls = [...root.querySelectorAll('[data-comparison-view]')]
-  const hint = root.querySelector('.comparison-view-hint')
-  if (!target || controls.length !== 2) return
-  controls.forEach(button => button.addEventListener('click', () => {
-    const mode = button.dataset.comparisonView
-    target.classList.toggle('is-single-view', mode === 'single')
-    controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)))
-    if (hint) hint.textContent = mode === 'single' ? '横にスワイプして、1台ずつ大きく見られます' : '2台を同時に見比べます'
-    if (mode === 'single') target.scrollTo({ left: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  bindComparisonDisplay(root, mode => {
     trackEvent('change_comparison_image_view', { vehicle: data.vehicle, comparison: data.intent, mode })
-  }))
+  })
 }

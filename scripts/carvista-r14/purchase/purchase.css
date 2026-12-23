@@ -117,3 +117,67 @@ main[data-cv14-purchase] .cv14-comparison-stages .cv-result-vehicles figure{disp
 /* R14.1 status surfaces (the native progress text must remain readable at every step). */
 main[data-cv14-purchase] .cv14-comparison-stages #buyer-planning :is(.cv-own-progress,[data-own-progress],[data-own-eligibility],.cv-own-eligibility){background:#f0e8d7!important;color:#382d16!important;border-color:#b18d44!important}
 main[data-cv14-purchase] .cv14-comparison-stages :is(.cv-own-annual-list,.cv-own-annual-amounts,.cv-own-form-group){background:var(--d-panel)!important;color:var(--d-ink)!important;border-color:var(--d-edge)!important}
+
+/* Decision sequence: distinct visual and financial modes share one vocabulary.
+   Native form controls, links and calculation outputs remain authoritative. */
+main[data-cv14-purchase]{width:min(100%,1180px);max-width:1180px}
+main[data-cv14-purchase] .guide-hero h1{max-width:none;text-wrap:balance}
+.cv14-comparison-stages,.cv14-tool:not(.cv14-comparison-stages .cv14-tool){border-radius:4px}
+.cv14-comparison-stages :is(button:not(.cv14-step),input,select,textarea),.cv14-tool :is(button,input,select,textarea){border-radius:4px!important}
+.cv14-comparison-stages .cv14-candidate-workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start;gap:clamp(16px,3vw,38px)}
+.cv14-candidate-workspace>details>summary{font-size:18px!important}
+.cv14-comparison-stages .cv14-candidate-workspace .candidate-shortlist{border:0!important;border-left:1px solid var(--d-edge)!important;border-radius:0!important;padding:0 0 0 clamp(12px,2.5vw,28px)!important}
+.cv14-comparison-stages .cv14-selection-summary{border-top:0;padding-block:8px 14px;margin:8px 0 20px}
+.cv14-comparison-stages .cv14-selection-summary>strong{font-size:clamp(15px,2vw,20px)}
+.cv14-comparison-stages .cv-open-catalog,.cv14-comparison-stages .cv-catalog-progress>[role=status]{display:none!important}
+.cv14-comparison-stages .cv-catalog-progress:has(>a){display:none!important}
+.cv14-comparison-stages .cv-catalog-progress:not(:has(>p)){display:none!important}
+.cv14-comparison-stages .cv-direct-planning,.cv14-comparison-stages [data-jump-ownership]{display:block;background:var(--d-dark)!important;color:#fff9e8!important;text-align:center;padding:12px 14px!important;min-height:46px;border-radius:4px;line-height:1.35;text-decoration:none;margin-block:12px;font-weight:700}
+.cv14-comparison-stages .cv-selection-preview{margin:4px 0 15px;border:1px solid var(--d-edge);border-radius:4px;overflow:hidden}
+.cv14-comparison-stages .cv-selection-preview img{aspect-ratio:16/9;object-fit:contain}
+.cv14-comparison-stages .cv-selection-preview figcaption{font-size:12px;padding:7px 10px}
+.cv14-comparison-stages #custom-compare .cv-ux-selection fieldset{padding:16px!important;border-radius:4px}
+.cv14-comparison-stages [data-verified-candidates] li{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(112px,.56fr);align-items:start;gap:8px;padding:12px!important;border:0!important;border-bottom:1px solid var(--d-edge)!important;border-radius:0!important}
+.cv14-comparison-stages .cv-catalog-spec{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.cv14-comparison-stages .cv-catalog-actions{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cv14-comparison-stages .cv-catalog-actions>button{font-size:13px}
+.cv14-comparison-stages .cv-catalog-actions>a{font-size:12px;padding:5px 0;text-align:center}
+.cv14-comparison-stages :is(.cv-catalog-extra,.cv-candidate-extra)>summary{display:list-item;min-height:44px;font-size:13px;font-weight:500;line-height:1.4;cursor:pointer;padding:10px 0;color:var(--d-brown)!important}
+.cv14-comparison-stages .cv-catalog-extra button{width:100%;font-size:12px;padding:7px}
+.cv14-comparison-stages [data-candidate-list]>ol{list-style:none;padding:0;counter-reset:cv-choice}
+.cv14-comparison-stages [data-candidate-list]>ol>li{position:relative;counter-increment:cv-choice;border:0;border-bottom:1px solid var(--d-edge);border-radius:0;padding:12px 0!important;margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;background:transparent!important}
+.cv14-comparison-stages [data-candidate-list]>ol>li>strong::before{content:counter(cv-choice) '　';color:var(--d-brown);font-variant-numeric:tabular-nums}
+.cv14-comparison-stages [data-candidate-list]>ol>li>span{grid-column:1;font-size:13px}
+.cv14-comparison-stages [data-candidate-list]>ol>li>.cv-candidate-remove{grid-column:2;grid-row:1/3;align-self:center;font-size:13px;min-height:44px;background:transparent!important;border:1px solid #978976!important;color:var(--d-brown)!important}
+.cv14-comparison-stages [data-candidate-list]>ol>li>.cv-candidate-extra{grid-column:1/-1}
+.cv14-comparison-stages .cv-candidate-extra p{font-size:13px}
+.cv14-comparison-stages [data-cost-inputs]{display:block!important}
+.cv14-comparison-stages .cv-own-candidate{margin:10px 0;border:1px solid var(--d-edge);background:var(--d-panel);border-radius:4px}
+.cv14-comparison-stages .cv-own-candidate>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:12px 15px;cursor:pointer}
+.cv14-comparison-stages .cv-own-candidate>summary::after{content:'＋';font-size:20px;order:2;color:var(--d-brown)}
+.cv14-comparison-stages .cv-own-candidate[open]>summary::after{content:'−'}
+.cv14-comparison-stages .cv-own-candidate>summary>span{font-weight:700;flex:1;min-width:0}
+.cv14-comparison-stages .cv-own-candidate>summary>small{font-size:12px;color:var(--d-muted)!important;white-space:nowrap}
+.cv14-comparison-stages .cv-own-candidate>fieldset{border:0!important;border-top:1px solid var(--d-edge)!important;border-radius:0!important;margin:0!important;padding:16px!important}
+.cv14-comparison-stages .cv-own-candidate>fieldset>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.cv14-comparison-stages .cv-own-candidate .cv-own-form-group{padding:15px 0!important;border:0!important;border-bottom:1px solid var(--d-edge)!important;border-radius:0!important;background:transparent!important;margin:0}
+.cv14-comparison-stages .cv-own-candidate .cv-own-form-group .vehicle-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cv14-comparison-stages .cv-own-candidate .cv-own-form-group h4{margin:0 0 5px}
+.cv14-comparison-stages .cv-own-candidate .cv-own-form-group p{font-size:13px;color:var(--d-muted)!important}
+.cv14-comparison-stages .cv-own-candidate [data-own-next]{margin-top:8px}
+.cv14-comparison-stages .cv-own-value meter{display:block;width:100%;height:10px;margin:12px 0 0;accent-color:var(--d-brown)}
+.cv14-comparison-stages .cv-own-value meter::-webkit-meter-bar{background:#e1d9c7;border:0;border-radius:1px}
+.cv14-comparison-stages .cv-own-value meter::-webkit-meter-optimum-value{background:#977842;border-radius:1px}
+.cv14-comparison-stages .cv-own-leading meter::-webkit-meter-optimum-value{background:#26251f}
+main.cv14-calculation .guide-actions a, main.cv14-calculation .cv14-tool a[class*=button]{border-radius:4px!important;border-color:#bba16c!important}
+@media(max-width:760px){
+ .cv14-comparison-stages .cv14-candidate-workspace{grid-template-columns:minmax(0,1fr);gap:18px}
+ .cv14-comparison-stages .cv14-candidate-workspace .candidate-shortlist{grid-row:1;border:0!important;border-bottom:1px solid var(--d-edge)!important;padding:0 0 12px!important}
+ .cv14-comparison-stages .cv-own-candidate .cv-own-form-group .vehicle-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cv14-comparison-stages .cv-own-candidate>summary{padding:10px;gap:6px}
+ .cv14-comparison-stages .cv-own-candidate>summary>span{font-size:14px}
+}
+@media(max-width:390px){.cv14-comparison-stages .cv-own-candidate .cv-own-form-group .vehicle-filter-controls{grid-template-columns:1fr}.cv14-comparison-stages .cv-own-candidate>fieldset{padding:12px!important}}
+
+.cv14-comparison-stages .cv-native-compare{width:100%;margin-block:8px 12px}
+@media(max-width:760px){.cv14-comparison-stages .cv14-candidate-workspace:not(:has([data-candidate-list]>ol)) .candidate-shortlist{grid-row:auto;border-bottom:0!important;border-top:1px solid var(--d-edge)!important;padding:12px 0 0!important}}

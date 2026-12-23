@@ -2,8 +2,8 @@
 """Exact-C baseline receipt + preserved 27 locks/input assets, no production IO."""
 from pathlib import Path
 import argparse, hashlib, json, os, re, shutil, subprocess, tempfile
-C='de64090f01a3f55bc449d6ba1bad2280bf117dc6'
-TREE='199a1ddd8d2497fa5dcb4763d14f36dc1daee0eb'
+C='f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b'
+TREE='bc90947140c0fbca6a02dca6e2c7f5faf5b4b444'
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
@@ -31,7 +31,7 @@ def create_baseline_receipt(checkout,dist,receipt):
     if len([p for p in inv if p.endswith('.html')])<1018 or 'sitemap.xml' not in inv:
         raise RuntimeError('incomplete exact-C output')
     if receipt.exists():raise RuntimeError('refusing receipt overwrite')
-    jdump(receipt,{'C':C,'tree':TREE,'provenance':'local git exact C source checkout; artifact generation must separately be evidenced','digest':digest(inv),'files':inv,'releaseAllowed':False})
+    jdump(receipt,{'C':C,'tree':TREE,'provenance':'local git exact approved catalogue checkout; composed V17+approved catalogue package verified independently against official payload','digest':digest(inv),'files':inv,'releaseAllowed':False})
 def copy_exact(src,dest):
     dest.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(dir=dest.parent,prefix='.preserve-')

@@ -64,6 +64,15 @@ function renderOwnershipOverview(result, estimates, selected) {
         ownershipText('strong', `${yen(Math.abs(candidate.totalYen))}円`))
       // The exact value remains readable even on two or three narrow columns.
       cell.append(amount)
+      // A common zero-based visual scale supplements (never replaces) exact
+      // totals. Mixed receipts and payments have no misleading positive bar.
+      const maxTotal = Math.max(...period.candidates.map(entry => entry.totalYen))
+      if (maxTotal > 0 && period.candidates.every(entry => entry.totalYen >= 0)) {
+        const bar = document.createElement('meter')
+        bar.min = 0; bar.max = maxTotal; bar.value = candidate.totalYen
+        bar.setAttribute('aria-label', `${candidate.label}の差引負担`)
+        cell.append(bar)
+      }
       values.append(cell)
     }
     group.append(values)
@@ -172,7 +181,9 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
   }
   const form = section.querySelector('[data-planning-form]')
   const eligibilityNote = section.querySelector('[data-own-eligibility]')
-  form.addEventListener('invalid', event => { const disclosure = event.target.closest('details'); if (disclosure) disclosure.open = true }, true)
+  form.addEventListener('invalid', event => {
+    for (let node = event.target.parentElement; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true
+  }, true)
   let reported=false
   const inputs = section.querySelector('[data-cost-inputs]')
   const result = section.querySelector('[data-planning-result]')
@@ -189,22 +200,35 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     const selected = candidates()
     if(selected.length < 2){progress.textContent='比較する購入候補を2～3台選んでください。';return}
     const mandatory=[...form.querySelectorAll('input[required]')]
-    const valid=mandatory.filter(input=>input.checkValidity()).length
-    const sharedPeriod=[3,5,7,10].some(year=>selected.every((_,i)=>{const input=form.elements[`resale${year}Yen${i}`];return input?.value!==''&&input?.checkValidity()}))
+    const valid=mandatory.filter(input=>input.validity.valid).length
+    const sharedPeriod=[3,5,7,10].some(year=>selected.every((_,i)=>{const input=form.elements[`resale${year}Yen${i}`];return Boolean(input && input.value !== '' && input.validity.valid)}))
     const text=`必須入力 ${valid}/${mandatory.length} 件 ・ 同じ年数の売却想定額 ${sharedPeriod?'入力済み':'未入力'}`
     if(progress.textContent!==text)progress.textContent=text
+    for (const panel of inputs.querySelectorAll('.cv-own-candidate')) {
+      const required = [...panel.querySelectorAll('input[required]')]
+      const count = required.filter(input => input.validity.valid).length
+      const status = panel.querySelector('[data-own-candidate-status]')
+      const next = `必須 ${count}/${required.length} 項目`
+      if (status.textContent !== next) status.textContent = next
+    }
   }
+  let previousInputContext = ''
   function renderInputs() {
     const selected = candidates()
     const state = read()
     const filterWarning = getFilterWarning()
     const eligibility = planningEligibility(selected, filterWarning)
+    const inputContext = JSON.stringify([selected.map(item => item.key), filterWarning, eligibility])
+    // Typing a search word need not destroy a populated financial form when
+    // the candidate list and eligibility have not changed.
+    if (previousInputContext === inputContext) return
+    previousInputContext = inputContext
     inputs.innerHTML = selected.length >= 2 ? selected.map((item, i) => {
       const price = state.purchaseByGrade?.[item.key] ?? ''
       const costs = state.costByGrade?.[item.key] || {}
       const title = `${item.car.vehicleName} ${item.generation.title} ${item.spec.grade}`
       const input = (name, label, value, required = true) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" ${required ? 'required' : ''}></label>`
-      return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="cv-own-form-group"><h4>購入時の支払い</h4><p>購入額と頭金は必須。金利は借入がある場合のみ必須です。</p><div class="vehicle-filter-controls">
+      return `<details class="cv-own-candidate" ${i === 0 ? 'open' : ''}><summary><span>候補 ${i+1}　${title.replace(/[&<>"']/g, '')}</span><small data-own-candidate-status></small></summary><fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="cv-own-form-group"><h4>購入時の支払い</h4><p>購入額と頭金は必須。金利は借入がある場合のみ必須です。</p><div class="vehicle-filter-controls">
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
         <label>全期間固定と仮定する年利（%）${planningRateInput(`annualRatePercent${i}`, costs.annualRatePercent ?? '')}</label>
@@ -220,7 +244,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
         ${input('resale3Yen', '3年後の売却想定額（円・任意）', costs.resale3Yen, false)}
         ${input('resale7Yen', '7年後の売却想定額（円・任意）', costs.resale7Yen, false)}
         ${input('resale10Yen', '10年後の売却想定額（円・任意）', costs.resale10Yen, false)}
-      </div></details></div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
+      </div></details></div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p>${i < selected.length - 1 ? '<button type="button" data-own-next>次の候補の条件へ</button>' : ''}</fieldset></details>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
     selected.forEach((_, index) => {
       const rate = form.elements[`annualRatePercent${index}`]
@@ -237,6 +261,17 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     refreshProgress()
   }
   renderInputs()
+  inputs.addEventListener('click', event => {
+    const button = event.target.closest('[data-own-next]')
+    if (!button) return
+    const current = button.closest('.cv-own-candidate')
+    const next = current?.nextElementSibling
+    if (next?.matches('.cv-own-candidate')) {
+      next.open = true
+      next.querySelector('summary').focus({preventScroll: true})
+      next.scrollIntoView({block:'start'})
+    }
+  })
   form.addEventListener('input', event => {
     result.textContent = ''
     const field = event.target
@@ -252,7 +287,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       else removePlanningValue(field.name, storage())
       return
     }
-    if (!field.checkValidity()) {
+    if (!field.validity.valid) {
       if (key) removePlanningValue(match[1], storage(), key)
       else removePlanningValue(field.name, storage())
       return

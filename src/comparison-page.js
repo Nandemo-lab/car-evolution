@@ -12,6 +12,7 @@ import sienta from './cars/sienta.js'
 import nBox from './cars/n-box.js'
 import spacia from './cars/spacia.js'
 import { trackEvent } from './analytics.js'
+import { bindComparisonDisplay } from './comparison-view-controller.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
 
@@ -369,18 +370,9 @@ if (page.related) {
 
 // Bind after prerender detection so the static production HTML remains interactive.
 if (slug === 'voxy-noah' && typeof document.querySelectorAll === 'function') {
-  const grid = document.querySelector('[data-comparison-view-target]')
-  const controls = [...document.querySelectorAll('[data-comparison-view]')]
-  const hint = document.querySelector('.comparison-view-hint')
-  controls.forEach((button) => button.addEventListener('click', () => {
-    const mode = button.dataset.comparisonView
-    grid.classList.toggle('is-single-view', mode === 'single')
-    controls.forEach((control) => control.setAttribute('aria-pressed', String(control === button)))
-    hint.textContent = mode === 'single' ? '横にスワイプして、1台ずつ大きく見られます' : '2台を同時に見比べます'
-    if (mode === 'single') grid.scrollTo({ left: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    trackEvent('change_comparison_image_view', { comparison: slug, mode })
-  }))
+  bindComparisonDisplay(document, mode => trackEvent('change_comparison_image_view', { comparison: slug, mode }))
 }
+
 
 
 async function copyUrl(button, message) {

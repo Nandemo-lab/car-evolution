@@ -8,7 +8,9 @@ Only verified template families are eligible; interactive guide tools are delega
 from collections import Counter
 from pathlib import Path
 from lxml import html, etree
-import argparse, json, re
+import argparse, json, re, importlib.util
+_PLAN_SPEC=importlib.util.spec_from_file_location("cv14_article_plan",Path(__file__).with_name("article_plan.py"))
+PLAN=importlib.util.module_from_spec(_PLAN_SPEC);_PLAN_SPEC.loader.exec_module(PLAN)
 
 CSS_HREF = '/cv14-editorial.css'
 def norm(x): return ' '.join((x or '').split())
@@ -55,45 +57,65 @@ def node_signature(d):
     return Counter(text),Counter(protected),Counter(callbacks)
 
 def guide(m):
+    # Read the original article as evidence before rearranging anything.
+    # The plan records exact source cells/steps/notes and manually verified
+    # editorial arrangements, not external or invented vehicle specs.
+    plan=PLAN.compile_plan(m)
     answer=m.xpath('./section[contains(concat(" ",normalize-space(@class)," ")," guide-answer ")]')[0]
-    addcls(answer,'cv14-conclusion')
-    # Editorial spread groups the actual answer with its actual supporting visual.
-    # We never fabricate a figure/metric, nor move a non-adjacent unrelated image.
+    answer.set('data-cv14-conclusion','')
+    # Keep conclusion first. A page-specific evidentiary comparison follows;
+    # the original complete text/figures/tables and their IDs remain intact.
+    prior=answer.getprevious()
     sibling=answer.getnext()
+    before_figure=prior is not None and prior.tag=='figure' and bool(prior.xpath('.//img'))
     adjacent_visual=sibling is not None and sibling.tag=='section' and bool(sibling.xpath('./figure|./picture|./div[.//img]'))
-    summary=elem('div',class_='cv14-article-intro') # class_ needs correction below
-    summary.attrib.pop('class-',None);summary.set('class','cv14-article-intro'+(' cv14-intro-with-visual' if adjacent_visual else ''))
+    summary=elem('div');summary.set('class','cv14-article-intro')
     answer.addprevious(summary);summary.append(answer)
-    if adjacent_visual:
-        addcls(sibling,'cv14-lead-visual'); summary.append(sibling)
     hero=m.xpath('./header[contains(@class,"guide-hero")]')[0]
     leads=hero.xpath('./p')
+    evidence=PLAN.render_plan(plan)
+    cursor=summary
+    if evidence is not None:
+        cursor.addnext(evidence);cursor=evidence
+    # Intro context is still original content; remove it from the initial
+    # hero so the actual conclusion, not a generic lead, is visible first.
     if len(leads)==1 and not leads[0].xpath('.//img|.//input|.//script'):
-        context=leads[0];addcls(context,'cv14-guide-context');summary.addnext(context)
-    # Mark real sections by content — tables get space, textual analysis gets a
-    # readable measure; existing action/link/source sections are not discarded.
+        context=leads[0];addcls(context,'cv14-guide-context');cursor.addnext(context);cursor=context
+    if before_figure:
+        addcls(prior,'cv14-article-reference');cursor.addnext(prior);cursor=prior
+    if adjacent_visual:
+        addcls(sibling,'cv14-article-reference');cursor.addnext(sibling);cursor=sibling
     chapters=[]
+    source_target=None
     for n,x in enumerate(m.xpath('./section')):
-        if x.xpath('.//table'): addcls(x,'cv14-data-section')
-        elif x.xpath('./figure|./picture|./div[.//img]'): addcls(x,'cv14-visual-section')
-        elif x.xpath('.//ul[contains(@class,"sources")]'): addcls(x,'cv14-source-section')
-        elif x.xpath('./div[contains(@class,"guide-actions")]'): addcls(x,'cv14-next-section')
-        else: addcls(x,'cv14-prose-section')
+        if x.get('data-cv14-added') is not None:continue
+        if x.xpath('.//table'):addcls(x,'cv14-data-section')
+        elif x.xpath('./figure|./picture|./div[.//img]'):addcls(x,'cv14-visual-section')
+        elif x.xpath('.//ul[contains(@class,"sources")]'):addcls(x,'cv14-source-section')
+        elif x.xpath('./div[contains(@class,"guide-actions")]'):addcls(x,'cv14-next-section')
+        else:addcls(x,'cv14-prose-section')
         h=x.xpath('./h2[1]')
-        if not h: continue
+        if not h:continue
         target=x.get('id') or h[0].get('id')
-        if not target: target=f'cv14-chapter-{n}'; x.set('id',target);x.set('data-cv14-generated-id','')
-        chapters.append((target,norm(h[0].text_content())))
-    # Long pages now expose a real in-page navigation, derived from their H2s.
+        if not target:target=f'cv14-chapter-{n}';x.set('id',target);x.set('data-cv14-generated-id','')
+        title=norm(h[0].text_content())
+        chapters.append((target,title))
+        if plan.get('source_section')==title and source_target is None:source_target=target
+    if evidence is not None and source_target:
+        link=elem('a',href='#'+source_target)
+        link.set('class','cv14-evidence-source-link');link.text='詳しい比較・確認条件を見る'
+        evidence.append(link)
+    # A collapsible chapter index keeps long guides navigable without
+    # consuming the initial screen with an additional wall of links.
     if len(chapters)>=4:
-        nav=elem('nav',class_='cv14-chapters',aria_label='記事内の移動',data_cv14_added='')
-        nav.attrib.pop('class-',None);nav.set('class','cv14-chapters')
+        details=elem('details',data_cv14_added='');details.set('class','cv14-chapter-disclosure')
+        label=elem('summary');label.text='この記事の内容';details.append(label)
+        nav=elem('nav',aria_label='記事内の移動');nav.set('class','cv14-chapters')
         for target,name in chapters:
             a=elem('a',href='#'+target);a.text=name;nav.append(a)
-        anchor=summary.getnext()
-        if anchor is not None and cls(anchor,'cv14-guide-context'):anchor.addnext(nav)
-        else:summary.addnext(nav)
-    return {'lead_visual':adjacent_visual,'chapter_count':len(chapters)}
+        details.append(nav);cursor.addnext(details)
+    plan['rendered']=bool(evidence is not None)
+    return {'lead_visual':bool(adjacent_visual or before_figure),'chapter_count':len(chapters),'article_plan':plan}
 
 def vehicle(m):
     # Timeline remains the original application DOM; elevate interactive
@@ -161,9 +183,9 @@ def comparison(m):
     # Gather existing answer and image sections into a meaningful editorial
     # comparison spread while keeping them as direct main children.
     for x in m.xpath('./section'):
-        if any(cls(x,n) for n in ('lc-answer','facelift-answer','comparison-answer')):addcls(x,'cv14-conclusion')
-        if x.xpath('.//img') and not x.xpath('.//dialog'):addcls(x,'cv14-comparison-visual')
-        if x.xpath('.//table'):addcls(x,'cv14-data-section')
+        if any(cls(x,n) for n in ('lc-answer','facelift-answer','comparison-answer')):x.set('data-cv14-conclusion','')
+        if x.xpath('.//img') and not x.xpath('.//dialog'):x.set('data-cv14-comparison-visual','')
+        if x.xpath('.//table'):x.set('data-cv14-data-section','')
     return {'added_existing_api_toggle':has_new}
 
 def transform(source, href=CSS_HREF):

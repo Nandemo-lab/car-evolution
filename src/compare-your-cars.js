@@ -40,12 +40,30 @@ if (form) {
     label.append(spec)
     generation.closest('label').after(label)
     label.hidden = true
-    return { car: form.elements[`${side}Car`], generation, spec, label }
+    // Show the exact existing generation visual next to its selector. No
+    // generated image, fallback specification, or inferred year is introduced.
+    const preview = document.createElement('figure')
+    preview.className = 'cv-selection-preview'
+    preview.hidden = true
+    const image = document.createElement('img')
+    image.alt = ''
+    image.decoding = 'async'
+    const caption = document.createElement('figcaption')
+    preview.append(image, caption)
+    generation.closest('fieldset').querySelector('legend').after(preview)
+    return { car: form.elements[`${side}Car`], generation, spec, label, preview, image, caption }
   })
-  function populateSpecs({ car, generation, spec, label }) {
+  function populateSpecs({ car, generation, spec, label, preview, image, caption }) {
     const variants = generation.value === '' ? [] : availableComparisonSpecs(car.value, Number(generation.value))
     spec.replaceChildren(...variants.map(item => new Option(item.grade, item.id)))
     label.hidden = variants.length < 2
+    const selected = generation.value === '' ? null : bySlug.get(car.value)?.generations[Number(generation.value)]
+    preview.hidden = !selected?.image
+    if (selected?.image) {
+      if (image.getAttribute('src') !== selected.image) image.src = selected.image
+      image.alt = `${bySlug.get(car.value).vehicleName} ${selected.title}の制作画像`
+      caption.textContent = `${selected.era} ${selected.title} ・ ${selected.period}`
+    } else { image.removeAttribute('src'); caption.textContent = '' }
   }
   function populateGenerations(pair) {
     const { car, generation } = pair
@@ -66,7 +84,10 @@ if (form) {
     pair.spec.addEventListener('change', clearResult)
   }
 
+  // Build the catalog once. Row keys are stable for this page lifetime.
+  // Candidate reads should not repeatedly scan the thousands of grade rows.
   const verifiedRows = verifiedVehicleRows(cars)
+  const verifiedByKey = new Map(verifiedRows.map(row => [row.key, row]))
   const yearLimits = verifiedYearLimits(verifiedRows)
   const powertrainOptions = ['ガソリン', 'ハイブリッド', 'プラグインハイブリッド', 'ディーゼル', '電気自動車']
     .filter(category => verifiedRows.some(row => powertrainCategory(row.spec.powertrain) === category))
@@ -84,8 +105,8 @@ if (form) {
   finder.className = 'comparison-notebook'
   // Search remains closed for a confirmed shortlist; no unrelated catalog dump.
   if (location.hash === '#verified-vehicle-finder' && !candidateKeys.length) finder.open = true
-  finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
-    <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。絞り込み条件はこのタブ内で引き継ぎます。</p>
+  finder.innerHTML = `<summary>購入候補を探す</summary>
+    <p class="cv-catalog-note">メーカー公表の確認済み仕様から探します。掲載車種の全仕様を網羅していません。未確認の値を条件に合うものとはみなしません。絞り込み条件はこのタブ内で引き継ぎます。</p>
     <div class="vehicle-filter-controls">
       <label>車名・型式・世代・グレード <input name="vehicleQuery" type="search" autocomplete="off" placeholder="例：ヴォクシー ZRR80W"></label>
       <details class="cv-ux-advanced"><summary>条件で絞り込む（メーカー・定員・寸法など）</summary><label>メーカー <select name="maker"><option value="">指定なし</option>${[...new Set(verifiedRows.map(row => row.car.brand || row.car.maker))].sort().map(value => `<option>${safe(value)}</option>`).join('')}</select></label>
@@ -101,7 +122,7 @@ if (form) {
       <label>燃費の測定方式 <select name="fuelCycle"><option value="">指定なし</option><option value="WLTC">WLTC公表値</option><option value="JC08">JC08公表値</option><option value="10・15">旧10・15公表値</option></select></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label></details>
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
-    <section class="candidate-shortlist cv-selected-shortlist" aria-label="比較候補"><h3>比較する購入候補（最大3台）</h3><div data-candidate-list aria-live="polite"></div><details class="cv-ux-detail"><summary>候補の保存・復元</summary><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></details></section>`
+    <section class="candidate-shortlist cv-selected-shortlist" aria-label="比較候補"><h3>選んだ車（最大3台）</h3><div data-candidate-list aria-live="polite"></div><details class="cv-ux-detail"><summary>候補の保存・復元</summary><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></details></section>`
   const shortlist = finder.querySelector('.candidate-shortlist')
   const sharedStatus = finder.querySelector('[data-shared-candidates-status]')
   shortlist.prepend(sharedStatus)
@@ -204,7 +225,7 @@ if (form) {
   }
   function updateCandidateList(filteredRows = verifiedRows) {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
-    const selected = candidateKeys.map(key => verifiedRows.find(row => row.key === key)).filter(Boolean)
+    const selected = candidateKeys.map(key => verifiedByKey.get(key)).filter(Boolean)
     const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, filteredRows)
     activeFilterWarning = filterInputConflict(selectedFilters(), yearLimits) || (filterStatus.outside.length
       ? '検索条件から外れた候補があります。条件を見直すか候補を入れ替えてから保有費を比較してください。' : null)
@@ -229,9 +250,11 @@ if (form) {
       const links = specJourneyLinks(item.key, verifiedRows)
       return `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}｜${safe(item.spec.grade)}</strong>
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
-        <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
-        <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol>${filterNote}${selected.length >= 2 && !eligibility ? '<a class="cv-direct-planning" href="#buyer-planning">この候補で保有費を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>選択中の候補の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
+        <button class="cv-candidate-remove" type="button" data-list-remove="${safe(item.key)}">外す</button>
+        <details class="cv-candidate-extra"><summary>個別の確認・外観比較</summary>
+        <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button></div>
+        <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></details></li>`
+    }).join('')}</ol>${filterNote}${selected.length >= 2 && !eligibility ? '<a class="cv-direct-planning" href="#buyer-planning">保有費の条件を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>${selected.length}台の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button class="cv-native-compare" type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>${selected.length === 3 ? '先頭2台を詳しく比較' : '選んだ車の違いを見る'}</button><p class="cv-share-candidate-note"><a data-share-candidates href="${safe(sharedQuery())}">候補をURLで共有</a>。検索語と入力金額は共有URLに含めません。${selected.length===3 ? '詳しい外観比較では先頭2台を表示します。費用試算は3台。' : ''}</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
@@ -260,18 +283,26 @@ if (form) {
     }
     const candidates = conflict ? [] : hasFilters ? filterVerifiedVehicles(verifiedRows, filters) : verifiedRows
     const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
-    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><div class="cv-catalog-spec"><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong><span>${safe(item.spec.grade)}（${safe(item.spec.code)}）</span><small class="cv-catalog-eligibility">${fuelCostEligibility([item.spec,item.spec]) ? "保有費試算は対象外・仕様比較は可能" : "保有費試算に対応（同じ測定方式の候補と比較）"}</small></div><div class="cv-catalog-actions"><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></div></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, catalogPageSize)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><div class="cv-catalog-spec"><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong><span>${safe(item.spec.grade)}（${safe(item.spec.code)}）</span><small class="cv-catalog-eligibility">${fuelCostEligibility([item.spec,item.spec]) ? "保有費試算は対象外・仕様比較は可能" : "保有費試算に対応（同じ測定方式の候補と比較）"}</small></div><div class="cv-catalog-actions"><button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>${candidateKeys.includes(item.key) ? '追加済み' : candidateKeys.length >= 3 ? '3台選択中' : '候補に追加'}</button><a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a><details class="cv-catalog-extra"><summary>外観比較に使う</summary><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button></details></div></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, catalogPageSize)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList(candidates)
   }
-  filterControls.addEventListener('input', () => {
+  let lastFilterSnapshot = ''
+  function onFilterInput(event) {
+    if (event?.isComposing) return
+    const nextFilters = selectedFilters()
+    const snapshot = JSON.stringify(nextFilters)
+    if (snapshot === lastFilterSnapshot) return
+    lastFilterSnapshot = snapshot
     visibleCandidateCount = catalogPageSize
     browseAllRequested = false
-    writeJourneyFilters(selectedFilters(), session())
+    writeJourneyFilters(nextFilters, session())
     // Results computed under old conditions cannot remain beside the new
     // matching count. Keep the shortlist itself so the user can revise it.
     clearResult()
     renderCandidates()
-  })
+  }
+  filterControls.addEventListener('input', onFilterInput)
+  filterControls.addEventListener('compositionend', onFilterInput)
   candidateResults.addEventListener('click', event => {
     if (event.target.closest('button[data-browse-all-verified]')) { browseAllRequested = true; renderCandidates(); return }
     if (event.target.closest('button[data-show-more-verified]')) {
@@ -289,7 +320,7 @@ if (form) {
     }
     const button = event.target.closest('button[data-verified-key]')
     if (!button) return
-    const item = verifiedRows.find(row => row.key === button.dataset.verifiedKey)
+    const item = verifiedByKey.get(button.dataset.verifiedKey)
     selectVerifiedRow(item, Number(button.dataset.verifiedSide))
     form.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   })
@@ -311,12 +342,12 @@ if (form) {
     if (remove) { candidateKeys = candidateKeys.filter(key => key !== remove.dataset.listRemove); trackEvent('remove_vehicle_candidate', { candidate_count: candidateKeys.length }); renderCandidates(); return }
     const select = event.target.closest('button[data-list-key]')
     if (select) {
-      selectVerifiedRow(verifiedRows.find(row => row.key === select.dataset.listKey), Number(select.dataset.listSide))
+      selectVerifiedRow(verifiedByKey.get(select.dataset.listKey), Number(select.dataset.listSide))
       form.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       return
     }
     if (event.target.closest('button[data-compare-shortlist]') && candidateKeys.length >= 2) {
-      candidateKeys.slice(0, 2).forEach((key, index) => selectVerifiedRow(verifiedRows.find(row => row.key === key), index))
+      candidateKeys.slice(0, 2).forEach((key, index) => selectVerifiedRow(verifiedByKey.get(key), index))
       trackEvent('compare_vehicle_candidates', { candidate_count: candidateKeys.length })
       form.requestSubmit()
       result.scrollIntoView({ block: 'start', behavior: 'smooth' })
@@ -369,6 +400,7 @@ if (form) {
     }
   }
   writeJourneyFilters(selectedFilters(), session())
+  lastFilterSnapshot = JSON.stringify(selectedFilters())
   const hasIncomingFilters = [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))
   if (rejectedSharedCandidates || hasIncomingFilters && !initial) finder.open = true
   renderCandidates()
@@ -597,4 +629,5 @@ if (form) {
       }
     })
   }
+  document.dispatchEvent(new Event('cv-purchase-ready'))
 }

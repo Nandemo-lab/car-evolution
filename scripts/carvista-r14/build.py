@@ -20,14 +20,17 @@ def copy(p,q):
     except OSError:shutil.copy2(p,q)
 LOCKS={'/cars/alphard.html','/cars/cr-v.html','/cars/crosstrek.html','/cars/cx-5.html','/cars/delica-d5.html','/cars/delica-mini.html','/cars/esquire.html','/cars/harrier.html','/cars/hustler.html','/cars/legacy.html','/cars/levorg.html','/cars/n-box.html','/cars/prius.html','/cars/raize.html','/cars/roox.html','/cars/serena.html','/cars/sienta.html','/cars/solio.html','/cars/spacia.html','/cars/stepwgn.html','/cars/vellfire.html','/cars/vezel.html','/cars/wagon-r-smile.html','/jimny-sierra-vs-nomade.html','/prius-50-vs-60.html','/rav4-50-vs-60.html','/voxy-90-gas-vs-hybrid-choice.html'}
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--base',required=True);ap.add_argument('--output',required=True);ap.add_argument('--report',required=True);ap.add_argument('--review-locked',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--base',required=True);ap.add_argument('--output',required=True);ap.add_argument('--report',required=True);ap.add_argument('--public-sitemap',required=True);ap.add_argument('--review-locked',action='store_true');a=ap.parse_args()
     base=Path(a.base).resolve();out=Path(a.output).resolve()
     if out.exists() or base==out or base in out.parents:raise SystemExit('Refusing overwrite or recursive build')
     if not (base/'sitemap.xml').is_file() or not (base/'index.html').is_file():raise SystemExit('Missing built site')
     # Restrict to actual public sitemap: held/unpublished and utility files unchanged.
     urls=re.findall(r'<loc>\s*(.*?)\s*</loc>',(base/'sitemap.xml').read_text())
-    public={urlparse(u).path for u in urls}
-    if len(public)<1000 or not LOCKS<=public:raise SystemExit('Unexpected public route contract, missing lock(s)')
+    source={urlparse(u).path for u in urls}
+    sitemap=Path(a.public_sitemap).read_bytes()
+    if sha(sitemap)!='c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48':raise SystemExit('Incorrect official V17 sitemap')
+    public={urlparse(u).path for u in re.findall(r'<loc>\s*(.*?)\s*</loc>',sitemap.decode())}
+    if len(source)!=1043 or len(public)!=1018 or not public<=source or len(source-public)!=25 or not LOCKS<=public:raise SystemExit('Unexpected public route contract, missing lock(s)')
     shutil.copytree(base,out,copy_function=copy)
     h=load('home_transform','home/transform.py'); e=load('editorial_transform','editorial/transform.py')
     for src,dst in [('home/cv-r14-home.css','cv-r14-home.css'),('home/cv-r14-home.js','cv-r14-home.js'),('editorial/editorial.css','cv14-editorial.css'),('purchase/purchase.css','cv14-purchase.css'),('purchase/purchase.js','cv14-purchase.js'),('purchase/cash-results.js','cv14-cash-results.js'),('common.css','cv14-common.css')]:
@@ -58,7 +61,7 @@ def main():
                 if record['status']=='not-in-scope':record['status']='common-navigation-only'
         if s!=origin.decode():replace_file(f,s.encode())
         record['after']=sha(f.read_bytes());records.append(record)
-    report={'reviewOnly':True,'lockedTrial':a.review_locked,'releaseAllowed':False,'base':str(base),'output':str(out),'publicCount':len(public),'rows':records}
+    report={'reviewOnly':True,'lockedTrial':a.review_locked,'releaseAllowed':False,'base':str(base),'output':str(out),'publicCount':len(public),'heldCount':len(source-public),'heldPaths':sorted(source-public),'rows':records}
     Path(a.report).parent.mkdir(parents=True,exist_ok=True);Path(a.report).write_text(json.dumps(report,ensure_ascii=False,indent=2))
     from collections import Counter
     print(Counter(r['status'] for r in records))

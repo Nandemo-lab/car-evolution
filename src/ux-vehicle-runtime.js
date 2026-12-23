@@ -64,11 +64,18 @@
       openDetail.href = '#detail'
       openDetail.textContent = (location.pathname === '/cars/jimny.html' ? '選択した区分の詳細を見る' : '選択した世代の詳細を見る')
       heading.appendChild(openDetail)
+      const refreshDetailLink = () => {
+        const selected = options.querySelector('[aria-pressed="true"]')
+        const title = selected?.querySelector('.timeline-item-title')?.textContent?.trim()
+        if (title) openDetail.textContent = title + ' の詳細を見る →'
+      }
+      refreshDetailLink()
+      new MutationObserver(refreshDetailLink).observe(options,{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
       itemsInTimeline.forEach(item => item.setAttribute('aria-controls','detail'))
-      if (itemsInTimeline.length >= 4) {
+      if (itemsInTimeline.length > 4) {
         const hint = document.createElement('p')
         hint.className = 'cv-generation-rail-hint'
-        hint.textContent = '左右にスワイプして世代を選択'
+        hint.textContent = '横に移動して世代を選択'
         if (!timeline.querySelector('.timeline-scroll-hint')) options.before(hint)
         timeline.classList.add('cv-generation-rail')
         const narrow=matchMedia('(max-width:699px)')

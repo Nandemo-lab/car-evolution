@@ -1,0 +1,20 @@
+/* Shared interaction layout; desktop and touch present the same real choice. */
+.comparison-view-toggle:has(+ .comparison-view-hint),.comparison-view-hint{display:flex!important}
+.comparison-view-hint{font-size:13px;line-height:1.55;margin:8px 0 14px!important;color:inherit}
+[data-cv-comparison-pager].is-single-view{
+ display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;
+ grid-auto-columns:100%!important;gap:12px!important;width:100%!important;max-width:760px!important;
+ overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior-inline:contain;
+ padding:0 0 8px!important;margin:0 auto!important;scrollbar-width:thin!important;
+ position:relative;box-sizing:border-box;
+}
+[data-cv-comparison-pager].is-single-view>*{min-width:0!important;width:100%!important;scroll-snap-align:start!important}
+[data-cv-comparison-pager].is-single-view::-webkit-scrollbar{display:block!important;height:5px}
+[data-cv-comparison-pager].is-single-view:focus-visible{outline:2px solid #e6c37e;outline-offset:3px}
+.cv-comparison-pager{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:12px auto;max-width:760px}
+.cv-comparison-pager[hidden]{display:none!important}
+.cv-comparison-pager button{border:1px solid #786c51;background:#23251f;color:#f5f2e9;padding:8px 13px;min-height:44px;border-radius:5px;cursor:pointer;font:inherit;font-size:14px}
+.cv-comparison-pager button:disabled{opacity:.48;cursor:default}
+.cv-comparison-pager button:focus-visible{outline:2px solid #e6c37e;outline-offset:3px}
+.cv-comparison-position{text-align:center;color:#f5f2e9;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:480px){.cv-comparison-pager{gap:6px}.cv-comparison-pager button{font-size:12px;padding:6px 9px}.cv-comparison-position{font-size:12px}}

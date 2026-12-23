@@ -31,8 +31,10 @@
     else buy.append(el('h2','','購入候補を探す'));
     if(oldIntro)buy.append(oldIntro);
     const nativeShortlist=q('.candidate-shortlist',main);
-    if(nativeShortlist&&!finder.contains(nativeShortlist))buy.append(nativeShortlist);
-    buy.append(finder);
+    const workspace=el('div','cv14-candidate-workspace');
+    workspace.append(finder);
+    if(nativeShortlist&&!finder.contains(nativeShortlist))workspace.append(nativeShortlist);
+    buy.append(workspace);
     if(anchor&&anchor!==sourceContainer&&!anchor.contains(form)&&!anchor.contains(finder)&&!anchor.children.length)anchor.hidden=true;
     const compareActions=el('div','cv14-compare-actions');
     const back=el('button','cv14-secondary','車両を選び直す'),estimate=el('button','cv14-primary','購入費・維持費を試算する');
@@ -47,7 +49,10 @@
     if(sourceContainer && sourceContainer!==main&&sourceContainer!==stage&&sourceContainer!==anchor&&!sourceContainer.children.length)sourceContainer.hidden=true;
     if(anchor&&anchor!==main&&anchor!==stage&&!anchor.children.length)anchor.hidden=true;
     let current='visual',active=1;
+    const selectedCount=()=>all('[data-candidate-list] > ol > li',main).length;
+    const validResult=()=>Boolean(q('.cv-ux-quick-diff,.cv-result-vehicles,.size-visual',result));
     const set=(n,path=current,move=false)=>{
+      if(n===3&&selectedCount()<2){n=1;path='purchase';}
       active=n;current=path;
       selection.hidden=n!==1;visual.hidden=path!=='visual';buy.hidden=path!=='purchase';
       result.hidden=n!==2;compareActions.hidden=n!==2;costPanel.hidden=n!==3;
@@ -55,10 +60,11 @@
       all('[data-compare-mode]',main).forEach(a=>{if((a.dataset.compareMode==='purchase')===(path==='purchase'))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
       status.textContent=n===1?(path==='visual'?'左右の車種と世代を選んで比較します。':'車名から購入候補を探し、2〜3台を追加します。'):n===2?'外観と車両諸元を比べます。購入条件は次のステップへ。':'見積書の金額と保有条件を入力すると、費用の比較結果を表示します。';
       if(n===1&&path==='purchase')finder.open=true;
+      if(n===1&&path==='visual'&&oldFormBox)oldFormBox.open=true;
+      estimate.hidden=n===2&&Boolean(result.querySelector('[data-jump-ownership]'));
       if(n===3)cost.open=true;
       if(move)scroll(n===1?stage:n===2?result:costPanel);
     };
-    const validResult=()=>Boolean(q('.cv-ux-quick-diff,.cv-result-vehicles,.size-visual',result));
     const list=q('[data-candidate-list]',main);
     const shortlist=()=>q('[data-compare-shortlist]',main);
     const showResult=()=>{if(validResult())set(2,current,true)};
@@ -76,18 +82,34 @@
     back.addEventListener('click',()=>set(1,current,true));edit.addEventListener('click',()=>set(1,'purchase',true));estimate.addEventListener('click',()=>set(3,'purchase',true));
     const route=()=>{const h=location.hash;if(h==='#buyer-planning')set(3,'purchase');else if(h==='#custom-compare-result'||h==='#cv-annual-fuel')set(validResult()?2:1,current);else if(h==='#verified-vehicle-finder')set(1,'purchase');else if(h==='#custom-compare'||h==='#cv-compare-editor')set(1,'visual');};
     main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.cv-ux-modes'))return;const h=a.getAttribute('href');if(['#buyer-planning','#verified-vehicle-finder','#custom-compare','#cv-compare-editor','#custom-compare-result'].includes(h)){e.preventDefault();if(h==='#buyer-planning')set(3,'purchase',true);else if(h==='#verified-vehicle-finder')set(1,'purchase',true);else if(h==='#custom-compare-result')renderMode(2);else set(1,'visual',true)}});
-    nativeShortlist?.addEventListener('click',e=>{if(e.target.closest('[data-list-side]'))queueMicrotask(()=>set(1,'visual',true))});
+    nativeShortlist?.addEventListener('click',e=>{
+      if(e.target.closest('[data-list-side]'))queueMicrotask(()=>set(1,'visual',true));
+      if(e.target.closest('[data-compare-shortlist]'))queueMicrotask(showResult);
+    });
     window.addEventListener('hashchange',route);
-    const search=q('input[name=vehicleQuery]',finder),results=q('[data-verified-candidates]',finder),filters=q('.cv-ux-advanced',finder);
-    if(search&&results){
-      const hint=el('p','cv14-search-hint','車名を入力、または条件を指定すると候補を表示します。');results.before(hint);
-      const filtered=()=>Boolean(search.value.trim()||all('input,select',filters).some(i=>i.type==='checkbox'?i.checked:!!i.value));
-      const show=()=>{const yes=filtered();results.hidden=!yes;hint.hidden=yes};finder.addEventListener('input',show);finder.addEventListener('change',show);show()
-    }
+    const search=q('input[name=vehicleQuery]',finder);
     if(list){
-      const bar=el('div','cv14-selection-summary'),count=el('strong','','候補を追加してください'),go=el('button','cv14-primary','候補を比較する');go.type='button';bar.append(count,go);buy.insertBefore(bar,buy.firstChild);go.addEventListener('click',()=>{if(shortlist()?.disabled&&search?.value){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}if(shortlist()&&!shortlist().disabled)shortlist().click();});
-      const sync=()=>{const n=all(':scope > ol > li',list).length;count.textContent=n? n+'台を選択中（最大3台）':'候補を追加してください';go.disabled=n<2||(!search?.value&&(!shortlist()||shortlist().disabled));go.textContent=shortlist()?.disabled&&search?.value&&n>=2?'検索語を解除して比較':'候補を比較する'};
-      finder.addEventListener('input',()=>queueMicrotask(sync));new MutationObserver(sync).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});sync();
+      const bar=el('div','cv14-selection-summary'),count=el('strong','','0/3 台を選択中'),go=el('button','cv14-primary','外観・諸元を比較する');go.type='button';
+      count.setAttribute('role','status');
+      bar.append(count,go);buy.insertBefore(bar,workspace);
+      go.addEventListener('click',()=>{
+        if(shortlist()?.disabled&&search?.value){
+          // This explicitly labelled action clears only the search word.
+          search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        if(shortlist()&&!shortlist().disabled)shortlist().click();
+      });
+      const sync=()=>{
+        const n=selectedCount();
+        const countText=n+'/3 台を選択中';
+        if(count.textContent!==countText)count.textContent=countText;
+        const resetRequired=Boolean(shortlist()?.disabled&&search?.value&&n>=2);
+        go.hidden=!resetRequired;go.disabled=!resetRequired;
+        const label=resetRequired?'検索語を解除して比較':'外観・諸元を比較する';
+        if(go.textContent!==label)go.textContent=label;
+      };
+      finder.addEventListener('input',()=>queueMicrotask(sync));
+      new MutationObserver(sync).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});sync();
     }
     set(validResult()?2:1,location.hash==='#verified-vehicle-finder'||location.hash==='#buyer-planning'?'purchase':'visual');route();
   }
@@ -95,7 +117,7 @@
     // Exact labels, amounts and signs are copied from native table cells, never recomputed.
     if(!output||output.dataset.cv14Cards)return;output.dataset.cv14Cards='1';
     const update=()=>{
-      const table=q('table',output);if(!table||q('.cv14-native-summary',output))return;
+      const table=q('table',output);if(!table||q('.cv14-native-summary,.cv-own-overview',output))return;
       const heads=all('thead th',table).map(x=>x.textContent.trim()),rows=all('tbody tr',table);
       if(heads.length<3||!rows.length||rows.length>4)return;
       const selected=heads.map((h,i)=>({h,i})).filter(x=>/^(年間燃料費|年間費用計|\d+年|月々の返済額|月額|支払総額|利息合計|最終回)$/.test(x.h));
@@ -125,11 +147,12 @@
       for(const label of labels){const f=q('input,select,textarea',label);if(f&&f.type!=='checkbox'&&f.type!=='radio')label.classList.add('cv14-input')}
       const output=all(':scope > output,:scope > [role=status],:scope > [data-planning-result]',holder).find(e=>e!==form);
       if(output){output.classList.add('cv14-output');resultCards(output)}
-      form.addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true},true);
+      form.addEventListener('invalid',e=>{for(let node=e.target.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true},true);
     }
     const cost=q('[data-planning-result]',main);if(cost){cost.classList.add('cv14-output');resultCards(cost)}
     if(forms.length||cost)main.classList.add('cv14-calculation');
   }
   const ready=()=>{comparison();calculatorForms()};
+  document.addEventListener('cv-purchase-ready',ready);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

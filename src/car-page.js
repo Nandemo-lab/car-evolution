@@ -478,7 +478,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
   if (!compactGrid) {
     const hint = document.createElement('p')
     hint.className = 'timeline-scroll-hint'
-    hint.textContent = '横にスワイプして世代を選択'
+    hint.textContent = '横に移動して世代を選択'
     nav.appendChild(hint)
   }
 
@@ -618,7 +618,7 @@ function renderFacelift(refs, data) {
 function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) {
   const generationRank = new Map(chronologicalGenerationEntries(generations).map(({ index }, position) => [index, position]))
   const SLIDE_PX = 20
-  const SWAP_DELAY_MS = 260
+  const SWAP_DELAY_MS = 0
   const GROUPS = [refs.image, refs.dots, refs.callouts, refs.text, refs.quickFacts]
   let currentIndex = defaultIndex
   let detailSweepTimer
