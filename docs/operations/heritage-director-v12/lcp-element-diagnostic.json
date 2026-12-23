@@ -1,0 +1,104 @@
+[
+  {
+    "path": "/choose-two-vehicles.html",
+    "stage": "stage-heritage-v5-pinned",
+    "lcp_ms": 340,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 340,
+        "size": 18200,
+        "tag": "H1",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  },
+  {
+    "path": "/choose-two-vehicles.html",
+    "stage": "stage-heritage-v12",
+    "lcp_ms": 264,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 264,
+        "size": 18200,
+        "tag": "H1",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  },
+  {
+    "path": "/voxy-80-zenki-kouki.html",
+    "stage": "stage-heritage-v5-pinned",
+    "lcp_ms": 580,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 580,
+        "size": 24528,
+        "tag": "SPAN",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  },
+  {
+    "path": "/voxy-80-zenki-kouki.html",
+    "stage": "stage-heritage-v12",
+    "lcp_ms": 932,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 932,
+        "size": 25308,
+        "tag": "SPAN",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  },
+  {
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "stage": "stage-heritage-v5-pinned",
+    "lcp_ms": 180,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 180,
+        "size": 62304,
+        "tag": "P",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  },
+  {
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "stage": "stage-heritage-v12",
+    "lcp_ms": 588,
+    "cls": 0,
+    "element_candidates": [
+      {
+        "start": 588,
+        "size": 42435,
+        "tag": "P",
+        "id": "",
+        "cls": "",
+        "url": ""
+      }
+    ],
+    "failures": []
+  }
+]

@@ -1,0 +1,525 @@
+{
+  "initial_outliers": 13,
+  "measurements": [
+    {
+      "width": 390,
+      "path": "/cars/elgrand.html",
+      "initial_parallel_cls": 0.6741706161137441,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0,
+      "lcp": 1360,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/cars/elgrand.html",
+      "initial_parallel_cls": 0.6741706161137441,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0,
+      "lcp": 1364,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/cars/elgrand.html",
+      "initial_parallel_cls": 0.6741706161137441,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0,
+      "lcp": 1156,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/cars/elgrand.html",
+      "initial_parallel_cls": 0.6741706161137441,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0,
+      "lcp": 784,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/used-car-condition-checklist.html",
+      "initial_parallel_cls": 0.12092769622802733,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.13263580576578776,
+      "lcp": 528,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/used-car-condition-checklist.html",
+      "initial_parallel_cls": 0.12092769622802733,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.12092769622802733,
+      "lcp": 500,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/used-car-condition-checklist.html",
+      "initial_parallel_cls": 0.12092769622802733,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.13263580576578776,
+      "lcp": 424,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/used-car-condition-checklist.html",
+      "initial_parallel_cls": 0.12092769622802733,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.11917962831724817,
+      "lcp": 432,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "initial_parallel_cls": 0.11377328729825746,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.11359085648148148,
+      "lcp": 772,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "initial_parallel_cls": 0.11377328729825746,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.11359085648148148,
+      "lcp": 1044,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "initial_parallel_cls": 0.11377328729825746,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.11359085648148148,
+      "lcp": 856,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "initial_parallel_cls": 0.11377328729825746,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.11359085648148148,
+      "lcp": 484,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "initial_parallel_cls": 0.25491186674141586,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 588,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "initial_parallel_cls": 0.25491186674141586,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 576,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "initial_parallel_cls": 0.25491186674141586,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 552,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "initial_parallel_cls": 0.25491186674141586,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 480,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "initial_parallel_cls": 0.11369361657664609,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.11359085648148148,
+      "lcp": 1660,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "initial_parallel_cls": 0.11369361657664609,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.11359085648148148,
+      "lcp": 1004,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "initial_parallel_cls": 0.11369361657664609,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.11359085648148148,
+      "lcp": 992,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "initial_parallel_cls": 0.11369361657664609,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.11359085648148148,
+      "lcp": 1460,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "initial_parallel_cls": 0.10191886845341436,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.10525752314814815,
+      "lcp": 844,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "initial_parallel_cls": 0.10191886845341436,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.10525752314814815,
+      "lcp": 852,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "initial_parallel_cls": 0.10191886845341436,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.10525752314814815,
+      "lcp": 520,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "initial_parallel_cls": 0.10191886845341436,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.10525752314814815,
+      "lcp": 512,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/roox.html",
+      "initial_parallel_cls": 0.10548979431905865,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.09848668981481482,
+      "lcp": 672,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/roox.html",
+      "initial_parallel_cls": 0.10548979431905865,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.09848668981481482,
+      "lcp": 544,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/roox.html",
+      "initial_parallel_cls": 0.10548979431905865,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.09848668981481482,
+      "lcp": 452,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/roox.html",
+      "initial_parallel_cls": 0.10548979431905865,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.09848668981481482,
+      "lcp": 504,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/raize.html",
+      "initial_parallel_cls": 0.2547893131711355,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 676,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/raize.html",
+      "initial_parallel_cls": 0.2547893131711355,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 800,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/raize.html",
+      "initial_parallel_cls": 0.2547893131711355,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 1180,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/raize.html",
+      "initial_parallel_cls": 0.2547893131711355,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 700,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "initial_parallel_cls": 0.25494943626623584,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 724,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "initial_parallel_cls": 0.25494943626623584,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 640,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "initial_parallel_cls": 0.25494943626623584,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 816,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "initial_parallel_cls": 0.25494943626623584,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 620,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "initial_parallel_cls": 0.2548923781909079,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 452,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "initial_parallel_cls": 0.2548923781909079,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 604,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "initial_parallel_cls": 0.2548923781909079,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 496,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "initial_parallel_cls": 0.2548923781909079,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 624,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "initial_parallel_cls": 0.2549598690080054,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 696,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "initial_parallel_cls": 0.2549598690080054,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 748,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "initial_parallel_cls": 0.2549598690080054,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 500,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "initial_parallel_cls": 0.2549598690080054,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 404,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "initial_parallel_cls": 0.25490626557275586,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 476,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "initial_parallel_cls": 0.25490626557275586,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 556,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "initial_parallel_cls": 0.25490626557275586,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 412,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "initial_parallel_cls": 0.25490626557275586,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 516,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "initial_parallel_cls": 0.25638258543917175,
+      "rep": 1,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 400,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "initial_parallel_cls": 0.25638258543917175,
+      "rep": 1,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 496,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "initial_parallel_cls": 0.25638258543917175,
+      "rep": 2,
+      "variant": "stage-heritage-v5-pinned",
+      "cls": 0.2547366898148148,
+      "lcp": 388,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "initial_parallel_cls": 0.25638258543917175,
+      "rep": 2,
+      "variant": "stage-heritage-v12",
+      "cls": 0.2547366898148148,
+      "lcp": 500,
+      "failures": []
+    }
+  ]
+}
