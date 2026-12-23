@@ -10,7 +10,7 @@ import { verifiedVehicleRows, filterVerifiedVehicles, filterInputConflict, verif
 import { addCandidate, alignSharedComparisonKeys, candidateShareQuery, comparisonChecklistLinks, exactComparisonKeys, resolvedComparisonKeys, selectCandidateKeys, shortlistFilterStatus, specJourneyLinks, saveCandidateList, restoreCandidateList, restoreCandidateListStatus, clearSavedCandidates, readJourneyFilters, writeJourneyFilters, sameTabJourneyReturn, verifiedResultPage, VERIFIED_RESULT_PAGE_SIZE } from './vehicle-selection-journey.js'
 import { annualFuelComparison, fuelCostEligibility } from './vehicle-running-cost.js'
 import { readPlanningState, updatePlanningState, removePlanningValue, readJourneyCandidates, writeJourneyCandidates } from './vehicle-planning-state.js'
-import { mountBuyerPlanning } from './buyer-planning-ui.js'
+import { mountBuyerPlanning, planningEligibility } from './buyer-planning-ui.js'
 import { bindResultFreshness, syncCalculatedInput } from './calculation-freshness.js'
 import { candidateFuelNote } from './candidate-fuel-note.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
@@ -136,7 +136,14 @@ if (form) {
   revealFinder()
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
-  let visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
+  const catalogProgress = document.createElement('div')
+  catalogProgress.className='cv-catalog-progress'
+  catalogProgress.setAttribute('aria-label','購入候補の選択状況')
+  candidateResults.before(catalogProgress)
+  // The registry remains complete. Render only 12 matching specifications at
+  // a time; the existing load-more mechanism still reaches every match.
+  const catalogPageSize = Math.min(12, VERIFIED_RESULT_PAGE_SIZE)
+  let visibleCandidateCount = catalogPageSize
   let browseAllRequested = false
   const candidateList = shortlist.querySelector('[data-candidate-list]')
   if (rejectedSharedCandidates || sharedAlignment.changed) {
@@ -201,6 +208,21 @@ if (form) {
     const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, filteredRows)
     activeFilterWarning = filterInputConflict(selectedFilters(), yearLimits) || (filterStatus.outside.length
       ? '検索条件から外れた候補があります。条件を見直すか候補を入れ替えてから保有費を比較してください。' : null)
+    const eligibility=planningEligibility(selected, activeFilterWarning)
+    catalogProgress.toggleAttribute('data-ready', selected.length>=2&&!eligibility)
+    catalogProgress.replaceChildren()
+    const count=document.createElement('span')
+    count.textContent='選択中 '+selected.length+'/3 台'
+    count.setAttribute('role','status')
+    catalogProgress.append(count)
+    if(selected.length>=2&&!eligibility){
+      const next=document.createElement('a')
+      next.href='#buyer-planning';next.textContent='保有費の入力へ進む'
+      next.addEventListener('click',()=>{finder.open=false;planning.section.open=true;setMode(true)})
+      catalogProgress.append(next)
+    }else if(selected.length>=2&&eligibility){
+      const warning=document.createElement('p');warning.textContent=eligibility;catalogProgress.append(warning)
+    }
     const filterNote = filterStatus.outside.length
       ? `<p role="status">現在の絞り込みと一致する候補は${filterStatus.matching}/${filterStatus.total}台です。一致しない候補は保存されていますが、条件を見直してから比較してください。</p>` : ''
     candidateList.innerHTML = selected.length ? `<ol>${selected.map(item => {
@@ -209,7 +231,7 @@ if (form) {
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
         <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol>${filterNote}${selected.length >= 2 && !activeFilterWarning ? '<a class="cv-direct-planning" href="#buyer-planning">この候補で保有費を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>選択中の候補の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
+    }).join('')}</ol>${filterNote}${selected.length >= 2 && !eligibility ? '<a class="cv-direct-planning" href="#buyer-planning">この候補で保有費を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>選択中の候補の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
@@ -238,11 +260,11 @@ if (form) {
     }
     const candidates = conflict ? [] : hasFilters ? filterVerifiedVehicles(verifiedRows, filters) : verifiedRows
     const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
-    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, VERIFIED_RESULT_PAGE_SIZE)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><div class="cv-catalog-spec"><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong><span>${safe(item.spec.grade)}（${safe(item.spec.code)}）</span><small class="cv-catalog-eligibility">${fuelCostEligibility([item.spec,item.spec]) ? "保有費試算は対象外・仕様比較は可能" : "保有費試算に対応（同じ測定方式の候補と比較）"}</small></div><div class="cv-catalog-actions"><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></div></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, catalogPageSize)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList(candidates)
   }
   filterControls.addEventListener('input', () => {
-    visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
+    visibleCandidateCount = catalogPageSize
     browseAllRequested = false
     writeJourneyFilters(selectedFilters(), session())
     // Results computed under old conditions cannot remain beside the new
@@ -253,7 +275,7 @@ if (form) {
   candidateResults.addEventListener('click', event => {
     if (event.target.closest('button[data-browse-all-verified]')) { browseAllRequested = true; renderCandidates(); return }
     if (event.target.closest('button[data-show-more-verified]')) {
-      visibleCandidateCount += VERIFIED_RESULT_PAGE_SIZE
+      visibleCandidateCount += catalogPageSize
       renderCandidates()
       return
     }
