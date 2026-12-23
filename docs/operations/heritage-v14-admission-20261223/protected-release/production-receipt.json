@@ -1,0 +1,171 @@
+{
+  "status": "PUBLICATION_VERIFIED",
+  "ownerReview": "confirmed by protected job success after awaiting review",
+  "runId": 51242856187,
+  "workflowSha": "871432816cb6f9c805ca5c52d9e64bee88b41a4c",
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "payload": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "worker": "97fe08a2-6148-4bf7-ab95-2ea40a392e0a",
+  "previousWorker": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+  "cloudflareDashboard": "97fe08a2, Ready, 100%, 2026-12-23 13:24:08 JST, exact run message",
+  "rollbackPerformed": false,
+  "artifactId": 17626633421,
+  "artifactSha256": "f0e924b13eba29d858f726926227209223247857d01c512ba7ac6769d00b18d5",
+  "fileSha256": {
+    "deploy-attempted.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "deploy-message.txt": "65990c5db0b2d85ac41ca9e9ddbcda07928165efc527e34aed15612c21f8b76a",
+    "deployed-worker-version.txt": "b13fe41429030b422ccee827ad8c309cc23a0ffacf09f9ece316471547e9852b",
+    "live/browser-rows.json": "3929b826f084324872e16ecb6522ebf4e7bd88bd980eed8a6164bb98b527f40a",
+    "live/browser.json": "84befd113a8f59d664ae1251627ba79f0100da5181b942f94964817624c48c27",
+    "live/home-1440.png": "172e79ae9aee963e460f978fc7b98563427e9b436caabf17972eca998b123fb7",
+    "live/home-375.png": "7558ebb6bf05ce59018fe600c546cf7464a7555a337dfd9df2b5e3f6e11e0967",
+    "live/home-390.png": "62ba90516d2d61ddf5ac99121d4d027e6b3dbafaa0d7952322b971895ef99efa",
+    "live/home-430.png": "f88a94a263ca5c6e9784fdc41b8c8ff1b934b148e926d0fc8e65662eaa25f5d2",
+    "live/http-rows.json": "7083a474c0dc97143626fa4cbe373967271b3a7721cbe320bbff061cdfac3523",
+    "live/http.json": "7c05cab7e4a50f2bd67e7ae2769f865ccb546f596ab63031eb7a179eb66a10bf",
+    "live/interactions.json": "01493120cbf081c9892dd1ad65ef57bbaa2edaea3924457d2f6216a8b22d0df4",
+    "rollback-worker-version.txt": "d994e9b7ef50ac31192b3deb9bb6238f8c99b4667211c46efa45d0af52119ab2",
+    "status.txt": "03e8dd5fecb70384e34ebc1b6db88fbf0635e837499ef4b624a36bade2455f08"
+  },
+  "http": {
+    "origin": "https://carvista.jp",
+    "mode": "candidate",
+    "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+    "payload": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+    "public": 1018,
+    "assets": 575,
+    "held": 25,
+    "privateManifest": 404,
+    "observations": 1619,
+    "verifiedEdgeBeaconCount": 1044,
+    "edgeBeaconSha256": "a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8",
+    "redirects": [
+      {
+        "path": "/voxy-70-80-90.html",
+        "target": "/cars/voxy.html",
+        "status": 308,
+        "actual": "/cars/voxy.html",
+        "pass": true
+      },
+      {
+        "path": "/voxy-generations.html",
+        "target": "/cars/voxy.html",
+        "status": 308,
+        "actual": "/cars/voxy.html",
+        "pass": true
+      },
+      {
+        "path": "/n-box-generations.html",
+        "target": "/cars/n-box.html",
+        "status": 308,
+        "actual": "/cars/n-box.html",
+        "pass": true
+      },
+      {
+        "path": "/alphard-history-identification.html",
+        "target": "/cars/alphard.html",
+        "status": 308,
+        "actual": "/cars/alphard.html",
+        "pass": true
+      }
+    ],
+    "failures": [],
+    "pass": true
+  },
+  "browser": {
+    "origin": "https://carvista.jp",
+    "mode": "candidate",
+    "observations": 136,
+    "ad_routes": 64,
+    "ads_per_width": {
+      "390": 64,
+      "1440": 64
+    },
+    "interaction_checks": 28,
+    "ga_proof": {
+      "configuration": true,
+      "compare_event": true,
+      "blocked_ga_requests": 163,
+      "actual_ga_transmissions": 0
+    },
+    "failures": [],
+    "external_requests_blocked": {
+      "static.cloudflareinsights.com": 165,
+      "www.googletagmanager.com": 163,
+      "www10.a8.net": 108,
+      "www15.a8.net": 8,
+      "www19.a8.net": 20
+    },
+    "external_requests_allowed": 0,
+    "real_ad_clicks": 0,
+    "pass": true
+  },
+  "interactions": [
+    {
+      "width": 375,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 390,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 430,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    }
+  ],
+  "fullPageChromiumPriorToRelease": 2036,
+  "seoLockedExact": 27,
+  "designScores": {
+    "independentAIArtDirector": 91,
+    "independentAIMobileUX": 90,
+    "independentAIMotion": 90,
+    "creativeDirectorSelf": 90
+  },
+  "limitations": [
+    "physical iOS/Safari and field Core Web Vitals not measured",
+    "27 SEO-locked pages kept unchanged; ten persistent desktop CLS outliers in prior verified baseline",
+    "GA and affiliate calls deliberately blocked during testing; actual conversions not measured",
+    "main is release workflow head, deployed package source is fixed candidate SHA; no unrelated merge"
+  ]
+}
