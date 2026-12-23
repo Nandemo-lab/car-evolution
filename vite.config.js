@@ -1,3 +1,4 @@
+import { readingExperiencePlugin } from './scripts/reading-experience.mjs'
 import { uxRenewalPlugin } from './scripts/ux-renewal.mjs'
 import { vehicleHeroPresentationPlugin } from './scripts/vehicle-hero-presentation.mjs'
 import { relatedCars } from './src/discovery.js'
@@ -1856,7 +1857,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), readingExperiencePlugin(root), sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes
