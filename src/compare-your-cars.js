@@ -146,6 +146,14 @@ if (form) {
   }
   let activeFilterWarning = null
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys, () => activeFilterWarning, trackEvent)
+  if ('IntersectionObserver' in window) {
+    const ownershipResult = planning.section.querySelector('[data-planning-result]')
+    const fuelObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-cv-on-screen', entry.isIntersecting && entry.boundingClientRect.height > 0)
+    })
+    fuelObserver.observe(ownershipResult)
+  }
+
   const revealOwnership = () => { if (location.hash === '#buyer-planning') { planning.section.open = true; requestAnimationFrame(() => planning.section.scrollIntoView({ block: 'start' })) } }
   window.addEventListener('hashchange', revealOwnership)
   revealOwnership()
@@ -201,7 +209,7 @@ if (form) {
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
         <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol>${filterNote}${threeGradeSummary(selected)}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
+    }).join('')}</ol>${filterNote}${selected.length >= 2 && !activeFilterWarning ? '<a class="cv-direct-planning" href="#buyer-planning">この候補で保有費を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>選択中の候補の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
