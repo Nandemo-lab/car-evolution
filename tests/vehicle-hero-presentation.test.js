@@ -1,0 +1,38 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {applyVehicleHeroPresentation} from '../scripts/vehicle-hero-presentation.mjs'
+import {getDiscoveryImage} from '../src/discovery.js'
+const profile=JSON.parse(readFileSync(new URL('../docs/operations/vehicle-hero-framing-20261223.json',import.meta.url),'utf8'))
+const paths=JSON.parse(readFileSync(new URL('../docs/operations/ux-20261222-public-paths.json',import.meta.url),'utf8')).filter(p=>/^\/cars\/[a-z0-9-]+\.html$/.test(p))
+const fixture=src=>`<!doctype html><html lang="ja"><head><title>車種</title><meta name="description" content="説明"><link rel="canonical" href="https://carvista.jp/cars/voxy.html"><link rel="preload" as="image" href="${src}" fetchpriority="high"></head><body><main id="car-page"><header class="hero"><img class="hero-image" id="hero-image" alt="" src="${src}" /><div class="hero-vignette"></div><div class="hero-copy"><h1 id="hero-title">VOXY</h1><p id="tagline">そのまま</p></div></header><section id="detail">保全</section></main></body></html>`
+test('every published vehicle has a visually reviewed, unchanged approved discovery asset',()=>{
+ assert.equal(paths.length,43)
+ assert.deepEqual(paths.map(p=>p.split('/').pop().replace('.html','')).sort(),Object.keys(profile.vehicles).sort())
+ for(const [slug,p] of Object.entries(profile.vehicles)){
+  assert.equal(getDiscoveryImage({slug}),p.image)
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../public'+p.image,import.meta.url))).digest('hex'),p.sha256)
+  assert.equal(p.width/p.height,p.aspect)
+  const [x,y,r,b]=p.bounds; assert.ok(x>=0&&y>=0&&r<=1&&b<=1&&r-x>.45&&b-y>.28)
+ }
+})
+test('transform is hero-only, scopes art window, synchronizes preload, and is idempotent',()=>{
+ const before=fixture('/images/cars/voxy/hero-gen4-3q.webp')
+ const after=applyVehicleHeroPresentation(before,'/cars/voxy.html')
+ assert.equal((after.match(/data-cv-hero-presentation=/g)||[]).length,1)
+ assert.equal((after.match(/<div class="cv-hero-art"/g)||[]).length,1)
+ assert.equal((after.match(/\brel="preload"/g)||[]).length,1)
+ assert.equal((after.match(/\/images\/top-cards\/reviewed-20261202\/voxy.webp/g)||[]).length,2)
+ assert.ok(after.includes('<title>車種</title><meta name="description" content="説明"><link rel="canonical" href="https://carvista.jp/cars/voxy.html">'))
+ assert.ok(after.includes('<div class="hero-copy"><h1 id="hero-title">VOXY</h1><p id="tagline">そのまま</p></div>'))
+ assert.ok(after.includes('<section id="detail">保全</section>'))
+ assert.equal(applyVehicleHeroPresentation(after,'/cars/voxy.html'),after)
+ assert.equal(applyVehicleHeroPresentation(before,'/choose-two-vehicles.html'),before)
+ assert.equal(applyVehicleHeroPresentation(before,'/cars/held-future.html'),before)
+})
+test('ambiguous or unexpected preload fails closed rather than rewriting unrelated imagery',()=>{
+ const html=fixture('/images/cars/voxy/hero-gen4-3q.webp')
+ assert.throws(()=>applyVehicleHeroPresentation(html.replace('</head>','<link rel="preload" as="image" href="/images/another.webp"></head>'),'/cars/voxy.html'),/ambiguous/)
+ assert.throws(()=>applyVehicleHeroPresentation(html.replace('href="/images/cars/voxy/hero-gen4-3q.webp"','href="/images/another.webp"'),'/cars/voxy.html'),/unexpected/)
+})
