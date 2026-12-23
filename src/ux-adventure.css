@@ -120,3 +120,113 @@ main[data-cv-ux=calculator] .cv-ux-primary-tool{border-top-color:#d9ff52}
 }
 main[data-cv-ux=comparison] .comparison-hero .comparison-eyebrow{margin:22px 0 12px;color:var(--cv-accent);opacity:1}
 main[data-cv-ux=comparison] .comparison-hero .comparison-home{color:#c2cedb;opacity:1}
+
+/* HERITAGE editorial system: preserve content, use type + spacing for
+   narrative, filled surfaces only for inputs and selected states. */
+main[data-cv-ux] .guide-nav{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
+main[data-cv-ux] .guide-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#c2cedb;text-underline-offset:4px}
+main[data-cv-ux] .guide-nav a:first-child{font-size:20px;font-weight:700;letter-spacing:-.045em;color:#f1f5fb;text-decoration:none}
+main[data-cv-ux] .guide-hero{background:none;border:0;border-bottom:1px solid #536781;border-radius:0;padding:10px 0 20px;box-shadow:none;margin-bottom:20px}
+main[data-cv-ux] .guide-hero h1{max-width:100%;font-weight:700;line-height:1.28}
+main[data-cv-ux] .guide-hero p{line-height:1.7;margin:10px 0 0}
+main[data-cv-ux] .guide-answer{background:none;border:0;border-left:3px solid var(--cv-accent);border-radius:0;padding:6px 0 6px 15px;box-shadow:none}
+main[data-cv-ux] .guide-answer h2{font-size:21px;line-height:1.4;margin:0 0 8px}
+main[data-cv-ux] .guide-answer p{margin:0;line-height:1.75}
+main[data-cv-ux] :is(.guide-quick-links,.guide-actions,.comparison-next-grid) a:not([data-managed-affiliate]){text-underline-offset:3px}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes{margin-top:16px}
+main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#14253b;border-radius:4px;padding:12px}
+main[data-cv-ux=hub] .cv-ux-selection legend{font-weight:700;font-size:17px}
+main[data-cv-ux=hub] .cv-ux-selection select{font-size:16px;min-height:44px}
+main[data-cv-ux=hub] .cv-selected-name{display:block;color:#f1f5fb;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+main[data-cv-ux=hub] .cv-selected-name[hidden]{display:none}
+main[data-cv-ux=calculator] #parking-clearance-form fieldset{background:#14253b;border:0;border-radius:4px;padding:12px;gap:10px 12px;margin-bottom:22px}
+main[data-cv-ux=calculator] #parking-clearance-form legend{color:#f1f5fb;font-size:16px}
+main[data-cv-ux=calculator] #parking-clearance-form button{background:#d9ff52;color:#111f28;min-height:48px;font-weight:700}
+main[data-cv-ux=calculator] :is(#parking-spec-query,#parking-verified-spec,#parking-clearance-form input){background:#14253b;color:#f1f5fb;border-color:#657b94;font-size:16px}
+main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-hero{margin-bottom:12px;padding-bottom:12px}
+main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-answer{margin:12px 0 18px;padding-block:4px}
+main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-answer p{font-size:15px;line-height:1.65}
+main[data-cv-ux=calculator]:has(#parking-clearance-form) section:has(> #parking-clearance-form){margin-top:18px}
+main[data-cv-ux=vehicle] .hero{border-bottom:2px solid var(--cv-mint)}
+main[data-cv-ux=vehicle] .timeline-heading{margin-bottom:12px}
+main[data-cv-ux=vehicle] .timeline-item{border-radius:4px;background:#14253b;box-shadow:none;overflow:hidden}
+main[data-cv-ux=vehicle] .timeline-item[aria-current=true]{outline:2px solid var(--cv-mint);outline-offset:1px}
+main[data-cv-ux=vehicle] .timeline-item::before{box-shadow:none}
+main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:16/9;background:#101318}
+main[data-cv-ux=vehicle] .timeline-thumb img,main[data-cv-ux=vehicle] .timeline-item[aria-current=true] .timeline-thumb img{filter:none;transform:none;object-fit:contain}
+main[data-cv-ux=vehicle] .timeline-tag{padding:8px;row-gap:3px}
+main[data-cv-ux=vehicle] .timeline-year{font-size:12px;opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] .timeline-generation{font-size:15px}
+main[data-cv-ux=vehicle] .timeline-status{font-size:11px}
+main[data-cv-ux=vehicle] .timeline-item[aria-current=true] .timeline-year{color:var(--cv-mint)}
+main[data-cv-ux=vehicle] .detail-image-wrap{border:0;border-radius:4px}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a{border:0;border-bottom:1px solid #536781;border-radius:0;background:none}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a:first-child{box-shadow:none;border-radius:4px}
+main[data-cv-ux=comparison] .comparison-hero{background:none;border:0;border-bottom:1px solid #536781;border-radius:0;padding-inline:0}
+main[data-cv-ux=comparison] .facelift-compare{padding-top:18px}
+main[data-cv-ux=comparison] .facelift-compare h2{margin-bottom:12px}
+main[data-cv-ux=comparison] .comparison-view-toggle button{min-height:44px;border-radius:4px;color:#f1f5fb;background:#14253b;padding:8px 14px}
+main[data-cv-ux=comparison] .comparison-view-toggle button[aria-pressed=true]{background:#d9ff52;color:#111f28}
+main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#c2cedb;margin:4px 0 12px}
+@media(max-width:699px){
+ main[data-cv-ux] .guide-hero h1{font-size:clamp(24px,6.6vw,33px);overflow-wrap:normal;line-break:strict}
+ main[data-cv-ux] .guide-hero p{font-size:15px}
+ main[data-cv-ux] .guide-answer p{font-size:15px}
+ main[data-cv-ux=vehicle] .hero{height:clamp(186px,54vw,310px);min-height:0}
+ main[data-cv-ux=vehicle] .timeline{padding:16px 18px}
+ main[data-cv-ux=vehicle] .cv-ux-vehicle-actions{gap:5px;margin-block:8px}
+ main[data-cv-ux=vehicle] .timeline-heading{gap:5px}
+ main[data-cv-ux=comparison] .comparison-hero{padding:10px 0 16px}
+ main[data-cv-ux=comparison] .comparison-view-toggle{display:flex;gap:4px;width:max-content;max-width:100%;padding:3px;background:#091321;border:1px solid #536781;border-radius:4px}
+ main[data-cv-ux=comparison] .comparison-view-hint{display:block}
+ main[data-cv-ux=comparison] [data-comparison-view-target].is-single-view{display:grid;grid-auto-flow:column;grid-auto-columns:88%;grid-template-columns:none;gap:10px;margin-right:0;padding-right:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+ main[data-cv-ux=comparison] [data-comparison-view-target].is-single-view>*{scroll-snap-align:start}
+}
+@media(max-width:430px){
+ main[data-cv-ux=hub] .cv-ux-selection{grid-template-columns:minmax(0,1fr);gap:13px}
+ main[data-cv-ux=calculator] #parking-clearance-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main[data-cv-ux=calculator] #parking-clearance-form fieldset>p,main[data-cv-ux=calculator] #parking-clearance-form fieldset>label:has(input[name=carHeight]),main[data-cv-ux=calculator] #parking-clearance-form fieldset>label:has(input[name=preferredSideMargin]),main[data-cv-ux=calculator] #parking-clearance-form fieldset>label:has(input[name=oppositeSideMargin]){grid-column:1/-1}
+ main[data-cv-ux=calculator] #parking-clearance-form fieldset>label{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){main[data-cv-ux] :is(.timeline-item,.timeline-thumb img,.comparison-view-toggle button,.cv-ux-modes a,.cv-ux-form-actions button){transition:none!important;transform:none!important}}
+
+/* Review 2: shorten the path from choice to visible feedback. */
+main[data-cv-ux=vehicle] #detail{border-top:2px solid var(--cv-mint);scroll-margin-top:12px}
+main[data-cv-ux=vehicle] .timeline-item:active{border-color:var(--cv-mint);box-shadow:0 0 0 2px var(--cv-mint)}
+main[data-cv-ux=hub] #custom-compare-result:not([hidden]),main[data-cv-ux=calculator] #parking-clearance-result:not([hidden]){border-top-color:var(--cv-accent)}
+@media(max-width:699px){
+ main[data-cv-ux=hub] .guide-nav{margin-bottom:0}
+ main[data-cv-ux=hub] .guide-hero{padding:4px 0 12px;margin-bottom:12px}
+ main[data-cv-ux=hub] .guide-hero .cv-ux-modes{margin-top:9px}
+ main[data-cv-ux=hub] .cv-ux-selection fieldset{padding:9px 10px}
+ main[data-cv-ux=hub] .cv-ux-selection{gap:7px}
+ main[data-cv-ux=hub] .cv-ux-selection label{margin:0;gap:3px}
+ main[data-cv-ux=hub] .cv-ux-form-actions{margin-top:8px}
+ main[data-cv-ux=vehicle] .hero{height:clamp(165px,48vw,275px)}
+ main[data-cv-ux=vehicle] .timeline{padding:12px 18px}
+ main[data-cv-ux=vehicle] .timeline-heading{margin-bottom:8px}
+ main[data-cv-ux=vehicle] .timeline-heading>div{gap:3px}
+ main[data-cv-ux=vehicle] .timeline-options{gap:7px}
+ main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:2/1}
+ main[data-cv-ux=vehicle] .timeline-tag{padding:5px 7px;row-gap:1px}
+ main[data-cv-ux=vehicle] .detail{padding-top:12px}
+ main[data-cv-ux=calculator] .guide-hero h1{max-width:100%}
+}
+@media(max-width:699px){
+ main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-nav{margin-bottom:0}
+ main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-hero{padding-top:3px;margin-bottom:8px}
+ main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-answer{margin:8px 0 12px}
+ main[data-cv-ux=calculator]:has(#parking-clearance-form) section:has(> #parking-clearance-form){margin-top:12px}
+}
+/* Result feedback appears only once an actual result exists. The new heading
+   is created by the existing calculation, so the state can be communicated
+   without changing its data or the existing aria-live announcement. */
+main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff),
+main[data-cv-ux=calculator] #parking-clearance-result:has(>h2){border-top:2px solid var(--cv-accent);padding-top:10px}
+main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+main[data-cv-ux=calculator] #parking-clearance-result>h2{color:var(--cv-accent)}
+@media(prefers-reduced-motion:no-preference){
+ main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+ main[data-cv-ux=calculator] #parking-clearance-result>h2{animation:cv-result-arrive .15s ease-out both}
+ @keyframes cv-result-arrive{from{color:#f1f5fb}to{color:var(--cv-accent)}}
+}
