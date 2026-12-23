@@ -1,0 +1,68 @@
+name: CarVista studio catalogue isolated regression
+on:
+  push:
+    branches: [review/studio-top-unified-20261223]
+    paths: ['.github/workflows/carvista-studio-top-unified-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-studio-top-unified-isolated
+  cancel-in-progress: false
+jobs:
+  isolated:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == 'de64090f01a3f55bc449d6ba1bad2280bf117dc6' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: baseline
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build both exact sources; no deployment or cloud credentials
+        env:
+          VITE_GA_MEASUREMENT_ID: G-0KJP4GT8H8
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}"
+          mkdir -p result
+          (cd baseline && npm ci --no-audit --no-fund && ./node_modules/.bin/vite build > ../result/baseline.log 2>&1) &
+          P1=$!
+          (cd candidate && npm ci --no-audit --no-fund && ./node_modules/.bin/vite build > ../result/candidate.log 2>&1 && node --test tests/vehicle-studio-top-regression.test.js) &
+          P2=$!
+          wait "$P1"; wait "$P2"
+          node candidate/scripts/verify-studio-top-dist.mjs baseline/dist candidate/dist result/dist-diff.json
+      - name: Install browser on free public runner
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Inspect all 43 rendered homepage cards, no external requests
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 --directory candidate/dist > result/server.log 2>&1 &
+          P=$!
+          trap 'kill "$P" || true' EXIT
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          python candidate/scripts/verify-studio-top-browser.py --source candidate --origin http://127.0.0.1:8765 --chromium "$CHROME" --output result/catalogue-browser.json --screenshots result/cards --widths 375 390 430 1440
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-top-unified-isolated-evidence
+          path: result/
+          retention-days: 7

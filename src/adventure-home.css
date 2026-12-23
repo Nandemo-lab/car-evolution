@@ -642,3 +642,20 @@
  #home.home-roadbook .home-path-copy small{font-size:12px;line-height:1.35}
  #home.home-roadbook .home-path--compare .home-path-copy small{text-wrap:nowrap}
 }
+
+
+/* Published catalogue art comes from the same studio profile as vehicle heroes.
+   Keep natural body geometry, one ground line and no exceptional giant tile. */
+#home.home-roadbook .maker-group .maker-cars>.mini-card:not(.mini-card--soon):only-child{grid-column:auto}
+#home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card{
+  aspect-ratio:4/3;position:relative;overflow:hidden;display:block;background:#151515
+}
+#home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card::before{display:none}
+#home.home-roadbook .maker-group .maker-cars>.mini-card .cv-studio-card img{
+  position:absolute;display:block;inset:auto;left:50%;top:84%;
+  width:var(--cv-card-width);height:auto;max-width:none;max-height:none;
+  object-fit:contain;object-position:center;
+  transform:translate(var(--cv-card-x),var(--cv-card-y));transform-origin:center;
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--cv-card-fade-left),#000 calc(100% - var(--cv-card-fade-right)),transparent 100%),linear-gradient(to bottom,transparent 0,#000 var(--cv-card-fade-top),#000 calc(100% - var(--cv-card-fade-bottom)),transparent 100%);
+  mask-composite:intersect
+}

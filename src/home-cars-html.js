@@ -1,5 +1,5 @@
 import { newModelPages } from './data/new-model-pages.js'
-import { getDiscoveryImage, getDiscoveryStyle } from './discovery.js'
+import { studioCardArt } from './studio-card-presentation.js'
 
 export function homeCatalog(cars) {
   return cars.map(car => ({
@@ -48,7 +48,7 @@ export function homeCarsHtml(cars, roadmap = []) {
           .map(
             (car) => `
           <a class="mini-card" href="${car.href}" aria-label="${car.vehicleName}${car.cardType === 'comparison' ? 'の新旧比較' : 'の歴代モデル'}">
-            <span class="mini-card-photo">${getDiscoveryImage(car) ? `<img src="${getDiscoveryImage(car)}" style="${getDiscoveryStyle(car)}" alt="${car.vehicleName}" loading="lazy" decoding="async" />` : '<span class="mini-card-text-visual">画像照合中</span>'}</span>
+            <span class="mini-card-photo cv-studio-card" data-cv-studio-slug="${car.slug}"><img src="${studioCardArt(car.slug).image}" style="${studioCardArt(car.slug).style}" alt="${car.vehicleName}" loading="lazy" decoding="async" /></span>
             <span class="mini-card-name">${car.cardName || car.vehicleName}</span>
           </a>`
           )
@@ -90,3 +90,4 @@ export function modelDirectoryHtml(cars) {
       <ul>${items.map(({ car, generation }) => `<li><a href="${car.href || `/cars/${car.slug}.html`}"><strong>${car.vehicleName} ${generation.title}</strong><span>${generation.period} ／ ${generation.code}</span></a></li>`).join('')}</ul>
     </details>`).join('')
 }
+
