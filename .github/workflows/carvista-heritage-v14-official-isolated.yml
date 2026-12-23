@@ -1,4 +1,4 @@
-name: CarVista HERITAGE v14 official isolated admission (one shot)
+name: CarVista HERITAGE v14 official GA-preserving isolated admission (one shot)
 on:
   push:
     branches: [ops/20261223-heritage-v14-admission]
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   only-isolated-verification:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ops/20261223-heritage-v14-admission' && github.event.before == '93303f93981510d47ca62f72b9e99c1e2eb8fcb4' && github.run_attempt == '1' && github.event.repository.private == false
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ops/20261223-heritage-v14-admission' && github.event.before == 'f9c978b49f59081d01fae1a124d94a66b1e0d41a' && github.run_attempt == '1' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -34,6 +34,11 @@ jobs:
         with:
           ref: e89ba473473bd4c28d515dc19f3c4d481d8398e2
           path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c8c691e7fc47df0e4b6baa8b8884818553fa29d0
+          path: production-baseline
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -69,7 +74,7 @@ jobs:
           )"
           test -x "$CHROME"
           mkdir -p "$RUNNER_TEMP/carvista-v14"
-          bash "$CHECK/official-preflight.sh" candidate evidence "$CHECK/production-17366324475.zip" "$RUNNER_TEMP/carvista-v14" "$RUNNER_TEMP/carvista-runtime/node_modules/.bin/wrangler" "$CHROME"
+          bash "$CHECK/official-ga-preflight.sh" candidate evidence production-baseline "$CHECK/production-17366324475.zip" "$RUNNER_TEMP/carvista-v14" "$RUNNER_TEMP/carvista-runtime/node_modules/.bin/wrangler" "$CHROME"
       - name: Bind result to official GitHub run; never authorize release
         if: always()
         run: |
@@ -82,7 +87,7 @@ jobs:
           state=json.loads(result.read_text()) if result.exists() else {}
           if state.get('releaseAllowed') is True: raise SystemExit('unsafe publication state')
           artifact_files={}
-          for p in [result, *(d/'runtime').glob('*.json')]:
+          for p in [result, d/'static.json', d/'diagnostics.json', *d.glob('*-inventory.json.gz'), *(d/'runtime').glob('*.json')]:
               if p.is_file():artifact_files[p.relative_to(d).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
           data={'workflowSha':os.environ['GITHUB_SHA'],'source':'391c0813e8c10af75e7298bd25c0e338e11e6a04','evidenceSha':'e89ba473473bd4c28d515dc19f3c4d481d8398e2','runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'ref':os.environ['GITHUB_REF'],'isolatedAdmissionStatus':state.get('status','NOT_COMPLETED'),'releaseAllowed':False,'publicationPerformed':False,'artifactFileSha256':artifact_files}
           (d/'official-run-receipt.json').write_text(json.dumps(data,indent=2)+'\n')
@@ -92,15 +97,22 @@ jobs:
             grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/carvista-v14/build.log" | tail -3 > "$RUNNER_TEMP/carvista-v14/build-summary.txt" || true
             tail -30 "$RUNNER_TEMP/carvista-v14/build.log" > "$RUNNER_TEMP/carvista-v14/build-tail.txt"
           fi
+          if test -f "$RUNNER_TEMP/carvista-v14/baseline-build.log"; then
+            tail -30 "$RUNNER_TEMP/carvista-v14/baseline-build.log" > "$RUNNER_TEMP/carvista-v14/baseline-build-tail.txt"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: carvista-heritage-v14-official-isolated-evidence
+          name: carvista-heritage-v14-ga-official-isolated-evidence
           path: |
             ${{ runner.temp }}/carvista-v14/official-run-receipt.json
             ${{ runner.temp }}/carvista-v14/admission.json
+            ${{ runner.temp }}/carvista-v14/static.json
+            ${{ runner.temp }}/carvista-v14/diagnostics.json
+            ${{ runner.temp }}/carvista-v14/*-inventory.json.gz
             ${{ runner.temp }}/carvista-v14/runtime/*.json
             ${{ runner.temp }}/carvista-v14/build-summary.txt
             ${{ runner.temp }}/carvista-v14/build-tail.txt
+            ${{ runner.temp }}/carvista-v14/baseline-build-tail.txt
           retention-days: 2
           if-no-files-found: error

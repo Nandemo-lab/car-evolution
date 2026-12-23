@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "simulated_canonical_host": true,
+  "actual_network_traffic": 0,
+  "results": [
+    {
+      "origin": "https://carvista.jp",
+      "measurement_configured": true,
+      "compare_event_queued": true,
+      "external_requests_blocked": {
+        "www.googletagmanager.com": 1
+      },
+      "external_requests_allowed": 0,
+      "real_ad_clicks": 0
+    },
+    {
+      "origin": "https://carvista.test",
+      "measurement_configured": false,
+      "compare_event_queued": false,
+      "external_requests_blocked": {},
+      "external_requests_allowed": 0,
+      "real_ad_clicks": 0
+    }
+  ]
+}
