@@ -26,7 +26,7 @@
     const guides = main.querySelector(':scope > .vehicle-guides')
     if (guides && !guides.id) guides.id = 'cv-ux-vehicle-guides'
     const choices = [
-      [main.querySelector('#timeline'), '世代を選ぶ'],
+      [main.querySelector('#timeline'), (location.pathname === '/cars/jimny.html' ? '区分を選ぶ' : '世代を選ぶ')],
       [detail, '型式・販売期間'],
       [main.querySelector('#compare'), '外観を比較'],
       [guides, '購入ガイド'],
@@ -62,7 +62,7 @@
       const openDetail = document.createElement('a')
       openDetail.className = 'cv-generation-detail-link'
       openDetail.href = '#detail'
-      openDetail.textContent = '選択した世代の詳細を見る'
+      openDetail.textContent = (location.pathname === '/cars/jimny.html' ? '選択した区分の詳細を見る' : '選択した世代の詳細を見る')
       heading.appendChild(openDetail)
       itemsInTimeline.forEach(item => item.setAttribute('aria-controls','detail'))
       if (itemsInTimeline.length >= 4) {
