@@ -1,0 +1,9 @@
+# CarVista 43車種画像：保護された本番切替と恒久基準
+2026-12-24 JST、OWNERは修正版への切替と旧画像再発防止を承認した。
+現行確認済みWorker 6440df5b-accd-421f-91ae-51e3c257e21e / source de64090f01a3f55bc449d6ba1bad2280bf117dc6。
+承認済み候補 f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b、payload 880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659、独立AI審査91/92/92。隔離実ブラウザ https://github.com/Nandemo-lab/car-evolution/actions/runs/51362574972 、審査証跡 https://github.com/Nandemo-lab/car-evolution/actions/runs/51364505454 。
+現時点の記録はOWNER承認済み・本番検証未完了。正式なGitHub環境承認は引き続き必要。
+A=現在のV17、B=Aの全HTML・資産にCの新規48資産を追加、C=承認済み修正版。変更HTMLは3件、既存ファイルは削除・上書きなし（当該HTML3件を除く）。1,018公開URL、25保留経路、64広告枠、既存機能を維持。
+本番前に同一runでA/B/Cの完全な再現、混在実ブラウザ、現在の本番HTTP/広告検査。正式な保護承認後、B→検証→C→全URL・43車種・広告・機能・sole activeを検査。異常時は同一runの帰属を確認して一度だけ補償。C配信可能性が生じた後はAへ戻さずBへ。C実検証完了後の通常復旧基準はC以降。
+永続ゲート: studio-catalogue-release-floor.json と scripts/verify-studio-release-floor.py、AGENTS.md。画像の正確なハッシュ、各43車種のSSR画像参照、個別ヒーローとpreloadを照合。次回リリースも実パッケージでこのゲートとhydration/目視検査を必須とする。旧版の承認は再利用しない。
+無料枠優先・DNS変更なし・追加課金なし。承認保護を迂回しない。

@@ -72,6 +72,13 @@ jobs:
           node --input-type=module -e "import{readFileSync}from'node:fs';const r=JSON.parse(readFileSync('release-evidence/release-diff.json'));const m=JSON.parse(readFileSync('release-evidence/phase-n-release-manifest.json'));if(r.previousUrlCount!==111||r.newUrlCount!==150||r.candidateUrlCount!==261||r.removed.length||m.deferredUrlCount!==728)process.exit(1)"
           rm release-staged/phase-n-release-manifest.json
           test ! -e release-staged/phase-n-release-manifest.json
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: release-floor-control
+          persist-credentials: false
+      - name: Mandatory current catalogue release floor (reject obsolete packages)
+        run: python release-floor-control/scripts/verify-studio-release-floor.py release-staged release-floor-control/docs/operations/studio-catalogue-release-floor.json
       - name: Capture active Worker version for recovery
         id: baseline
         env:
@@ -114,3 +121,4 @@ jobs:
           path: release-evidence/
           if-no-files-found: ignore
           retention-days: 7
+
