@@ -1,0 +1,20 @@
+{
+  "runId": "51271942410",
+  "workflowSha": "e989f285c208b575e9d6bda59252beec441bf41d",
+  "source": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "baseline": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "payload": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+  "status": "STUDIO_V17_ISOLATED_PASS",
+  "http": 1661,
+  "adsAndLabBrowser": 136,
+  "functionalInteractions": 28,
+  "heroBrowser": 277,
+  "heroScreenshots": 86,
+  "fullSiteBrowser": 2036,
+  "public": 1018,
+  "held": 25,
+  "adsPerViewport": 64,
+  "credentialFree": true,
+  "releaseAllowed": false,
+  "publicationPerformed": false
+}

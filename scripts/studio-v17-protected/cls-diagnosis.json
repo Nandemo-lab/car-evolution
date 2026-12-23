@@ -1,0 +1,229 @@
+[
+  {
+    "version": "V14",
+    "slug": "legacy",
+    "width": 375,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "version": "V17",
+    "slug": "legacy",
+    "width": 375,
+    "cls": 0.04426663119651401,
+    "shifts": [
+      {
+        "t": 1650.1000000014901,
+        "value": 0.04426663119651401,
+        "sources": [
+          {
+            "element": "DIV",
+            "id": "",
+            "className": "detail-image-wrap",
+            "prev": [
+              22,
+              553.5,
+              331,
+              157.078125
+            ],
+            "next": [
+              22,
+              569.515625,
+              331,
+              248.234375
+            ]
+          },
+          {
+            "element": "DIV",
+            "id": "",
+            "className": "detail-text",
+            "prev": [
+              22,
+              770.1875,
+              331,
+              73.8125
+            ],
+            "next": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "V14",
+    "slug": "cr-v",
+    "width": 375,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "version": "V17",
+    "slug": "cr-v",
+    "width": 375,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "version": "V14",
+    "slug": "legacy",
+    "width": 700,
+    "cls": 0.5092678571428572,
+    "shifts": [
+      {
+        "t": 891.5,
+        "value": 0.5092678571428572,
+        "sources": [
+          {
+            "element": "SECTION",
+            "id": "detail",
+            "className": "detail",
+            "prev": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              576.59375,
+              700,
+              383.40625
+            ]
+          },
+          {
+            "element": "DIV",
+            "id": "",
+            "className": "hero-copy",
+            "prev": [
+              22,
+              377.359375,
+              656,
+              76.640625
+            ],
+            "next": [
+              22,
+              341.296875,
+              656,
+              112.703125
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "V17",
+    "slug": "legacy",
+    "width": 700,
+    "cls": 0.434375,
+    "shifts": [
+      {
+        "t": 1173.300000000745,
+        "value": 0.434375,
+        "sources": [
+          {
+            "element": "SECTION",
+            "id": "detail",
+            "className": "detail",
+            "prev": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              396.59375,
+              700,
+              416.9375
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "V14",
+    "slug": "cr-v",
+    "width": 700,
+    "cls": 0.5092678571428572,
+    "shifts": [
+      {
+        "t": 649.3999999985099,
+        "value": 0.5092678571428572,
+        "sources": [
+          {
+            "element": "SECTION",
+            "id": "detail",
+            "className": "detail",
+            "prev": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              576.59375,
+              700,
+              383.40625
+            ]
+          },
+          {
+            "element": "DIV",
+            "id": "",
+            "className": "hero-copy",
+            "prev": [
+              22,
+              377.359375,
+              656,
+              76.640625
+            ],
+            "next": [
+              22,
+              341.296875,
+              656,
+              112.703125
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "V17",
+    "slug": "cr-v",
+    "width": 700,
+    "cls": 0.43125,
+    "shifts": [
+      {
+        "t": 1111.5,
+        "value": 0.43125,
+        "sources": [
+          {
+            "element": "SECTION",
+            "id": "detail",
+            "className": "detail",
+            "prev": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "next": [
+              0,
+              396.59375,
+              700,
+              413.9375
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
