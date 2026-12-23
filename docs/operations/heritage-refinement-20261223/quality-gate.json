@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "tests": 1610,
+  "pass": 1610,
+  "fail": 0,
+  "existing_audits": "PASS, all commands in npm run quality:gate completed",
+  "build": "Vite raw candidate built successfully"
+}

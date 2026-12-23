@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "files_identical_excluding_manifest": 1596,
+  "source_commit": "02cec24658ee06a03fb98998ecc3a9130545a945",
+  "manifest_diffs": [
+    "candidateSha",
+    "generatedAt"
+  ],
+  "errors": []
+}
