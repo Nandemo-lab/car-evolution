@@ -143,3 +143,6 @@
 #buyer-planning .cv-own-form-group > p {font-size:13px;color:#c3d0dd;margin:0 0 10px;line-height:1.6}
 #buyer-planning [data-clear-assumptions] {background:#182c42;color:#f2f6fb;border:1px solid #6c8299;border-radius:5px;min-height:44px;padding:8px 12px}
 #buyer-planning [data-planning-form] > button[type=submit] {background:#d7ff53;color:#142034;min-height:46px;padding:10px 12px;border:0;border-radius:5px;font-weight:700}
+
+#buyer-planning .cv-own-stage{margin:24px 0 8px;font-size:18px;line-height:1.45}
+#buyer-planning .cv-own-progress{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--cv-gold,#d9ff52);background:var(--cv-surface,#14253b);color:var(--cv-ink,#f1f5fb);font-size:14px;line-height:1.6}
