@@ -1,0 +1,142 @@
+{
+  "scope": "locked design preview only, no release route modified",
+  "pages": 27,
+  "failures": 0,
+  "rows": [
+    {
+      "path": "/rav4-50-vs-60.html",
+      "kind": "comparison",
+      "failures": []
+    },
+    {
+      "path": "/cars/n-box.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/prius.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/spacia.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/vezel.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/hustler.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/levorg.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/cx-5.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/sienta.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/delica-d5.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/harrier.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/solio.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/delica-mini.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/vellfire.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/serena.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/roox.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/stepwgn.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/jimny-sierra-vs-nomade.html",
+      "kind": "comparison",
+      "failures": []
+    },
+    {
+      "path": "/cars/crosstrek.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/alphard.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/legacy.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/esquire.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/cars/cr-v.html",
+      "kind": "vehicle",
+      "failures": []
+    },
+    {
+      "path": "/voxy-90-gas-vs-hybrid-choice.html",
+      "kind": "comparison",
+      "failures": []
+    },
+    {
+      "path": "/prius-50-vs-60.html",
+      "kind": "comparison",
+      "failures": []
+    }
+  ]
+}

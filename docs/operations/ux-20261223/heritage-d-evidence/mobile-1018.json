@@ -1,0 +1,16 @@
+{
+  "browser": "158.0.8127.0",
+  "pages": 1018,
+  "failed": 0,
+  "failures": [],
+  "external_blocked": {
+    "www10.a8.net": 54,
+    "www19.a8.net": 6,
+    "www15.a8.net": 4
+  },
+  "external_allowed": 0,
+  "ad_clicks": 0,
+  "ad_anchors": 64,
+  "visible_ad_anchors": 64,
+  "elapsed_seconds": 279.0
+}

@@ -1,0 +1,12 @@
+{
+  "candidateSha": "d1738eabb3dfd019a8667489d6c5fab5557ef4d7",
+  "vite_build_exit": 0,
+  "quality_gate_exit": 0,
+  "node_tests_passed": 1610,
+  "node_tests_failed": 0,
+  "previous_baseline_build_and_gate_exit": 0,
+  "quality_gate_log_sha256": "9e0ff64e2b2aaae2703e2f12d8c880e45714790a565cf1c3fa63afc78fcf331b",
+  "scope": "existing npm run quality:gate; final exact Vite build moved to dist before test; no existing test, source data, scripts, approved images or ad configuration changed",
+  "remote_changed_blob_verification": 4,
+  "baseline_archive_blob_verification": 3593
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "width": 375,
+    "checks": [
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options"
+    ],
+    "failures": []
+  },
+  {
+    "width": 390,
+    "checks": [
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options"
+    ],
+    "failures": []
+  },
+  {
+    "width": 430,
+    "checks": [
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options"
+    ],
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "checks": [
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options"
+    ],
+    "failures": []
+  }
+]

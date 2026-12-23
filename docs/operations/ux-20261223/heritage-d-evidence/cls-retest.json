@@ -1,0 +1,605 @@
+{
+  "scope": "sequential fresh contexts; 390px; 2 alternating pairs; local file-backed routes",
+  "rows": [
+    {
+      "path": "/used-car-estimate-compare.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 680,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/used-car-estimate-compare.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 772,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/aqua.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 1452,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/aqua.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 912,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 484,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 584,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/rav4.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 1080,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/rav4.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 528,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 688,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 1024,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/jimny.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 812,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/jimny.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 532,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 612,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 740,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/pajero.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 612,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/pajero.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 844,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/land-cruiser-fj.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 560,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/land-cruiser-fj.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 648,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/super-one.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 648,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/super-one.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 792,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/insight.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 896,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/insight.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 744,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/voxy.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 1072,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/voxy.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 1004,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "rep": 1,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 368,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "rep": 1,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 332,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/used-car-estimate-compare.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 276,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/used-car-estimate-compare.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 324,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/aqua.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 724,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/aqua.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 796,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 460,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 860,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/rav4.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 772,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/rav4.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 804,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 920,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/raize.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 1032,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/jimny.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 1432,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/jimny.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 724,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 636,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 996,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/pajero.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 644,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/pajero.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 788,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/land-cruiser-fj.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 640,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/land-cruiser-fj.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 584,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/super-one.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 640,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/super-one.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 760,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/insight.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 716,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/insight.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 760,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/voxy.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 832,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/cars/voxy.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 1500,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "rep": 2,
+      "variant": "D",
+      "cls": 0,
+      "lcp": 324,
+      "failures": [],
+      "shift_details": []
+    },
+    {
+      "path": "/choose-two-vehicles.html",
+      "rep": 2,
+      "variant": "baseline",
+      "cls": 0,
+      "lcp": 296,
+      "failures": [],
+      "shift_details": []
+    }
+  ],
+  "summary": {
+    "/used-car-estimate-compare.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 502.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 524.0
+      }
+    },
+    "/cars/aqua.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 1124.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 818.0
+      }
+    },
+    "/cars/corolla-cross.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 672.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 522.0
+      }
+    },
+    "/cars/rav4.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 942.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 650.0
+      }
+    },
+    "/cars/raize.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 860.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 972.0
+      }
+    },
+    "/cars/jimny.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 768.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 982.0
+      }
+    },
+    "/cars/wagon-r-smile.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 804.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 688.0
+      }
+    },
+    "/cars/pajero.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 700.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 744.0
+      }
+    },
+    "/cars/land-cruiser-fj.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 572.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 644.0
+      }
+    },
+    "/cars/super-one.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 704.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 716.0
+      }
+    },
+    "/cars/insight.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 828.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 730.0
+      }
+    },
+    "/cars/voxy.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 1286.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 918.0
+      }
+    },
+    "/choose-two-vehicles.html": {
+      "baseline": {
+        "max_cls": 0,
+        "median_lcp_ms": 332.0
+      },
+      "D": {
+        "max_cls": 0,
+        "median_lcp_ms": 328.0
+      }
+    }
+  }
+}

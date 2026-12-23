@@ -1,0 +1,427 @@
+{
+  "scope": "local file-backed routes; cold contexts, 390px, 3 alternating repetitions; LCP/CLS lab only, not real connection or INP",
+  "summary": {
+    "/": {
+      "baseline": {
+        "median_lcp_ms": 364,
+        "max_cls": 0.0002,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 304,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/about.html": {
+      "baseline": {
+        "median_lcp_ms": 184,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 212,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/choose-two-vehicles.html": {
+      "baseline": {
+        "median_lcp_ms": 344,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 536,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/cars/voxy.html": {
+      "baseline": {
+        "median_lcp_ms": 824,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 1224,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/voxy-80-zenki-kouki.html": {
+      "baseline": {
+        "median_lcp_ms": 392,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 292,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/parking-clearance.html": {
+      "baseline": {
+        "median_lcp_ms": 540,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 312,
+        "max_cls": 0,
+        "samples": 3
+      }
+    },
+    "/car-tax-insurance-maintenance-budget.html": {
+      "baseline": {
+        "median_lcp_ms": 268,
+        "max_cls": 0,
+        "samples": 3
+      },
+      "D": {
+        "median_lcp_ms": 296,
+        "max_cls": 0,
+        "samples": 3
+      }
+    }
+  },
+  "rows": [
+    {
+      "variant": "baseline",
+      "path": "/",
+      "rep": 1,
+      "lcp": 364,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/",
+      "rep": 1,
+      "lcp": 732,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/about.html",
+      "rep": 1,
+      "lcp": 136,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/about.html",
+      "rep": 1,
+      "lcp": 144,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/choose-two-vehicles.html",
+      "rep": 1,
+      "lcp": 368,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/choose-two-vehicles.html",
+      "rep": 1,
+      "lcp": 1052,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/cars/voxy.html",
+      "rep": 1,
+      "lcp": 680,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/cars/voxy.html",
+      "rep": 1,
+      "lcp": 1680,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 1,
+      "lcp": 384,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 1,
+      "lcp": 268,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/parking-clearance.html",
+      "rep": 1,
+      "lcp": 292,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/parking-clearance.html",
+      "rep": 1,
+      "lcp": 284,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 1,
+      "lcp": 180,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 1,
+      "lcp": 296,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/",
+      "rep": 2,
+      "lcp": 272,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/",
+      "rep": 2,
+      "lcp": 844,
+      "cls": 0.00024239418725044187,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/about.html",
+      "rep": 2,
+      "lcp": 212,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/about.html",
+      "rep": 2,
+      "lcp": 184,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/choose-two-vehicles.html",
+      "rep": 2,
+      "lcp": 536,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/choose-two-vehicles.html",
+      "rep": 2,
+      "lcp": 292,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/cars/voxy.html",
+      "rep": 2,
+      "lcp": 1224,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/cars/voxy.html",
+      "rep": 2,
+      "lcp": 824,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 2,
+      "lcp": 292,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 2,
+      "lcp": 652,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/parking-clearance.html",
+      "rep": 2,
+      "lcp": 312,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/parking-clearance.html",
+      "rep": 2,
+      "lcp": 760,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 2,
+      "lcp": 272,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 2,
+      "lcp": 268,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/",
+      "rep": 3,
+      "lcp": 304,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/",
+      "rep": 3,
+      "lcp": 304,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/about.html",
+      "rep": 3,
+      "lcp": 220,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/about.html",
+      "rep": 3,
+      "lcp": 512,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/choose-two-vehicles.html",
+      "rep": 3,
+      "lcp": 344,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/choose-two-vehicles.html",
+      "rep": 3,
+      "lcp": 268,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/cars/voxy.html",
+      "rep": 3,
+      "lcp": 868,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/cars/voxy.html",
+      "rep": 3,
+      "lcp": 1104,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 3,
+      "lcp": 392,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 3,
+      "lcp": 356,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/parking-clearance.html",
+      "rep": 3,
+      "lcp": 540,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/parking-clearance.html",
+      "rep": 3,
+      "lcp": 588,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "baseline",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 3,
+      "lcp": 448,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "D",
+      "path": "/car-tax-insurance-maintenance-budget.html",
+      "rep": 3,
+      "lcp": 324,
+      "cls": 0,
+      "failures": []
+    }
+  ]
+}

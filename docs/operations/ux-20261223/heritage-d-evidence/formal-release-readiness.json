@@ -1,0 +1,28 @@
+{
+  "state": "HOLD",
+  "releaseAllowed": false,
+  "sourceCandidateSha": "d1738eabb3dfd019a8667489d6c5fab5557ef4d7",
+  "sourceBaseSha": "2f4431288c77f472440b6b0a03477a387cf66499",
+  "sourceBranch": "ux/20261223-heritage-d",
+  "readOnlyObservedMainSha": "b90c7a019c8d11535f6988ff46c7aee8fde6f3d4",
+  "priorProtectedCandidatePreserved": "7f541b8054e04752da6924e9f15b6b2e7e9e6797",
+  "localPayloadSha256": "a9837dded98919f09c807c306da1de522894d923cb0072479c5caf705fe0e02f",
+  "localPayloadFiles": 1596,
+  "priorVerifiedSitemapSha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48",
+  "localSitemapBytesMatchPriorEvidence": true,
+  "stageRunId": null,
+  "stageArtifactId": null,
+  "protectedAdmissionRunId": null,
+  "actualCurrentLiveWorkerVerified": false,
+  "currentCIAndStorageBudgetVerified": false,
+  "required": [
+    "Review isolated D result (OWNER mobile approval before deployment); 27 locked pages excluded from stage, isolated previews only",
+    "Review integration against current protected candidate and main; independently prepare a new exact protected pin, not a hash substitution in previous workflow",
+    "Fresh authenticated current production sitemap and active rollback Worker, ad expiry, scope, preserved data and approved image hashes",
+    "Stable speed/CLS evidence; field LCP/INP not measured",
+    "Fresh free-tier compute and storage, reservations, no duplicate run, current protection and authenticated stage artifact",
+    "Exact protected one-shot admission and same-run receipt; only then present authentic OWNER deployment approval",
+    "No new charges, no publication, no main/protected-workflow change or indexing in this task"
+  ],
+  "localOnlyNotProtectedReceipt": true
+}
