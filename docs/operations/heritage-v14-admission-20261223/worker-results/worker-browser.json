@@ -1,0 +1,74 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "runtime": "Wrangler 4.169.0 loopback dev",
+  "observations": 136,
+  "expected_observations": 136,
+  "ad_routes": 64,
+  "ads_by_width": {
+    "390": 64,
+    "1440": 64
+  },
+  "failures": [],
+  "interactions": [
+    {
+      "width": 375,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 390,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 430,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "checks": [
+        "menu",
+        "search keyboard",
+        "vehicle generation",
+        "year boundary",
+        "maker filter",
+        "compare calculation",
+        "parking initial 61 options"
+      ],
+      "failures": []
+    }
+  ],
+  "external_blocked": {
+    "www10.a8.net": 108,
+    "www15.a8.net": 8,
+    "www19.a8.net": 12
+  },
+  "external_allowed": 0,
+  "real_ad_clicks": 0,
+  "pass": true
+}

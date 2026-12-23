@@ -1,0 +1,9 @@
+{
+  "home_http": 200,
+  "home_sha256": "a2ae51b6de59f78c183b8feef721c88e4a79c523d496a14b616b24e8a9efb6e5",
+  "internal_manifest_http": 404,
+  "internal_manifest_sha256": "2f819455c0049263eadee84f6be2d313b11f2d6789756a912ca290ee580cd3d1",
+  "sitemap_http": 200,
+  "sitemap_sha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48",
+  "pass": true
+}

@@ -1,0 +1,30 @@
+{
+  "status": "LOCAL_ADMISSION_PASS",
+  "releaseAllowed": false,
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "evidence": "e89ba473473bd4c28d515dc19f3c4d481d8398e2",
+  "productionSource": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "productionWorker": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+  "rollbackWorkerForV14": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+  "historicalPreviousWorker": "f916af2a-3c6c-40f4-9733-9580ba0184c9",
+  "observedMain": "b90c7a019c8d11535f6988ff46c7aee8fde6f3d4",
+  "payloadSHA256": "3024d8deec8d2b772006f36bf933c2601509da667aff3dacae275d6c8087a623",
+  "public": 1018,
+  "held": 25,
+  "locked": 27,
+  "adsPerViewport": 64,
+  "designReviews": {
+    "art": 91,
+    "mobile": 90,
+    "motion": 90
+  },
+  "browserObservations": 2036,
+  "workerHttpObservations": 1043,
+  "workerBrowserObservations": 136,
+  "pending": [
+    "OWNER physical smartphone approval of exact candidate and explicit final production approval",
+    "fresh authoritative Worker/main/advertisement expiry/free-budget proof immediately before protected release",
+    "new immutable official protected same-run preapproval and exact package digest; production-only environment authorization; postdeploy checks and rollback on failure"
+  ],
+  "note": "Offline read-only gate; command-line pins are comparisons, NOT live authentication or release approval."
+}

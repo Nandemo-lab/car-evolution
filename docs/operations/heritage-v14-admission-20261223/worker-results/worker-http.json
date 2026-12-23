@@ -1,0 +1,39 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "runtime": "Wrangler 4.169.0 loopback dev",
+  "routes": 1043,
+  "public": 1018,
+  "held": 25,
+  "failures": [],
+  "redirects": [
+    {
+      "path": "/voxy-70-80-90.html",
+      "expected": "/cars/voxy.html",
+      "status": 308,
+      "actual": "/cars/voxy.html",
+      "pass": true
+    },
+    {
+      "path": "/voxy-generations.html",
+      "expected": "/cars/voxy.html",
+      "status": 308,
+      "actual": "/cars/voxy.html",
+      "pass": true
+    },
+    {
+      "path": "/n-box-generations.html",
+      "expected": "/cars/n-box.html",
+      "status": 308,
+      "actual": "/cars/n-box.html",
+      "pass": true
+    },
+    {
+      "path": "/alphard-history-identification.html",
+      "expected": "/cars/alphard.html",
+      "status": 308,
+      "actual": "/cars/alphard.html",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

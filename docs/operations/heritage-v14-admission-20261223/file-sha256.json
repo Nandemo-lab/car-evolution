@@ -1,0 +1,16 @@
+{
+  "README.md": "871288cc0169127bfe25279b46545fd3371921dcf0b183f80472d66eba785cf2",
+  "heritage-admission.py": "5db43b58e9a7caf70b135e1041b7f64a2bcf3c62e85f5ff74a6fbebefa750f2f",
+  "test-heritage-admission.py": "1bb55bcdc6cdfee3f523b8d1dc68ec582a6327f35eb86a914e1ee8f0d313d936",
+  "worker-probe.py": "a8141d38f46f7f38b86ae83b933780114b6c193e2867774e090b0a6305de43ae",
+  "official-preflight.sh": "55390194c7511d14bab1c7cf137bf5587b274bd81e0273968bcd1d9ba4bc0656",
+  "ad-paths.json": "a606ae8fcc22d5058acfc64d860aa9b7fa65114a9974c25207a3f9684cc756f0",
+  "admission.json": "cf9f46829a6a22dca0b9e1d31fc4a204d9183c2fd3d1f4b1b5a220b3058ffcd2",
+  "production-17366324475.zip": "98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a",
+  "worker-results/worker-http.json": "26e057207cf37b1e130c9296164230bf20d53b87c1f28fb83c08de58a7d5aa56",
+  "worker-results/worker-http-rows.json": "d5d273d911534c73d8b8175d9cfc3d80fa5a86c044877f7aa0937db4fb44ebc0",
+  "worker-results/worker-browser.json": "170f86f75d9adbc42303c8515d0ed31b6f2634b36f22b843761e9a48101c9de6",
+  "worker-results/worker-browser-rows.json": "e85653a19746cec5135ab076421f01384d92a30a06512059b00a37701b1d0325",
+  "worker-results/worker-clean-manifest.json": "eb7f971fd7a1d481bbddb5d24bc71c3d746b749ab676d080a7a31578150af8db",
+  "worker-results/interactions.json": "01493120cbf081c9892dd1ad65ef57bbaa2edaea3924457d2f6216a8b22d0df4"
+}
