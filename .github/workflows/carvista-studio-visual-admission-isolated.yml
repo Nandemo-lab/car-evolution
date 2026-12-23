@@ -1,0 +1,30 @@
+name: CarVista studio visual receipt admission (isolated only)
+on:
+  push:
+    branches: [review/studio-top-unified-20261223]
+    paths: ['.github/workflows/carvista-studio-visual-admission-isolated.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == 'f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: receipt
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          ref: f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Validate exact candidate and isolated visual receipt; no production permission
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b
+          node receipt/scripts/check-studio-isolated-receipt.mjs candidate receipt/docs/operations/studio-top-evidence-f6a8 f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b

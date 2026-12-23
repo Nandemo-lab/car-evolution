@@ -1,0 +1,1335 @@
+{
+  "candidateSha": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "browserReportSha256": "f94fb35ce8e0e829383009ff2fa921e5cd4bad92ba9d4e28a9531f12456d5b9f",
+  "detailReportSha256": "53c752dd4428e50b51cf24e19228816ec30f741f9ed72eec179ecffda00136da",
+  "artifactSha256": "d0e41b1c6fbf756d391dc7a6495bacf1cc8aed7e2c1dfa5daa30bcc13fe82a75",
+  "stageReportSha256": "d09eda2da3710a9b2aa5a623d4e3c20dc44b70d34898caed64bc8e0ec018095c",
+  "reference": "voxy",
+  "reviewers": [
+    {
+      "reviewerId": "ai-art-direction",
+      "specialty": "独立AIアートディレクション",
+      "reviewedAt": "2026-12-24T00:05:05+09:00",
+      "score": 91,
+      "unresolved": [],
+      "reviewScope": "独立AIの非人間審査。最終一覧86枚・変更2車種詳細4枚、既存41詳細は配信バイト及び前回審査を継承。OEM各グレード完全一致・カメラ角度の数学的同一性を保証しない。",
+      "comment": "一部SOLIOの正面寄り・黒系輪郭・背景境界・精細度微差は残るが不合格なし。",
+      "vehicles": {
+        "alphard": {
+          "sha256": "4442a844a30f093d83c0fde49a613414ec28f119e4e12cd6052cc5bd02a3955c",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "aqua": {
+          "sha256": "cd4b431ab387afb388c549974c509abc8cb939148a8d47978f3c17624f1e4103",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "corolla-cross": {
+          "sha256": "206f9e74002792ffdef164e86063f21905efeb089da0d3f528d292e7c881c406",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cr-v": {
+          "sha256": "1a49ac41354ab24190d517ccdb7840506fd0954221482057346b7dd3996fc197",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "crosstrek": {
+          "sha256": "faa1fa4689af9c171eb756381de31cbb7f11bd5cb16e4b8d7f58b1cb341be217",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cx-5": {
+          "sha256": "e1f6117e29b778d1261f6153f9d1f7b06541fa28aa3d248068c5ea98493fd7f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-d5": {
+          "sha256": "09763ba4b6f2e64547f6adb264ab2d2a752b1b6563fbe87f7608d3b7962e63e5",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-mini": {
+          "sha256": "1cf49e661d2f54e8935612c64675cbf1de6f11bbcdd8a0db7d21159b952069f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "e-sky": {
+          "sha256": "fd56874caabf99de272c431cd05d1b4f40c87b0ec11238dfc5fa8bee5ceb2752",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "elgrand": {
+          "sha256": "2995a97a8bb3812a8336a99b9b1bbc04dbdcd4426c28ce966ecb9400d9b6768f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "esquire": {
+          "sha256": "0e112d1e398fd74bb81b4d438c661a7f5c9a3d1d68963882383aa3efa2f856b3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "forester": {
+          "sha256": "7f335e32ad68893f6cb839f93997851f086a0c67be3426254a46e2235804ab14",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "freed": {
+          "sha256": "05b910d9a0dbb7a3560fc9a5c3b2805792e6694f8098d5f94c0ac4e508cc7031",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "harrier": {
+          "sha256": "6fa161d94be85e88cbe6904475591019fa7c45a76b6532cb1a66000c279eb7b1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "hustler": {
+          "sha256": "f102b9be1307b2d22f621950201e49f5f07e15f9270caf8f39a79fa9f539dbe8",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "insight": {
+          "sha256": "050061744f1c9e50a4a6f1e5f3aae6459bd9d854ef33e4e9d5d87928d53996db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "jimny": {
+          "sha256": "92227ffa4dc74a18b143b61f7b816a6092d692c58debb99faaa91c00fa198c9d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "kicks": {
+          "sha256": "b88dd4a54a20cb53ab2bf1f1d6e99e703547a8ee1277cfdc365930fb794a52bb",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "land-cruiser-fj": {
+          "sha256": "b460b33e26f029e8d1d61f2d939facbbeb17c358ba420317a8f1f7ce24fd0a53",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "legacy": {
+          "sha256": "92affc4747586e7dc4840dcac5db025461ece1871fc33f169c5a89f98a86bc6d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "levorg": {
+          "sha256": "18a1559e73b9a7457ffffba18ba604c078aa9938d4e76575d20d91f0736ec386",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "move": {
+          "sha256": "e78fa441d80fa98f864270ca2751991d992be76668baba7082c92531bb902b29",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "n-box": {
+          "sha256": "19c3f604d8bbc8320cc9e3b8a2920e4a3edd3182dc2b5e0c95af8c412259c638",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。不要なアンテナ除去、今回詳細390/1440も目視。"
+        },
+        "n-one": {
+          "sha256": "9caece44456d514bbfaf1d15cd1cca214d23485887b6f9f20930d3e39014c083",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "noah": {
+          "sha256": "e65f5fa9826e312e988486bce44d8a40aa08b54dc357a972225c22f3da27b0ba",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。VOXYと十分近い斜め前方・占有率・接地位置。"
+        },
+        "pajero": {
+          "sha256": "f22ce5a36f966ab4e31795a3e00e65ca3269e209ae1146c9f06bd6b374f510f9",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "prius": {
+          "sha256": "5bbec5bd1d2c638e0dc61ec1df416bf9bd0cf2525ff9d52f99f9c361f65daffe",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。自然な低車高と斜め前方。旧横向き症状解消。"
+        },
+        "raize": {
+          "sha256": "4fc648f096bcf50e891622c1a0b7405a6f7d61aded6ee461c6fce152c9a0330d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "rav4": {
+          "sha256": "79467154899be998908f8c2bb73d7692f38abff12223ee9e09b429eabbef73b2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roomy": {
+          "sha256": "7e383b94da28359a18dd7ddbeb06b3aa9822b63c2f76f38310872d55f0a89071",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roox": {
+          "sha256": "39b3a1bf96a145580c842cac9c2a812183f03da5321511f9c23a663404e61fc1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "serena": {
+          "sha256": "e6df683d85b70916be5076aaf57848c928d9872e2fa34c14ede9f2dc2ef761cf",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "sienta": {
+          "sha256": "07e0552ffda1c326dfb5a12efc93907373cb96f15694b21df4da2ce893a941cd",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "solio": {
+          "sha256": "c768b1d853504b080e3022e75d7ceefe19f632d836b32d0fbd903ddfe663a193",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。やや正面寄り、自然な差と判断。"
+        },
+        "spacia": {
+          "sha256": "4b7f3457347be995cb6ab418abd84f461212cd0eb94ee3f7303778b4f808ab16",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。元のアンテナ保持、今回詳細390/1440も目視。"
+        },
+        "stepwgn": {
+          "sha256": "4ee7c250bcb18fd8892d5c96253e048d7ddd94dba7102ad6b0a94ad5cdce4eec",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "super-one": {
+          "sha256": "c2da6340b6fdcd6a2cba6a334756ff25f431c3f798745756b9b43f298d96a0db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "tanto": {
+          "sha256": "166418eb3524600adc571fc161bfe55af3488c18836a134aea1a1658a5ffaca0",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "vellfire": {
+          "sha256": "915df4a088778fd228d78f5d0c7f996285ac23d33a5276db5e7d1196174d9d85",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "vezel": {
+          "sha256": "188cf9561778e233eaae4d88c1f80b83502251e45ecf7709689dcbcee0bf582f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "voxy": {
+          "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。基準のVOXY。"
+        },
+        "wagon-r-smile": {
+          "sha256": "909989d0b6b0d188897ca616e869ddcb1ac20b81bc056a409e3a0f53c969848d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "yaris": {
+          "sha256": "85aa5210b0474072463bfff630f765fc17baa2cc8a4c7210be91bb78aa2dce36",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        }
+      }
+    },
+    {
+      "reviewerId": "ai-mobile-ux",
+      "specialty": "独立AIスマートフォンUI/UX",
+      "reviewedAt": "2026-12-24T00:05:05+09:00",
+      "score": 92,
+      "unresolved": [],
+      "reviewScope": "独立AIの非人間審査。最終一覧86枚・変更2車種詳細4枚、既存41詳細は配信バイト及び前回審査を継承。OEM各グレード完全一致・カメラ角度の数学的同一性を保証しない。",
+      "comment": "画角28/30、サイズ24/25、接地20/20、背景画質11/15、モバイル9/10。暗色輪郭と鮮鋭度微差。",
+      "vehicles": {
+        "alphard": {
+          "sha256": "4442a844a30f093d83c0fde49a613414ec28f119e4e12cd6052cc5bd02a3955c",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "aqua": {
+          "sha256": "cd4b431ab387afb388c549974c509abc8cb939148a8d47978f3c17624f1e4103",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "corolla-cross": {
+          "sha256": "206f9e74002792ffdef164e86063f21905efeb089da0d3f528d292e7c881c406",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cr-v": {
+          "sha256": "1a49ac41354ab24190d517ccdb7840506fd0954221482057346b7dd3996fc197",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "crosstrek": {
+          "sha256": "faa1fa4689af9c171eb756381de31cbb7f11bd5cb16e4b8d7f58b1cb341be217",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cx-5": {
+          "sha256": "e1f6117e29b778d1261f6153f9d1f7b06541fa28aa3d248068c5ea98493fd7f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-d5": {
+          "sha256": "09763ba4b6f2e64547f6adb264ab2d2a752b1b6563fbe87f7608d3b7962e63e5",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-mini": {
+          "sha256": "1cf49e661d2f54e8935612c64675cbf1de6f11bbcdd8a0db7d21159b952069f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "e-sky": {
+          "sha256": "fd56874caabf99de272c431cd05d1b4f40c87b0ec11238dfc5fa8bee5ceb2752",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "elgrand": {
+          "sha256": "2995a97a8bb3812a8336a99b9b1bbc04dbdcd4426c28ce966ecb9400d9b6768f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "esquire": {
+          "sha256": "0e112d1e398fd74bb81b4d438c661a7f5c9a3d1d68963882383aa3efa2f856b3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。輪郭コントラスト改善余地。"
+        },
+        "forester": {
+          "sha256": "7f335e32ad68893f6cb839f93997851f086a0c67be3426254a46e2235804ab14",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "freed": {
+          "sha256": "05b910d9a0dbb7a3560fc9a5c3b2805792e6694f8098d5f94c0ac4e508cc7031",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "harrier": {
+          "sha256": "6fa161d94be85e88cbe6904475591019fa7c45a76b6532cb1a66000c279eb7b1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "hustler": {
+          "sha256": "f102b9be1307b2d22f621950201e49f5f07e15f9270caf8f39a79fa9f539dbe8",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "insight": {
+          "sha256": "050061744f1c9e50a4a6f1e5f3aae6459bd9d854ef33e4e9d5d87928d53996db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "jimny": {
+          "sha256": "92227ffa4dc74a18b143b61f7b816a6092d692c58debb99faaa91c00fa198c9d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "kicks": {
+          "sha256": "b88dd4a54a20cb53ab2bf1f1d6e99e703547a8ee1277cfdc365930fb794a52bb",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。鮮鋭度微差。"
+        },
+        "land-cruiser-fj": {
+          "sha256": "b460b33e26f029e8d1d61f2d939facbbeb17c358ba420317a8f1f7ce24fd0a53",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "legacy": {
+          "sha256": "92affc4747586e7dc4840dcac5db025461ece1871fc33f169c5a89f98a86bc6d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。鮮鋭度微差。"
+        },
+        "levorg": {
+          "sha256": "18a1559e73b9a7457ffffba18ba604c078aa9938d4e76575d20d91f0736ec386",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "move": {
+          "sha256": "e78fa441d80fa98f864270ca2751991d992be76668baba7082c92531bb902b29",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "n-box": {
+          "sha256": "19c3f604d8bbc8320cc9e3b8a2920e4a3edd3182dc2b5e0c95af8c412259c638",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。不要なアンテナ除去、今回詳細390/1440も目視。"
+        },
+        "n-one": {
+          "sha256": "9caece44456d514bbfaf1d15cd1cca214d23485887b6f9f20930d3e39014c083",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "noah": {
+          "sha256": "e65f5fa9826e312e988486bce44d8a40aa08b54dc357a972225c22f3da27b0ba",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。VOXYと十分近い斜め前方・占有率・接地位置。"
+        },
+        "pajero": {
+          "sha256": "f22ce5a36f966ab4e31795a3e00e65ca3269e209ae1146c9f06bd6b374f510f9",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "prius": {
+          "sha256": "5bbec5bd1d2c638e0dc61ec1df416bf9bd0cf2525ff9d52f99f9c361f65daffe",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。自然な低車高と斜め前方。旧横向き症状解消。"
+        },
+        "raize": {
+          "sha256": "4fc648f096bcf50e891622c1a0b7405a6f7d61aded6ee461c6fce152c9a0330d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "rav4": {
+          "sha256": "79467154899be998908f8c2bb73d7692f38abff12223ee9e09b429eabbef73b2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roomy": {
+          "sha256": "7e383b94da28359a18dd7ddbeb06b3aa9822b63c2f76f38310872d55f0a89071",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roox": {
+          "sha256": "39b3a1bf96a145580c842cac9c2a812183f03da5321511f9c23a663404e61fc1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "serena": {
+          "sha256": "e6df683d85b70916be5076aaf57848c928d9872e2fa34c14ede9f2dc2ef761cf",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "sienta": {
+          "sha256": "07e0552ffda1c326dfb5a12efc93907373cb96f15694b21df4da2ce893a941cd",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。鮮鋭度微差。"
+        },
+        "solio": {
+          "sha256": "c768b1d853504b080e3022e75d7ceefe19f632d836b32d0fbd903ddfe663a193",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "spacia": {
+          "sha256": "4b7f3457347be995cb6ab418abd84f461212cd0eb94ee3f7303778b4f808ab16",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。元のアンテナ保持、今回詳細390/1440も目視。"
+        },
+        "stepwgn": {
+          "sha256": "4ee7c250bcb18fd8892d5c96253e048d7ddd94dba7102ad6b0a94ad5cdce4eec",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。輪郭コントラスト改善余地。"
+        },
+        "super-one": {
+          "sha256": "c2da6340b6fdcd6a2cba6a334756ff25f431c3f798745756b9b43f298d96a0db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "tanto": {
+          "sha256": "166418eb3524600adc571fc161bfe55af3488c18836a134aea1a1658a5ffaca0",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "vellfire": {
+          "sha256": "915df4a088778fd228d78f5d0c7f996285ac23d33a5276db5e7d1196174d9d85",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。輪郭コントラスト改善余地。"
+        },
+        "vezel": {
+          "sha256": "188cf9561778e233eaae4d88c1f80b83502251e45ecf7709689dcbcee0bf582f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "voxy": {
+          "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。基準のVOXY。輪郭コントラスト改善余地。"
+        },
+        "wagon-r-smile": {
+          "sha256": "909989d0b6b0d188897ca616e869ddcb1ac20b81bc056a409e3a0f53c969848d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "yaris": {
+          "sha256": "85aa5210b0474072463bfff630f765fc17baa2cc8a4c7210be91bb78aa2dce36",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        }
+      }
+    },
+    {
+      "reviewerId": "ai-vehicle-visual-identity",
+      "specialty": "独立AI車両視覚・識別",
+      "reviewedAt": "2026-12-24T00:05:05+09:00",
+      "score": 92,
+      "unresolved": [],
+      "reviewScope": "独立AIの非人間審査。最終一覧86枚・変更2車種詳細4枚、既存41詳細は配信バイト及び前回審査を継承。OEM各グレード完全一致・カメラ角度の数学的同一性を保証しない。",
+      "comment": "画角33/35、サイズ28/30、識別形状17/20、背景接地14/15。KICKS等の前面強さ微差。",
+      "vehicles": {
+        "alphard": {
+          "sha256": "4442a844a30f093d83c0fde49a613414ec28f119e4e12cd6052cc5bd02a3955c",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "aqua": {
+          "sha256": "cd4b431ab387afb388c549974c509abc8cb939148a8d47978f3c17624f1e4103",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "corolla-cross": {
+          "sha256": "206f9e74002792ffdef164e86063f21905efeb089da0d3f528d292e7c881c406",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cr-v": {
+          "sha256": "1a49ac41354ab24190d517ccdb7840506fd0954221482057346b7dd3996fc197",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "crosstrek": {
+          "sha256": "faa1fa4689af9c171eb756381de31cbb7f11bd5cb16e4b8d7f58b1cb341be217",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "cx-5": {
+          "sha256": "e1f6117e29b778d1261f6153f9d1f7b06541fa28aa3d248068c5ea98493fd7f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-d5": {
+          "sha256": "09763ba4b6f2e64547f6adb264ab2d2a752b1b6563fbe87f7608d3b7962e63e5",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "delica-mini": {
+          "sha256": "1cf49e661d2f54e8935612c64675cbf1de6f11bbcdd8a0db7d21159b952069f2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "e-sky": {
+          "sha256": "fd56874caabf99de272c431cd05d1b4f40c87b0ec11238dfc5fa8bee5ceb2752",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "elgrand": {
+          "sha256": "2995a97a8bb3812a8336a99b9b1bbc04dbdcd4426c28ce966ecb9400d9b6768f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "esquire": {
+          "sha256": "0e112d1e398fd74bb81b4d438c661a7f5c9a3d1d68963882383aa3efa2f856b3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "forester": {
+          "sha256": "7f335e32ad68893f6cb839f93997851f086a0c67be3426254a46e2235804ab14",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "freed": {
+          "sha256": "05b910d9a0dbb7a3560fc9a5c3b2805792e6694f8098d5f94c0ac4e508cc7031",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "harrier": {
+          "sha256": "6fa161d94be85e88cbe6904475591019fa7c45a76b6532cb1a66000c279eb7b1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "hustler": {
+          "sha256": "f102b9be1307b2d22f621950201e49f5f07e15f9270caf8f39a79fa9f539dbe8",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "insight": {
+          "sha256": "050061744f1c9e50a4a6f1e5f3aae6459bd9d854ef33e4e9d5d87928d53996db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "jimny": {
+          "sha256": "92227ffa4dc74a18b143b61f7b816a6092d692c58debb99faaa91c00fa198c9d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "kicks": {
+          "sha256": "b88dd4a54a20cb53ab2bf1f1d6e99e703547a8ee1277cfdc365930fb794a52bb",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。前面強さに微差、車格差を考慮して合格。"
+        },
+        "land-cruiser-fj": {
+          "sha256": "b460b33e26f029e8d1d61f2d939facbbeb17c358ba420317a8f1f7ce24fd0a53",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "legacy": {
+          "sha256": "92affc4747586e7dc4840dcac5db025461ece1871fc33f169c5a89f98a86bc6d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "levorg": {
+          "sha256": "18a1559e73b9a7457ffffba18ba604c078aa9938d4e76575d20d91f0736ec386",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "move": {
+          "sha256": "e78fa441d80fa98f864270ca2751991d992be76668baba7082c92531bb902b29",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "n-box": {
+          "sha256": "19c3f604d8bbc8320cc9e3b8a2920e4a3edd3182dc2b5e0c95af8c412259c638",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。不要なアンテナ除去、今回詳細390/1440も目視。"
+        },
+        "n-one": {
+          "sha256": "9caece44456d514bbfaf1d15cd1cca214d23485887b6f9f20930d3e39014c083",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "noah": {
+          "sha256": "e65f5fa9826e312e988486bce44d8a40aa08b54dc357a972225c22f3da27b0ba",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。VOXYと十分近い斜め前方・占有率・接地位置。"
+        },
+        "pajero": {
+          "sha256": "f22ce5a36f966ab4e31795a3e00e65ca3269e209ae1146c9f06bd6b374f510f9",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "prius": {
+          "sha256": "5bbec5bd1d2c638e0dc61ec1df416bf9bd0cf2525ff9d52f99f9c361f65daffe",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。自然な低車高と斜め前方。旧横向き症状解消。"
+        },
+        "raize": {
+          "sha256": "4fc648f096bcf50e891622c1a0b7405a6f7d61aded6ee461c6fce152c9a0330d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "rav4": {
+          "sha256": "79467154899be998908f8c2bb73d7692f38abff12223ee9e09b429eabbef73b2",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roomy": {
+          "sha256": "7e383b94da28359a18dd7ddbeb06b3aa9822b63c2f76f38310872d55f0a89071",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "roox": {
+          "sha256": "39b3a1bf96a145580c842cac9c2a812183f03da5321511f9c23a663404e61fc1",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "serena": {
+          "sha256": "e6df683d85b70916be5076aaf57848c928d9872e2fa34c14ede9f2dc2ef761cf",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "sienta": {
+          "sha256": "07e0552ffda1c326dfb5a12efc93907373cb96f15694b21df4da2ce893a941cd",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "solio": {
+          "sha256": "c768b1d853504b080e3022e75d7ceefe19f632d836b32d0fbd903ddfe663a193",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "spacia": {
+          "sha256": "4b7f3457347be995cb6ab418abd84f461212cd0eb94ee3f7303778b4f808ab16",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。角度改修済み。元のアンテナ保持、今回詳細390/1440も目視。"
+        },
+        "stepwgn": {
+          "sha256": "4ee7c250bcb18fd8892d5c96253e048d7ddd94dba7102ad6b0a94ad5cdce4eec",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "super-one": {
+          "sha256": "c2da6340b6fdcd6a2cba6a334756ff25f431c3f798745756b9b43f298d96a0db",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "tanto": {
+          "sha256": "166418eb3524600adc571fc161bfe55af3488c18836a134aea1a1658a5ffaca0",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "vellfire": {
+          "sha256": "915df4a088778fd228d78f5d0c7f996285ac23d33a5276db5e7d1196174d9d85",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "vezel": {
+          "sha256": "188cf9561778e233eaae4d88c1f80b83502251e45ecf7709689dcbcee0bf582f",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "voxy": {
+          "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。基準のVOXY。"
+        },
+        "wagon-r-smile": {
+          "sha256": "909989d0b6b0d188897ca616e869ddcb1ac20b81bc056a409e3a0f53c969848d",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        },
+        "yaris": {
+          "sha256": "85aa5210b0474072463bfff630f765fc17baa2cc8a4c7210be91bb78aa2dce36",
+          "pose": "pass",
+          "identity": "pass",
+          "scale": "pass",
+          "crop": "pass",
+          "background": "pass",
+          "homepageAndDetail": "pass",
+          "notes": "最終実ブラウザ390/1440の一覧で同一方向、見かけのサイズ、車体輪郭、背景・接地を目視合格。詳細は一致する画像SHAと86件実ブラウザ検査、未変更41詳細のバイト同一性を照合。"
+        }
+      }
+    }
+  ],
+  "ownerApproval": false,
+  "publicationPerformed": false
+}
