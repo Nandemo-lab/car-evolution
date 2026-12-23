@@ -68,18 +68,18 @@
   "candidateSource": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
   "receiptSource": "bd87b8c6b077d8b2eb246e45cf585752618f3dda",
   "baselineWorker": "6440df5b-accd-421f-91ae-51e3c257e21e",
-  "parentMain": "d94c2d4171eb273e1052f548ce925691c14b9d94",
+  "parentMain": "7a7b4b5e3d04eae60d259dedc9270e1d9de5efc4",
   "isolatedRun": 51362574972,
   "isolatedArtifact": 17675471752,
   "artifactHash": "d0e41b1c6fbf756d391dc7a6495bacf1cc8aed7e2c1dfa5daa30bcc13fe82a75",
   "visualRun": 51364505454,
   "visualReceiptSha": "0bbfe8d6f05c40cc0d1144a409cc93a4403ca944663a74256ffb57c760f8e539",
   "freePlan": "Free",
-  "freeUsed": 22293,
+  "freeUsed": 22383,
   "freeLimit": 100000,
-  "freeCheckedAt": 1798045511,
+  "freeCheckedAt": 1798061912,
   "githubBillableUSD": 0,
-  "githubIncludedCompute": "$8.37/$12",
+  "githubIncludedCompute": "$8.41/$12",
   "publicRunner": true,
-  "ownerApproval": "2026-12-24 JST; authorized exact catalogue candidate, safe cutover and durable protection."
+  "ownerApproval": "2026-12-24 JST; exact candidate authorized. OWNER approved protected run 51393283952; prior run stopped before first write due to stale evidence. Fresh run retains all formal protections."
 }
