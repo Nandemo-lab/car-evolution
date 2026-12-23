@@ -1,0 +1,67 @@
+/* HERITAGE vehicle hero only. Existing studio imagery is never stretched,
+   flipped, re-rendered or replaced; the art window crops empty studio space. */
+#car-page > .hero[data-cv-hero-frame] {
+  --cv-hero-media-bg: #000;
+  box-sizing:border-box; position:relative; display:flex; flex-direction:column;
+  width:100%; height:auto; min-height:0; max-height:none; margin:0;
+  overflow:hidden; background:#14253b; border-bottom:2px solid #d8ff43;
+}
+#car-page > .hero[data-cv-hero-frame] .cv-hero-art {
+  position:relative; flex:none; width:100%; height:clamp(220px,69vw,485px);
+  overflow:hidden; container-type:size; background:var(--cv-hero-media-bg);
+}
+#car-page > .hero[data-cv-hero-frame] .cv-hero-art #hero-image {
+  position:absolute; display:block; inset:auto; left:50%; top:85%;
+  width:calc(100cqw * var(--cv-hero-width-mobile));
+  height:auto; max-width:none; max-height:none; margin:0;
+  object-fit:contain; object-position:center;
+  transform:translate(var(--cv-hero-x),var(--cv-hero-y)); transform-origin:center;
+  /* Feather only the measured empty border of the original studio image.
+     The mask remains fully opaque across the entire car including wheels. */
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--cv-hero-fade-left),#000 calc(100% - var(--cv-hero-fade-right)),transparent 100%),linear-gradient(to bottom,transparent 0,#000 var(--cv-hero-fade-top),#000 calc(100% - var(--cv-hero-fade-bottom)),transparent 100%);
+  mask-composite:intersect;
+
+}
+#car-page > .hero[data-cv-hero-frame] .hero-vignette {display:none}
+#car-page > .hero[data-cv-hero-frame] .hero-copy {
+  position:relative; inset:auto; z-index:1; margin:0;
+  padding:12px 22px 18px; min-width:0; color:#f1f5fb;
+}
+#car-page > .hero[data-cv-hero-frame] .hero-copy .eyebrow {
+  display:flex; align-items:center; min-height:44px; color:#f1f5fb; opacity:1;
+  font-size:13px; font-weight:700; letter-spacing:.025em; line-height:1.4;
+}
+#car-page > .hero[data-cv-hero-frame] .hero-copy .eyebrow a {
+  color:inherit; font-size:inherit; min-height:44px;
+}
+#car-page > .hero[data-cv-hero-frame] .hero-copy h1 {
+  color:#f1f5fb; margin:5px 0 0; font-size:clamp(26px,8vw,36px); font-weight:800;
+  line-height:1.14; white-space:normal; overflow-wrap:anywhere;
+}
+#car-page > .hero[data-cv-hero-frame] .hero-copy .tagline {
+  font-size:14px; line-height:1.55; margin:6px 0 0;
+  color:#f1f5fb; opacity:1; white-space:normal;
+}
+@media(min-width:700px){
+  #car-page > .hero[data-cv-hero-frame] {
+    display:grid; grid-template-columns:minmax(0,49%) minmax(0,51%);
+    width:min(100vw,1120px); margin-inline:calc((100% - min(100vw,1120px))/2);
+    height:clamp(300px,42vw,460px); align-items:stretch;
+  }
+  #car-page > .hero[data-cv-hero-frame] .cv-hero-art {
+    grid-row:1; grid-column:2; width:100%; height:100%; min-height:0;
+  }
+  #car-page > .hero[data-cv-hero-frame] .cv-hero-art #hero-image {
+    top:85%;
+    width:calc(100cqw * var(--cv-hero-width-desktop));
+  }
+  #car-page > .hero[data-cv-hero-frame] .hero-copy {
+    grid-row:1; grid-column:1; align-self:end;
+    padding:clamp(25px,4vw,58px); padding-bottom:30px;
+  }
+  #car-page > .hero[data-cv-hero-frame] .hero-copy .eyebrow {font-size:20px}
+  #car-page > .hero[data-cv-hero-frame] .hero-copy h1 {
+    margin:20px 0 0; font-size:clamp(36px,4.6vw,62px);
+  }
+  #car-page > .hero[data-cv-hero-frame] .hero-copy .tagline {font-size:15px;margin-top:14px}
+}
