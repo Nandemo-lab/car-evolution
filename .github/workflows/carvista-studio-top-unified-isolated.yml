@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   isolated:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '5ccbe1c8e4adce0a6c56352ce39e3a464a89c03b' && github.run_attempt == '1'
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == 'b336cb98ae076816ec47c6c8251fae96cc1e6a85' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -48,7 +48,7 @@ jobs:
         run: node candidate/scripts/verify-studio-top-dist.mjs baseline/dist candidate/dist result/dist-diff.json composed
       - name: Install browser on free public runner
         run: |
-          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0 pillow==12.1.1
           python -m playwright install --with-deps chromium
       - name: Inspect all 43 rendered homepage cards, no external requests
         run: |

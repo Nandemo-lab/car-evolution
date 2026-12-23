@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real Chromium catalogue/hero source and rendering gate. No external I/O."""
 import argparse, asyncio, json, pathlib, math
+from PIL import Image, ImageStat
 from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
 
@@ -55,7 +56,27 @@ async def main(a):
     if a.screenshots and js:
      a.screenshots.mkdir(parents=True,exist_ok=True)
      for slug in profiles:
-      await page.locator(f'[data-cv-studio-slug="{slug}"]').screenshot(path=str(a.screenshots/f'{slug}-{w}.png'),animations='disabled')
+      card=page.locator(f'[data-cv-studio-slug="{slug}"]')
+      # Actual scrolling, not hiding UI, disabling reveal CSS or replacing
+      # images. Centre the card clear of sticky controls, allow Intersection-
+      # Observer/reveal transitions and asynchronous image decode to finish.
+      await card.evaluate("(el)=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+      await card.locator('img').evaluate("(img)=>img.decode()")
+      await page.wait_for_function("""(slug)=>{
+       const el=document.querySelector('[data-cv-studio-slug="'+slug+'"]'),r=el.getBoundingClientRect();
+       for(let n=el;n;n=n.parentElement){let s=getComputedStyle(n);if(Number(s.opacity)<.98||s.visibility!=='visible'||s.display==='none')return false}
+       // A visible card must have unobstructed hit-testing through its central
+       // body region; merely having naturalWidth is not sufficient.
+       return [.25,.5,.75].every(x=>[.35,.55,.75].every(y=>el.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y))))
+      }""",arg=slug,timeout=8000)
+      await page.wait_for_timeout(200)
+      dest=a.screenshots/f'{slug}-{w}.png'
+      await card.screenshot(path=str(dest),animations='disabled')
+      # Catch visually blank cards even when network/DOM checks claim success.
+      # This is a blank-frame detector, NOT an angle/art-quality score.
+      with Image.open(dest) as snap:
+       spread=max(ImageStat.Stat(snap.convert('RGB')).stddev)
+       if spread<5:errors.append([w,js,slug,'blank screenshot despite decoded source',spread])
      await page.locator('#maker-groups').screenshot(path=str(a.screenshots/f'catalogue-{w}.png'),animations='disabled')
     await context.close()
    print(f'{w}px: {len(profiles)} static + {len(profiles)} hydrated card checks',flush=True)
