@@ -1,3 +1,7 @@
+# Studio V17 — R6 visual rejection superseded
+
+R6 is **not** accepted for appearance. Studio V17 corrects source camera viewpoint and apparent volume, creates 42 separate dedicated hero artworks, preserves Voxy and all previous source art, and uses natural-class optical area rather than equal-width-only acceptance. See [the updated production standard](studio-v17-production-standard.md). The R6/R3 notes below are historical, not a current release approval.
+
 # Strict R6 reassessment, superseding R3 design approval
 
 OWNER rejected visually inconsistent sizing in R3. Prior 94/93/92 scores are withdrawn as a blanket uniformity assertion. R3 390px estimated body widths ranged 59.74–82.00% (233–320px); Voxy 73.875%. Desktop 80.09–90%. A cap based on per-vehicle height reduced naturally tall vehicles inconsistently.

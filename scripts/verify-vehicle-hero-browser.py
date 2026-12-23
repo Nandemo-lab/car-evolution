@@ -21,21 +21,20 @@ async def main(a):
     blocked+=1;return await route.abort()
    await ctx.route('**/*',guard)
    await ctx.add_init_script("""(()=>{window.cvLcp=0;window.cvCls=0;new PerformanceObserver(l=>{for(const e of l.getEntries()) window.cvLcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.cvCls+=e.value}).observe({type:'layout-shift',buffered:true})})()""")
-   for slug,pf in profiles.items():
-    if w not in (390,1440,375,430) and slug not in edge_targets:continue
+   async def check(slug,pf):
     page=await ctx.new_page()
     r={'slug':slug,'width':w,'failures':[]}
     try:
      res=await page.goto(a.origin+'/cars/'+slug+'.html',wait_until='load',timeout=30000)
      await page.wait_for_function("""()=>document.querySelector('#hero-image')?.naturalWidth>0&&document.querySelector('#hero-title')?.textContent.trim().length>0&&document.querySelector('#tagline')?.textContent.trim().length>0&&document.querySelector('#detail-title')?.textContent.trim().length>0&&document.querySelector('.generation-quick-facts')""",timeout=15000)
      await page.wait_for_timeout(100)
-     d=await page.evaluate("""(bounds)=>{const im=document.getElementById('hero-image'),art=im.closest('.cv-hero-art'),copy=document.querySelector('.hero-copy'),root=document.querySelector('#car-page'),I=im.getBoundingClientRect(),A=art.getBoundingClientRect(),C=copy.getBoundingClientRect(),[l,t,r,b]=bounds;const box={left:I.left+I.width*l,top:I.top+I.height*t,right:I.left+I.width*r,bottom:I.top+I.height*b};const overlap= Math.max(0,Math.min(C.right,box.right)-Math.max(C.left,box.left))*Math.max(0,Math.min(C.bottom,box.bottom)-Math.max(C.top,box.top));return{src:im.getAttribute('src'),alt:im.alt,preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(x=>x.getAttribute('href')),natural:[im.naturalWidth,im.naturalHeight],aspect:I.width/I.height,bodyWidth:(box.right-box.left)/A.width,bodyPixels:box.right-box.left,artWidth:A.width,artHeight:A.height,centerError:(box.left+box.right)/2-(A.left+A.right)/2,wheelAnchor:(box.bottom-A.top)/A.height,wheelPixels:box.bottom-A.top,clearance:[box.left-A.left,box.top-A.top,A.right-box.right,A.bottom-box.bottom],overlap,documentWidth:document.documentElement.scrollWidth,viewport:innerWidth,lcp:window.cvLcp,cls:window.cvCls,heroImageEntries:performance.getEntriesByType('resource').filter(x=>x.name.includes('/images/top-cards/')&&x.name.endsWith(im.getAttribute('src'))).length,canonical:document.querySelector('link[rel=canonical]')?.href,timeline:document.querySelectorAll('.timeline-item').length,detailTitle:document.querySelector('#detail-title')?.textContent.trim(),detailCode:document.querySelector('#detail-code')?.textContent.trim(),quickFacts:document.querySelector('.generation-quick-facts')?.textContent.trim(),heroHeight:im.closest('.hero').getBoundingClientRect().height}}""",pf['bounds'])
+     d=await page.evaluate("""(bounds)=>{const im=document.getElementById('hero-image'),art=im.closest('.cv-hero-art'),copy=document.querySelector('.hero-copy'),root=document.querySelector('#car-page'),I=im.getBoundingClientRect(),A=art.getBoundingClientRect(),C=copy.getBoundingClientRect(),[l,t,r,b]=bounds;const box={left:I.left+I.width*l,top:I.top+I.height*t,right:I.left+I.width*r,bottom:I.top+I.height*b};const overlap= Math.max(0,Math.min(C.right,box.right)-Math.max(C.left,box.left))*Math.max(0,Math.min(C.bottom,box.bottom)-Math.max(C.top,box.top));return{src:new URL(im.currentSrc).pathname,originalSrc:im.getAttribute('src'),alt:im.alt,preloads:[...document.querySelectorAll('link[rel=preload][as=image]')].map(x=>x.getAttribute('href')),natural:[im.naturalWidth,im.naturalHeight],aspect:I.width/I.height,bodyWidth:(box.right-box.left)/A.width,bodyPixels:box.right-box.left,bodyHeight:box.bottom-box.top,artWidth:A.width,artHeight:A.height,centerError:(box.left+box.right)/2-(A.left+A.right)/2,wheelAnchor:(box.bottom-A.top)/A.height,wheelPixels:box.bottom-A.top,clearance:[box.left-A.left,box.top-A.top,A.right-box.right,A.bottom-box.bottom],overlap,documentWidth:document.documentElement.scrollWidth,viewport:innerWidth,lcp:window.cvLcp,cls:window.cvCls,heroImageEntries:performance.getEntriesByType('resource').filter(x=>x.name===im.currentSrc).length,canonical:document.querySelector('link[rel=canonical]')?.href,timeline:document.querySelectorAll('.timeline-item').length,detailTitle:document.querySelector('#detail-title')?.textContent.trim(),detailCode:document.querySelector('#detail-code')?.textContent.trim(),quickFacts:document.querySelector('.generation-quick-facts')?.textContent.trim(),heroHeight:im.closest('.hero').getBoundingClientRect().height}}""",pf['bounds'])
      r.update(d)
      if res.status!=200:r['failures'].append('HTTP')
-     if d['src']!=pf['image'] or d['preloads']!=[pf['image']]:r['failures'].append('source/preload drift')
+     if d['src']!=pf['image'] or d['originalSrc']!=pf['originalImage'] or d['preloads']!=[pf['image']]:r['failures'].append('source/preload drift')
      if d['natural']!=[pf['width'],pf['height']] or abs(d['aspect']-pf['aspect'])>.01:r['failures'].append('source aspect distorted')
      if min(d['clearance'])<12:r['failures'].append('vehicle near image boundary')
-     if abs(d['bodyWidth']-(.74 if w<700 else .90))>.005:r['failures'].append('vehicle width must equal Voxy target within ±0.5 percentage point')
+     if abs(d['bodyWidth']-(pf['targetMobile'] if w<700 else pf['targetDesktop']))>.005:r['failures'].append('vehicle optical-scale target mismatch')
      if abs(d['centerError'])>1 or abs(d['wheelAnchor']-.85)*d['artHeight']>1:r['failures'].append('center or wheel baseline drift')
      if d['heroImageEntries']!=1:r['failures'].append('initial image request not singular')
      if d['overlap']>0:r['failures'].append('text on vehicle')
@@ -47,14 +46,20 @@ async def main(a):
     except Exception as e:r['failures'].append(str(e)[:250])
     rows.append(r)
     await page.close()
+   group=[(slug,pf) for slug,pf in profiles.items() if w in (390,1440,375,430) or slug in edge_targets]
+   for i in range(0,len(group),2):
+    await asyncio.gather(*(check(slug,pf) for slug,pf in group[i:i+2]))
    await ctx.close()
    await b.close()
+   print(f"Completed viewport {w}: {len(rows)} observations",flush=True)
+ rows.sort(key=lambda r:(widths.index(r['width']),r['slug']))
  for w in widths:
   group=[r for r in rows if r['width']==w and 'artWidth' in r]
   ref=next((r for r in group if r['slug']=='voxy'),None)
   if not ref:continue
   for r in group:
-   if abs(r['artWidth']-ref['artWidth'])>1 or abs(r['artHeight']-ref['artHeight'])>1 or abs(r['bodyPixels']-ref['bodyPixels'])>1 or abs(r['wheelPixels']-ref['wheelPixels'])>1:r['failures'].append('same-viewport frame/body width/baseline not equal to Voxy')
+   if r['slug'] in {'noah','stepwgn','serena','esquire'} and abs(r['bodyHeight']/ref['bodyHeight']-1)>.08:r['failures'].append('same-class full-size minivan body height mismatch')
+   if abs(r['artWidth']-ref['artWidth'])>1 or abs(r['artHeight']-ref['artHeight'])>1 or abs(r['wheelPixels']-ref['wheelPixels'])>1:r['failures'].append('same-viewport art frame/baseline not equal to Voxy')
  failures=[r for r in rows if r['failures']]
  result={'pass':len(rows)==277 and not failures,'observations':len(rows),'failures':failures,'externalRequestsBlocked':blocked,'actualExternalRequests':0,'physicalDeviceTest':False,'scope':'loopback real Chromium, not field CWV','rows':rows}
  a.output.write_text(json.dumps(result,indent=2)+'\n')

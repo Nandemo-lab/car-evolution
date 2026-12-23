@@ -39,10 +39,26 @@ export function publicImageReferencePaths(html, pathname) {
   })
 }
 
-export function inspectPublicImageReferences(html, pathname, registry) {
+export function inspectPublicImageReferences(html, pathname, registry, studio=new Map()) {
   return publicImageReferencePaths(html, pathname).flatMap(path => {
     if (!/^(?:\/images\/|\/generations\/|\/(?:favicon|icon-|apple-touch-icon))/.test(path)) return []
     if (path === '/favicon.ico') return [{ type: 'invalid-icon-published', page: pathname, asset: path }]
+    if(path.startsWith('/images/hero-studio-20261223/')){
+      // The dedicated illustrative studio assets are approved only for their
+      // exact vehicle hero source/preload. Never silently approve them for social
+      // previews, unrelated models, comparison/grade illustrations or icons.
+      if(studio.get(path)!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
+      const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
+      const hero=/<header\b[^>]*data-cv-hero-frame[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0]||''
+      const allowed=tags.length>0&&tags.every(tag=>{
+        const a=attrs(tag)
+        if(/^<link\b/i.test(tag))return a.rel==='preload'&&a.as==='image'&&a.href===path
+        if(/^<img\b/i.test(tag))return a.id==='hero-image'&&a.src===path&&hero.includes(tag)
+        if(/^<source\b/i.test(tag))return a.srcset===path&&a.type==='image/webp'&&hero.includes(tag)
+        return false
+      })
+      return allowed?[]:[{type:'studio-image-outside-hero',page:pathname,asset:path}]
+    }
     const state = registry.get(path)
     if (state === 'MISMATCH') return [{ type: 'mismatched-image-published', page: pathname, asset: path }]
     if (!state) return [{ type: 'unregistered-image-published', page: pathname, asset: path }]

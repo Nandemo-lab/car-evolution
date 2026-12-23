@@ -7,11 +7,14 @@ import {getDiscoveryImage} from '../src/discovery.js'
 const profile=JSON.parse(readFileSync(new URL('../docs/operations/vehicle-hero-framing-20261223.json',import.meta.url),'utf8'))
 const paths=JSON.parse(readFileSync(new URL('../docs/operations/ux-20261222-public-paths.json',import.meta.url),'utf8')).filter(p=>/^\/cars\/[a-z0-9-]+\.html$/.test(p))
 const fixture=src=>`<!doctype html><html lang="ja"><head><title>車種</title><meta name="description" content="説明"><link rel="canonical" href="https://carvista.jp/cars/voxy.html"><link rel="preload" as="image" href="${src}" fetchpriority="high"></head><body><main id="car-page"><header class="hero"><img class="hero-image" id="hero-image" alt="" src="${src}" /><div class="hero-vignette"></div><div class="hero-copy"><h1 id="hero-title">VOXY</h1><p id="tagline">そのまま</p></div></header><section id="detail">保全</section></main></body></html>`
-test('every published vehicle has a visually reviewed, unchanged approved discovery asset',()=>{
+test('every published vehicle has reviewed dedicated art with original discovery asset byte exact',()=>{
  assert.equal(paths.length,43)
+ assert.equal(Object.values(profile.vehicles).filter(p=>p.image!==p.originalImage).length,42)
+ assert.equal(profile.vehicles.voxy.image,profile.vehicles.voxy.originalImage)
  assert.deepEqual(paths.map(p=>p.split('/').pop().replace('.html','')).sort(),Object.keys(profile.vehicles).sort())
  for(const [slug,p] of Object.entries(profile.vehicles)){
-  assert.equal(getDiscoveryImage({slug}),p.image)
+  assert.equal(getDiscoveryImage({slug}),p.originalImage)
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../public'+p.originalImage,import.meta.url))).digest('hex'),p.originalSha256)
   assert.equal(createHash('sha256').update(readFileSync(new URL('../public'+p.image,import.meta.url))).digest('hex'),p.sha256)
   assert.equal(p.width/p.height,p.aspect)
   const [x,y,r,b]=p.bounds; assert.ok(x>=0&&y>=0&&r<=1&&b<=1&&r-x>.45&&b-y>.28)
@@ -45,15 +48,25 @@ test('empty initial copy is populated with the exact existing hydrated text; pre
  assert.ok(after.includes('<p id="tagline">'+car.tagline+'</p>'))
 })
 
-test('strict Voxy width target is constant across all 43 profiles; no individual height cap',()=>{
+test('reviewed optical-scale target is a supplementary geometry gate without distortion',()=>{
  for(const [slug,p] of Object.entries(profile.vehicles)){
   const width=p.bounds[2]-p.bounds[0]
-  const html=applyVehicleHeroPresentation(fixture(p.image),'/cars/'+slug+'.html')
+  const html=applyVehicleHeroPresentation(fixture(p.originalImage),'/cars/'+slug+'.html')
   const x=Number(html.match(/--cv-hero-width-mobile:([\.0-9]+)/)[1])
   const y=Number(html.match(/--cv-hero-width-desktop:([\.0-9]+)/)[1])
-  assert.ok(Math.abs(x*width-.74)<.00001,slug)
-  assert.ok(Math.abs(y*width-.90)<.00001,slug)
+  assert.ok(Math.abs(x*width-p.targetMobile)<.00001,slug)
+  assert.ok(Math.abs(y*width-p.targetDesktop)<.00001,slug)
   assert.ok(!html.includes('--cv-hero-height-mobile'),slug)
   assert.ok(!html.includes('--cv-hero-height-desktop'),slug)
+ }
+})
+
+test('regenerated hero uses its own selected picture source and exact preload independently of discovery source',()=>{
+ for(const [slug,p] of Object.entries(profile.vehicles)){
+  if(p.image===p.originalImage)continue
+  const html=applyVehicleHeroPresentation(fixture(p.originalImage),'/cars/'+slug+'.html')
+  assert.ok(html.includes('<source type="image/webp" srcset="'+p.image+'">'),slug)
+  assert.ok(html.includes('as="image" href="'+p.image+'"'),slug)
+  assert.ok(html.includes('src="'+p.image+'"'),slug)
  }
 })
