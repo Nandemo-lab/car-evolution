@@ -1,0 +1,7 @@
+{
+  "candidate_sha": "cbcc232f3c577c2c4915adf2d562c230eef60d8c",
+  "files": 1596,
+  "bytes": 330680831,
+  "sha256_file_list": "e2651363c50bbdbfe1861a72d35479dcd4f9d392ec28b5c1b843030856c9edb2",
+  "digest_algorithm": "sha256 over sorted relative paths in sha256sum format, excluding internal phase-n-release-manifest.json"
+}

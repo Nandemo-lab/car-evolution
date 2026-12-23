@@ -1,0 +1,17 @@
+{
+  "candidate_sha": "cbcc232f3c577c2c4915adf2d562c230eef60d8c",
+  "main_at_check": "b90c7a019c8d11535f6988ff46c7aee8fde6f3d4",
+  "relationship": "diverged",
+  "ahead_by": 1086,
+  "behind_by": 224,
+  "production_admission": "HOLD",
+  "reason": "Repository requires final OWNER preview acceptance; prior pinned protected workflow is unrelated to this new source; candidate and operational main diverge. Do not merge stale branch or reuse prior receipt.",
+  "remaining": [
+    "OWNER final acceptance after smartphone preview",
+    "reconcile current operational main without losing updates; bind new exact source/stage payload and verify against live URL/asset/SEO/ad baseline",
+    "check authenticated current CI budget and Worker/rollback version; new protected stage artifact, matching run receipt and admission under existing safety conditions",
+    "post-deployment browser/HTTP and field metrics observation"
+  ],
+  "changed_production": false,
+  "additional_charges": 0
+}

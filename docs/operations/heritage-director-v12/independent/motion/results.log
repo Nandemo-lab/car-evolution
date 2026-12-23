@@ -1,0 +1,46 @@
+HOME 390 {'width': 390, 'scroll': 390, 'gallery': '<div class="heritage-gallery-toolbar" data-cv-heritage-controls=""><div class="heritage-gallery-modes" role="group" aria-label="画像の表示方法"><button type="button" data-gallery-mode="all" aria-pressed="false">横並び</button><button type="button" data-gallery-mode="single" aria-pressed="true">1台ずつ</button></div><div class="heritage-gallery-years" role="group" aria-label="表示する年式"><button type="button" data-gallery-index="0" aria-pressed="true">2007</button><button type="button" data-gallery-index="1" aria-pressed="false">2014</button><button type="button" data-gallery-index="2" aria-pressed="false">2022</button></div></div>', 'grid': [['A', 'https://carvista.test/voxy-70-2007-vs-2010-face.html', 2, 314, 221], ['A', 'https://carvista.test/voxy-80-zenki-kouki.html', 325, 314, 221], ['A', 'https://carvista.test/cars/voxy.html#compare', 647, 314, 221]], 'y': 632.296875, 'cls': 0, 'lcp': 4652, 'scrollWidth': 1006}
+year click 390 2 {'left': 645, 'width': 360, 'scrollWidth': 1006, 'selected': ['2'], 'rects': [[-628.234375, 313.671875], [-305.5625, 313.671875], [17.109375, 313.671875]]}
+year click 390 1 {'left': 323, 'width': 360, 'scrollWidth': 1006, 'selected': ['1'], 'rects': [[-306.234375, 313.671875], [16.4375, 313.671875], [339.109375, 313.671875]]}
+year click 390 0 {'left': 0, 'width': 360, 'scrollWidth': 1006, 'selected': ['0'], 'rects': [[16.765625, 313.671875], [339.4375, 313.671875], [662.109375, 313.671875]]}
+keyboard year true
+swipe {'scroll': 323, 'selected': '1'}
+all view 390 {'left': 0, 'sw': 356, 'cw': 356, 'all': 'true', 'yearHidden': True}
+HOME 1440 {'width': 1440, 'scroll': 1440, 'gallery': '<div class="heritage-gallery-toolbar" data-cv-heritage-controls=""><div class="heritage-gallery-modes" role="group" aria-label="画像の表示方法"><button type="button" data-gallery-mode="all" aria-pressed="true">横並び</button><button type="button" data-gallery-mode="single" aria-pressed="false">1台ずつ</button></div><div class="heritage-gallery-years" role="group" aria-label="表示する年式" hidden=""><button type="button" data-gallery-index="0" aria-pressed="true">2007</button><button type="button" data-gallery-index="1" aria-pressed="false">2014</button><button type="button" data-gallery-index="2" aria-pressed="false">2022</button></div></div>', 'grid': [['A', 'https://carvista.test/voxy-70-2007-vs-2010-face.html', 0, 400, 336], ['A', 'https://carvista.test/voxy-80-zenki-kouki.html', 412, 400, 336], ['A', 'https://carvista.test/cars/voxy.html#compare', 824, 400, 336]], 'y': 646.46875, 'cls': 0.0007538720904063786, 'lcp': 2684, 'scrollWidth': 1224}
+year click 1440 2 {'left': 1586, 'width': 1224, 'scrollWidth': 2810, 'selected': ['2'], 'rects': [[-1476, 780.796875], [-683.203125, 780.796875], [109.59375, 780.796875]]}
+year click 1440 1 {'left': 793, 'width': 1224, 'scrollWidth': 2810, 'selected': ['1'], 'rects': [[-683, 780.796875], [109.796875, 780.796875], [902.59375, 780.796875]]}
+year click 1440 0 {'left': 0, 'width': 1224, 'scrollWidth': 2810, 'selected': ['0'], 'rects': [[110, 780.796875], [902.796875, 780.796875], [1695.59375, 780.796875]]}
+keyboard year true
+all view 1440 {'left': 0, 'sw': 1224, 'cw': 1224, 'all': 'true', 'yearHidden': True}
+search ok
+vehicle initial {'selected': '4代目\n90系\n2022–現在\n選択中', 'detailY': 643.453125, 'heading': '世代を選んで見比べる\n選ぶと、下の大きな画像・型式・販売期間が切り替わります\n4代目を表示中'}
+vehicle select {'selected': '初代\n60系\n2001–2007\n選択中', 'detail': '60系', 'img': '/images/cars/voxy/gen1-2001.webp', 'y': 643.453125}
+year boundary ok
+maker groups ['MITSUBISHI'] {'x': 16.765625, 'y': 64.015625, 'width': 356.453125, 'height': 150.796875}
+maker reset 43
+compare ok 比較結果
+VOXY 初代
+2001年〜2007年
+NOAH 初代
+2001年〜2007年
+
+制作画像は実寸・実車の仕様を示しません。
+
+全長
+右が55 mm大きい
+全幅
+同じ数値
+燃費
+両車とも同じ測定モードで確認できた数値がそろっていません
+車体・諸元の比較
+
+横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。
+
+全長：右が55 mm大きい
+左 4,560 mm
+右 4,6
+PARKING [['INPUT', '', 'search', '', 'parking-spec-query', None], ['SELECT', '', 'select-one', '', 'parking-verified-spec', 61], ['INPUT', 'carLength', 'number', '', None, None], ['INPUT', 'carWidth', 'number', '', None, None], ['INPUT', 'carHeight', 'number', '', None, None], ['INPUT', 'spaceLength', 'number', '', None, None], ['INPUT', 'spaceWidth', 'number', '', None, None], ['INPUT', 'limitHeight', 'number', '', None, None], ['INPUT', 'sideMargin', 'number', '0', None, None], ['INPUT', 'preferredSideMargin', 'number', '', None, None], ['INPUT', 'oppositeSideMargin', 'number', '', None, None], ['BUTTON', '', 'submit', '', None, None]]
+FACE [['BUTTON', '横並び', '', ''], ['BUTTON', '1台ずつ', '', ''], ['BUTTON', '共有する', '', ''], ['BUTTON', 'URLをコピー', '', ''], ['BUTTON', 'ヘッドライト', '', ''], ['BUTTON', 'フロントグリル', '', ''], ['BUTTON', 'ZSバンパー', '', ''], ['BUTTON', '×', '', ''], ['BUTTON', '', '', '']]
+ARTICLE [['heritage-section-index', 'ページ内の項目'], ['cv-ux-detail cv-ux-editorial', '仮の車検見積と二重計上を除く例']]
+article open True
+article goto #lease-ownership-title ['#lease-ownership-title', 65.796875]
+blocked Counter({'www19.a8.net': 3, 'www15.a8.net': 1})

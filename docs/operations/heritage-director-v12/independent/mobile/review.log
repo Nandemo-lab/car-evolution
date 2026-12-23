@@ -1,0 +1,91 @@
+HOME 375 {'path': '/', 'failures': [], 'width': 375, 'scroll': 375, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 3848, 'cls': 0.005003054387255452}
+geometry 375 {'.home-hero': {'x': 0, 'y': 0, 'w': 375, 'h': 302, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': 'CarVista\nクルマの進化が、\n見てわかる。\n\n歴代モデルの外観・年式・型式を比較。\n\nVOXYの15年を見にいく\n↓'}, '.home-evolution': {'x': 16, 'y': 466, 'w': 343, 'h': 440, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '歴代モデルを見比べる\nTOYOTA\nVOXY\n›\n\n2007 → 202215年で、顔つきはどう変わった？ ライトとグリルに注目。\n\n顔つきを拡大\n横並び\n1台ずつ\n2007\n2014\n2022\n20'}, '.home-evolution-photo': {'x': 16, 'y': 626, 'w': 302, 'h': 169, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgb(22, 25, 30)', 'txt': ''}, '.heritage-gallery-toolbar': {'x': 16, 'y': 570, 'w': 343, 'h': 45, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '横並び\n1台ずつ\n2007\n2014\n2022'}, '.home-evolution-link': {'x': 16, 'y': 861, 'w': 343, 'h': 46, 'font': '14px', 'color': 'rgb(17, 31, 40)', 'bg': 'rgb(217, 255, 82)', 'txt': 'VOXYの歴代モデルを詳しく見る\n›'}, '.maker-filter': {'x': 16, 'y': 996, 'w': 343, 'h': 151, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgb(9, 19, 33)', 'txt': 'メーカーで絞る\nすべて\nTOYOTA\nNISSAN\nHONDA\nMITSUBISHI\nSUZUKI\nDAIHATSU\nMAZDA\nSUBARU\n\n43車種を表示中'}, '.home-shortcuts': {'x': 16, 'y': 371, 'w': 343, 'h': 83, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '年式から探す\n初度登録年で絞る\n›\nメーカー別\n車種一覧から選ぶ\n›\nクルマを比較\n燃費・サイズ・保有費\n›'}}
+external attempts blocked Counter()
+HOME 390 {'path': '/', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 4620, 'cls': 0.005213084764377974}
+geometry 390 {'.home-hero': {'x': 0, 'y': 0, 'w': 390, 'h': 311, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': 'CarVista\nクルマの進化が、\n見てわかる。\n\n歴代モデルの外観・年式・型式を比較。\n\nVOXYの15年を見にいく\n↓'}, '.home-evolution': {'x': 17, 'y': 474, 'w': 356, 'h': 447, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '歴代モデルを見比べる\nTOYOTA\nVOXY\n›\n\n2007 → 202215年で、顔つきはどう変わった？ ライトとグリルに注目。\n\n顔つきを拡大\n横並び\n1台ずつ\n2007\n2014\n2022\n20'}, '.home-evolution-photo': {'x': 17, 'y': 634, 'w': 314, 'h': 176, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgb(22, 25, 30)', 'txt': ''}, '.heritage-gallery-toolbar': {'x': 17, 'y': 578, 'w': 356, 'h': 45, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '横並び\n1台ずつ\n2007\n2014\n2022'}, '.home-evolution-link': {'x': 17, 'y': 876, 'w': 356, 'h': 46, 'font': '14px', 'color': 'rgb(17, 31, 40)', 'bg': 'rgb(217, 255, 82)', 'txt': 'VOXYの歴代モデルを詳しく見る\n›'}, '.maker-filter': {'x': 17, 'y': 1011, 'w': 356, 'h': 151, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgb(9, 19, 33)', 'txt': 'メーカーで絞る\nすべて\nTOYOTA\nNISSAN\nHONDA\nMITSUBISHI\nSUZUKI\nDAIHATSU\nMAZDA\nSUBARU\n\n43車種を表示中'}, '.home-shortcuts': {'x': 17, 'y': 380, 'w': 356, 'h': 83, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '年式から探す\n初度登録年で絞る\n›\nメーカー別\n車種一覧から選ぶ\n›\nクルマを比較\n燃費・サイズ・保有費\n›'}}
+gallery select true {'left': 645, 'max': 646}
+search results 8件の候補。車名だけでも、歴代と比較ガイドへ進めます。
+
+歴代
+VOXYの歴代・型式
+初代 60系 ／ AZR60G / AZR65G
+比較
+90系の7人・8人乗りを選ぶ
+2022年S-Z／S-Gの定員と動力・駆動の条件を照合し、後席と荷室を現車で確認。
+比較
+ノア80系と中古車の見積もり比較
+兄弟車2台の仕様と諸費用込みの支払差額を同じ条件で確認。
+比較
+2026年ヴォクシーS-GとノアS-X E-Four
+同年次の7人仕様を車庫、装備と見積条件で比較。
+比較
+90系S-GとS-Zの装備条件
+オットマン、ステップ、バックドアを発売時オプション条件で確認。
+比較
+90系 S-Zのガソリンとハイブリッド
+2022年S-Z・2WD・7人で型式、車重、見積条件を揃える。
+比較
+ヴォクシー80系とセレナC27を家族で比較
+後席の動線、ガソリンとハイブリッド／e-POWER、支払総額を同条件で比べる。
+比較
+80系中古車の確認順
+2017年改良前後と座席・ドア・電源を候補車ごとに照合。
+search navigation https://carvista.test/cars/voxy.html
+vehicle geometry {'.hero': {'x': 0, 'y': 34, 'w': 390, 'h': 187, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgb(20, 37, 59)', 'txt': 'CARVISTA\n\nVOXY\n\nかたちは、時代を語る。'}, '.timeline-heading': {'x': 18, 'y': 370, 'w': 354, 'h': 63, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '世代を選んで見比べる\n選ぶと、下の大きな画像・型式・販売期間が切り替わります\n4代目を表示中'}, '.timeline-item': {'x': 18, 'y': 440, 'w': 174, 'h': 92, 'font': '16px', 'color': 'rgb(255, 255, 255)', 'bg': 'rgb(20, 37, 59)', 'txt': '初代\n60系\n2001–2007'}, '.timeline-tag': {'x': 91, 'y': 441, 'w': 99, 'h': 90, 'font': '16px', 'color': 'rgb(255, 255, 255)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '初代\n60系\n2001–2007'}, '.detail-visual': {'x': 22, 'y': 657, 'w': 346, 'h': 222, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '上段の細いランプ\n下側のヘッドランプ\n大きなフロントグリル'}, '.timeline-current': {'x': 285, 'y': 389, 'w': 87, 'h': 25, 'font': '11px', 'color': 'rgb(217, 255, 82)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '4代目を表示中'}}
+vehicle select true /images/cars/voxy/gen4-2022.webp
+page face {'path': '/voxy-80-zenki-kouki.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/voxy-80-zenki-kouki.html', 'noindex': False, 'h1': 'VOXY 80系 ZS\n前期・後期の違い', 'kind': 'comparison', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible': True}], 'lcp': 1224, 'cls': 0.006551293821872593}
+comparison view true
+page compare {'path': '/choose-two-vehicles.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/choose-two-vehicles.html', 'noindex': False, 'h1': '車種・グレード比較と保有費シミュレーター', 'kind': 'hub', 'ads': [], 'lcp': 1856, 'cls': 0.007171464460159683}
+compare result 比較結果
+VOXY 初代
+2001年〜2007年
+NOAH 初代
+2001年〜2007年
+
+制作画像は実寸・実車の仕様を示しません。
+
+全長
+右が55 mm大きい
+全幅
+同じ数値
+燃費
+両車とも同じ測定モードで確認できた数値がそろっていません
+車体・諸元の比較
+
+横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。
+
+全長：右が55 mm大きい
+左 4,560 mm
+右 4,6
+page parking {'path': '/parking-clearance.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/parking-clearance.html', 'noindex': False, 'h1': '車体寸法と駐車スペースを比べる', 'kind': 'calculator', 'ads': [], 'lcp': 1472, 'cls': 0}
+parking result 寸法の差
+
+前後方向の差：
+805 mm
+
+左右方向の差：
+770 mm
+
+中央に置いた場合の片側の差：
+385 mm
+
+高さ制限との差：
+305 mm
+
+入力した外寸と余白では計算上の差があります。実際に駐車・乗降できるという判定ではありません。
+
+機械式駐車場の重量制限はこの寸法計算に含まれません。対象車両の車両重量を別に確認してください。
+page article {'path': '/car-tax-insurance-maintenance-budget.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/car-tax-insurance-maintenance-budget.html', 'noindex': False, 'h1': '車の維持費を比較する前に｜税・保険・整備費の見積り方', 'kind': 'calculator', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU', 'visible': True}], 'lcp': 980, 'cls': 0}
+article index actual #lease-ownership-title https://carvista.test/car-tax-insurance-maintenance-budget.html#lease-ownership-title
+external attempts blocked Counter({'www19.a8.net': 3, 'www15.a8.net': 1})
+HOME 430 {'path': '/', 'failures': [], 'width': 430, 'scroll': 430, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 3604, 'cls': 0.02109427194796498}
+geometry 430 {'.home-hero': {'x': 0, 'y': 0, 'w': 430, 'h': 333, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': 'CarVista\nクルマの進化が、\n見てわかる。\n\n歴代モデルの外観・年式・型式を比較。\n\nVOXYの15年を見にいく\n↓'}, '.home-evolution': {'x': 18, 'y': 486, 'w': 393, 'h': 465, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '歴代モデルを見比べる\nTOYOTA\nVOXY\n›\n\n2007 → 202215年で、顔つきはどう変わった？ ライトとグリルに注目。\n\n顔つきを拡大\n横並び\n1台ずつ\n2007\n2014\n2022\n20'}, '.home-evolution-photo': {'x': 18, 'y': 646, 'w': 346, 'h': 194, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgb(22, 25, 30)', 'txt': ''}, '.heritage-gallery-toolbar': {'x': 18, 'y': 590, 'w': 393, 'h': 45, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '横並び\n1台ずつ\n2007\n2014\n2022'}, '.home-evolution-link': {'x': 18, 'y': 905, 'w': 393, 'h': 46, 'font': '14px', 'color': 'rgb(17, 31, 40)', 'bg': 'rgb(217, 255, 82)', 'txt': 'VOXYの歴代モデルを詳しく見る\n›'}, '.maker-filter': {'x': 18, 'y': 1041, 'w': 393, 'h': 151, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgb(9, 19, 33)', 'txt': 'メーカーで絞る\nすべて\nTOYOTA\nNISSAN\nHONDA\nMITSUBISHI\nSUZUKI\nDAIHATSU\nMAZDA\nSUBARU\n\n43車種を表示中'}, '.home-shortcuts': {'x': 18, 'y': 402, 'w': 393, 'h': 72, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '年式から探す\n初度登録年で絞る\n›\nメーカー別\n車種一覧から選ぶ\n›\nクルマを比較\n燃費・サイズ・保有費\n›'}}
+external attempts blocked Counter()
+HOME 1440 {'path': '/', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 1580, 'cls': 0.0007538720904063786}
+geometry 1440 {'.home-hero': {'x': 108, 'y': 0, 'w': 1224, 'h': 426, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': 'CarVista\nクルマの進化が、\n見てわかる。\n\n歴代モデルの外観・年式・型式を比較。\n\nVOXYの15年を見にいく\n↓'}, '.home-evolution': {'x': 108, 'y': 515, 'w': 1224, 'h': 527, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '歴代モデルを見比べる\nTOYOTA\nVOXY\n›\n\n2007 → 202215年で、顔つきはどう変わった？ ライトとグリルに注目。\n\n顔つきを拡大\n横並び\n1台ずつ\n2007\n70系\n前期・改良後\n2'}, '.home-evolution-photo': {'x': 108, 'y': 711, 'w': 400, 'h': 235, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgb(22, 25, 30)', 'txt': ''}, '.heritage-gallery-toolbar': {'x': 1179, 'y': 589, 'w': 153, 'h': 52, 'font': '16px', 'color': 'rgb(241, 245, 251)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '横並び\n1台ずつ'}, '.home-evolution-link': {'x': 108, 'y': 996, 'w': 300, 'h': 46, 'font': '15px', 'color': 'rgb(17, 31, 40)', 'bg': 'rgb(217, 255, 82)', 'txt': 'VOXYの歴代モデルを詳しく見る\n›'}, '.maker-filter': {'x': 108, 'y': 1154, 'w': 1224, 'h': 121, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgb(9, 19, 33)', 'txt': 'メーカーで絞る\nすべて\nTOYOTA\nNISSAN\nHONDA\nMITSUBISHI\nSUZUKI\nDAIHATSU\nMAZDA\nSUBARU\n\n43車種を表示中'}, '.home-shortcuts': {'x': 610, 'y': 438, 'w': 722, 'h': 60, 'font': '16px', 'color': 'rgb(245, 245, 243)', 'bg': 'rgba(0, 0, 0, 0)', 'txt': '年式から探す\n初度登録年で絞る\n›\nメーカー別\n車種一覧から選ぶ\n›\nクルマを比較\n燃費・サイズ・保有費\n›'}}
+PC vehicle {'path': '/cars/voxy.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/cars/voxy.html', 'noindex': False, 'h1': 'VOXY', 'kind': 'vehicle', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible': True}], 'lcp': 1512, 'cls': 0.02164689956476659}
+PC face {'path': '/voxy-80-zenki-kouki.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/voxy-80-zenki-kouki.html', 'noindex': False, 'h1': 'VOXY 80系 ZS\n前期・後期の違い', 'kind': 'comparison', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible': True}], 'lcp': 2380, 'cls': 0.0008092146508487653}
+PC compare {'path': '/choose-two-vehicles.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/choose-two-vehicles.html', 'noindex': False, 'h1': '車種・グレード比較と保有費シミュレーター', 'kind': 'hub', 'ads': [], 'lcp': 1560, 'cls': 0.01111741255144033}
+PC parking {'path': '/parking-clearance.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/parking-clearance.html', 'noindex': False, 'h1': '車体寸法と駐車スペースを比べる', 'kind': 'calculator', 'ads': [], 'lcp': 1072, 'cls': 0.011209130055619855}
+PC article {'path': '/car-tax-insurance-maintenance-budget.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/car-tax-insurance-maintenance-budget.html', 'noindex': False, 'h1': '車の維持費を比較する前に｜税・保険・整備費の見積り方', 'kind': 'calculator', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU', 'visible': True}], 'lcp': 576, 'cls': 0.0006256008069701647}
+external attempts blocked Counter({'www19.a8.net': 2, 'www15.a8.net': 1})

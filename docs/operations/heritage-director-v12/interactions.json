@@ -1,0 +1,66 @@
+[
+  {
+    "width": 375,
+    "checks": [
+      "chronology modes, keyboard, equal zoom",
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options",
+      "parking exact dimensions and visual result",
+      "long calculation article index"
+    ],
+    "failures": []
+  },
+  {
+    "width": 390,
+    "checks": [
+      "chronology modes, keyboard, equal zoom",
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options",
+      "parking exact dimensions and visual result",
+      "long calculation article index"
+    ],
+    "failures": []
+  },
+  {
+    "width": 430,
+    "checks": [
+      "chronology modes, keyboard, equal zoom",
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options",
+      "parking exact dimensions and visual result",
+      "long calculation article index"
+    ],
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "checks": [
+      "chronology modes, keyboard, equal zoom",
+      "menu",
+      "search keyboard",
+      "vehicle generation",
+      "year boundary",
+      "maker filter",
+      "compare calculation",
+      "parking initial 61 options",
+      "parking exact dimensions and visual result",
+      "long calculation article index"
+    ],
+    "failures": []
+  }
+]

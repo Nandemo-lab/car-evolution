@@ -1,0 +1,4 @@
+open {'active': '<button type="button" class="facelift-dialog-close" aria-label="拡大比較を閉じる"><span aria-hidden="true">×</span></button>', 'visibleModal': True, 'inModal': True}
+tab {'active': '<body data-cv-adventure="" class="has-mobile-navigation mobile-navigation-blocked"><p data-affiliate-page-disclosure="true" class=', 'visibleModal': True, 'inModal': False}
+shift tab {'active': '<button type="button" class="facelift-dialog-close" aria-label="拡大比較を閉じる"><span aria-hidden="true">×</span></button>', 'visibleModal': True, 'inModal': True}
+Escape {'active': '<button type="button" data-facelift-part="0" data-part-id="headlamp">ヘッドライト</button>', 'visibleModal': False, 'inModal': False}

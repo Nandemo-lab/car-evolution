@@ -1,0 +1,21 @@
+{
+  "browser": "Chromium 158.0.8127.0",
+  "width": 390,
+  "pages": 1018,
+  "failed": 0,
+  "failures": [],
+  "missing": [],
+  "external_blocked": {
+    "www15.a8.net": 4,
+    "www10.a8.net": 54,
+    "www19.a8.net": 6
+  },
+  "external_allowed": 0,
+  "ad_clicks": 0,
+  "ad_anchors": 64,
+  "visible_ad_anchors": 64,
+  "initial_passes_retained": 459,
+  "rechecked_count": 559,
+  "retry_elapsed_seconds": 205.0,
+  "method": "Recheck after Chromium renderer resource crash; fresh browser per 72 routes; source unchanged; retain prior passing route evidence."
+}

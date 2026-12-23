@@ -1,0 +1,56 @@
+{
+  "candidate_sha": "cbcc232f3c577c2c4915adf2d562c230eef60d8c",
+  "base_evidence_sha": "42eb90d7f9670b6975379014bc324fc48468a9af",
+  "branch": "ux/20261223-heritage-director-v12",
+  "files": [
+    {
+      "path": "src/adventure-home.css",
+      "local": "0c6a9ba391c4f7250d00ef4906b45003da0fdbe0",
+      "remote": "0c6a9ba391c4f7250d00ef4906b45003da0fdbe0",
+      "exact": true
+    },
+    {
+      "path": "src/ux-adventure.css",
+      "local": "e5cb1f6d1f220bf9369720a51bd261bec4825b07",
+      "remote": "e5cb1f6d1f220bf9369720a51bd261bec4825b07",
+      "exact": true
+    },
+    {
+      "path": "src/ux-heritage-gallery.js",
+      "local": "00f04bce1c837ca5c71ffd3d6e8ded0f91113092",
+      "remote": "00f04bce1c837ca5c71ffd3d6e8ded0f91113092",
+      "exact": true
+    },
+    {
+      "path": "src/parking-clearance-page.js",
+      "local": "9e508e010b76e84f6e3ae8796e0bc4a938cc5a1f",
+      "remote": "9e508e010b76e84f6e3ae8796e0bc4a938cc5a1f",
+      "exact": true
+    },
+    {
+      "path": "scripts/ux-renewal.mjs",
+      "local": "62d9c1b3e40eea7457e028d4766452933243ae31",
+      "remote": "62d9c1b3e40eea7457e028d4766452933243ae31",
+      "exact": true
+    },
+    {
+      "path": "scripts/ux-performance.mjs",
+      "local": "838550dd2eb5d0260ea938e1b416608830c3efa5",
+      "remote": "838550dd2eb5d0260ea938e1b416608830c3efa5",
+      "exact": true
+    },
+    {
+      "path": "scripts/verify-heritage-director.py",
+      "local": "4e838af7fc435b667915c6bbca3c1e9454a4ab73",
+      "remote": "4e838af7fc435b667915c6bbca3c1e9454a4ab73",
+      "exact": true
+    },
+    {
+      "path": "scripts/qa-heritage-director.py",
+      "local": "e8a36d9ab14c378beed237208ccc16f170cf8c9a",
+      "remote": "e8a36d9ab14c378beed237208ccc16f170cf8c9a",
+      "exact": true
+    }
+  ],
+  "production_publication_performed": false
+}

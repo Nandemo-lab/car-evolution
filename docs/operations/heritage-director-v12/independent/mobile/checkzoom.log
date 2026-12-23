@@ -1,0 +1,9 @@
+initial 390 no-preference 2764 2.8220620749988915e-06
+zoom no-preference before {'transform': 'none', 'transition': '0.18s'} after {'transform': 'matrix(1.95, 0, 0, 1.95, 0, 0)', 'transition': '0.18s'} pressed true label 拡大を解除
+restore false
+initial 375 no-preference 1740 0
+initial 430 no-preference 2088 0.005713990046766538
+initial 1440 no-preference 2208 0.0007179140946502057
+initial 390 reduce 4424 0
+zoom reduce before {'transform': 'none', 'transition': '0s'} after {'transform': 'matrix(1.95, 0, 0, 1.95, 0, 0)', 'transition': '0s'} pressed true label 拡大を解除
+restore false

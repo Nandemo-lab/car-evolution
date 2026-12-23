@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "published_routes": 1018,
+  "changed_routes": 991,
+  "locked_html_unchanged": 27,
+  "raw_held_routes": 0,
+  "kinds": {
+    "directory": 1,
+    "reference": 4,
+    "guide": 790,
+    "cost": 92,
+    "calculator": 26,
+    "hub": 1,
+    "comparison": 57,
+    "vehicle": 20
+  },
+  "metrics": {
+    "before_html_bytes": 42727575,
+    "before_gzip_bytes": 11542240,
+    "before_inline_css_bytes": 12144392,
+    "after_html_bytes": 41740687,
+    "after_gzip_bytes": 11288666,
+    "after_inline_css_bytes": 10346196,
+    "article_indexes": 907
+  },
+  "errors": []
+}

@@ -1,0 +1,63 @@
+390 home {'path': '/', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 2728, 'cls': 0.000942727114084451}
+1440 home {'path': '/', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/', 'noindex': False, 'h1': 'クルマの進化が、\n見てわかる。', 'kind': 'directory', 'ads': [], 'lcp': 1520, 'cls': 0.0007885762281378601}
+zoom pressed 390 true home-evolution-grid heritage-gallery-single heritage-gallery-zoomed
+zoom pressed 1440 true home-evolution-grid heritage-gallery-zoomed
+gallery 2022 [645, 1006, 360]
+maker ['MITSUBISHI']
+maker ['MITSUBISHI']
+1440 vehicle {'path': '/cars/voxy.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/cars/voxy.html', 'noindex': False, 'h1': 'VOXY', 'kind': 'vehicle', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible': True}], 'lcp': 2856, 'cls': 0.02162
+rect 1440 vehicle #car-page {'x': 160, 'y': 33.78125, 'width': 1120, 'height': 5809.96875}
+rect 1440 vehicle .hero {'x': 160, 'y': 33.78125, 'width': 1120, 'height': 420}
+rect 1440 vehicle .timeline {'x': 160, 'y': 540.78125, 'width': 1120, 'height': 316.484375}
+rect 1440 vehicle .timeline-options {'x': 192, 'y': 617.875, 'width': 1056, 'height': 217.390625}
+390 vehicle {'path': '/cars/voxy.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/cars/voxy.html', 'noindex': False, 'h1': 'VOXY', 'kind': 'vehicle', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible': True}], 'lcp': 7320, 'cls': 0}
+rect 1440 vehicle #detail {'x': 160, 'y': 857.265625, 'width': 1120, 'height': 456.53125}
+rect 1440 vehicle .detail-visual {'x': 192, 'y': 865.265625, 'width': 606.03125, 'height': 388.53125}
+rect 390 vehicle #car-page {'x': 0, 'y': 33.78125, 'width': 390, 'height': 7573.359375}
+rect 390 vehicle .hero {'x': 0, 'y': 33.78125, 'width': 390, 'height': 187.1875}
+rect 390 vehicle .timeline {'x': 0, 'y': 357.765625, 'width': 390, 'height': 285.6875}
+rect 390 vehicle .timeline-options {'x': 18, 'y': 440.453125, 'width': 354, 'height': 191}
+timeline 1 初代
+60系
+2001–2007
+選択中
+rect 390 vehicle #detail {'x': 0, 'y': 643.453125, 'width': 390, 'height': 641.65625}
+rect 390 vehicle .detail-visual {'x': 22, 'y': 657.453125, 'width': 346, 'height': 221.828125}
+timeline 1 初代
+60系
+2001–2007
+選択中
+1440 face {'path': '/voxy-80-zenki-kouki.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/voxy-80-zenki-kouki.html', 'noindex': False, 'h1': 'VOXY 80系 ZS\n前期・後期の違い', 'kind': 'comparison', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visib
+rect 1440 face .comparison-hero {'x': 160, 'y': 33.78125, 'width': 1120, 'height': 264.59375}
+390 face {'path': '/voxy-80-zenki-kouki.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/voxy-80-zenki-kouki.html', 'noindex': False, 'h1': 'VOXY 80系 ZS\n前期・後期の違い', 'kind': 'comparison', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU', 'visible
+rect 1440 face .facelift-answer {'x': 160, 'y': 310.375, 'width': 1120, 'height': 156.1875}
+rect 1440 face .facelift-compare {'x': 160, 'y': 492.5625, 'width': 1120, 'height': 927.875}
+rect 1440 face .facelift-compare img {'x': 276.1875, 'y': 606.0625, 'width': 434.8125, 'height': 286.046875}
+rect 390 face .comparison-hero {'x': 12, 'y': 33.78125, 'width': 366, 'height': 148.25}
+rect 390 face .facelift-answer {'x': 16, 'y': 190.03125, 'width': 358, 'height': 163.703125}
+dialog triggers 1440 ['共有する', 'URLをコピー', 'ヘッドライト', 'フロントグリル', 'ZSバンパー']
+rect 390 face .facelift-compare {'x': 0, 'y': 369.734375, 'width': 390, 'height': 924.34375}
+rect 390 face .facelift-compare img {'x': 23, 'y': 523.0625, 'width': 167, 'height': 109.859375}
+dialog triggers 390 ['横並び', '1台ずつ', '共有する', 'URLをコピー', 'ヘッドライト', 'フロントグリル', 'ZSバンパー', '']
+dialog 1440 1
+dialog 390 1
+390 compare {'path': '/choose-two-vehicles.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/choose-two-vehicles.html', 'noindex': False, 'h1': '車種・グレード比較と保有費シミュレーター', 'kind': 'hub', 'ads': [], 'lcp': 1428, 'cls': 0}
+1440 compare {'path': '/choose-two-vehicles.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/choose-two-vehicles.html', 'noindex': False, 'h1': '車種・グレード比較と保有費シミュレーター', 'kind': 'hub', 'ads': [], 'lcp': 2240, 'cls': 0.01111741255144033}
+390 parking {'path': '/parking-clearance.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/parking-clearance.html', 'noindex': False, 'h1': '車体寸法と駐車スペースを比べる', 'kind': 'calculator', 'ads': [], 'lcp': 2424, 'cls': 0.039192094044390745}
+parking inputs 9 61
+390 article {'path': '/alphard-10-2002-as-ms-ff-eight-fuel-garage.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/alphard-10-2002-as-ms-ff-eight-fuel-garage.html', 'noindex': False, 'h1': '2002年アルファードG ASとMS｜FF・8人の燃料と車庫', 'kind': 'guide', 'ads': [], 'lcp': 1276, 'cls': 0.00
+index 6
+index target https://carvista.test/alphard-10-2002-as-ms-ff-eight-fuel-garage.html#cv-heritage-section-1
+390 cost {'path': '/car-tax-insurance-maintenance-budget.html', 'failures': [], 'width': 390, 'scroll': 390, 'canonical': 'https://carvista.jp/car-tax-insurance-maintenance-budget.html', 'noindex': False, 'h1': '車の維持費を比較する前に｜税・保険・整備費の見積り方', 'kind': 'calculator', 'ads': [{'href': 'https://px.a8.net/svt/ejp?a8
+1440 parking {'path': '/parking-clearance.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/parking-clearance.html', 'noindex': False, 'h1': '車体寸法と駐車スペースを比べる', 'kind': 'calculator', 'ads': [], 'lcp': 1668, 'cls': 0.023125682281368555}
+index 11
+index target https://carvista.test/car-tax-insurance-maintenance-budget.html#lease-ownership-title
+network 390 Counter({'www19.a8.net': 2, 'www15.a8.net': 1})
+parking inputs 9 61
+1440 article {'path': '/alphard-10-2002-as-ms-ff-eight-fuel-garage.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/alphard-10-2002-as-ms-ff-eight-fuel-garage.html', 'noindex': False, 'h1': '2002年アルファードG ASとMS｜FF・8人の燃料と車庫', 'kind': 'guide', 'ads': [], 'lcp': 1204, 'cls': 0.
+index 6
+index target https://carvista.test/alphard-10-2002-as-ms-ff-eight-fuel-garage.html#cv-heritage-section-1
+1440 cost {'path': '/car-tax-insurance-maintenance-budget.html', 'failures': [], 'width': 1440, 'scroll': 1440, 'canonical': 'https://carvista.jp/car-tax-insurance-maintenance-budget.html', 'noindex': False, 'h1': '車の維持費を比較する前に｜税・保険・整備費の見積り方', 'kind': 'calculator', 'ads': [{'href': 'https://px.a8.net/svt/ejp?
+index 11
+index target https://carvista.test/car-tax-insurance-maintenance-budget.html#lease-ownership-title
+network 1440 Counter({'www19.a8.net': 2, 'www15.a8.net': 1})

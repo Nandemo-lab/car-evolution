@@ -1,0 +1,5 @@
+delay 390 5.5 False 7432 0.026814966006210552 [] {'enhanced': True, 'static': False, 'staticVisible': False, 'ready': 'true', 'selected': '4代目\n90系\n2022–現在\n選択中'}
+delay 390 0 True 6952 0 [] {'enhanced': False, 'static': True, 'staticVisible': True, 'ready': None, 'selected': None}
+delay 1440 5.5 False 4468 0.022650778688030476 [] {'enhanced': True, 'static': False, 'staticVisible': False, 'ready': 'true', 'selected': '4代目\n90系\n2022–現在\n選択中'}
+delay 390 0 False 4852 0 [] {'enhanced': True, 'static': False, 'staticVisible': False, 'ready': 'true', 'selected': '4代目\n90系\n2022–現在\n選択中'}
+delay 1440 0 False 4820 0.021628806031780478 [] {'enhanced': True, 'static': False, 'staticVisible': False, 'ready': 'true', 'selected': '4代目\n90系\n2022–現在\n選択中'}

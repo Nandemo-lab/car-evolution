@@ -1,0 +1,18 @@
+{
+  "candidate_sha":"cbcc232f3c577c2c4915adf2d562c230eef60d8c",
+  "candidate":"HERITAGE v12",
+  "scoring":"Three separate AI specialist reviewers; no manipulation of score thresholds; each inspected actual isolated Chromium and performed representative interactions independently.",
+  "rounds":[
+    {"version":"v7","art_director":79,"mobile_ux":82,"motion":80},
+    {"version":"v10","art_director":87,"mobile_ux":88,"motion":90},
+    {"version":"v11","art_director":90,"mobile_ux":90,"motion":89},
+    {"version":"v12","art_director":90,"mobile_ux":90,"motion":90}
+  ],
+  "final":{
+    "art_director":{"items":[9,9,9,9,9,9,9,9,9,9],"total":90,"normal_vehicle_mobile_cls":[0.02681,0.02728],"delayed_vehicle_mobile_cls":[0.02681,0.02713],"normal_vehicle_desktop_cls":[0.02163,0.02163],"delayed_vehicle_desktop_cls":0.02186,"forced_module_failure_cls":0.32109},
+    "mobile_ux":{"items":[9,9,9,9,9,9,9,9,9,9],"total":90,"normal_vehicle_mobile_cls":0,"normal_vehicle_desktop_cls":0.021629,"delayed_5_5s_vehicle_mobile_cls":0.026815,"delayed_5_5s_vehicle_desktop_cls":0.022651,"forced_module_failure_mobile_cls":0},
+    "motion":{"items":[9,9,9,9,9,9,9,9,9,9],"total":90,"normal_vehicle_desktop_cls":0.021859,"delayed_4s_vehicle_desktop_cls":[0.021859,0.021883],"forced_module_failure_cls":0.12647,"zoom_scale":1.95,"normal_transition_ms":180,"reduced_motion_transition_ms":0}
+  },
+  "design_pass":true,
+  "known_limits":["AI specialist role reviews, not three external human professionals","Local Chromium only; real user mobile network, field CWV/INP, iOS device and screen reader not fully measured","Forced JS network failure correctly restores static content but may incur one-time CLS","27 SEO locked routes maintain exact HTML","Production remains unchanged"]
+}

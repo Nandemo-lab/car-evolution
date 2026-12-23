@@ -1,0 +1,21 @@
+{
+  "access_mode": "custom",
+  "role": "owner",
+  "allowed_users": [
+    {
+      "role": "owner"
+    }
+  ],
+  "allowed_groups_count": 0,
+  "external_count": 0,
+  "current_live_url": "https://carvista-heritage-refinement-preview.daichiiii-24.chatgpt.site",
+  "latest_version_number": 3,
+  "version_number": 3,
+  "source": {
+    "commit_sha": "f84afd0e49ea86a1654f45e431a2f80417f9e3b4"
+  },
+  "archive_content_hash": "sha256:80828f6151579b05f10caf3e631f21c6f81b1cc2da89e488051bcbd54ffdf9fd",
+  "archive_file_count": 1509,
+  "deployment_id": "appgdep_6b2b28ef18008191a3ea51a9e8efce3c",
+  "platform_screenshot_generated": true
+}

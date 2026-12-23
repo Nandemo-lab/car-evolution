@@ -1,0 +1,11 @@
+{
+  "project_id": "appgprj_6b2b1952cef481918130ac924c40f666",
+  "version_id": "appgprj_6b2b1952cef481918130ac924c40f666~appgver_04c5b572ae9481918849ceaa38ee3724",
+  "deployment_id": "appgdep_6b2b28ef18008191a3ea51a9e8efce3c",
+  "status": "succeeded",
+  "url": "https://carvista-heritage-refinement-preview.daichiiii-24.chatgpt.site",
+  "source_commit": "f84afd0e49ea86a1654f45e431a2f80417f9e3b4",
+  "owner_only": true,
+  "noindex": true,
+  "production": false
+}
