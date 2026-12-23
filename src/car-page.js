@@ -470,7 +470,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
   const heading = document.createElement('div')
   heading.className = 'timeline-heading'
   heading.innerHTML = `
-    <div><strong>世代を選んで見比べる</strong><span>選ぶと、下の大きな画像・型式・販売期間が切り替わります</span></div>
+    <div><strong>${vehicleName === 'JIMNY FAMILY' ? '車種区分を選んで見比べる' : '世代を選んで見比べる'}</strong><span>選ぶと、下の大きな画像・型式・販売期間が切り替わります</span></div>
     <b class="timeline-current" id="timeline-current" aria-live="polite">${generationLabel(defaultIndex, generations[defaultIndex])}を表示中</b>
   `
   nav.appendChild(heading)
@@ -781,7 +781,7 @@ function initCompare(generations, vehicleName) {
 
   stage.tabIndex = 0
   stage.setAttribute('role', 'slider')
-  stage.setAttribute('aria-label', `${vehicleName}の新旧画像を比較`)
+  stage.setAttribute('aria-label', `${vehicleName}${vehicleName === 'JIMNY FAMILY' ? 'の車種区分の画像を比較' : 'の新旧画像を比較'}`)
 
   // Match the slider canvas to the selected newer image. Both layers use
   // `contain`, so even a mixed-ratio pair remains fully visible rather
@@ -818,11 +818,11 @@ function initCompare(generations, vehicleName) {
     </button>
     <div class="compare-picker" id="compare-picker">
       <div class="compare-picker-row">
-        <span class="compare-picker-label">旧</span>
+        <span class="compare-picker-label">${vehicleName === 'JIMNY FAMILY' ? '左' : '旧'}</span>
         <div class="compare-picker-chips" id="compare-picker-left"></div>
       </div>
       <div class="compare-picker-row">
-        <span class="compare-picker-label">新</span>
+        <span class="compare-picker-label">${vehicleName === 'JIMNY FAMILY' ? '右' : '新'}</span>
         <div class="compare-picker-chips" id="compare-picker-right"></div>
       </div>
     </div>
