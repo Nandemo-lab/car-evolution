@@ -65,3 +65,18 @@
   }
   #car-page > .hero[data-cv-hero-frame] .hero-copy .tagline {font-size:15px;margin-top:14px}
 }
+
+/* R9 contact-sheet review. Keep source artwork, camera angle, silhouette and
+   approved scale. Lift only the presentation luminance of reviewed dark cars;
+   never apply the filter to historical comparison or full-size source images. */
+#car-page > .hero[data-cv-hero-frame] .cv-hero-art #hero-image {
+  filter: brightness(var(--cv-hero-brightness,1));
+}
+@media(min-width:700px){
+  #car-page > .hero[data-cv-hero-frame] .hero-copy {
+    align-self:center;
+    padding-block:clamp(25px,4vw,58px);
+  }
+  #car-page > .hero[data-cv-hero-frame] .hero-copy .eyebrow {min-height:0}
+  #car-page > .hero[data-cv-hero-frame] .hero-copy h1 {margin-top:12px}
+}

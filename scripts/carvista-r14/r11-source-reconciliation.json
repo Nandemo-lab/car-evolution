@@ -1,0 +1,260 @@
+{
+  "base": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "baseTree": "199a1ddd8d2497fa5dcb4763d14f36dc1daee0eb",
+  "releaseControl": "6c7d590f7d08ca79c2d52714f63c6b66681a5a98",
+  "r11Source": "bdc3db26f961d3efacf8a4f8ffab0fa35fe89d25",
+  "r11Tree": "c6554f853318031c51bb018657f68ec60251b882",
+  "paths": [
+    {
+      "path": "choose-two-vehicles.html",
+      "old": "acb7c46e93c81d1914e05e4d4e0074493b654111",
+      "new": "5b9d1cd6185c6d5b618ab2289fefd1929b70620f",
+      "mode": "100644"
+    },
+    {
+      "path": "compare-voxy-noah.html",
+      "old": "106d35fc1c844bcaaccdb7b0ab488b87d0c1ed79",
+      "new": "cfea5fe7ffa2b38a60f6bdedef5c35c2cc061e8d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/operations/individual-editorial-cards-20261223.json",
+      "old": null,
+      "new": "b6d9698bb902d9afb88c81686be684643cf3948e",
+      "mode": "100644"
+    },
+    {
+      "path": "nbox-jf5-delicamini-ba-daytrip.html",
+      "old": "563665bcaeb36fde42850f676990da6a63b472e3",
+      "new": "22c7e98ca72726712fa0ec7b4bfee72f1059c422",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/design-polish-r5.mjs",
+      "old": null,
+      "new": "9d0653aa99f5363df2b67b5e4831dc5c47cb95fc",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/individual-editorial-cards.mjs",
+      "old": null,
+      "new": "d85fc1b8af4f25b522f683e7bf5ea02a0d071372",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/reading-experience.mjs",
+      "old": null,
+      "new": "1e5798c016c5f671b30830da3c742047dffce8b6",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/ux-renewal.mjs",
+      "old": "2f41bc7fe2bf9139fa46bacd6d6a8bf9ddc17985",
+      "new": "4e818fcf5e30b5fb1b05d2a64cadb1308c217155",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/vehicle-hero-presentation.mjs",
+      "old": "56f737662b6e29cb3466adf9f66a00ec9bbf2cba",
+      "new": "ed79fc33e27bc2f41bb41aa4496e9e70b09cac1c",
+      "mode": "100644"
+    },
+    {
+      "path": "src/balloon-loan-compare-page.js",
+      "old": "fd7c69a90e257fdd8b3f53bf179415e2011185d9",
+      "new": "a104d96918d11d178d383b7c44f93fa23ed7b9ab",
+      "mode": "100644"
+    },
+    {
+      "path": "src/balloon-loan-ui-r5.css",
+      "old": null,
+      "new": "4e9f32d130201f280a37f52d9a65ef4aa29e6946",
+      "mode": "100644"
+    },
+    {
+      "path": "src/balloon-loan-ui-r5.js",
+      "old": null,
+      "new": "0864acfbfe37f51e4aa9de627ad46e815448d01b",
+      "mode": "100644"
+    },
+    {
+      "path": "src/buyer-planning-ui.js",
+      "old": "3d0987cb9fdd8fc6cccd3859203d12f1eccadec3",
+      "new": "d6a1e3bfabb0daa3436ae0952e6c9c868674bd28",
+      "mode": "100644"
+    },
+    {
+      "path": "src/car-detail-design-r5.js",
+      "old": null,
+      "new": "4a816d4424768d7870c0025cf788576a982e4116",
+      "mode": "100644"
+    },
+    {
+      "path": "src/car-page.css",
+      "old": "20501d8f6343edea04bc7b87819dd4fd3e30d047",
+      "new": "b6ef478c5bcea03d4dc4ac3c2796fafa7b95640c",
+      "mode": "100644"
+    },
+    {
+      "path": "src/car-page.js",
+      "old": "613ce8b77cf89a92e0775f52fabe131176bdd4f1",
+      "new": "438363d0a8cc7d0eec52dc4760bdbec146e3ae71",
+      "mode": "100644"
+    },
+    {
+      "path": "src/cars/jimny.js",
+      "old": "2711059aee732076595a49405dbc78d82b30bd9a",
+      "new": "4930faecc397d48a5e1fb00b9bccf99bb14a30df",
+      "mode": "100644"
+    },
+    {
+      "path": "src/compare-workspace-vnext.css",
+      "old": null,
+      "new": "17e03bb2cdc3db3b98311e2441c4cb4a43c01e88",
+      "mode": "100644"
+    },
+    {
+      "path": "src/compare-your-cars.js",
+      "old": "9e973f8dc21df26f7229fcc9fb74ebafb7300938",
+      "new": "02a4cbbd196773040b5ded02466f417b6e6a64b5",
+      "mode": "100644"
+    },
+    {
+      "path": "src/data/comparisons/alphard-30-vs-40.js",
+      "old": "3f640b188949a98dc3d5b7df49d10c5c87ed6622",
+      "new": "f0a0b64288a0a0ee3deab2301b3cb633415b54a4",
+      "mode": "100644"
+    },
+    {
+      "path": "src/purchase-results-vnext.css",
+      "old": null,
+      "new": "dbcf8a02ba24c01c3990904c79e1af8fcd2e2630",
+      "mode": "100644"
+    },
+    {
+      "path": "src/ux-adventure.css",
+      "old": "e79db69801fdad23e3c28d943e523bdfb78c8680",
+      "new": "05a59ce7c85a6e432d3b77217a08842ad1a0b85e",
+      "mode": "100644"
+    },
+    {
+      "path": "src/ux-vehicle-runtime.js",
+      "old": "aad05a94b0084bd793a062a315e709e9b54d07be",
+      "new": "b8610758fa8873b52c0adf3c6fe300812c66e26d",
+      "mode": "100644"
+    },
+    {
+      "path": "src/vehicle-hero-presentation.css",
+      "old": "84eb5e35e6f79dc7a44ed86d88659e4b4ad416d1",
+      "new": "f3fb701c2e3ed93fa2cc4dda3c6f08add00b0b91",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/design-polish-r5.test.js",
+      "old": null,
+      "new": "0061b0eae7a42978348db85e93d478bc8c8864af",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/design-polish-r8-alphard.test.js",
+      "old": null,
+      "new": "55b50281fe0fa078be182b461e174e87e364973a",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/purchase-results-vnext.test.js",
+      "old": null,
+      "new": "33b7f661813474f63a01244f1593294acb91959b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/reading-experience.test.js",
+      "old": null,
+      "new": "d3db4ef1be4ff4de126e4e8e0c4109d50bd942b3",
+      "mode": "100644"
+    },
+    {
+      "path": "vite.config.js",
+      "old": "1e05e2a45a60e2aaa0d9791b482d20a3b24692df",
+      "new": "a56e8166b27cb99d4063a3dc9cea0aee1cac9066",
+      "mode": "100644"
+    }
+  ],
+  "notCarried": [
+    {
+      "path": ".github/workflows/carvista-r10-editorial-flow.yml",
+      "sha": "bf50336a645d0e069ecbeb4913736a5aa29fa697",
+      "reason": "never change workflow or launch CI"
+    },
+    {
+      "path": ".github/workflows/carvista-r11-compare-readability.yml",
+      "sha": "dc38eb5b54fc15e875b9ec9facf73a9898286351",
+      "reason": "never change workflow or launch CI"
+    },
+    {
+      "path": ".github/workflows/carvista-r8-browser-isolated.yml",
+      "sha": "b986b8ff21958e9437326ea6915792a8f025418e",
+      "reason": "never change workflow or launch CI"
+    },
+    {
+      "path": ".github/workflows/carvista-r9-review-polish.yml",
+      "sha": "30b5f4def41937389c147ca7ec01b8d0fdad8250",
+      "reason": "never change workflow or launch CI"
+    },
+    {
+      "path": "docs/operations/ux-20261223/r7-browser-blocker.json",
+      "sha": "9282795537dd35887a9b56ced2b1860950f634e9",
+      "reason": "handoff record not production source"
+    },
+    {
+      "path": "docs/operations/ux-20261223/r7-design-polish-handoff.md",
+      "sha": "60b5c915733ea50f2b9160a249099b23cd244930",
+      "reason": "handoff record not production source"
+    },
+    {
+      "path": "docs/operations/ux-20261223/r7-preservation-result.json",
+      "sha": "3e107644391b70e85c2a06fc3d4b66e19b303331",
+      "reason": "handoff record not production source"
+    },
+    {
+      "path": "docs/operations/ux-20261223/r8-browser-isolated-handoff.md",
+      "sha": "0ac9f63e50f508ce79a51b27fd70b7636ecab5dd",
+      "reason": "handoff record not production source"
+    },
+    {
+      "path": "scripts/create-vehicle-design-review.py",
+      "sha": "28a74f9a4d5cff425ba90101973d969af773d68e",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/preserve-protected-r6.py",
+      "sha": "0d49a23cab822113d159a2846871fcb7c9dcef80",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/r8-browser-gate.mjs",
+      "sha": "ce1f01f0b0ec8ccd1f6eb7742a4f197d8b60d4b8",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/r8-full-sweep.mjs",
+      "sha": "b0a96c450a1c1ad98785394399329822a9d98b15",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/stage-ad-gate.mjs",
+      "sha": "cdaf4acd9982d5b7d4bd7c3aae86f3d137ba6d44",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/stage-gate.py",
+      "sha": "54bddb23c46109c518d9476d9ad33abd636856ec",
+      "reason": "test harness not runtime source"
+    },
+    {
+      "path": "scripts/stage-http-gate.py",
+      "sha": "bcfb5ee402ce08b36ab82fe750dccd00f1122715",
+      "reason": "test harness not runtime source"
+    }
+  ]
+}

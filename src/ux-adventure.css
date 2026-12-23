@@ -193,7 +193,7 @@ main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#c2cedb;m
 /* Review 2: shorten the path from choice to visible feedback. */
 main[data-cv-ux=vehicle] #detail{border-top:2px solid var(--cv-mint);scroll-margin-top:12px}
 main[data-cv-ux=vehicle] .timeline-item:active{border-color:var(--cv-mint);box-shadow:0 0 0 2px var(--cv-mint)}
-main[data-cv-ux=hub] #custom-compare-result:not([hidden]),main[data-cv-ux=calculator] #parking-clearance-result:not([hidden]){border-top-color:var(--cv-accent)}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:not([hidden]),main[data-cv-ux=calculator] #parking-clearance-result:not([hidden]){border-top-color:var(--cv-accent)}
 @media(max-width:699px){
  main[data-cv-ux=hub] .guide-nav{margin-bottom:0}
  main[data-cv-ux=hub] .guide-hero{padding:4px 0 12px;margin-bottom:12px}
@@ -221,12 +221,12 @@ main[data-cv-ux=hub] #custom-compare-result:not([hidden]),main[data-cv-ux=calcul
 /* Result feedback appears only once an actual result exists. The new heading
    is created by the existing calculation, so the state can be communicated
    without changing its data or the existing aria-live announcement. */
-main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff),
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff),
 main[data-cv-ux=calculator] #parking-clearance-result:has(>h2){border-top:2px solid var(--cv-accent);padding-top:10px}
-main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff)>h2,
 main[data-cv-ux=calculator] #parking-clearance-result>h2{color:var(--cv-accent)}
 @media(prefers-reduced-motion:no-preference){
- main[data-cv-ux=hub] #custom-compare-result:has(.cv-ux-quick-diff)>h2,
+ main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result:has(.cv-ux-quick-diff)>h2,
  main[data-cv-ux=calculator] #parking-clearance-result>h2{animation:cv-result-arrive .15s ease-out both}
  @keyframes cv-result-arrive{from{color:#f1f5fb}to{color:var(--cv-accent)}}
 }
@@ -343,3 +343,67 @@ main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)> :not(.hero):not(.c
 main[data-cv-ux=vehicle]>.cv-vehicle-load-status{display:none}
 main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#c2cedb;pointer-events:none}
 main[data-cv-ux=calculator] #parking-spec-query::placeholder{color:#c2cedb;opacity:1}
+
+/* R9 review polish: exact values, coherent titles, unobstructed form actions. */
+main[data-cv-ux=hub] .cv-ux-quick-diff {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+main[data-cv-ux=hub] .cv-ux-quick-diff li {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;min-width:0}
+main[data-cv-ux=hub] .cv-ux-quick-diff .cv-diff-label {font-size:14px;color:var(--cv-secondary)}
+main[data-cv-ux=hub] .cv-diff-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-variant-numeric:tabular-nums}
+main[data-cv-ux=hub] .cv-diff-pair>span {display:block;font-size:16px;color:var(--cv-ink);font-weight:700;overflow-wrap:anywhere}
+main[data-cv-ux=hub] .cv-diff-pair small {font-size:12px;color:var(--cv-secondary);font-weight:500}
+main[data-cv-ux=hub] .cv-ux-quick-diff strong {font-size:13px}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1 {text-wrap:pretty;word-break:normal;overflow-wrap:break-word;line-break:strict}
+main[data-cv-ux] .guide-nav>a:first-child[href="/"],main[data-cv-ux] .comparison-home {font-size:22px;font-weight:700;letter-spacing:-.04em;color:var(--cv-ink)}
+@media(max-width:699px){
+ main[data-cv-ux=hub] .cv-ux-quick-diff{grid-template-columns:minmax(0,1fr)}
+ /* Do not obscure numeric fields or submit buttons. Keep page-top navigation
+    available in the footer and normal browser scrolling. */
+ body[data-cv-adventure]:has(main[data-cv-ux=hub],main[data-cv-ux=calculator]) .mobile-scroll-top{position:static;margin:16px auto;display:block}
+ body[data-cv-adventure]:has(main[data-cv-ux=hub],main[data-cv-ux=calculator]) .mobile-scroll-top[aria-hidden=true]{display:none}
+}
+
+/* Compact, aligned comparison rows rather than repeating large cards.
+   Existing figures, units, differences and downstream actions stay intact. */
+main[data-cv-ux=hub] .cv-ux-quick-diff {display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-block:12px 18px}
+main[data-cv-ux=hub] .cv-ux-quick-diff li{
+ display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 10px;
+ padding:12px 2px;min-height:0;margin:0;border:0;border-top:1px solid var(--cv-line,#455b73);background:none;border-radius:0;box-shadow:none
+}
+main[data-cv-ux=hub] .cv-ux-quick-diff li:last-child{border-bottom:1px solid var(--cv-line,#455b73)}
+main[data-cv-ux=hub] .cv-diff-pair{grid-column:2;grid-row:1}
+main[data-cv-ux=hub] .cv-ux-quick-diff li>strong{grid-column:2;line-height:1.45}
+@media(min-width:700px){
+ main[data-cv-ux=hub] .cv-ux-quick-diff li{grid-template-columns:80px minmax(0,1fr) minmax(150px,.7fr);align-items:baseline}
+ main[data-cv-ux=hub] .cv-ux-quick-diff li>strong{grid-column:3;grid-row:1}
+}
+
+/* Catalogue: compact matching results, with an explicit next action inside
+   the catalogue rather than a floating overlay covering data entry. */
+main[data-cv-ux=hub] .cv-catalog-progress{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:10px 12px;background:var(--cv-surface,#14253b);border:1px solid var(--cv-line,#455b73);font-size:14px}
+main[data-cv-ux=hub] .cv-catalog-progress[data-ready]{position:sticky;top:70px;z-index:3}
+main[data-cv-ux=hub] .cv-catalog-progress a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--cv-gold,#d9ff52);color:#111f28;border-radius:4px;font-weight:700;text-decoration:none}
+main[data-cv-ux=hub] .cv-catalog-progress p{width:100%;margin:0;font-size:13px;line-height:1.6}
+main[data-cv-ux=hub] .cv-catalog-spec{display:grid;gap:2px;line-height:1.45;min-width:0}
+main[data-cv-ux=hub] .cv-catalog-spec span{font-size:13px;color:var(--cv-secondary)}
+main[data-cv-ux=hub] .cv-catalog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+main[data-cv-ux=hub] .cv-catalog-actions button{margin:0;border:1px solid var(--cv-line,#455b73);background:transparent;color:var(--cv-ink);font-size:13px;padding-inline:9px;min-height:44px}
+main[data-cv-ux=hub] .cv-catalog-actions button[data-verified-add]:not(:disabled){background:var(--cv-gold,#d9ff52);color:#111f28;border-color:var(--cv-gold,#d9ff52);font-weight:700}
+main[data-cv-ux=hub] .cv-catalog-actions a{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
+#buyer-planning .cv-own-eligibility:not([hidden]){padding:12px;border-left:4px solid #ffcb70;background:var(--cv-surface,#14253b);line-height:1.7;color:var(--cv-ink,#f1f5fb)}
+main[data-cv-ux=hub] .cv-catalog-eligibility{font-size:12px;line-height:1.5;color:#c2cedb}
+
+/* The comparison bundle also provides a four-column desktop grid with an
+   ID-scoped selector. Keep result rows spanning the full width at every
+   breakpoint; otherwise the numeric pair can shrink to zero. */
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff{
+  grid-template-columns:minmax(0,1fr);
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-ux-quick-diff > li{
+  width:100%;min-width:0;
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-diff-pair{
+  min-width:0;align-items:baseline;
+}
+main[data-cv-ux=hub].cv-comparison-workspace #custom-compare-result .cv-diff-pair > span{
+  min-width:0;overflow-wrap:normal;word-break:normal;
+}

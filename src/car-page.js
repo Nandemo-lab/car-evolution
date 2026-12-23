@@ -7,6 +7,7 @@ import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { selectQuickGuideContent } from './static-quick-guide.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
+import { renderIndexedDots, buildAnnotationList, comparisonSplitForKey } from './car-detail-design-r5.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
 import { availableComparisonSpecs } from './compare-selection.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
@@ -469,7 +470,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
   const heading = document.createElement('div')
   heading.className = 'timeline-heading'
   heading.innerHTML = `
-    <div><strong>世代を選んで見比べる</strong><span>選ぶと、下の大きな画像・型式・販売期間が切り替わります</span></div>
+    <div><strong>${vehicleName === 'JIMNY FAMILY' ? '車種区分を選んで見比べる' : '世代を選んで見比べる'}</strong><span>選ぶと、下の大きな画像・型式・販売期間が切り替わります</span></div>
     <b class="timeline-current" id="timeline-current" aria-live="polite">${generationLabel(defaultIndex, generations[defaultIndex])}を表示中</b>
   `
   nav.appendChild(heading)
@@ -512,6 +513,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
       // generation and never moves, so that card keeps a quiet cue even
       // once browsing an older one has dimmed it back down.
     }
+    if (!isStatic) btn.setAttribute('aria-pressed', String(index === defaultIndex))
     if (index === newestIndex) btn.dataset.latest = 'true'
     const label = generationLabel(index, gen)
     btn.setAttribute('aria-label', `${label} ${gen.title} ${gen.yearRange}を表示`)
@@ -567,9 +569,7 @@ const VISUAL_IMAGE_PCT = 74
 const toVisualY = (y) => VISUAL_MARGIN_PCT + (y / 100) * VISUAL_IMAGE_PCT
 
 export function renderDots(container, annotations) {
-  container.innerHTML = annotations
-    .map((a) => `<span class="annotation-dot" style="left:${a.x}%;top:${a.y}%"></span>`)
-    .join('')
+  renderIndexedDots(container, annotations)
 }
 
 export function renderCallouts(container, annotations) {
@@ -653,12 +653,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     refs.quickFacts.replaceChildren()
     const heading = document.createElement('strong')
     heading.textContent = gen.image ? '画像で見るポイント' : '型式と仕様で選ぶ'
-    const list = document.createElement('ul')
-    ;(gen.annotations || []).slice(0, 3).forEach((annotation) => {
-      const item = document.createElement('li')
-      item.textContent = annotation.label.replace(/<[^>]+>/g, '')
-      list.appendChild(item)
-    })
+    const list = buildAnnotationList(gen.annotations || [], Boolean(gen.image))
     refs.quickFacts.append(heading, list)
     const verified = availableComparisonSpecs(slug, index).filter(spec => spec.source && spec.grade && spec.code)
     if (verified.length) {
@@ -666,7 +661,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
       link.setAttribute('data-generation-candidates', '')
       link.href = `/choose-two-vehicles.html?${new URLSearchParams({
         leftCar: slug, leftGeneration: String(index), vehicleQuery: `${vehicleName} ${gen.title}`,
-      })}`
+      })}#verified-vehicle-finder`
       link.textContent = `${gen.title}の確認済み仕様${verified.length}件から購入候補を絞る`
       link.addEventListener('click', () => trackEvent('open_generation_candidates', {
         vehicle: vehicleName, generation: index + 1, verified_count: verified.length,
@@ -700,8 +695,11 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     refs.title.textContent = gen.title
     refs.code.textContent = gen.code
     refs.period.textContent = gen.period
-    renderDots(refs.dots, gen.annotations)
-    renderCallouts(refs.callouts, gen.annotations)
+    // Verified historical generations can deliberately have no image or annotations.
+    // Keep the textual specifications and the new selection usable without inventing callouts.
+    const annotations = Array.isArray(gen.annotations) ? gen.annotations : []
+    renderDots(refs.dots, annotations)
+    renderCallouts(refs.callouts, annotations)
     renderQuickFacts(gen, index)
     renderFacelift(refs, gen.facelift)
   }
@@ -714,6 +712,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
 
     document.querySelectorAll('.timeline-item').forEach((btn) => {
       btn.setAttribute('aria-current', String(Number(btn.dataset.gen) === index))
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.gen) === index))
     })
     const current = document.getElementById('timeline-current')
     if (current) current.textContent = `${generationLabel(index, gen)}を表示中`
@@ -782,7 +781,7 @@ function initCompare(generations, vehicleName) {
 
   stage.tabIndex = 0
   stage.setAttribute('role', 'slider')
-  stage.setAttribute('aria-label', `${vehicleName}の新旧画像を比較`)
+  stage.setAttribute('aria-label', `${vehicleName}${vehicleName === 'JIMNY FAMILY' ? 'の車種区分の画像を比較' : 'の新旧画像を比較'}`)
 
   // Match the slider canvas to the selected newer image. Both layers use
   // `contain`, so even a mixed-ratio pair remains fully visible rather
@@ -819,11 +818,11 @@ function initCompare(generations, vehicleName) {
     </button>
     <div class="compare-picker" id="compare-picker">
       <div class="compare-picker-row">
-        <span class="compare-picker-label">旧</span>
+        <span class="compare-picker-label">${vehicleName === 'JIMNY FAMILY' ? '左' : '旧'}</span>
         <div class="compare-picker-chips" id="compare-picker-left"></div>
       </div>
       <div class="compare-picker-row">
-        <span class="compare-picker-label">新</span>
+        <span class="compare-picker-label">${vehicleName === 'JIMNY FAMILY' ? '右' : '新'}</span>
         <div class="compare-picker-chips" id="compare-picker-right"></div>
       </div>
     </div>
@@ -869,11 +868,13 @@ function initCompare(generations, vehicleName) {
     pickerLeft.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === oldIndex))
+      chip.setAttribute('aria-pressed', String(i === oldIndex))
       chip.disabled = rank.get(i) >= rank.get(rightIndex)
     })
     pickerRight.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === newIndex))
+      chip.setAttribute('aria-pressed', String(i === newIndex))
       chip.disabled = rank.get(i) <= rank.get(leftIndex)
     })
 
@@ -941,9 +942,12 @@ function initCompare(generations, vehicleName) {
     overlay.style.clipPath = `inset(0 ${100 - split}% 0 0)`
     divider.style.left = `${split}%`
     stage.setAttribute('aria-valuenow', String(Math.round(split)))
+    stage.setAttribute('aria-valuetext', `${older?.title || '旧モデル'} ${Math.round(split)}%、${newer?.title || '新モデル'} ${100 - Math.round(split)}%`)
   }
 
   function animateSplit(keyframes, onDone) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) { onDone?.(); return }
     // keyframes: [[value, durationMs], ...] played in sequence
     let i = 0
     function playNext() {
@@ -952,6 +956,7 @@ function initCompare(generations, vehicleName) {
       const start = split
       const startTime = performance.now()
       function step(now) {
+        if (sliderInteracted || motion.matches) return
         const t = Math.min(1, (now - startTime) / duration)
         const eased = 1 - Math.pow(1 - t, 3)
         setSplit(start + (target - start) * eased)
@@ -985,10 +990,17 @@ function initCompare(generations, vehicleName) {
   let pointerStart = null
   let hintPlayed = false
   let sliderInteracted = false
+  let sliderTracked = false
+  stage.addEventListener('dragstart', event => event.preventDefault())
   stage.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return
+    // Images must not trigger Chromium's native HTML image drag.
+    if (event.pointerType === 'mouse') { event.preventDefault(); stage.focus({preventScroll:true}) }
     hintPlayed = true
     dismissHint()
     pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    // Cancel the demonstration immediately; it must never fight the user.
+    sliderInteracted = true
   })
   stage.addEventListener('pointermove', (event) => {
     if (pointerStart && !dragging) {
@@ -999,8 +1011,8 @@ function initCompare(generations, vehicleName) {
       dragging = true
       stage.classList.add('is-dragging')
       stage.setPointerCapture(pointerStart.id)
-      if (!sliderInteracted) {
-        sliderInteracted = true
+      if (!sliderTracked) {
+        sliderTracked = true
         trackEvent('interact_generation_compare_slider', {
           vehicle: vehicleName,
           older_generation: older.numeral,
@@ -1012,13 +1024,31 @@ function initCompare(generations, vehicleName) {
     setSplit(splitFromPointerX(event.clientX))
   })
   const endPointer = () => { dragging = false; pointerStart = null; stage.classList.remove('is-dragging') }
-  stage.addEventListener('pointerup', endPointer)
+  stage.addEventListener('pointerup', event => {
+    if (pointerStart?.id === event.pointerId) {
+      const dx = Math.abs(event.clientX - pointerStart.x)
+      const dy = Math.abs(event.clientY - pointerStart.y)
+      if (dragging || (dx < 8 && dy < 8)) {
+        setSplit(splitFromPointerX(event.clientX))
+        if (!sliderTracked) {
+          sliderTracked = true
+          trackEvent('interact_generation_compare_slider', {
+            vehicle: vehicleName, older_generation: older.numeral, newer_generation: newer.numeral,
+          })
+        }
+      }
+    }
+    endPointer()
+  })
   stage.addEventListener('pointercancel', endPointer)
   stage.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    const nextSplit = comparisonSplitForKey(event.key, split)
+    if (nextSplit === null) return
     event.preventDefault()
+    sliderInteracted = true
+    hintPlayed = true
     dismissHint()
-    setSplit(split + (event.key === 'ArrowRight' ? 5 : -5))
+    setSplit(nextSplit)
   })
 
   // Default: latest generation vs. the one right before it.

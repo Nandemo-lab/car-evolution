@@ -21,7 +21,9 @@
     "audit:images": "node scripts/audit-image-integrity.mjs",
     "audit:browser": "node scripts/audit-browser.mjs",
     "audit:monetization": "node scripts/monetization-review.mjs",
-    "kpi:monetization": "node scripts/monthly-monetization-kpi.mjs"
+    "kpi:monetization": "node scripts/monthly-monetization-kpi.mjs",
+    "build:r14": "node scripts/carvista-r14-build.mjs",
+    "build:r14:locks": "node scripts/carvista-r14-build.mjs --preview-only-locks"
   },
   "devDependencies": {
     "vite": "^7.1.7"

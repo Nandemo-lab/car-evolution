@@ -18,7 +18,7 @@ const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-revi
 export const lockedPaths = new Set(lockDocument.lockReview.map(item => item.path))
 if (publicPaths.size !== 1018 || lockedPaths.size !== 27 || [...lockedPaths].some(p => !publicPaths.has(p))) throw new Error('CarVista UX baseline mismatch')
 // The source data is already the authority for the live vehicle engine.
-const vehicleInitial = new Map(await Promise.all([...publicPaths].filter(path => path.startsWith('/cars/') && !lockedPaths.has(path)).map(async path => {
+const vehicleInitial = new Map(await Promise.all([...publicPaths].filter(path => path.startsWith('/cars/') && (!lockedPaths.has(path) || process.env.CARVISTA_LOCKED_PREVIEW_ONLY === '1')).map(async path => {
   const slug = /^\/cars\/([a-z0-9-]+)\.html$/.exec(path)?.[1]
   if (!slug) return [path, null]
   try { return [path, (await import('../src/cars/'+slug+'.js')).default] }
@@ -371,6 +371,7 @@ export function uxRenewalPlugin(root){
   return { name:'carvista-ux-renewal-independent', transformIndexHtml:{ order:'post', handler(html,ctx){
     if(!ctx.filename)return html
     const route='/'+relative(root,ctx.filename).replaceAll('\\','/')
-    return applyUxRenewal(html,route)
+    // Explicit separate visual build only. Default release candidate keeps all 27 locks.
+    return applyUxRenewal(html,route,{includeLocked:process.env.CARVISTA_LOCKED_PREVIEW_ONLY === '1'})
   }}}
 }

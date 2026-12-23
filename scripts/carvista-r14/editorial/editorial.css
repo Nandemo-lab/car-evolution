@@ -1,0 +1,141 @@
+/* R14 — same black/gold visual language across editorial families.
+   Explicit surfaces prevent theme-dependent contrast. Scope only to transformed
+   main elements; controls and calculation templates are not globally changed. */
+.cv14-editorial{--cv14-bg:#101113;--cv14-ink:#f6f5f0;--cv14-muted:#c2c1bd;--cv14-surface:#1b1c20;--cv14-line:#393a40;--cv14-action:#d7b966;box-sizing:border-box;color:var(--cv14-ink);font-family:"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;background:var(--cv14-bg);max-width:none}
+body:has(.cv14-editorial){background:#101113}
+.cv14-editorial :is(p,li,figcaption,dt,dd,summary){color:inherit;line-height:1.75}
+.cv14-editorial :is(h1,h2,h3,h4,strong,b){color:var(--cv14-ink);letter-spacing:normal}
+.cv14-editorial a:not([class*="home"]){color:var(--cv14-action);text-underline-offset:.22em}
+.cv14-editorial :is(a,button,summary):focus-visible{outline:2px solid #e7c76f!important;outline-offset:3px}
+.cv14-editorial h1{font-weight:700!important;line-height:1.34!important;font-size:clamp(29px,3.1vw,48px)!important}
+.cv14-editorial h2{font-weight:700!important;line-height:1.4!important;font-size:clamp(23px,2vw,32px)!important;margin:0 0 16px}
+.cv14-editorial h3{font-size:clamp(17px,1.3vw,20px)!important;font-weight:600!important;line-height:1.5!important}
+.cv14-editorial :is(button,summary){min-height:44px}
+.cv14-editorial :is(.comparison-eyebrow,.static-fast-answer>p:first-child){font-size:12px!important;color:#bdbbb3!important;font-weight:600!important;letter-spacing:.03em!important}
+.cv14-editorial :is(.comparison-home,.guide-nav a){font-weight:600!important;color:var(--cv14-ink)!important;text-decoration:none}
+.cv14-guide.sibling-guide{width:min(1120px,100% - 48px)!important;margin:0 auto!important;padding:0 0 64px!important}
+.cv14-guide .guide-nav{width:100%;padding:20px 0;margin:0 0 32px;border-bottom:1px solid var(--cv14-line)}
+.cv14-guide .guide-hero{max-width:900px;margin:0 0 34px!important;padding:0}
+.cv14-guide .guide-hero h1{max-width:24ch!important;margin:0 0 20px!important}
+.cv14-guide .guide-hero p{font-size:17px;max-width:72ch;color:var(--cv14-muted)!important}
+.cv14-article-intro{margin:0 0 28px;background:var(--cv14-surface);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.cv14-guide .cv14-conclusion{border:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:0!important;min-width:0}
+.cv14-guide .cv14-conclusion h2{font-size:23px!important;color:var(--cv14-ink)!important}
+.cv14-guide .cv14-conclusion :is(p,li,span){font-size:16px!important;color:var(--cv14-ink)!important}
+.cv14-guide .cv14-conclusion .cv-reading-block{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.cv14-guide .cv14-intro-with-visual{display:grid;grid-template-columns: .9fr 1.1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.cv14-guide .cv14-lead-visual{border:0!important;padding:0!important;background:none!important;min-width:0;margin:0!important}
+.cv14-guide .cv14-lead-visual h2{font-size:20px!important}
+.cv14-guide figure{margin:0!important;background:#25262a!important;max-width:100%;color:#f6f5f0!important;border:0!important;border-radius:4px!important}
+.cv14-guide figure img{width:100%;height:auto;object-fit:contain;display:block}
+.cv14-guide figcaption{color:#deddd7!important;padding:10px 14px;font-size:13px!important}
+.cv14-guide .cv14-chapters{display:flex;align-items:stretch;gap:4px 20px;flex-wrap:wrap;border-block:1px solid var(--cv14-line);padding:12px 0;margin:0 0 44px}
+.cv14-guide .cv14-chapters a{font-size:14px;color:#deddd7!important;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;line-height:1.5}
+.cv14-guide>section{margin:44px 0!important;padding:0!important;box-shadow:none!important;border:0!important;background:none!important;scroll-margin-top:100px}
+.cv14-guide :is(.cv14-prose-section,.cv14-source-section)>:is(p,ul,ol){max-width:78ch;color:var(--cv14-muted)!important;font-size:16px;line-height:1.9}
+.cv14-guide .cv14-data-section>p{max-width:80ch;color:var(--cv14-muted)!important}
+.cv14-editorial :is(.table-scroll,.lc-table-wrap,.comparison-table-wrap){max-width:100%;overflow-x:auto;border:1px solid var(--cv14-line)!important;border-radius:4px!important;background:#17181a!important;scrollbar-color:#777 #17181a}
+.cv14-editorial table{color:var(--cv14-ink)!important;font-size:15px!important;border-collapse:collapse}
+.cv14-editorial table :is(th,td){background:#17181a!important;color:var(--cv14-ink)!important;border-color:#3a3b40!important;padding:12px!important}
+.cv14-editorial table th{font-weight:600!important;background:#242529!important}
+.cv14-editorial .cv14-next-section .guide-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.cv14-editorial .guide-actions a{border:1px solid #57564d!important;background:#1d1e21!important;color:#e2c677!important;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px!important;text-decoration:none}
+.cv14-editorial :is(.guide-footer,.comparison-trust,.policy){border-top:1px solid var(--cv14-line)!important;margin-top:64px!important;padding-block:24px!important;color:var(--cv14-muted)!important}
+.cv14-comparison{width:min(1120px,100% - 48px)!important;margin-inline:auto!important;padding:0 0 56px!important}
+.cv14-comparison .comparison-hero{margin:0 0 26px!important;padding:24px 0!important;max-width:100%!important;border-bottom:1px solid var(--cv14-line)!important;text-align:left}
+.cv14-comparison .cv14-conclusion{margin:0 0 32px!important;background:var(--cv14-surface)!important;border:0!important;border-radius:4px!important;padding:clamp(20px,3vw,36px)!important;color:var(--cv14-ink)!important}
+.cv14-comparison .cv14-conclusion>strong{display:block;font-size:clamp(20px,2.4vw,31px)!important;line-height:1.45!important}
+.cv14-comparison .cv14-conclusion :is(span,p,nav){color:#d0cfcb!important;font-size:15px}
+.cv14-comparison :is(.lc-car,.facelift-card,.comparison-grid>*){min-width:0;background:#1b1c20!important;color:var(--cv14-ink)!important;box-shadow:none!important;border:0!important;border-radius:4px!important;overflow:hidden}
+.cv14-comparison :is(.lc-car-visual,.facelift-card-image){background:#dedbd3!important;border:0!important}
+.cv14-comparison :is(.lc-car-visual,.facelift-card-image) img{width:100%!important;object-fit:contain!important;aspect-ratio:1.65/1!important;height:auto!important;display:block}
+.cv14-comparison :is(.lc-car-copy,.facelift-card-copy){background:#1b1c20!important;padding:14px!important}
+.cv14-comparison :is(.lc-car-copy,.facelift-card-copy) :is(p,small,summary,span){color:#e7e5df!important;font-size:14px!important}
+.cv14-comparison .facelift-card-image .facelift-image-disclosure{background:#242529!important;color:#f6f5f0!important;padding:8px!important;line-height:1.5;font-size:11px!important}
+.cv14-comparison :is(.lc-section,.facelift-compare,.facelift-detail-tool,.comparison-reading,.comparison-decision,.comparison-specs,.comparison-next){border-color:var(--cv14-line)!important;background:none!important;box-shadow:none!important;color:var(--cv14-ink)!important}
+.cv14-comparison :is(.lc-visual-points,.lc-grid,.comparison-decision,.comparison-next-grid,.comparison-focus) :is(article,div,a){background:#1b1c20!important;color:var(--cv14-ink)!important;border-color:var(--cv14-line)!important;box-shadow:none!important}
+.cv14-comparison :is(.lc-visual-points,.lc-grid,.comparison-decision,.comparison-next-grid,.comparison-focus) :is(p,span,small){color:#dfddd6!important}
+.cv14-comparison .comparison-view-toggle{display:flex!important;gap:4px;max-width:100%;margin:14px 0}
+.cv14-comparison .comparison-view-toggle button{border:1px solid #565650!important;color:#f6f5f0!important;background:#25262a!important;border-radius:4px!important;min-width:118px;padding:10px 16px}
+.cv14-comparison .comparison-view-toggle button[aria-pressed=true]{background:#d7b966!important;color:#151515!important;border-color:#d7b966!important}
+.cv14-comparison .comparison-view-hint{color:#c2c1bd!important;font-size:13px!important}
+.cv14-comparison .facelift-detail-dialog{background:#17181a!important;color:#f6f5f0!important;border-radius:4px!important;box-shadow:none!important}
+.cv14-comparison .facelift-detail-dialog :is(h2,h3,p,span,b,small,strong,figcaption,button){color:#f6f5f0!important}
+.cv14-comparison .facelift-detail-dialog .facelift-detail-point{background:#242529!important;border-color:#d7b966!important}
+.cv14-comparison .facelift-detail-dialog .facelift-detail-grid figure{background:#242529!important}
+.cv14-comparison .facelift-detail-dialog .facelift-detail-grid figcaption span{display:block!important}
+.cv14-comparison .facelift-part-buttons button{background:#26272a!important;color:#f6f5f0!important;border:1px solid #57564d!important;min-height:48px;border-radius:4px!important}
+.cv14-vehicle{background:#101113!important;color:#f6f5f0!important}
+.cv14-vehicle .cv14-vehicle-nav{width:min(1120px,100% - 40px);display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:12px auto 24px;border-bottom:1px solid #393a40}
+.cv14-vehicle .cv14-vehicle-nav a{min-height:44px;display:inline-flex;align-items:center;color:#e1cc8c!important;text-underline-offset:4px;font-size:15px}
+.cv14-vehicle :is(.cv14-live-detail,.detail-info,.static-generation-card,.static-quick-guide,.static-fast-answer,.purchase-guide-links){background:#1b1c20!important;color:#f6f5f0!important;border-color:#393a40!important;box-shadow:none!important}
+.cv14-vehicle :is(.cv14-live-detail,.detail-info,.static-generation-card,.static-quick-guide,.static-fast-answer,.purchase-guide-links) :is(h2,h3,h4,p,span,small,strong,li,dd,dt){color:#f6f5f0!important}
+.cv14-vehicle .detail-info{padding:20px!important;border-radius:4px!important}
+.cv14-vehicle .cv14-vehicle-reference{margin:44px auto!important}
+.cv14-vehicle .static-generation-card{overflow:hidden;border-radius:4px!important}
+.cv14-vehicle .static-generation-card img{width:100%;height:auto;object-fit:contain!important;background:#ddd9ce!important}
+.cv14-vehicle .cv14-generation-nav{scroll-margin-top:80px}
+.cv14-vehicle #detail,.cv14-vehicle #compare{scroll-margin-top:80px}
+@media(max-width:700px){
+ .cv14-guide.sibling-guide,.cv14-comparison{width:calc(100% - 32px)!important}
+ .cv14-guide .guide-nav{padding-block:14px;margin-bottom:24px}
+ .cv14-guide .guide-hero{margin-bottom:24px!important}
+ .cv14-guide .guide-hero h1{font-size:28px!important;line-height:1.43!important}
+ .cv14-guide .guide-hero p{font-size:16px}
+ .cv14-guide .cv14-intro-with-visual{grid-template-columns:1fr;gap:24px}
+ .cv14-guide .cv14-chapters{gap:0 16px;margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr}
+ .cv14-guide .cv14-chapters a{font-size:14px;overflow-wrap:anywhere}
+ .cv14-guide>section{margin:40px 0!important}
+ .cv14-comparison .comparison-hero{padding:20px 0!important}
+ .cv14-comparison :is(.lc-cars,.facelift-grid){gap:8px!important}
+ .cv14-comparison :is(.lc-car-visual,.facelift-card-image) img{aspect-ratio:1.45/1!important}
+ .cv14-comparison [data-comparison-view-target].is-single-view{grid-auto-columns:94%!important}
+ .cv14-comparison .comparison-view-toggle button{flex:1;min-width:0}
+ .cv14-comparison .facelift-detail-dialog .facelift-detail-grid figcaption span{font-size:11px!important}
+ .cv14-vehicle .cv14-vehicle-nav{gap:16px;width:calc(100% - 32px);justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.cv14-editorial *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Reconcile existing R11 theme-specific controls with R14 palette, not with
+   additional duplicate navigation. Distinct disclosures retain their wording. */
+main.cv14-editorial[data-cv-ux]{
+ --cv-ux-line:#393a40;
+ --cv-ux-accent:#d7b966;
+ --cv-ux-ink:#f6f5f0;
+ --cv-ux-surface:#1b1c20;
+}
+main.cv14-editorial[data-cv-reading] .cv-reading-number{color:#e2c677!important}
+main.cv14-editorial[data-cv-reading] .cv-reading-block{border-color:#393a40!important}
+main.cv14-vehicle[data-cv-ux]>.hero[data-cv-hero-frame] .hero-copy{background:#1b1c20!important;border-color:#393a40!important;color:#f6f5f0!important}
+main.cv14-vehicle[data-cv-ux] .cv-ux-vehicle-actions{border-color:#393a40!important;background:#101113!important}
+main.cv14-vehicle[data-cv-ux] .cv-ux-vehicle-actions a{color:#f6f5f0!important;border-color:#393a40!important;border-radius:4px!important}
+main.cv14-vehicle[data-cv-ux] .cv-ux-vehicle-actions a:first-child{background:#d7b966!important;color:#151515!important;border-color:#d7b966!important}
+main.cv14-vehicle[data-cv-ux] :is(.timeline-item[aria-pressed=true],.timeline-item.is-active,.timeline-item.active){outline-color:#d7b966!important;border-color:#d7b966!important;box-shadow:none!important}
+main.cv14-vehicle[data-cv-ux] .cv-generation-detail-link{color:#e1cc8c!important}
+main.cv14-comparison[data-cv-ux] :is(.lc-car-visual,.facelift-card-image){background:#161719!important}
+main.cv14-comparison[data-cv-ux] :is(.lc-car-visual,.facelift-card-image) img{aspect-ratio:auto!important;height:auto!important;width:100%!important;background:#161719!important}
+main.cv14-comparison[data-cv-ux] .comparison-view-toggle{max-width:none!important;width:auto!important;gap:4px!important;border-color:#393a40!important;background:#101113!important}
+main.cv14-comparison[data-cv-ux] .comparison-view-toggle button{white-space:nowrap!important;min-width:102px!important;flex:none!important;font-size:14px!important}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact>article{border-color:#393a40!important}
+main.cv14-comparison[data-cv-ux] :is(.lc-car-details,.facelift-card-details) summary{color:#e4dfd1!important}
+main.cv14-comparison[data-cv-ux] .facelift-detail-dialog{margin:auto!important;width:min(940px,calc(100% - 24px))!important;max-height:calc(100dvh - 24px)!important}
+main.cv14-comparison[data-cv-ux] .facelift-detail-dialog .facelift-detail-point{border-color:#d7b966!important}
+@media(max-width:700px){
+ main.cv14-comparison[data-cv-ux] .lc-visual-first{padding-inline:0!important}
+ main.cv14-comparison[data-cv-ux] .facelift-compare{padding-inline:0!important}
+ main.cv14-comparison[data-cv-ux] [data-comparison-view-target].is-single-view{grid-auto-columns:96%!important;margin-right:-16px!important;padding-right:16px!important}
+ main.cv14-comparison[data-cv-ux] .comparison-view-toggle button{min-width:102px!important;flex:1!important}
+}
+.cv14-guide>.cv14-guide-context{max-width:78ch;margin:20px 0 30px;color:#c2c1bd!important;font-size:16px;line-height:1.85}
+.cv14-guide .guide-hero{border-color:#393a40!important}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact details{border:0!important;border-radius:4px!important;background:#1b1c20!important}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact summary{padding:12px 14px!important;display:flex!important;justify-content:space-between!important;align-items:center!important;color:#f6f5f0!important}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact summary::after{content:"＋";color:#e1cc8c;font-size:18px;font-weight:400}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact details[open] summary::after{content:"−"}
+main.cv14-comparison[data-cv-ux] .lc-visual-points.is-compact details p{font-size:14px!important;color:#e2dfd8!important;line-height:1.65!important;margin-top:0!important}
+main.cv14-vehicle[data-cv-ux] .timeline-item .timeline-item-copy{background:#1b1c20!important}
+main.cv14-vehicle[data-cv-ux] .timeline-item :is(.timeline-item-title,.timeline-tag,.timeline-item-meta){color:#f6f5f0!important}
+@media(max-width:700px){
+ main.cv14-vehicle[data-cv-ux] .cv-generation-rail .timeline-options:not(:has(.timeline-item:nth-child(5))){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;scroll-snap-type:none!important;padding:3px!important}
+ main.cv14-vehicle[data-cv-ux] .cv-generation-rail .timeline-options:not(:has(.timeline-item:nth-child(5)))>.timeline-item{width:100%!important;min-width:0!important;max-width:none!important;flex:auto!important}
+ main.cv14-vehicle[data-cv-ux] .cv-generation-rail:has(.timeline-options:not(:has(.timeline-item:nth-child(5)))) :is(.timeline-scroll-hint,.cv-generation-rail-hint){display:none!important}
+}

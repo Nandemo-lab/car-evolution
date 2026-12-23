@@ -797,3 +797,43 @@ html:is([data-vehicle="voxy"], [data-vehicle="noah"]) .timeline-item:not([aria-c
  .search-priority-guide nav a { font-size: 16px; min-height: 48px; }
  .comparison-next-links a { min-height: 48px; font-size: 16px; }
 }
+
+
+/* A visible, high-contrast comparison control, including on touch screens. */
+.compare-image-wrap:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.compare-divider::before{width:2px;background:#f4f3f0;box-shadow:0 0 0 1px #0b121c}
+.compare-handle{display:grid;place-items:center;color:#152235;width:44px;height:44px;background:#f4f3f0;border:2px solid #152235;box-shadow:0 2px 8px #0007}
+.compare-handle::before{content:"↔";font-size:24px;font-weight:700;line-height:1;font-family:system-ui,sans-serif}
+.compare-side-label{opacity:1;background:#101b29d9;padding:4px 7px;color:#fff;font-size:11px}
+.compare-image-wrap.is-dragging .compare-divider::before{background:#f4f3f0;box-shadow:0 0 0 1px #0b121c}
+.compare-image-wrap.is-dragging .compare-handle{border-color:#152235;box-shadow:0 2px 8px #0007;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){.compare-image-wrap *{animation:none!important;transition:none!important}}
+
+.compare-image-wrap .compare-base,.compare-image-wrap .compare-overlay,.compare-image-wrap .compare-overlay img{pointer-events:none;-webkit-user-drag:none}
+
+/* R5: keep the photograph unobstructed; mobile callouts use indexed points
+   and the complete original annotation list below rather than tiny labels. */
+.compare-image-wrap .compare-handle{top:auto;bottom:8px;transform:translateX(-50%)}
+.compare-image-wrap.is-dragging .compare-handle{transform:translateX(-50%)}
+.compare-divider:has(.compare-handle){overflow:visible}
+@media(max-width:699px){
+  .detail-visual:not(.is-image-unavailable) .detail-callouts{display:none}
+  .detail-dots .annotation-dot[data-cv-point]{width:16px;height:16px;margin:-8px 0 0 -8px;background:#f4f3f0;color:#152235;border:1px solid #152235;box-shadow:0 0 0 1px #f4f3f0;display:grid;place-items:center;font:700 10px/1 system-ui,sans-serif;box-sizing:border-box}
+  .detail-dots .annotation-dot[data-cv-point]::after{content:attr(data-cv-point)}
+  .generation-quick-facts .cv-numbered-annotations{counter-reset:cv-annotation;display:grid;grid-template-columns:minmax(0,1fr);list-style:none;padding:0;margin:8px 0;gap:6px}
+  .generation-quick-facts .cv-numbered-annotations li{counter-increment:cv-annotation;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+  .generation-quick-facts .cv-numbered-annotations li::before{content:counter(cv-annotation);display:grid;place-items:center;width:18px;height:18px;background:#f4f3f0;color:#152235;border-radius:50%;font:700 11px/1 system-ui,sans-serif;margin-top:3px}
+  #detail-title,#detail-code,.timeline-model{overflow-wrap:anywhere;word-break:normal}
+}
+
+@media(max-width:699px){main[data-cv-ux=vehicle] .generation-quick-facts .cv-numbered-annotations li{font-size:14px;line-height:1.6}}
+
+/* ALPHARD's verified current-generation mark coordinates share x and are only
+   ~12px apart on a 360px device. Numbered dots are purely explanatory, not
+   touch controls: retain exact anchors and use the corresponding readable
+   numbered list. Scope to this affected model, not other touch controls. */
+@media(max-width:699px){
+  #car-page:has(> .hero[data-cv-vehicle="alphard"]) .detail-dots .annotation-dot[data-cv-point]{
+    width:12px;height:12px;margin:-6px 0 0 -6px;font-size:9px;
+  }
+}

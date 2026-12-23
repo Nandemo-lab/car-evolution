@@ -1,0 +1,148 @@
+/* Ownership: a conclusion first, full accounting still available.
+   Scoped to the ownership output so the shared catalogue UI is unchanged. */
+#buyer-planning [data-planning-result] {
+  min-width: 0;
+  scroll-margin-top: 76px;
+}
+#buyer-planning .cv-own-overview { margin: 20px 0 28px; }
+#buyer-planning .cv-own-overview h4 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 700;
+}
+#buyer-planning .cv-own-context,
+#buyer-planning .cv-own-explanation {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--cv-secondary, #bfc4cb);
+}
+#buyer-planning .cv-own-period {
+  border-block-start: 1px solid var(--cv-line, #343638);
+  padding: 18px 0 20px;
+  margin: 0;
+}
+#buyer-planning .cv-own-period-title {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--cv-ink, #f1f0eb);
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+#buyer-planning .cv-own-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 18px;
+  margin: 0 0 12px;
+}
+#buyer-planning .cv-own-headline p { margin: 0; }
+#buyer-planning .cv-own-headline > p:first-child { font-weight: 700; }
+#buyer-planning .cv-own-difference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  color: var(--cv-gold, #d6bd83);
+}
+#buyer-planning .cv-own-difference span { font-size: 13px; }
+#buyer-planning .cv-own-difference strong {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+#buyer-planning .cv-own-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+#buyer-planning .cv-own-values[data-candidate-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#buyer-planning .cv-own-value {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--cv-line, #343638);
+  background: var(--cv-surface, #151719);
+}
+#buyer-planning .cv-own-leading {
+  border-color: var(--cv-gold, #d6bd83);
+}
+#buyer-planning .cv-own-value dt {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#buyer-planning .cv-own-value dd {
+  margin: 10px 0 0;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+#buyer-planning .cv-own-value dd span {
+  font-size: 12px;
+  color: var(--cv-secondary, #bfc4cb);
+}
+#buyer-planning .cv-own-value dd strong {
+  font-size: clamp(19px, 2.5vw, 27px);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#buyer-planning .cv-own-annual {
+  border-block-start: 1px solid var(--cv-line, #343638);
+  margin: 0;
+  padding-block-start: 18px;
+}
+#buyer-planning .cv-own-annual-list { margin: 12px 0 0; }
+#buyer-planning .cv-own-annual-list > div {
+  border-block-start: 1px solid var(--cv-line, #343638);
+  padding: 12px 0;
+}
+#buyer-planning .cv-own-annual-list dt {
+  font-weight: 600;
+  font-size: 14px;
+  margin-block-end: 5px;
+}
+#buyer-planning .cv-own-annual-amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+#buyer-planning .cv-own-annual-amounts > div { display: grid; gap: 2px; }
+#buyer-planning .cv-own-annual-amounts span { font-size: 12px; color: var(--cv-secondary, #bfc4cb); }
+#buyer-planning .cv-own-annual-amounts strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#buyer-planning .cv-own-breakdown .table-scroll { margin-block: 12px; }
+#buyer-planning .cv-own-breakdown > p { margin-block: 12px; }
+@media (max-width: 699px) {
+  #buyer-planning .cv-own-values,
+  #buyer-planning .cv-own-values[data-candidate-count="3"] { grid-template-columns: minmax(0,1fr); }
+  #buyer-planning .cv-own-value {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  #buyer-planning .cv-own-value dd { margin: 0; text-align: right; }
+  #buyer-planning .cv-own-value dd strong { font-size: clamp(16px, 4.8vw, 22px); }
+  #buyer-planning .cv-own-annual-amounts strong { font-size: clamp(17px, 4.8vw, 21px); }
+}
+.cv-own-optional {margin-block: 10px 18px; padding: 10px 13px; border: 1px solid #53687d; border-radius: 6px;}
+.cv-own-optional > summary {cursor:pointer; font-weight:700; min-height:44px;}
+#buyer-planning .cv-own-form-group {padding:12px 0; border-top:1px solid #32465b; margin:12px 0}
+#buyer-planning .cv-own-form-group h4 {margin:0 0 6px;font-size:17px;color:#f1f5fb}
+#buyer-planning .cv-own-form-group > p {font-size:13px;color:#c3d0dd;margin:0 0 10px;line-height:1.6}
+#buyer-planning [data-clear-assumptions] {background:#182c42;color:#f2f6fb;border:1px solid #6c8299;border-radius:5px;min-height:44px;padding:8px 12px}
+#buyer-planning [data-planning-form] > button[type=submit] {background:#d7ff53;color:#142034;min-height:46px;padding:10px 12px;border:0;border-radius:5px;font-weight:700}
+
+#buyer-planning .cv-own-stage{margin:24px 0 8px;font-size:18px;line-height:1.45}
+#buyer-planning .cv-own-progress{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--cv-gold,#d9ff52);background:var(--cv-surface,#14253b);color:var(--cv-ink,#f1f5fb);font-size:14px;line-height:1.6}
