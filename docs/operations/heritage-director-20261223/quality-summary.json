@@ -1,0 +1,15 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "vite_build_exit": 0,
+  "unit_tests": 1612,
+  "passed": 1612,
+  "failed": 0,
+  "quality_audits_executed": ["audit-content-value","audit-full-site","audit-adsense-ownership","audit-orphan-pages","audit-affiliate-readiness","audit-compare-specs","audit-comparable-generation-coverage","audit-phase11-alt-specs","audit-image-integrity","audit-image-evidence-history","audit-unpublished-boundary","staged-model-readiness","staged-image-activation","audit-static-capacity"],
+  "quality_last_audit_errors": [],
+  "standard_interactions": "4 widths x 7 checks = 28/28",
+  "actual_external_ad_traffic_allowed": 0,
+  "actual_ad_clicks": 0,
+  "production_changed": false,
+  "paid_service_added": false,
+  "push_ci_runs_for_final_source": 0
+}

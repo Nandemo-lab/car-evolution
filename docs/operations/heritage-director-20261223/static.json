@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "public": 1018,
+  "changed": 991,
+  "locked_unchanged": 27,
+  "shared_assets_preserved_except_home_css": true,
+  "metrics": {
+    "base_html": 42727575,
+    "base_gzip": 11542240,
+    "base_css": 12144392,
+    "new_html": 42864783,
+    "new_gzip": 11571933,
+    "new_css": 12086657
+  },
+  "kinds": {
+    "directory": 1,
+    "reference": 4,
+    "guide": 790,
+    "cost": 92,
+    "calculator": 26,
+    "hub": 1,
+    "comparison": 57,
+    "vehicle": 20
+  },
+  "errors": []
+}

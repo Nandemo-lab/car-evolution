@@ -1,0 +1,185 @@
+{
+  "experimental_only": true,
+  "rows": [
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 1,
+      "variant": "v14",
+      "lcp": 1112,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 1,
+      "variant": "experiment",
+      "lcp": 452,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 2,
+      "variant": "experiment",
+      "lcp": 396,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 2,
+      "variant": "v14",
+      "lcp": 476,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 3,
+      "variant": "v14",
+      "lcp": 364,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 3,
+      "variant": "experiment",
+      "lcp": 396,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 4,
+      "variant": "experiment",
+      "lcp": 268,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 4,
+      "variant": "v14",
+      "lcp": 748,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 5,
+      "variant": "v14",
+      "lcp": 452,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "rep": 5,
+      "variant": "experiment",
+      "lcp": 436,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 1,
+      "variant": "v14",
+      "lcp": 520,
+      "cls": 0.02301703056680813,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 1,
+      "variant": "experiment",
+      "lcp": 488,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 2,
+      "variant": "experiment",
+      "lcp": 432,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 2,
+      "variant": "v14",
+      "lcp": 344,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 3,
+      "variant": "v14",
+      "lcp": 456,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 3,
+      "variant": "experiment",
+      "lcp": 548,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 4,
+      "variant": "experiment",
+      "lcp": 744,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 4,
+      "variant": "v14",
+      "lcp": 408,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 5,
+      "variant": "v14",
+      "lcp": 340,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/voxy-80-zenki-kouki.html",
+      "rep": 5,
+      "variant": "experiment",
+      "lcp": 368,
+      "cls": 0.0007414390030221193,
+      "failures": []
+    }
+  ]
+}

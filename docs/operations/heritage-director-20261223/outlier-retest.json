@@ -1,0 +1,188 @@
+{
+  "original_outliers": 74,
+  "observations": 92,
+  "failures": [],
+  "remaining_v14_cls_gt_0_1": [
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "variant": "v14",
+      "sweep_cls": 0.11380271679285622,
+      "sweep_lcp": 676,
+      "lcp": 780,
+      "cls": 0.11359085648148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/alphard.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.11380271679285622,
+      "sweep_lcp": 676,
+      "lcp": 932,
+      "cls": 0.11359085648148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "variant": "v14",
+      "sweep_cls": 0.25491186674141586,
+      "sweep_lcp": 440,
+      "lcp": 556,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/esquire.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.25491186674141586,
+      "sweep_lcp": 440,
+      "lcp": 476,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "variant": "v14",
+      "sweep_cls": 0.11359085648148148,
+      "sweep_lcp": 1744,
+      "lcp": 980,
+      "cls": 0.11359085648148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/harrier.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.11359085648148148,
+      "sweep_lcp": 1744,
+      "lcp": 1272,
+      "cls": 0.11369361657664609,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "variant": "v14",
+      "sweep_cls": 0.10525752314814815,
+      "sweep_lcp": 540,
+      "lcp": 620,
+      "cls": 0.10525752314814815,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/solio.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.10525752314814815,
+      "sweep_lcp": 540,
+      "lcp": 504,
+      "cls": 0.10525752314814815,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "variant": "v14",
+      "sweep_cls": 0.2547366898148148,
+      "sweep_lcp": 1200,
+      "lcp": 1108,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/wagon-r-smile.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.2547366898148148,
+      "sweep_lcp": 1200,
+      "lcp": 732,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "variant": "v14",
+      "sweep_cls": 0.25485779562114197,
+      "sweep_lcp": 932,
+      "lcp": 428,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/crosstrek.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.25485779562114197,
+      "sweep_lcp": 932,
+      "lcp": 644,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "variant": "v14",
+      "sweep_cls": 0.2553335704411008,
+      "sweep_lcp": 572,
+      "lcp": 488,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/levorg.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.2553335704411008,
+      "sweep_lcp": 572,
+      "lcp": 484,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "variant": "v14",
+      "sweep_cls": 0.2549186710310571,
+      "sweep_lcp": 688,
+      "lcp": 504,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/legacy.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.2549186710310571,
+      "sweep_lcp": 688,
+      "lcp": 456,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "variant": "v14",
+      "sweep_cls": 0.2566423396357783,
+      "sweep_lcp": 548,
+      "lcp": 724,
+      "cls": 0.2547366898148148,
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "path": "/cars/cr-v.html",
+      "variant": "v14-repeat",
+      "sweep_cls": 0.2566423396357783,
+      "sweep_lcp": 548,
+      "lcp": 624,
+      "cls": 0.2547366898148148,
+      "failures": []
+    }
+  ],
+  "remaining_v14_lcp_gt_2500": []
+}

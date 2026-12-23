@@ -1,0 +1,962 @@
+[
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 620,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp",
+      "size": 54812
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 644,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/top-70-standard-v3.jpg",
+      "size": 54378
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 1508,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 45502
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 1308,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "detail-image",
+      "cls": "detail-image",
+      "url": "https://carvista.test/images/cars/voxy/gen4-2022.webp",
+      "size": 47402
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 856,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 720,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 480,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 308,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 804,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 62304
+    }
+  },
+  {
+    "width": 390,
+    "rep": 1,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 652,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 42435
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 748,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/top-70-standard-v3.jpg",
+      "size": 54378
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 608,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp",
+      "size": 54812
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 1400,
+    "cls": 0.0004670440742743701,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "detail-image",
+      "cls": "detail-image",
+      "url": "https://carvista.test/images/cars/voxy/gen4-2022.webp",
+      "size": 47402
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 1400,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 45502
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 880,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 1016,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 488,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 560,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 592,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 42435
+    }
+  },
+  {
+    "width": 390,
+    "rep": 2,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 492,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 62304
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 668,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-mobile-nE8r3i2X.webp",
+      "size": 54812
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 860,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/top-70-standard-v3.jpg",
+      "size": 54378
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 2028,
+    "cls": 0.19040588163810912,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 45502
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 1464,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "detail-image",
+      "cls": "detail-image",
+      "url": "https://carvista.test/images/cars/voxy/gen4-2022.webp",
+      "size": 47402
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 1508,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 1924,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 24528
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 960,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 788,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 31350
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 468,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 62304
+    }
+  },
+  {
+    "width": 390,
+    "rep": 3,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 744,
+    "cls": 0.0010848380971468952,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 42435
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 1064,
+    "cls": 0.001029634452160494,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 306708
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 976,
+    "cls": 0.015418304317772632,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 210240
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 1452,
+    "cls": 0.1545138888888889,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 288855
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 776,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 244263
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 740,
+    "cls": 0.0031719342769418726,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 1148,
+    "cls": 0.0007414390030221193,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 556,
+    "cls": 0.011209130055619855,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 472,
+    "cls": 0.009902959627379115,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 416,
+    "cls": 0.0005464670942644033,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 1,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 408,
+    "cls": 0.021026970003858024,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 284,
+    "cls": 0.01541971088927469,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 210240
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 484,
+    "cls": 0.001039338068706999,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 306708
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 1056,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 244263
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 1108,
+    "cls": 0.1545138888888889,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 288855
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 1560,
+    "cls": 0.0007414390030221193,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 1156,
+    "cls": 0.00244164737654321,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 840,
+    "cls": 0.007558140633037551,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 520,
+    "cls": 0.011209130055619855,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 536,
+    "cls": 0.0005464670942644033,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 2,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 584,
+    "cls": 0.0005464670942644033,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/",
+    "variant": "v5",
+    "lcp": 488,
+    "cls": 0.001029634452160494,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 306708
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/",
+    "variant": "v14",
+    "lcp": 460,
+    "cls": 0.01893238208912037,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "home-hero-image",
+      "url": "https://carvista.test/assets/voxy-90-forest-20261202-l8pIZZdh.avif",
+      "size": 210240
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/cars/voxy.html",
+    "variant": "v5",
+    "lcp": 1268,
+    "cls": 0.1545138888888889,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 288855
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/cars/voxy.html",
+    "variant": "v14",
+    "lcp": 776,
+    "cls": 0,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "hero-image",
+      "cls": "hero-image",
+      "url": "https://carvista.test/images/top-cards/reviewed-20261202/voxy.webp",
+      "size": 244263
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v5",
+    "lcp": 580,
+    "cls": 0.00244164737654321,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/voxy-80-zenki-kouki.html",
+    "variant": "v14",
+    "lcp": 768,
+    "cls": 0.02301703056680813,
+    "failures": [],
+    "lcp_element": {
+      "tag": "IMG",
+      "id": "",
+      "cls": "",
+      "url": "https://carvista.test/images/cars/voxy/80-zs-pre-facelift-v1.png",
+      "size": 124356
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/parking-clearance.html",
+    "variant": "v5",
+    "lcp": 452,
+    "cls": 0.011209130055619855,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/parking-clearance.html",
+    "variant": "v14",
+    "lcp": 520,
+    "cls": 0.009902959627379115,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 34425
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v5",
+    "lcp": 412,
+    "cls": 0.0005464670942644033,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  },
+  {
+    "width": 1440,
+    "rep": 3,
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "variant": "v14",
+    "lcp": 460,
+    "cls": 0.0005464670942644033,
+    "failures": [],
+    "lcp_element": {
+      "tag": "P",
+      "id": "",
+      "cls": "",
+      "url": null,
+      "size": 82400
+    }
+  }
+]

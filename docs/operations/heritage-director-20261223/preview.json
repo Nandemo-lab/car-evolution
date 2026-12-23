@@ -1,0 +1,12 @@
+{
+  "site": "CarVista HERITAGE 改修プレビュー",
+  "url": "https://carvista-heritage-refinement-preview.daichiiii-24.chatgpt.site",
+  "role": "owner",
+  "access": "custom; one allowed owner, no additional groups or external visitors",
+  "version_number": 4,
+  "source_commit": "3687e33831d2bd2ffd7566f7056c39473d769c14",
+  "deployment_id": "appgdep_6b2b2ad2fbc88191add44a961c207ae1",
+  "status": "succeeded",
+  "preview_only_changes": "noindex/nofollow, same-origin CSP, external links restricted, A8 links neutralized, 89 previously identified unreferenced originals omitted only in preview copy. Deployable source remains unchanged.",
+  "direct_cloud_browser": "403 access restriction for browser's different signed-in account; owner access not widened. Native deployment succeeded; full actual Chromium checks use exact isolated production candidate, not the hosted owner session."
+}

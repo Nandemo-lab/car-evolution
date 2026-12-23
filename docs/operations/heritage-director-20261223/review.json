@@ -1,0 +1,18 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "method": "Three independently tasked AI reviewers; fixed 10 criteria x 10 points; reports delivered separately",
+  "history": [
+    {"version":"v5","art":72,"mobile":74,"motion":80},
+    {"version":"v5-independent-baseline","art":70,"mobile":69,"motion":77},
+    {"version":"v7","art":76,"mobile":76,"motion":85},
+    {"version":"v11","art":88,"mobile":85,"motion":89},
+    {"version":"v12","art":90,"mobile":89,"motion":90},
+    {"version":"v14","art":91,"mobile":90,"motion":90}
+  ],
+  "final": {
+    "art": {"score":91,"criteria":[9,9,8,9,10,10,9,10,8,9],"note":"v13→v14 home, 43 vehicle pages and related shared assets identical; 390/1440 parking contrast verified. Some vehicle images still switch to runtime artwork after loading, no CLS."},
+    "mobile": {"score":90,"criteria":[9,8,9,9,9,9,9,10,9,9],"note":"320/390 real Chromium; prior 375/430 responsive checks; parking placeholder 3.36:1→9.683:1; no overflow; 44px controls; 2.8s delayed module startup restored functional hero/timeline."},
+    "motion": {"score":90,"criteria":[9,9,9,9,9,9,9,9,9,9],"note":"v13 delayed JS, reduced motion, busy state, gallery mode/year, maker filter, search keyboard and destination verified. v14 changed only 26 calculator HTML + manifest; inspected paths and 201 assets byte-identical."}
+  },
+  "limitations": "AI simulated professional viewpoints, not human experts. Physical iOS Safari, assistive technology and independent real-user interviews have not been tested."
+}

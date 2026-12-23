@@ -1,0 +1,8 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "count": 1596,
+  "bytes": 331805080,
+  "definition": "SHA256 of sorted UTF-8 path TAB size TAB SHA256 LF rows excluding stage manifest",
+  "sha256": "3024d8deec8d2b772006f36bf933c2601509da667aff3dacae275d6c8087a623",
+  "sitemap_sha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Chromium with exactly the private preview build served over isolated file-backed origin, no hosted owner session",
+  "rows": [
+    {
+      "width": 390,
+      "checks": [
+        "noindex / CSP",
+        "actual search → vehicle → generation selection",
+        "actual comparison calculation",
+        "parking selector / input contrast",
+        "advertising external anchors neutralized"
+      ],
+      "failures": [],
+      "external_requests_intercepted": {},
+      "js_errors": []
+    },
+    {
+      "width": 1440,
+      "checks": [
+        "noindex / CSP",
+        "actual search → vehicle → generation selection",
+        "actual comparison calculation",
+        "parking selector / input contrast",
+        "advertising external anchors neutralized"
+      ],
+      "failures": [],
+      "external_requests_intercepted": {},
+      "js_errors": []
+    }
+  ],
+  "pass": true
+}
