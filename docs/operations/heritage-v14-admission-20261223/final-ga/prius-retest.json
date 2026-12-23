@@ -1,0 +1,74 @@
+{
+  "scope": "isolated quiet local Chromium",
+  "rows": [
+    {
+      "variant": "v5",
+      "run": 1,
+      "lcp": 2536,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "offline-v14",
+      "run": 1,
+      "lcp": 1196,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "ga",
+      "run": 1,
+      "lcp": 1092,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "ga",
+      "run": 2,
+      "lcp": 1392,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "offline-v14",
+      "run": 2,
+      "lcp": 1300,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "v5",
+      "run": 2,
+      "lcp": 1040,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "v5",
+      "run": 3,
+      "lcp": 1284,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "offline-v14",
+      "run": 3,
+      "lcp": 1208,
+      "cls": 0,
+      "failures": []
+    },
+    {
+      "variant": "ga",
+      "run": 3,
+      "lcp": 1100,
+      "cls": 0,
+      "failures": []
+    }
+  ],
+  "medians": {
+    "v5": 1284,
+    "offline-v14": 1208,
+    "ga": 1100
+  },
+  "failures": []
+}

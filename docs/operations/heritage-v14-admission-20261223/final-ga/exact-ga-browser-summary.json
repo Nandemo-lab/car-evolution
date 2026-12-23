@@ -1,0 +1,53 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "payload": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "pass": true,
+  "routes": 1018,
+  "freshChromiumObservations": 2036,
+  "externalAdRequestsSent": 0,
+  "realClicks": 0,
+  "viewportMetrics": {
+    "390": {
+      "pages": 1018,
+      "failures": 0,
+      "exactVisibleAds": 64,
+      "validLcpObservations": 1018,
+      "unavailableLcpObservations": 0,
+      "validClsObservations": 1018,
+      "medianLocalLcpMs": 378.0,
+      "p95LocalLcpMs": 1292,
+      "countLcpOver2500ms": 9,
+      "countClsOverPoint1": 1,
+      "clsOverPoint1Routes": [
+        "/cars/levorg.html"
+      ]
+    },
+    "1440": {
+      "pages": 1018,
+      "failures": 0,
+      "exactVisibleAds": 64,
+      "validLcpObservations": 1014,
+      "unavailableLcpObservations": 4,
+      "validClsObservations": 1018,
+      "medianLocalLcpMs": 492.0,
+      "p95LocalLcpMs": 1440,
+      "countLcpOver2500ms": 11,
+      "countClsOverPoint1": 11,
+      "clsOverPoint1Routes": [
+        "/cars/alphard.html",
+        "/cars/esquire.html",
+        "/cars/harrier.html",
+        "/cars/solio.html",
+        "/cars/roox.html",
+        "/cars/raize.html",
+        "/cars/wagon-r-smile.html",
+        "/cars/crosstrek.html",
+        "/cars/levorg.html",
+        "/cars/legacy.html",
+        "/cars/cr-v.html"
+      ]
+    }
+  },
+  "scope": "isolated local Chromium, blocked external requests, not representative field CWV",
+  "rowsSha256": "c1f2da3fc1d0b7ca1ee03ef0e31bc12edb873cab26a81bc22d91c7d0372bfafe"
+}

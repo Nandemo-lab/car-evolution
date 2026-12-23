@@ -1,0 +1,32 @@
+{
+  "public_paths": 1018,
+  "expected_observations": 2036,
+  "observations": 2036,
+  "reused_byte_identical_successes": 0,
+  "fresh_observations_this_run": 2036,
+  "external_aborted_this_run": {
+    "www10.a8.net": 108,
+    "www15.a8.net": 8,
+    "www19.a8.net": 12
+  },
+  "external_allowed": 0,
+  "ad_clicks": 0,
+  "elapsed_seconds": 508.1,
+  "by_width": {
+    "390": {
+      "pages": 1018,
+      "failed": 0,
+      "failures": [],
+      "advertising_anchors": 64,
+      "advertising_anchors_visible": 64
+    },
+    "1440": {
+      "pages": 1018,
+      "failed": 0,
+      "failures": [],
+      "advertising_anchors": 64,
+      "advertising_anchors_visible": 64
+    }
+  },
+  "pass": true
+}

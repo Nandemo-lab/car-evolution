@@ -1,0 +1,20 @@
+{
+  "preview-stage": {
+    "files": 1596,
+    "bytes": 331805080,
+    "digest": "3024d8deec8d2b772006f36bf933c2601509da667aff3dacae275d6c8087a623",
+    "legacyDigest": "9a99421817d6d09f2122f4b30f7e6fbcb94edc6488f0b43af951f3ca8457896c"
+  },
+  "ga-stage": {
+    "files": 1596,
+    "bytes": 331805059,
+    "digest": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+    "legacyDigest": "63765bfdbb29a4d7c9b5958260d2e98ffc077c696a32a11667de2efb801e8d8c"
+  },
+  "baseline-stage": {
+    "files": 1596,
+    "bytes": 318929160,
+    "digest": "b1592b10a82bb507816da932e160ceae205bc523b1ac5fc0d8ef586aab5cf0fd",
+    "legacyDigest": "0c96d92cee1f52899b0edff6a9b35ae2f4e3efb0acffb15900a48f229896d6cb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "pass": true,
+  "oldReviewPayload": "3024d8deec8d2b772006f36bf933c2601509da667aff3dacae275d6c8087a623",
+  "productionGaEnabledPayload": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "reviewBytes": 331805080,
+  "gaBytes": 331805059,
+  "files": 1596,
+  "samePathIdentical": 435,
+  "htmlRelinkOnly": 1014,
+  "jsImportRenamedAssets": 147,
+  "soleChangedModule": "assets/analytics.js",
+  "sitemapUnchanged": true,
+  "imagesCssUnchanged": true,
+  "note": "Actual previous production receipt reconstruction is a separate official gate."
+}

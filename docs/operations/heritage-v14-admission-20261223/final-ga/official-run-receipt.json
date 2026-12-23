@@ -1,0 +1,26 @@
+{
+  "workflowSha": "ca51f850041292fe06a804255e6e0c9daa95d07e",
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "evidenceSha": "e89ba473473bd4c28d515dc19f3c4d481d8398e2",
+  "runId": "51236080052",
+  "attempt": "1",
+  "ref": "refs/heads/ops/20261223-heritage-v14-admission",
+  "isolatedAdmissionStatus": "GA_OFFICIAL_ISOLATED_PASS",
+  "releaseAllowed": false,
+  "publicationPerformed": false,
+  "artifactFileSha256": {
+    "admission.json": "1da23405695b61c31ed28f0e98782c63527926a905825622d849f869f405d3e9",
+    "static.json": "165257af88512f801a6686183d9817309453199bd9e5774e0b4fd06cdd579891",
+    "diagnostics.json": "841f4899bafcdab4e1659b891d9045e602b9554466d19567b7e0b95ce194d594",
+    "baseline-stage-inventory.json.gz": "1d91eaa25c6c6d49cd3294a4c8d72b4dc39ca56632d44204f9e3ec554e708f43",
+    "ga-stage-inventory.json.gz": "6910398fd8c4da5aa1cc7c7da7c409672f467bba49e66e54cf5557bb5674168f",
+    "preview-stage-inventory.json.gz": "8a8185db0217371d0620b6492e289849a3a49a1595b85624ce5db76cd43318a4",
+    "runtime/worker-http-rows.json": "97b91a2dd015de17c4cd3dcd1c3acea6268b48ee7a26227d3892c3a3d5986e36",
+    "runtime/worker-http.json": "26e057207cf37b1e130c9296164230bf20d53b87c1f28fb83c08de58a7d5aa56",
+    "runtime/worker-browser.json": "170f86f75d9adbc42303c8515d0ed31b6f2634b36f22b843761e9a48101c9de6",
+    "runtime/worker-clean-manifest.json": "84e1fa2f95a95de70909dfd4641a037c5089aa2628bfd57f2e4a7d9dd3c1ba66",
+    "runtime/interactions.json": "01493120cbf081c9892dd1ad65ef57bbaa2edaea3924457d2f6216a8b22d0df4",
+    "runtime/worker-browser-rows.json": "73228ce4890749117f320d4bb3fc5dc23947e09dc51bb0ea93d7c6b3a5db13d1",
+    "runtime/ga-host-proof.json": "32249a714b8b5c75f1617979d15bd5c1c3eeb5e2e7a72aea55bd69443aec1420"
+  }
+}

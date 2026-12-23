@@ -1,0 +1,722 @@
+[
+  {
+    "width": 390,
+    "path": "/nbox-jf1-2011-g-vs-2015-gl-slide-family-repair.html",
+    "variant": "ga",
+    "sweep_cls": 0.0011039518083946554,
+    "sweep_lcp": 2636,
+    "lcp": 1136,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/nbox-jf1-2015-gl-slide-ff-vs-4wd-winter-height.html",
+    "variant": "ga",
+    "sweep_cls": 0.034453420209650414,
+    "sweep_lcp": 2936,
+    "lcp": 832,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cx5-kf-2023-20s-vs-xd-proactive-4wd-fuel-inspection.html",
+    "variant": "ga",
+    "sweep_cls": 0.0011039518083946554,
+    "sweep_lcp": 2640,
+    "lcp": 1260,
+    "cls": 0.0011039518083946554,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/spacia-2013-vs-2023-standard.html",
+    "variant": "ga",
+    "sweep_cls": 0.0008937009846692916,
+    "sweep_lcp": 2756,
+    "lcp": 656,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/vitz-130-vs-yaris-210-exterior.html",
+    "variant": "ga",
+    "sweep_cls": 0,
+    "sweep_lcp": 2968,
+    "lcp": 1492,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/aqua-2011-vs-2021-exterior.html",
+    "variant": "ga",
+    "sweep_cls": 0.0008937009846692916,
+    "sweep_lcp": 3360,
+    "lcp": 1612,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/choose-two-vehicles.html",
+    "variant": "ga",
+    "sweep_cls": 0,
+    "sweep_lcp": 3052,
+    "lcp": 648,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/vellfire.html",
+    "variant": "ga",
+    "sweep_cls": 0,
+    "sweep_lcp": 3156,
+    "lcp": 2292,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/prius.html",
+    "variant": "ga",
+    "sweep_cls": 0,
+    "sweep_lcp": 2784,
+    "lcp": 2816,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/levorg.html",
+    "variant": "v5",
+    "sweep_cls": 0.4847429821363471,
+    "sweep_lcp": 1272,
+    "lcp": 1348,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/levorg.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.4847429821363471,
+    "sweep_lcp": 1272,
+    "lcp": 828,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/levorg.html",
+    "variant": "ga",
+    "sweep_cls": 0.4847429821363471,
+    "sweep_lcp": 1272,
+    "lcp": 1016,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 390,
+    "path": "/cars/levorg.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.4847429821363471,
+    "sweep_lcp": 1272,
+    "lcp": 1236,
+    "cls": 0,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/crv-rs-2026-black-edition-sensing360.html",
+    "variant": "ga",
+    "sweep_cls": 0.001607985508294753,
+    "sweep_lcp": 0,
+    "lcp": 424,
+    "cls": 0.001607985508294753,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/super-one-2026-city-vs-boost-drive-modes.html",
+    "variant": "ga",
+    "sweep_cls": 0.0015969298562885804,
+    "sweep_lcp": 0,
+    "lcp": 264,
+    "cls": 0.0015969298562885804,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/yaris-210-2026-parking-brake-hold-used.html",
+    "variant": "ga",
+    "sweep_cls": 0.0008834323961548354,
+    "sweep_lcp": 3120,
+    "lcp": 276,
+    "cls": 0.0008834323961548354,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/hustler-mr92-2026-x-2wd-4wd-winter.html",
+    "variant": "ga",
+    "sweep_cls": 0.0010237484527713479,
+    "sweep_lcp": 0,
+    "lcp": 548,
+    "cls": 0.001062026224018615,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/yaris-2025-z-urbano-vs-z.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 2896,
+    "lcp": 984,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/alphard-30-type-gold2-vs-3.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 2876,
+    "lcp": 352,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/aqua-gr-sport-2022-vs-2026.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 3380,
+    "lcp": 604,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/rav4-adventure-2019-gas-vs-2021-hybrid.html",
+    "variant": "ga",
+    "sweep_cls": 0.0006987987879372428,
+    "sweep_lcp": 2640,
+    "lcp": 292,
+    "cls": 0.0006987987879372428,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/legacy-1997-lx-ff-vs-4wd-winter-used-budget.html",
+    "variant": "ga",
+    "sweep_cls": 0,
+    "sweep_lcp": 0,
+    "lcp": 348,
+    "cls": 0.003178690356972777,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/prius-50-2015-s-vs-a-safety.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 2532,
+    "lcp": 648,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/raize-a202-kicks-p15-city-suv.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 2716,
+    "lcp": 736,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/tanto-la650-spacia-mk94-opening.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005464670942644033,
+    "sweep_lcp": 3784,
+    "lcp": 640,
+    "cls": 0.0005464670942644033,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/alphard.html",
+    "variant": "v5",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 972,
+    "lcp": 924,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/alphard.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 972,
+    "lcp": 732,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/alphard.html",
+    "variant": "ga",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 972,
+    "lcp": 1000,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/alphard.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 972,
+    "lcp": 1160,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/esquire.html",
+    "variant": "v5",
+    "sweep_cls": 0.25491186674141586,
+    "sweep_lcp": 440,
+    "lcp": 1344,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/esquire.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.25491186674141586,
+    "sweep_lcp": 440,
+    "lcp": 980,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/esquire.html",
+    "variant": "ga",
+    "sweep_cls": 0.25491186674141586,
+    "sweep_lcp": 440,
+    "lcp": 828,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/esquire.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.25491186674141586,
+    "sweep_lcp": 440,
+    "lcp": 1040,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/harrier.html",
+    "variant": "v5",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 1164,
+    "lcp": 1640,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/harrier.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 1164,
+    "lcp": 1476,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/harrier.html",
+    "variant": "ga",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 1164,
+    "lcp": 2140,
+    "cls": 0.1139064067322531,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/harrier.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.11359085648148148,
+    "sweep_lcp": 1164,
+    "lcp": 1368,
+    "cls": 0.11359085648148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/solio.html",
+    "variant": "v5",
+    "sweep_cls": 0.10177877393180942,
+    "sweep_lcp": 632,
+    "lcp": 736,
+    "cls": 0.10525752314814815,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/solio.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.10177877393180942,
+    "sweep_lcp": 632,
+    "lcp": 864,
+    "cls": 0.10525752314814815,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/solio.html",
+    "variant": "ga",
+    "sweep_cls": 0.10177877393180942,
+    "sweep_lcp": 632,
+    "lcp": 752,
+    "cls": 0.10525752314814815,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/solio.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.10177877393180942,
+    "sweep_lcp": 632,
+    "lcp": 932,
+    "cls": 0.10525752314814815,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/spacia.html",
+    "variant": "ga",
+    "sweep_cls": 0.09145529614358282,
+    "sweep_lcp": 2800,
+    "lcp": 600,
+    "cls": 0.08911168981481482,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/aqua.html",
+    "variant": "ga",
+    "sweep_cls": 0.0005197030526620371,
+    "sweep_lcp": 2736,
+    "lcp": 1136,
+    "cls": 0.0003185964827674897,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/roox.html",
+    "variant": "v5",
+    "sweep_cls": 0.10540066691583078,
+    "sweep_lcp": 916,
+    "lcp": 576,
+    "cls": 0.09848668981481482,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/roox.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.10540066691583078,
+    "sweep_lcp": 916,
+    "lcp": 700,
+    "cls": 0.09848668981481482,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/roox.html",
+    "variant": "ga",
+    "sweep_cls": 0.10540066691583078,
+    "sweep_lcp": 916,
+    "lcp": 544,
+    "cls": 0.09848668981481482,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/roox.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.10540066691583078,
+    "sweep_lcp": 916,
+    "lcp": 760,
+    "cls": 0.09848668981481482,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/delica-mini.html",
+    "variant": "ga",
+    "sweep_cls": 0.06475662495177469,
+    "sweep_lcp": 2560,
+    "lcp": 1220,
+    "cls": 0.06463252314814814,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/raize.html",
+    "variant": "v5",
+    "sweep_cls": 0.2549033529650527,
+    "sweep_lcp": 996,
+    "lcp": 1004,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/raize.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.2549033529650527,
+    "sweep_lcp": 996,
+    "lcp": 912,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/raize.html",
+    "variant": "ga",
+    "sweep_cls": 0.2549033529650527,
+    "sweep_lcp": 996,
+    "lcp": 720,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/raize.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.2549033529650527,
+    "sweep_lcp": 996,
+    "lcp": 844,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/wagon-r-smile.html",
+    "variant": "v5",
+    "sweep_cls": 0.25497035650559413,
+    "sweep_lcp": 912,
+    "lcp": 764,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/wagon-r-smile.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.25497035650559413,
+    "sweep_lcp": 912,
+    "lcp": 792,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/wagon-r-smile.html",
+    "variant": "ga",
+    "sweep_cls": 0.25497035650559413,
+    "sweep_lcp": 912,
+    "lcp": 696,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/wagon-r-smile.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.25497035650559413,
+    "sweep_lcp": 912,
+    "lcp": 640,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/crosstrek.html",
+    "variant": "v5",
+    "sweep_cls": 0.2549848396709426,
+    "sweep_lcp": 720,
+    "lcp": 804,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/crosstrek.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.2549848396709426,
+    "sweep_lcp": 720,
+    "lcp": 712,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/crosstrek.html",
+    "variant": "ga",
+    "sweep_cls": 0.2549848396709426,
+    "sweep_lcp": 720,
+    "lcp": 796,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/crosstrek.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.2549848396709426,
+    "sweep_lcp": 720,
+    "lcp": 1236,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/levorg.html",
+    "variant": "v5",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 880,
+    "lcp": 556,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/levorg.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 880,
+    "lcp": 572,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/levorg.html",
+    "variant": "ga",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 880,
+    "lcp": 1340,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/levorg.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 880,
+    "lcp": 712,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/legacy.html",
+    "variant": "v5",
+    "sweep_cls": 0.25493256192933383,
+    "sweep_lcp": 1104,
+    "lcp": 732,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/legacy.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.25493256192933383,
+    "sweep_lcp": 1104,
+    "lcp": 548,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/legacy.html",
+    "variant": "ga",
+    "sweep_cls": 0.25493256192933383,
+    "sweep_lcp": 1104,
+    "lcp": 760,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/legacy.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.25493256192933383,
+    "sweep_lcp": 1104,
+    "lcp": 528,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/cr-v.html",
+    "variant": "v5",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 1148,
+    "lcp": 592,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/cr-v.html",
+    "variant": "offline-v14",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 1148,
+    "lcp": 500,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/cr-v.html",
+    "variant": "ga",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 1148,
+    "lcp": 780,
+    "cls": 0.2547366898148148,
+    "failures": []
+  },
+  {
+    "width": 1440,
+    "path": "/cars/cr-v.html",
+    "variant": "ga-repeat",
+    "sweep_cls": 0.2547366898148148,
+    "sweep_lcp": 1148,
+    "lcp": 756,
+    "cls": 0.2547366898148148,
+    "failures": []
+  }
+]
