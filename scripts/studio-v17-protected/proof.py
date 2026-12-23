@@ -2,7 +2,7 @@
 """Read-only admission and proof binder. No deployment or credential access."""
 import argparse, datetime as dt, hashlib, json, os, pathlib, time, urllib.request, zipfile, gzip, re, stat
 REPO='Nandemo-lab/car-evolution'
-PARENT='871432816cb6f9c805ca5c52d9e64bee88b41a4c'
+PARENT='50c02a85b7320f881d53a6e95a7fd7a074e2b850'
 SOURCE='de64090f01a3f55bc449d6ba1bad2280bf117dc6'
 BASE='391c0813e8c10af75e7298bd25c0e338e11e6a04'
 WORKER='97fe08a2-6148-4bf7-ab95-2ea40a392e0a'

@@ -23,7 +23,7 @@ defaults:
     shell: bash
 jobs:
   same-run-preapproval:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '871432816cb6f9c805ca5c52d9e64bee88b41a4c' && github.run_attempt == '1' && github.event.repository.private == false
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '50c02a85b7320f881d53a6e95a7fd7a074e2b850' && github.run_attempt == '1' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -116,7 +116,7 @@ jobs:
           retention-days: 2
   deploy-protected:
     needs: same-run-preapproval
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '871432816cb6f9c805ca5c52d9e64bee88b41a4c' && github.run_attempt == '1' && github.event.repository.private == false && needs.same-run-preapproval.result == 'success'
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '50c02a85b7320f881d53a6e95a7fd7a074e2b850' && github.run_attempt == '1' && github.event.repository.private == false && needs.same-run-preapproval.result == 'success'
     runs-on: ubuntu-24.04
     environment: carvista-production
     timeout-minutes: 45
