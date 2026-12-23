@@ -12,17 +12,20 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main'
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Inspect public HTML and sitemap without loading advertisements
+        timeout-minutes: 12
         env:
           HEALTH_REPORT_PATH: ${{ runner.temp }}/carvista-health.json
-        run: node scripts/check-live-health.mjs
+        run: timeout 660s node scripts/check-live-health.mjs
       - name: Open one incident issue while the outage persists
+        timeout-minutes: 1
         if: failure()
         uses: actions/github-script@v7
         with:
@@ -58,6 +61,7 @@ jobs:
               body: healthIncidentBody(report, `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`),
             });
       - name: Close recovered incident
+        timeout-minutes: 2
         if: success()
         uses: actions/github-script@v7
         with:
@@ -79,3 +83,41 @@ jobs:
               await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
             }
 
+
+
+      - name: Verify current workflow retirement inventory
+        timeout-minutes: 1
+        if: always()
+        id: studio_inventory
+        run: python3 scripts/verify-studio-workflow-inventory.py
+      - name: Inspect the approved studio images without opening ads or analytics
+        if: always()
+        id: studio
+        timeout-minutes: 6
+        run: |
+          timeout 300s python3 scripts/verify-live-studio-floor.py docs/operations/studio-catalogue-release-floor.json docs/operations/studio-catalogue-visual-lock-20261224.json --output "$RUNNER_TEMP/carvista-studio-health.json"
+      - name: Report or close the single studio-image incident
+        timeout-minutes: 1
+        if: always()
+        env:
+          STUDIO_INVENTORY_OUTCOME: ${{ steps.studio_inventory.outcome }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const title = '[CarVista] 承認済み車両画像の回帰または検査異常';
+            let report;
+            try { report = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'carvista-studio-health.json'), 'utf8')); }
+            catch { report = {pass:false,errors:['Image health check did not produce a valid report']}; }
+            if (process.env.STUDIO_INVENTORY_OUTCOME !== 'success') { report.pass=false; report.errors=[...(Array.isArray(report.errors)?report.errors:[]),'Workflow retirement inventory check failed']; }
+            const issues = await github.paginate(github.rest.issues.listForRepo, {...context.repo,state:'open',per_page:100});
+            const existing = issues.find(issue => issue.title === title);
+            if (report.pass === true && report.count === 746 && Array.isArray(report.errors) && report.errors.length === 0) {
+              if (existing) await github.rest.issues.update({...context.repo,issue_number:existing.number,state:'closed'});
+              return;
+            }
+            const failures = (Array.isArray(report.errors) && report.errors.length ? report.errors : ['Invalid report']).slice(0,12).map(s=>'- '+String(s).replace(/[\r\n]/g,' ').slice(0,240));
+            const body = ['承認済み43車種の二回連続通常URL検査に異常あり。自動公開・自動復旧・DNS操作は禁止。現行の検証済み復旧基準を照合してください。',...failures,
+              context.serverUrl+'/'+context.repo.owner+'/'+context.repo.repo+'/actions/runs/'+context.runId].join('\n');
+            if (!existing) await github.rest.issues.create({...context.repo,title,body});

@@ -60,3 +60,18 @@
 ### 本番検証完了・復旧基準の確定（2026-12-24）
 - 正式run 51444245918、現行検証済みC Worker `ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2`。正規アプリ起点 `production/verified-studio-catalogue-20261224` / f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b。配信payload `880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659`。全43車種の新画像・SSR/hydration・個別ヒーローと正規ハッシュの最低基準を維持する。通常のリリースと復旧の双方で [本番receipt](docs/operations/studio-catalogue-production-receipt-20261224.json) を照合する。
 - 旧A `6440df5b-accd-421f-91ae-51e3c257e21e` と中間B `c698044e-808e-45b1-9419-4a7242808439` は通常の復旧対象にしない。CまたはC以降の同等以上のゲート合格・承認済み配信だけを復旧候補とする。旧版は検証証跡として保全。隔離で緊急復旧手順を事前検証し、旧画像が含まれる場合は通常配信を拒否する。手動操作や保護設定の迂回でゲートを無効化しない。
+
+
+## 恒久・旧配信経路の失効と再発防止（2026-12-24）
+- Cは既に正式公開済み。過去runの「C配信可能性が生じたらBへ補償」という条件は、run 51444245918 の確定前に限る歴史的記述であり、**現在は失効**。A/Bおよび未知のWorkerを復旧候補として許可しない。Cの通常復旧は `studio_floor_guard.require_recovery_target` を満たすこと。現行の旧公開・旧補償スクリプトは実行拒否。保護や履歴は削除しない。
+- 本規則と同じコミットで旧本番writer・本番deploy token参照の計24件をcredential-free拒否stubにする。運用mainへ未統合のブランチではmainの旧経路が残るため、統合状況を必ず照合する。次期の新公開workflowは個別の新しい契約・承認・正規runで用意する。現時点では本番に書き込む有効なmain workflowを用意しない。既存定期調査・SEO・編集・隔離検査は続ける。
+- 新候補は分離した運用mainの固定43車種floor・画像85固有パス・visual lock 258点・高精細local/edge lock 258点・HTTP lockを起点にし、最終配信するstageに対して `verify-studio-release-floor.py` と `verify-studio-rendered-floor.py` を独立に実行する。後者は高DPR/SSR/hydration/遅延描画の実ブラウザ検査であり、過去のキャプチャをもう一度比較しただけでは合格にしない。両検査の実stage inventory digestが一致し、同一runで生成された証拠のみ使用する。検査器・基準ファイルも固定mainからcheckoutし、候補側による基準書換を不可とする。
+- GitHub保護承認、最新予算、全URL/SEO/広告/既存機能、独立目視審査、全ステージの同一性、旧新混在配信、承認済み復旧先の実検証は従来通り必須。保護・手順を変更して基準を回避しない。新規公開を検討する際、まず新ブラウザ検査を実行可能環境で実測し不合格を修正する。未実測はHOLD。
+- 日次既存site-healthに43車種と承認済み44 HTML・244 JS/CSS・85画像のPC相当・スマホ相当UAの通常URL二回検査（746 GET）を統合。旧画像・混在・内容差・検査異常は同じIncidentにまとめ、正常二回の完全検査だけで閉じる。日次監視は読み取り専用、広告/計測・自動デプロイ/自動復旧を行わない。新しい承認済み公開時にのみHTTP lockを更新する。
+- 手動管理者・旧履歴ref・外部トークンの操作をコードだけで絶対に禁じることはできない。GitHub/Cloudflareの権限・予算・本番保護を解除せず、次の公開前に現行の環境承認ルール・許可branch・active Workerを正規管理画面で再確認する。
+
+### 追加の恒久ガード（独立異常系監査反映）
+- 旧CLIのpublish・compensateだけでなく確認・旧receipt生成も退役。現行本番Cのみを既定復旧先とし、将来の正規復旧先は新しい独立承認と同じ最低基準を満たすもののみ。旧runの再実行・旧ref dispatch・手動管理画面での旧版復帰は禁止。既存の環境承認を迂回しない。
+- 次期アプリは正規f6a8ec36の子孫を起点に、明示されたrelease/studio-* ref・exact SHA・clean checkoutを検査。最終配信に使用するWorker wrapper・configを含むディレクトリ全体をreviewed digestで固定し、静的ゲートとブラウザゲート間で照合。候補SHA/基準/承認receiptの自己生成・自己更新は禁止。
+- 旧画像の遅延置換を最終全カード同時照合で検出。Service Workerは承認されていないため登録試行・制御を拒否し、局所RGB/明度の差、エッジ鮮明度も補助検査。有限時間・一地域の自動検査では潜在遅延や全端末cacheの完全保証はできず、実Worker経由・混在/通常キャッシュ、独立3領域全員90点以上の実画面審査を必須にする。
+- この追加コードには本番認証・書込・自動rollbackの経路を設けない。正規の次期release contractは実Worker・実ブラウザ全件・既存URL/保留/広告/SEO/操作・同一run・OWNER承認までHOLD。未検証事項は合格にしない。

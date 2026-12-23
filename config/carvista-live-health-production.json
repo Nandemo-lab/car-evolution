@@ -1,6 +1,6 @@
 {
-  "sourceSha": "322ab9bf48d7e8d896a99a04a2b93c9a5c2c99db",
-  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/50563184372",
+  "sourceSha": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "releaseEvidence": "https://github.com/Nandemo-lab/car-evolution/actions/runs/51444245918",
   "urlCount": 1018,
   "publishedPathsSha256": "98011240dea4ebef2d5e38574507c263ac1967e4d5139b1844b88815e757a5b6",
   "redirects": [
@@ -12,6 +12,16 @@
     {
       "path": "/voxy-generations.html",
       "target": "/cars/voxy.html",
+      "status": 308
+    },
+    {
+      "path": "/n-box-generations.html",
+      "target": "/cars/n-box.html",
+      "status": 308
+    },
+    {
+      "path": "/alphard-history-identification.html",
+      "target": "/cars/alphard.html",
       "status": 308
     }
   ],
