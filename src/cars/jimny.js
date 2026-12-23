@@ -12,7 +12,7 @@ export default {
     { generations: 'ノマドJC74W', label: 'スズキ 2026年ジムニーノマド一部仕様変更・受注再開', url: 'https://www.suzuki.co.jp/release/a/2026/0130/' },
     { generations: '小型ジムニー系譜', label: 'スズキ デジタルライブラリー', url: 'https://www.suzuki.co.jp/suzuki_digital_library/1_auto/jimnysmall.html' },
   ] },
-  tagline: '軽、3ドア小型、5ドア小型。世代ではなく区分から選ぶ。', heroImage: '/images/cars/jimny/jc74w-2025-nomade-fc-v1.jpg', homeCardImage: '/images/cars/jimny/top-card-front-right-v2.png',
+  tagline: '小型3ドア・5ドアを画像で比較。軽ジムニーとの違いは解説へ。', heroImage: '/images/cars/jimny/jc74w-2025-nomade-fc-v1.jpg', homeCardImage: '/images/cars/jimny/top-card-front-right-v2.png',
   generationGuide: { title: 'ジムニー・シエラ・ノマドは同じ名前の「世代順」ではない', intro: '現行は軽自動車のジムニーJB64W、小型3ドアのシエラJB74W、小型5ドアのノマドJC74Wという別区分です。ノマドはシエラを置き換える次世代ではありません。掲載画像は小型車同士のシエラJCとノマドFCです。', layout: 'chronology', items: [
     { title: '1970年〜：軽ジムニーの系譜', description: 'LJ10から始まり、現行は2018年登場のJB64W。軽規格の0.66L・3ドアで、シエラやノマドの1.5L諸元を当てはめません。', meta: '軽自動車 · 現行JB64W' },
     { title: '1977年〜：小型ジムニーの系譜', description: 'ジムニー8、1000、1300、ワイド、シエラへ続く小型車系譜。1993年からシエラ名が使われ、現行JB74Wは2018年登場です。', meta: '小型乗用車 · 3ドア' },
@@ -21,6 +21,6 @@ export default {
     { title: '2026年7月：ノマドを一部仕様変更', description: '2026年1月に受注再開を発表し、7月から改良車を発売。掲載画像は2025年のFC代表なので、購入する車の年式と改良前後の安全装備を個別に照合します。', meta: '同じJC74Wでも発売時期で分ける' },
     { title: '中古車の確認順', description: '車検証のJB64W／JB74W／JC74W、排気量、ドア数、定員を確認。ノマドは4人乗りのままなので、後席に人を乗せたときの荷室と乗降を実車で確認します。社外グリルだけで車種を断定しません。', meta: '型式 → ドア数 → 後席と荷室' },
   ] },
-  guides: [{ href: '/jimny-sierra-vs-nomade.html', label: 'シエラ・ノマドの違い', title: 'ジムニーシエラとノマドの違い', description: '1.5L・4WDで3ドアと5ドアを比較。', image: '/images/cars/jimny/jc74w-2025-nomade-fc-v1.jpg' }],
+  guides: [{ href: '/jimny-jb64-vs-sierra-jb74-2018.html', label: '軽ジムニーとシエラ', title: '軽ジムニーJB64WとシエラJB74Wの違い', description: '軽と小型3ドアの区分・型式を解説。軽の比較用制作画像は未掲載。' }, { href: '/jimny-sierra-vs-nomade.html', label: 'シエラ・ノマドの違い', title: 'ジムニーシエラとノマドの違い', description: '1.5L・4WDで3ドアと5ドアを比較。', image: '/images/cars/jimny/jc74w-2025-nomade-fc-v1.jpg' }],
   seo: { title: 'ジムニー 歴代・型式｜軽・シエラ・ノマドの違い | CarVista', description: 'スズキ ジムニー、シエラ、ノマドの関係と型式を整理。JB64W・JB74W・JC74W、3/5ドア、軽・小型区分、中古車確認順を解説します。' }, defaultIndex: 1, generations,
 }
