@@ -1,0 +1,352 @@
+[
+  {
+    "path": "/",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/",
+    "noindex": false,
+    "h1": "クルマの進化が、\n見てわかる。",
+    "kind": "directory",
+    "ads": [],
+    "lcp": 1444,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/",
+    "noindex": false,
+    "h1": "クルマの進化が、\n見てわかる。",
+    "kind": "directory",
+    "ads": [],
+    "lcp": 556,
+    "cls": 0.01893238208912037,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/cars/voxy.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/cars/voxy.html",
+    "noindex": false,
+    "h1": "VOXY",
+    "kind": "vehicle",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU",
+        "visible": true
+      }
+    ],
+    "lcp": 1836,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/cars/voxy.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/cars/voxy.html",
+    "noindex": false,
+    "h1": "VOXY",
+    "kind": "vehicle",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU",
+        "visible": true
+      }
+    ],
+    "lcp": 896,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/choose-two-vehicles.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/choose-two-vehicles.html",
+    "noindex": false,
+    "h1": "車種・グレード比較と保有費シミュレーター",
+    "kind": "hub",
+    "ads": [],
+    "lcp": 592,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/choose-two-vehicles.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/choose-two-vehicles.html",
+    "noindex": false,
+    "h1": "車種・グレード比較と保有費シミュレーター",
+    "kind": "hub",
+    "ads": [],
+    "lcp": 704,
+    "cls": 0.010930009002057615,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/parking-clearance.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/parking-clearance.html",
+    "noindex": false,
+    "h1": "車体寸法と駐車スペースを比べる",
+    "kind": "calculator",
+    "ads": [],
+    "lcp": 584,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/parking-clearance.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/parking-clearance.html",
+    "noindex": false,
+    "h1": "車体寸法と駐車スペースを比べる",
+    "kind": "calculator",
+    "ads": [],
+    "lcp": 800,
+    "cls": 0.009902959627379115,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/voxy-80-zenki-kouki.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/voxy-80-zenki-kouki.html",
+    "noindex": false,
+    "h1": "VOXY 80系 ZS\n前期・後期の違い",
+    "kind": "comparison",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU",
+        "visible": true
+      }
+    ],
+    "lcp": 1196,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/voxy-80-zenki-kouki.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/voxy-80-zenki-kouki.html",
+    "noindex": false,
+    "h1": "VOXY 80系 ZS\n前期・後期の違い",
+    "kind": "comparison",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU",
+        "visible": true
+      }
+    ],
+    "lcp": 1000,
+    "cls": 0.0007414390030221193,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/car-tax-insurance-maintenance-budget.html",
+    "noindex": false,
+    "h1": "車の維持費を比較する前に｜税・保険・整備費の見積り方",
+    "kind": "calculator",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU",
+        "visible": true
+      }
+    ],
+    "lcp": 1132,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/car-tax-insurance-maintenance-budget.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/car-tax-insurance-maintenance-budget.html",
+    "noindex": false,
+    "h1": "車の維持費を比較する前に｜税・保険・整備費の見積り方",
+    "kind": "calculator",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BISV4+95U5WY+2PS+15OZHU",
+        "visible": true
+      }
+    ],
+    "lcp": 980,
+    "cls": 0.0005464670942644033,
+    "variant": "v14",
+    "blocked": 1
+  },
+  {
+    "path": "/cars/spacia.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/cars/spacia.html",
+    "noindex": false,
+    "h1": "SPACIA",
+    "kind": null,
+    "ads": [],
+    "lcp": 1816,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/cars/spacia.html",
+    "failures": [],
+    "width": 1440,
+    "scroll": 1440,
+    "canonical": "https://carvista.jp/cars/spacia.html",
+    "noindex": false,
+    "h1": "SPACIA",
+    "kind": null,
+    "ads": [],
+    "lcp": 1500,
+    "cls": 0.08911168981481482,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/",
+    "failures": [],
+    "width": 320,
+    "scroll": 320,
+    "canonical": "https://carvista.jp/",
+    "noindex": false,
+    "h1": "クルマの進化が、\n見てわかる。",
+    "kind": "directory",
+    "ads": [],
+    "lcp": 576,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/choose-two-vehicles.html",
+    "failures": [],
+    "width": 320,
+    "scroll": 320,
+    "canonical": "https://carvista.jp/choose-two-vehicles.html",
+    "noindex": false,
+    "h1": "車種・グレード比較と保有費シミュレーター",
+    "kind": "hub",
+    "ads": [],
+    "lcp": 484,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/parking-clearance.html",
+    "failures": [],
+    "width": 320,
+    "scroll": 320,
+    "canonical": "https://carvista.jp/parking-clearance.html",
+    "noindex": false,
+    "h1": "車体寸法と駐車スペースを比べる",
+    "kind": "calculator",
+    "ads": [],
+    "lcp": 460,
+    "cls": 0,
+    "variant": "v14",
+    "blocked": 0
+  },
+  {
+    "path": "/",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/",
+    "noindex": false,
+    "h1": "クルマの進化が、\n見てわかる。",
+    "kind": "directory",
+    "ads": [],
+    "lcp": 644,
+    "cls": 0,
+    "variant": "v5",
+    "blocked": 0
+  },
+  {
+    "path": "/cars/voxy.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/cars/voxy.html",
+    "noindex": false,
+    "h1": "VOXY",
+    "kind": "vehicle",
+    "ads": [
+      {
+        "href": "https://px.a8.net/svt/ejp?a8mat=4BGVY4+36WOJ6+32YG+HYFLU",
+        "visible": true
+      }
+    ],
+    "lcp": 2924,
+    "cls": 0,
+    "variant": "v5",
+    "blocked": 1
+  },
+  {
+    "path": "/choose-two-vehicles.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/choose-two-vehicles.html",
+    "noindex": false,
+    "h1": "車種・グレード比較と保有費シミュレーター",
+    "kind": "hub",
+    "ads": [],
+    "lcp": 632,
+    "cls": 0,
+    "variant": "v5",
+    "blocked": 0
+  },
+  {
+    "path": "/parking-clearance.html",
+    "failures": [],
+    "width": 390,
+    "scroll": 390,
+    "canonical": "https://carvista.jp/parking-clearance.html",
+    "noindex": false,
+    "h1": "車体寸法と駐車スペースを比べる",
+    "kind": "calculator",
+    "ads": [],
+    "lcp": 920,
+    "cls": 0,
+    "variant": "v5",
+    "blocked": 0
+  }
+]

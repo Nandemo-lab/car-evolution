@@ -1,0 +1,106 @@
+name: CarVista HERITAGE v14 official isolated admission (one shot)
+on:
+  push:
+    branches: [ops/20261223-heritage-v14-admission]
+    paths:
+      - '.github/workflows/carvista-heritage-v14-official-isolated.yml'
+permissions:
+  contents: read
+concurrency:
+  group: carvista-heritage-v14-isolated-preflight
+  cancel-in-progress: false
+jobs:
+  only-isolated-verification:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ops/20261223-heritage-v14-admission' && github.event.before == '93303f93981510d47ca62f72b9e99c1e2eb8fcb4' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e89ba473473bd4c28d515dc19f3c4d481d8398e2
+          path: evidence
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated public dependencies
+        run: |
+          set -euo pipefail
+          test "$(git -C ops rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C candidate rev-parse HEAD)" = 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          test "$(git -C evidence rev-parse HEAD)" = e89ba473473bd4c28d515dc19f3c4d481d8398e2
+          npm install --prefix "$RUNNER_TEMP/carvista-runtime" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Test gate and run exact-byte isolated preflight
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          cd "$CHECK"
+          python - <<'PY'
+          import hashlib,json,pathlib
+          for p,want in json.loads(pathlib.Path('file-sha256.json').read_text()).items():
+              if hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()!=want: raise SystemExit('operation evidence drift: '+p)
+          PY
+          python test-heritage-admission.py
+          cd "$GITHUB_WORKSPACE"
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          test -x "$CHROME"
+          mkdir -p "$RUNNER_TEMP/carvista-v14"
+          bash "$CHECK/official-preflight.sh" candidate evidence "$CHECK/production-17366324475.zip" "$RUNNER_TEMP/carvista-v14" "$RUNNER_TEMP/carvista-runtime/node_modules/.bin/wrangler" "$CHROME"
+      - name: Bind result to official GitHub run; never authorize release
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/carvista-v14"
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'carvista-v14'
+          result=d/'admission.json'
+          state=json.loads(result.read_text()) if result.exists() else {}
+          if state.get('releaseAllowed') is True: raise SystemExit('unsafe publication state')
+          artifact_files={}
+          for p in [result, *(d/'runtime').glob('*.json')]:
+              if p.is_file():artifact_files[p.relative_to(d).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+          data={'workflowSha':os.environ['GITHUB_SHA'],'source':'391c0813e8c10af75e7298bd25c0e338e11e6a04','evidenceSha':'e89ba473473bd4c28d515dc19f3c4d481d8398e2','runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'ref':os.environ['GITHUB_REF'],'isolatedAdmissionStatus':state.get('status','NOT_COMPLETED'),'releaseAllowed':False,'publicationPerformed':False,'artifactFileSha256':artifact_files}
+          (d/'official-run-receipt.json').write_text(json.dumps(data,indent=2)+'\n')
+          print(json.dumps(data))
+          PY
+          if test -f "$RUNNER_TEMP/carvista-v14/build.log"; then
+            grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/carvista-v14/build.log" | tail -3 > "$RUNNER_TEMP/carvista-v14/build-summary.txt" || true
+            tail -30 "$RUNNER_TEMP/carvista-v14/build.log" > "$RUNNER_TEMP/carvista-v14/build-tail.txt"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-heritage-v14-official-isolated-evidence
+          path: |
+            ${{ runner.temp }}/carvista-v14/official-run-receipt.json
+            ${{ runner.temp }}/carvista-v14/admission.json
+            ${{ runner.temp }}/carvista-v14/runtime/*.json
+            ${{ runner.temp }}/carvista-v14/build-summary.txt
+            ${{ runner.temp }}/carvista-v14/build-tail.txt
+          retention-days: 2
+          if-no-files-found: error
