@@ -661,7 +661,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
       link.setAttribute('data-generation-candidates', '')
       link.href = `/choose-two-vehicles.html?${new URLSearchParams({
         leftCar: slug, leftGeneration: String(index), vehicleQuery: `${vehicleName} ${gen.title}`,
-      })}`
+      })}#verified-vehicle-finder`
       link.textContent = `${gen.title}の確認済み仕様${verified.length}件から購入候補を絞る`
       link.addEventListener('click', () => trackEvent('open_generation_candidates', {
         vehicle: vehicleName, generation: index + 1, verified_count: verified.length,
