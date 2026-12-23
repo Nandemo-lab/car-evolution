@@ -245,11 +245,13 @@ finally{
  result.workerFailure=workerFailure;
  result.cases.sort((a,b)=>a.phase.localeCompare(b.phase)||a.width-b.width||a.route.localeCompare(b.route));
  result.unverifiedChecks=result.cases.reduce((n,c)=>n+Object.keys(c.unverified||{}).length,0);
- result.passed=result.completedCases===result.expectedCases&&result.failedCases===0&&!workerFailure;
+ result.technicalChecksPassed=result.completedCases===result.expectedCases&&result.failedCases===0&&!workerFailure;
+ result.allChecksVerified=result.unverifiedChecks===0;
+ result.passed=result.technicalChecksPassed&&result.allChecksVerified;
  // A passed technical gate never means independent judges scored 90.
  const timings=result.cases.filter(c=>c.metrics?.firstView?.lcp?.startTime!=null).map(c=>({phase:c.phase,route:c.route,width:c.width,lcpMs:c.metrics.firstView.lcp.startTime,cls:c.metrics.firstView.cls,documentTransfer:c.metrics.firstView.nav?.transferSize,resourceTransfer:c.metrics.firstView.resourceTransfer}));
  result.localTimings=timings;
  await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(result,null,2)+'\n');
- console.log(JSON.stringify({summary:true,expected:result.expectedCases,completed:result.completedCases,failures:result.failedCases,unverifiedChecks:result.unverifiedChecks,passed:result.passed}));
+ console.log(JSON.stringify({summary:true,expected:result.expectedCases,completed:result.completedCases,failures:result.failedCases,unverifiedChecks:result.unverifiedChecks,technicalChecksPassed:result.technicalChecksPassed,allChecksVerified:result.allChecksVerified,passed:result.passed}));
  if(!result.passed)process.exitCode=1;
 }
