@@ -1,0 +1,109 @@
+{
+  "status": "PUBLICATION_VERIFIED",
+  "run": 51347631424,
+  "runAttempt": 1,
+  "workflowSha": "6c7d590f7d08ca79c2d52714f63c6b66681a5a98",
+  "candidateSource": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "completedAtUTC": "2026-12-23T14:05:33Z",
+  "activeVersion": "6440df5b-accd-421f-91ae-51e3c257e21e",
+  "rollbackSafeVersion": "d7949f24-1b4c-4d93-86aa-1e935ae30704",
+  "rollbackAttempted": false,
+  "bridgePublishedAtUTC": "2026-12-23T13:58:31+00:00",
+  "candidatePublishedAtUTC": "2026-12-23T14:01:46+00:00",
+  "artifact": 17669213444,
+  "artifactSHA256": "812e97002cdd8cfbee47264d413dfd0796d9694d450d730556c426fe788ff687",
+  "bridgeHttp": 1661,
+  "candidateHttp": 1661,
+  "bridgeBrowser": 128,
+  "candidateBrowser": 136,
+  "candidateInteractions": 28,
+  "publicRoutes": 1018,
+  "heldRoutes": 25,
+  "assetRoutes": 617,
+  "adsPerViewport": 64,
+  "actualAdClicks": 0,
+  "actualExternalRequests": 0,
+  "convergence": {
+    "bridge": {
+      "rounds": 3,
+      "exactFinalRounds": 3,
+      "allObservations": 255,
+      "unknown": 0,
+      "missingDuringC": null
+    },
+    "candidate": {
+      "rounds": 5,
+      "exactFinalRounds": 3,
+      "allObservations": 425,
+      "unknown": 0,
+      "missingDuringC": 0
+    }
+  },
+  "heroLabMetrics": {
+    "390": {
+      "count": 43,
+      "lcpMsMin": 200,
+      "lcpMsMedian": 288,
+      "lcpMsMax": 408,
+      "clsMax": 0,
+      "clsMaxVehicle": "alphard",
+      "voxyNoah": [
+        {
+          "slug": "noah",
+          "bodyPixels": 288.59796874999995,
+          "bodyHeight": 161.73373962402346,
+          "centerError": 0,
+          "wheelAnchor": 0.8499593001615848,
+          "lcp": 280,
+          "cls": 0
+        },
+        {
+          "slug": "voxy",
+          "bodyPixels": 288.59062499999993,
+          "bodyHeight": 165.93421874999999,
+          "centerError": 0,
+          "wheelAnchor": 0.8499593769959934,
+          "lcp": 272,
+          "cls": 0
+        }
+      ]
+    },
+    "1440": {
+      "count": 43,
+      "lcpMsMin": 208,
+      "lcpMsMedian": 308,
+      "lcpMsMax": 504,
+      "clsMax": 0.21221957416298948,
+      "clsMaxVehicle": "crosstrek",
+      "voxyNoah": [
+        {
+          "slug": "noah",
+          "bodyPixels": 514.0646875000001,
+          "bodyHeight": 288.09687499999995,
+          "centerError": 0,
+          "wheelAnchor": 0.8499931635294418,
+          "lcp": 324,
+          "cls": 0
+        },
+        {
+          "slug": "voxy",
+          "bodyPixels": 514.0687499999999,
+          "bodyHeight": 295.58953125,
+          "centerError": 0,
+          "wheelAnchor": 0.8499932035088019,
+          "lcp": 372,
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "cloudflarePlan": "Free",
+  "cloudflareRequestsTodayObservedAfterRelease": 22237,
+  "cloudflareRequestsDailyLimit": 100000,
+  "notes": [
+    "Lab metrics in CI, not field Core Web Vitals. PC has nonzero layout shift; track field data and improve later.",
+    "Existing URLs, SEO markup and ads verified within exact source and live receipt scope.",
+    "No global-POP guarantee, no new paid service, no DNS change, no rollback.",
+    "Keep exact original images and all new images in compatible rollback version B. Do not restore version A after C."
+  ]
+}
