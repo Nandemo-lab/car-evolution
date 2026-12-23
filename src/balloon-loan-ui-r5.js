@@ -45,6 +45,21 @@ export function mountBalloonLoan(form,result,onCalculated=()=>{}) {
     row.append(node('span','',label),node('strong','',jpy(value)))
     return row
   }
+  function pairMetric(label,ordinary,balloon) {
+    const group=node('span','cv-loan-graph-row')
+    group.append(node('strong','cv-loan-graph-title',label))
+    const max=Math.max(1,ordinary,balloon)
+    for(const [name,value,style] of [['通常ローン',ordinary,'ordinary'],['残価設定',balloon,'balloon']]){
+      const row=node('span','cv-loan-graph-value '+style)
+      const caption=node('span','cv-loan-graph-caption')
+      caption.append(node('span','',name),node('strong','',jpy(value)))
+      const meter=node('meter','cv-loan-meter')
+      meter.min=0;meter.max=max;meter.value=value
+      meter.setAttribute('aria-label',label+'・'+name+' '+jpy(value))
+      row.append(caption,meter);group.append(row)
+    }
+    return group
+  }
   function card(title,metrics) {
     const el=node('span','cv-loan-card')
     el.append(node('strong','cv-loan-card-title',title),...metrics)
@@ -69,9 +84,15 @@ export function mountBalloonLoan(form,result,onCalculated=()=>{}) {
       metric('通常月（最終回を除く・概算）',b.regularPayment,true),metric('最終回',b.finalPayment),metric('利息概算',b.interest),
       metric('買い取る場合の現金支出',b.outflowIfBought),metric('同じ売却額で売る場合の差引',b.netIfBoughtAndSold),
       metric('返却する場合の現金支出',b.outflowIfReturned),metric('うち返却時の精算額（売却収入なし）',b.returnSettlement)]))
+    const chart=node('span','cv-loan-graph')
+    chart.append(node('strong','cv-loan-graph-heading','通常月・最終回・支払総額を見比べる'),
+      pairMetric('通常月（最終回を除く）',a.regularPayment,b.regularPayment),
+      pairMetric('最終回',a.finalPayment,b.finalPayment),
+      pairMetric('満了までの現金支出（残価設定は買い取りの場合）',a.outflow,b.outflowIfBought),
+      node('small','cv-loan-graph-note','横棒は同じ項目内の大小を示します。返却条件・税金・維持費・売却額は下の詳細で確認してください。'))
     const conclusion=node('span','cv-loan-delta')
     conclusion.append(node('span','','通常月の差（通常ローン − 残価設定）'),node('strong','',jpy(r.paymentDifference)))
-    result.replaceChildren(node('span','cv-loan-context','借入元金 '+jpy(r.principal)+' ／ 共通の返済期間 '+r.months+'か月'),conclusion,comparison,
+    result.replaceChildren(node('span','cv-loan-context','借入元金 '+jpy(r.principal)+' ／ 共通の返済期間 '+r.months+'か月'),conclusion,chart,comparison,
       node('small','cv-loan-caution','上記は返済・入力費用のみ。税金、保険、整備費などは別途。残価保証や再ローン、返却資格を判定しません。'))
     onCalculated()
   })
