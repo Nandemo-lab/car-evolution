@@ -49,7 +49,7 @@ for r in paths:
    m=re.search(rb'<img[^>]*id="hero-image"[^>]* src="([^"]+)" data-cv-initial-hero>',bw)
    if m:
     if not re.search(rb'<link[^>]*href="'+re.escape(m[1])+rb'"[^>]*data-cv-runtime-hero',w):err.append('unapproved initial hero '+r)
-    bw=bw.replace(b' src="'+m[1]+b'" data-cv-initial-hero',b'',1)
+    bw=bw.replace(b' src="'+m[1]+b'" data-cv-initial-hero>',b' />' if b'id="hero-image" alt="" />' in bz else b'>',1)
  if b'data-cv-ux="calculator"' in w or b'data-cv-ux="comparison"' in w:
   if bw.count(b'<script data-cv-direct-navigation>')!=1:err.append('direct navigation runtime mismatch '+r)
   bw=script(bw,b'data-cv-direct-navigation')

@@ -342,3 +342,4 @@ main[data-cv-ux=vehicle] .hero-copy .eyebrow{min-height:44px;display:flex;align-
 main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)> :not(.hero):not(.cv-vehicle-load-status){visibility:hidden}
 main[data-cv-ux=vehicle]>.cv-vehicle-load-status{display:none}
 main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#c2cedb;pointer-events:none}
+main[data-cv-ux=calculator] #parking-spec-query::placeholder{color:#c2cedb;opacity:1}
