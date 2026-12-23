@@ -808,3 +808,5 @@ html:is([data-vehicle="voxy"], [data-vehicle="noah"]) .timeline-item:not([aria-c
 .compare-image-wrap.is-dragging .compare-divider::before{background:#f4f3f0;box-shadow:0 0 0 1px #0b121c}
 .compare-image-wrap.is-dragging .compare-handle{border-color:#152235;box-shadow:0 2px 8px #0007;transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:reduce){.compare-image-wrap *{animation:none!important;transition:none!important}}
+
+.compare-image-wrap .compare-base,.compare-image-wrap .compare-overlay,.compare-image-wrap .compare-overlay img{pointer-events:none;-webkit-user-drag:none}

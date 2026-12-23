@@ -992,8 +992,11 @@ function initCompare(generations, vehicleName) {
   let hintPlayed = false
   let sliderInteracted = false
   let sliderTracked = false
+  stage.addEventListener('dragstart', event => event.preventDefault())
   stage.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return
+    // Images must not trigger Chromium's native HTML image drag.
+    if (event.pointerType === 'mouse') { event.preventDefault(); stage.focus({preventScroll:true}) }
     hintPlayed = true
     dismissHint()
     pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
