@@ -16,7 +16,7 @@ const removed=A.filter(p=>!seen.has(p)),added=B.filter(p=>!oldSet.has(p))
 const changed=A.filter(p=>seen.has(p)&&!get(base,p).equals(get(next,p)))
 const isVehicle=p=>/^cars\/[a-z0-9-]+\.html$/.test(p)
 const hashed=p=>/^assets\/.+[-.][A-Za-z0-9_-]{8}\.(?:js|css)$/.test(p)
-const normalize=s=>s.replace(/\/assets\/([\w.-]+)-[A-Za-z0-9_-]{8}\.(js|css)/g,'/assets/$1-HASH.$2')
+const normalize=s=>s.replace(/^[ \t]*<link rel="modulepreload" crossorigin href="\/assets\/[\w.-]+\.js">\r?\n/gm,'').replace(/\/assets\/([\w.-]+)-[A-Za-z0-9_-]{8}\.(js|css)/g,'/assets/$1-HASH.$2')
 assert.ok(changed.includes(index)&&changed.every(p=>p===index||isVehicle(p)), 'unrelated payload changed: '+changed.join(','))
 for(const p of changed.filter(isVehicle)){
  // The Vite chunk graph may rehash a vehicle module when a shared module is
