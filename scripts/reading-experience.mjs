@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {relative} from 'node:path';
+import {applyDesignPolish} from './design-polish-r5.mjs';
 const here=(file)=>readFileSync(new URL(file,import.meta.url),'utf8');
 const publicPaths=new Set(JSON.parse(here('../docs/operations/ux-20261222-public-paths.json')));
 const protectedPaths=new Set(JSON.parse(here('../docs/operations/ux-20261222/locked-preview-manifest.json')).map(x=>x.path));
@@ -112,4 +113,4 @@ export function repairFooterOrder(html,path){
  const fixCss='.cv-tail-guide,.cv-tail-related{margin:24px auto;padding:16px clamp(12px,3vw,24px);max-width:960px;border-top:1px solid #536781;line-height:1.65}.cv-tail-guide :is(h2,h3),.cv-tail-related :is(h2,h3){margin:0 0 10px;font-size:clamp(18px,2vw,23px)}.cv-tail-guide ul,.cv-tail-related ul{padding-inline-start:1.2em}.cv-tail-guide a,.cv-tail-related a{overflow-wrap:anywhere}';
  return {html:addStyle(html.slice(0,m.index)+rearranged+html.slice(m.index+raw.length),fixCss,'data-cv-footer-order'),changed:true,sections:tail.length};
 }
-export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){if(!ctx.filename)return html;const route='/'+relative(root,ctx.filename).replaceAll('\\','/');return applyReadingExperience(repairFooterOrder(html,route).html,route).html}}}}
+export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){if(!ctx.filename)return html;const route='/'+relative(root,ctx.filename).replaceAll('\\','/');return applyDesignPolish(applyReadingExperience(repairFooterOrder(html,route).html,route).html,route).html}}}}

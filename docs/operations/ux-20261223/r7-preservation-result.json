@@ -1,0 +1,36 @@
+{
+  "voxy90-serena-c28-family-compare.html": {
+    "priorTransformSourceArticle": true,
+    "originalLinkCount": 22,
+    "missingOriginalLinks": {},
+    "addedLinks": {
+      "/choose-two-vehicles.html": 1,
+      "/used-car-estimate-compare.html": 1,
+      "/car-loan-three-five-ten-year-ownership.html": 1
+    },
+    "imagesExact": true,
+    "figuresExact": true,
+    "formsExact": true,
+    "metadataExact": true,
+    "pairFound": true,
+    "calculatorJumpFound": false,
+    "navFound": true
+  },
+  "car-loan-three-five-ten-year-ownership.html": {
+    "priorTransformSourceArticle": true,
+    "originalLinkCount": 18,
+    "missingOriginalLinks": {},
+    "addedLinks": {
+      "/used-car-estimate-compare.html": 1,
+      "/car-loan-three-five-ten-year-ownership.html": 1,
+      "#loan-balloon-compare": 1
+    },
+    "imagesExact": true,
+    "figuresExact": true,
+    "formsExact": true,
+    "metadataExact": true,
+    "pairFound": false,
+    "calculatorJumpFound": true,
+    "navFound": true
+  }
+}

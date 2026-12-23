@@ -1,0 +1,18 @@
+#loan-balloon-compare form[data-cv-r5-mounted]{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#loan-balloon-compare fieldset{margin:0;min-width:0;border:1px solid #697a8b;border-radius:6px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+#loan-balloon-compare legend{padding:0 6px;font-weight:700}
+#loan-balloon-compare input{font-size:16px;min-height:48px;font-variant-numeric:tabular-nums}
+#loan-balloon-compare .cv-loan-example{justify-self:start;background:transparent;color:inherit;border:1px solid currentColor}
+#loan-balloon-compare .cv-loan-example-note{margin:-6px 0 2px;font-size:13px;line-height:1.6}
+#loan-balloon-compare output{display:block;white-space:normal;line-height:1.55;overflow-wrap:anywhere}
+.cv-loan-context,.cv-loan-caution{display:block;font-size:13px;margin-block:8px}
+.cv-loan-delta{display:grid;gap:3px;padding:12px 0;margin:0 0 12px;border-bottom:1px solid #697a8b}
+.cv-loan-delta strong{font-size:clamp(25px,4vw,36px);line-height:1.2;font-variant-numeric:tabular-nums}
+.cv-loan-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cv-loan-card{display:flex;flex-direction:column;min-width:0;border:1px solid #697a8b;border-radius:6px;padding:12px}
+.cv-loan-card-title{font-size:16px;margin-bottom:10px}
+.cv-loan-metric{display:grid;gap:4px;padding:10px 0;border-top:1px solid #697a8b}
+.cv-loan-metric>span{font-size:13px}
+.cv-loan-metric>strong{font-size:clamp(17px,2vw,22px);font-variant-numeric:tabular-nums}
+.cv-loan-primary>strong{font-size:clamp(24px,4vw,33px);line-height:1.2}
+@media(max-width:699px){#loan-balloon-compare fieldset{grid-template-columns:minmax(0,1fr);padding:12px}.cv-loan-result-grid{grid-template-columns:minmax(0,1fr)}}

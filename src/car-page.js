@@ -7,6 +7,7 @@ import { relatedEditorialGuides } from './related-editorial-guides.js'
 import { selectQuickGuideContent } from './static-quick-guide.js'
 import { vehicleDecisionHtml } from './affiliate.js'
 import { commerceJourneyClickDetails, referralClickDetails } from './referral-events.js'
+import { renderIndexedDots, buildAnnotationList, comparisonSplitForKey } from './car-detail-design-r5.js'
 import { assignAnnotationLanes } from './annotation-layout.js'
 import { availableComparisonSpecs } from './compare-selection.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
@@ -512,6 +513,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
       // generation and never moves, so that card keeps a quiet cue even
       // once browsing an older one has dimmed it back down.
     }
+    if (!isStatic) btn.setAttribute('aria-pressed', String(index === defaultIndex))
     if (index === newestIndex) btn.dataset.latest = 'true'
     const label = generationLabel(index, gen)
     btn.setAttribute('aria-label', `${label} ${gen.title} ${gen.yearRange}を表示`)
@@ -567,9 +569,7 @@ const VISUAL_IMAGE_PCT = 74
 const toVisualY = (y) => VISUAL_MARGIN_PCT + (y / 100) * VISUAL_IMAGE_PCT
 
 export function renderDots(container, annotations) {
-  container.innerHTML = annotations
-    .map((a) => `<span class="annotation-dot" style="left:${a.x}%;top:${a.y}%"></span>`)
-    .join('')
+  renderIndexedDots(container, annotations)
 }
 
 export function renderCallouts(container, annotations) {
@@ -653,12 +653,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     refs.quickFacts.replaceChildren()
     const heading = document.createElement('strong')
     heading.textContent = gen.image ? '画像で見るポイント' : '型式と仕様で選ぶ'
-    const list = document.createElement('ul')
-    ;(gen.annotations || []).slice(0, 3).forEach((annotation) => {
-      const item = document.createElement('li')
-      item.textContent = annotation.label.replace(/<[^>]+>/g, '')
-      list.appendChild(item)
-    })
+    const list = buildAnnotationList(gen.annotations || [], Boolean(gen.image))
     refs.quickFacts.append(heading, list)
     const verified = availableComparisonSpecs(slug, index).filter(spec => spec.source && spec.grade && spec.code)
     if (verified.length) {
@@ -717,6 +712,7 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
 
     document.querySelectorAll('.timeline-item').forEach((btn) => {
       btn.setAttribute('aria-current', String(Number(btn.dataset.gen) === index))
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.gen) === index))
     })
     const current = document.getElementById('timeline-current')
     if (current) current.textContent = `${generationLabel(index, gen)}を表示中`
@@ -872,11 +868,13 @@ function initCompare(generations, vehicleName) {
     pickerLeft.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === oldIndex))
+      chip.setAttribute('aria-pressed', String(i === oldIndex))
       chip.disabled = rank.get(i) >= rank.get(rightIndex)
     })
     pickerRight.querySelectorAll('.compare-chip').forEach((chip) => {
       const i = Number(chip.dataset.index)
       chip.setAttribute('aria-current', String(i === newIndex))
+      chip.setAttribute('aria-pressed', String(i === newIndex))
       chip.disabled = rank.get(i) <= rank.get(leftIndex)
     })
 
@@ -944,6 +942,7 @@ function initCompare(generations, vehicleName) {
     overlay.style.clipPath = `inset(0 ${100 - split}% 0 0)`
     divider.style.left = `${split}%`
     stage.setAttribute('aria-valuenow', String(Math.round(split)))
+    stage.setAttribute('aria-valuetext', `${older?.title || '旧モデル'} ${Math.round(split)}%、${newer?.title || '新モデル'} ${100 - Math.round(split)}%`)
   }
 
   function animateSplit(keyframes, onDone) {
@@ -1043,12 +1042,13 @@ function initCompare(generations, vehicleName) {
   })
   stage.addEventListener('pointercancel', endPointer)
   stage.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    const nextSplit = comparisonSplitForKey(event.key, split)
+    if (nextSplit === null) return
     event.preventDefault()
     sliderInteracted = true
     hintPlayed = true
     dismissHint()
-    setSplit(split + (event.key === 'ArrowRight' ? 5 : -5))
+    setSplit(nextSplit)
   })
 
   // Default: latest generation vs. the one right before it.
