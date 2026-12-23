@@ -1,0 +1,168 @@
+name: CarVista R9 — locked-preview and protected regression
+on:
+  push:
+    branches: [ux/20261223-r9-review-polish]
+    paths: ['.github/workflows/carvista-r9-review-polish.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-r9-review-polish
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  BASELINE_REF: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+  PARENT_REF: 04814b82ab8c302d105ea3ac1fd54f58da4f9525
+  OPS_REF: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+jobs:
+  isolated:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ux/20261223-r9-review-polish' && github.event.before == '04814b82ab8c302d105ea3ac1fd54f58da4f9525' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          path: ops
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Verify fixed source and install official Chromium on free public runner
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C candidate rev-parse HEAD^)" = "$PARENT_REF"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASELINE_REF"
+          test "$(git -C ops rev-parse HEAD)" = "$OPS_REF"
+          test "${GITHUB_RUN_ATTEMPT}" = 1
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_ACCOUNT_ID:-}"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/carvista-browser"
+          printf 'PLAYWRIGHT_BROWSERS_PATH=%s\n' "$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/browser-delivery"
+          npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium --only-shell
+          node - <<'NODE'
+          const { chromium } = require(process.env.RUNNER_TEMP + '/carvista-playwright/node_modules/playwright');
+          (async () => {
+            const b = await chromium.launch({headless:true});
+            const p = await b.newPage({viewport:{width:390,height:844}});
+            await p.setContent('<!doctype html><h1>CarVista isolated Chromium ready</h1>');
+            if(await p.locator('h1').innerText() !== 'CarVista isolated Chromium ready') throw Error('browser smoke failed');
+            await p.screenshot({path:process.env.RUNNER_TEMP+'/evidence/browser-bootstrap.png'});
+            require('fs').writeFileSync(process.env.RUNNER_TEMP+'/evidence/browser-bootstrap.json',JSON.stringify({browser:b.version(),playwright:'1.62.1',headless:true,smoke:true,publicRunner:true},null,2));
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
+      - name: Build fixed baseline and candidate on exact published sitemap
+        run: |
+          set -euo pipefail
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          test "$(sha256sum "$OPS/production-17366324475.zip" | cut -d' ' -f1)" = 98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a
+          test "$(sha256sum "$OPS/ad-paths.json" | cut -d' ' -f1)" = a606ae8fcc22d5058acfc64d860aa9b7fa65114a9974c25207a3f9684cc756f0
+          unzip -p "$OPS/production-17366324475.zip" staged-sitemap.xml > "$RUNNER_TEMP/frozen-sitemap.xml"
+          (cd baseline; npm ci --no-audit --no-fund; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RUNNER_TEMP/evidence/baseline-build.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/baseline-stage" "$BASELINE_REF" docs/operations/production-baseline.json)
+          (cd candidate; npm ci --no-audit --no-fund; ln -s "$RUNNER_TEMP/carvista-playwright/node_modules/playwright" node_modules/playwright; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RUNNER_TEMP/evidence/candidate-build.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/raw-stage" "$GITHUB_SHA" docs/operations/production-baseline.json)
+          # Explicit review-only build: never use it as the Worker package or publish input.
+          (cd candidate; CARVISTA_LOCKED_PREVIEW_ONLY=1 VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RUNNER_TEMP/evidence/visual-preview-build.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/visual-preview" "$GITHUB_SHA" docs/operations/production-baseline.json)
+          mkdir -p "$RUNNER_TEMP/stage-delivery"
+          tar -C "$RUNNER_TEMP/visual-preview" -czf "$RUNNER_TEMP/stage-delivery/visual-preview.tar.gz" .
+          printf '%s\n' 'REVIEW ONLY — locked pages included. NOT FOR PUBLICATION.' > "$RUNNER_TEMP/stage-delivery/REVIEW_ONLY"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/stage-delivery/SOURCE_SHA"
+          (cd "$RUNNER_TEMP/stage-delivery"; sha256sum visual-preview.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r9-locked-visual-preview
+          path: ${{ runner.temp }}/stage-delivery/
+          retention-days: 1
+          compression-level: 0
+      - name: Run full existing quality gate, preserve evidence even on failure
+        working-directory: candidate
+        run: |
+          set +e
+          npm run quality:gate > "$RUNNER_TEMP/evidence/quality-gate.log" 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/evidence/quality-gate.exit"
+          tail -30 "$RUNNER_TEMP/evidence/quality-gate.log"
+          exit 0
+      - name: Verify exact previous production and create separate protected review overlay
+        run: |
+          set +e
+          python candidate/scripts/stage-gate.py --baseline "$RUNNER_TEMP/baseline-stage" --baseline-version V14 --stage "$RUNNER_TEMP/raw-stage" --output "$RUNNER_TEMP/protected-stage" --locks candidate/docs/operations/seo-growth-27-lock-review-20261220.json --candidate-sha "$GITHUB_SHA" --report "$RUNNER_TEMP/evidence/stage-gate.json"
+          rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/evidence/stage-gate.exit"
+          exit 0
+      - name: Inspect local-only visual-preview candidate against baseline in Chromium
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory "$RUNNER_TEMP/visual-preview" > "$RUNNER_TEMP/evidence/raw-server.log" 2>&1 &
+          raw=$!
+          python3 -m http.server 4175 --bind 127.0.0.1 --directory "$RUNNER_TEMP/baseline-stage" > "$RUNNER_TEMP/evidence/baseline-server.log" 2>&1 &
+          base=$!
+          trap 'kill "$raw" "$base" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && curl -fsS http://127.0.0.1:4175/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          curl -fsS http://127.0.0.1:4175/ >/dev/null
+          cd candidate
+          set +e
+          node scripts/r8-browser-gate.mjs --origin http://127.0.0.1:4174 --baseline-origin http://127.0.0.1:4175 --output "$RUNNER_TEMP/evidence/design" --source .
+          rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/evidence/design.exit"
+          exit 0
+      - name: Verify protected package on real loopback Worker (never deploy)
+        run: |
+          set -euo pipefail
+          if ! test -d "$RUNNER_TEMP/protected-stage"; then
+            echo 'Protected package unavailable; HTTP/ad/browser regression NOT VERIFIED' | tee "$RUNNER_TEMP/evidence/protected-blocked.txt"
+            exit 0
+          fi
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          npm install --prefix "$RUNNER_TEMP/carvista-worker" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          mkdir "$RUNNER_TEMP/worker"
+          cp -al "$RUNNER_TEMP/protected-stage" "$RUNNER_TEMP/worker/release-staged"
+          rm "$RUNNER_TEMP/worker/release-staged/phase-n-release-manifest.json"
+          cp candidate/wrangler.staged.deploy.jsonc "$RUNNER_TEMP/worker/"
+          (cd "$RUNNER_TEMP/worker"; exec "$RUNNER_TEMP/carvista-worker/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8763 --config wrangler.staged.deploy.jsonc) > "$RUNNER_TEMP/evidence/worker.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do curl -fsS http://127.0.0.1:8763/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8763/ >/dev/null
+          cd candidate
+          set +e
+          python scripts/stage-http-gate.py --stage "$RUNNER_TEMP/protected-stage" --origin http://127.0.0.1:8763 --mode worker --report "$RUNNER_TEMP/evidence/http.json"
+          printf '%s\n' "$?" > "$RUNNER_TEMP/evidence/http.exit"
+          node scripts/stage-ad-gate.mjs http://127.0.0.1:8763 "$OPS/ad-paths.json" "$RUNNER_TEMP/evidence/ad-browser.json"
+          printf '%s\n' "$?" > "$RUNNER_TEMP/evidence/ad.exit"
+          node scripts/r8-full-sweep.mjs --origin http://127.0.0.1:8763 --stage "$RUNNER_TEMP/protected-stage" --contract "$OPS/ad-paths.json" --output "$RUNNER_TEMP/evidence/full-sweep"
+          printf '%s\n' "$?" > "$RUNNER_TEMP/evidence/full-sweep.exit"
+          exit 0
+      - name: Explicit HOLD on any failed or missing automated gate
+        if: always()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'evidence';d.mkdir(exist_ok=True)
+          keys=['quality-gate','stage-gate','design','http','ad','full-sweep']
+          checks={k:(int((d/(k+'.exit')).read_text().strip()) if (d/(k+'.exit')).exists() else None) for k in keys}
+          r={'source':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'automatedExitCodes':checks,'automatedGatesPassed':all(x==0 for x in checks.values()),'independentDesignReviewsCompleted':False,'releaseAllowed':False,'productionMutations':0}
+          (d/'summary.json').write_text(json.dumps(r,indent=2));print(json.dumps(r))
+          if not r['automatedGatesPassed']:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r9-real-browser-evidence
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 1
+          compression-level: 1
