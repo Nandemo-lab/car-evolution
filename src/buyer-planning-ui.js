@@ -191,20 +191,23 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       const costs = state.costByGrade?.[item.key] || {}
       const title = `${item.car.vehicleName} ${item.generation.title} ${item.spec.grade}`
       const input = (name, label, value, required = true) => `<label>${label}<input name="${name}${i}" type="number" min="0" max="100000000" step="1" inputmode="numeric" value="${value ?? ''}" ${required ? 'required' : ''}></label>`
-      return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="vehicle-filter-controls">
+      return `<fieldset><legend>${title.replace(/[&<>"']/g, '')}（${item.spec.code.replace(/[&<>"']/g, '')}）</legend><div class="cv-own-form-group"><h4>購入時の支払い</h4><p>購入額と頭金は必須。金利は借入がある場合のみ必須です。</p><div class="vehicle-filter-controls">
         ${input('purchaseYen', '購入時の支払総額（円）', price)}
         ${input('downPaymentYen', '頭金・売却充当額（円）', costs.downPaymentYen)}
         <label>全期間固定と仮定する年利（%）${planningRateInput(`annualRatePercent${i}`, costs.annualRatePercent ?? '')}</label>
         <label>借入期間（か月・任意）<input name="loanMonths${i}" type="number" min="1" max="180" step="1" inputmode="numeric" value="${costs.loanMonths ?? ''}"></label>
+      </div></div><div class="cv-own-form-group"><h4>毎年かかる費用</h4><p>税・保険・整備費は必須。駐車場代は両候補とも入力した場合だけ加えます。</p><div class="vehicle-filter-controls">
         ${input('taxYen', '年間の税金（円）', costs.taxYen)}
         ${input('insuranceYen', '年間の保険（円）', costs.insuranceYen)}
         ${input('maintenanceYen', '年間の整備・車検（円）', costs.maintenanceYen)}
         ${input('parkingYen', '年間の駐車場代（円・任意）', costs.parkingYen, false)}
-        ${input('resale3Yen', '3年後の売却想定額（円・任意）', costs.resale3Yen, false)}
+      </div></div><div class="cv-own-form-group"><h4>売却想定額</h4><p>同じ保有年数を全候補で入力すると、その期間の総費用を比較できます。</p><div class="vehicle-filter-controls">
         ${input('resale5Yen', '5年後の売却想定額（円・任意）', costs.resale5Yen, false)}
+      </div><details class="cv-own-optional" ${[costs.resale3Yen,costs.resale7Yen,costs.resale10Yen].some(v=>v!=null) ? 'open' : ''}><summary>3・7・10年の費用も比べる</summary><div class="vehicle-filter-controls">
+        ${input('resale3Yen', '3年後の売却想定額（円・任意）', costs.resale3Yen, false)}
         ${input('resale7Yen', '7年後の売却想定額（円・任意）', costs.resale7Yen, false)}
         ${input('resale10Yen', '10年後の売却想定額（円・任意）', costs.resale10Yen, false)}
-      </div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
+      </div></details></div><p><a href="/parking-clearance.html?spec=${encodeURIComponent(item.key)}">この仕様の駐車条件を確認</a> ／ <a href="/used-car-condition-checklist.html?spec=${encodeURIComponent(item.key)}">現車チェック</a> ／ <a href="${item.spec.source}">メーカー諸元</a></p></fieldset>`
     }).join('') : '<p>比較リストに確認済み仕様を2～3台追加すると、年式とグレード別の入力欄が表示されます。</p>'
     selected.forEach((_, index) => {
       const rate = form.elements[`annualRatePercent${index}`]
