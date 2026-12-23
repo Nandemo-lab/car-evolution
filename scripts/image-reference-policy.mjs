@@ -47,7 +47,20 @@ export function inspectPublicImageReferences(html, pathname, registry, studio=ne
       // The dedicated illustrative studio assets are approved only for their
       // exact vehicle hero source/preload. Never silently approve them for social
       // previews, unrelated models, comparison/grade illustrations or icons.
-      if(studio.get(path)!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
+      const expected=studio.get(path)
+      // Exact approved catalogue art only on its matching home card or
+      // explicitly identified approved comparison teaser, not other content.
+      if (pathname==='/' && expected) {
+        const slug=/^\/cars\/([a-z0-9-]+)\.html$/.exec(expected)?.[1]
+        const cards=[...html.matchAll(/<span\b[^>]*\bdata-cv-studio-slug="([a-z0-9-]+)"[^>]*>\s*(<img\b[^>]*>)/gi)]
+        const allowed=new Set(cards.filter(m=>m[1]===slug&&attrs(m[2]).src===path&&!!attrs(m[2]).alt).map(m=>m[2]))
+        for(const m of html.matchAll(/<img\b[^>]*>/gi)){
+          const a=attrs(m[0]);if(a['data-cv14-approved-feature']===slug&&a.src===path&&a.alt&&['n-box','spacia','noah'].includes(slug))allowed.add(m[0])
+        }
+        const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
+        return tags.length>0&&tags.every(tag=>allowed.has(tag))?[]:[{type:'studio-image-outside-approved-catalogue',page:pathname,asset:path}]
+      }
+      if(expected!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
       const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
       const hero=/<header\b[^>]*data-cv-hero-frame[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0]||''
       const allowed=tags.length>0&&tags.every(tag=>{

@@ -176,8 +176,8 @@ test('TOPの43車種は初期HTMLで到達可能なままメーカー絞り込�
 
 test('TOPはメーカー名の大文字小文字が混在しても同一グループへ統合する', () => {
   const html = homeCarsHtml([
-    { slug:'one', vehicleName:'ONE', maker:'Honda' },
-    { slug:'two', vehicleName:'TWO', maker:'HONDA' },
+    { slug:'n-box', vehicleName:'ONE', maker:'Honda' },
+    { slug:'stepwgn', vehicleName:'TWO', maker:'HONDA' },
   ])
   assert.equal((html.match(/class="maker-group"/g) || []).length, 1)
   assert.equal((html.match(/class="maker-name">HONDA/g) || []).length, 1)
@@ -796,10 +796,20 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
   assert.equal(reviewed.length,7)
   const byPath=new Map([...registry,...reviewed].map(row=>[row[0],row]))
   const published=new Set()
+  const studioFloor=JSON.parse(readFileSync(new URL('../docs/operations/studio-catalogue-release-floor.json',import.meta.url),'utf8')).vehicles
+  const studioSources=new Map(Object.values(studioFloor).map(v=>[v.image,v]))
+  const observedStudio=new Set()
   for(const file of readdirSync(new URL('../dist',import.meta.url),{recursive:true}).filter(name=>name.endsWith('.html'))){
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
+    for(const match of html.matchAll(/(?:src|srcset)="(\/images\/hero-studio-20261223\/[^"]+)"/g)){
+      const v=studioSources.get(match[1]);assert.ok(v,'unapproved published studio '+match[1]);
+      assert.equal(createHash('sha256').update(readFileSync(new URL('../dist'+v.image,import.meta.url))).digest('hex'),v.sha256)
+      assert.equal(createHash('sha256').update(readFileSync(new URL('../dist'+v.originalImage,import.meta.url))).digest('hex'),v.originalSha256)
+      observedStudio.add(v.image);published.add(v.originalImage)
+    }
   }
+  assert.equal(observedStudio.size,42)
   assert.ok(published.size>=179)
   assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){

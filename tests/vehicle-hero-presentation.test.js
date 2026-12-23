@@ -67,6 +67,12 @@ test('regenerated hero uses its own selected picture source and exact preload in
   const html=applyVehicleHeroPresentation(fixture(p.originalImage),'/cars/'+slug+'.html')
   assert.ok(html.includes('<source type="image/webp" srcset="'+p.image+'">'),slug)
   assert.ok(html.includes('as="image" href="'+p.image+'"'),slug)
-  assert.ok(html.includes('src="'+p.image+'"'),slug)
+  const img=/<img\b[^>]*\bid="hero-image"[^>]*>/i.exec(html)?.[0]
+  assert.ok(img,slug)
+  // Latest OWNER-approved permanent floor requires an exact original fallback
+  // plus the separately approved, preferred picture source and nonempty alt.
+  assert.ok(img.includes('src="'+p.originalImage+'"'),slug)
+  assert.match(img,/\balt="[^"]+"/,slug)
+  assert.equal((html.match(/rel="preload" as="image"/g)||[]).length,1,slug)
  }
 })

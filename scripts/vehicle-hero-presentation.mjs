@@ -11,7 +11,7 @@ const copy = new Map(await Promise.all(Object.keys(profiles.vehicles).map(async 
   if(typeof car.eyebrow!=='string'||typeof car.tagline!=='string')throw Error('existing hero text unavailable: '+slug)
   return [slug,car]
 })))
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const num = v => Number(v.toFixed(5))
 // Verified individually in the 43-car PC/mobile contact sheets, not inferred from vehicle names.
 const darkVehicleBrightness = Object.freeze({
@@ -53,8 +53,9 @@ export function applyVehicleHeroPresentation(html,path) {
   if(!hero || !img) throw Error('hero structure changed: '+slug)
   const initial=/\bsrc="([^"]+)"/i.exec(img)?.[1]
   let updated=img.replace(/\s+data-cv-initial-hero(?=\s|>)/,'')
-  if(initial) updated=updated.replace(/\bsrc="[^"]+"/i,'src="'+heroImage+'"')
-  else updated=updated.replace(/\s*\/?>$/, ' src="'+heroImage+'">')
+  if(initial) updated=updated.replace(/\bsrc="[^"]+"/i,'src="'+image+'"')
+  else updated=updated.replace(/\s*\/?>$/, ' src="'+image+'">')
+  updated=updated.replace(/\balt="[^"]*"/i,'alt="'+esc(copy.get(slug).vehicleName)+'"')
   updated=updated.replace(/\s*\/?>$/, ' fetchpriority="high">')
   // Keep discovery artwork, runtime JS and all unrelated content unchanged.
   // The source in <picture> takes priority even when existing hydration resets img.src.

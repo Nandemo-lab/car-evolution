@@ -54,3 +54,15 @@ test('dedicated generated studio illustration is constrained to its matching veh
  assert.equal(inspectPublicImageReferences(html+'<meta property="og:image" content="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
  assert.equal(inspectPublicImageReferences(html+'<img src="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
 })
+
+test('approved studio catalogue only uses correctly matched scoped home images',()=>{
+ const path='/images/hero-studio-20261223/noah.webp'
+ const studio=new Map([[path,'/cars/noah.html']])
+ const img='<img src="'+path+'" alt="NOAH">'
+ assert.deepEqual(inspectPublicImageReferences('<span data-cv-studio-slug="noah">'+img+'</span>','/',registry,studio),[])
+ assert.equal(inspectPublicImageReferences('<span data-cv-studio-slug="voxy">'+img+'</span>','/',registry,studio)[0].type,'studio-image-outside-approved-catalogue')
+ assert.equal(inspectPublicImageReferences('<img src="'+path+'" alt="NOAH">','/',registry,studio)[0].type,'studio-image-outside-approved-catalogue')
+ assert.deepEqual(inspectPublicImageReferences('<img src="'+path+'" alt="NOAH" data-cv14-approved-feature="noah">','/',registry,studio),[])
+ assert.equal(inspectPublicImageReferences('<meta property="og:image" content="'+path+'">','/',registry,studio)[0].type,'studio-image-outside-approved-catalogue')
+ assert.equal(inspectPublicImageReferences('<img src="/images/hero-studio-20261223/noah-old.webp">','/',registry,studio)[0].type,'unregistered-or-wrong-studio-image')
+})
