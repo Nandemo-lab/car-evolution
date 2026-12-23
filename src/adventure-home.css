@@ -634,3 +634,11 @@
  #home.home-roadbook .heritage-gallery-single{gap:8px;padding-inline:0}
  #home.home-roadbook .heritage-gallery-single .home-evolution-photo{aspect-ratio:1.76}
 }
+@media(max-width:359px){
+ #home.home-roadbook .home-adventure-paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 9px}
+ #home.home-roadbook .home-adventure-paths .home-path{grid-template-columns:20px minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;min-height:52px;gap:5px;padding:5px 0}
+ #home.home-roadbook .home-path-copy,#home.home-roadbook .home-path--compare .home-path-copy{grid-column:2;grid-row:1;font-size:13px}
+ #home.home-roadbook .home-adventure-paths .home-path--compare{grid-column:1/-1;min-height:44px!important}
+ #home.home-roadbook .home-path-copy small{font-size:12px;line-height:1.35}
+ #home.home-roadbook .home-path--compare .home-path-copy small{text-wrap:nowrap}
+}

@@ -40,6 +40,9 @@ for r in paths:
  if b'data-cv-ux="vehicle"' in w:
   if bz.count(b'<script data-cv-ux-vehicle-runtime>')!=1 or bw.count(b'<script data-cv-ux-vehicle-runtime>')!=1:err.append('vehicle runtime mismatch '+r)
   bz=script(bz,b'data-cv-ux-vehicle-runtime');bw=script(bw,b'data-cv-ux-vehicle-runtime')
+ if b'data-cv-ux="calculator"' in w or b'data-cv-ux="comparison"' in w:
+  if bw.count(b'<script data-cv-direct-navigation>')!=1:err.append('direct navigation runtime mismatch '+r)
+  bw=script(bw,b'data-cv-direct-navigation')
  if bz!=bw:err.append('unapproved non-style HTML or logic drift '+r)
  k=re.search(rb'<main data-cv-ux="([^"]+)"',w)
  if k:kind[k[1].decode()]+=1

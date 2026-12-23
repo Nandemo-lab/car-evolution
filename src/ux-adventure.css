@@ -310,3 +310,23 @@ main[data-cv-ux=vehicle] .detail[aria-busy=true] :is(.detail-text,.detail-image,
 @media(prefers-reduced-motion:reduce){
  main[data-cv-ux=vehicle] :is(.timeline-item,.timeline-item *, .timeline-item::before,.timeline-item::after,.timeline-thumb::before,.timeline-thumb::after,.detail *){transition:none!important;animation:none!important}
 }
+
+/* Clear, touch-sized access to actual content, not decorative navigation. */
+main[data-cv-ux=vehicle] .facelift-toggle,main[data-cv-ux=vehicle] .facelift-toggle[aria-expanded=true]{opacity:1;color:#f1f5fb;min-height:44px;font-size:14px}
+main[data-cv-ux=vehicle] .facelift-toggle-label{font-size:13px;opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] .facelift-arrow{color:var(--cv-mint);opacity:1;font-size:14px}
+main[data-cv-ux=comparison] .comparison-home{display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
+main[data-cv-ux=comparison] .comparison-hero .comparison-eyebrow{margin-block:6px 8px}
+main[data-cv-ux=comparison] .comparison-hero{padding-block:8px 12px}
+main[data-cv-ux=comparison] .facelift-compare{padding-top:12px}
+main[data-cv-ux=comparison] .facelift-answer{margin-block:10px 14px}
+main[data-cv-ux=calculator] .cv-direct-jump,main[data-cv-ux=comparison] .cv-direct-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;background:#14253b;border:1px solid #536781;border-radius:4px;color:#d9ff52;font-size:14px;font-weight:700;text-decoration:none;margin:4px 0 8px}
+main[data-cv-ux=calculator] .cv-direct-jump::after,main[data-cv-ux=comparison] .cv-direct-jump::after{content:'↓';font-size:17px}
+main[data-cv-ux=calculator] .cv-direct-jump:is(:hover,:focus-visible),main[data-cv-ux=comparison] .cv-direct-jump:is(:hover,:focus-visible){border-color:#d9ff52;text-decoration:underline;text-underline-offset:4px}
+main[data-cv-ux=calculator] form[id],main[data-cv-ux=comparison] .facelift-compare[id]{scroll-margin-top:66px}
+@media(prefers-reduced-motion:reduce){
+ main[data-cv-ux=vehicle] .timeline-thumb::after,
+ main[data-cv-ux=vehicle] .timeline-thumb::before,
+ main[data-cv-ux=vehicle] .timeline-item::before,
+ main[data-cv-ux=vehicle] .timeline-item::after{transition:none!important;animation:none!important}
+}
