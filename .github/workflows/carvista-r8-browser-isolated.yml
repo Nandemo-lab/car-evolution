@@ -11,13 +11,12 @@ concurrency:
 env:
   CI: 'true'
   WRANGLER_SEND_METRICS: 'false'
-  PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/carvista-browser
   BASELINE_REF: 391c0813e8c10af75e7298bd25c0e338e11e6a04
-  R7_REF: d308aea87ede8b4b8295ab7645a24536b8cc62cb
+  PARENT_REF: 425e341e991bc85ffcf06c984a6aca17c047cc97
   OPS_REF: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
 jobs:
   isolated:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ux/20261223-r8-browser-isolated' && github.event.before == 'd308aea87ede8b4b8295ab7645a24536b8cc62cb' && github.run_attempt == '1' && github.event.repository.private == false
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ux/20261223-r8-browser-isolated' && github.event.before == '425e341e991bc85ffcf06c984a6aca17c047cc97' && github.run_attempt == '1' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -43,11 +42,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git -C candidate rev-parse HEAD^)" = "$R7_REF"
+          test "$(git -C candidate rev-parse HEAD^)" = "$PARENT_REF"
           test "$(git -C baseline rev-parse HEAD)" = "$BASELINE_REF"
           test "$(git -C ops rev-parse HEAD)" = "$OPS_REF"
           test "${GITHUB_RUN_ATTEMPT}" = 1
           test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_ACCOUNT_ID:-}"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/carvista-browser"
+          printf 'PLAYWRIGHT_BROWSERS_PATH=%s\n' "$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/browser-delivery"
           npm install --prefix "$RUNNER_TEMP/carvista-playwright" --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
           "$RUNNER_TEMP/carvista-playwright/node_modules/.bin/playwright" install chromium --only-shell
