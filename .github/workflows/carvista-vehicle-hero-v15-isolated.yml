@@ -1,0 +1,126 @@
+name: CarVista vehicle hero strict R6 — isolated only
+on:
+  push:
+    branches: [ux/20261223-vehicle-hero-v16-strict]
+    paths: ['.github/workflows/carvista-vehicle-hero-strict-r6-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-vehicle-hero-strict-r6-isolated
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  BASE_REF: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+jobs:
+  isolated:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ux/20261223-vehicle-hero-v16-strict' && github.event.before == '391c0813e8c10af75e7298bd25c0e338e11e6a04' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 871432816cb6f9c805ca5c52d9e64bee88b41a4c
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          path: ops
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm immutable source, zero-cost public runner, no credentials
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C candidate rev-parse HEAD^)" = "$BASE_REF"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_REF"
+          test "${GITHUB_RUN_ATTEMPT}" = 1
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_ACCOUNT_ID:-}"
+      - name: Build exact GA-preserving baseline and hero-only candidate
+        run: |
+          set -euo pipefail
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          test "$(sha256sum "$OPS/production-17366324475.zip" | cut -d' ' -f1)" = 98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a
+          unzip -p "$OPS/production-17366324475.zip" staged-sitemap.xml > "$RUNNER_TEMP/frozen-sitemap.xml"
+          mkdir -p "$RUNNER_TEMP/hero-result"
+          (cd baseline; npm ci --no-audit --no-fund; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RUNNER_TEMP/baseline-build.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/baseline-stage" "$BASE_REF" docs/operations/production-baseline.json)
+          (cd candidate; npm ci --no-audit --no-fund; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RUNNER_TEMP/candidate-build.log" 2>&1; node --test tests/vehicle-hero-presentation.test.js; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/candidate-stage" "$GITHUB_SHA" docs/operations/production-baseline.json)
+          node candidate/scripts/verify-vehicle-hero-package.mjs "$RUNNER_TEMP/baseline-stage" "$RUNNER_TEMP/candidate-stage" "$RUNNER_TEMP/hero-result/static.json"
+          python - <<'PY'
+          import json,os,pathlib
+          r=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'hero-result/static.json').read_text())
+          assert r['pass'] and r['sourcePayloadBefore']=='bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27' and r['sourcePayloadAfter']=='98a49488edd7a2c724b7d5c932aead0dffc6e03c5b92bf82d56d304fa6a7658a'
+          PY
+      - name: Install public test dependencies, no deploy
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/hero-runtime" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run local Cloudflare Worker and exact HTTP, real Chromium, ad and hero regression
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/gate/scripts/heritage-v14-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          mkdir "$RUNNER_TEMP/worker"
+          cp -al "$RUNNER_TEMP/candidate-stage" "$RUNNER_TEMP/worker/release-staged"
+          rm "$RUNNER_TEMP/worker/release-staged/phase-n-release-manifest.json"
+          cp candidate/wrangler.staged.deploy.jsonc "$RUNNER_TEMP/worker/"
+          (
+            cd "$RUNNER_TEMP/worker"
+            exec "$RUNNER_TEMP/hero-runtime/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8763 --config wrangler.staged.deploy.jsonc
+          ) > "$RUNNER_TEMP/worker.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl -fsS http://127.0.0.1:8763/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8763/ >/dev/null
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          python - "$CHECK" "$OPS" "$CHROME" <<'PY'
+          import asyncio,gzip,importlib.util,json,os,pathlib,sys
+          check,ops,chromium=sys.argv[1:]
+          spec=importlib.util.spec_from_file_location('live',pathlib.Path(check)/'live-check.py')
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          m.SOURCE=os.environ['GITHUB_SHA']
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'candidate-stage'
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'hero-result'
+          inv=m.inventory(root)
+          assert m.payload_hash(inv)=='98a49488edd7a2c724b7d5c932aead0dffc6e03c5b92bf82d56d304fa6a7658a'
+          (out/'candidate-stage-inventory.json.gz').write_bytes(gzip.compress(json.dumps([[p,*inv[p]] for p in sorted(inv)],separators=(',',':')).encode(),mtime=0))
+          origin='http://127.0.0.1:8763'
+          m.run_http(root,inv,origin,out,'candidate')
+          asyncio.run(m.run_browser(root,pathlib.Path('candidate'),pathlib.Path(ops)/'ad-paths.json',origin,out,chromium,'candidate'))
+          PY
+          python candidate/scripts/verify-vehicle-hero-browser.py --source candidate --origin http://127.0.0.1:8763 --chromium "$CHROME" --output "$RUNNER_TEMP/hero-result/hero-browser.json"
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'hero-result'
+          r={'runId':os.environ['GITHUB_RUN_ID'],'source':os.environ['GITHUB_SHA'],'baseline':os.environ['BASE_REF'],'payload':'98a49488edd7a2c724b7d5c932aead0dffc6e03c5b92bf82d56d304fa6a7658a','status':'HERO_STRICT_R6_ISOLATED_PASS','releaseAllowed':False,'publicationPerformed':False}
+          (p/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-vehicle-hero-strict-r6-isolated
+          path: ${{ runner.temp }}/hero-result/
+          if-no-files-found: error
+          retention-days: 2
