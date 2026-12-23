@@ -36,7 +36,7 @@ mkdirSync(proof)
 writeFileSync(resolve(proof,'BUILD_STATUS.json'),JSON.stringify({state:'IN_PROGRESS',releaseAllowed:false,lockReviewOnly:previewOnly,sourceBase:baseCommit},null,2))
 // Explicitly skip all postinstall/build deployment wrappers. R14 uses the same
 // project Vite config with its unchanged SEO, ads, sitemap, C assets, R11 JS.
-run(process.execPath,[vite,'build','--outDir',raw],{CARVISTA_LOCKED_PREVIEW_ONLY:'0',VITE_GA_MEASUREMENT_ID:'G-0KJP4GT8H8'})
+run(process.execPath,[vite,'build','--outDir',raw],{CARVISTA_LOCKED_PREVIEW_ONLY:previewOnly?'1':'0',VITE_GA_MEASUREMENT_ID:'G-0KJP4GT8H8'})
 // The R14 authored source transforms the actual generated HTML and attaches the
 // actual source CSS/JS. The output is then subject to the existing npm quality gate.
 const report=resolve(proof,'design-transform.json')
@@ -44,7 +44,7 @@ const builder=resolve(payload,'build.py')
 run(python,[builder,'--base',raw,'--output',output,'--report',report,'--public-sitemap',resolve(official),...(previewOnly?['--review-locked']:[])])
 run(python,[resolve(payload,'verify-preservation.py'),'verify','--baseline',resolve(baseline),'--receipt',resolve(receipt),'--stage',output,'--locks',resolve(root,'docs/operations/seo-growth-27-lock-review-20261220.json'),'--report',resolve(proof,'preservation.json'),...(previewOnly?['--preview-only-locks']:[])])
 // Existing V17 quality:gate expects dist/; no standalone success is substituted.
-run(process.platform==='win32'?'npm.cmd':'npm',['run','quality:gate'],{CARVISTA_LOCKED_PREVIEW_ONLY:'0'})
+run(process.platform==='win32'?'npm.cmd':'npm',['run','quality:gate'],{CARVISTA_LOCKED_PREVIEW_ONLY:previewOnly?'1':'0'})
 if(!previewOnly){
  const stage=resolve(proof,'published-stage');
  run(process.execPath,[resolve(root,'scripts/staged-release-candidate.mjs'),'repair',resolve(official),resolve(output,'sitemap.xml'),output,stage,git('rev-parse','HEAD'),resolve(root,'docs/operations/production-baseline.json')])

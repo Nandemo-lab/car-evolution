@@ -53,8 +53,8 @@ export function applyVehicleHeroPresentation(html,path) {
   if(!hero || !img) throw Error('hero structure changed: '+slug)
   const initial=/\bsrc="([^"]+)"/i.exec(img)?.[1]
   let updated=img.replace(/\s+data-cv-initial-hero(?=\s|>)/,'')
-  if(initial) updated=updated.replace(/\bsrc="[^"]+"/i,'src="'+image+'"')
-  else updated=updated.replace(/\s*\/?>$/, ' src="'+image+'">')
+  if(initial) updated=updated.replace(/\bsrc="[^"]+"/i,'src="'+heroImage+'"')
+  else updated=updated.replace(/\s*\/?>$/, ' src="'+heroImage+'">')
   updated=updated.replace(/\balt="[^"]*"/i,'alt="'+esc(copy.get(slug).vehicleName)+'"')
   updated=updated.replace(/\s*\/?>$/, ' fetchpriority="high">')
   // Keep discovery artwork, runtime JS and all unrelated content unchanged.

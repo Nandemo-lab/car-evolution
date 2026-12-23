@@ -56,6 +56,8 @@
     const link=root.querySelector('.cv14-exhibit-all');
     link.href='/cars/'+model+'.html';
     link.firstChild.textContent=data.name+'の歴代を見る ';
+    const introLink=document.querySelector('.cv14-intro a[href="#home-evolution"],.cv14-intro a[data-cv14-exhibit-primary]');
+    if(introLink){introLink.dataset.cv14ExhibitPrimary='';introLink.href='/cars/'+model+'.html';introLink.textContent=data.name+'の進化を見る ›';}
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cv14Model===model)));
     years.forEach((b,i)=>{b.dataset.cv14Year=data.cars[i].year;b.textContent=data.cars[i].year+'年';b.setAttribute('aria-pressed',String(i===index));});
     root.removeAttribute('aria-busy');

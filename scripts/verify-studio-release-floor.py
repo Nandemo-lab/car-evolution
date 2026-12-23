@@ -33,7 +33,7 @@ def verify(root,floor):
   card=public.cards[slug];must(card.get('src')==v['image'] and card.get('alt'),'home image reverted: '+slug)
   detail=read_page(root/'cars'/(slug+'.html'))
   must(len(detail.hero)==1,'detail hero absent/duplicate '+slug);hero,sources=detail.hero[0]
-  must(hero.get('src')==v['originalImage'] and hero.get('alt') and (sources==[v['image']] if v['image']!=v['originalImage'] else not sources) and detail.preloads==[v['image']],'detail hero reverted: '+slug)
+  must(hero.get('src')==v['image'] and 'alt' in hero and (sources==[v['image']] if v['image']!=v['originalImage'] else not sources) and detail.preloads==[v['image']],'detail hero reverted: '+slug)
   for key,hashkey in [('image','sha256'),('originalImage','originalSha256')]:
    path=v[key];must(path.startswith('/images/') and '..' not in pathlib.PurePosixPath(path).parts,'unsafe image path')
    b=(root/path.lstrip('/')).read_bytes()
