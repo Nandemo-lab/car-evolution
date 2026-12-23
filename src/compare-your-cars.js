@@ -372,6 +372,13 @@ if (form) {
   const hasIncomingFilters = [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))
   if (rejectedSharedCandidates || hasIncomingFilters && !initial) finder.open = true
   renderCandidates()
+  // A direct purchase link from a vehicle generation must land on the
+  // prefiltered catalogue rather than an unrelated image-compare form.
+  if (location.hash === '#verified-vehicle-finder' && incoming.has('vehicleQuery')) {
+    finder.open = true
+    setMode(true)
+    requestAnimationFrame(() => purchaseSection.scrollIntoView({ block: 'start' }))
+  }
 
   function clearResult() {
     result.innerHTML = '<h2>比較結果</h2><p>2台を選んで比較してください。</p>'
