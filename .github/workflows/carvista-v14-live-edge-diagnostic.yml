@@ -1,0 +1,31 @@
+name: CarVista v14 read-only edge HTML difference diagnosis
+on:
+  push:
+    branches: [ops/20261223-heritage-v14-admission]
+    paths: ['.github/workflows/carvista-v14-live-edge-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  exact-beacon-diagnosis:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.before == '2476b54e7bb87e90413e6658cebba4bcf6da5d63' && github.ref == 'refs/heads/ops/20261223-heritage-v14-admission' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prove exact single HTML edge addition against immutable previous package
+        run: |
+          set -euo pipefail
+          D=docs/operations/heritage-v14-admission-20261223/edge-diagnostic
+          python "$D/diagnose.py" docs/operations/heritage-v14-admission-20261223/final-ga/official-isolated-evidence.zip "$D/first-failure.zip" "$RUNNER_TEMP/diagnosis"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-v14-edge-html-diagnostic
+          path: ${{ runner.temp }}/diagnosis/
+          if-no-files-found: error
+          retention-days: 2
