@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Real Chromium catalogue/hero source and rendering gate. No external I/O."""
-import argparse, asyncio, json, pathlib, math
+import argparse, asyncio, json, pathlib, math, io
 from PIL import Image, ImageStat
 from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
 
 async def main(a):
  profiles=json.loads((a.source/'docs/operations/vehicle-hero-framing-20261223.json').read_text())['vehicles']
- rows=[]; errors=[]; blocks=0
+ rows=[]; errors=[]; blocks=0; interactions=[]
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=a.chromium,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'],headless=True)
   for w in a.widths:
@@ -69,19 +69,51 @@ async def main(a):
        // body region; merely having naturalWidth is not sufficient.
        return [.25,.5,.75].every(x=>[.35,.55,.75].every(y=>el.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y))))
       }""",arg=slug,timeout=8000)
-      await page.wait_for_timeout(200)
+      # Capture ordinary viewport pixels. The element-screenshot operation
+      # itself can scroll/re-tile the compositor; never use an invisible
+      # element or a post-hoc reconstructed image as visual evidence.
+      await page.wait_for_timeout(250)
       dest=a.screenshots/f'{slug}-{w}.png'
-      await card.screenshot(path=str(dest),animations='disabled')
-      # Catch visually blank cards even when network/DOM checks claim success.
-      # This is a blank-frame detector, NOT an angle/art-quality score.
-      with Image.open(dest) as snap:
-       spread=max(ImageStat.Stat(snap.convert('RGB')).stddev)
-       if spread<5:errors.append([w,js,slug,'blank screenshot despite decoded source',spread])
+      rect=await card.evaluate("(el)=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}")
+      with Image.open(io.BytesIO(await page.screenshot(animations='allow'))) as viewport:
+       assert rect[0]>=-1 and rect[1]>=-1 and rect[2]<=viewport.width+1 and rect[3]<=viewport.height+1, (slug,rect)
+       snap=viewport.crop(tuple(round(v) for v in rect)).convert('RGB')
+       snap.save(dest)
+       spread=max(ImageStat.Stat(snap).stddev)
+       if spread<5:errors.append([w,js,slug,'blank viewport pixels despite decoded source',spread])
      await page.locator('#maker-groups').screenshot(path=str(a.screenshots/f'catalogue-{w}.png'),animations='disabled')
+    if js:
+     try:
+      # Exercise the actual existing search, manufacturer filter and card
+      # navigation after capturing screenshots (no synthetic event dispatch).
+      q=page.locator('#model-query')
+      await q.fill('VOXY')
+      await page.locator('#model-results a[href="/cars/voxy.html"]').wait_for(state='visible',timeout=8000)
+      await q.fill('')
+      filter_=page.locator('#maker-filter')
+      honda=filter_.locator('button[data-maker="HONDA"]')
+      if not await honda.is_visible():
+       toggle=filter_.locator('button.maker-filter-toggle')
+       await toggle.evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+       await toggle.click(timeout=8000)
+      await honda.evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+      await honda.click(timeout=8000)
+      await page.wait_for_function("()=>[...document.querySelectorAll('.maker-group:not([hidden])')].every(el=>el.querySelector('.maker-name').textContent.trim()==='HONDA')",timeout=8000)
+      assert await page.locator('.maker-group:not([hidden])').count()==1
+      assert await page.locator('.maker-group:not([hidden]) [data-cv-studio-slug="n-box"]').count()==1
+      card=page.locator('[data-cv-studio-slug="n-box"]')
+      await card.evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+      await card.click(timeout=8000)
+      await page.wait_for_url('**/cars/n-box.html',timeout=10000)
+      await page.wait_for_function("()=>document.querySelector('#hero-image')?.naturalWidth>0",timeout=15000)
+      actual=await page.locator('#hero-image').evaluate("(i)=>new URL(i.currentSrc).pathname")
+      assert actual==profiles['n-box']['image'],actual
+      interactions.append({'width':w,'search':'pass','makerFilter':'pass','cardNavigationAndSharedHero':'pass'})
+     except Exception as e: errors.append([w,js,'real home interactions',str(e)[:300]])
     await context.close()
    print(f'{w}px: {len(profiles)} static + {len(profiles)} hydrated card checks',flush=True)
   await browser.close()
- result={'pass':not errors,'observations':len(rows),'failures':errors,'externalRequestsBlocked':blocks,'rows':rows,'scope':'real Chromium, selected catalogue page; visual judgments are separate'}
+ result={'pass':not errors,'observations':len(rows),'failures':errors,'externalRequestsBlocked':blocks,'interactions':interactions,'rows':rows,'scope':'real Chromium, selected catalogue page; visual judgments are separate'}
  a.output.write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
  if errors:raise SystemExit(1)

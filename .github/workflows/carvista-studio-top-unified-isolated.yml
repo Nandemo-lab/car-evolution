@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   isolated:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '121b7a90e0f6aad70f791dc0876e3f2fc5d8f54b' && github.run_attempt == '1'
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '54c8f26a61702d1d6ce0a855f4545cf8eafa1208' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:

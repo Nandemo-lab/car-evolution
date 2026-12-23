@@ -17,11 +17,7 @@ export function studioCardArt(slug) {
   const vars = [
     '--cv-card-width:' + round(target/width*100) + '%',
     '--cv-card-x:-' + round((left+right)*50) + '%',
-    '--cv-card-y:-' + round(bottom*100) + '%',
-    '--cv-card-fade-left:' + round(Math.max(0,Math.min(.12,left-.018))*100) + '%',
-    '--cv-card-fade-right:' + round(Math.max(0,Math.min(.12,1-right-.018))*100) + '%',
-    '--cv-card-fade-top:' + round(Math.max(0,Math.min(.12,top-.018))*100) + '%',
-    '--cv-card-fade-bottom:' + round(Math.max(0,Math.min(.13,1-bottom-.018))*100) + '%'
+    '--cv-card-y:-' + round(bottom*100) + '%'
   ].join(';')
   return { image: p.image, style: vars, sha256: p.sha256, target }
 }
