@@ -1,0 +1,76 @@
+name: CarVista studio catalogue exact public-stage verification
+on:
+  push:
+    branches: [review/studio-top-stage-20261223]
+    paths: ['.github/workflows/carvista-studio-top-stage-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-studio-top-stage-isolated
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '6c7d590f7d08ca79c2d52714f63c6b66681a5a98' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          ref: 121b7a90e0f6aad70f791dc0876e3f2fc5d8f54b
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: baseline
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: receipt
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and stage the exact current and proposed payloads (no deploy)
+        env:
+          VITE_GA_MEASUREMENT_ID: G-0KJP4GT8H8
+          CI: 'true'
+        run: |
+          set -euo pipefail
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}"
+          mkdir -p result
+          (cd baseline && npm ci --no-audit --no-fund && ./node_modules/.bin/vite build > ../result/baseline.log 2>&1) &
+          P1=$!
+          (cd candidate && npm ci --no-audit --no-fund && ./node_modules/.bin/vite build > ../result/candidate.log 2>&1 && node --test tests/vehicle-studio-top-regression.test.js) &
+          P2=$!
+          wait "$P1"; wait "$P2"
+          node candidate/scripts/verify-studio-top-dist.mjs baseline/dist candidate/dist result/dist-diff.json composed
+          RECEIPT=receipt/docs/operations/heritage-v14-admission-20261223/production-17366324475.zip
+          test "$(sha256sum "$RECEIPT"|cut -d' ' -f1)" = 98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a
+          unzip -p "$RECEIPT" staged-sitemap.xml > result/staged-sitemap.xml
+          (cd baseline && node scripts/staged-release-candidate.mjs repair ../result/staged-sitemap.xml dist/sitemap.xml dist ../baseline-stage de64090f01a3f55bc449d6ba1bad2280bf117dc6 docs/operations/production-baseline.json)
+          (cd candidate && node scripts/staged-release-candidate.mjs repair ../result/staged-sitemap.xml ../composed/sitemap.xml ../composed ../candidate-stage 121b7a90e0f6aad70f791dc0876e3f2fc5d8f54b docs/operations/production-baseline.json)
+          node ops/scripts/verify-studio-top-stage.mjs baseline-stage candidate-stage result/dist-diff.json result/stage-diff.json
+          cp candidate-stage/phase-n-release-manifest.json result/candidate-stage-manifest.json
+      - name: Local HTTP all published URLs and all staged assets
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 --directory candidate-stage > result/server.log 2>&1 &
+          P=$!
+          trap 'kill "$P" || true' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          python ops/scripts/verify-studio-stage-http.py candidate-stage http://127.0.0.1:8765 result/http.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-top-exact-stage-evidence
+          path: result/
+          retention-days: 7
