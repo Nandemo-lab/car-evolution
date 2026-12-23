@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs';
+import {relative} from 'node:path';
+const plans=JSON.parse(readFileSync(new URL('../docs/operations/individual-editorial-cards-20261223.json',import.meta.url),'utf8'));
+const css="<style data-cv-editorial-review=\"20261223\">\n.cv-editorial-verdict .cv-editorial-lead{font-size:clamp(16px,2vw,20px);font-weight:600;line-height:1.6;margin:6px 0 14px}\n.cv-editorial-verdict .cv-editorial-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}\n.cv-editorial-verdict .cv-editorial-pair>div{display:grid;grid-template-rows:auto auto 1fr;min-width:0;padding:14px;border:1px solid #536781;border-radius:4px;background:#14253b}\n.cv-editorial-verdict .cv-editorial-pair dt{font-size:13px;color:#e5edf5;line-height:1.5;overflow-wrap:anywhere;font-weight:600}\n.cv-editorial-verdict .cv-editorial-pair dd{margin:8px 0;line-height:1.45;min-width:0;overflow-wrap:anywhere;color:#d9ff52;font-weight:700;font-size:clamp(17px,2.4vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}\n.cv-editorial-verdict .cv-editorial-pair dd+dd{font-size:12px;color:#c2cedb;font-weight:500;margin-top:0;line-height:1.55;letter-spacing:normal}\n.cv-editorial-verdict .cv-editorial-caution{font-size:13px;line-height:1.65;color:#c2cedb}\n.cv-editorial-verdict .cv-editorial-original>summary{cursor:pointer;min-height:44px;padding:12px 0;color:#d9ff52;font-weight:600;border-top:1px solid #455b73}\n.cv-editorial-verdict .cv-editorial-original p{color:#f1f5fb}\n@media(max-width:520px){.cv-editorial-verdict .cv-editorial-pair{gap:8px}.cv-editorial-verdict .cv-editorial-pair>div{padding:10px}.cv-editorial-verdict .cv-editorial-pair dt{min-height:3em}.cv-editorial-verdict .cv-editorial-pair dd{font-size:17px}}\n</style>";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[c]));
+export function applyIndividualEditorial(html,path){
+ const slug=/^\/([a-z0-9-]+)\.html$/.exec(path)?.[1],p=plans[slug];if(!p||html.includes('data-cv-editorial-review'))return html;
+ const m=/(<section\b[^>]*class="guide-answer"[^>]*>)(\s*<h2[^>]*>先に結論<\/h2>)(.*?)<\/section>/s.exec(html);
+ if(!m)throw Error('individual editorial heading changed: '+slug);
+ // Existing article text and citations remain in the original disclosure.
+ const cards=p.cards.map(([label,value,note])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd><dd>'+esc(note)+'</dd></div>').join('');
+ const replacement=m[1].replace('class="guide-answer"','class="guide-answer cv-editorial-verdict"')+m[2]+'<p class="cv-editorial-lead">'+esc(p.lead)+'</p><dl class="cv-editorial-pair">'+cards+'</dl><p class="cv-editorial-caution">'+esc(p.note)+'</p><details class="cv-editorial-original"><summary>比較条件・詳しい根拠</summary>'+m[3]+'</details></section>';
+ let s=html.slice(0,m.index)+replacement+html.slice(m.index+m[0].length);
+ const main=/<main\b[^>]*>[\s\S]*?<\/main>/.exec(s);if(!main)throw Error('missing main '+slug);
+ const reflow=main[0].replace(/<p>([^<]+)<\/p>/g,(all,raw)=>{if(raw.length<=180||!raw.includes('。'))return all;const parts=raw.match(/[^。]*。|[^。]+$/g)||[];const groups=[];let q='';for(const part of parts){if(q&&q.length+part.length>155){groups.push(q);q=''}q+=part}if(q)groups.push(q);return groups.length>1&&groups.join('')===raw?groups.map(g=>'<p>'+g+'</p>').join(''):all});
+ return (s.slice(0,main.index)+reflow+s.slice(main.index+main[0].length)).replace('</head>',css+'</head>');
+}
+export function individualEditorialPlugin(root){return {name:'carvista-individual-editorial',transformIndexHtml:{order:'post',handler(html,ctx){return ctx.filename?applyIndividualEditorial(html,'/'+relative(root,ctx.filename).replaceAll('\\','/')):html}}}}

@@ -947,6 +947,8 @@ function initCompare(generations, vehicleName) {
   }
 
   function animateSplit(keyframes, onDone) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) { onDone?.(); return }
     // keyframes: [[value, durationMs], ...] played in sequence
     let i = 0
     function playNext() {
@@ -955,6 +957,7 @@ function initCompare(generations, vehicleName) {
       const start = split
       const startTime = performance.now()
       function step(now) {
+        if (sliderInteracted || motion.matches) return
         const t = Math.min(1, (now - startTime) / duration)
         const eased = 1 - Math.pow(1 - t, 3)
         setSplit(start + (target - start) * eased)
@@ -988,10 +991,14 @@ function initCompare(generations, vehicleName) {
   let pointerStart = null
   let hintPlayed = false
   let sliderInteracted = false
+  let sliderTracked = false
   stage.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return
     hintPlayed = true
     dismissHint()
     pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    // Cancel the demonstration immediately; it must never fight the user.
+    sliderInteracted = true
   })
   stage.addEventListener('pointermove', (event) => {
     if (pointerStart && !dragging) {
@@ -1002,8 +1009,8 @@ function initCompare(generations, vehicleName) {
       dragging = true
       stage.classList.add('is-dragging')
       stage.setPointerCapture(pointerStart.id)
-      if (!sliderInteracted) {
-        sliderInteracted = true
+      if (!sliderTracked) {
+        sliderTracked = true
         trackEvent('interact_generation_compare_slider', {
           vehicle: vehicleName,
           older_generation: older.numeral,
@@ -1015,11 +1022,28 @@ function initCompare(generations, vehicleName) {
     setSplit(splitFromPointerX(event.clientX))
   })
   const endPointer = () => { dragging = false; pointerStart = null; stage.classList.remove('is-dragging') }
-  stage.addEventListener('pointerup', endPointer)
+  stage.addEventListener('pointerup', event => {
+    if (pointerStart?.id === event.pointerId) {
+      const dx = Math.abs(event.clientX - pointerStart.x)
+      const dy = Math.abs(event.clientY - pointerStart.y)
+      if (dragging || (dx < 8 && dy < 8)) {
+        setSplit(splitFromPointerX(event.clientX))
+        if (!sliderTracked) {
+          sliderTracked = true
+          trackEvent('interact_generation_compare_slider', {
+            vehicle: vehicleName, older_generation: older.numeral, newer_generation: newer.numeral,
+          })
+        }
+      }
+    }
+    endPointer()
+  })
   stage.addEventListener('pointercancel', endPointer)
   stage.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
+    sliderInteracted = true
+    hintPlayed = true
     dismissHint()
     setSplit(split + (event.key === 'ArrowRight' ? 5 : -5))
   })

@@ -797,3 +797,14 @@ html:is([data-vehicle="voxy"], [data-vehicle="noah"]) .timeline-item:not([aria-c
  .search-priority-guide nav a { font-size: 16px; min-height: 48px; }
  .comparison-next-links a { min-height: 48px; font-size: 16px; }
 }
+
+
+/* A visible, high-contrast comparison control, including on touch screens. */
+.compare-image-wrap:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.compare-divider::before{width:2px;background:#f4f3f0;box-shadow:0 0 0 1px #0b121c}
+.compare-handle{display:grid;place-items:center;color:#152235;width:44px;height:44px;background:#f4f3f0;border:2px solid #152235;box-shadow:0 2px 8px #0007}
+.compare-handle::before{content:"↔";font-size:24px;font-weight:700;line-height:1;font-family:system-ui,sans-serif}
+.compare-side-label{opacity:1;background:#101b29d9;padding:4px 7px;color:#fff;font-size:11px}
+.compare-image-wrap.is-dragging .compare-divider::before{background:#f4f3f0;box-shadow:0 0 0 1px #0b121c}
+.compare-image-wrap.is-dragging .compare-handle{border-color:#152235;box-shadow:0 2px 8px #0007;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){.compare-image-wrap *{animation:none!important;transition:none!important}}

@@ -25,7 +25,7 @@ const homeCss=`
 #home.home-roadbook #model-results:not(:empty){max-height:min(44vh,400px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #home.home-roadbook #model-results [role=option]{min-height:48px}
 @media(max-width:699px){#home.home-roadbook .home-hero{grid-template-rows:49px auto auto;gap:0}#home.home-roadbook .home-hero picture{width:100%;aspect-ratio:16/9;min-height:0;height:auto}#home.home-roadbook .home-hero-image{width:100%;height:100%;object-fit:contain;object-position:center;background:#091321}#home.home-roadbook .cv-home-actions{padding-inline:var(--d-pad);margin-top:8px;margin-bottom:12px}#home.home-roadbook .cv-home-actions a{padding:8px;font-size:13px;line-height:1.45}}
-@media(min-width:700px){#home.home-roadbook .cv-home-actions{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start;margin-top:12px;margin-bottom:18px}}
+@media(min-width:700px){#home.home-roadbook .home-discovery{align-items:start}#home.home-roadbook .cv-home-actions{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start;margin-top:12px;margin-bottom:18px}}
 `;
 const voidTags=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 function parse(s){const root={tag:'#root',children:[],start:0,close:s.length,end:s.length},stack=[root];const re=/<!--[\s\S]*?-->|<![^>]*>|<\/?[A-Za-z][\w:-]*(?:"[^"]*"|'[^']*'|[^'">])*?>/g;for(let m;(m=re.exec(s));){const raw=m[0];if(raw.startsWith('<!'))continue;const tag=/^<\/?([\w:-]+)/.exec(raw)[1].toLowerCase();if(raw.startsWith('</')){const n=stack.pop();if(!n||n.tag!==tag)return null;n.close=m.index;n.end=re.lastIndex;continue}const n={tag,raw,start:m.index,contentStart:re.lastIndex,close:re.lastIndex,end:re.lastIndex,children:[]};stack.at(-1).children.push(n);if(voidTags.has(tag)||/\/\s*>$/.test(raw))continue;if(['script','style','textarea','title'].includes(tag)){const end=new RegExp('</'+tag+'\\s*>','ig');end.lastIndex=re.lastIndex;const close=end.exec(s);if(!close)return null;n.close=close.index;n.end=end.lastIndex;re.lastIndex=end.lastIndex;continue}stack.push(n)}return stack.length===1?root:null}
@@ -52,10 +52,22 @@ export function applyReadingExperience(html,path){
  function visit(n,answer=false,skip=false){
   const isAnswer=cls(n,'guide-answer')||cls(n,'lc-answer');const active=answer||isAnswer;
   if(skip||blocked(n))return;
-  if(n.tag==='p'&&n.children.length===0&&/^<p\s*>$/.test(n.raw)){
-   const original=raw.slice(n.contentStart,n.close);const length=textlen(original);report.maxBefore=Math.max(report.maxBefore,length);report.maxAfter=Math.max(report.maxAfter,length);
-   if(length>180){target=true;const parts=quarters(original);const hits=active?[...original.matchAll(num)].length:0;
-    if(parts.length>1||hits){const markup='<div class="cv-reading-block">'+parts.map(p=>'<p>'+(active?highlight(p):p)+'</p>').join('')+'</div>';edits.push({start:n.start,end:n.end,value:markup});report.split+=Number(parts.length>1);report.answerParagraphs+=Number(active);report.numbers+=hits;}
+  if(n.tag==='p'&&/^<p\s*>$/.test(n.raw)){
+   const original=raw.slice(n.contentStart,n.close);
+   // Links and small inline emphasis are indivisible spans. Split only text
+   // outside their tags, so each exact anchor and its original text survives.
+   const safeInline=c=>['a','strong','em','b','i','small','span','code','sup','sub'].includes(c.tag)&&!/(?:\bid|\bdata-[\w-]+|\bon[a-z]+)\s*=/i.test(c.raw)&&c.children.every(safeInline);
+   if(n.children.every(safeInline)){
+    const pieces=[];let cursor=n.contentStart,part='';
+    const appendText=text=>{for(const chunk of text.match(/[^。]*。|[^。]+$/g)||[]){part+=chunk;if(chunk.endsWith('。')){pieces.push(part);part=''}}};
+    for(const child of n.children){appendText(raw.slice(cursor,child.start));part+=raw.slice(child.start,child.end);cursor=child.end}appendText(raw.slice(cursor,n.close));if(part)pieces.push(part);
+    const length=textlen(original.replace(/<[^>]*>/g,''));report.maxBefore=Math.max(report.maxBefore,length);
+    if(length>180&&pieces.join('')===original){target=true;const parts=[];let group='';for(const piece of pieces){if(group&&textlen((group+piece).replace(/<[^>]*>/g,''))>140){parts.push(group);group=''}group+=piece}if(group)parts.push(group);
+     // In a paragraph containing links, leave all inline HTML and labels exact.
+     // Numeric emphasis is reserved for entirely plain text paragraphs.
+     const hits=active&&!n.children.length?[...original.matchAll(num)].length:0;
+     if(parts.length>1||hits){const markup='<div class="cv-reading-block">'+parts.map(p=>'<p>'+(hits?highlight(p):p)+'</p>').join('')+'</div>';edits.push({start:n.start,end:n.end,value:markup});report.split+=Number(parts.length>1);report.answerParagraphs+=Number(active);report.numbers+=hits;}
+    }
    }
   }
   if(isAnswer)edits.push({start:n.start,end:n.contentStart,value:n.raw.replace(/class="/,'class="cv-reading-answer '),isLabel:true});
@@ -77,4 +89,27 @@ export function applyReadingExperience(html,path){
  report.status='reflowed';
  return {html:addStyle(html.slice(0,m.index)+out+html.slice(m.index+raw.length),css,'data-cv-reading-style'),report};
 }
-export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){return ctx.filename?applyReadingExperience(html,'/'+relative(root,ctx.filename).replaceAll('\\','/')).html:html}}}}
+// Put related content before the footer. Only move the footer within its
+// current parent; never cross a form, advertisement, script or unknown node.
+export function repairFooterOrder(html,path){
+ path=path==='/index.html'?'/':path;
+ if(!publicPaths.has(path)||protectedPaths.has(path)||html.includes('data-cv-footer-order'))return {html,changed:false};
+ const m=/<main\b[^>]*>[\s\S]*?<\/main>/.exec(html);if(!m)return {html,changed:false};
+ const raw=m[0],t=parse(raw),main=t?.children.find(n=>n.tag==='main');if(!main)return {html,changed:false};
+ const ix=main.children.findIndex(n=>n.tag==='footer');if(ix<0)return {html,changed:false};
+ const footer=main.children[ix],tail=[];
+ for(const n of main.children.slice(ix+1)){if(n.tag!=='section'||/\bdata-(?:affiliate|managed-affiliate|offer|referral|placement|slot)\b|<(?:script|form|iframe)\b/i.test(raw.slice(n.start,n.end)))break;tail.push(n)}
+ if(!tail.length)return {html,changed:false};
+ const last=tail.at(-1);let between=raw.slice(footer.end,last.end);
+ const kind=main.raw.match(/data-cv-ux="([^"]+)"/)?.[1];
+ const className=kind==='comparison'?'lc-section':kind==='guide'||kind==='cost'?'cv-tail-guide':'cv-tail-related';
+ for(const n of [...tail].reverse()){
+  if(cls(n,className))continue;
+  const tag=/class="/.test(n.raw)?n.raw.replace('class="','class="'+className+' '):n.raw.replace(/>$/,' class="'+className+'">');
+  const off=n.start-footer.end;between=between.slice(0,off)+tag+between.slice(off+n.raw.length)
+ }
+ const rearranged=raw.slice(0,footer.start)+between+'\n'+raw.slice(footer.start,footer.end)+raw.slice(last.end);
+ const fixCss='.cv-tail-guide,.cv-tail-related{margin:24px auto;padding:16px clamp(12px,3vw,24px);max-width:960px;border-top:1px solid #536781;line-height:1.65}.cv-tail-guide :is(h2,h3),.cv-tail-related :is(h2,h3){margin:0 0 10px;font-size:clamp(18px,2vw,23px)}.cv-tail-guide ul,.cv-tail-related ul{padding-inline-start:1.2em}.cv-tail-guide a,.cv-tail-related a{overflow-wrap:anywhere}';
+ return {html:addStyle(html.slice(0,m.index)+rearranged+html.slice(m.index+raw.length),fixCss,'data-cv-footer-order'),changed:true,sections:tail.length};
+}
+export function readingExperiencePlugin(root){return {name:'carvista-reading-experience',transformIndexHtml:{order:'post',handler(html,ctx){if(!ctx.filename)return html;const route='/'+relative(root,ctx.filename).replaceAll('\\','/');return applyReadingExperience(repairFooterOrder(html,route).html,route).html}}}}
