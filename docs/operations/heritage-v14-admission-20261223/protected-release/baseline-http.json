@@ -1,0 +1,45 @@
+{
+  "origin": "https://carvista.jp",
+  "mode": "baseline",
+  "source": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "payload": "b1592b10a82bb507816da932e160ceae205bc523b1ac5fc0d8ef586aab5cf0fd",
+  "public": 1018,
+  "assets": 575,
+  "held": 25,
+  "privateManifest": 404,
+  "observations": 1619,
+  "verifiedEdgeBeaconCount": 1044,
+  "edgeBeaconSha256": "a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8",
+  "redirects": [
+    {
+      "path": "/voxy-70-80-90.html",
+      "target": "/cars/voxy.html",
+      "status": 308,
+      "actual": "/cars/voxy.html",
+      "pass": true
+    },
+    {
+      "path": "/voxy-generations.html",
+      "target": "/cars/voxy.html",
+      "status": 308,
+      "actual": "/cars/voxy.html",
+      "pass": true
+    },
+    {
+      "path": "/n-box-generations.html",
+      "target": "/cars/n-box.html",
+      "status": 308,
+      "actual": "/cars/n-box.html",
+      "pass": true
+    },
+    {
+      "path": "/alphard-history-identification.html",
+      "target": "/cars/alphard.html",
+      "status": 308,
+      "actual": "/cars/alphard.html",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "pass": true
+}

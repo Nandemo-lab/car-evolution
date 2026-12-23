@@ -1,0 +1,23 @@
+{
+  "origin": "https://carvista.jp",
+  "mode": "baseline",
+  "observations": 128,
+  "ad_routes": 64,
+  "ads_per_width": {
+    "390": 64,
+    "1440": 64
+  },
+  "interaction_checks": 0,
+  "ga_proof": null,
+  "failures": [],
+  "external_requests_blocked": {
+    "static.cloudflareinsights.com": 128,
+    "www.googletagmanager.com": 128,
+    "www10.a8.net": 108,
+    "www15.a8.net": 8,
+    "www19.a8.net": 12
+  },
+  "external_requests_allowed": 0,
+  "real_ad_clicks": 0,
+  "pass": true
+}

@@ -1,0 +1,27 @@
+{
+  "workflowSha": "871432816cb6f9c805ca5c52d9e64bee88b41a4c",
+  "runId": "51242856187",
+  "attempt": "1",
+  "source": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "baseline": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "rollbackWorker": "9b06fcfb-3f79-4880-bef2-586826cdb11c",
+  "gaPayload": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "gaLegacyDigest": "63765bfdbb29a4d7c9b5958260d2e98ffc077c696a32a11667de2efb801e8d8c",
+  "isolatedRun": "51236080052",
+  "officialArchiveSHA256": "d47c4350d656fe2f270164c95e9a95068188928076f1628de92daeb8775f1edc",
+  "edgeRun": "51242405691",
+  "edgeDiagnosticArchiveSHA256": "85d923ec275af209fdd288706ecffdfb42b44637a18ef32922c2e92741a59389",
+  "edgeBeaconSHA256": "a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8",
+  "expiry": 1798672140,
+  "checkedAt": 1797998801,
+  "files": {
+    "admission.json": "1da23405695b61c31ed28f0e98782c63527926a905825622d849f869f405d3e9",
+    "baseline-http.json": "763ccd14867c227a33b08657db23c6759f99469a8a8e678e6ff877e9a8df04ef",
+    "baseline-browser.json": "262f94d89f141ab6c17aa293102a1df6e3fc2a6f7c6277bb07b1e5e9dae2a497",
+    "baseline-http-rows.json": "0302ff873265e7143595554ee66be73884e85b15e6692e0ad35c3c052a854c67",
+    "baseline-browser-rows.json": "9aaabfffd82300c9cd19c31aeb39d9a29122b803c6b5c684d0de118e2237bf4e"
+  },
+  "releaseAllowed": false,
+  "publicationPerformed": false,
+  "status": "SAME_RUN_PREAPPROVAL_PASS"
+}
