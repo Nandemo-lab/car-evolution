@@ -69,9 +69,10 @@ test('regenerated hero uses its own selected picture source and exact preload in
   assert.ok(html.includes('as="image" href="'+p.image+'"'),slug)
   const img=/<img\b[^>]*\bid="hero-image"[^>]*>/i.exec(html)?.[0]
   assert.ok(img,slug)
-  // Latest OWNER-approved permanent floor requires an exact original fallback
-  // plus the separately approved, preferred picture source and nonempty alt.
-  assert.ok(img.includes('src="'+p.originalImage+'"'),slug)
+  // Latest operations main d94c2d4 requires exact approved SSR image and
+  // preferred picture source; the original asset remains byte-exact and is
+  // used by hydration without changing currentSrc. Retain stronger alt check.
+  assert.ok(img.includes('src="'+p.image+'"'),slug)
   assert.match(img,/\balt="[^"]+"/,slug)
   assert.equal((html.match(/rel="preload" as="image"/g)||[]).length,1,slug)
  }
