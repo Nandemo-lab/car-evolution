@@ -1,0 +1,17 @@
+{
+  "source": "c8c691e7fc47df0e4b6baa8b8884818553fa29d0",
+  "previousRun": "51241196922",
+  "priorFailureArchiveSHA256": "957ac612ca17afc0192dd03c2aa0d8137cc90e96c49deae015b5d177a463b7b9",
+  "public": 1018,
+  "heldAndPrivateManifest": 26,
+  "observations": 1044,
+  "beaconHost": "static.cloudflareinsights.com",
+  "removedBytes": 367,
+  "removedSHA256": [
+    "a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8"
+  ],
+  "failures": [],
+  "pass": true,
+  "publicationPerformed": false,
+  "externalAdOrAnalyticsRequests": 0
+}
