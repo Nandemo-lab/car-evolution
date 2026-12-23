@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Read-only exact public package check. No external browser requests, no ad clicks."""
-import argparse, asyncio, collections, concurrent.futures, gzip, hashlib, importlib.util, json, pathlib, time, urllib.error, urllib.request
+import argparse, asyncio, collections, concurrent.futures, gzip, hashlib, importlib.util, json, pathlib, re, time, urllib.error, urllib.request
 from urllib.parse import quote,urlsplit
 SOURCE='391c0813e8c10af75e7298bd25c0e338e11e6a04'
 BASE='c8c691e7fc47df0e4b6baa8b8884818553fa29d0'
 CANON='https://carvista.jp'
+EDGE_BEACON_SHA='a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8'
+EDGE_BEACON_BYTES=367
+EDGE_RE=re.compile(rb'<script\b[^>]*\bsrc=["\']https://static\.cloudflareinsights\.com/beacon\.min\.js(?:/[^"\'<>\s]+)?["\'][^>]*>\s*</script>',re.I)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def must(v,m):
  if not v:raise ValueError(m)
@@ -29,6 +32,20 @@ def http(origin,path):
  try:r=op.open(req,timeout=30)
  except urllib.error.HTTPError as e:r=e
  with r:return (r.status,{k.lower():v for k,v in r.headers.items()},r.read())
+def strip_verified_edge_beacon(body,expected_sha=EDGE_BEACON_SHA,expected_bytes=EDGE_BEACON_BYTES):
+ # Only the independently observed, exact existing Cloudflare RUM tag is
+ # admissible. Never trim arbitrary scripts, whitespace, or normalize HTML.
+ matches=list(EDGE_RE.finditer(body));must(len(matches)==1,'expected exactly one existing Cloudflare edge beacon')
+ m=matches[0];found=[]
+ for start in range(max(0,m.start()-3),m.start()+1):
+  for end in range(m.end(),min(len(body),m.end()+3)+1):
+   if end-start!=expected_bytes or body[start:m.start()].strip() or body[m.end():end].strip():continue
+   removed=body[start:end]
+   if sha(removed)==expected_sha and body[end:].lstrip().lower().startswith(b'</body>'):found.append(body[:start]+body[end:])
+ must(len(found)==1,'Cloudflare edge beacon does not match exact diagnostic SHA or position')
+ return found[0]
+def observed_body(origin,path,body,is_html):
+ return strip_verified_edge_beacon(body) if origin==CANON and is_html else body
 def run_http(root,inv,origin,out,mode):
  m=json.loads((root/'phase-n-release-manifest.json').read_text())
  must(m['candidateSha']==(BASE if mode=='baseline' else SOURCE),'source mismatch')
@@ -43,12 +60,14 @@ def run_http(root,inv,origin,out,mode):
   p,n,want=job
   try:
    status,headers,body=http(origin,p)
-   digest=sha(body);e=[]
+   raw_digest=sha(body);e=[]
+   html=(p in paths or p in held or p=='/phase-n-release-manifest.json')
+   normalized=observed_body(origin,p,body,html);digest=sha(normalized)
    if status!=want:e.append('status '+str(status)+' != '+str(want))
-   if (len(body),digest)!=inv[n]:e.append('content bytes drift')
+   if (len(normalized),digest)!=inv[n]:e.append('content bytes drift after exact documented edge handling')
    if p in paths or p in held or p=='/phase-n-release-manifest.json':
     if headers.get('x-content-type-options')!='nosniff' or headers.get('x-frame-options')!='DENY' or 'content-security-policy-report-only' not in headers:e.append('essential headers drift')
-   return {'path':p,'status':status,'sha256':digest,'bytes':len(body),'failures':e}
+   return {'path':p,'status':status,'sha256':digest,'bytes':len(normalized),'rawSha256':raw_digest,'rawBytes':len(body),'verifiedEdgeBeacon':html and origin==CANON,'failures':e}
   except Exception as e:return {'path':p,'failures':[str(e)[:300]]}
  rows=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -62,7 +81,7 @@ def run_http(root,inv,origin,out,mode):
    p,d,_=parts;status,h,_=http(origin,p);actual=h.get('location','');u=urlsplit(actual)
    redirects.append({'path':p,'target':d,'status':status,'actual':actual,'pass':status==308 and u.path==d and not u.query and not u.fragment and (not u.netloc or u.netloc==urlsplit(origin).netloc)})
  fails=[r for r in rows if r['failures']]
- result={'origin':origin,'mode':mode,'source':m['candidateSha'],'payload':payload_hash(inv),'public':1018,'assets':575,'held':25,'privateManifest':404,'observations':len(rows),'redirects':redirects,'failures':fails,'pass':len(rows)==1619 and len(redirects)==4 and all(r['pass'] for r in redirects) and not fails}
+ result={'origin':origin,'mode':mode,'source':m['candidateSha'],'payload':payload_hash(inv),'public':1018,'assets':575,'held':25,'privateManifest':404,'observations':len(rows),'verifiedEdgeBeaconCount':sum(bool(r.get('verifiedEdgeBeacon')) for r in rows),'edgeBeaconSha256':EDGE_BEACON_SHA if origin==CANON else None,'redirects':redirects,'failures':fails,'pass':len(rows)==1619 and len(redirects)==4 and all(r['pass'] for r in redirects) and not fails and (origin!=CANON or sum(bool(r.get('verifiedEdgeBeacon')) for r in rows)==1044)}
  (out/'http.json').write_text(json.dumps(result,indent=2));(out/'http-rows.json').write_text(json.dumps(rows,separators=(',',':')))
  print(json.dumps(result)[:2500],flush=True)
  must(result['pass'],'HTTP exact live package failed')

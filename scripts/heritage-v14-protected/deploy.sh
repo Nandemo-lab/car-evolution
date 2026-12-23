@@ -11,6 +11,7 @@ import importlib.util,pathlib,sys
 check,out=map(pathlib.Path,sys.argv[1:]);s=importlib.util.spec_from_file_location('live',check/'live-check.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 for p,n in [('/sitemap.xml','sitemap.xml'),('/','index.html'),('/cars/spacia.html','cars/spacia.html')]:
  status,_,data=m.http(m.CANON,p)
+ data=m.observed_body(m.CANON,p,data,p!='/sitemap.xml')
  m.must(status==200 and data==(out/'baseline-stage'/n).read_bytes(),'last-minute baseline drift '+p)
 PY
 printf '%s\n' "$WORKER" >"$EVIDENCE/rollback-worker-version.txt"
