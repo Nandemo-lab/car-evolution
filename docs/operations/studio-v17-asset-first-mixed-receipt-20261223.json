@@ -1,0 +1,31 @@
+{
+  "pass": true,
+  "scenarios": [
+    {
+      "scenario": "bridge-html-baseline-assets",
+      "pass": true,
+      "observations": 86,
+      "external": 0
+    },
+    {
+      "scenario": "baseline-html-bridge-assets",
+      "pass": true,
+      "observations": 86,
+      "external": 0
+    },
+    {
+      "scenario": "bridge-html-candidate-assets",
+      "pass": true,
+      "observations": 86,
+      "external": 0
+    },
+    {
+      "scenario": "candidate-html-bridge-assets",
+      "pass": true,
+      "observations": 86,
+      "external": 0
+    }
+  ],
+  "total": 344,
+  "actualExternalRequests": 0
+}

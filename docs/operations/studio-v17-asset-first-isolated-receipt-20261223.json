@@ -1,0 +1,17 @@
+{
+  "status": "ASSET_FIRST_ISOLATED_PASS",
+  "runId": "51340956962",
+  "workflowSha": "c7afdbf1470a2348d6c0d2bf25e4f51d2715fc36",
+  "source": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "baseline": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "A": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "B": "995f6eb811de227e547b866410ecc6b535ed6696f775c7588e2eaec01ab3995c",
+  "C": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+  "http": 4941,
+  "adBrowser": 392,
+  "mixedBrowser": 344,
+  "realAdClicks": 0,
+  "externalBrowserRequests": 0,
+  "publicationPerformed": false,
+  "releaseAllowed": false
+}

@@ -1,0 +1,302 @@
+# OWNER authorized 2026-12-23 JST. Exact one-shot main activation.
+# No production write until the GitHub carvista-production environment reviewer approves.
+name: CarVista Studio V17 asset-first protected production
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/carvista-studio-v17-asset-first-production.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  SOURCE_REF: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+  BASE_REF: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+  OPS_REF: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+  PREVIOUS_WORKER: 97fe08a2-6148-4bf7-ab95-2ea40a392e0a
+jobs:
+  same-run-preapproval:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '77502d588bb4eeb44f765da41f8d8f110a606b3a' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: previous
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read exact isolated proof archives; no production credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C review rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ops rev-parse HEAD)" = "$OPS_REF"
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_API_TOKEN:-}${CF_ACCOUNT_ID:-}"
+          P="$RUNNER_TEMP/asset-first-proof"; mkdir -p "$P"
+          for contract in isolated-contract asset-first-admission; do
+            ARTIFACT="$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["artifactId"])' "$CHECK/$contract.json")"
+            [[ "$ARTIFACT" =~ ^[0-9]+$ ]]
+            curl -fsSL --max-time 120 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/Nandemo-lab/car-evolution/actions/artifacts/$ARTIFACT/zip" -o "$RUNNER_TEMP/$contract.zip"
+          done
+          python "$CHECK/proof.py" official "$RUNNER_TEMP/isolated-contract.zip" "$P"
+          python "$CHECK/asset-first-proof.py" archive "$RUNNER_TEMP/asset-first-admission.zip" "$P"
+      - name: Fault tests, exact source builds and new asset bridge
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          python "$CHECK/test-asset-first-proof.py"
+          python "$CHECK/test-asset-first-release.py"
+          python "$CHECK/test-asset-first-transition.py"
+          python "$CHECK/test-transition-check.py"
+          bash "$CHECK/build-protected.sh" candidate previous "$OPS" "$RUNNER_TEMP/verified" "$CHECK" "$RUNNER_TEMP/asset-first-proof"
+          python "$CHECK/asset-first.py" build "$RUNNER_TEMP/verified"
+          cmp "$RUNNER_TEMP/verified/bridge-stage-inventory.json.gz" "$RUNNER_TEMP/asset-first-proof/bridge-stage-inventory.json.gz"
+      - name: Exact original live package before OWNER approval
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          python "$CHECK/live-check.py" --stage "$RUNNER_TEMP/verified/baseline-stage" --inventory "$RUNNER_TEMP/verified/baseline-stage-inventory.json.gz" --source candidate --contract "$OPS/ad-paths.json" --output "$RUNNER_TEMP/live-before" --chromium "$CHROME" --mode baseline
+      - name: Bind exact same-run proof, new isolated artifact and free budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/asset-first-proof"
+          for file in http.json http-rows.json browser.json browser-rows.json; do cp "$RUNNER_TEMP/live-before/$file" "$P/baseline-$file"; done
+          python review/scripts/studio-v17-protected/asset-first-proof.py write "$P"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: carvista-v17-asset-first-same-run-proof
+          path: ${{ runner.temp }}/asset-first-proof/
+          if-no-files-found: error
+          retention-days: 2
+  deploy-protected:
+    needs: same-run-preapproval
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/main' && github.event.before == '77502d588bb4eeb44f765da41f8d8f110a606b3a' && github.run_attempt == '1' && github.event.repository.private == false && needs.same-run-preapproval.result == 'success'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: review
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: previous
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: ops
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: carvista-v17-asset-first-same-run-proof
+          path: ${{ runner.temp }}/asset-first-proof
+      - name: Verify same-run proof and current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python review/scripts/studio-v17-protected/asset-first-proof.py verify-before-bridge "$RUNNER_TEMP/asset-first-proof"
+      - name: Read exact original active Worker after protected approval
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/cf-state.py assert "$PREVIOUS_WORKER"
+      - name: Rebuild and byte-verify all three exact packages without production credentials
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          npm install --prefix "$RUNNER_TEMP/runtime" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          test -x "$CHROME"
+          echo "CARVISTA_CHROME=$CHROME" >> "$GITHUB_ENV"
+          bash "$CHECK/build-protected.sh" candidate previous "$OPS" "$RUNNER_TEMP/verified" "$CHECK" "$RUNNER_TEMP/asset-first-proof"
+          python "$CHECK/asset-first.py" build "$RUNNER_TEMP/verified"
+          cmp "$RUNNER_TEMP/verified/bridge-stage-inventory.json.gz" "$RUNNER_TEMP/asset-first-proof/bridge-stage-inventory.json.gz"
+          mkdir -p "$RUNNER_TEMP/release-result"
+      - name: Last same-run proof check before first write
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python review/scripts/studio-v17-protected/asset-first-proof.py verify-before-bridge "$RUNNER_TEMP/asset-first-proof"
+      - name: Publish B only — original HTML and exact 42 new WebP assets
+        id: bridge
+        timeout-minutes: 8
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py publish-bridge "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - name: B convergence on ordinary live URLs; 85 paths, three exact rounds
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          sleep 20
+          python review/scripts/studio-v17-protected/asset-first.py transition "$RUNNER_TEMP/verified" baseline bridge "$RUNNER_TEMP/release-result/bridge-convergence.json"
+      - name: B full 1661 HTTP, 4 redirects, 128 browser/ad observations
+        timeout-minutes: 14
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          python "$CHECK/live-check.py" --stage "$RUNNER_TEMP/verified/bridge-stage" --inventory "$RUNNER_TEMP/verified/bridge-stage-inventory.json.gz" --source candidate --contract "$OPS/ad-paths.json" --output "$RUNNER_TEMP/release-result/bridge" --chromium "$CARVISTA_CHROME" --mode bridge
+          python - <<'PY'
+          import json,os,pathlib,time
+          s=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'release-result/release-state.json').read_text())
+          time.sleep(max(0,180-(time.time()-s['bridgePublishedAt'])))
+          PY
+      - name: Confirm and capture exact B as only safe rollback after C
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py confirm-bridge "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carvista-v17-asset-first-bridge-checkpoint
+          path: |
+            ${{ runner.temp }}/release-result/release-state.json
+            ${{ runner.temp }}/release-result/bridge/
+            ${{ runner.temp }}/release-result/bridge-convergence.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Recheck exact approval proof before C
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python review/scripts/studio-v17-protected/asset-first-proof.py verify "$RUNNER_TEMP/asset-first-proof"
+      - name: Publish C once only after B confirmed and last ordinary URL sample
+        id: candidate
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py publish-candidate "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - name: C convergence and zero missing images even during transition
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          sleep 20
+          python review/scripts/studio-v17-protected/asset-first.py transition "$RUNNER_TEMP/verified" bridge candidate "$RUNNER_TEMP/release-result/candidate-convergence.json"
+      - name: C full 1661 HTTP, four redirects, 136 browser/ad and 28 interactions
+        timeout-minutes: 14
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          python "$CHECK/live-check.py" --stage "$RUNNER_TEMP/verified/candidate-stage" --inventory "$RUNNER_TEMP/verified/candidate-stage-inventory.json.gz" --source candidate --contract "$OPS/ad-paths.json" --output "$RUNNER_TEMP/release-result/candidate" --chromium "$CARVISTA_CHROME" --mode candidate
+          python "$CHECK/proof.py" live-candidate "$RUNNER_TEMP/release-result/candidate"
+      - name: All 43 live hero pages at phone and desktop
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          for w in 390 1440; do
+            python candidate/scripts/verify-vehicle-hero-browser.py --source candidate --origin https://carvista.jp --chromium "$CARVISTA_CHROME" --widths "$w" --output "$RUNNER_TEMP/release-result/hero-$w.json" --screenshots "$RUNNER_TEMP/release-result/hero-screenshots"
+          done
+      - name: Verify sole exact C active and all required evidence
+        id: finalize
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py finalize "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - name: Compensate once only to A before C or B after any C attempt
+        id: compensate
+        if: ${{ always() && (failure() || cancelled()) && steps.finalize.outcome != 'success' && (steps.bridge.outcome == 'success' || steps.bridge.outcome == 'failure' || steps.bridge.outcome == 'cancelled') }}
+        timeout-minutes: 6
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py compensate "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - name: Full restored package proof, even after ambiguous failed command
+        if: ${{ always() && steps.compensate.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          CHECK="$GITHUB_WORKSPACE/review/scripts/studio-v17-protected"
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          OUT="$RUNNER_TEMP/verified"; RES="$RUNNER_TEMP/release-result"
+          MODE="$(python - <<'PY'
+          import json,pathlib,os
+          s=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'release-result/release-state.json').read_text())
+          if s['rollbackVerifiedActive']==s['original']:
+              assert not s['candidateAttempted'];print('baseline')
+          else:
+              assert s['candidateAttempted'] and s['rollbackVerifiedActive']==s['bridgeVersion'];print('bridge')
+          PY
+          )"
+          if [[ "$MODE" == baseline ]]; then PREVIOUS=bridge; else PREVIOUS=candidate; fi
+          sleep 20
+          python "$CHECK/asset-first.py" transition "$OUT" "$PREVIOUS" "$MODE" "$RES/restored-convergence.json"
+          python "$CHECK/live-check.py" --stage "$OUT/$MODE-stage" --inventory "$OUT/$MODE-stage-inventory.json.gz" --source candidate --contract "$OPS/ad-paths.json" --output "$RES/restored" --chromium "$CARVISTA_CHROME" --mode "$MODE"
+          python - "$CHECK" "$RES/restored" "$MODE" <<'PY'
+          import importlib.util,pathlib,sys
+          p,out,mode=sys.argv[1:]
+          s=importlib.util.spec_from_file_location('release',pathlib.Path(p)/'asset-first-release.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          m.assert_http_receipt(pathlib.Path(out),mode)
+          PY
+      - name: Confirm restored exact sole active version after all restored gates
+        if: ${{ always() && steps.compensate.outcome == 'success' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: python review/scripts/studio-v17-protected/asset-first-release.py confirm-restored "$RUNNER_TEMP/verified" "$RUNNER_TEMP/runtime/node_modules/.bin/wrangler" "$RUNNER_TEMP/release-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-v17-asset-first-production-result
+          path: ${{ runner.temp }}/release-result/
+          if-no-files-found: ignore
+          retention-days: 7

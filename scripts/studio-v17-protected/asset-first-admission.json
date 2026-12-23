@@ -1,0 +1,18 @@
+{
+  "source": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+  "baseline": "391c0813e8c10af75e7298bd25c0e338e11e6a04",
+  "A": "bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27",
+  "B": "995f6eb811de227e547b866410ecc6b535ed6696f775c7588e2eaec01ab3995c",
+  "C": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+  "branch": "review/studio-v17-asset-first-20261223",
+  "artifactName": "carvista-studio-v17-asset-first-isolated-proof",
+  "runId": 51340956962,
+  "workflowSha": "c7afdbf1470a2348d6c0d2bf25e4f51d2715fc36",
+  "artifactId": 17666476899,
+  "archiveSHA256": "c13da7df39408014a932548fc7b43f07729430c59ffbcd3e63446996e105d7c5",
+  "freePlan": "Free",
+  "freeUsed": 22212,
+  "freeLimit": 100000,
+  "freeCheckedAt": 1798033522,
+  "expiresAt": "2026-12-25T13:22:10Z"
+}
