@@ -700,8 +700,11 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug) 
     refs.title.textContent = gen.title
     refs.code.textContent = gen.code
     refs.period.textContent = gen.period
-    renderDots(refs.dots, gen.annotations)
-    renderCallouts(refs.callouts, gen.annotations)
+    // Verified historical generations can deliberately have no image or annotations.
+    // Keep the textual specifications and the new selection usable without inventing callouts.
+    const annotations = Array.isArray(gen.annotations) ? gen.annotations : []
+    renderDots(refs.dots, annotations)
+    renderCallouts(refs.callouts, annotations)
     renderQuickFacts(gen, index)
     renderFacelift(refs, gen.facelift)
   }

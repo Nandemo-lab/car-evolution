@@ -1,6 +1,8 @@
 import './roomy-siblings.css'
 import './sienta-10-model-codes.css'
 import './verified-vehicle-filter.css'
+import './compare-workspace-vnext.css'
+import './purchase-results-vnext.css'
 import { escapeText } from './comparison-tools.js'
 import { trackEvent } from './analytics.js'
 import { availableComparisonSpecs, comparableFuelEconomy, compareSelection, comparisonQuery, parseComparisonQuery } from './compare-selection.js'
@@ -25,6 +27,9 @@ const session = () => { try { return sessionStorage } catch { return null } }
 const form = document.querySelector('#custom-compare')
 if (form) {
   const result = document.querySelector('#custom-compare-result')
+  const editor = document.querySelector('#cv-compare-editor')
+  const purchaseSection = document.querySelector('#verified-vehicle-finder')
+  const revealEditor = () => { if (editor) editor.open = true }
   const swap = document.querySelector('#swap-comparison')
   const selectors = ['left', 'right'].map(side => {
     const generation = form.elements[`${side}Generation`]
@@ -77,7 +82,8 @@ if (form) {
   candidateKeys = sharedAlignment.keys
   const finder = document.createElement('details')
   finder.className = 'comparison-notebook'
-  if (['#buyer-planning', '#verified-vehicle-finder'].includes(location.hash)) finder.open = true
+  // Search remains closed for a confirmed shortlist; no unrelated catalog dump.
+  if (location.hash === '#verified-vehicle-finder' && !candidateKeys.length) finder.open = true
   finder.innerHTML = `<summary>確認済み仕様から購入候補を絞る</summary>
     <p>メーカー公表の対象年式・グレード・駆動方式だけを検索します。掲載車種の全仕様を網羅していません。未確認の値は条件に合うものとして扱いません。絞り込み条件はこのタブ内で引き継ぎます。</p>
     <div class="vehicle-filter-controls">
@@ -95,8 +101,17 @@ if (form) {
       <label>燃費の測定方式 <select name="fuelCycle"><option value="">指定なし</option><option value="WLTC">WLTC公表値</option><option value="JC08">JC08公表値</option><option value="10・15">旧10・15公表値</option></select></label>
       <label><input name="slidingDoors" type="checkbox"> スライドドアを公式資料で確認済み</label></details>
     </div><p data-shared-candidates-status role="status" aria-live="polite"></p><div data-verified-candidates aria-live="polite"><p>条件を入力すると候補が表示されます。</p></div>
-    <section class="candidate-shortlist" aria-label="比較候補"><h3>比較リスト（最大3台）</h3><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><div data-candidate-list aria-live="polite"></div><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></section>`
-  form.after(finder)
+    <section class="candidate-shortlist cv-selected-shortlist" aria-label="比較候補"><h3>比較する購入候補（最大3台）</h3><div data-candidate-list aria-live="polite"></div><details class="cv-ux-detail"><summary>候補の保存・復元</summary><p>「端末に保存」を押すと公開済み仕様のキーだけをこの端末に保存します。保存候補はいつでも復元・消去できます。金額と駐車条件は共有URLに入りません。</p><button type="button" data-save-candidates>候補を端末に保存</button> <button type="button" data-restore-candidates>保存候補を復元</button> <button type="button" data-clear-candidates>保存候補を消去</button><p data-save-status role="status" aria-live="polite"></p></details></section>`
+  const shortlist = finder.querySelector('.candidate-shortlist')
+  const sharedStatus = finder.querySelector('[data-shared-candidates-status]')
+  shortlist.prepend(sharedStatus)
+  purchaseSection.append(shortlist, finder)
+  const searchAction = document.createElement('button')
+  searchAction.type = 'button'
+  searchAction.className = 'cv-open-catalog'
+  searchAction.textContent = '車両・グレードを追加・検索'
+  searchAction.addEventListener('click', () => { finder.open = true; finder.scrollIntoView({ block: 'start' }); finder.querySelector('[name=vehicleQuery]').focus({ preventScroll: true }) })
+  shortlist.append(searchAction)
   const modeLinks = [...document.querySelectorAll('[data-compare-mode]')]
   function setMode(purchase) {
     for (const link of modeLinks) {
@@ -104,18 +119,17 @@ if (form) {
       else link.removeAttribute('aria-current')
     }
   }
-  setMode(finder.open)
+  setMode(['#verified-vehicle-finder', '#buyer-planning'].includes(location.hash))
   for (const link of modeLinks) link.addEventListener('click', () => {
     const purchase = link.dataset.compareMode === 'purchase'
-    finder.open = purchase
     setMode(purchase)
-    if (purchase) requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
+    if (!purchase) revealEditor()
   })
-  finder.addEventListener('toggle', () => setMode(finder.open))
   const revealFinder = () => {
+    if (location.hash === '#custom-compare') { revealEditor(); setMode(false) }
     if (['#verified-vehicle-finder', '#buyer-planning'].includes(location.hash)) {
-      finder.open = true
-      requestAnimationFrame(() => finder.scrollIntoView({ block: 'start' }))
+      setMode(true)
+      if (!candidateKeys.length) finder.open = true
     }
   }
   window.addEventListener('hashchange', revealFinder)
@@ -123,14 +137,26 @@ if (form) {
   const filterControls = finder.querySelector('.vehicle-filter-controls')
   const candidateResults = finder.querySelector('[data-verified-candidates]')
   let visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
-  const candidateList = finder.querySelector('[data-candidate-list]')
+  let browseAllRequested = false
+  const candidateList = shortlist.querySelector('[data-candidate-list]')
   if (rejectedSharedCandidates || sharedAlignment.changed) {
-    finder.querySelector('[data-shared-candidates-status]').textContent = rejectedSharedCandidates && !sharedAlignment.changed
+    sharedStatus.textContent = rejectedSharedCandidates && !sharedAlignment.changed
       ? '共有URLの候補に公開済みの仕様が見つかりません。候補を改めて選んでください。'
       : '共有URLの候補と比較中の仕様が一致しなかったため、比較中の確認済み2仕様を候補の先頭に揃えました。'
   }
   let activeFilterWarning = null
   const planning = mountBuyerPlanning(finder, verifiedRows, () => candidateKeys, () => activeFilterWarning, trackEvent)
+  if ('IntersectionObserver' in window) {
+    const ownershipResult = planning.section.querySelector('[data-planning-result]')
+    const fuelObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-cv-on-screen', entry.isIntersecting && entry.boundingClientRect.height > 0)
+    })
+    fuelObserver.observe(ownershipResult)
+  }
+
+  const revealOwnership = () => { if (location.hash === '#buyer-planning') { planning.section.open = true; requestAnimationFrame(() => planning.section.scrollIntoView({ block: 'start' })) } }
+  window.addEventListener('hashchange', revealOwnership)
+  revealOwnership()
   planning.section.addEventListener('input', event => {
     const field = event.target
     const fuelForm = result.querySelector('[data-fuel-planning]')
@@ -183,7 +209,7 @@ if (form) {
         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
         <div><button type="button" data-list-key="${safe(item.key)}" data-list-side="0">左に選ぶ</button><button type="button" data-list-key="${safe(item.key)}" data-list-side="1">右に選ぶ</button><button type="button" data-list-remove="${safe(item.key)}">外す</button></div>
         <p><a href="${safe(links.parking)}">この仕様で駐車枠を確認</a> ／ <a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(item.key)}">見積・ローン</a> ／ <a href="${safe(links.checklist)}">現車チェック</a> ／ <a href="${safe(links.detail)}">歴代・関連記事</a></p></li>`
-    }).join('')}</ol>${filterNote}${threeGradeSummary(selected)}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
+    }).join('')}</ol>${filterNote}${selected.length >= 2 && !activeFilterWarning ? '<a class="cv-direct-planning" href="#buyer-planning">この候補で保有費を入力する</a>' : ''}${selected.length >= 2 ? `<details class="cv-ux-detail"><summary>選択中の候補の諸元表</summary>${threeGradeSummary(selected)}</details>` : ''}<button type="button" data-compare-shortlist ${selected.length < 2 || filterStatus.outside.length ? 'disabled' : ''}>先頭2台を詳しく比較する</button><p><a data-share-candidates href="${safe(sharedQuery())}">候補と選択条件をURLで共有</a>。検索語と入力金額は共有URLに含めません。上の一覧では最大3台を確認でき、詳しい2台比較では左右の選択ボタンで入れ替えられます。</p>`
       : '<p>候補はまだありません。絞り込み結果から追加してください。</p>'
     planning.renderInputs()
   }
@@ -195,6 +221,8 @@ if (form) {
     pair.generation.value = String(item.index)
     populateSpecs(pair)
     pair.spec.value = item.spec.id
+    revealEditor()
+    setMode(false)
     clearResult()
   }
   function renderCandidates() {
@@ -202,11 +230,18 @@ if (form) {
     const conflict = filterInputConflict(filters, yearLimits)
     const candidates = conflict ? [] : filterVerifiedVehicles(verifiedRows, filters)
     const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
+    const hasFilters = Object.values(filters).some(value => Boolean(value))
+    if (!hasFilters && !browseAllRequested && !conflict) {
+      candidateResults.innerHTML = '<p>車名や型式を入力すると、対象の仕様を表示します。</p><button type="button" data-browse-all-verified>すべての確認済み仕様から探す</button>'
+      updateCandidateList(candidates)
+      return
+    }
     candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong>：${safe(item.spec.grade)}（${safe(item.spec.code)}） <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button> <button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button> <button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>候補に追加</button> <a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, VERIFIED_RESULT_PAGE_SIZE)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
     updateCandidateList(candidates)
   }
   filterControls.addEventListener('input', () => {
     visibleCandidateCount = VERIFIED_RESULT_PAGE_SIZE
+    browseAllRequested = false
     writeJourneyFilters(selectedFilters(), session())
     // Results computed under old conditions cannot remain beside the new
     // matching count. Keep the shortlist itself so the user can revise it.
@@ -214,6 +249,7 @@ if (form) {
     renderCandidates()
   })
   candidateResults.addEventListener('click', event => {
+    if (event.target.closest('button[data-browse-all-verified]')) { browseAllRequested = true; renderCandidates(); return }
     if (event.target.closest('button[data-show-more-verified]')) {
       visibleCandidateCount += VERIFIED_RESULT_PAGE_SIZE
       renderCandidates()
@@ -262,26 +298,26 @@ if (form) {
       result.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }
   })
-  finder.querySelector('[data-save-candidates]').addEventListener('click', () => {
+  shortlist.querySelector('[data-save-candidates]').addEventListener('click', () => {
     const saved = saveCandidateList(candidateKeys, verifiedRows, local())
     if (saved) trackEvent('save_vehicle_candidates', { candidate_count: candidateKeys.length })
-    finder.querySelector('[data-save-status]').textContent = saved
+    shortlist.querySelector('[data-save-status]').textContent = saved
       ? '現在の候補をこの端末に保存しました。' : '候補がないか、この端末では保存機能を利用できません。'
   })
-  finder.querySelector('[data-restore-candidates]').addEventListener('click', () => {
+  shortlist.querySelector('[data-restore-candidates]').addEventListener('click', () => {
     const { keys: restored, removed } = restoreCandidateListStatus(verifiedRows, local())
     if (restored.length) {
       candidateKeys = restored
       renderCandidates()
     }
-    finder.querySelector('[data-save-status]').textContent = restored.length
+    shortlist.querySelector('[data-save-status]').textContent = restored.length
       ? `${restored.length}台の確認済み候補を復元しました。${removed ? `以前の候補${removed}台は現在の公開対象外のため復元していません。保存データは変更していません。` : ''}現在の検索条件との一致も確認してください。`
       : removed ? `以前の候補${removed}台は現在の公開対象外のため復元できません。現在の比較候補と保存データは変更していません。`
         : '復元できる保存候補はありません。現在の比較候補はそのままです。'
   })
-  finder.querySelector('[data-clear-candidates]').addEventListener('click', () => {
+  shortlist.querySelector('[data-clear-candidates]').addEventListener('click', () => {
     const cleared = clearSavedCandidates(local())
-    finder.querySelector('[data-save-status]').textContent = cleared
+    shortlist.querySelector('[data-save-status]').textContent = cleared
       ? '端末の保存候補を消去しました。現在の比較候補はこのタブに残ります。' : '端末への保存を利用できません。'
   })
   const sharedFilters = ['maker', 'seats', 'drive', 'powertrain', 'yearMin', 'yearMax', 'lengthMax', 'widthMax', 'heightMax', 'turningRadiusMax', 'fuelCycle', 'slidingDoors']
@@ -309,14 +345,13 @@ if (form) {
     }
   }
   writeJourneyFilters(selectedFilters(), session())
-  if (rejectedSharedCandidates || candidateKeys.length || [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))) {
-    finder.open = true
-    renderCandidates()
-  }
-  else updateCandidateList()
+  const hasIncomingFilters = [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))
+  if (rejectedSharedCandidates || hasIncomingFilters && !initial) finder.open = true
+  renderCandidates()
 
   function clearResult() {
     result.innerHTML = '<h2>比較結果</h2><p>2台を選んで比較してください。</p>'
+    editor?.querySelector('summary')?.replaceChildren('比較する2台を選ぶ')
   }
 
   function selectedVehicles() {
@@ -364,7 +399,7 @@ if (form) {
     if (aligned.changed) {
       candidateKeys = aligned.keys
       renderCandidates()
-      finder.querySelector('[data-shared-candidates-status]').textContent =
+      sharedStatus.textContent =
         '表示中の2仕様を比較候補の先頭に揃えました。端末に保存した候補は変更していません。'
     }
     const economy = comparableFuelEconomy(compared[0].spec, compared[1].spec)
@@ -387,9 +422,9 @@ if (form) {
       .map(({ side, href }) => `<a href="${safe(href)}">${side}の対象仕様で現車チェック</a>`)
       .join(' ／ ') || '<a href="/used-car-condition-checklist.html">現車確認の項目を見る</a>'
     const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ ${checklistLinks}</p></section>`
-    const imagePair = `<div class="cv-ux-image-pair">${compared.map(item => `<figure class="guide-visual"><figcaption><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
-    const quickDiff = [['全長', numericDifference('length')], ['全幅', numericDifference('width')], ['燃費', economyDifference]].map(([label, value]) => `<li><span>${label}</span><strong>${safe(value)}</strong></li>`).join('')
-    result.innerHTML = `<h2>比較結果</h2>${imagePair}<ul class="cv-ux-quick-diff">${quickDiff}</ul>${visualRows.length ? `<div class="size-visual"><h3>車体・諸元の比較</h3><p class="cv-ux-note">横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。</p><ul>${visualRows.join('')}</ul></div>` : ''}<details class="cv-ux-detail"><summary>全スペック・対象仕様・メーカー資料</summary><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
+    const imagePair = `<div class="cv-ux-image-pair cv-result-vehicles">${compared.map((item, index) => `<figure class="guide-visual"><figcaption><span>${index === 0 ? '左の車' : '右の車'}</span><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.spec?.grade || '仕様は未確認')} ${safe(item.spec?.drive || '')}</span><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
+    const quickDiff = [['全長', numericDifference('length')], ['全幅', numericDifference('width')], ['全高', numericDifference('height')], ['燃費', economyDifference]].map(([label, value]) => `<li><span>${label}</span><strong>${safe(value)}</strong></li>`).join('')
+    result.innerHTML = `<h2>比較結果</h2>${imagePair}<ul class="cv-ux-quick-diff">${quickDiff}</ul><nav class="cv-result-actions" aria-label="次の確認"><a href="#buyer-planning" data-jump-ownership>保有費を試算する</a>${!fuelCostReason ? '<a href="#cv-annual-fuel">年間燃料費を試算する</a>' : ''}</nav>${visualRows.length ? `<details class="size-visual cv-ux-detail"><summary>車体・諸元の詳しい比較</summary><p class="cv-ux-note">横棒は各項目の大きい値を基準にした比率（実寸・駐車余白ではありません）。</p><ul>${visualRows.join('')}</ul></details>` : ''}<details class="cv-ux-detail"><summary>全スペック・対象仕様・メーカー資料</summary><div class="table-scroll"><table><thead><tr><th scope="col">比較項目</th>${compared.map(item => `<th scope="col">${safe(item.name)} ${safe(item.era)}</th>`).join('')}</tr></thead><tbody>
       ${row('世代・発売時期', compared.map(item => `${safe(item.era)} ${safe(item.title)}<br>${safe(item.period || '未確認')}`))}
       ${row('世代の代表型式', compared.map(item => safe(item.code || '未確認')))}
       ${row('外観の手がかり', compared.map(item => safe(item.features.join('／') || '車種ページの公式資料を確認')))}
@@ -414,7 +449,7 @@ if (form) {
       <tr><th scope="row">カタログ燃費の差</th><td colspan="2">${economyDifference}</td></tr>
       ${row('スライドドア', compared.map(item => item.spec?.slidingDoors === true ? 'あり' : '未確認'))}
       ${row('車種ページ', compared.map(item => `<a href="${safe(item.href)}">歴代モデルと公式資料を見る</a>${item.spec ? `<br><a href="${safe(item.spec.source)}" rel="noopener noreferrer">この仕様のメーカー資料</a>` : ''}${item.spec?.doorSource ? `<br><a href="${safe(item.spec.doorSource)}" rel="noopener noreferrer">ドア仕様のメーカー資料</a>` : ''}`))}
-    </tbody></table></div></details>${!fuelCostReason ? `<section class="fuel-planning"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
+    </tbody></table></div></details>${!fuelCostReason ? `<section class="fuel-planning" id="cv-annual-fuel"><h3>年間燃料費を同じ条件で試算する</h3><p>${safe(economy.cycle)}モードの公式カタログ燃費を使います。実燃費の予測ではありません。</p><form data-fuel-planning><div class="vehicle-filter-controls"><label>年間走行距離（km）<input name="distanceKm" type="number" min="1" max="100000" step="1" value="${planningState.distanceKm ?? 10000}" required></label><label>燃料単価（円/L）<input name="yenPerLitre" type="number" min="1" max="1000" step="0.1" value="${planningState.yenPerLitre ?? 170}" required></label><label>左の購入総額（円・任意）<input name="leftPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[0]] ?? ''}"></label><label>右の購入総額（円・任意）<input name="rightPriceYen" type="number" min="0" max="100000000" step="1" placeholder="見積もりの総額" value="${planningState.purchaseByGrade?.[selectedGradeKeys[1]] ?? ''}"></label></div><button type="submit">燃料費を計算</button></form><div data-fuel-result aria-live="polite"></div><p>購入総額を両方入力すると、燃料費差だけによる価格差の回収年数を表示します。税・保険・整備費・電気代・金利は含みません。入力はこのタブ内だけで引き継ぎ、外部送信しません。</p></section>` : costFallback}<p>数値は記載した年式・グレード・駆動方式にだけ対応します。燃費は試験上の値で走行条件により変わり、測定モードの異なる値の差は表示しません。画像の倍率は寸法比ではありません。型式は代表例で、候補車の車検証と装備表を照合してください。</p><p>${parkingLinks}${fuelCostReason ? '' : ` ／ ${estimateLinks} ／ ${checklistLinks}`} ／ <a id="share-comparison" href="${safe(sharedQuery(selection))}">この比較条件のURLを開く</a></p>`
     const fuelForm = result.querySelector('[data-fuel-planning]')
     if (fuelForm) bindResultFreshness(fuelForm, result.querySelector('[data-fuel-result]'), '入力条件が変わりました。燃料費を計算し直してください。')
     const syncPlanningAssumption = field => {
@@ -463,9 +498,11 @@ if (form) {
           leftEconomy: compared[0].spec.fuelEconomy, rightEconomy: compared[1].spec.fuelEconomy,
           leftPriceYen: fields.leftPriceYen.value, rightPriceYen: fields.rightPriceYen.value })
         const yen = value => value.toLocaleString('ja-JP')
-        output.innerHTML = `<p>左：約${yen(estimate.leftAnnualYen)}円/年、右：約${yen(estimate.rightAnnualYen)}円/年。${estimate.lowerFuelSide ? `${estimate.lowerFuelSide === 'left' ? '左' : '右'}が約${yen(estimate.differenceYen)}円/年少ない試算です。` : '燃料費は同じ試算額です。'}${estimate.recoveryYears != null ? ` 購入額が高い${estimate.recoverySide === 'left' ? '左' : '右'}の差額を燃料費差だけで回収：${estimate.recoveryYears < 0.05 ? '0.1年未満' : `約${estimate.recoveryYears.toFixed(1)}年`}。` : ' 購入額の差を燃料費だけで回収する条件は表示できません。'}</p>`
+        output.innerHTML = `<div class="cv-fuel-answer"><p class="cv-fuel-winner">${estimate.lowerFuelSide ? `${estimate.lowerFuelSide === 'left' ? '左' : '右'}の年間燃料費が<strong>${yen(estimate.differenceYen)}円少ない</strong>` : '<strong>燃料費は同じ試算額</strong>'}</p><div class="cv-fuel-pair">${[estimate.leftAnnualYen, estimate.rightAnnualYen].map((value, i) => `<div><span>${i === 0 ? '左' : '右'}・${safe(compared[i].spec?.grade || compared[i].name)}</span><strong>${yen(value)}<small>円/年</small></strong><meter min="0" max="${Math.max(estimate.leftAnnualYen,estimate.rightAnnualYen,1)}" value="${value}">${yen(value)}円</meter></div>`).join('')}</div><p>${estimate.recoveryYears != null ? `購入額が高い${estimate.recoverySide === 'left' ? '左' : '右'}の差額を燃料費差だけで回収：${estimate.recoveryYears < 0.05 ? '0.1年未満' : `約${estimate.recoveryYears.toFixed(1)}年`}。` : '購入額の差を燃料費だけで回収する条件は表示できません。'}</p><p class="cv-ux-note">公式${safe(economy.cycle)}モード・年間${yen(Number(fields.distanceKm.value))}km・${yen(Number(fields.yenPerLitre.value))}円/Lでの燃料費試算。総保有費ではありません。</p></div>`
       } catch (error) { output.textContent = error.message }
     })
+    result.querySelector('[data-jump-ownership]')?.addEventListener('click', () => { planning.section.open = true; setMode(true) })
+    if (editor) { editor.querySelector('summary')?.replaceChildren('比較対象を変更'); editor.open = !userAction && location.hash === '#custom-compare' }
     if (userAction) trackEvent('compare_custom_generations', { left: compared[0].slug, right: compared[1].slug })
   }
 
