@@ -1,0 +1,127 @@
+name: CarVista Studio V17 — fixed-source isolated admission
+on:
+  push:
+    branches: [ux/20261223-vehicle-hero-studio-v17]
+    paths: ['.github/workflows/carvista-studio-v17-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carvista-studio-v17-isolated-one-shot
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  SOURCE_REF: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+  BASE_REF: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+jobs:
+  isolated:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.ref == 'refs/heads/ux/20261223-vehicle-hero-studio-v17' && github.event.before == 'de64090f01a3f55bc449d6ba1bad2280bf117dc6' && github.run_attempt == '1' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 391c0813e8c10af75e7298bd25c0e338e11e6a04
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
+          path: ops
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enforce one immutable source, no deploy credentials, public runner
+        run: |
+          set -euo pipefail
+          test "$(git -C gate rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C gate rev-parse HEAD^)" = "$SOURCE_REF"
+          test "$(git -C candidate rev-parse HEAD)" = "$SOURCE_REF"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_REF"
+          test "${GITHUB_RUN_ATTEMPT}" = 1
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}${CF_ACCOUNT_ID:-}"
+          test "$(git -C gate diff --name-only "$SOURCE_REF" "$GITHUB_SHA" | sort | tr '\n' ' ')" = ".github/workflows/carvista-studio-v17-isolated.yml scripts/studio-v17-isolated/live-check.py scripts/studio-v17-isolated/run-isolated.py "
+          mkdir -p "$RUNNER_TEMP/studio-result"
+      - name: Rebuild frozen V14 and exact V17, full quality gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          RESULT="$RUNNER_TEMP/studio-result"
+          test "$(sha256sum "$OPS/production-17366324475.zip" | cut -d' ' -f1)" = 98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a
+          unzip -p "$OPS/production-17366324475.zip" staged-sitemap.xml > "$RUNNER_TEMP/frozen-sitemap.xml"
+          (cd baseline; npm ci --no-audit --no-fund; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RESULT/baseline-build.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/baseline-stage" "$BASE_REF" docs/operations/production-baseline.json)
+          (cd candidate; npm ci --no-audit --no-fund; VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 ./node_modules/.bin/vite build > "$RESULT/candidate-build.log" 2>&1; npm run quality:gate > "$RESULT/quality-gate.log" 2>&1; node scripts/staged-release-candidate.mjs repair "$RUNNER_TEMP/frozen-sitemap.xml" dist/sitemap.xml dist "$RUNNER_TEMP/candidate-stage" "$SOURCE_REF" docs/operations/production-baseline.json)
+          node candidate/scripts/verify-vehicle-hero-package.mjs "$RUNNER_TEMP/baseline-stage" "$RUNNER_TEMP/candidate-stage" "$RESULT/static.json"
+          python - <<'PY'
+          import json,os,pathlib
+          r=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'studio-result/static.json').read_text())
+          assert r['pass'] and r['sourcePayloadBefore']=='bdd42a1cf1b8da3c3af78798a43319691170233909bee21c5ab3b36ff3bdbd27' and r['sourcePayloadAfter']=='4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775'
+          assert r['allOriginalAssetsByteExact'] and r['allNonVehiclePagesByteExact'] and r['allOtherVehicleBytesExactExceptGuardOrder'] and r['vehiclePages']==43 and r['public']==1018 and r['held']==25
+          PY
+      - name: Install exact public test runtimes, no remote publish
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/studio-runtime" --no-save --package-lock=false --no-audit --no-fund wrangler@4.169.0
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Isolated Worker byte validation, ads and all vehicle screenshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          GATE="$GITHUB_WORKSPACE/gate/scripts/studio-v17-isolated/run-isolated.py"
+          mkdir "$RUNNER_TEMP/worker"
+          cp -al "$RUNNER_TEMP/candidate-stage" "$RUNNER_TEMP/worker/release-staged"
+          rm "$RUNNER_TEMP/worker/release-staged/phase-n-release-manifest.json"
+          cp candidate/wrangler.staged.deploy.jsonc "$RUNNER_TEMP/worker/"
+          (
+            cd "$RUNNER_TEMP/worker"
+            exec "$RUNNER_TEMP/studio-runtime/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8763 --inspector-port 9229 --config wrangler.staged.deploy.jsonc
+          ) > "$RUNNER_TEMP/studio-result/worker.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl -fsS http://127.0.0.1:8763/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:8763/ >/dev/null
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          python "$GATE" candidate "$OPS" "$CHROME" http
+          python "$GATE" candidate "$OPS" "$CHROME" ads
+          python "$GATE" candidate "$OPS" "$CHROME" hero
+      - name: All 1018 public pages at phone and PC widths
+        shell: bash
+        run: |
+          set -euo pipefail
+          OPS="$GITHUB_WORKSPACE/ops/docs/operations/heritage-v14-admission-20261223"
+          GATE="$GITHUB_WORKSPACE/gate/scripts/studio-v17-isolated/run-isolated.py"
+          CHROME="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p: print(p.chromium.executable_path)
+          PY
+          )"
+          python "$GATE" candidate "$OPS" "$CHROME" sweep
+          python "$GATE" candidate "$OPS" "$CHROME" receipt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carvista-studio-v17-isolated-proof
+          path: ${{ runner.temp }}/studio-result/
+          if-no-files-found: error
+          retention-days: 2
