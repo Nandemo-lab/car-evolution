@@ -13,7 +13,12 @@ const copy = new Map(await Promise.all(Object.keys(profiles.vehicles).map(async 
 })))
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
 const num = v => Number(v.toFixed(5))
-function frameVars(p) {
+// Verified individually in the 43-car PC/mobile contact sheets, not inferred from vehicle names.
+const darkVehicleBrightness = Object.freeze({
+  voxy:1.17, vellfire:1.19, esquire:1.16, stepwgn:1.18, serena:1.14,
+  'delica-d5':1.09, prius:1.10, 'corolla-cross':1.08, 'super-one':1.10,
+})
+function frameVars(p, slug) {
   const [left,top,right,bottom] = p.bounds
   const w = right-left, h=bottom-top
   if (![left,top,right,bottom,p.aspect].every(Number.isFinite) || left<0 || top<0 || right>1 || bottom>1 || w<.45 || h<.28 || p.aspect<1 || p.aspect>2) throw Error('invalid hero bounds')
@@ -30,7 +35,7 @@ function frameVars(p) {
   // Top feather adapts to each manually checked full silhouette (including antennas).
   // Only dim empty studio margins, never parts of the car.
   const topFadeCap=.12
-  return '--cv-hero-x:-'+num((left+right)*50)+'%;--cv-hero-y:-'+num(bottom*100)+'%;--cv-hero-width-mobile:'+num(p.targetMobile/w)+';--cv-hero-width-desktop:'+num(p.targetDesktop/w)+';--cv-hero-fade-left:'+num(Math.max(0,Math.min(.12,left-.018))*100)+'%;--cv-hero-fade-right:'+num(Math.max(0,Math.min(.12,1-right-.018))*100)+'%;--cv-hero-fade-top:'+num(Math.max(0,Math.min(topFadeCap,top-.018))*100)+'%;--cv-hero-fade-bottom:'+num(Math.max(0,Math.min(.13,1-bottom-.018))*100)+'%'
+  return '--cv-hero-x:-'+num((left+right)*50)+'%;--cv-hero-y:-'+num(bottom*100)+'%;--cv-hero-width-mobile:'+num(p.targetMobile/w)+';--cv-hero-width-desktop:'+num(p.targetDesktop/w)+';--cv-hero-fade-left:'+num(Math.max(0,Math.min(.12,left-.018))*100)+'%;--cv-hero-fade-right:'+num(Math.max(0,Math.min(.12,1-right-.018))*100)+'%;--cv-hero-fade-top:'+num(Math.max(0,Math.min(topFadeCap,top-.018))*100)+'%;--cv-hero-fade-bottom:'+num(Math.max(0,Math.min(.13,1-bottom-.018))*100)+'%;--cv-hero-brightness:'+(darkVehicleBrightness[slug]??1)
 }
 export function applyVehicleHeroPresentation(html,path) {
   const slug=/^\/cars\/([a-z0-9-]+)\.html$/.exec(path)?.[1]
@@ -54,8 +59,8 @@ export function applyVehicleHeroPresentation(html,path) {
   // Keep discovery artwork, runtime JS and all unrelated content unchanged.
   // The source in <picture> takes priority even when existing hydration resets img.src.
   const art=heroImage===image?updated:'<picture><source type="image/webp" srcset="'+heroImage+'">'+updated+'</picture>'
-  const frame=hero.replace(/^(<header\b[^>]*?)>/i,'$1 data-cv-hero-frame>')
-    .replace(img,'<div class="cv-hero-art" style="'+frameVars(p)+'">'+art+'</div>')
+  const frame=hero.replace(/^(<header\b[^>]*?)>/i,'$1 data-cv-hero-frame data-cv-vehicle="'+slug+'">')
+    .replace(img,'<div class="cv-hero-art" style="'+frameVars(p, slug)+'">'+art+'</div>')
     // Only fill previously empty copy slots, with the exact existing hydrated data.
     // Reserve the correct initial layout without touching any nonempty HTML or links.
     .replace(/(<p\b[^>]*\bid="hero-eyebrow"[^>]*>)\s*(<\/p>)/i,(_,a,b)=>a+esc(copy.get(slug).eyebrow)+b)
