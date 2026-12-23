@@ -230,3 +230,83 @@ main[data-cv-ux=calculator] #parking-clearance-result>h2{color:var(--cv-accent)}
  main[data-cv-ux=calculator] #parking-clearance-result>h2{animation:cv-result-arrive .15s ease-out both}
  @keyframes cv-result-arrive{from{color:#f1f5fb}to{color:var(--cv-accent)}}
 }
+
+/* Unified reading and selection rhythms: the imagery remains the evidence. */
+main[data-cv-ux=vehicle] .timeline-model{font-size:13px;color:#c2cedb}
+main[data-cv-ux=vehicle] .timeline-heading>div>span{color:#c2cedb;font-size:13px;line-height:1.5}
+main[data-cv-ux=vehicle] .timeline-thumb img{transition:filter .15s}
+main[data-cv-ux=vehicle] .timeline-tag{transition:opacity .15s}
+main[data-cv-ux=vehicle] .timeline-item[data-latest=true] .timeline-thumb::after{transition:opacity .15s}
+main[data-cv-ux=vehicle] .cv-generation-detail-link{display:inline-flex;align-items:center;min-height:44px;color:var(--cv-mint);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+main[data-cv-ux=vehicle] .cv-generation-rail-hint{display:none}
+main[data-cv-ux=comparison] .comparison-eyebrow{font-size:13px}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{letter-spacing:-.015em}
+@media(max-width:699px){
+ main[data-cv-ux=vehicle] .timeline-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px}
+ main[data-cv-ux=vehicle] .timeline-heading>div{grid-column:1/-1}
+ main[data-cv-ux=vehicle] .timeline-current{font-size:13px}
+ main[data-cv-ux=vehicle] .cv-generation-detail-link{justify-self:end;min-height:44px;text-align:right}
+ main[data-cv-ux=vehicle] .cv-generation-rail .timeline-options{display:flex;overflow-x:auto;gap:8px;padding:3px 3px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#657b94 #14253b;overscroll-behavior-inline:contain}
+ main[data-cv-ux=vehicle] .cv-generation-rail .timeline-item{flex:0 0 43%;scroll-snap-align:start}
+ main[data-cv-ux=vehicle] .cv-generation-rail .timeline-tag{min-height:58px}
+ main[data-cv-ux=vehicle] .cv-generation-rail-hint{display:block;color:#c2cedb;font-size:12px;margin:0 0 4px}
+ main[data-cv-ux=vehicle] .timeline-scroll-hint{color:#c2cedb;font-size:12px}
+ main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:1.75}
+ main[data-cv-ux=vehicle] .detail{padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ main[data-cv-ux=vehicle] :is(.timeline-item,.timeline-item::before,.timeline-thumb img,.timeline-thumb::after,.timeline-tag,.timeline-status,.detail,.detail *){transition:none!important;animation:none!important}
+}
+
+/* One brand surface for the existing mobile navigation at every depth.
+   Scope excludes locked routes: they have no data-cv-adventure marker. */
+@media(max-width:699px){
+ body[data-cv-adventure] .mobile-site-header{background:#091321;border-bottom-color:#536781}
+ body[data-cv-adventure] .mobile-site-logo{font-size:22px;font-weight:700;letter-spacing:-.04em}
+ body[data-cv-adventure] .mobile-home-link{border-radius:4px;font-size:13px}
+ body[data-cv-adventure] .mobile-site-header a:focus-visible,body[data-cv-adventure] .mobile-scroll-top:focus-visible{outline-color:#d9ff52}
+}
+
+/* Route-level editorial continuity. No content, source data, ad anchors or
+   originals are replaced; article text remains readable at a modest measure. */
+main[data-cv-ux=vehicle] :is(.detail-meta,.detail-eyebrow,.timeline-model,.timeline-scroll-hint,.cv-ux-visual-policy){opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] .detail-eyebrow{color:var(--cv-mint)}
+main[data-cv-ux=vehicle] .detail-meta{font-size:14px;line-height:1.55}
+main[data-cv-ux=vehicle] .annotation-label{color:#c2cedb;font-size:10px}
+main[data-cv-ux=vehicle] .annotation-lines line{stroke:#657b94}
+main[data-cv-ux=vehicle] .detail :is(.generation-quick-facts,.detail-info,.facelift) a:not([data-managed-affiliate]){color:var(--cv-mint);text-underline-offset:3px}
+main[data-cv-ux=vehicle] .generation-quick-facts li{font-size:12px;color:#c2cedb;border-color:#536781;border-radius:4px}
+main[data-cv-ux=vehicle] .hero-copy .eyebrow{font-size:13px;opacity:1;color:#c2cedb;letter-spacing:.035em}
+main[data-cv-ux=vehicle] .hero-copy .tagline{color:#f1f5fb;opacity:1}
+main[data-cv-ux=comparison] .comparison-home{font-size:19px;font-weight:700;letter-spacing:-.035em}
+main[data-cv-ux=comparison] .comparison-home:focus-visible{outline-offset:4px}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){color:#f1f5fb;background:#14253b;border-color:#657b94;border-radius:4px;min-height:44px;color-scheme:dark}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input,select,textarea,button):disabled{color:#bdc9d8;background:#26394f;border-color:#536781;opacity:.8;cursor:not-allowed}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) button[type=submit]:not(:disabled){background:#d9ff52;color:#111f28;border-color:#d9ff52;font-weight:700;min-height:48px}
+@media(min-width:900px){
+ main[data-cv-ux=vehicle]#car-page{max-width:1120px}
+ main[data-cv-ux=vehicle] :is(.hero-copy,.page-share,.heritage,.timeline,.detail,.compare,.generation-guide,.next-discovery,.vehicle-guides,.page-references,.policy,.back-home,.page-trust-nav){padding-inline:clamp(30px,4vw,64px)}
+ main[data-cv-ux=vehicle] .hero{height:clamp(300px,31vw,430px)}
+ main[data-cv-ux=vehicle] .hero-image{object-fit:contain;object-position:right center;transform:none;width:75%;margin-left:25%}
+ main[data-cv-ux=vehicle] .hero-copy{left:0;right:auto;bottom:28px}
+ main[data-cv-ux=vehicle] .hero-copy h1{font-size:clamp(42px,5vw,62px)}
+ main[data-cv-ux=vehicle] .timeline-rail{left:clamp(30px,4vw,64px);right:clamp(30px,4vw,64px)}
+ main[data-cv-ux=vehicle] .detail{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:32px}
+ main[data-cv-ux=vehicle] .annotation-label{font-size:12px}
+ main[data-cv-ux=vehicle] .timeline-tag{padding:12px}
+ main[data-cv-ux=vehicle] .timeline-generation{font-size:17px}
+ main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:1.6}
+}
+main[data-cv-ux=vehicle] .hero-copy .eyebrow a{display:inline-flex;color:#f1f5fb;align-items:center;min-height:44px;font-size:20px;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+main[data-cv-ux=vehicle] .hero-copy .eyebrow a:focus-visible{outline:2px solid var(--cv-mint)}
+@media(max-width:699px){main[data-cv-ux=vehicle] .hero-copy .eyebrow a{font-size:16px}}
+
+/* Selection feedback is short, stateful and non-decorative. The engine
+   controls data replacement; suppress obsolete detail while inert. */
+main[data-cv-ux=vehicle] .timeline-item{transition:border-color .12s ease,outline-color .12s ease}
+main[data-cv-ux=vehicle] .timeline-thumb,main[data-cv-ux=vehicle] .timeline-thumb img,main[data-cv-ux=vehicle] .timeline-thumb::after,main[data-cv-ux=vehicle] .timeline-tag{transition-duration:.12s}
+main[data-cv-ux=vehicle] .detail.is-switching .detail-visual::after{display:none;animation:none}
+main[data-cv-ux=vehicle] .detail[aria-busy=true] :is(.detail-text,.detail-image,.detail-dots,.detail-callouts,.generation-quick-facts)[inert]{visibility:hidden;transition:none}
+@media(prefers-reduced-motion:reduce){
+ main[data-cv-ux=vehicle] :is(.timeline-item,.timeline-item *, .timeline-item::before,.timeline-item::after,.timeline-thumb::before,.timeline-thumb::after,.detail *){transition:none!important;animation:none!important}
+}

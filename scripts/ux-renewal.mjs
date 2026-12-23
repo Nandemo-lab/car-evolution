@@ -11,6 +11,7 @@ const adventureCss = read('../src/ux-adventure.css')
 const editorialManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-editorial.json')).pages.map(entry=>[entry.path==='index.html'?'/':'/'+entry.path,entry]))
 const visualManifest = new Map(JSON.parse(read('../docs/operations/ux-20261222/phase2-visual.json')).entries.map(entry=>['/'+entry.path,entry]))
 const vehicleRuntime = read('../src/ux-vehicle-runtime.js')
+const galleryRuntime = read('../src/ux-heritage-gallery.js')
 const publicPaths = new Set(JSON.parse(read('../docs/operations/ux-20261222-public-paths.json')))
 const lockDocument = JSON.parse(read('../docs/operations/seo-growth-27-lock-review-20261220.json'))
 export const lockedPaths = new Set(lockDocument.lockReview.map(item => item.path))
@@ -337,6 +338,8 @@ export function applyUxRenewal(html,path,{includeLocked=false}={}) {
   // When a sticky filter drastically shortens the catalogue, keep its result
   // in view. Do not alter the existing search/filter logic or route contents.
   if(path==='/') html=html.replace(/<\/body\s*>/i,`<script data-cv-heritage-filter>(function(){var filter=document.getElementById('maker-filter'),section=document.getElementById('all-cars');if(!filter||!section)return;filter.addEventListener('click',function(e){if(!e.target.closest('button[data-maker]'))return;var style=getComputedStyle(filter),top=parseFloat(style.top)||0;if(style.position!=='sticky'||filter.getBoundingClientRect().top>top+3)return;requestAnimationFrame(function(){var y=section.getBoundingClientRect().top+window.scrollY-top-8;window.scrollTo({top:Math.max(0,y),behavior:'instant'});});},true);})();</script></body>`)
+  // Progressive enhancement: existing links and image sources stay in place.
+  if(path==='/')html=html.replace(/<\/body\s*>/i,'<script data-cv-heritage-gallery>'+galleryRuntime+'</script></body>')
   // Native selects remain authoritative. Expose their selected option on a
   // wrapping line when a long label would otherwise be clipped on a phone.
   // Limited to the unlocked comparison hub; no external request or changed data.

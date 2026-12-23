@@ -11,7 +11,25 @@ export function compileRouteCss(raw, kind) {
   root.walkRules(rule => {
     const retained=rule.selectors.filter(selector=>{
       const m=/^main\[data-cv-ux=(?:"([^"]+)"|'([^']+)'|([\w-]+))\]/.exec(selector.trim())
-      return !m||(m[1]||m[2]||m[3])===kind
+      if(m)return (m[1]||m[2]||m[3])===kind
+      // An explicit :is() of only immutable route selectors is also
+      // safely prunable. Shorten the matched branch without changing
+      // specificity or touching any dynamic selector.
+      const family=/^main\[data-cv-ux\]:is\(((?:\[data-cv-ux=[\w-]+\]\s*,?\s*)+)\)/.exec(selector.trim())
+      if(family){
+        const options=[...family[1].matchAll(/\[data-cv-ux=([\w-]+)\]/g)].map(x=>x[1])
+        return options.includes(kind)
+      }
+      // Explicit component ownership; never prune from current DOM presence.
+      // Dynamic components belong to the same immutable page family.
+      const single=[
+        [/^main\[data-cv-ux\] \.cv-ux-(?:selection|form-actions|modes)(?:\b|[ >.:#])/,['hub','calculator']],
+        [/^main\[data-cv-ux\] \.cv-ux-vehicle-actions(?:\b|[ >.:#])/,['vehicle']],
+        [/^main\[data-cv-ux\] \.guide-(?:nav|hero|answer)(?:\b|[ >.:#])/,['guide','reference','calculator','hub','cost']],
+        [/^main\[data-cv-ux\] \.comparison-view-toggle(?:\b|[ >.:#])/,['comparison']],
+      ]
+      for(const [pattern,kinds] of single){if(pattern.test(selector.trim()))return kinds.includes(kind)}
+      return true
     })
     if(!retained.length)rule.remove()
     else if(retained.length!==rule.selectors.length)rule.selectors=retained
@@ -19,7 +37,7 @@ export function compileRouteCss(raw, kind) {
   root.walkAtRules(rule=>{if(rule.nodes && !rule.nodes.length)rule.remove()})
   // Only whitespace minification; preserve tokens, declarations, order,
   // media, pseudo-classes and selector specificity. No external request.
-  return transformSync(root.toString(),{loader:'css',minifyWhitespace:true,target:'esnext',legalComments:'none'}).code
+  return transformSync(root.toString(),{loader:'css',minifyWhitespace:true,minifySyntax:true,target:'esnext',legalComments:'none'}).code
 }
 const compiled = new Map()
 export function cachedRouteCss(raw,kind,visual) {

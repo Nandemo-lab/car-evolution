@@ -10,6 +10,14 @@
     const detail = main.querySelector('#detail')
     if (!hero || !detail || !main.querySelector('#detail-title')?.textContent.trim()) return
     main.dataset.cvUxVehicleReady = 'true'
+    // Keep the vehicle eyebrow text, making it a real home destination.
+    const eyebrow=hero.querySelector('.hero-copy .eyebrow')
+    if(eyebrow && !eyebrow.querySelector('a')){
+      const brand=document.createElement('a')
+      brand.href='/';brand.setAttribute('aria-label','CarVista ホームへ')
+      brand.textContent=eyebrow.textContent
+      eyebrow.replaceChildren(brand)
+    }
     const nav = document.createElement('nav')
     nav.className = 'cv-ux-vehicle-actions'
     nav.setAttribute('aria-label', '車種情報の操作')
@@ -40,6 +48,46 @@
       }
       const bottom = main.querySelector(':scope > .back-home')
       if (bottom) bottom.before(share)
+    }
+    // Keep the current selection and its destination adjacent. On narrow
+    // viewports four-or-more generations form one native chronological rail;
+    // a reader may choose any generation without losing their scroll position.
+    const timeline = main.querySelector('#timeline')
+    const options = timeline?.querySelector('.timeline-options')
+    const heading = timeline?.querySelector('.timeline-heading')
+    const itemsInTimeline = options ? [...options.querySelectorAll('.timeline-item')] : []
+    if (heading && itemsInTimeline.length > 1) {
+      const openDetail = document.createElement('a')
+      openDetail.className = 'cv-generation-detail-link'
+      openDetail.href = '#detail'
+      openDetail.textContent = '選択した世代の詳細を見る'
+      heading.appendChild(openDetail)
+      itemsInTimeline.forEach(item => item.setAttribute('aria-controls','detail'))
+      if (itemsInTimeline.length >= 4) {
+        const hint = document.createElement('p')
+        hint.className = 'cv-generation-rail-hint'
+        hint.textContent = '左右にスワイプして世代を選択'
+        if (!timeline.querySelector('.timeline-scroll-hint')) options.before(hint)
+        timeline.classList.add('cv-generation-rail')
+        const narrow=matchMedia('(max-width:699px)')
+        function revealSelected(){
+          if(!narrow.matches)return
+          const active=options.querySelector('[aria-current="true"]')
+          if(active)options.scrollTo({left:active.offsetLeft-itemsInTimeline[0].offsetLeft,behavior:'instant'})
+        }
+        // Initial selected card must be visible; no window scrolling.
+        requestAnimationFrame(revealSelected)
+        narrow.addEventListener('change',revealSelected)
+      }
+    }
+    // The shared engine owns the generation swap and already makes the
+    // departing content inert. Reflect that exact busy state semantically;
+    // never announce old detail as if it belongs to the newly selected era.
+    const detailText=detail.querySelector('.detail-text')
+    if(detailText){
+      const syncBusy=()=>detail.setAttribute('aria-busy',String(detailText.inert))
+      new MutationObserver(syncBusy).observe(detailText,{attributes:true,attributeFilter:['inert']})
+      syncBusy()
     }
     // Preserve the first six existing destinations. Move only existing link
     // nodes into a native disclosure; nothing is copied, hidden by JS state,

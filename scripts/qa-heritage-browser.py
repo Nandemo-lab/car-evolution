@@ -38,13 +38,13 @@ async def page_state(page,path,omitted,settle=80):
  if any(urlsplit(h).hostname in ('carvista.test','carvista.jp') and urlsplit(h).path in omitted for h in state.pop('hrefs')):failures.append('deferred link')
  if any(not x['visible'] for x in state['ads']):failures.append('hidden ad')
  return {'path':path,'failures':failures,**state}
-async def sweep(b,root,out,workers):
+async def sweep(b,root,out,workers,width):
  paths=sitemap(root);manifest=json.loads((root/'phase-n-release-manifest.json').read_text());omitted=set(manifest['deferredWithoutRedirect'])
  q=asyncio.Queue()
  for path in paths:q.put_nowait(path)
  rows=[];blocked=collections.Counter();start=time.monotonic()
  async def worker():
-  c,net=await context(b,root);p=await c.new_page()
+  c,net=await context(b,root,width,844 if width<700 else 960);p=await c.new_page()
   try:
    while not q.empty():
     try:path=q.get_nowait()
@@ -57,7 +57,7 @@ async def sweep(b,root,out,workers):
  await asyncio.gather(*(worker() for _ in range(workers)))
  failures=[r for r in rows if r['failures']]
  report={'browser':b.version,'pages':len(rows),'failed':len(failures),'failures':failures,'external_blocked':dict(blocked),'external_allowed':0,'ad_clicks':0,'ad_anchors':sum(len(x.get('ads',[])) for x in rows),'visible_ad_anchors':sum(sum(a['visible'] for a in x.get('ads',[])) for x in rows),'elapsed_seconds':round(time.monotonic()-start,1)}
- (out/'mobile-1018.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));(out/'mobile-rows.json').write_text(json.dumps(rows,ensure_ascii=False))
+ (out/f'sweep-{width}-1018.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));(out/f'sweep-{width}-rows.json').write_text(json.dumps(rows,ensure_ascii=False))
  print('sweep done',json.dumps(report,ensure_ascii=False)[:2000],flush=True)
 async def interactions(b,root,out):
  rows=[]
@@ -71,7 +71,9 @@ async def interactions(b,root,out):
    await page_state(p,'/cars/voxy.html',set(),350);prev=await p.locator('.timeline-item[aria-current=true]').get_attribute('aria-current');await p.locator('.timeline-item').first.click();assert await p.locator('.timeline-item').first.get_attribute('aria-current')=='true';row['checks'].append('vehicle generation')
    await page_state(p,'/',set(),200);await p.locator('.home-shortcuts [data-open-year]').click();assert await p.locator('#year-finder').evaluate('(e)=>e.open')
    await p.locator('[data-year-car]').select_option('voxy');await p.locator('[data-year-value]').select_option('2014');await p.locator('[data-year-finder-form] button[type=submit]').click();await p.wait_for_function('document.querySelector("[data-year-result]").innerText.includes("70系")&&document.querySelector("[data-year-result]").innerText.includes("80系")');row['checks'].append('year boundary')
-   await page_state(p,'/',set(),200);await p.locator('.home-shortcuts a[href="#maker-filter"]').click();await p.locator('#maker-filter [data-maker="MITSUBISHI"]').click();assert await p.locator('.maker-group:visible .maker-name').all_inner_texts()==['MITSUBISHI'];await p.locator('#maker-filter [data-maker=""]').click();assert await p.locator('.maker-group:visible .mini-card').count()==43;row['checks'].append('maker filter')
+   await page_state(p,'/',set(),200);await p.locator('.home-shortcuts a[href="#maker-filter"]').click();await p.locator('#maker-filter [data-maker="MITSUBISHI"]').click();assert await p.locator('.maker-group:visible .maker-name').all_inner_texts()==['MITSUBISHI']
+   if await p.locator('.maker-filter-toggle').is_visible():await p.locator('.maker-filter-toggle').click()
+   await p.locator('#maker-filter [data-maker=""]').click();assert await p.locator('.maker-group:visible .mini-card').count()==43;row['checks'].append('maker filter')
    await p.locator('.home-shortcuts a[href="/choose-two-vehicles.html"]').click();await p.wait_for_url(ORIGIN+'/choose-two-vehicles.html');await p.wait_for_selector('select[name=leftCar] option[value=voxy]',state='attached');await p.locator('select[name=leftCar]').select_option('voxy');await p.locator('select[name=rightCar]').select_option('noah')
    for side in ('left','right'):
     s=p.locator(f'select[name={side}Generation]');await s.select_option(index=1)
@@ -109,9 +111,9 @@ async def main(args):
  async with async_playwright() as p:
   b=await p.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'],headless=True)
   try:
-   if args.mode=='sweep':await sweep(b,root,out,args.workers)
+   if args.mode=='sweep':await sweep(b,root,out,args.workers,args.width)
    elif args.mode=='interactions':await interactions(b,root,out)
    else:await performance(b,args.baseline.resolve(),root,out)
   finally:await b.close()
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('mode',choices=['sweep','interactions','performance']);p.add_argument('candidate',type=Path);p.add_argument('output',type=Path);p.add_argument('--baseline',type=Path);p.add_argument('--chromium',default='/tmp/chromium');p.add_argument('--workers',default=7,type=int);asyncio.run(main(p.parse_args()))
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['sweep','interactions','performance']);p.add_argument('candidate',type=Path);p.add_argument('output',type=Path);p.add_argument('--baseline',type=Path);p.add_argument('--chromium',default='/tmp/chromium');p.add_argument('--workers',default=7,type=int);p.add_argument('--width',default=390,type=int);asyncio.run(main(p.parse_args()))
