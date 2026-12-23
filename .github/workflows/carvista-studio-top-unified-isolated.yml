@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   isolated:
-    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == 'b336cb98ae076816ec47c6c8251fae96cc1e6a85' && github.run_attempt == '1'
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '121b7a90e0f6aad70f791dc0876e3f2fc5d8f54b' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     steps:
@@ -22,6 +22,11 @@ jobs:
         with:
           path: baseline
           ref: de64090f01a3f55bc449d6ba1bad2280bf117dc6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: receipt
+          ref: 23b84b84ba3a3172d8f89e8d75ad1b6161809363
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +51,19 @@ jobs:
         id: compose
         continue-on-error: true
         run: node candidate/scripts/verify-studio-top-dist.mjs baseline/dist candidate/dist result/dist-diff.json composed
+      - name: Prove exact production staged payload and all 1018 retained URLs
+        id: stage
+        continue-on-error: true
+        if: steps.compose.outcome == 'success'
+        run: |
+          set -euo pipefail
+          RECEIPT=receipt/docs/operations/heritage-v14-admission-20261223/production-17366324475.zip
+          test "$(sha256sum "$RECEIPT"|cut -d' ' -f1)" = 98ae307b54ce2b5dde293bb006612b70bd8cc6c41dd57ba72986bc32e324125a
+          unzip -p "$RECEIPT" staged-sitemap.xml > result/staged-sitemap.xml
+          (cd baseline && node scripts/staged-release-candidate.mjs repair ../result/staged-sitemap.xml dist/sitemap.xml dist ../baseline-stage de64090f01a3f55bc449d6ba1bad2280bf117dc6 docs/operations/production-baseline.json)
+          (cd candidate && node scripts/staged-release-candidate.mjs repair ../result/staged-sitemap.xml ../composed/sitemap.xml ../composed ../candidate-stage "$GITHUB_SHA" docs/operations/production-baseline.json)
+          node candidate/scripts/verify-studio-top-stage.mjs baseline-stage candidate-stage result/dist-diff.json result/stage-diff.json
+          cp candidate-stage/phase-n-release-manifest.json result/candidate-stage-manifest.json
       - name: Install browser on free public runner
         run: |
           python -m pip install --disable-pip-version-check playwright==1.62.0 pillow==12.1.1
@@ -55,6 +73,7 @@ jobs:
           set -euo pipefail
           SERVE=candidate/dist
           if test -f result/dist-diff.json; then SERVE=composed; fi
+          if test -f result/stage-diff.json; then SERVE=candidate-stage; fi
           python -m http.server 8765 --bind 127.0.0.1 --directory "$SERVE" > result/server.log 2>&1 &
           P=$!
           trap 'kill "$P" || true' EXIT
@@ -64,10 +83,12 @@ jobs:
           PY
           )"
           curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          if test -f result/stage-diff.json; then python candidate/scripts/verify-studio-stage-http.py candidate-stage http://127.0.0.1:8765 result/http.json; fi
           python candidate/scripts/verify-studio-top-browser.py --source candidate --origin http://127.0.0.1:8765 --chromium "$CHROME" --output result/catalogue-browser.json --screenshots result/cards --widths 375 390 430 1440
+          python candidate/scripts/verify-vehicle-hero-browser.py --source candidate --origin http://127.0.0.1:8765 --chromium "$CHROME" --output result/detail-browser.json --screenshots result/details --widths 390 1440
       - name: Deny admission without byte-preserving composition
         if: always()
-        run: test "${{ steps.compose.outcome }}" = success
+        run: test "${{ steps.compose.outcome }}" = success && test "${{ steps.stage.outcome }}" = success
       - uses: actions/upload-artifact@v4
         if: always()
         with:

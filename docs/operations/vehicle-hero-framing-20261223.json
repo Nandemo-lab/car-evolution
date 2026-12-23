@@ -467,25 +467,28 @@
       "areaRatioDesktop": 1.0
     },
     "n-box": {
-      "image": "/images/hero-studio-20261223/n-box.webp",
+      "image": "/images/hero-studio-20261223/n-box-r2.webp",
       "bounds": [
-        0.094,
-        0.162,
+        0.117,
+        0.111,
         0.869,
-        0.825
+        0.829
       ],
       "aspect": 1.3333333333333333,
       "width": 960,
       "height": 720,
-      "sha256": "69a58219a7524b001c883518cc948fc8297d68dd49c25fb5ce4a050ce43d8c9c",
+      "sha256": "19c3f604d8bbc8320cc9e3b8a2920e4a3edd3182dc2b5e0c95af8c412259c638",
       "originalImage": "/images/top-cards/n-box.webp",
       "originalSha256": "b1cefd681256f2229e55983e756f5b4ff09b9ad960535bc08e9ac3d2119c3d38",
-      "artStatus": "candidate",
-      "opticalHeightWidth": 0.6416,
-      "targetMobile": 0.70053,
-      "targetDesktop": 0.852,
+      "artStatus": "candidate-r2",
+      "opticalHeightWidth": 0.7161,
+      "targetMobile": 0.6631,
+      "targetDesktop": 0.80648,
       "areaRatioMobile": 1.0,
-      "areaRatioDesktop": 1.0
+      "areaRatioDesktop": 1.0,
+      "previousStudioImage": "/images/hero-studio-20261223/n-box.webp",
+      "previousStudioSha256": "69a58219a7524b001c883518cc948fc8297d68dd49c25fb5ce4a050ce43d8c9c",
+      "bodyTopForOpticalArea": 0.111
     },
     "n-one": {
       "image": "/images/hero-studio-20261223/n-one.webp",
@@ -719,25 +722,28 @@
       "areaRatioDesktop": 1.0
     },
     "spacia": {
-      "image": "/images/hero-studio-20261223/spacia.webp",
+      "image": "/images/hero-studio-20261223/spacia-r2.webp",
       "bounds": [
-        0.091,
-        0.121,
-        0.888,
-        0.817
+        0.124,
+        0.086,
+        0.865,
+        0.835
       ],
       "aspect": 1.3333333333333333,
       "width": 960,
       "height": 720,
-      "sha256": "f7c30af9b36208c951db7cf9f5271acaa3e19b5c06d907441f3999674d6d5661",
+      "sha256": "4b7f3457347be995cb6ab418abd84f461212cd0eb94ee3f7303778b4f808ab16",
       "originalImage": "/images/top-cards/spacia.webp",
       "originalSha256": "504684e33e31b9115ecdd95e5865003347f9a06542db2418c3bd83c24561c8c6",
-      "artStatus": "candidate",
-      "opticalHeightWidth": 0.6117,
-      "targetMobile": 0.71748,
-      "targetDesktop": 0.87261,
+      "artStatus": "candidate-r2",
+      "opticalHeightWidth": 0.7105,
+      "targetMobile": 0.6657,
+      "targetDesktop": 0.80963,
       "areaRatioMobile": 1.0,
-      "areaRatioDesktop": 1.0
+      "areaRatioDesktop": 1.0,
+      "previousStudioImage": "/images/hero-studio-20261223/spacia.webp",
+      "previousStudioSha256": "f7c30af9b36208c951db7cf9f5271acaa3e19b5c06d907441f3999674d6d5661",
+      "bodyTopForOpticalArea": 0.133
     },
     "stepwgn": {
       "image": "/images/hero-studio-20261223/stepwgn.webp",
