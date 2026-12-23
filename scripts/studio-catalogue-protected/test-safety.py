@@ -47,7 +47,7 @@ class Floor(unittest.TestCase):
     for name in (old,new):(p/name[1:]).write_bytes(b)
     floor['vehicles'][slug]=dict(image=new,originalImage=old,sha256=h,originalSha256=h)
     cards.append(f'<span data-cv-studio-slug="{slug}"><img src="{new}" alt="{slug}"></span>')
-    img=f'<img id="hero-image" src="{old}" alt="{slug}">'
+    img=f'<img id="hero-image" src="{new}" alt="">'
     picture=img if old==new else f'<picture><source srcset="{new}" type="image/webp">{img}</picture>'
     (p/'cars'/f'{slug}.html').write_text(f'<link rel="preload" as="image" href="{new}">{picture}')
    home=p/'index.html';good=''.join(cards);home.write_text(good);self.assertEqual(f.verify(p,floor)['models'],43)

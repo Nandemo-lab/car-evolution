@@ -7,3 +7,5 @@ A=現在のV17、B=Aの全HTML・資産にCの新規48資産を追加、C=承認
 本番前に同一runでA/B/Cの完全な再現、混在実ブラウザ、現在の本番HTTP/広告検査。正式な保護承認後、B→検証→C→全URL・43車種・広告・機能・sole activeを検査。異常時は同一runの帰属を確認して一度だけ補償。C配信可能性が生じた後はAへ戻さずBへ。C実検証完了後の通常復旧基準はC以降。
 永続ゲート: studio-catalogue-release-floor.json と scripts/verify-studio-release-floor.py、AGENTS.md。画像の正確なハッシュ、各43車種のSSR画像参照、個別ヒーローとpreloadを照合。次回リリースも実パッケージでこのゲートとhydration/目視検査を必須とする。旧版の承認は再利用しない。
 無料枠優先・DNS変更なし・追加課金なし。承認保護を迂回しない。
+
+初回の公開前run 51391772002 は、新設ゲートがSSRの初期img srcをhydration後の旧fallback srcと取り違え、承認待ちに到達する前に停止。本番書き込み0件。実際の生成器はSSRで新画像src、pictureで新画像source、hydration後に旧fallback srcを設定する。その仕様通りの静的検査と独立実ブラウザ検査の両方を維持して修正し、異常系テストも再実行した。画像内容や合格基準は変更していない。
