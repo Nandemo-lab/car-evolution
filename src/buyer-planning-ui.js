@@ -151,7 +151,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
   if (enteredFromOwnership) section.open = true
   section.innerHTML = `<summary>候補の条件を引き継いで、入力した保有期間の費用を比べる</summary>
     <p>購入候補は確認済みの年式・グレード・駆動方式に固定します。駐車条件、年間走行距離、予算、見積額はこのタブ内だけで引き継ぎます。共有URLには候補の公開仕様キーだけが含まれます。</p>
-    <form data-planning-form><div class="vehicle-filter-controls">
+    <form data-planning-form><h3 class="cv-own-stage">共通条件</h3><div class="vehicle-filter-controls">
       ${planningNumberInput('distanceKm', '年間走行距離（km）', 1, 100000, 10000)}
       ${planningNumberInput('yenPerLitre', '燃料単価（円/L）', 1, 1000, 170)}
     </div><details class="cv-own-optional"><summary>駐車枠・購入予算も確認する（任意）</summary><div class="vehicle-filter-controls">
@@ -160,7 +160,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
       ${planningNumberInput('limitHeight', '高さ制限（mm・任意）', 1100, 6000)}
       ${planningNumberInput('sideMargin', '片側にほしい余白（mm）', 0, 1500, 0)}
       ${planningNumberInput('purchaseBudgetMan', '購入予算の上限（万円）', 0, 10000)}
-    </div></details><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
+    </div></details><h3 class="cv-own-stage">車両ごとの費用</h3><p class="cv-own-progress" data-own-progress role="status" aria-live="polite"></p><div data-cost-inputs></div><button type="submit">候補の保有費を比較</button> <button type="button" data-clear-assumptions>このタブの条件を消去</button></form>
     <div data-planning-result role="status" aria-live="polite"></div>
     <p>燃費は公式カタログの同じ測定モードの値だけを比較し、実燃費ではありません。購入総額、頭金、借入がある候補の固定年利、税金、保険、整備・車検、売却額は全て利用者の入力値です。全額を頭金で支払う現金購入なら年利は空欄で計算できます。年間駐車場代は任意ですが、計算に加える場合は全候補分を入力してください。空欄なら計算対象外です。3・5・7・10年のうち売却想定額を全候補に入力した期間だけ計算します。未確認の期間は推定しません。借入期間を空欄にすると各保有期間と同じ36・60・84・120か月です。借入期間を指定して途中で売る場合は、売却時の残債を精算し、その後の利息は含めません。元利均等・毎月末返済、円単位で月々の利息を丸めます。変動金利、手数料、電気代は含みません。<a href="/used-car-estimate-compare.html">見積差額とローン返済額を確認</a>。</p>`
   finder.after(section)
@@ -181,6 +181,18 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
   }
   if (['spaceLength','spaceWidth','limitHeight','purchaseBudgetMan'].some(key => saved[key] != null) || Number(saved.sideMargin) > 0) form.querySelector('.cv-own-optional').open = true
   function candidates() { return getKeys().map(key => rows.find(row => row.key === key)).filter(Boolean) }
+  // Plain status reflects native field validity and shared resale periods.
+  // It is an input-progress hint, not a claim that calculation is valid.
+  const progress = section.querySelector('[data-own-progress]')
+  function refreshProgress() {
+    const selected = candidates()
+    if(selected.length < 2){progress.textContent='比較する購入候補を2～3台選んでください。';return}
+    const mandatory=[...form.querySelectorAll('input[required]')]
+    const valid=mandatory.filter(input=>input.checkValidity()).length
+    const sharedPeriod=[3,5,7,10].some(year=>selected.every((_,i)=>{const input=form.elements[`resale${year}Yen${i}`];return input?.value!==''&&input?.checkValidity()}))
+    const text=`必須入力 ${valid}/${mandatory.length} 件 ・ 同じ年数の売却想定額 ${sharedPeriod?'入力済み':'未入力'}`
+    if(progress.textContent!==text)progress.textContent=text
+  }
   function renderInputs() {
     const selected = candidates()
     const state = read()
@@ -215,6 +227,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     })
     form.querySelector('button[type="submit"]').disabled = Boolean(filterWarning)
     result.textContent = eligibility || ''
+    refreshProgress()
   }
   renderInputs()
   form.addEventListener('input', event => {
@@ -224,6 +237,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
     const paymentInput = field.name.match(/^(purchaseYen|downPaymentYen)([0-2])$/)
     if (paymentInput) form.elements[`annualRatePercent${paymentInput[2]}`].required =
       loanRateRequired(form.elements[`purchaseYen${paymentInput[2]}`].value, form.elements[`downPaymentYen${paymentInput[2]}`].value)
+    refreshProgress()
     const match = field.name.match(/^(purchaseYen|downPaymentYen|annualRatePercent|loanMonths|taxYen|insuranceYen|maintenanceYen|parkingYen|resale3Yen|resale5Yen|resale7Yen|resale10Yen)([0-2])$/)
     const key = match ? candidates()[Number(match[2])]?.key : null
     if (field.value === '') {
@@ -330,6 +344,7 @@ export function mountBuyerPlanning(finder, rows, getKeys, getFilterWarning = () 
   section.querySelector('[data-clear-assumptions]').addEventListener('click', () => {
     clearPlanningState(storage())
     clearPlanningInputs(form)
+    refreshProgress()
     result.textContent = 'このタブの入力条件を消去しました。'
   })
   return { section, renderInputs }
