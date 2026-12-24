@@ -361,3 +361,96 @@ main.sibling-guide .guide-hero h1{overflow-wrap:anywhere;text-wrap:pretty}
 main.sibling-guide .guide-hero p{text-wrap:balance;letter-spacing:.012em}
 main.sibling-guide .guide-answer{border-bottom:0!important}
 main.sibling-guide .guide-answer p{letter-spacing:.01em;text-wrap:pretty}
+
+/* Final refinement — existing monochrome palette, font families and media preserved.
+   Comparable images receive identical presentation; no generated or retouched model images. */
+#home.home-roadbook .home-hero .home-path-copy{font-size:14px;line-height:1.4;font-weight:700}
+#home.home-roadbook .home-hero .home-path-copy small{font-size:12px;line-height:1.4;font-weight:500;letter-spacing:0}
+#home.home-roadbook .home-hero .home-path b{display:none}
+#home.home-roadbook .home-hero .home-path{min-height:54px;align-items:flex-start}
+#home.home-roadbook .home-hero .home-path>svg,#home.home-roadbook .home-path-cars{width:20px;height:20px}
+#home.home-roadbook .home-hero .home-discovery{padding:10px 12px;gap:8px}
+#home.home-roadbook .home-hero .cv-mono-feature{padding-top:10px}
+#home.home-roadbook .home-hero .cv-mono-model{padding-bottom:5px}
+#home.home-roadbook .home-hero .cv-mono-feature .home-hero-image,
+#home.home-roadbook .home-evolution-photo img,
+#car-page .hero>img,#car-page .hero .hero-image,#car-page .timeline-item img,
+#car-page img.detail-image,#car-page .compare-image-wrap img,
+#comparison-page .comparison-card img,.facelift-card img,.cv-ux-image-pair img{
+  filter:brightness(1.19) contrast(.94);
+}
+#home.home-roadbook .home-evolution-photo{background:#262626}
+#home.home-roadbook .home-dark-content .home-evolution{border-radius:12px}
+#home.home-roadbook .home-evolution .roadbook-story strong{font-size:clamp(24px,7vw,35px);letter-spacing:.01em}
+#home.home-roadbook .home-evolution-era>span{line-height:1.4}
+#home.home-roadbook .home-evolution-era>small{font-size:12px;color:#e9e9e9}
+#home.home-roadbook .home-evolution-link{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+#home.home-roadbook .comparison-links .cv-polish-photo-link{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0!important;border:0!important;border-radius:10px;overflow:hidden;background:#232323}
+.cv-polish-photo-link img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;filter:brightness(1.19) contrast(.94)}
+.cv-polish-photo-link .cv-polish-photo-label{grid-column:1/-1;padding:14px 12px;font-size:16px;font-weight:700;color:#fff}
+#comparison-page .comparison-grid{background:transparent;padding:8px 0 14px}
+#comparison-page .comparison-card img[src$="/compare-standard-v1.png"]{aspect-ratio:4/3;object-fit:cover;object-position:center}
+#comparison-page .comparison-grid .comparison-card-meta{font-size:13px;color:#e1e1e1}
+#comparison-page .comparison-grid .comparison-card-note{font-size:14px;line-height:1.6;color:#f2f2f2}
+#comparison-page :is(.comparison-view-hint,.comparison-same-condition,.comparison-basis,.comparison-image-context summary){font-size:14px;line-height:1.6;color:#e5e5e5}
+#comparison-page .comparison-spec-list :is(dt,dd){font-size:14px;line-height:1.55;color:#f2f2f2}
+#comparison-page .comparison-spec-list dd{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#comparison-page .comparison-spec-list article>p{font-size:13px;color:#ddd}
+.cv-polish-journey{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;padding:0;align-items:stretch}
+.cv-polish-journey a{font-size:14px;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;text-decoration:none!important;background:#f7f7f7;color:#141414!important;border:1px solid #ccc;border-radius:8px;font-weight:700;flex:1 1 auto;text-align:center}
+.cv-polish-journey a + a{background:#222;color:#f7f7f7!important;border-color:#666}
+.cv-polish-key-specs{margin:10px 0 16px;padding:12px 14px;border-top:1px solid #666;border-bottom:1px solid #666}
+.cv-polish-key-specs>p{font-size:13px;color:#efefef;margin:0 0 8px;line-height:1.6;font-weight:600}
+.cv-polish-key-specs dl{margin:0;display:grid;gap:8px}
+.cv-polish-key-specs dl>div{display:grid;grid-template-columns:minmax(95px,.7fr) minmax(0,1fr);gap:8px;align-items:baseline}
+.cv-polish-key-specs dt{font-size:13px;color:#d7d7d7}
+.cv-polish-key-specs dd{margin:0;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#car-page .timeline-heading span,#car-page .visual-policy-note,#car-page .annotation-label{font-size:14px;line-height:1.6;color:#eee}
+#car-page .timeline-item :is(.timeline-year,.timeline-code,.timeline-period,.timeline-numeral){font-size:13px;color:#eee}
+#car-page .timeline-item[aria-pressed=true] :is(.timeline-year,.timeline-code,.timeline-period,.timeline-numeral){color:inherit}
+#car-page .detail-info .detail-meta{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+main.sibling-guide .guide-hero p,main.sibling-guide .guide-answer p{font-size:16px;line-height:1.75;letter-spacing:.01em;overflow-wrap:normal;line-break:strict;text-wrap:pretty}
+main.sibling-guide .guide-hero p{text-wrap:balance}
+main.sibling-guide :is(.guide-answer,.guide-hero) p:last-child{margin-bottom:0}
+main.sibling-guide :is(input:not([type=checkbox]):not([type=radio]),select,button[type=submit]){min-height:44px;font-size:16px}
+main.sibling-guide .cv-ux-selection fieldset{min-width:0}
+main.sibling-guide .cv-ux-selection select{width:100%;min-width:0}
+.cv-polish-result{scroll-margin-top:80px;outline:none}
+.cv-polish-result:focus-visible{outline:2px solid #f7f7f7;outline-offset:4px}
+.cv-polish-result-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit;text-underline-offset:4px}
+main :is(a,button,input,select):focus-visible{outline:2px solid currentColor!important;outline-offset:3px}
+@media(max-width:699px){
+ #home.home-roadbook .home-hero .home-adventure-paths .home-path{padding:4px 7px 2px}
+ #home.home-roadbook .home-hero .cv-mono-feature picture{aspect-ratio:1.85}
+ #home.home-roadbook .home-hero .cv-mono-feature .home-hero-image{object-fit:cover;transform:scale(1.1);object-position:50% 54%}
+ #home.home-roadbook .home-hero-copy{padding:16px 15px}
+ #home.home-roadbook .home-hero-desc{margin-top:6px}
+ #home.home-roadbook .roadbook-hero-cta{margin-top:12px;min-height:46px}
+ #home.home-roadbook .home-hero .cv-mono-model strong{font-size:clamp(58px,16vw,96px)}
+ #comparison-page .comparison-grid .comparison-card-copy{padding:10px 9px}
+ #comparison-page .comparison-hero{margin-bottom:6px}
+ #comparison-page .comparison-answer p{font-size:16px;line-height:1.68;line-break:strict;text-wrap:pretty}
+ #comparison-page .comparison-grid .comparison-card-meta{letter-spacing:0;font-size:13px}
+ #comparison-page .comparison-grid .comparison-card-note{letter-spacing:0;font-size:14px}
+ main.sibling-guide .cv-ux-selection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ main.sibling-guide .cv-ux-selection fieldset{padding:10px 7px}
+ main.sibling-guide .cv-ux-selection label{font-size:13px}
+ main.sibling-guide .cv-ux-selection select{padding-inline:5px;font-size:14px}
+ main.sibling-guide .cv-ux-form-actions{display:grid;grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.cv-polish-journey a,.cv-polish-photo-link{transition:none}}
+/* Final independent-review corrections: preserve mobile comparison readability. */
+#comparison-page :is(.comparison-specs,.comparison-decision),#verified-vehicle-finder,#custom-compare{scroll-margin-top:80px}
+#car-page .annotation-label{font-size:12.5px;line-height:1.25;color:#f0f0f0}
+#car-page .timeline-item[aria-current=true] :is(.timeline-year,.timeline-code,.timeline-period,.timeline-numeral){color:#fff}
+.cv-polish-key-specs>p.cv-polish-spec-condition{font-weight:500;color:#d9d9d9}
+@media(min-width:700px){
+ #home.home-roadbook .home-hero .cv-mono-feature .home-hero-image{object-fit:contain;transform:none;object-position:center}
+}
+@media(max-width:699px){
+ /* Stacked selections preserve long model/grade names and prevent iOS zoom. */
+ main.sibling-guide .cv-ux-selection{grid-template-columns:minmax(0,1fr)}
+ main.sibling-guide .cv-ux-selection fieldset{padding:8px 10px}
+ main.sibling-guide .cv-ux-selection select{font-size:16px;padding-inline:8px}
+ main.sibling-guide .cv-ux-selection label{font-size:14px}
+}
