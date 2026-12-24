@@ -474,18 +474,18 @@ if (form) {
         : `${economy.cycle}モードでは${economy.difference > 0 ? '左' : '右'}が${Math.abs(economy.difference).toFixed(1)} km/L高い`
       : '両車とも同じ測定モードで確認できた数値がそろっていません'
     const parkingLinks = selectedGradeKeys.map((key, index) => {
-      const selected = verifiedRows.find(item => item.key === key)
+      const selected = verifiedByKey.get(key)
       if (!selected || !hasVerifiedFootprint(selected.spec)) return ''
       return `<a href="/parking-clearance.html?spec=${encodeURIComponent(key)}">${index === 0 ? '左' : '右'}の対象仕様で駐車寸法差を確かめる</a>`
     }).filter(Boolean).join(' ／ ') || '<a href="/parking-clearance.html">年式・グレードの寸法を確認して駐車枠と比べる</a>'
-    const estimateLinks = selectedGradeKeys.map((key, index) => verifiedRows.some(item => item.key === key)
+    const estimateLinks = selectedGradeKeys.map((key, index) => verifiedByKey.has(key)
       ? `<a href="/used-car-estimate-compare.html?spec=${encodeURIComponent(key)}">${index === 0 ? '左' : '右'}の対象仕様で見積・ローンを確認</a>` : '')
       .filter(Boolean).join(' ／ ') || '<a href="/used-car-estimate-compare.html">2件の見積書を同じ条件で比較する</a>'
     const checklistLinks = comparisonChecklistLinks(selectedGradeKeys, verifiedRows)
       .map(({ side, href }) => `<a href="${safe(href)}">${side}の対象仕様で現車チェック</a>`)
       .join(' ／ ') || '<a href="/used-car-condition-checklist.html">現車確認の項目を見る</a>'
     const costFallback = `<section data-cost-fallback><h3>燃料費差を試算できない場合の購入判断</h3><p>${safe(fuelCostReason || '両車の条件を確認してください。')} 燃料費差と購入差額の回収年数は計算しません。見積書の支払総額、別途整備費、下取り額を2件並べ、保証と車両状態は別に確かめてください。</p><p>${estimateLinks} ／ ${checklistLinks}</p></section>`
-    const imagePair = `<div class="cv-ux-image-pair cv-result-vehicles">${compared.map((item, index) => `<figure class="guide-visual"><figcaption><span>${index === 0 ? '左の車' : '右の車'}</span><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.spec?.grade || '仕様は未確認')} ${safe(item.spec?.drive || '')}</span><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="lazy">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
+    const imagePair = `<div class="cv-ux-image-pair cv-result-vehicles">${compared.map((item, index) => `<figure class="guide-visual"><figcaption><span>${index === 0 ? '左の車' : '右の車'}</span><strong>${safe(item.name)} ${safe(item.era)}</strong><span>${safe(item.spec?.grade || '仕様は未確認')} ${safe(item.spec?.drive || '')}</span><span>${safe(item.period || '販売時期未確認')}</span></figcaption>${item.image ? `<img src="${safe(item.image)}" alt="${safe(item.name)} ${safe(item.era)}の制作比較画像" loading="eager" decoding="async">` : '<p>制作画像掲載停止。公式写真で対象年式を確認してください。</p>'}</figure>`).join('')}</div><p class="cv-ux-note">制作画像は実寸・実車の仕様を示しません。</p>`
     // Exact source-backed values always visible next to the difference. The
     // original detailed table and incompatible-fuel rules remain authoritative.
     const quickDiff = [['全長', 'length', numericDifference('length')], ['全幅','width',numericDifference('width')], ['全高','height',numericDifference('height')], ['燃費','fuel',economyDifference]].map(([label, key, value]) => {
@@ -535,7 +535,7 @@ if (form) {
         if (['distanceKm', 'yenPerLitre'].includes(field.name)) removePlanningValue(field.name, session())
         if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
           const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
-          if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
+          if (verifiedByKey.has(key)) removePlanningValue('purchaseYen', session(), key)
         }
         syncPlanningAssumption(field)
         if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
@@ -545,7 +545,7 @@ if (form) {
         if (['distanceKm', 'yenPerLitre'].includes(field.name)) removePlanningValue(field.name, session())
         if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
           const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
-          if (verifiedRows.some(row => row.key === key)) removePlanningValue('purchaseYen', session(), key)
+          if (verifiedByKey.has(key)) removePlanningValue('purchaseYen', session(), key)
         }
         syncPlanningAssumption(field)
         if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()
@@ -554,7 +554,7 @@ if (form) {
       if (['distanceKm', 'yenPerLitre'].includes(field.name)) updatePlanningState({ [field.name]: Number(field.value) }, session())
       if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') {
         const key = selectedGradeKeys[field.name === 'leftPriceYen' ? 0 : 1]
-        if (verifiedRows.some(row => row.key === key)) updatePlanningState({ purchaseByGrade: { [key]: Number(field.value) } }, session())
+        if (verifiedByKey.has(key)) updatePlanningState({ purchaseByGrade: { [key]: Number(field.value) } }, session())
       }
       syncPlanningAssumption(field)
       if (field.name === 'leftPriceYen' || field.name === 'rightPriceYen') planning.renderInputs()

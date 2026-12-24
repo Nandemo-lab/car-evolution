@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "status": "PRODUCTION_VERIFIED",
+  "dateJst": "2026-12-24",
+  "publication": {
+    "runId": 51444245918,
+    "preApprovalJob": 158969221648,
+    "protectedJob": 158972196418,
+    "workerVersion": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+    "activeTrafficPercent": 100,
+    "publishedAt": "2026-12-24T06:59:31+09:00",
+    "sourceSha": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+    "sourceBranch": "production/verified-studio-catalogue-20261224",
+    "payloadSha256": "880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659",
+    "stageFiles": 1686,
+    "baselineWorker": "6440df5b-accd-421f-91ae-51e3c257e21e",
+    "baselineSource": "de64090f01a3f55bc449d6ba1bad2280bf117dc6",
+    "baselinePayload": "4e05841e3c477ae40494e6580a445e918327977d953ebeada434df9e7f335775",
+    "bridgeWorker": "c698044e-808e-45b1-9419-4a7242808439",
+    "bridgePayload": "d8136ae1895cd90e097928d5cf71488e06b0c204577f5e30f81cefe56a7edce5",
+    "rollbackAttempted": false
+  },
+  "verification": {
+    "floorModels": 43,
+    "publicUrls": 1018,
+    "heldUrls": 25,
+    "adRoutes": 64,
+    "adsAtEachWidth": 64,
+    "exactHttpObservations": 1709,
+    "httpFailures": 0,
+    "redirects308": 4,
+    "privateManifest404": true,
+    "catalogueObservations": 344,
+    "catalogueWidths": [
+      375,
+      390,
+      430,
+      1440
+    ],
+    "catalogueScreenshots": 172,
+    "detailObservations": 86,
+    "detailWidths": [
+      390,
+      1440
+    ],
+    "detailScreenshots": 86,
+    "browserObservations": 136,
+    "interactionChecks": 28,
+    "realAdClicks": 0,
+    "externalRequestsAllowed": 0,
+    "gaConfiguration": true,
+    "compareEvent": true,
+    "allOriginalAssetsByteExact": true,
+    "changedHtml": [
+      "index.html",
+      "cars/n-box.html",
+      "cars/spacia.html"
+    ],
+    "newImmutableFiles": 48,
+    "oldAssetsPreserved": true,
+    "independentAiScores": [
+      91,
+      92,
+      92
+    ],
+    "independentReceiptSource": "bd87b8c6b077d8b2eb246e45cf585752618f3dda",
+    "limitations": [
+      "Actual Chromium viewports and exact payload tests; not physical devices or all global edge locations.",
+      "No new field CWV or all-page visual review; all 1018 URLs checked via HTTP, browser checks scoped as above.",
+      "Perspective cannot be pixel-identical across different vehicle shapes; minor differences remain (e.g. Solio). Prior scores are AI reviewer scores, not human review or manufacturer certification."
+    ]
+  },
+  "recovery": {
+    "normalMinimumWorker": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+    "approvedSource": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+    "approvedPayload": "880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659",
+    "forbiddenNormalRollbackWorkers": [
+      "6440df5b-accd-421f-91ae-51e3c257e21e",
+      "c698044e-808e-45b1-9419-4a7242808439"
+    ],
+    "rule": "Only verified C or a later explicitly approved candidate that passes the same 43-car hash, SSR, hydration and visual gate. Retain older versions for evidence; no routine restoration of A/B. Recompose using exact baseline A plus approved source and successful protected workflow; standalone app build is not assumed byte-identical. Existing owner approvals and break-glass safety rules remain intact."
+  },
+  "evidence": {
+    "runUrl": "https://github.com/Nandemo-lab/car-evolution/actions/runs/51444245918",
+    "productionArtifactId": 17710687929,
+    "productionArtifactSha256": "9d1c3c23c845fe2727008fc316da0b92e834f5bbde508c8050bb9792724c2fdd",
+    "productionArtifactBytes": 24086185,
+    "preflightArtifactId": 17708903229,
+    "preflightArtifactSha256": "396d2f235c1f1ee2c51dc7a40f3ddcfeb1b6ca0164216445d7cc88e8712a04bf",
+    "bridgeArtifactId": 17712075967,
+    "bridgeArtifactSha256": "954c7de48ff2cdc46fb9751aa3ae0a4fff7fdad1cf0a77552c8b1d00721e2134",
+    "fileSha256": {
+      "release-state.json": "354b3ac0bd9931d68d73393d17b89ad5fce75dac84d30c9e84132e2a9cc85cc6",
+      "floor.json": "6c696c4a2b97b295bdebb5c4a1ea15a6e5b06b871bab032f65ccbaea5e14fcd6",
+      "candidate/http.json": "bb369a365f61a10fd6608cfb0d7f97d6d50e153c03928e0dd4a8ece2144feeca",
+      "candidate/browser.json": "84befd113a8f59d664ae1251627ba79f0100da5181b942f94964817624c48c27",
+      "catalogue-live.json": "8e9d88db380915eedef65d581c0f5d835171341897d345b27db4dcdfa0dee41e",
+      "hero-live.json": "8f6d74b80fe8063641a61f0d7b66f869019964d221fbad3a340a483f78fde24e",
+      "stage-diff.json": "d09eda2da3710a9b2aa5a623d4e3c20dc44b70d34898caed64bc8e0ec018095c",
+      "candidate-convergence.json": "551173c223f9d85ea4182a2b9f023e67e667dcd369a46f91cc2c87c294890caa"
+    }
+  },
+  "costObservation": {
+    "cloudflarePlan": "Free",
+    "cloudflareRequests": 22408,
+    "cloudflareDailyLimit": 100000,
+    "githubPlan": "Free",
+    "githubActionsBillableUSD": 0,
+    "githubIncludedComputeUsedUSD": 8.41,
+    "githubIncludedComputeLimitUSD": 12,
+    "note": "Dashboard readings after deployment; later metering is not a guarantee."
+  }
+}

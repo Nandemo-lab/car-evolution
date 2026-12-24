@@ -1,0 +1,109 @@
+/* Deliberate editorial composition for one representative source-checked article.
+   No global theme changes; existing native disclosure and links remain operable. */
+main[data-family-editorial] {
+  --family-bg:#101113; --family-panel:#1b1c20; --family-ink:#f6f3ec; --family-muted:#c4c1b9; --family-line:#383732; --family-gold:#d7b966;
+  color:var(--family-ink);background:var(--family-bg);width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:0 0 64px;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:.01em;
+}
+main[data-family-editorial] *{box-sizing:border-box;min-width:0}
+main[data-family-editorial] :is(h1,h2,h3,p,figure,dl){margin:0}
+main[data-family-editorial] h2{font-size:clamp(22px,2vw,27px);line-height:1.4;font-weight:700;letter-spacing:.015em;margin:0 0 14px;color:var(--family-ink)}
+main[data-family-editorial] h3{font-size:19px;line-height:1.4;font-weight:700;letter-spacing:.01em;color:var(--family-ink)}
+main[data-family-editorial] p{line-height:1.76;color:var(--family-muted)}
+main[data-family-editorial] :is(p,li)+p{margin-top:10px}
+main[data-family-editorial] a{color:var(--family-gold);text-underline-offset:3px;text-decoration-thickness:1px}
+main[data-family-editorial] :is(a,summary):focus-visible{outline:2px solid var(--family-gold);outline-offset:3px}
+main[data-family-editorial] > :is(section,details,footer){margin-block:38px}
+main[data-family-editorial] .guide-nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--family-line);margin:0 0 22px;padding:12px 0;min-height:56px}
+main[data-family-editorial] .guide-nav a{font-size:16px;color:var(--family-ink);font-weight:700;text-decoration:none}
+main[data-family-editorial]>.family-follow-nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;margin-top:34px;padding:12px 0;border-top:1px solid var(--family-line)}
+main[data-family-editorial]>.family-follow-nav a{font-size:14px;line-height:1.5;padding:8px 0}
+main[data-family-editorial] .family-hero{margin:26px 0 20px;padding:0;max-width:none;background:none;border:0}
+main[data-family-editorial] .family-kicker{font-size:13px;color:var(--family-gold);font-weight:700;margin-bottom:7px}
+main[data-family-editorial] .family-hero h1{font-size:clamp(29px,3vw,43px);font-weight:700;line-height:1.32;letter-spacing:-.018em;max-width:26em;color:var(--family-ink);margin:0 0 10px}
+main[data-family-editorial] .family-lead{font-size:clamp(16px,1.6vw,20px);line-height:1.5;color:var(--family-ink);font-weight:500;margin:0}
+main[data-family-editorial] .family-visual{margin-top:18px;background:none;border:0;padding:0}
+main[data-family-editorial] .family-visual-title{font-size:15px;font-weight:500;color:var(--family-muted);margin:0 0 12px}
+main[data-family-editorial] .family-car-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+main[data-family-editorial] .family-car-figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border:0;background:none;border-radius:4px;overflow:hidden}
+main[data-family-editorial] .family-car-name{font-size:22px;line-height:1.3;padding-bottom:8px;color:var(--family-ink)}
+main[data-family-editorial] .family-car-figure img{display:block;width:100%;height:auto;aspect-ratio:1408/668;object-fit:contain;border-radius:4px;background:#17181a}
+main[data-family-editorial] .family-car-detail{font-size:15px;line-height:1.5;margin:9px 0 3px;color:var(--family-ink);font-weight:500}
+main[data-family-editorial] .family-car-figure figcaption{font-size:13px;color:var(--family-muted);padding:0;line-height:1.55}
+main[data-family-editorial] summary{cursor:pointer;min-height:44px;color:var(--family-gold);font-size:15px;font-weight:500;line-height:1.55;padding:11px 0}
+main[data-family-editorial] .family-image-source summary{font-size:13px;min-height:32px;padding:4px 0}
+main[data-family-editorial] .family-image-source span{display:block;padding:0 0 8px}
+main[data-family-editorial] .family-art-note{font-size:12px;line-height:1.55;margin:7px 0 10px;color:var(--family-muted)}
+main[data-family-editorial] .family-context,main[data-family-editorial] .family-visual>p:not(.family-art-note){font-size:13px;line-height:1.55;max-width:84ch;color:var(--family-muted)}
+main[data-family-editorial] .family-specs{padding:24px 0 0;border-top:1px solid var(--family-line);margin-top:30px}
+main[data-family-editorial] .family-specs-context{font-size:14px;line-height:1.6;margin-bottom:14px}
+main[data-family-editorial] .family-metric-table{background:var(--family-panel);border-radius:4px;overflow:hidden}
+main[data-family-editorial] table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--family-ink);line-height:1.5;table-layout:auto}
+main[data-family-editorial] .family-metric-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+main[data-family-editorial] .family-metric-table :is(th,td){padding:12px 16px;border-bottom:1px solid var(--family-line);font-size:19px;text-align:left;background:none;vertical-align:middle}
+main[data-family-editorial] .family-metric-table th{font-size:14px;font-weight:500;color:var(--family-muted);width:28%}
+main[data-family-editorial] .family-metric-table thead th{color:var(--family-ink);font-size:16px;background:#222326;font-weight:700}
+main[data-family-editorial] .family-metric-table small{font-size:12px;line-height:1.4;color:var(--family-muted);font-weight:400}
+main[data-family-editorial] .family-metric-table th small{display:block}
+main[data-family-editorial] .family-metric-table td strong{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;line-height:1.12;font-weight:700;color:var(--family-ink)}
+main[data-family-editorial] .family-metric-table .family-priority td strong{color:var(--family-gold)}
+main[data-family-editorial] .family-verdict{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0}
+main[data-family-editorial] .family-verdict p{margin:0;font-size:15px;line-height:1.6}
+main[data-family-editorial] .family-verdict strong{display:block;color:var(--family-ink);margin-bottom:3px}
+main[data-family-editorial] .family-answer{border-left:2px solid var(--family-gold);background:none;padding:0 0 0 18px;border-radius:0;box-shadow:none;max-width:80ch}
+main[data-family-editorial] .family-answer h2{margin-bottom:8px;font-size:21px}
+main[data-family-editorial] .family-answer p{font-size:16px;color:var(--family-ink);line-height:1.76}
+main[data-family-editorial] .family-checks .table-scroll{border:0;background:none;overflow:visible}
+main[data-family-editorial] .family-check-table :is(th,td){padding:13px 14px;border-bottom:1px solid var(--family-line);text-align:left;vertical-align:top;font-size:15px;line-height:1.65;color:var(--family-muted)}
+main[data-family-editorial] .family-check-table thead th{background:#222326;color:var(--family-ink);font-weight:700}
+main[data-family-editorial] .family-check-table tbody th{width:21%;color:var(--family-ink);font-weight:700}
+main[data-family-editorial] .family-action-plan{max-width:82ch}
+main[data-family-editorial] .family-action-plan .steps{padding-left:1.5em;color:var(--family-ink)}
+main[data-family-editorial] .family-action-plan .steps li{margin:10px 0;line-height:1.65}
+main[data-family-editorial] .family-action-plan .steps li::marker{color:var(--family-gold);font-weight:700}
+main[data-family-editorial] a.family-primary{display:inline-flex;padding:12px 17px;min-height:48px;align-items:center;justify-content:space-between;gap:20px;background:var(--family-gold);color:#161617;font-weight:700;border-radius:4px;text-decoration:none;margin-top:12px}
+main[data-family-editorial] .family-disclosure,main[data-family-editorial] .family-manufacturer{border-block:1px solid var(--family-line);margin-top:12px;padding:0;background:none}
+main[data-family-editorial] .family-disclosure>section,main[data-family-editorial] .family-manufacturer>section{margin:18px 0 24px;max-width:82ch;padding:0}
+main[data-family-editorial] .family-disclosure>section h2,main[data-family-editorial] .family-manufacturer h2{font-size:19px;line-height:1.45;margin-bottom:7px}
+main[data-family-editorial] .family-deeper{margin:44px 0}
+main[data-family-editorial] .family-manufacturer{margin:34px 0}
+main[data-family-editorial] .family-manufacturer section>p{color:var(--family-muted);font-size:14px}
+main[data-family-editorial] .sources{padding-left:1.35em;line-height:1.8}
+main[data-family-editorial] .guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+main[data-family-editorial] .guide-actions a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #56524a;border-radius:4px;background:none;color:var(--family-gold);text-decoration:none}
+main[data-family-editorial] .guide-footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:24px 0;margin-top:48px;border-top:1px solid var(--family-line);font-size:13px}
+main[data-family-editorial] :is(.cv-reading-number,.code){color:var(--family-gold)}
+main[data-family-editorial] :is(#family-appearance,#family-specs,.family-checks){scroll-margin-top:84px}
+@media(max-width:650px){
+ main[data-family-editorial]{width:calc(100% - 32px);padding-bottom:48px;font-size:15px}
+ main[data-family-editorial] .family-hero{margin:16px 0 12px}
+ main[data-family-editorial] .family-hero h1{font-size:clamp(25px,6.8vw,31px);line-height:1.36;margin-bottom:8px;max-width:none}
+ main[data-family-editorial] .family-kicker{font-size:12px;margin-bottom:4px}
+ main[data-family-editorial] .family-lead{font-size:16px;line-height:1.5}
+ main[data-family-editorial] .family-visual{margin-top:14px}
+ main[data-family-editorial] .family-visual-title{font-size:13px;margin-bottom:8px}
+ main[data-family-editorial] .family-car-pair{grid-template-columns:1fr;gap:8px}
+ main[data-family-editorial] .family-car-name{font-size:18px;padding-bottom:4px}
+ main[data-family-editorial] .family-car-detail{font-size:13px;margin:5px 0 0}
+ main[data-family-editorial] .family-image-source summary{font-size:12px;min-height:28px;padding:3px 0}
+ main[data-family-editorial] .family-art-note{margin-top:10px}
+ main[data-family-editorial] .family-specs{padding-top:18px;margin-top:24px}
+ main[data-family-editorial] .family-metric-table :is(th,td){padding:10px 8px;font-size:17px;white-space:nowrap}
+ main[data-family-editorial] .family-metric-table th{font-size:13px;width:25%}
+ main[data-family-editorial] .family-metric-table thead th{font-size:14px;white-space:normal}
+ main[data-family-editorial] .family-metric-table thead th small{font-size:12px}
+ main[data-family-editorial] .family-metric-table td strong{font-size:25px}
+ main[data-family-editorial] .family-metric-table td small{font-size:11px;margin-left:1px}
+ main[data-family-editorial] .family-verdict{grid-template-columns:1fr;gap:10px}
+ main[data-family-editorial] .family-verdict p{font-size:14px;line-height:1.6}
+ main[data-family-editorial] .family-check-table,main[data-family-editorial] .family-check-table tbody,main[data-family-editorial] .family-check-table tr{display:block;width:100%;min-width:0}
+ main[data-family-editorial] .family-check-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ main[data-family-editorial] .family-check-table tbody tr{border-top:1px solid var(--family-line);padding:14px 0}
+ main[data-family-editorial] .family-check-table tbody :is(th,td){display:block;width:100%;padding:4px 0;border:0;font-size:15px;line-height:1.65;overflow-wrap:normal;word-break:normal}
+ main[data-family-editorial] .family-check-table tbody th{font-size:18px;margin-bottom:4px}
+ main[data-family-editorial] .family-check-table td::before{content:attr(data-family-cell-label);display:block;color:var(--family-gold);font-size:12px;font-weight:500;margin-top:6px}
+ main[data-family-editorial] a.family-primary{width:100%;font-size:15px}
+ main[data-family-editorial] > :is(section,details,footer){margin-block:32px}
+ main[data-family-editorial] .family-visual{margin-top:14px}
+ main[data-family-editorial] .family-disclosure{padding:0}
+}
