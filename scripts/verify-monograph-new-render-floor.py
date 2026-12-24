@@ -159,31 +159,51 @@ async def main(a):
         else:await r.continue_()
        await ctx.route('**/*',route)
        if js:await ctx.add_init_script("""(()=>{const a=[];Object.defineProperty(window,'__cvSWAttempts',{value:a});if('ServiceWorkerContainer' in window)Object.defineProperty(ServiceWorkerContainer.prototype,'register',{value:function(...x){a.push(String(x[0]));return Promise.reject(Error('SW forbidden'))},configurable:false,writable:false})})()""")
-       rp,cp=await ctx.new_page(),await ctx.new_page()
-       path='/' if kind=='catalogue' else '/cars/'+slug+'.html'
-       rr,cr=await asyncio.gather(rp.goto(refurl+path,wait_until='domcontentloaded',timeout=25000),cp.goto(origin+path,wait_until='domcontentloaded',timeout=25000))
-       req(rr.status==cr.status==200,'runtime page HTTP')
-       if js:await asyncio.gather(asyncio.wait_for(rp.evaluate('document.fonts.ready'),10),asyncio.wait_for(cp.evaluate('document.fonts.ready'),10))
-       for sample in range(2):
-        if sample==1:await asyncio.sleep(1.25)
-        for s in slugs:
-         sel=f'#maker-groups [data-cv-studio-slug="{s}"]' if kind=='catalogue' else '.cv-hero-art'
-         re,ce=await asyncio.gather(position(rp,sel),position(cp,sel))
-         await asyncio.sleep(.25 if sample==0 else .05)
-         if kind=='catalogue':
-          r=await capture(re,rp,foreground=True)
-          c=await capture(ce,cp,foreground=True)
-         else:r,c=await asyncio.gather(capture(re,rp),capture(ce,cp))
-         row=compare(r,c,kind,vehicles[s]);row.update(slug=s,kind=kind,width=w,dpr=dpr,js=js,sample=sample,passed=True);local.append(row)
-       if kind=='catalogue':
-        for page in (rp,cp):
+       async def late(page):
+        if kind=='catalogue':
          actual=await page.locator('#maker-groups [data-cv-studio-slug]').evaluate_all("""els=>els.map(e=>({slug:e.dataset.cvStudioSlug,src:new URL(e.querySelector('img').currentSrc).pathname,href:e.closest('a').getAttribute('href')}))""")
          req(len(actual)==43 and {x['slug'] for x in actual}==set(vehicles),'late all-card inventory drift')
          for r in actual:req(r['src']==vehicles[r['slug']]['image'] and r['href']==f"/cars/{r['slug']}.html",'late card source/link drift')
-       if js:
-        for page in (rp,cp):
+        if js:
          state=await page.evaluate("""async()=>({attempts:window.__cvSWAttempts||[],registrations:'serviceWorker' in navigator?(await navigator.serviceWorker.getRegistrations()).length:0,controlled:!!navigator.serviceWorker?.controller})""")
          req(state=={'attempts':[],'registrations':0,'controlled':False},'unauthorized service worker')
+       if kind=='catalogue':
+        # One live catalogue page at a time: the full 43-model bitmap inventory
+        # previously caused renderer crashes when reference and candidate coexisted.
+        # Both independently execute the same early/late, visible-hit and inventory gates.
+        captures=[]
+        for base in (refurl,origin):
+         page=await ctx.new_page()
+         try:
+          response=await page.goto(base+'/',wait_until='domcontentloaded',timeout=25000)
+          req(response.status==200,'runtime page HTTP')
+          if js:await asyncio.wait_for(page.evaluate('document.fonts.ready'),10)
+          results={}
+          for sample in range(2):
+           if sample==1:await asyncio.sleep(1.25)
+           for s in slugs:
+            el=await position(page,f'#maker-groups [data-cv-studio-slug="{s}"]')
+            await asyncio.sleep(.25 if sample==0 else .05)
+            results[(s,sample)]=await capture(el,page,foreground=True)
+          await late(page)
+          captures.append(results)
+         finally:await page.close()
+        for sample in range(2):
+         for s in slugs:
+          row=compare(captures[0][(s,sample)],captures[1][(s,sample)],kind,vehicles[s]);row.update(slug=s,kind=kind,width=w,dpr=dpr,js=js,sample=sample,passed=True);local.append(row)
+       else:
+        rp,cp=await ctx.new_page(),await ctx.new_page()
+        path='/cars/'+slug+'.html'
+        rr,cr=await asyncio.gather(rp.goto(refurl+path,wait_until='domcontentloaded',timeout=25000),cp.goto(origin+path,wait_until='domcontentloaded',timeout=25000))
+        req(rr.status==cr.status==200,'runtime page HTTP')
+        if js:await asyncio.gather(asyncio.wait_for(rp.evaluate('document.fonts.ready'),10),asyncio.wait_for(cp.evaluate('document.fonts.ready'),10))
+        for sample in range(2):
+         if sample==1:await asyncio.sleep(1.25)
+         re,ce=await asyncio.gather(position(rp,'.cv-hero-art'),position(cp,'.cv-hero-art'))
+         await asyncio.sleep(.25 if sample==0 else .05)
+         r,c=await asyncio.gather(capture(re,rp),capture(ce,cp))
+         row=compare(r,c,kind,vehicles[slug]);row.update(slug=slug,kind=kind,width=w,dpr=dpr,js=js,sample=sample,passed=True);local.append(row)
+        await asyncio.gather(late(rp),late(cp))
        for r in local:rows.append(r);nd.write(json.dumps(r,ensure_ascii=False)+'\n')
        nd.flush();break
       except Exception as e:
