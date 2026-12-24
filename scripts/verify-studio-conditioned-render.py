@@ -180,7 +180,16 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
    if js:
     await page.wait_for_timeout(2000)
     await original.check_no_worker(page)
-   await original.recheck_catalogue(page,vehicles,lock)
+   if not a.slug:
+    await original.recheck_catalogue(page,vehicles,lock)
+   else:
+    # A deliberately partial diagnostic may not scroll unrelated lazy cards.
+    # Still require the full inventory above and recheck every selected card;
+    # partial runs can never report pass or authorize release.
+    for slug in a.slug:
+     card=page.locator(f'#maker-groups [data-cv-studio-slug="{slug}"]')
+     data=await card.evaluate(original.CHECK_JS)
+     require(data['src']==ORIGIN+vehicles[slug]['image'] and data['alt']==lock['labels'][slug] and data['natural']==lock['natural'][slug],'selected catalogue drift '+slug)
   for slug in selected:
    await asyncio.gather(*(navigate(page,f'/cars/{slug}.html') for _,page,_ in contexts))
    await inspect('hero',slug)
