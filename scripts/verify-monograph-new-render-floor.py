@@ -81,8 +81,9 @@ def inventory(root):
  return sha(json.dumps(rows,separators=(',',':'),ensure_ascii=False).encode())
 async def main(a):
  ref=a.preview.resolve();stage=a.stage.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
- req(subprocess.check_output(['git','-C',str(ref.parent),'rev-parse','HEAD'],text=True).strip()==REF,'wrong reference commit')
- req(not subprocess.check_output(['git','-C',str(ref.parent),'status','--porcelain'],text=True).strip(),'reference checkout dirty')
+ if (ref.parent/'.git').exists():
+  req(subprocess.check_output(['git','-C',str(ref.parent),'rev-parse','HEAD'],text=True).strip()==REF,'wrong reference commit')
+  req(not subprocess.check_output(['git','-C',str(ref.parent),'status','--porcelain'],text=True).strip(),'reference checkout dirty')
  floor=a.floor.read_bytes();req(sha(floor)==FLOOR_HASH,'old static floor changed')
  vehicles=json.loads(floor)['vehicles'];req(len(vehicles)==43,'43 vehicles required')
  stageDigest=inventory(stage);refDigest=inventory(ref)

@@ -16,8 +16,14 @@ def main(a):
  require(all(b.get(p)==v for p,v in c.items()) and set(b)==set(f) and all(f[p]==v for p,v in b.items() if not p.endswith('.html')),'rollback safety')
  require(all(not(p/'phase-n-release-manifest.json').exists() for p in (a.baseline,a.bridge,a.final)),'private manifest exposure')
  ref=a.preview.resolve()
- require(subprocess.check_output(['git','-C',str(ref.parent),'rev-parse','HEAD'],text=True).strip()=='fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42','reference commit')
- require(not subprocess.check_output(['git','-C',str(ref.parent),'status','--porcelain'],text=True).strip(),'reference dirty')
+ if (ref.parent/'.git').exists():
+  require(subprocess.check_output(['git','-C',str(ref.parent),'rev-parse','HEAD'],text=True).strip()=='fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42','reference commit')
+  require(not subprocess.check_output(['git','-C',str(ref.parent),'status','--porcelain'],text=True).strip(),'reference dirty')
+ ref_rows=[]
+ for p in sorted(ref.rglob('*')):
+  require(not p.is_symlink(),'reference symlink')
+  if p.is_file():ref_rows.append([p.relative_to(ref).as_posix(),p.stat().st_size,sha(p)])
+ require(hashlib.sha256(json.dumps(ref_rows,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()=='9ad0aeb9694add15c5fc517c694dd83767ba6dd9f4ffa3ee02d1a6aac9f44096','independent approved reference digest mismatch')
  require(sha(a.floor)=='4ae8837d8f387e2c66d79c2a49ae8ba32f97453446f81e70c4b6172dd00e572e','old floor drift')
  require(sha(a.config)==a.config_sha=='5671b9f62634754f9ed74a321fb87bc5cc1fb337c7bbc2ae9196b25b3d0ffcc3','config drift')
  config=load(a.config);require(config['name']=='carvista-static' and config['compatibility_date']=='2026-11-04' and config['workers_dev'] is False and config['preview_urls'] is False and config['assets']=={'directory':'./dist','html_handling':'none','not_found_handling':'404-page'} and 'routes' not in config,'config semantics')

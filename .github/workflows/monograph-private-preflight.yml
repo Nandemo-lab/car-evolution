@@ -1,0 +1,65 @@
+name: CarVista Monograph private credential-free preflight
+on:
+  workflow_dispatch:
+    inputs:
+      trusted_input_run:
+        description: "Protected same-repository run with immutable private input archive"
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: carvista-monograph-private-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    # Never put the owner's private preview/archive in a public GitHub artifact.
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore already-authorized private inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: protected-carvista-monograph-inputs
+          run-id: ${{ inputs.trusted_input_run }}
+          github-token: ${{ github.token }}
+          path: private-input
+      - name: Verify pinned private archives and reconstruct exact C
+        run: |
+          python scripts/restore-monograph-private-inputs.py \
+            --payload private-input/CarVista-monograph-release-payloads-20261224.tar.gz \
+            --reference private-input/approved-reference-dist.tar.gz \
+            --manifest private-input/phase-n-release-manifest.json \
+            --out "$RUNNER_TEMP/monograph"
+      - name: Install isolated QA runtime
+        run: |
+          npm ci --prefix docs/operations/monograph-ci-runtime
+          pip install playwright==1.62.0 pillow==13.0.0
+          python -m playwright install --with-deps chromium
+      - name: Local Worker preflight and recovery
+        run: |
+          CHROMIUM=$(python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()")
+          M="$RUNNER_TEMP/monograph"
+          bash scripts/monograph-credential-free-preflight.sh \
+            "$M/C" "$M/composed" "$M/stage" "$M/reference/dist" \
+            "$PWD/docs/operations/monograph-ci-runtime/node_modules/.bin/wrangler" \
+            "$CHROMIUM" "$RUNNER_TEMP/monograph-receipts"
+      - name: Retain actual verification outputs privately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monograph-private-preflight-receipts
+          path: ${{ runner.temp }}/monograph-receipts
+          if-no-files-found: ignore
+          retention-days: 7
