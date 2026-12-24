@@ -37,7 +37,7 @@
       heading.replaceWith(h2)
     }
     const hint = timeline.querySelector('.timeline-heading > div > span')
-    
+
     if (hint) hint.textContent = '世代を選ぶと、画像と型式・年式が切り替わります。'
     const portableHint = make('p','cv-rep-filmstrip-hint','横にスワイプしてすべての世代を見る')
     if (options.querySelectorAll('.timeline-item').length>3) options.before(portableHint)

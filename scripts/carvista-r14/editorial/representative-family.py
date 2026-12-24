@@ -86,6 +86,7 @@ def transform(source):
     h2=one(visual,'./h2');cls(h2,'family-visual-title')
     figures=visual.xpath('.//figure')
     pair=node('div',class_='family-car-pair');h2.addnext(pair)
+    toggle=markup('<label class="family-pair-toggle"><input type="checkbox" aria-controls="family-car-pair"> 画像を大きく表示</label>');pair.set('id','family-car-pair');pair.addprevious(toggle)
     for f,label,desc in zip(figures,('ヴォクシー 90系','セレナ C28'),('上下に分かれる顔と大きな開口','横方向の灯火とグリル')):
         f.set('class','family-car-figure');pair.append(f)
         im=one(f,'.//img');im.set('loading','eager');im.set('width','1408');im.set('height','668');im.set('decoding','async')

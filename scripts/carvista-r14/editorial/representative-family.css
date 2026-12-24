@@ -82,7 +82,7 @@ main[data-family-editorial] :is(#family-appearance,#family-specs,.family-checks)
  main[data-family-editorial] .family-lead{font-size:16px;line-height:1.5}
  main[data-family-editorial] .family-visual{margin-top:14px}
  main[data-family-editorial] .family-visual-title{font-size:13px;margin-bottom:8px}
- main[data-family-editorial] .family-car-pair{grid-template-columns:1fr;gap:8px}
+ main[data-family-editorial] .family-car-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  main[data-family-editorial] .family-car-name{font-size:18px;padding-bottom:4px}
  main[data-family-editorial] .family-car-detail{font-size:13px;margin:5px 0 0}
  main[data-family-editorial] .family-image-source summary{font-size:12px;min-height:28px;padding:3px 0}
@@ -106,4 +106,13 @@ main[data-family-editorial] :is(#family-appearance,#family-specs,.family-checks)
  main[data-family-editorial] > :is(section,details,footer){margin-block:32px}
  main[data-family-editorial] .family-visual{margin-top:14px}
  main[data-family-editorial] .family-disclosure{padding:0}
+}
+
+main[data-family-editorial] .family-pair-toggle{display:none}
+@media(max-width:650px){
+ main[data-family-editorial] .family-pair-toggle{display:flex;gap:8px;align-items:center;min-height:44px;color:#e6c37e;font-size:13px;margin-bottom:6px}
+ main[data-family-editorial] .family-pair-toggle input{accent-color:#e6c37e;width:20px;height:20px}
+ main[data-family-editorial] .family-visual:has(.family-pair-toggle input:checked) .family-car-pair{grid-template-columns:1fr}
+ main[data-family-editorial] .family-car-figure{min-width:0}
+ main[data-family-editorial] .family-car-figure figcaption{overflow-wrap:anywhere}
 }

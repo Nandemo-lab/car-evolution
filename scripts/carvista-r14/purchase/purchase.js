@@ -24,7 +24,13 @@
     if(oldFormBox)oldFormBox.open=true;
     visual.append(oldFormBox||form);
     const example=el('button','cv14-secondary cv14-try-example','比較例を試す：ヴォクシー 70系と90系');
-    example.type='button';q('h2',visual).after(example);
+    example.type='button';
+    const sample=el('span','cv14-example-cars');
+    all('.guide-answer .cv-ux-image-pair img',main).slice(0,2).forEach(original=>{
+      const thumbnail=el('img');thumbnail.src=original.getAttribute('src');thumbnail.alt='';thumbnail.width=140;thumbnail.height=67;thumbnail.decoding='async';sample.append(thumbnail);
+    });
+    if(sample.children.length){const label=el('span','cv14-example-label',example.textContent);example.replaceChildren(sample,label)}
+    q('h2',visual).after(example);
     example.addEventListener('click',()=>{
       for(const [side,year] of [['left','70系'],['right','90系']]){
         const car=form.elements[side+'Car'],generation=form.elements[side+'Generation'];
