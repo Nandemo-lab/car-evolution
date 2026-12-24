@@ -10,6 +10,8 @@ from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from PIL import Image,ImageChops,ImageStat,ImageFilter
 from playwright.async_api import async_playwright
 REF='fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42'
+REFERENCE_DIGEST='9ad0aeb9694add15c5fc517c694dd83767ba6dd9f4ffa3ee02d1a6aac9f44096'
+STAGE_DIGEST='876fe8ea5360800e7a2154db41394229ba527950fbcbfd5471fe0425152c014c'
 FLOOR_HASH='4ae8837d8f387e2c66d79c2a49ae8ba32f97453446f81e70c4b6172dd00e572e'
 STATES=[(375,1),(390,1),(430,1),(1440,1),(390,2),(390,3)]
 FILTER={'catalogue':'none','detail':'brightness(1.19) contrast(0.94)'}
@@ -84,6 +86,7 @@ async def main(a):
  floor=a.floor.read_bytes();req(sha(floor)==FLOOR_HASH,'old static floor changed')
  vehicles=json.loads(floor)['vehicles'];req(len(vehicles)==43,'43 vehicles required')
  stageDigest=inventory(stage);refDigest=inventory(ref)
+ req(stageDigest==STAGE_DIGEST and refDigest==REFERENCE_DIGEST,'independently pinned payload/reference digest drift')
  for root in (ref,stage):
   for slug,r in vehicles.items():req(sha((root/r['image'].lstrip('/')).read_bytes())==r['sha256'],'image source drift '+slug)
  server,refurl=serve(ref);origin=a.origin.rstrip('/');u=urlsplit(origin)
@@ -102,6 +105,7 @@ async def main(a):
   req(all(r['passed'] for r in rows) and len(set(map(key,rows)))==len(rows),'checkpoint contains failed or duplicate observations')
   attempts=[json.loads(x) for x in (out/'failed-attempts.ndjson').read_text().splitlines()]
  done=set(map(key,rows))
+ req(all(r.get('passed') is True and r.get('reference',{}).get('src')==vehicles[r['slug']]['image'] for r in rows),'checkpoint source evidence invalid')
  q=asyncio.Queue()
  for k,w,dpr,js,g in jobs:
   slugs=list(g) if k=='catalogue' else [g]

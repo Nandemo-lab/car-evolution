@@ -26,8 +26,19 @@ def main(a):
  floor=load(a.floor);keys=lambda r:(r['kind'],r['width'],r['dpr'],r['js'],r['slug'],r['sample'])
  expected_keys={(k,w,d,j,s,i) for k in ('catalogue','detail') for w,d in [(375,1),(390,1),(430,1),(1440,1),(390,2),(390,3)] for j in (False,True) for s in floor['vehicles'] for i in (0,1)}
  require(len({keys(r) for r in rows})==len(rows) and all(keys(r) in expected_keys for r in rows),'duplicate or unknown art observations')
+ for r in rows:
+  if r['passed'] is not True:continue
+  a0,b0=r.get('reference',{}),r.get('candidate',{})
+  correct='none' if r['kind']=='catalogue' else 'brightness(1.19) contrast(0.94)'
+  require(a0.get('src')==b0.get('src')==floor['vehicles'][r['slug']]['image'] and a0.get('filter')==b0.get('filter')==correct and all(a0.get(k) is True and b0.get(k) is True for k in ('valid','hit','decoded')),'art row lacks real source/render evidence')
+  require(0<=r.get('mae',999)<=1 and 0<=r.get('geometry',999)<=1 and 0<=r.get('aspectError',999)<=.015 and 0<=r.get('localRGB',999)<=18 and 0<=r.get('localGray',999)<=17 and .80<=r.get('edgeRatio',0)<=1.35,'art row metrics exceed limits')
  passed=sum(r['passed'] is True for r in rows)
  missing=len(expected_keys)-len(rows);failed=len(rows)-passed
+ if not failed and not missing:
+  receipt=a.art.parent/'receipt.json'
+  require(receipt.is_file(),'art receipt missing')
+  rec=load(receipt)
+  require(rec.get('referenceCommit')=='fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42' and rec.get('referenceDigest')=='9ad0aeb9694add15c5fc517c694dd83767ba6dd9f4ffa3ee02d1a6aac9f44096' and rec.get('stageDigest')=='876fe8ea5360800e7a2154db41394229ba527950fbcbfd5471fe0425152c014c' and rec.get('passed')==rec.get('expected')==2064 and rec.get('releaseAllowed') is False,'art receipt binding mismatch')
  result={'payloadsVerified':expected,'referenceCommit':'fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42','oldQualityFloorRetained':True,'configSha256':a.config_sha,'artExpected':len(expected_keys),'artPassed':passed,'artFailed':failed,'artMissing':missing,'releaseAllowed':False,'publicationPerformed':False,'gate':'HOLD' if failed or missing else 'LOCAL_ART_COMPLETE_REMOTE_NOT_PROVEN'}
  a.output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
  if failed or missing:raise SystemExit(2)
