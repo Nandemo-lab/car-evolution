@@ -21,6 +21,8 @@ SOURCE_PINS = {
  'public/fonts/ZenKakuGothicNew-Medium.woff2':'d3328cf8cd38aa0d765d3b681db12bd96175a560',
  'public/fonts/ZenKakuGothicNew-Regular.woff2':'1af15dd7ac2d84b604f4be0e6829548423e7de19',
 }
+def write_json_atomic(path,data):
+ tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(data)+'\n');tmp.replace(path)
 def blob(data):
  return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
 def reference_inventory(a, vehicles):
@@ -134,6 +136,11 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
   async def navigate(page,path):
    response=await page.goto(ORIGIN+path,wait_until='load',timeout=30000);require(response and response.status==200,'page HTTP '+path)
    if js:await page.wait_for_timeout(1500)
+  def checkpoint(kind,completed):
+   # Durable local evidence of progress only. Never a release receipt or a
+   # way to resume a formal same-run gate from old partial observations.
+   cp=a.output.with_name(a.output.stem+'-'+label+'.checkpoint.json')
+   write_json_atomic(cp,{'profile':label,'complete':False,'releaseAllowed':False,'phase':kind,'completedVehicles':completed,'referenceDigest':a.reference_digest,'stageDigests':a.stage_digests,'rows':rows,'failures':failures,'historicalCrossConditionDiagnostics':diagnostics,'historicalHeroRows':historical_rows})
   async def inspect(kind,slug):
    key=f'{kind}/{slug}/{w}'
    els=[]
@@ -175,7 +182,9 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
    slugs=await page.locator('#maker-groups .mini-card:not(.mini-card--soon) .cv-studio-card').evaluate_all("(els)=>els.map(e=>e.dataset.cvStudioSlug)")
    require(len(slugs)==len(vehicles) and set(slugs)==set(vehicles),'catalogue inventory')
   selected=a.slug or list(vehicles)
-  for slug in selected:await inspect('catalogue',slug)
+  for n,slug in enumerate(selected,1):
+   await inspect('catalogue',slug)
+   if n%10==0 or n==len(selected):checkpoint('catalogue',n)
   for _,page,_ in contexts:
    if js:
     await page.wait_for_timeout(2000)
@@ -190,11 +199,12 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
      card=page.locator(f'#maker-groups [data-cv-studio-slug="{slug}"]')
      data=await card.evaluate(original.CHECK_JS)
      require(data['src']==ORIGIN+vehicles[slug]['image'] and data['alt']==lock['labels'][slug] and data['natural']==lock['natural'][slug],'selected catalogue drift '+slug)
-  for slug in selected:
+  for n,slug in enumerate(selected,1):
    await asyncio.gather(*(navigate(page,f'/cars/{slug}.html') for _,page,_ in contexts))
    await inspect('hero',slug)
    if js:
     for _,page,_ in contexts:await original.check_no_worker(page)
+   if n%10==0 or n==len(selected):checkpoint('hero',n)
  except Exception as exc:failures.append(['profile',str(exc)])
  finally:
   await asyncio.gather(*(ctx.close() for ctx,_,_ in contexts),return_exceptions=True)
@@ -212,7 +222,7 @@ async def run(a):
  vehicles,lock=load_floor(a.floor,a.lock);local=load_detail_lock(a.lock.with_name('studio-catalogue-detail-lock-20261224.json'),lock)
  ref=reference_inventory(a,vehicles);ref_digest=sha(canonical(sorted((p,h) for p,(_,h) in ref.items())))
  print('C pinned paths',len(ref),ref_digest,flush=True)
- before=[stage_digest(p) for p in a.stage]
+ before=[stage_digest(p) for p in a.stage];a.reference_digest=ref_digest;a.stage_digests=before
  for p in a.stage:verify_stage(p,vehicles,lock)
  profiles=[(w,d,j) for w,d in original.CASES for j in (False,True) if not a.profile or f'{w}-{d}-{int(j)}' in a.profile]
  results=[];sem=asyncio.Semaphore(a.jobs)
@@ -221,14 +231,14 @@ async def run(a):
   async def one(w,d,j):
    async with sem:
     result=await profile(browser,a,vehicles,lock,local,ref,w,d,j);results.append(result)
-    a.output.write_text(json.dumps({'releaseAllowed':False,'complete':False,'referenceDigest':ref_digest,'stageDigests':before,'profiles':results})+'\n')
+    write_json_atomic(a.output,{'releaseAllowed':False,'complete':False,'referenceDigest':ref_digest,'stageDigests':before,'profiles':results})
   try:await asyncio.gather(*(one(*x) for x in profiles))
   finally:await browser.close()
  require([stage_digest(p) for p in a.stage]==before,'candidate changed during gate')
  for path,(p,h) in ref.items():require(sha(p.read_bytes())==h,'C reference changed '+path)
  complete=not a.slug and len(profiles)==12
  result={'pass':complete and all(not x['failures'] for x in results),'complete':complete,'releaseAllowed':False,'referenceDigest':ref_digest,'stageDigests':before,'externalRequestsAllowed':0,'profiles':results}
- a.output.write_text(json.dumps(result)+'\n')
+ write_json_atomic(a.output,result)
  return result
 if __name__=='__main__':
  p=argparse.ArgumentParser()
