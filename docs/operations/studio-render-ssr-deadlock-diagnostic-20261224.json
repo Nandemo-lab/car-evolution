@@ -1,0 +1,50 @@
+{
+  "status": "HOLD",
+  "baseMain": "253bc25bbd5e478275475e29416c20de6a0ee1f4",
+  "proposedGuard": "23b4070498d5d43b377427f48e60becea6349ade",
+  "fixedLockFilesUnchanged": true,
+  "diagnostic": {
+    "environment": "isolated Chromium /tmp/chromium; external network denied; actual live C root fetched via simple HTTP only; no ads or analytics",
+    "originalDeadlock": "JS-disabled page.evaluate(requestAnimationFrame) did not resolve within 20 seconds after load, scroll and decode succeeded",
+    "fix": "SSR synchronously flushes layout after the same 250/1250 ms waits, still takes actual screenshot; JS-enabled retains two animation frames with bounded 15s timeout; errors include slug, width, DPR, JS and sample",
+    "originalFullRun": "interrupted after confirmed deadlock; not a pass",
+    "CObservedHomeSha256": "950a0a6c6965c06c02a457fe96890e12a24486e583eb2ba4946678edb029e5c0",
+    "CObservedHomeMatchesFixedNormalizedHttpLock": true,
+    "partial375Dpr1JsFalse": [
+      {
+        "stage": "C",
+        "slug": "voxy",
+        "result": "pass",
+        "samples": 2
+      },
+      {
+        "stage": "candidate",
+        "slug": "voxy",
+        "result": "pass",
+        "samples": 2
+      },
+      {
+        "stage": "C",
+        "slug": "n-box",
+        "result": "fail",
+        "sample": 0,
+        "localGrayPatch": 18.89,
+        "threshold": 17,
+        "sharpnessRatio": 1.009
+      },
+      {
+        "stage": "candidate",
+        "slug": "n-box",
+        "result": "fail",
+        "sample": 0,
+        "localGrayPatch": 18.89,
+        "threshold": 17,
+        "sharpnessRatio": 1.009
+      }
+    ],
+    "conclusion": "Observed baseline also fails the same metric, not evidence of candidate-specific degradation; do not weaken thresholds or treat baseline failure as pass. Determine reference rendering/crop/environment differences under independent review before any release."
+  },
+  "productionWrite": false,
+  "ciStarted": false,
+  "paidAction": false
+}
