@@ -1366,21 +1366,23 @@ export function validateExactSpec(spec, generation, label) {
             ['length', 'width', 'height', 'wheelbase', 'turningRadius'].some(key => spec[key] !== undefined)) {
           report('Mitsubishi 1999 environmental report model column or unsupported body dimension differs')
         }
-      } else if (slug === 'pajero' && /^mitsubishi-202610-pajero-/.test(spec.id)) {
+      } else if (slug === 'pajero' && /^mitsubishi-2026(?:10|12)-pajero-/.test(spec.id)) {
         const announced = {
           'mitsubishi-202610-pajero-super-exceed-announced': ['SUPER EXCEED', 1910, 2460],
           'mitsubishi-202610-pajero-gsr-announced': ['GSR', 1900, 2400],
+          'mitsubishi-202612-pajero-exceed': ['EXCEED', 1910, 2420],
+          'mitsubishi-202612-pajero-gls': ['GLS', 1900, 2390],
         }
         const [trim, height, weight] = announced[spec.id] ?? []
         if (!trim || spec.source !== 'https://www.mitsubishi-motors.co.jp/lineup/pajero/spec/spe_02.html' ||
-            spec.releaseSource !== 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261029_1.html' ||
-            spec.sourceColumn !== `${trim} / 4WD / 3DA-LH3W / 7 / no sunroof / announced before sale` ||
-            !spec.grade.startsWith(`2026年10月 ${trim} `) || !spec.grade.includes('国内発売前') ||
+            spec.releaseSource !== 'https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261217_1.html' ||
+            spec.sourceColumn !== `${trim} / 4WD / 3DA-LH3W / 7 / no sunroof / domestic launch 2026-12-17` ||
+            !spec.grade.startsWith(`2026年12月 ${trim} `) || !spec.grade.includes('国内発売・サンルーフ非装着') ||
             spec.code !== '3DA-LH3W' || spec.length !== 4920 || spec.width !== 1925 ||
             spec.height !== height || spec.wheelbase !== 2870 || spec.turningRadius !== 5.8 ||
             spec.seats !== 7 || spec.weight !== weight || spec.drive !== '4WD' ||
             spec.fuelEconomy?.cycle !== 'WLTC' || spec.fuelEconomy.kmPerL !== 12.1)
-          report('Mitsubishi announced PAJERO grade differs from official table')
+          report('Mitsubishi domestic PAJERO grade differs from official table')
       } else if (slug === 'freed' && /^honda-200805-freed-/.test(spec.id)) {
         const column = spec.id === 'honda-200805-freed-g-seven-4wd' ?
           ['G', '4WD', 'DBA-GB4', 7, 1745, 1370, 14.0, '5AT'] :

@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "baseSource": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "parentEditorial": "a0e60a70fca137f134cad4a9e4e9038e1b3901cf",
+  "sourceBuildRoutes": 1043,
+  "publishedRoutes": 1018,
+  "localRawBuildOnly": true,
+  "targetedTestsPassed": 3,
+  "exactSpecs": 3171,
+  "compareAuditErrors": 0,
+  "approvedImagePaths": 85,
+  "approvedImageHashPass": 85,
+  "browserChecks": [
+    {
+      "width": 375,
+      "route": "/cars/pajero.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/pajero.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "route": "/cars/spacia.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/spacia.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "route": "/cars/vezel.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/vezel.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "route": "/spacia-mk53s-vs-mk94s.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/spacia-mk53s-vs-mk94s.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "route": "/vezel-2024-vs-2026.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/vezel-2024-vs-2026.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "route": "/choose-two-vehicles.html?leftCar=pajero&leftGeneration=4&rightCar=pajero&rightGeneration=4",
+      "status": 200,
+      "canonical": "https://carvista.jp/choose-two-vehicles.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "gradeCounts": [
+        4,
+        4
+      ],
+      "old": 0,
+      "gradeOk": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/cars/pajero.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/pajero.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/cars/spacia.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/spacia.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/cars/vezel.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/vezel.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/spacia-mk53s-vs-mk94s.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/spacia-mk53s-vs-mk94s.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/vezel-2024-vs-2026.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/vezel-2024-vs-2026.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "route": "/choose-two-vehicles.html?leftCar=pajero&leftGeneration=4&rightCar=pajero&rightGeneration=4",
+      "status": 200,
+      "canonical": "https://carvista.jp/choose-two-vehicles.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "gradeCounts": [
+        4,
+        4
+      ],
+      "old": 0,
+      "gradeOk": true,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/cars/pajero.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/pajero.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/cars/spacia.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/spacia.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/cars/vezel.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/vezel.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/spacia-mk53s-vs-mk94s.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/spacia-mk53s-vs-mk94s.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/vezel-2024-vs-2026.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/vezel-2024-vs-2026.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "route": "/choose-two-vehicles.html?leftCar=pajero&leftGeneration=4&rightCar=pajero&rightGeneration=4",
+      "status": 200,
+      "canonical": "https://carvista.jp/choose-two-vehicles.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "gradeCounts": [
+        4,
+        4
+      ],
+      "old": 0,
+      "gradeOk": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/cars/pajero.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/pajero.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/cars/spacia.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/spacia.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/cars/vezel.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/cars/vezel.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/spacia-mk53s-vs-mk94s.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/spacia-mk53s-vs-mk94s.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/vezel-2024-vs-2026.html",
+      "status": 200,
+      "canonical": "https://carvista.jp/vezel-2024-vs-2026.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "route": "/choose-two-vehicles.html?leftCar=pajero&leftGeneration=4&rightCar=pajero&rightGeneration=4",
+      "status": 200,
+      "canonical": "https://carvista.jp/choose-two-vehicles.html",
+      "overflow": false,
+      "missing": [],
+      "images": [],
+      "gradeCounts": [
+        4,
+        4
+      ],
+      "old": 0,
+      "gradeOk": true,
+      "errors": []
+    }
+  ],
+  "externalNetworkBlocked": true,
+  "seoLocksConflict": [
+    "/cars/spacia.html",
+    "/cars/vezel.html"
+  ],
+  "releaseAllowed": false,
+  "reason": "Raw build is not final stage. SEO observation bytes, protected contract, actual production-package rendered floor, budget and OWNER authorization remain required."
+}

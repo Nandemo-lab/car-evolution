@@ -336,9 +336,9 @@ test('YEAR FINDERは改良年を世代交代と誤認せず、併売・空白年
   assert.deepEqual(findGenerationsByYear(bySlug('corolla-cross'), 2020), [])
 })
 
-test('PAJERO発売予定車は初度登録年判定に混ぜずSUBARU車は型式検索できる', () => {
+test('PAJERO国内発売車は2026年の初度登録年判定に含めSUBARU車は型式検索できる', () => {
   const pajero = cars.find(car => car.slug === 'pajero')
-  assert.equal(findGenerationsByYear(pajero, 2026).some(item => item.title.includes('2026年モデル')), false)
+  assert.equal(findGenerationsByYear(pajero, 2026).some(item => item.title.includes('2026年モデル')), true)
   for (const [query, slug] of [['SLG','forester'], ['GUF','crosstrek'], ['VN5','levorg']]) {
     assert.equal(findModels(cars, query)[0].car.slug, slug)
   }
