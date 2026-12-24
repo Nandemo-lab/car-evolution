@@ -24,14 +24,20 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   // Dedicated vehicle opening illustrations have separate lineage; never mutate
   // or weaken the original 357/7 approved asset registries.
   const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-  const studio=new Map()
+  const studio=new Map(), historicalStudio=new Map()
   for(const [slug,p] of Object.entries(studioProfile.vehicles)){
     if(slug==='voxy'){if(p.image!==p.originalImage)errors.push('Voxy reference must remain original');continue}
-    const expected='/images/hero-studio-20261223/'+slug+'.webp'
+    const revised=['n-box','spacia'].includes(slug)
+    const expected='/images/hero-studio-20261223/'+slug+(revised?'-r2':'')+'.webp'
     if(p.image!==expected||!/^([a-f0-9]{64})$/.test(p.sha256)||p.originalImage===p.image)errors.push('dedicated studio asset not fully registered: '+slug)
     else studio.set(p.image.slice(1),p.sha256)
+    if(revised){
+      const historical='/images/hero-studio-20261223/'+slug+'.webp'
+      if(p.previousStudioImage!==historical||!/^([a-f0-9]{64})$/.test(p.previousStudioSha256)||p.previousStudioSha256===p.sha256)errors.push('historical studio lineage not fully registered: '+slug)
+      else historicalStudio.set(historical.slice(1),p.previousStudioSha256)
+    }else if(p.previousStudioImage||p.previousStudioSha256)errors.push('unexpected historical studio lineage: '+slug)
   }
-  if(studio.size!==42)errors.push('expected 42 dedicated studio illustrations')
+  if(studio.size!==42||historicalStudio.size!==2)errors.push('expected 42 active and 2 historical studio illustrations')
   if (entries.size !== 357) errors.push(`approved image manifest has ${entries.size} images, expected 357`)
   if (reviewed.size !== 7) errors.push(`reviewed TOP image manifest has ${reviewed.size} images, expected 7`)
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
@@ -52,7 +58,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
         errors.push(`vehicle guide image missing from build: ${entry} ${guide.href} ${guide.image}`)
     }
   }
-  for (const path of sourcePaths) if (!entries.has(path) && !reviewed.has(path) && !studio.has(path)) errors.push(`unapproved source image: ${path}`)
+  for (const path of sourcePaths) if (!entries.has(path) && !reviewed.has(path) && !studio.has(path) && !historicalStudio.has(path)) errors.push(`unapproved source image: ${path}`)
   // TOP-only assets are independent of the original 357 and have their own
   // manifest. Vite fingerprints hero output names, so verify their bytes too.
   const heroManifest = await readFile(join(root, 'docs/operations/top-hero-asset-sha256.txt'), 'utf8')
@@ -72,9 +78,9 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       } catch { errors.push(`independent TOP hero ${kind} missing: ${name}`) }
     }
   }
-  for (const path of builtPaths) if (!entries.has(path) && !reviewed.has(path) && !heroBuilt.has(path) && !studio.has(path)) errors.push(`unapproved build image: ${path}`)
+  for (const path of builtPaths) if (!entries.has(path) && !reviewed.has(path) && !heroBuilt.has(path) && !studio.has(path) && !historicalStudio.has(path)) errors.push(`unapproved build image: ${path}`)
   for (const path of entries.keys()) if (!sourcePaths.includes(path)) errors.push(`approved source image missing: ${path}`)
-  for (const [name, expected] of [...entries, ...reviewed, ...studio]) {
+  for (const [name, expected] of [...entries, ...reviewed, ...studio, ...historicalStudio]) {
     for (const [kind, dir] of [['source', sourceDir], ['build', buildDir]]) {
       let actual
       try { actual = createHash('sha256').update(await readFile(join(dir, name))).digest('hex') }
@@ -82,7 +88,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       if (actual !== expected) errors.push(`${kind} image changed: ${name}`)
     }
   }
-  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, dedicatedStudioVehicleImages:studio.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
+  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, dedicatedStudioVehicleImages:studio.size, historicalStudioImages:historicalStudio.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
 }
 
 if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {
