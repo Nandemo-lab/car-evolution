@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "approvedPreviewVersion": "3d869ad41b43f57e78c5e07be80dd2f4a1019926",
+  "verifiedBase": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "sourceFiles": {
+    "index.html": "381612e56e025c6a15913c202186664cf42ea0a1c4fd5add690256afd674b44e",
+    "public/carvista-monograph.css": "03d150bc293d02eb730df19a1df17454536cbad0648064fd87ada4e9071ceac5",
+    "public/carvista-review-polish.js": "13be1858a4f59cee501f3095d409a234e2d0056aa67aa832a4f3a5e28e4a10e6",
+    "public/fonts/Figtree-Variable.woff2": "f762ccad96f3168ccb67e343b2a25dc48a67f8ffefff4c3261f2cd7513ce81db",
+    "public/fonts/NotoSansJP-CV-01.woff2": "968638dd61d5820b12bb892886985824e271e91ddae98baeb72f8cb2abba69d8",
+    "public/fonts/NotoSansJP-CV-02.woff2": "56c5e364cb4bfb752c89029f981065c3292fc6b7a82c2bc006fa07146394ebbd",
+    "public/fonts/NotoSansJP-CV-03.woff2": "9e201f2f5ebe06ee680b8cceae0fd024239f29cb080835924c8dc8743b2ed6ba",
+    "public/fonts/OFL-Figtree.txt": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
+    "public/fonts/OFL-NotoSansJP.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "src/car-page.js": "f0d4557460734f4ef37e5490909c6ff796635e1f6561f14be91de5d605f27ae1",
+    "src/comparison-page.js": "7037dd2be8c41a78708833a0372c5a8c3f77a691f24338976d61839210f55ec4",
+    "src/ux-adventure.css": "9838c93d3591d08ba12c1ab398c945d4a6923934fa2d0c8de863f23ef29a2edf",
+    "vite.config.js": "3eadb6068049ffe9cea3ee028ad2a5b130cf65849e491ca626989f362df2d902"
+  },
+  "previewAssetAdaptation": "Only compare-standard-v1.preview.webp -> compare-standard-v1.png for existing production assets; preview isolation not imported.",
+  "ownerApprovalRequiredForDesignChanges": true,
+  "releaseAllowed": false,
+  "independentFloorMustPass": true
+}
