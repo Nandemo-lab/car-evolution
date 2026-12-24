@@ -1,0 +1,88 @@
+/* Private competition A: an understated automotive editorial, native controls intact. */
+body[data-cv-competition-a] {--a-ink:#f4f1ea;--a-bg:#111112;--a-panel:#1c1b1b;--a-muted:#c4bfb4;--a-gold:#e4c17d;--a-line:#413c34;background:var(--a-bg)!important}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-hero-layout{display:grid;grid-template-columns:minmax(220px,.32fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:32px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-copy{display:block!important}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-intro{display:block;margin:0}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-title{font-size:clamp(32px,3.2vw,48px)!important;line-height:1.28!important;letter-spacing:-.055em}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-title span{display:block}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-desc{line-height:1.8!important;margin-top:18px!important;font-size:16px!important}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit{background:none;padding:0;border-radius:0}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv5-exhibit-rail{border-bottom:1px solid var(--a-line);margin:0 0 13px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-head{grid-template-columns:1fr auto;gap:3px 7px;margin-bottom:10px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-head strong{font-size:22px;letter-spacing:.01em}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-question{font-size:14px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-pair{gap:8px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-item{background:#1f2021;border-radius:2px;position:relative}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-year-label{position:absolute;top:0;left:0;right:0;padding:9px 10px;background:transparent;z-index:1;pointer-events:none;gap:6px;min-height:0}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-year-label strong{font-size:clamp(24px,2.5vw,35px);font-weight:500}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-photo{aspect-ratio:3/2!important}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-cta{background:#1c1b1b;border-top:1px solid #383733;font-size:13px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-controls{justify-content:flex-start;padding:8px 0;margin:4px 0 0}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-controls button{min-height:44px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-controls>span{margin-right:8px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-actions{margin:4px 0}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-all{background:transparent!important;border:1px solid var(--a-gold);color:var(--a-gold)!important;font-weight:500;min-height:44px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv5-discover{margin-top:28px;padding:16px 0;border-top:1px solid var(--a-line);gap:14px 26px}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv5-discover .cv-home-actions{display:none}
+body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-directory{margin-top:16px;padding-top:26px}
+/* Quiet unified header, no redundant secondary breadcrumb. */
+body[data-cv-competition-a] :is(.cv14-site-nav .cv14-brand,#home.cv14-home .home-logo){font:700 26px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif!important;letter-spacing:-.025em!important}
+body[data-cv-competition-a] main.cv-comparison-workspace .guide-nav{display:none!important}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase]{max-width:1180px;width:min(1180px,calc(100% - 48px))!important;margin:0 auto;padding:0}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero{padding:30px 0 0!important;margin-bottom:14px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{font-size:clamp(26px,3.3vw,39px);letter-spacing:-.025em;line-height:1.35;margin-bottom:5px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero p{font-size:15px;margin-bottom:14px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes{max-width:none;gap:16px;border:0;border-radius:0;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes a{border:0!important;border-bottom:1px solid var(--a-line)!important;background:none!important;min-height:58px;padding:6px 0 10px;box-shadow:none}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes a[aria-current=true]{border-bottom:2px solid var(--a-gold)!important}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-steps{border:0;gap:12px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-step{padding:6px 0;min-height:44px;font-weight:500;border-bottom:1px solid var(--a-line)}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-step[aria-current=step]{border-bottom:2px solid var(--a-gold)}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-stage-status{font-size:14px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-choice-context{padding:8px 0}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:10px 26px;align-items:start}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>h2{grid-column:1/-1;margin:12px 0 1px;font-size:23px;line-height:1.4}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>button.cv14-try-example{grid-column:1;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:0!important;border:0!important;background:transparent!important;margin:0!important;text-align:left!important}
+body[data-cv-competition-a] .cv14-example-cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body[data-cv-competition-a] .cv14-example-cars img{width:100%!important;height:auto!important;aspect-ratio:1408/668;object-fit:contain}
+body[data-cv-competition-a] .cv14-example-label{padding:12px 0;border-top:1px solid var(--a-line);text-align:left;font-size:15px;line-height:1.6}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>#cv-compare-editor{grid-column:2}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] #custom-compare fieldset{border:0;border-top:1px solid var(--a-line);border-radius:0;background:none;padding:12px 0 0}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] #custom-compare legend{font-size:16px;padding:0 5px 0 0}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] #custom-compare label{margin:6px 0 10px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-answer{margin-top:32px}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-footer a{color:var(--a-muted)!important}
+@media(max-width:800px){
+ body[data-cv-competition-a] :is(.cv14-site-nav .cv14-brand,#home.cv14-home .home-logo){font-size:22px!important}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-hero-layout{display:block;padding-top:18px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-title{font-size:32px!important;letter-spacing:-.045em}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-desc{margin:8px 0 16px!important;font-size:14px!important}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit{margin:0}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-model-tabs{border:0}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-head strong{font-size:20px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-year-label{padding:5px 6px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-year-label strong{font-size:23px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-year-label span{font-size:11px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-controls{justify-content:flex-start;padding-top:5px}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-exhibit-controls>span{margin-right:auto}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv5-discover{margin-top:18px;padding-top:12px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase]{width:calc(100% - 32px)!important}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero{padding-top:17px!important;padding-bottom:0;margin:0 0 8px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{font-size:25px;letter-spacing:-.02em}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero p{font-size:14px;line-height:1.55;margin-bottom:10px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes{gap:14px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes a{min-height:54px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection{display:flex;flex-direction:column;gap:7px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>h2{font-size:21px;margin:7px 0 4px}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>button.cv14-try-example{gap:4px}
+ body[data-cv-competition-a] .cv14-example-label{font-size:14px;padding:7px 0;min-height:44px;display:flex;align-items:center}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] #cv-compare-editor{width:100%}
+ body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] #custom-compare fieldset{padding-top:5px}
+}
+/* Meaningful line breaks on narrow widths, not split Japanese words. */
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{max-width:none!important}
+body[data-cv-competition-a] main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1 span{white-space:nowrap;display:inline-block}
+@media(min-width:801px){
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .cv14-hero-layout{grid-template-columns:minmax(0,.41fr) minmax(0,1fr)}
+ body[data-cv-competition-a] #home.cv14-home[data-representative-home] .home-hero-title{font-size:clamp(24px,2.6vw,36px)!important}
+}

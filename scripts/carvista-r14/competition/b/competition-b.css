@@ -1,0 +1,105 @@
+/* B: discovery through existing images, unboxed gallery paired with easy comparisons. */
+#home.cv14-home[data-representative-home] .cv14-mast{max-width:1180px}
+#home.cv14-home[data-representative-home] .cv14-hero-layout{padding-top:18px}
+#home.cv14-home[data-representative-home] .cv14-intro{margin-bottom:11px}
+#home.cv14-home[data-representative-home] .home-hero-title{font-size:clamp(30px,3.05vw,44px)!important;font-weight:700;letter-spacing:-.025em}
+#home.cv14-home[data-representative-home] .cv14-exhibit{padding:0;background:transparent}
+#home.cv14-home[data-representative-home] .cv5-exhibit-rail{border-bottom:1px solid #4a4438;margin-bottom:12px}
+#home.cv14-home[data-representative-home] .cv14-model-tabs{gap:24px}
+#home.cv14-home[data-representative-home] .cv14-model-tabs button{font-weight:700;font-size:19px;min-height:50px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-head{margin:0 0 8px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-head strong{font-size:22px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-question{font-size:15px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-pair{gap:8px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-item{background:#1d1e20}
+#home.cv14-home[data-representative-home] .cv14-year-label{background:#252527;align-items:baseline;color:#f3f0eb;padding:9px 14px;min-height:48px}
+#home.cv14-home[data-representative-home] .cv14-year-label strong{font-size:clamp(26px,3.6vw,48px);color:#f3f0eb;font-weight:500}
+#home.cv14-home[data-representative-home] .cv14-exhibit-photo{aspect-ratio:2.05/1!important}
+#home.cv14-home[data-representative-home] .cv14-exhibit-cta{background:transparent;color:#e6c781;font-weight:700}
+#home.cv14-home[data-representative-home] .cv14-exhibit-actions{justify-content:flex-start;margin:8px 0 0}
+#home.cv14-home[data-representative-home] .cv14-exhibit-all{background:#e4c17d;color:#121212;min-width:240px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-note{margin-top:8px}
+#home.cv14-home[data-representative-home] .cv5-discover{border-top:1px solid #4a4438;margin-top:22px;padding:14px 0 0;grid-template-columns:1fr 1fr}
+#home.cv14-home[data-representative-home] .cv5-discover .home-shortcuts{gap:10px}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path{background:#1d1e20!important;padding:6px!important;border:0;border-radius:4px;min-height:56px}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path-copy{font-weight:700}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path-copy small{display:block!important;color:#bfbab0;font-size:11px}
+#home.cv14-home[data-representative-home] .cv5-discover .cv-home-actions>a{font-weight:700}
+#home.cv14-home[data-representative-home] .cv14-directory{margin-top:20px;padding-top:15px}
+@media(min-width:851px){
+#home.cv14-home[data-representative-home] .cv14-exhibit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#home.cv14-home[data-representative-home] .cv5-exhibit-rail,#home.cv14-home[data-representative-home] .cv14-exhibit-head,#home.cv14-home[data-representative-home] .cv14-exhibit-pair{grid-column:1/-1}
+#home.cv14-home[data-representative-home] .cv14-exhibit-note{grid-row:4;grid-column:1;margin-right:16px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-actions{grid-row:4;grid-column:2}
+#home.cv14-home[data-representative-home] .cv14-exhibit[data-expanded=true] .cv14-exhibit-pair{justify-self:center}
+}
+@media(max-width:850px){
+#home.cv14-home[data-representative-home] .cv14-hero-layout{padding-top:12px}
+#home.cv14-home[data-representative-home] .home-hero-title{font-size:30px!important;line-height:1.2!important}
+#home.cv14-home[data-representative-home] .home-hero-desc{font-size:14px!important}
+#home.cv14-home[data-representative-home] .cv14-exhibit{margin:0;padding:0}
+#home.cv14-home[data-representative-home] .cv5-exhibit-rail{margin-bottom:8px;border:0}
+#home.cv14-home[data-representative-home] .cv14-model-tabs{gap:1px;border-bottom:1px solid #4a4438}
+#home.cv14-home[data-representative-home] .cv14-model-tabs button{font-size:14px;min-height:44px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-controls span{font-size:13px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-head strong{font-size:17px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-question{font-size:13px}
+#home.cv14-home[data-representative-home] .cv14-year-label{padding:7px 8px;min-height:34px}
+#home.cv14-home[data-representative-home] .cv14-year-label strong{font-size:25px}
+#home.cv14-home[data-representative-home] .cv14-year-label span{font-size:13px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-photo{aspect-ratio:1.58/1!important}
+#home.cv14-home[data-representative-home] .cv14-exhibit-cta{font-size:13px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-actions{margin-top:8px}
+#home.cv14-home[data-representative-home] .cv14-exhibit-all{min-width:0}
+#home.cv14-home[data-representative-home] .cv5-discover{margin-top:15px;padding-top:12px}
+#home.cv14-home[data-representative-home] .cv5-discover .home-shortcuts{gap:5px!important}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path-copy small{font-size:10px}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path{min-height:50px;padding:7px 3px!important}
+}
+/* Comparison starts with actual visual experience, not a dense form. */
+main.cv-comparison-workspace[data-cv14-purchase]{--cmp-panel:#1d1e20;--cmp-inner:#171819;--cmp-border:#4a4438}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-nav{margin:8px 0!important;min-height:0!important;padding:0!important}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-nav a{font-size:13px;min-height:36px}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero{padding:8px 0 0!important;margin:0 0 15px!important}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.32;margin:0 0 8px}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero p{margin:0 0 14px;font-size:15px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes{display:grid;grid-template-columns:repeat(2,1fr)}
+main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes a{padding:11px 13px;min-height:64px;background:#202123;border-color:#4a4438}
+main.cv-comparison-workspace[data-cv14-purchase] .cv-ux-modes a[aria-current=true]{border-bottom:3px solid #e4c17d;background:#27251f}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-comparison-stages .cv-choice-context{padding:9px 0!important;margin-bottom:7px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-choose-panel{padding:0!important;margin:0!important}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>h2{margin:0 0 9px;font-size:23px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>button.cv14-try-example{display:grid!important;grid-template-columns:1fr;gap:0;background:#202123!important;border:0!important;padding:0!important;text-align:left!important;margin:0 0 15px!important;overflow:hidden}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-example-cars{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-example-cars img{width:100%!important;aspect-ratio:1.73/1;height:auto!important;object-fit:contain}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-example-label{display:block;background:#e4c17d;color:#1a1814!important;padding:12px 14px;text-align:left!important;font-size:15px;min-height:44px;font-weight:700}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-example-label::after{content:"　→"}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare fieldset{border:none!important;background:#202123;padding:12px!important;min-width:0}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare legend{font-size:16px;padding:0 4px}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare select{font-size:15px;min-height:46px;background:#151617;border-color:#777063}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare .cv-ux-form-actions button:not([type=submit]){border:0;background:transparent;color:#e4c17d}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare .cv-ux-form-actions button:disabled{opacity:1;color:#9b978e!important}
+@media(min-width:761px){
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection:not([hidden]){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:4px 26px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>h2{grid-column:1/-1}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>button.cv14-try-example{grid-row:2;grid-column:1}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>#cv-compare-editor{grid-row:2;grid-column:2}
+}
+@media(max-width:520px){
+main.cv-comparison-workspace[data-cv14-purchase] .guide-nav{margin:0!important}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{font-size:23px}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero p{font-size:14px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-visual-selection>h2{font-size:20px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-stage-status{font-size:13px}
+main.cv-comparison-workspace[data-cv14-purchase] .cv14-example-cars img{aspect-ratio:1.8/1}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare fieldset{padding:8px!important}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare select{font-size:14px}
+}
+/* Keep whole vehicle visible on desktop as in the approved gallery. */
+@media(min-width:851px){
+#home.cv14-home[data-representative-home] .cv14-exhibit-photo{aspect-ratio:3/1.8!important}
+#home.cv14-home[data-representative-home] .cv5-discover .home-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#home.cv14-home[data-representative-home] .cv5-discover .home-path{grid-column:auto!important}
+}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-hero h1{word-break:auto-phrase;text-wrap:balance}
+main.cv-comparison-workspace[data-cv14-purchase] .guide-nav{display:none!important}

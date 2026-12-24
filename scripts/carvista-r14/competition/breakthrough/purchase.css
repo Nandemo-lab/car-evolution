@@ -1,0 +1,23 @@
+/* Mobile: full-width native vehicle selectors. No duplicate fields or calculator. */
+@media(max-width:600px){
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-comparison-stages .cv-choice-context{padding:5px 0!important;margin:0!important}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-visual-selection>h2{font-size:19px;line-height:1.35;margin:4px 0 7px!important}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .guide-hero{margin-bottom:7px!important;padding-top:3px!important}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .guide-hero p{margin-bottom:8px!important;line-height:1.5}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-visual-selection>.cv14-try-example{display:grid!important;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:8px;padding:5px 8px!important;min-height:54px!important;margin:0 0 8px!important;background:#232321!important;border:1px solid #665c49!important}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-example-cars{width:100%;gap:2px;align-items:center}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-example-cars img{width:100%!important;aspect-ratio:1.7/1!important;height:auto!important;object-fit:contain!important}
+main.cv-comparison-workspace[data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-example-label{background:transparent;color:#e9ca89!important;font-size:13px;line-height:1.4;padding:4px 0!important;min-height:0;text-wrap:balance}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-ux-selection{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] fieldset{padding:4px 10px 9px!important;display:grid;gap:4px;border:1px solid #3c3b37!important;background:#1c1d1e;min-width:0}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] fieldset.cv-choice-filled{border-color:#ac955e!important}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] legend{font-size:15px;line-height:1.4;padding:0 4px}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] label:not([hidden]){display:grid!important;grid-template-columns:minmax(44px,auto) minmax(0,1fr);align-items:center;gap:3px 8px;margin:0!important;font-size:13px;line-height:1.45}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] label:not([hidden]) select{grid-column:2;min-height:44px!important;font-size:14px;padding:6px 9px!important;max-width:none;min-width:0}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] label:not([hidden]) .cv-selected-name{grid-column:2;margin:0;line-height:1.45;font-size:12px}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-selection-preview:not([hidden]){display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-selection-preview:not([hidden]) figcaption{margin:0;font-size:12px}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-ux-form-actions{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important;margin:8px 0 0!important;padding:6px 0;background:#101113;position:static;align-items:center}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-ux-form-actions button{width:auto!important;margin:0;max-width:100%;font-size:13px;min-height:44px;padding:7px 10px}
+main.cv-comparison-workspace[data-cv14-purchase] #custom-compare[data-cv-breakthrough] .cv-ux-form-actions button[type=submit]{min-height:46px;font-size:15px}
+}

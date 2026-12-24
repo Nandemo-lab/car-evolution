@@ -1,0 +1,18 @@
+/* Compact visual navigation and readable secondary information. No hero image
+   size, ratio, asset, position, filter, background or annotated coordinates changed. */
+body[data-cv-selected-design] :is(.family-car-caption,.family-seat-scope,.family-metric-table caption,.family-seat-test p,.cv-rep-compare-help,.generation-quick-facts dt,.timeline-year,.cv-rep-filmstrip .timeline-model,.discovery-card-maker,.cv-rep-reading-item p,.page-references-note,.home-search-hint,.home-card-meta,.cv-rep-home-visual-note){color:#d3cfc6!important}
+body[data-cv-selected-design] :is(.family-visual-title,.cv-rep-gallery-heading,.next-discovery-heading h2,.vehicle-guides-heading h2){letter-spacing:-.025em!important}
+body[data-cv-selected-design="article"] .family-car-figure details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+body[data-cv-selected-design="vehicle"] #car-page .generation-quick-guide-points{gap:0!important}
+body[data-cv-selected-design="vehicle"] #car-page .generation-quick-guide-points>*{border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid #504b42!important;padding:14px 0!important}
+body[data-cv-selected-design="vehicle"] #car-page .generation-quick-guide-points strong{font-size:16px!important;color:#f3f0e9!important}
+body[data-cv-selected-design="vehicle"] #car-page .generation-quick-guide-points p{color:#d3cfc6!important;line-height:1.65!important}
+@media(max-width:699px){
+ body[data-cv-selected-design="vehicle"] #car-page[data-cv-representative-ready="true"] :is(.cv-ux-vehicle-actions,.cv14-vehicle-nav){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 4px!important;padding:0 10px!important}
+ body[data-cv-selected-design="vehicle"] #car-page[data-cv-representative-ready="true"] :is(.cv-ux-vehicle-actions,.cv14-vehicle-nav) a{font-size:12px!important;line-height:1.35!important;padding:4px 2px!important;min-height:44px!important}
+ body[data-cv-selected-design="vehicle"] #car-page[data-cv-representative-ready="true"] .cv-rep-gallery{padding-top:12px!important}
+ body[data-cv-selected-design="vehicle"] #car-page .cv-rep-gallery-heading{margin-bottom:3px!important}
+ body[data-cv-selected-design="vehicle"] #car-page .timeline-heading{gap:5px!important;margin-bottom:7px!important}
+ body[data-cv-selected-design="vehicle"] #car-page .cv-rep-gallery .timeline-heading>div>span{font-size:13px!important;color:#d3cfc6!important;line-height:1.4!important}
+ body[data-cv-selected-design="vehicle"] #car-page .cv-rep-gallery .timeline-heading .cv-generation-detail-link{font-size:13px!important;line-height:1.4!important}
+}
