@@ -264,3 +264,46 @@ body{margin:0;background:var(--cv-paper);color:var(--cv-ink);font-family:Zen,'Hi
 .cv-mobile-pair .cv-mobile-years,.cv-mobile-pair .cv-mobile-view,.cv-mobile-pair .cv-mobile-control{display:none}
 .cv-mobile-pair .cv-mobile-pair-toggle{margin-bottom:4px}
 }
+/* Final exhibit composition: the vehicle is the interaction surface. The
+   catalogue's independently verified asset frame is not changed. */
+.cv-phrase{display:inline-block;white-space:nowrap}
+.cv-clean-home .cv-discovery-text h2{overflow-wrap:normal;word-break:keep-all}
+.cv-exhibit-note{font-size:13px;line-height:1.55;color:#d3cabb}
+.cv-clean-home .cv-discovery-note{font-size:13px;color:#625b50}
+.cv14-exhibit[data-cv14-model-active="voxy"] .cv-photo{aspect-ratio:3/2}
+.cv-mobile-loading{display:none}
+@media(max-width:600px){
+  .cv-title-row{margin:15px 0 11px}
+  .cv-title-row>p{font-size:14px;line-height:1.5;margin-top:6px}
+  .cv-early-search{margin-bottom:10px}
+  .cv-selector{padding:8px 0 3px}
+  .cv14-exhibit-head{margin:0 0 2px}
+  .cv-tabs{border-bottom:1px solid #77756a;gap:0}
+  .cv-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;font-size:14px}
+  .cv-tabs button[aria-pressed=true]{color:var(--cv-gold);background:#ffffff0c;border-color:var(--cv-gold)}
+  .cv-mobile-years{padding:8px 0 4px;font-size:28px}
+  .cv-mobile-view{margin-inline:-16px;width:calc(100% + 32px);aspect-ratio:1408/668;background:#1c2023}
+  .cv14-exhibit[data-cv14-model-active="voxy"] .cv-mobile-view{aspect-ratio:3/2}
+  .cv-mobile-view:focus-within{outline:2px solid var(--cv-gold);outline-offset:2px}
+  .cv-mobile-divider{width:2px;z-index:2}
+  .cv-mobile-divider::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#161811;color:var(--cv-gold);border:2px solid var(--cv-gold);font-family:Arial,sans-serif;font-size:24px;font-weight:700;box-shadow:0 2px 6px #0008}
+  .cv-mobile-view input[type=range]{position:absolute;z-index:3;top:calc(50% - 30px);left:-21px;width:calc(100% + 42px);margin:0;height:60px;opacity:.001;cursor:ew-resize;touch-action:pan-y}
+  .cv-mobile-loading-state .cv-mobile-loading{display:grid;place-items:center;position:absolute;inset:0;background:#1d2022;color:#e8d9bd;font-size:14px;z-index:5}
+  .cv-mobile-control{justify-content:space-between;gap:5px;margin:0 0 3px}
+  .cv-mobile-control label{font-size:13px;white-space:normal;line-height:1.35}
+  .cv-mobile-pair-toggle{font-size:14px!important;flex:none;text-align:right}
+  .cv-mobile-pair .cv-mobile-control{display:flex;justify-content:flex-end}
+  .cv-mobile-pair .cv-mobile-control label{display:none}
+  .cv-mobile-pair .cv-mobile-pair-toggle{margin:0}
+  .cv-gallery-controls{gap:8px;padding-top:5px}
+  .cv14-exhibit-question{font-size:16px;line-height:1.35;margin:0 0 6px}
+  .cv-years button{font-size:14px}
+  .cv-year-target{font-size:12px}
+  .cv-exhibit-note{font-size:12px;margin-top:10px}
+  .cv-clean-home .cv-discovery-text h2{font-size:clamp(25px,7.2vw,32px);letter-spacing:-.035em}
+  .cv-clean-home .cv-discovery-text p{font-size:15px}
+  .cv-clean-home .cv-discovery-model{font-size:15px}
+  .cv-clean-home .cv-discovery-detail,.cv-clean-home .cv-discovery-note{font-size:13px}
+  .cv-heritage-copy h2{font-size:clamp(31px,8vw,38px);line-height:1.2}
+  .home-evolution-grid .roadbook-story-action{font-size:12px}
+}

@@ -238,3 +238,60 @@ td,th{padding:8px}
 }
 .cp-no-match{background:#eee7d6;border-left:3px solid #a98135;padding:13px 14px;margin:12px 0}
 .cp-no-match p{font-size:14px;margin-top:0}
+/* Resume the actual journey ahead of generic examples and input controls. */
+.cp-resolving-journey [data-cp-empty-example]{display:none!important}
+.cp-visual[data-cp-has-result="true"]>.cp-visual-example{display:none!important}
+.cp-visual[data-cp-has-result="true"] #custom-compare-result{margin-top:0;padding-top:0;border-top:0}
+.cp-visual[data-cp-has-result="true"] .cv-compare-select{margin-top:18px}
+.cp-visual[data-cp-has-result="true"] .cp-stagehead{margin-bottom:12px}
+.cp-buy[data-cp-has-candidates="true"] #verified-vehicle-finder>h2,
+.cp-buy[data-cp-has-candidates="true"] #verified-vehicle-finder>p{display:none}
+.cp-buy[data-cp-has-candidates="true"] #verified-vehicle-finder{margin-top:0}
+.cp-buy[data-cp-has-candidates="true"] .candidate-shortlist h3{margin-top:0}
+.cp-buy[data-cp-has-candidates="true"] .candidate-shortlist{border-bottom:1px solid var(--rule)}
+.cv-result-vehicles .guide-visual{display:flex;flex-direction:column}
+.cv-result-vehicles .guide-visual img{order:-1}
+.cv-result-vehicles .guide-visual figcaption{line-height:1.5}
+[data-planning-result]:has(.cv-own-overview){scroll-margin-top:15px;margin-bottom:24px}
+@media(max-width:700px){
+ .cp-content{padding-top:14px}
+ .cp-steps{margin-bottom:10px}
+ .cp-steps a{font-size:12px;line-height:1.35;min-height:44px}
+ .cp-stagehead{border:0;padding-bottom:0;margin-bottom:10px}
+ .cp-stagehead h2{font-size:22px}
+ .cp-visual[data-cp-has-result="true"] .cp-stagehead p{display:none}
+ .cp-visual[data-cp-has-result="true"] #custom-compare-result>h2{font-size:22px;margin:0 0 8px}
+ .cv-result-vehicles .guide-visual figcaption{margin:6px 0;font-size:11px;line-height:1.45}
+ .cv-result-vehicles .guide-visual figcaption strong{font-size:14px}
+ .cv-result-vehicles,.cv-ux-image-pair{gap:5px}
+ .cv-ux-quick-diff{margin:10px 0}
+ .cv-ux-quick-diff li{padding:9px 10px}
+ .cv-ux-quick-diff li>strong{font-size:18px}
+ .cv-diff-label{font-size:13px}
+ .cv-result-actions{margin:10px 0}
+ .cv-result-actions>a{flex:1 1 100%;padding:5px 10px}
+ .cv-clean-purchase .cv-candidate-extra{margin:0!important}
+ [data-candidate-list] li{gap:3px 9px;padding:9px 0}
+ [data-candidate-list] li>strong{font-size:15px}
+ [data-candidate-list] .cv-candidate-remove{font-size:12px;padding:4px 9px}
+}
+
+/* The carried actual shortlist is now an image-led decision panel. */
+[data-candidate-list] ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+[data-candidate-list] li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0 0 14px;border-bottom:2px solid #b7a685}
+.cv-confirmed-car-photo{margin:0 -1px 4px;min-width:0}
+.cv-confirmed-car-photo img{display:block;width:100%;aspect-ratio:1408/668;object-fit:contain;background:#171717}
+.cv-confirmed-car-photo figcaption{font-size:12px;color:#62594d;line-height:1.45;margin:4px 0}
+[data-candidate-list] li>strong{font-size:18px;line-height:1.4}
+[data-candidate-list] li>.cv-candidate-remove{align-self:flex-end;min-height:38px}
+[data-candidate-list] .cv-direct-planning{display:flex;justify-content:center;align-items:center;min-height:54px;padding:12px 18px;margin:16px 0;text-decoration:none;font-size:17px}
+@media(max-width:699px){
+ [data-candidate-list] ol{grid-template-columns:minmax(0,1fr);gap:14px}
+ [data-candidate-list] li:has(.cv-confirmed-car-photo){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:7px 12px}
+ [data-candidate-list] li>.cv-confirmed-car-photo{grid-row:1/4;grid-column:1}
+ [data-candidate-list] li>strong,[data-candidate-list] li>span,[data-candidate-list] li>.cv-candidate-remove{grid-column:2}
+ [data-candidate-list] li>.cv-candidate-extra{grid-column:1/-1;margin:0}
+ [data-candidate-list] li>strong{font-size:14px}
+ [data-candidate-list] li>.cv-candidate-remove{justify-self:end}
+ .cv-confirmed-car-photo figcaption{font-size:11px}
+}

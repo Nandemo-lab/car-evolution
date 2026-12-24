@@ -3,18 +3,43 @@
  const root=document.querySelector('.cv-clean-purchase');if(!root)return;
  const q=s=>root.querySelector(s),visual=q('.cp-visual'),buy=q('.cp-buy'),form=q('#custom-compare');
  const visualResult=q('#custom-compare-result');
+ const params=new URLSearchParams(location.search);
+ let ready=false,autoCompared=false;
+ const hasCarriedInput=()=>[...form.querySelectorAll('select[name$="Car"]')].some(el=>Boolean(el.value));
  function updateEmpty(){
+   const filled=Boolean(visualResult.querySelector('.cv-result-vehicles'));
    visualResult.hidden=visualResult.textContent.trim()==='比較結果2台を選んで比較してください。';
+   visual.dataset.cpHasResult=String(filled);
+   q('.cp-visual-example').hidden=filled||hasCarriedInput();
  }
  updateEmpty();new MutationObserver(updateEmpty).observe(visualResult,{childList:true,subtree:true});
- function showSearchFirst(){
+ form.addEventListener('change',updateEmpty);
+ function updateShortlist(){
    const section=q('#verified-vehicle-finder'),finder=section?.querySelector('details.comparison-notebook:not(#buyer-planning)'),shortlist=section?.querySelector('.candidate-shortlist');
-   if(!finder||!shortlist||shortlist.querySelector('[data-list-remove]'))return;
-   if(section.dataset.cpSearchFirst)return;
-   section.dataset.cpSearchFirst='true';
-   finder.open=true;shortlist.before(finder);
-   const plan=section.querySelector('#buyer-planning');if(plan)shortlist.after(plan);
+   if(!finder||!shortlist)return;
+   const selected=Boolean(shortlist.querySelector('[data-list-remove]'));
+   buy.dataset.cpHasCandidates=String(selected);
+   q('.cp-cost-example').hidden=selected||Boolean(params.get('vehicleQuery'));
+   const plan=section.querySelector('#buyer-planning');
+   if(selected){
+     if(section.firstElementChild!==shortlist)section.prepend(shortlist);
+     if(plan&&plan.previousElementSibling!==shortlist)shortlist.after(plan);
+     delete section.dataset.cpSearchFirst;
+   }else if(!section.dataset.cpSearchFirst){
+     section.dataset.cpSearchFirst='true';finder.open=true;shortlist.before(finder);
+     if(plan)shortlist.after(plan);
+   }
  }
+ function settleJourney(){
+   updateEmpty();updateShortlist();
+   if(!ready)return;
+   document.documentElement.classList.remove('cp-resolving-journey');
+   const compare=q('[data-compare-shortlist]:not(:disabled)');
+   if(!autoCompared&&params.has('candidates')&&!params.has('vehicleQuery')&&!location.hash&&!visualResult.querySelector('.cv-result-vehicles')&&compare){
+     autoCompared=true;compare.click();
+   }
+ }
+ function showSearchFirst(){updateShortlist();}
  function selectMode(){
    const purchase=['#verified-vehicle-finder','#buyer-planning','#cp-calculation-result'].includes(location.hash);
    visual.hidden=purchase;buy.hidden=!purchase;
@@ -52,7 +77,7 @@
  },true);
  function enhancePlanning(){
    const plan=q('#buyer-planning');if(!plan||plan.dataset.cpEnhanced)return false;
-   const incoming=new URLSearchParams(location.search).get('vehicleQuery');
+   const incoming=params.get('vehicleQuery');
    const input=q('[name=vehicleQuery]');
    const finder=input?.closest('details.comparison-notebook');
    const catalogNote=finder?.querySelector('.cv-catalog-note');
@@ -74,7 +99,16 @@
        const message=document.createElement('p');message.textContent='この世代で確認済みの試算対象仕様が見つからない場合は、車名全体から探せます。';
        const broader=document.createElement('button');broader.type='button';broader.textContent=base+' の全世代から探す';
        fallback.append(message,broader);results.after(fallback);
-       function updateFallback(){fallback.hidden=input.value!==incoming||results.querySelector('li')!==null||!results.textContent.trim();}
+       let displayedUnavailable=false;
+       function updateFallback(){
+         const noEligible=results.querySelector('.cv-catalog-count strong')?.textContent.trim()==='0件';
+         const isOriginal=input.value===incoming;
+         const toggle=results.querySelector('[data-toggle-unavailable][aria-expanded="false"]');
+         fallback.hidden=!isOriginal||(!noEligible&&results.querySelector('li')!==null)||!results.textContent.trim();
+         // Historical generations with verified specs but no supported cost
+         // data should show their real specifications and reasons, not an empty result.
+         if(isOriginal&&noEligible&&toggle&&!displayedUnavailable){displayedUnavailable=true;toggle.click();}
+       }
        new MutationObserver(updateFallback).observe(results,{childList:true,subtree:true});
        input.addEventListener('input',updateFallback);
        broader.addEventListener('click',()=>{input.value=base;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
@@ -98,17 +132,23 @@
      selected.hidden=items.length===0;
    };
    summary.after(selected);selected.after(sourceNote);
-   new MutationObserver(refresh).observe(q('[data-candidate-list]'),{childList:true,subtree:true});refresh();
+   const refreshContext=()=>{refresh();settleJourney();};
+   new MutationObserver(refreshContext).observe(q('[data-candidate-list]'),{childList:true,subtree:true});refreshContext();
    const result=plan.querySelector('[data-planning-result]');result.id='cp-calculation-result';
    new MutationObserver(()=>{if(result.querySelector('.cv-own-overview')){
+     const planForm=plan.querySelector('[data-planning-form]');
+     if(planForm&&result.nextElementSibling!==planForm)planForm.before(result);
      for(const a of buy.querySelectorAll('.cp-steps a'))a.removeAttribute('aria-current');
      buy.querySelector('.cp-steps a[href="#cp-calculation-result"]').setAttribute('aria-current','step');
    }}).observe(result,{childList:true,subtree:true});
    return true;
  }
+ document.addEventListener('cv-purchase-ready',()=>{ready=true;settleJourney();});
+ if(q('[data-candidate-list]'))ready=true;
  if(!enhancePlanning()){
    const observer=new MutationObserver(()=>{if(enhancePlanning())observer.disconnect()});observer.observe(root,{childList:true,subtree:true});
- }
+ }else settleJourney();
+ window.addEventListener('load',()=>{document.documentElement.classList.remove('cp-resolving-journey');settleJourney();},{once:true});
  root.addEventListener('click',e=>{
    const a=e.target.closest('a[href="#buyer-planning"],a[href="#verified-vehicle-finder"]');
    if(a){visual.hidden=true;buy.hidden=false;document.dispatchEvent(new CustomEvent('cv-purchase-mode',{detail:{purchase:true}}));}

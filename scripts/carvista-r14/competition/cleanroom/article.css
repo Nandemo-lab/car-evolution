@@ -198,3 +198,65 @@ body {margin:0;background:var(--cv-paper);color:var(--cv-ink);font-family:Zen,'H
 }
 .cv-article-prefill{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#1b1d18;background:#e4c17d;padding:12px 16px;min-height:48px;text-decoration:none;font-weight:700;font-size:14px;line-height:1.45;margin:14px 0 0}
 .cv-article-prefill:hover,.cv-article-prefill:focus-visible{background:#cfad6b}
+
+/* The family's use case, not the vehicle's face or exterior dimensions, is the
+   opening comparison. A CSS schematic deliberately represents only check zones. */
+.cv-article-answer{grid-template-columns:minmax(100px,1fr) minmax(0,4fr);padding:22px 0 20px;gap:20px;border:0}
+.cv-article-answer h2{font-size:21px;line-height:1.45;letter-spacing:0;color:#71501c;margin:0}
+.cv-article-answer p{font-size:clamp(17px,1.8vw,21px);line-height:1.65}
+.cv-family-test{background:#ede8dd;border-block:1px solid #c8bfae;padding:24px 30px;margin:0 0 28px}
+.cv-family-test-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cv-family-test-title h2{margin:0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.3}
+.cv-family-test-title a{font-size:14px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cv-family-test-body{display:grid;grid-template-columns:minmax(180px,.9fr) minmax(0,2fr);gap:clamp(22px,4vw,65px);align-items:start}
+.cv-family-diagram{margin:0;max-width:330px}
+.cv-family-diagram-plan{margin:auto;max-width:260px;position:relative;padding:6px 15px 11px;background:#282926;color:#f9f6ec;border:1px solid #776a53;border-radius:54px 54px 13px 13px}
+.cv-family-diagram-front{text-align:center;color:#f1d9a7;font-size:12px;font-weight:700;margin:0 0 4px}
+.cv-family-diagram-zone{display:grid;grid-template-columns:minmax(48px,1fr) repeat(2,minmax(28px,1fr));gap:8px;align-items:center;min-height:37px;padding:2px 0;border-top:1px dashed #77766e}
+.cv-family-diagram-zone>span{font-size:12px;font-weight:700;white-space:nowrap}
+.cv-family-diagram-zone i{position:relative;display:block;min-width:24px;max-width:50px;justify-self:center;width:80%;height:24px;font-style:normal}
+.cv-family-seat{background:#686a63;border-radius:3px 3px 6px 6px;border:1px solid #a5a69f}
+.cv-family-seat::before,.cv-family-child-seat::before{content:"";position:absolute;height:4px;left:2px;right:2px;top:2px;border-radius:2px;background:#c2c3bb}
+.cv-family-child-seat{background:#d5b16e;border:2px solid #ffdc9b;border-radius:9px 9px 4px 4px}
+.cv-family-child-seat::before{background:#6f521d}
+.cv-family-diagram-zone b{position:absolute;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;top:2px;right:-8px;font-size:12px;font-weight:700;background:#f1d9a7;color:#25241d;box-shadow:0 0 0 2px #282926;line-height:1}
+.cv-family-route{text-align:center;color:#f1d9a7;font-size:22px;line-height:24px;border:1px dashed #d5b16e;border-radius:8px}
+.cv-family-route b{right:50%;transform:translateX(50%)}
+.cv-family-cargo i{grid-column:2/-1;width:80%;max-width:100px;background:#6d6657;border:1px solid #d5b16e;border-radius:3px}
+.cv-family-luggage::before{content:"";position:absolute;left:35%;right:35%;height:5px;top:-5px;border:1px solid #d5b16e;border-bottom:0;border-radius:3px 3px 0 0}
+.cv-family-diagram figcaption{font-size:12px;line-height:1.5;color:#565047;margin-top:8px}
+.cv-family-check-list{counter-reset:cv-check;list-style:none;margin:0;padding:0}
+.cv-family-check-list li{counter-increment:cv-check;position:relative;margin:0;padding:10px 0 12px 40px;border-bottom:1px solid #bcb3a2}
+.cv-family-check-list li:first-child{padding-top:0}
+.cv-family-check-list li:last-child{border:0;padding-bottom:0}
+.cv-family-check-list li::before{content:counter(cv-check);position:absolute;display:grid;place-items:center;left:0;top:11px;width:28px;height:28px;background:#25241f;color:#f5d9a5;font-weight:700;border-radius:50%;font-size:16px}
+.cv-family-check-list li:first-child::before{top:2px}
+.cv-family-check-list strong,.cv-family-check-list span{display:block;line-height:1.45}
+.cv-family-check-list strong{font-size:clamp(18px,2vw,24px)}
+.cv-family-check-list span{margin-top:4px;font-size:15px;color:#504a3f}
+.cv-article-lead-note,.cv-article-image-caution,.cv-article-caption-notes p{font-size:13px}
+.cv-article-photo-expand>span{font-size:13px}
+.cv-article-car-figure figcaption{font-size:12px}
+@media(max-width:600px){
+  .cv-article-answer{display:block;padding:14px 0 18px}
+  .cv-article-answer h2{font-size:17px;margin:0 0 4px}
+  .cv-article-answer p{font-size:16px;line-height:1.6}
+  .cv-family-test{padding:14px 12px 16px;margin:0 -7px 22px}
+  .cv-family-test-title{display:block;position:relative;margin-bottom:6px}
+  .cv-family-test-title h2{font-size:21px}
+  .cv-family-test-title a{font-size:13px}
+  .cv-family-test-body{grid-template-columns:minmax(110px,.9fr) minmax(0,1.2fr);gap:12px}
+  .cv-family-diagram-plan{padding:8px 6px 9px;border-radius:30px 30px 10px 10px}
+  .cv-family-diagram-zone{gap:3px;grid-template-columns:minmax(32px,1fr) repeat(2,minmax(18px,.9fr));min-height:37px}
+  .cv-family-diagram-zone>span{font-size:11px}
+  .cv-family-diagram-zone i{min-width:18px}
+  .cv-family-diagram figcaption{font-size:12px;line-height:1.5}
+  .cv-family-check-list li{padding:10px 0 11px 27px}
+  .cv-family-check-list li::before{width:20px;height:20px;font-size:13px}
+  .cv-family-check-list strong{font-size:15px}
+  .cv-family-check-list span{font-size:13px;line-height:1.5}
+  .cv-article-car-label p{font-size:12px;word-break:break-word}
+  .cv-article-car-label{height:auto;min-height:90px}
+  .cv-article-photo-expand>span{font-size:12px}
+  .cv-article-caption-notes p,.cv-article-car-figure figcaption,.cv-article-lead-note,.cv-article-image-caution{font-size:12px}
+}

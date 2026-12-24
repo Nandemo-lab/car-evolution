@@ -29,15 +29,18 @@ def transform(source):
     purchase=work.xpath('./div[@class="cp-buy"]')[0]
     visual.append(f('<div><nav class="cp-steps" aria-label="比較の手順"><a href="#custom-compare" aria-current="step">1　車両を選ぶ</a><a href="#custom-compare-result">2　違いを知る</a><a href="#verified-vehicle-finder">3　費用を試算</a></nav><div class="cp-stagehead"><h2>外観・性能を比べる</h2><p>比べたい車種と世代を2台選択。</p></div></div>'))
     sample=f('''<button class="cp-visual-example" type="button"><span class="cp-example-pair"><img src="/images/cars/n-box/gen1-2011.webp" alt="" width="1408" height="668"><img src="/images/cars/n-box/gen3-2023.webp" alt="" width="1408" height="668"></span><span class="cp-example-insight"><strong>初代と現行のN-BOXは、どこが違う？</strong><span class="cp-example-metric"><span>公表全長</span><b>3,395 <small>mm</small></b><span>変わらず</span></span><small>2015年11月 C FFと2023年10月 0.66L FFの確認済み仕様</small><span class="cp-example-cta">実際の比較結果を見る →</span></span></button>''')
-    visual.append(sample);visual.append(select);visual.append(result)
+    result.set('hidden','hidden')
+    visual.append(sample);visual.append(result);visual.append(select)
     purchase.append(f('<div><nav class="cp-steps" aria-label="購入比較の手順"><a href="#verified-vehicle-finder" aria-current="step">1　候補を選ぶ</a><a href="#buyer-planning">2　条件を入力</a><a href="#cp-calculation-result">3　試算結果</a></nav><div class="cp-stagehead"><h2>購入・維持費を比べる</h2><p>費用試算に対応する2〜3台を選び、同じ条件で計算します。</p></div></div>'))
     keys='voxy:3:toyota-202605-voxy-hybrid-sg-ff-7,noah:3:toyota-202605-noah-hybrid-sg-ff-seven'
     example=f('''<a class="cp-visual-example cp-cost-example" target="_blank" rel="noopener noreferrer" href="/choose-two-vehicles.html?'''+urlencode({'candidates':keys})+'''#buyer-planning"><span class="cp-example-pair"><img src="/images/cars/voxy/gen4-2022.webp" alt="" width="1408" height="668"><img src="/images/cars/noah/gen4-2022.webp" alt="" width="1408" height="668"></span><span class="cp-example-insight"><strong>購入した後、5年間でいくら違う？</strong><span class="cp-example-metric"><span>年間費用</span><b>＋</b><span>5年の差引負担</span></span><small>VOXYとNOAH 2026年5月 S-G ハイブリッドFF 7人乗り、見積額は自分で入力</small><span class="cp-example-cta">対象の2台で試算する（別タブ） →</span></span></a>''')
     purchase.append(example);purchase.append(buy);main.append(work)
+    sample.set('data-cp-empty-example','visual');example.set('data-cp-empty-example','purchase')
     more=f('<div class="cp-wrap cp-more"></div>');more.append(guide);more.append(footer);main.append(more)
     head=d.xpath('//head')[0]
     for x in head.xpath('.//link[@rel="stylesheet"] | .//style'): x.getparent().remove(x)
     head.append(f('<link rel="stylesheet" href="/cv-clean-purchase.css">'))
+    head.append(f('<script>if(/(?:^|[?&])(?:leftCar|rightCar|candidates|vehicleQuery)=/.test(location.search))document.documentElement.classList.add("cp-resolving-journey")</script>'))
     body=d.xpath('//body')[0]
     for x in body.xpath('./header[contains(@class,"mobile-site-header")] | ./button[contains(@class,"mobile-scroll-top")]'):x.set('hidden','hidden')
     body.append(f('<script defer src="/cv-clean-purchase.js"></script>'))

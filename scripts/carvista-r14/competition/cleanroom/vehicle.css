@@ -206,3 +206,55 @@ body[data-cv-clean-vehicle]>section{width:min(calc(100% - 48px),1120px);margin:2
  .cv-vehicle-mobile-menu summary>span{display:block;width:20px;height:2px;background:#f9f6ec}
  .cv-vehicle-tools .cv-vehicle-cost-cta{flex:1 0 100%}
 }
+
+/* Use one visual workspace and a stable chapter strip; preserve studio hero bounds. */
+.cv-vehicle-chapters{position:sticky;top:0;z-index:8;background:#151515;isolation:isolate}
+.cv-vehicle-chapters a[aria-current=location]{color:var(--cv-gold);box-shadow:inset 0 -3px var(--cv-gold)}
+.cv-vehicle-lab :is(#timeline,#detail,#compare),#cv-ux-vehicle-guides{scroll-margin-top:74px}
+.cv-annotation-legend{display:none}
+.cv-view-modes{display:flex;gap:0;margin:10px 0;border-bottom:1px solid var(--cv-line)}
+.cv-view-modes button{min-height:44px;padding:0 18px;color:var(--cv-paper);background:transparent;border:none;border-bottom:3px solid transparent}
+.cv-view-modes button[aria-pressed=true]{border-bottom-color:var(--cv-gold);color:var(--cv-gold);font-weight:700}
+.cv-vehicle-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cv-vehicle-pair figure{margin:0;min-width:0}
+.cv-vehicle-pair img{display:block;width:100%;aspect-ratio:var(--compare-image-ratio,1408/668);object-fit:contain;background:#131313}
+.cv-vehicle-pair figcaption{font-size:15px;padding:8px 0;font-weight:700;line-height:1.35}
+.cv-vehicle-tools{grid-row:2;justify-content:flex-start}
+.cv-vehicle-lab #detail .detail-visual{grid-column:1;grid-row:1}
+.cv-vehicle-lab #detail .detail-info{grid-column:2;grid-row:1}
+#car-page.cv-clean-vehicle .generation-quick-guide-points article{padding:0}
+#car-page.cv-clean-vehicle .generation-quick-guide-points details{border:none;padding:0}
+#car-page.cv-clean-vehicle .generation-quick-guide-points summary{font-size:15px;line-height:1.45;padding:12px 0}
+#car-page.cv-clean-vehicle .generation-quick-guide-points details>span{padding:0 0 12px}
+#car-page.cv-clean-vehicle .cv-guide-more{margin-top:8px}
+#car-page.cv-clean-vehicle .next-discovery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#car-page.cv-clean-vehicle .discovery-card-photo{position:relative;display:block;overflow:hidden;background:#151515}
+#car-page.cv-clean-vehicle .discovery-card-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 6px;padding-top:6px}
+#car-page.cv-clean-vehicle .discovery-card-maker{grid-column:1/-1;color:var(--cv-muted);font-size:11px}
+#car-page.cv-clean-vehicle .discovery-card-name{font:700 18px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+#car-page.cv-clean-vehicle :is(.next-discovery-heading,.vehicle-guides-heading,.generation-quick-guide-heading)>p{display:none}
+#car-page.cv-clean-vehicle .page-references-list{list-style:none;padding:0}
+#car-page.cv-clean-vehicle .page-references-list li{padding:10px 0;border-bottom:1px solid var(--cv-line)}
+#car-page.cv-clean-vehicle .page-references-list li>span{display:block;color:var(--cv-muted);font-size:13px}
+@media(max-width:699px){
+ .cv-vehicle-chapters{width:100%;padding:0 10px;gap:4px}
+ .cv-vehicle-chapters a{font-size:13px;min-height:48px}
+ .cv-vehicle-lab #detail{padding:14px 0 24px}
+ .cv-vehicle-lab .detail-visual{aspect-ratio:var(--compare-image-ratio,1408/668)}
+ .cv-vehicle-lab .detail-image-wrap{inset:0;width:100%;height:100%}
+ .cv-vehicle-lab .detail-callouts{display:none}
+ .cv-vehicle-lab .detail-dots .annotation-dot{width:22px;height:22px;border:1.5px solid #171717;background:var(--cv-gold);display:grid;place-items:center;color:#141414;font:700 12px/1 system-ui}
+ .cv-vehicle-lab .detail-dots .annotation-dot::after{content:attr(data-cv-point)}
+ .cv-annotation-legend:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;padding:6px 0;margin:0 0 6px}
+ .cv-annotation-legend li{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4}
+ .cv-annotation-legend li b{display:grid;place-items:center;border-radius:50%;width:20px;height:20px;color:#151515;background:var(--cv-gold);font:700 12px system-ui;flex-shrink:0}
+ .cv-vehicle-tools{margin:6px 0 14px}
+ .cv-vehicle-tools button,.cv-vehicle-tools a{font-size:13px}
+ .cv-vehicle-pair{grid-template-columns:1fr;gap:6px}
+ .cv-vehicle-pair figcaption{font-size:14px}
+ .cv-vehicle-lab .compare-hint{font-size:12px}
+ #car-page.cv-clean-vehicle .next-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ #car-page.cv-clean-vehicle .next-discovery-grid a{padding:4px 0 10px}
+ #car-page.cv-clean-vehicle .vehicle-guides-copy>b{display:none}
+ #car-page.cv-clean-vehicle .vehicle-guides-copy>span{font-size:14px}
+}

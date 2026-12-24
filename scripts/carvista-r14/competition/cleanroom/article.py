@@ -62,11 +62,39 @@ def transform(source):
     klass(header, "cv-article-heading")
     lead.append(header)
 
+    # Lead with the source article's actual decision and a model-independent
+    # visual checklist. Do not infer actual seat shape, arrangement or dimensions.
+    klass(answer, "cv-article-answer")
+    lead.append(answer)
+    lead.append(frag("""<section class="cv-family-test" aria-labelledby="cv-family-test-title">
+      <div class="cv-family-test-title">
+        <h2 id="cv-family-test-title">家族で試す、3つのポイント</h2>
+        <a href="#family-check">詳しい比較条件 ↓</a>
+      </div>
+      <div class="cv-family-test-body">
+        <figure class="cv-family-diagram">
+          <div class="cv-family-diagram-plan" aria-hidden="true">
+            <div class="cv-family-diagram-front">車両前方</div>
+            <div class="cv-family-diagram-zone"><span>1列目</span><i class="cv-family-seat"></i><i class="cv-family-seat"></i></div>
+            <div class="cv-family-diagram-zone cv-family-row-two"><span>2列目</span><i class="cv-family-child-seat"><b>1</b></i><i class="cv-family-route">↓</i></div>
+            <div class="cv-family-diagram-zone cv-family-row-three"><span>3列目</span><i class="cv-family-seat"></i><i class="cv-family-route"><b>2</b></i></div>
+            <div class="cv-family-diagram-zone cv-family-cargo"><span>荷室</span><i class="cv-family-luggage"><b>3</b></i></div>
+          </div>
+          <figcaption>確認位置の概念図。実車の座席配置・寸法を示す図ではありません。</figcaption>
+        </figure>
+        <ol class="cv-family-check-list">
+          <li><strong>チャイルドシートを置く</strong><span>ふだんの取付位置で試す。</span></li>
+          <li><strong>3列目へ移動する</strong><span>子どもが安全に移れるか。</span></li>
+          <li><strong>荷物を同時に積む</strong><span>3列目を起こし、同じ荷物で比較。</span></li>
+        </ol>
+      </div>
+    </section>"""))
+
     # Use the two original images, both exactly 1408×668 in the approved asset library.
     # 7/8 seats and 1730/1695 mm are explicitly scoped to the exact grades below.
     lead_visual = frag('''<section class="cv-article-lead" aria-labelledby="cv-article-lead-title">
         <div class="cv-article-decision">
-          <div><h2 id="cv-article-lead-title">比べたいのは、家族の動きやすさ。</h2></div>
+          <div><h2 id="cv-article-lead-title">外観と代表仕様を並べて確認</h2></div>
           <a href="#grade-details" class="cv-article-difference"><span>代表ガソリン仕様の全幅差</span><strong>35<span>mm</span></strong><span>下の2仕様を比較　↓</span></a>
         </div>
         <div class="cv-article-cars"></div>
@@ -136,14 +164,7 @@ def transform(source):
     lead_visual.append(dialog)
     body.append(frag('''<script>(()=>{const d=document.querySelector('.cv-article-photo-dialog');if(!d||!d.showModal)return;let previous;document.querySelectorAll('[data-cv-article-expand]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();previous=a;const i=a.querySelector('img'), target=d.querySelector('img');target.src=i.src;target.alt=i.alt;d.showModal();}));d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>previous&&previous.focus());})();</script>'''))
 
-    # Original conclusion in full, no concealed content.
-    klass(answer, "cv-article-answer")
-    lead.append(answer)
-
-    # Detailed source and specification: moved up to just under the visual evidence.
-    grades.set("id", "grade-details")
-    klass(grades, "cv-article-chapter cv-article-grade-details")
-    lead.append(grades)
+    # The practical comparison immediately follows the visual/specification evidence.
     compare.set("id", "family-check")
     klass(compare, "cv-article-chapter cv-article-comparison")
     rows = compare.xpath('.//tbody/tr')
@@ -152,6 +173,9 @@ def transform(source):
         for cell, label in zip(cells, ["公式資料で分かること", "候補車で試すこと"]):
             cell.set("data-label", label)
     lead.append(compare)
+    grades.set("id", "grade-details")
+    klass(grades, "cv-article-chapter cv-article-grade-details")
+    lead.append(grades)
 
     # Three continuous editorial chapters, not individually boxed cards.
     experience = frag('<div class="cv-article-paired"></div>')

@@ -13,7 +13,7 @@
       voxy('2007','70','/voxy-70-2007-vs-2010-face.html'),
       voxy('2014','80','/voxy-80-zenki-kouki.html'),
       voxy('2022','90','/cars/voxy.html#compare')]},
-    'n-box':{name:'N-BOX',maker:'ホンダ',question:'丸いライト、どの世代で登場した？',cars:[
+    'n-box':{name:'N-BOX',maker:'ホンダ',question:'丸いライト、いつ変わった？',cars:[
       heritage('n-box','gen1-2011.webp','2011','JF1/JF2','/n-box-jf1-vs-jf3.html'),
       heritage('n-box','gen2-2017.webp','2017','JF3/JF4','/n-box-jf3-vs-jf5.html'),
       heritage('n-box','gen3-2023.webp','2023','JF5/JF6','/cars/n-box.html#compare')]},
@@ -80,12 +80,20 @@
   }
   if(range){
     root.classList.add('cv-mobile-slider-ready');
+    const initialImages=[...mobile.querySelectorAll('img')];
+    if(initialImages.some(img=>!img.complete||!img.naturalWidth)){
+      mobile.classList.add('cv-mobile-loading-state');
+      Promise.all(initialImages.map(img=>img.decode())).then(()=>mobile.classList.remove('cv-mobile-loading-state')).catch(()=>{
+        mobile.classList.remove('cv-mobile-loading-state');
+        root.classList.remove('cv-mobile-slider-ready');
+      });
+    }
     range.addEventListener('input',()=>mobile.style.setProperty('--cv-boundary',range.value+'%'));
     toggle.addEventListener('click',()=>{
       const sideBySide=toggle.getAttribute('aria-pressed')!=='true';
       root.classList.toggle('cv-mobile-pair',sideBySide);
       toggle.setAttribute('aria-pressed',String(sideBySide));
-      toggle.textContent=sideBySide?'大きい画像で重ねて見る':'2台を横に並べる';
+      toggle.textContent=sideBySide?'重ねて見比べる':'2台を横に並べる';
     });
     syncMobile();
   }

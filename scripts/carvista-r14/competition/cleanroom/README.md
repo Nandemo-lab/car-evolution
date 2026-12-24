@@ -48,3 +48,24 @@ CHROMIUM_PATH=/path/to/chromium PLAYWRIGHT_MODULE=playwright node scripts/carvis
 ```
  
 The five-page gate remains HOLD. The next actionable task is independent assessment of the latest frozen candidate after focused checks, not a repeat of past research or full-site HTTP checks. Do not expand to all URLs or publish until the required design and safety gates are satisfied.
+
+## Task-oriented representative candidate (journey refinement)
+
+Implemented as separate modules on previous candidate, not a sitewide launch:
+- Vehicle detail: existing native annotation points have a non-overlapping numbered mobile legend, selectable aligned-image pair view, sticky chapter controls, early related vehicles and structured guide navigation. Existing approved hero geometry and image assets untouched.
+- Purchase: previously selected comparison results and candidates precede example and entry form; native costs, editable conditions and selection keys retained. Carried selections do not show an unrelated N-BOX example. Source-backed sample data is unchanged.
+- Article: first the actual conclusion and a conceptual three-step cabin check illustration (explicitly not actual vehicle seating specifications or dimensions), then source-backed comparison imagery and tables, all original source copy retained.
+- Home: direct image drag, larger reveal area and pair view on mobile, shorter visual browsing sequence; original catalogue hero/card assets and geometry retained.
+
+Verification on the fixed five-page build: preservation inventory passed (original href/image/form/meta/structured-data and 85 approved studio assets), focused mobile and PC journey/compare tests passed at 360/390/430/1440 px; native ownership calculation table matched exactly at 390/1440 for the same explicit two-vehicle inputs. New regression:
+```sh
+CHROMIUM_PATH=/path/to/chromium PLAYWRIGHT_MODULE=playwright node scripts/carvista-r14/competition/cleanroom/verify-journey.cjs .representative-preview/clean-five
+```
+
+Release integration topology: formal application floor f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b and operations main 253bc25bbd5e478275475e29416c20de6a0ee1f4 have no common ancestor. Do not merge unrelated histories or present the review stage as an integrated release. On approval of the representative candidate, port scoped changes onto the formal application floor's descendant, respecting independent current main release guards; use the exact official 1,018-route inventory (the older preview contains 25 extra routes), SEO and asset protections and current release rules. The five-route transformations still contain explicit model/article assumptions and must be generalized before expansion.
+
+Two blind reviews of the journey-refinement candidate remained below the representative gate (CD 79/100, mobile 78/100). Review showed that the former generation search text returned no selectable grade on old VOXY and N-BOX, the VOXY current-model labels pointed to inaccurate features, and paper-like shortlist UI lacked the visual continuity of the main comparison experience. Other remaining design concerns: repetitive rectangular UI, heavy typography/blank areas on PC, contrast of the locked dark VOXY photography, article-first-screen visual balance. These independent reviews do not certify the following corrected candidate.
+
+A new native-source correction resolves the two directly verified defects rather than compensating through CSS. Apply `native-cohort-and-annotations.patch` and `native-candidate-photos.patch` after the existing native corrections in the designated isolated source worktree, then run official five-route Vite build with a fresh outDir before `compose.py`. The exact full model + generation title now matches only that source-backed cohort (not broad chassis-token OR or guessing); all advanced filters and native eligibility checks remain. The VOXY 60-series cohort shows its 10 verified but cost-ineligible specifications and the real reason (published incompatible/unsupported fuel measurement), with a broad-model search as an explicit choice; N-BOX JF1/JF2 now shows the actual eligible 42 of 46 verified specifications for this direct entry. VOXY 90 current-model marker positions were corrected against the existing prepared image. Selected actual shortlist entries now use source-linked generation photos with explicit non-grade-specific disclosure.
+
+Fresh five-route native build succeeded; existing filter/search tests 20/20 passed; five-route preservation and all 85 studio asset checks passed; exact cohort flow and actual selected photos verified on 390/1440. Remaining: new independent design assessment of this latest corrected candidate (representative gate has not passed), all-site generalization/build/QA, actual performance and protected publication conditions. No main merge, production deploy, new billing or full-site approval.

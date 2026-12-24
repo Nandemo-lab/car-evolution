@@ -1,0 +1,12 @@
+diff --git a/src/compare-your-cars.js b/src/compare-your-cars.js
+--- a/src/compare-your-cars.js
++++ b/src/compare-your-cars.js
+@@ -271,7 +271,7 @@
+       ? `<p role="status">現在の絞り込みと一致する候補は${filterStatus.matching}/${filterStatus.total}台です。一致しない候補は保存されていますが、条件を見直してから比較してください。</p>` : ''
+     candidateList.innerHTML = selected.length ? `<ol>${selected.map(item => {
+       const links = specJourneyLinks(item.key, verifiedRows)
+-      return `<li><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}｜${safe(item.spec.grade)}</strong>
++      return `<li>${item.generation.image ? `<figure class="cv-confirmed-car-photo"><img src="${safe(item.generation.image)}" alt="${safe(item.car.vehicleName)} ${safe(item.generation.title)}の世代代表制作ビジュアル" loading="lazy" decoding="async"><figcaption>世代の代表画像・実グレードとは異なる場合があります</figcaption></figure>` : ''}<strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}｜${safe(item.spec.grade)}</strong>
+         <span>${safe(item.spec.code)}・${safe(item.spec.drive || '駆動未確認')}</span>
+         <button class="cv-candidate-remove" type="button" data-list-remove="${safe(item.key)}">外す</button>
+         <details class="cv-candidate-extra"><summary>個別の確認・外観比較</summary>

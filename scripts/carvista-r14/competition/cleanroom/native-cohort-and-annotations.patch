@@ -1,0 +1,46 @@
+diff --git a/src/cars/voxy.js b/src/cars/voxy.js
+index 8cce3a1..21822c8 100644
+--- a/src/cars/voxy.js
++++ b/src/cars/voxy.js
+@@ -124,8 +124,8 @@ const generations = [
+       // Toyota's 2022 equipment chart specifies reflector LED headlamps,
+       // not the three-eye arrangement suggested by this unverified artwork.
+       // https://toyota.jp/pages/contents/carlineup/archive/voxy/2022-01/pdf/voxy_main_s_202201_202504.pdf
+-      { x: 35, y: 36, label: '上段の細い<wbr>ランプ', dir: 'top', labelX: 38 },
+-      { x: 18, y: 43, label: '下側の<wbr>ヘッドランプ', dir: 'bottom', labelX: 60 },
++      { x: 39.4, y: 41.7, label: '上段の細い<wbr>ランプ', dir: 'top', labelX: 38 },
++      { x: 36.3, y: 54.1, label: '下側の<wbr>ヘッドランプ', dir: 'bottom', labelX: 60 },
+       { x: 28, y: 68, label: '大きな<wbr>フロントグリル', dir: 'bottom', labelX: 20 },
+     ],
+     // 2025年9月2日、ノアと同時に一部改良(単発発表・発売)。ボディカラーの
+diff --git a/src/verified-vehicle-filter.js b/src/verified-vehicle-filter.js
+index 421316d..74e78a0 100644
+--- a/src/verified-vehicle-filter.js
++++ b/src/verified-vehicle-filter.js
+@@ -57,7 +57,15 @@ export function filterVerifiedVehicles(rows, filters = {}) {
+   // a slash. Each grade has one exact code, so treating both words as required
+   // would incorrectly return zero matches. Refuse the group if either printed
+   // code has no published exact-grade row; a typo must not broaden the search.
+-  const query = String(filters.vehicleQuery || '').normalize('NFKC')
++  const originalQuery = String(filters.vehicleQuery || '').normalize('NFKC').trim().replace(/\s+/g,' ')
++  // A generated vehicle-page link is a literal model + displayed generation,
++  // not an AND search across all alternative chassis codes. Match only an
++  // actual source-backed cohort whose full printed title matches; all other
++  // user queries and the advanced filters retain their original semantics.
++  const cohort = originalQuery ? rows.find(({car,generation}) =>
++    [car.vehicleName,car.searchName,car.slug].filter(Boolean).some(name =>
++      normalizeModelQuery(name+' '+generation?.title)===normalizeModelQuery(originalQuery))) : undefined
++  const query = cohort ? '' : originalQuery
+   const alternativeCodes = []
+   const ungroupedQuery = query.replace(/\b((?:[A-Za-z0-9]+-)?[A-Za-z]{2,}\d+[A-Za-z0-9]*)\s*[/／]\s*((?:[A-Za-z0-9]+-)?[A-Za-z]{2,}\d+[A-Za-z0-9]*)\b/g,
+     (_, first, second) => {
+@@ -75,7 +83,8 @@ export function filterVerifiedVehicles(rows, filters = {}) {
+     if (alternativeCodes.some(group => ![...publishedByCar.values()].some(codes =>
+       group.every(code => codes.has(code))))) return []
+   }
+-  return rows.filter(({ car, generation, spec, year }) => {
++  return rows.filter(({ car, generation, index, spec, year }) => {
++    if (cohort && (car.slug !== cohort.car.slug || index !== cohort.index)) return false
+     if (alternativeCodes.some(group => !group.some(code =>
+       [spec.code, spec.code?.split('-').at(-1)].filter(Boolean).map(normalizeModelQuery).includes(code)))) return false
+     if (ungroupedQuery.trim()) {
