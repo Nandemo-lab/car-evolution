@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-24",
   "items": [
     {
       "id": "7bc0db8860dcc9a8",
@@ -48,9 +48,9 @@
       "model": "SKYLINE",
       "sourceUrl": "https://global.nissannews.com/ja-JP/releases/261214-01-j",
       "status": "deferred",
-      "evidenceRevision": "aa5889f6ef913ce39ebdb0a500d6c3c3bdc016641c18c052ef23d6d1334a9a5d",
-      "proof": "docs/operations/trend-radar-editorial-20261216.md",
-      "note": "formal release planned spring 2027; no confirmed price"
+      "evidenceRevision": "4f4ea57e6f07b0741cfbf912ef71e5c170df8a4bbbe26f915f71b4e015c15d48",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Formal announcement spring 2027; price, release and grade not established."
     },
     {
       "id": "c1c5af9ca504e860",
@@ -59,8 +59,8 @@
       "sourceUrl": "https://global.honda/jp/news/2026/4261210.html",
       "status": "deferred",
       "evidenceRevision": "9109e4b4727c0cca2b0fc1988f62431057e993a3537efd670a2a77752e28781b",
-      "proof": "docs/operations/trend-radar-editorial-20261216.md",
-      "note": "2027 January RS planned; formal price pending"
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "January 2027 RS planned, advance orders from Dec 7; formal price and release pending."
     },
     {
       "id": "c43d879e189fcf9d",
@@ -69,8 +69,8 @@
       "sourceUrl": "https://global.honda/jp/news/2026/4261126-integra.html",
       "status": "deferred",
       "evidenceRevision": "190367de5fda7f4d0ed67b92c32bb278024f112c018dfc068368e3d57f4a68c6",
-      "proof": "docs/operations/trend-radar-editorial-20261216.md",
-      "note": "announced 12/18 launch not yet reached"
+      "proof": "Honda official 2026-11-26 release reread 2026-12-24; 2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Official announced domestic release date Dec 18 now elapsed; 250 limited, FF/6MT/4 seats, 8,998,000 JPY MSRP; actual individual availability and page intent/rights unverified. HOLD."
     },
     {
       "id": "74660bad357dd9cb",
@@ -121,6 +121,66 @@
       "evidenceRevision": "f3e9a772964bec8a2bd1b72122d690907f4e90bfafaf92d510e7a7d2e36c96a5",
       "proof": "OWNER-approved fixed source fda53b802c242b32d4abc0fde8de3f7c460ac88c protected release 49954208610 completed/success; evidence artifact 17072980228. /delica-d5-2026-chamonix-vs-p-options.html in exact 1018 sitemap; official source URL matches fixed source article, HTTP/self canonical and hydrated browser passed. No duplicate article. ",
       "note": "Existing CHAMONIX article retained; source citation and released route verified. No separate independent live price comparison beyond the fixed-source render."
+    },
+    {
+      "id": "63c1da638952850a",
+      "maker": "Mitsubishi",
+      "model": "PAJERO",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261217_2.html",
+      "status": "excluded",
+      "evidenceRevision": "5c731f285f6a6c3e711db389631e01cfaffdebd481fc9d6f0501eeefdca3fced",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Motorsport announcement, not a separate retail change. Retail launch source 20261217_1 handled separately."
+    },
+    {
+      "id": "a1f5fa4cbb7a3fd1",
+      "maker": "Mitsubishi",
+      "model": "PAJERO",
+      "sourceUrl": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261217_1.html",
+      "status": "deferred",
+      "evidenceRevision": null,
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Actual domestic launch confirmed Dec 17, 3DA-LH3W. Radar hold, no artifact revision for this row. Candidate corrects outdated planned-release wording and year finder; build/QA required."
+    },
+    {
+      "id": "d0f4ba693dd9e266",
+      "maker": "Suzuki",
+      "model": "SPACIA",
+      "sourceUrl": "https://www.suzuki.co.jp/release/a/2026/1221/",
+      "status": "deferred",
+      "evidenceRevision": "dc77502adfaf7702b60ae466de09ceb9107d035e4665579135459c5fdd0a0686",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "BASE is distinct 2-seat commercial vehicle. Cross-note prepared; distinct intent and exact model spec/image checks required before new page."
+    },
+    {
+      "id": "7c9c3c142f5dd628",
+      "maker": "Suzuki",
+      "model": "SPACIA",
+      "sourceUrl": "https://www.suzuki.co.jp/release/a/2026/1221a/",
+      "status": "pending-release",
+      "evidenceRevision": "dabb0f5b7eb119e50717c745764e1f516fb33e5b05f3a8e1a4b2dec2cb527b63",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Passenger grade, price and assistance-scope source edits saved only. Not approval-ready; build/browser/43-car protection required. Wheelchair change scheduled 2027-01-18."
+    },
+    {
+      "id": "f1ac7e3f01772317",
+      "maker": "Suzuki",
+      "model": "SPACIA",
+      "sourceUrl": "https://www.suzuki.co.jp/release/a/2026/1221b/",
+      "status": "excluded",
+      "evidenceRevision": "299459079157c45b637541fa1f24235df95599b52588be3c3d81d941a9fc2aa8",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "Montbell promotion duplicates BASE launch as a model signal; no separate spec update."
+    },
+    {
+      "id": "819feb3a8ea7c2e9",
+      "maker": "Honda",
+      "model": "VEZEL",
+      "sourceUrl": "https://global.honda/jp/news/2026/4261217-vezel.html",
+      "status": "pending-release",
+      "evidenceRevision": "0857415e71be85ef130bc8f24b469e3ba2d4dd04049279829f2790194b189811",
+      "proof": "2026-12-23 scheduled run 51166386293 artifact 17590984973; issue #773; official source checked 2026-12-24; editorial source candidate a0e60a70fca137f134cad4a9e4e9038e1b3901cf; not built or approved",
+      "note": "TRAILSPORT and RS released Dec 18; model and comparison source edits saved; no build, approval or publication yet."
     }
   ]
 }
