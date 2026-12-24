@@ -1856,7 +1856,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), { name: 'carvista-monograph-style', transformIndexHtml: { order: 'post', handler(html) { return html.replace('</head>', '<link rel="stylesheet" href="/carvista-monograph.css"></head>') } } }, sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes

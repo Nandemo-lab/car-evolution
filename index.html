@@ -10,7 +10,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/src/assets/home/voxy-90-forest-20261202-mobile.webp" media="(max-width: 699px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/cars/voxy/top-90-standard-v3.jpg" media="(max-width: 699px)" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" href="/src/assets/home/voxy-90-forest-20261202.avif" media="(min-width: 700px)" fetchpriority="high" />
     <!-- title/description/canonical/OGP/Twitter/JSON-LD are injected at
          build+dev time by the seo-inject Vite plugin (see vite.config.js),
@@ -21,13 +21,7 @@
   <body>
     <main id="home" class="home-refresh home-adventure home-roadbook">
       <header class="home-hero">
-        <picture>
-          <source media="(max-width: 699px)" srcset="/src/assets/home/voxy-90-forest-20261202-mobile.webp" />
-          <source media="(min-width: 700px)" type="image/avif" srcset="/src/assets/home/voxy-90-forest-20261202.avif" />
-          <img class="home-hero-image" src="/src/assets/home/voxy-90-forest-20261202.webp" width="1672" height="941" alt="黒いVOXY 90系を左前から描いた制作ビジュアル" fetchpriority="high" decoding="async" />
-        </picture>
-        <div class="home-hero-inner">
-          <div class="home-topbar">
+        <div class="home-topbar">
             <a class="home-logo" href="/" aria-label="CarVista トップ">CarVista</a>
             <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-label="メニューを開く" aria-controls="home-menu" aria-expanded="false"><span></span><span></span><span></span></button>
             <nav class="home-menu" id="home-menu" aria-label="サイト内メニュー" hidden>
@@ -38,6 +32,14 @@
               <a href="/choose-two-vehicles.html">2車種を比較</a>
             </nav>
           </div>
+        <div class="cv-mono-feature"><div class="cv-mono-model"><strong>VOXY</strong><span>2022 / 90系</span></div>
+          <picture>
+          <source media="(max-width: 699px)" srcset="/images/cars/voxy/top-90-standard-v3.jpg" />
+          <source media="(min-width: 700px)" type="image/avif" srcset="/src/assets/home/voxy-90-forest-20261202.avif" />
+          <img class="home-hero-image" src="/src/assets/home/voxy-90-forest-20261202.webp" width="1672" height="941" alt="黒いVOXY 90系を左前から描いた制作ビジュアル" fetchpriority="high" decoding="async" />
+        </picture>
+        </div>
+        <div class="home-hero-inner">
           <div class="home-hero-copy">
             <h1 class="home-hero-title">クルマの進化が、<br /><span class="home-adventure-tagline">見てわかる。</span></h1>
             <p class="home-hero-desc">歴代モデルの外観・年式・型式を比較。</p><a class="roadbook-hero-cta" href="#home-evolution">VOXYの15年を見にいく <span aria-hidden="true">↓</span></a>

@@ -2,15 +2,15 @@
  * Original motorsport wayfinding, not a reproduction of another website.
  * No remote assets, no layout/visibility changes to affiliate creatives. */
 body[data-cv-adventure] {
-  background:#091321;
-  --cv-paper:#091321; --cv-surface:#14253b; --cv-ink:#f1f5fb;
-  --cv-secondary:#c2cedb; --cv-line:#455b73; --cv-gold:#d9ff52;
+  background:#101010;
+  --cv-paper:#101010; --cv-surface:#242424; --cv-ink:#f1f5fb;
+  --cv-secondary:#d0d0d0; --cv-line:#555555; --cv-gold:#ffffff;
   --cv-radius:6px; color:var(--cv-ink);
 }
 main[data-cv-ux] {
-  --cv-road:#091321; --cv-panel:#14253b; --cv-mint:#d9ff52;
-  --cv-sun:#ffcb70; --cv-sky:#a4c7ff; --cv-coral:#ffb29a;
-  --cv-accent:var(--cv-mint); --cv-ux-line:#455b73;
+  --cv-road:#101010; --cv-panel:#242424; --cv-mint:#ffffff;
+  --cv-sun:#dddddd; --cv-sky:#dedede; --cv-coral:#ffb29a;
+  --cv-accent:var(--cv-mint); --cv-ux-line:#555555;
   color:var(--cv-ink);
 }
 main[data-cv-ux] :is(h1,h2,h3){font-weight:700;letter-spacing:-.025em}
@@ -28,60 +28,60 @@ main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(.guide-eyebrow,.comparison-eyebrow) {
   color:var(--cv-accent);opacity:1;
 }
-main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(p,.comparison-intro){color:#c2cedb}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) :is(p,.comparison-intro){color:#d0d0d0}
 main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) {
-  background:#172b43; border:1px solid #536781; border-left:5px solid var(--cv-accent);
+  background:#252525; border:1px solid #666666; border-left:5px solid var(--cv-accent);
   border-radius:6px;padding:16px; color:#f1f5fb;
 }
 main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) :is(h2,h3,strong) {color:var(--cv-accent)}
 main[data-cv-ux] :is(.guide-answer,.comparison-answer,.static-fast-answer) p {color:#f1f5fb}
-main[data-cv-ux] :is(.guide-nav,.comparison-actions) a:not([data-managed-affiliate]){color:#c2cedb}
+main[data-cv-ux] :is(.guide-nav,.comparison-actions) a:not([data-managed-affiliate]){color:#d0d0d0}
 main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a) {
-  border-radius:6px; border-color:#536781; color:#f1f5fb;background:#1c3550;
+  border-radius:6px; border-color:#666666; color:#f1f5fb;background:#303030;
 }
 main[data-cv-ux] .cv-ux-modes a[aria-current=true],
 main[data-cv-ux] .cv-ux-form-actions button[type=submit],
 main[data-cv-ux] .cv-ux-vehicle-actions a:first-child{
-  background:var(--cv-accent);color:#111f28;border:1px solid var(--cv-accent);font-weight:800;
-  box-shadow:0 3px 0 #30455f;
+  background:var(--cv-accent);color:#111111;border:1px solid var(--cv-accent);font-weight:800;
+  box-shadow:0 3px 0 #444444;
 }
 main[data-cv-ux] .cv-ux-form-actions button[type=submit]{border-radius:6px}
-main[data-cv-ux] .cv-ux-modes a[aria-current=true] span{color:#111f28}
+main[data-cv-ux] .cv-ux-modes a[aria-current=true] span{color:#111111}
 main[data-cv-ux] .cv-ux-selection fieldset {border-radius:6px}
 main[data-cv-ux] .cv-ux-selection legend {color:var(--cv-accent);font-size:15px}
-main[data-cv-ux] .cv-ux-selection select{color:#f6f7ef;background:#14253b;border:1px solid #657b94;border-radius:5px}
-main[data-cv-ux] .cv-ux-detail{border-color:#455b73}
+main[data-cv-ux] .cv-ux-selection select{color:#f6f7ef;background:#242424;border:1px solid #888888;border-radius:5px}
+main[data-cv-ux] .cv-ux-detail{border-color:#555555}
 main[data-cv-ux] .cv-ux-detail>summary,main[data-cv-ux] .cv-ux-advanced>summary {color:var(--cv-accent)}
 main[data-cv-ux] :is(.comparison-card,.static-generation-grid>article,.cv-ux-specific-figure) {
-  background:#14253b;border:1px solid #455b73;border-radius:8px;
+  background:#242424;border:1px solid #555555;border-radius:8px;
 }
 main[data-cv-ux] :is(.comparison-card,.static-generation-grid>article) img {border-radius:6px 12px 0 0}
 main[data-cv-ux] .cv-ux-specific-figure{color:#f1f5fb}
 main[data-cv-ux] :is(.cv-ux-seat-grid strong,.cv-ux-garage-figure p.cv-ux-garage-result){color:var(--cv-accent)}
-main[data-cv-ux] .cv-ux-seat-rows{border-color:#657b94}
-main[data-cv-ux] :is(.cv-ux-seat-rows span,.cv-ux-garage-track){background:#243b57}
+main[data-cv-ux] .cv-ux-seat-rows{border-color:#888888}
+main[data-cv-ux] :is(.cv-ux-seat-rows span,.cv-ux-garage-track){background:#333333}
 main[data-cv-ux] .cv-ux-garage-width{background:var(--cv-mint)}
 main[data-cv-ux] .cv-ux-quick-diff strong{color:var(--cv-accent);font-weight:800}
-main[data-cv-ux] .cv-ux-quick-diff li{border-color:#536781}
-main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-bar{background:#30455f}
+main[data-cv-ux] .cv-ux-quick-diff li{border-color:#666666}
+main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-bar{background:#444444}
 main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-webkit-meter-optimum-value{background:var(--cv-sun)}
 main[data-cv-ux] :is(.cv-ux-meter,.size-bars meter)::-moz-meter-bar{background:var(--cv-sun)}
 main[data-cv-ux] .size-bars>div:first-child meter::-webkit-meter-optimum-value{background:var(--cv-sky)}
 main[data-cv-ux] .size-bars>div:first-child meter::-moz-meter-bar{background:var(--cv-sky)}
 main[data-cv-ux] ol.steps>li::marker{color:var(--cv-accent)}
-main[data-cv-ux=vehicle] .hero {background:#14253b;border-bottom:3px solid var(--cv-mint)}
+main[data-cv-ux=vehicle] .hero {background:#242424;border-bottom:3px solid var(--cv-mint)}
 main[data-cv-ux=vehicle] .timeline-heading h2{color:var(--cv-mint)}
 main[data-cv-ux=vehicle] .hero-copy h1{font-weight:800}
 main[data-cv-ux=directory] :is(.home-search-form,.home-search-row) {border-radius:8px}
-main[data-cv-ux=directory] .home-search-row button {background:var(--cv-mint);color:#111f28;font-weight:800}
-main[data-cv-ux=directory] .mini-card{border:1px solid #455b73;background:#14253b;border-radius:6px}
-main[data-cv-ux=directory] .comparison-links-grid a{color:#c2cedb}
+main[data-cv-ux=directory] .home-search-row button {background:var(--cv-mint);color:#111111;font-weight:800}
+main[data-cv-ux=directory] .mini-card{border:1px solid #555555;background:#242424;border-radius:6px}
+main[data-cv-ux=directory] .comparison-links-grid a{color:#d0d0d0}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a,.cv-ux-form-actions button,.comparison-card,.mini-card){
    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
  }
  main[data-cv-ux] :is(.cv-ux-modes a,.cv-ux-vehicle-actions a,.cv-ux-form-actions button,.comparison-card,.mini-card):hover{
-   transform:translateY(-2px);border-color:var(--cv-accent);box-shadow:0 5px 0 #172b43;
+   transform:translateY(-2px);border-color:var(--cv-accent);box-shadow:0 5px 0 #252525;
  }
 }
 @media(max-width:699px){
@@ -91,15 +91,15 @@ main[data-cv-ux=directory] .comparison-links-grid a{color:#c2cedb}
 }
 /* D: one family, distinct information architecture. Existing creatives stay untouched. */
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) {
-  background:linear-gradient(115deg,#1a304a,#122339 74%);border:1px solid #536781;
+  background:linear-gradient(115deg,#303030,#222222 74%);border:1px solid #666666;
   border-bottom:3px solid var(--cv-accent);box-shadow:none;
 }
 main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1 {font-size:clamp(26px,4.3vw,44px);line-height:1.24;}
-main[data-cv-ux] :is(.guide-hero,.comparison-hero) a:not([data-managed-affiliate]){color:#d9ff52}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a{color:#f5f8ff;background:#1c3550;border-color:#536781}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true]{color:#111f28;background:#d9ff52;border-color:#d9ff52;box-shadow:none}
-main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true] :is(strong,span){color:#111f28}
-main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#14253b;padding:10px;border:1px solid #536781}
+main[data-cv-ux] :is(.guide-hero,.comparison-hero) a:not([data-managed-affiliate]){color:#ffffff}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a{color:#f5f8ff;background:#303030;border-color:#666666}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true]{color:#111111;background:#ffffff;border-color:#ffffff;box-shadow:none}
+main[data-cv-ux=hub] .guide-hero .cv-ux-modes a[aria-current=true] :is(strong,span){color:#111111}
+main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#242424;padding:10px;border:1px solid #666666}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child{border-top:3px solid var(--cv-sky)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:nth-child(2){border-top:3px solid var(--cv-sun)}
 main[data-cv-ux=hub] .cv-ux-selection fieldset:first-child legend{color:var(--cv-sky)}
@@ -109,24 +109,24 @@ main[data-cv-ux=vehicle] .hero{border-bottom:3px solid var(--cv-mint)}
 main[data-cv-ux=vehicle] .timeline-item .timeline-tag{opacity:1}
 main[data-cv-ux=vehicle] .timeline-item[aria-current=true]{outline:2px solid var(--cv-mint);outline-offset:2px}
 main[data-cv-ux=vehicle] .timeline-item[aria-current=true] :is(.timeline-year,.timeline-numeral){color:var(--cv-mint)}
-main[data-cv-ux=vehicle] .detail-image-wrap{border:1px solid #536781;border-radius:6px}
+main[data-cv-ux=vehicle] .detail-image-wrap{border:1px solid #666666;border-radius:6px}
 main[data-cv-ux=vehicle] .detail-eyebrow{color:var(--cv-mint)}
-main[data-cv-ux=comparison] .comparison-card-meta{color:#c2cedb;opacity:1}
+main[data-cv-ux=comparison] .comparison-card-meta{color:#d0d0d0;opacity:1}
 main[data-cv-ux=comparison] .comparison-card-copy{padding:12px}
-main[data-cv-ux=calculator] .cv-ux-primary-tool{border-top-color:#d9ff52}
+main[data-cv-ux=calculator] .cv-ux-primary-tool{border-top-color:#ffffff}
 @media(max-width:699px){
  main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{font-size:clamp(24px,6.8vw,33px);overflow-wrap:anywhere}
  main[data-cv-ux=comparison] .comparison-card-copy{padding:9px}
 }
 main[data-cv-ux=comparison] .comparison-hero .comparison-eyebrow{margin:22px 0 12px;color:var(--cv-accent);opacity:1}
-main[data-cv-ux=comparison] .comparison-hero .comparison-home{color:#c2cedb;opacity:1}
+main[data-cv-ux=comparison] .comparison-hero .comparison-home{color:#d0d0d0;opacity:1}
 
 /* HERITAGE editorial system: preserve content, use type + spacing for
    narrative, filled surfaces only for inputs and selected states. */
 main[data-cv-ux] .guide-nav{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
-main[data-cv-ux] .guide-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#c2cedb;text-underline-offset:4px}
+main[data-cv-ux] .guide-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#d0d0d0;text-underline-offset:4px}
 main[data-cv-ux] .guide-nav a:first-child{font-size:20px;font-weight:700;letter-spacing:-.045em;color:#f1f5fb;text-decoration:none}
-main[data-cv-ux] .guide-hero{background:none;border:0;border-bottom:1px solid #536781;border-radius:0;padding:10px 0 20px;box-shadow:none;margin-bottom:20px}
+main[data-cv-ux] .guide-hero{background:none;border:0;border-bottom:1px solid #666666;border-radius:0;padding:10px 0 20px;box-shadow:none;margin-bottom:20px}
 main[data-cv-ux] .guide-hero h1{max-width:100%;font-weight:700;line-height:1.28}
 main[data-cv-ux] .guide-hero p{line-height:1.7;margin:10px 0 0}
 main[data-cv-ux] .guide-answer{background:none;border:0;border-left:3px solid var(--cv-accent);border-radius:0;padding:6px 0 6px 15px;box-shadow:none}
@@ -134,40 +134,40 @@ main[data-cv-ux] .guide-answer h2{font-size:21px;line-height:1.4;margin:0 0 8px}
 main[data-cv-ux] .guide-answer p{margin:0;line-height:1.75}
 main[data-cv-ux] :is(.guide-quick-links,.guide-actions,.comparison-next-grid) a:not([data-managed-affiliate]){text-underline-offset:3px}
 main[data-cv-ux=hub] .guide-hero .cv-ux-modes{margin-top:16px}
-main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#14253b;border-radius:4px;padding:12px}
+main[data-cv-ux=hub] .cv-ux-selection fieldset{background:#242424;border-radius:4px;padding:12px}
 main[data-cv-ux=hub] .cv-ux-selection legend{font-weight:700;font-size:17px}
 main[data-cv-ux=hub] .cv-ux-selection select{font-size:16px;min-height:44px}
 main[data-cv-ux=hub] .cv-selected-name{display:block;color:#f1f5fb;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 main[data-cv-ux=hub] .cv-selected-name[hidden]{display:none}
-main[data-cv-ux=calculator] #parking-clearance-form fieldset{background:#14253b;border:0;border-radius:4px;padding:12px;gap:10px 12px;margin-bottom:22px}
+main[data-cv-ux=calculator] #parking-clearance-form fieldset{background:#242424;border:0;border-radius:4px;padding:12px;gap:10px 12px;margin-bottom:22px}
 main[data-cv-ux=calculator] #parking-clearance-form legend{color:#f1f5fb;font-size:16px}
-main[data-cv-ux=calculator] #parking-clearance-form button{background:#d9ff52;color:#111f28;min-height:48px;font-weight:700}
-main[data-cv-ux=calculator] :is(#parking-spec-query,#parking-verified-spec,#parking-clearance-form input){background:#14253b;color:#f1f5fb;border-color:#657b94;font-size:16px}
+main[data-cv-ux=calculator] #parking-clearance-form button{background:#ffffff;color:#111111;min-height:48px;font-weight:700}
+main[data-cv-ux=calculator] :is(#parking-spec-query,#parking-verified-spec,#parking-clearance-form input){background:#242424;color:#f1f5fb;border-color:#888888;font-size:16px}
 main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-hero{margin-bottom:12px;padding-bottom:12px}
 main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-answer{margin:12px 0 18px;padding-block:4px}
 main[data-cv-ux=calculator]:has(#parking-clearance-form) .guide-answer p{font-size:15px;line-height:1.65}
 main[data-cv-ux=calculator]:has(#parking-clearance-form) section:has(> #parking-clearance-form){margin-top:18px}
 main[data-cv-ux=vehicle] .hero{border-bottom:2px solid var(--cv-mint)}
 main[data-cv-ux=vehicle] .timeline-heading{margin-bottom:12px}
-main[data-cv-ux=vehicle] .timeline-item{border-radius:4px;background:#14253b;box-shadow:none;overflow:hidden}
+main[data-cv-ux=vehicle] .timeline-item{border-radius:4px;background:#242424;box-shadow:none;overflow:hidden}
 main[data-cv-ux=vehicle] .timeline-item[aria-current=true]{outline:2px solid var(--cv-mint);outline-offset:1px}
 main[data-cv-ux=vehicle] .timeline-item::before{box-shadow:none}
 main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:16/9;background:#101318}
 main[data-cv-ux=vehicle] .timeline-thumb img,main[data-cv-ux=vehicle] .timeline-item[aria-current=true] .timeline-thumb img{filter:none;transform:none;object-fit:contain}
 main[data-cv-ux=vehicle] .timeline-tag{padding:8px;row-gap:3px}
-main[data-cv-ux=vehicle] .timeline-year{font-size:12px;opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] .timeline-year{font-size:12px;opacity:1;color:#d0d0d0}
 main[data-cv-ux=vehicle] .timeline-generation{font-size:15px}
 main[data-cv-ux=vehicle] .timeline-status{font-size:11px}
 main[data-cv-ux=vehicle] .timeline-item[aria-current=true] .timeline-year{color:var(--cv-mint)}
 main[data-cv-ux=vehicle] .detail-image-wrap{border:0;border-radius:4px}
-main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a{border:0;border-bottom:1px solid #536781;border-radius:0;background:none}
+main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a{border:0;border-bottom:1px solid #666666;border-radius:0;background:none}
 main[data-cv-ux=vehicle] .cv-ux-vehicle-actions a:first-child{box-shadow:none;border-radius:4px}
-main[data-cv-ux=comparison] .comparison-hero{background:none;border:0;border-bottom:1px solid #536781;border-radius:0;padding-inline:0}
+main[data-cv-ux=comparison] .comparison-hero{background:none;border:0;border-bottom:1px solid #666666;border-radius:0;padding-inline:0}
 main[data-cv-ux=comparison] .facelift-compare{padding-top:18px}
 main[data-cv-ux=comparison] .facelift-compare h2{margin-bottom:12px}
-main[data-cv-ux=comparison] .comparison-view-toggle button{min-height:44px;border-radius:4px;color:#f1f5fb;background:#14253b;padding:8px 14px}
-main[data-cv-ux=comparison] .comparison-view-toggle button[aria-pressed=true]{background:#d9ff52;color:#111f28}
-main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#c2cedb;margin:4px 0 12px}
+main[data-cv-ux=comparison] .comparison-view-toggle button{min-height:44px;border-radius:4px;color:#f1f5fb;background:#242424;padding:8px 14px}
+main[data-cv-ux=comparison] .comparison-view-toggle button[aria-pressed=true]{background:#ffffff;color:#111111}
+main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#d0d0d0;margin:4px 0 12px}
 @media(max-width:699px){
  main[data-cv-ux] .guide-hero h1{font-size:clamp(24px,6.6vw,33px);overflow-wrap:normal;line-break:strict}
  main[data-cv-ux] .guide-hero p{font-size:15px}
@@ -177,7 +177,7 @@ main[data-cv-ux=comparison] .comparison-view-hint{font-size:13px;color:#c2cedb;m
  main[data-cv-ux=vehicle] .cv-ux-vehicle-actions{gap:5px;margin-block:8px}
  main[data-cv-ux=vehicle] .timeline-heading{gap:5px}
  main[data-cv-ux=comparison] .comparison-hero{padding:10px 0 16px}
- main[data-cv-ux=comparison] .comparison-view-toggle{display:flex;gap:4px;width:max-content;max-width:100%;padding:3px;background:#091321;border:1px solid #536781;border-radius:4px}
+ main[data-cv-ux=comparison] .comparison-view-toggle{display:flex;gap:4px;width:max-content;max-width:100%;padding:3px;background:#101010;border:1px solid #666666;border-radius:4px}
  main[data-cv-ux=comparison] .comparison-view-hint{display:block}
  main[data-cv-ux=comparison] [data-comparison-view-target].is-single-view{display:grid;grid-auto-flow:column;grid-auto-columns:88%;grid-template-columns:none;gap:10px;margin-right:0;padding-right:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
  main[data-cv-ux=comparison] [data-comparison-view-target].is-single-view>*{scroll-snap-align:start}
@@ -232,8 +232,8 @@ main[data-cv-ux=calculator] #parking-clearance-result>h2{color:var(--cv-accent)}
 }
 
 /* Unified reading and selection rhythms: the imagery remains the evidence. */
-main[data-cv-ux=vehicle] .timeline-model{font-size:13px;color:#c2cedb}
-main[data-cv-ux=vehicle] .timeline-heading>div>span{color:#c2cedb;font-size:13px;line-height:1.5}
+main[data-cv-ux=vehicle] .timeline-model{font-size:13px;color:#d0d0d0}
+main[data-cv-ux=vehicle] .timeline-heading>div>span{color:#d0d0d0;font-size:13px;line-height:1.5}
 main[data-cv-ux=vehicle] .timeline-thumb img{transition:filter .15s}
 main[data-cv-ux=vehicle] .timeline-tag{transition:opacity .15s}
 main[data-cv-ux=vehicle] .timeline-item[data-latest=true] .timeline-thumb::after{transition:opacity .15s}
@@ -246,11 +246,11 @@ main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{letter-spacing:-.015em}
  main[data-cv-ux=vehicle] .timeline-heading>div{grid-column:1/-1}
  main[data-cv-ux=vehicle] .timeline-current{font-size:13px}
  main[data-cv-ux=vehicle] .cv-generation-detail-link{justify-self:end;min-height:44px;text-align:right}
- main[data-cv-ux=vehicle] .cv-generation-rail .timeline-options{display:flex;overflow-x:auto;gap:8px;padding:3px 3px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#657b94 #14253b;overscroll-behavior-inline:contain}
+ main[data-cv-ux=vehicle] .cv-generation-rail .timeline-options{display:flex;overflow-x:auto;gap:8px;padding:3px 3px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#888888 #242424;overscroll-behavior-inline:contain}
  main[data-cv-ux=vehicle] .cv-generation-rail .timeline-item{flex:0 0 43%;scroll-snap-align:start}
  main[data-cv-ux=vehicle] .cv-generation-rail .timeline-tag{min-height:58px}
- main[data-cv-ux=vehicle] .cv-generation-rail-hint{display:block;color:#c2cedb;font-size:12px;margin:0 0 4px}
- main[data-cv-ux=vehicle] .timeline-scroll-hint{color:#c2cedb;font-size:12px}
+ main[data-cv-ux=vehicle] .cv-generation-rail-hint{display:block;color:#d0d0d0;font-size:12px;margin:0 0 4px}
+ main[data-cv-ux=vehicle] .timeline-scroll-hint{color:#d0d0d0;font-size:12px}
  main[data-cv-ux=vehicle] .timeline-thumb{aspect-ratio:1.75}
  main[data-cv-ux=vehicle] .detail{padding-top:8px}
 }
@@ -261,28 +261,28 @@ main[data-cv-ux] :is(.guide-hero,.comparison-hero) h1{letter-spacing:-.015em}
 /* One brand surface for the existing mobile navigation at every depth.
    Scope excludes locked routes: they have no data-cv-adventure marker. */
 @media(max-width:699px){
- body[data-cv-adventure] .mobile-site-header{background:#091321;border-bottom-color:#536781}
+ body[data-cv-adventure] .mobile-site-header{background:#101010;border-bottom-color:#666666}
  body[data-cv-adventure] .mobile-site-logo{font-size:22px;font-weight:700;letter-spacing:-.04em}
  body[data-cv-adventure] .mobile-home-link{border-radius:4px;font-size:13px}
- body[data-cv-adventure] .mobile-site-header a:focus-visible,body[data-cv-adventure] .mobile-scroll-top:focus-visible{outline-color:#d9ff52}
+ body[data-cv-adventure] .mobile-site-header a:focus-visible,body[data-cv-adventure] .mobile-scroll-top:focus-visible{outline-color:#ffffff}
 }
 
 /* Route-level editorial continuity. No content, source data, ad anchors or
    originals are replaced; article text remains readable at a modest measure. */
-main[data-cv-ux=vehicle] :is(.detail-meta,.detail-eyebrow,.timeline-model,.timeline-scroll-hint,.cv-ux-visual-policy){opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] :is(.detail-meta,.detail-eyebrow,.timeline-model,.timeline-scroll-hint,.cv-ux-visual-policy){opacity:1;color:#d0d0d0}
 main[data-cv-ux=vehicle] .detail-eyebrow{color:var(--cv-mint)}
 main[data-cv-ux=vehicle] .detail-meta{font-size:14px;line-height:1.55}
-main[data-cv-ux=vehicle] .annotation-label{color:#c2cedb;font-size:10px}
-main[data-cv-ux=vehicle] .annotation-lines line{stroke:#657b94}
+main[data-cv-ux=vehicle] .annotation-label{color:#d0d0d0;font-size:10px}
+main[data-cv-ux=vehicle] .annotation-lines line{stroke:#888888}
 main[data-cv-ux=vehicle] .detail :is(.generation-quick-facts,.detail-info,.facelift) a:not([data-managed-affiliate]){color:var(--cv-mint);text-underline-offset:3px}
-main[data-cv-ux=vehicle] .generation-quick-facts li{font-size:12px;color:#c2cedb;border-color:#536781;border-radius:4px}
-main[data-cv-ux=vehicle] .hero-copy .eyebrow{font-size:13px;opacity:1;color:#c2cedb;letter-spacing:.035em}
+main[data-cv-ux=vehicle] .generation-quick-facts li{font-size:12px;color:#d0d0d0;border-color:#666666;border-radius:4px}
+main[data-cv-ux=vehicle] .hero-copy .eyebrow{font-size:13px;opacity:1;color:#d0d0d0;letter-spacing:.035em}
 main[data-cv-ux=vehicle] .hero-copy .tagline{color:#f1f5fb;opacity:1}
 main[data-cv-ux=comparison] .comparison-home{font-size:19px;font-weight:700;letter-spacing:-.035em}
 main[data-cv-ux=comparison] .comparison-home:focus-visible{outline-offset:4px}
-main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){color:#f1f5fb;background:#14253b;border-color:#657b94;border-radius:4px;min-height:44px;color-scheme:dark}
-main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input,select,textarea,button):disabled{color:#bdc9d8;background:#26394f;border-color:#536781;opacity:.8;cursor:not-allowed}
-main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) button[type=submit]:not(:disabled){background:#d9ff52;color:#111f28;border-color:#d9ff52;font-weight:700;min-height:48px}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){color:#f1f5fb;background:#242424;border-color:#888888;border-radius:4px;min-height:44px;color-scheme:dark}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) :is(input,select,textarea,button):disabled{color:#bdc9d8;background:#26394f;border-color:#666666;opacity:.8;cursor:not-allowed}
+main[data-cv-ux]:is([data-cv-ux=calculator],[data-cv-ux=hub]) form:not([data-managed-affiliate]):not([data-referral]) button[type=submit]:not(:disabled){background:#ffffff;color:#111111;border-color:#ffffff;font-weight:700;min-height:48px}
 @media(min-width:900px){
  main[data-cv-ux=vehicle]#car-page{max-width:1120px}
  main[data-cv-ux=vehicle] :is(.hero-copy,.page-share,.heritage,.timeline,.detail,.compare,.generation-guide,.next-discovery,.vehicle-guides,.page-references,.policy,.back-home,.page-trust-nav){padding-inline:clamp(30px,4vw,64px)}
@@ -313,16 +313,16 @@ main[data-cv-ux=vehicle] .detail[aria-busy=true] :is(.detail-text,.detail-image,
 
 /* Clear, touch-sized access to actual content, not decorative navigation. */
 main[data-cv-ux=vehicle] .facelift-toggle,main[data-cv-ux=vehicle] .facelift-toggle[aria-expanded=true]{opacity:1;color:#f1f5fb;min-height:44px;font-size:14px}
-main[data-cv-ux=vehicle] .facelift-toggle-label{font-size:13px;opacity:1;color:#c2cedb}
+main[data-cv-ux=vehicle] .facelift-toggle-label{font-size:13px;opacity:1;color:#d0d0d0}
 main[data-cv-ux=vehicle] .facelift-arrow{color:var(--cv-mint);opacity:1;font-size:14px}
 main[data-cv-ux=comparison] .comparison-home{display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
 main[data-cv-ux=comparison] .comparison-hero .comparison-eyebrow{margin-block:6px 8px}
 main[data-cv-ux=comparison] .comparison-hero{padding-block:8px 12px}
 main[data-cv-ux=comparison] .facelift-compare{padding-top:12px}
 main[data-cv-ux=comparison] .facelift-answer{margin-block:10px 14px}
-main[data-cv-ux=calculator] .cv-direct-jump,main[data-cv-ux=comparison] .cv-direct-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;background:#14253b;border:1px solid #536781;border-radius:4px;color:#d9ff52;font-size:14px;font-weight:700;text-decoration:none;margin:4px 0 8px}
+main[data-cv-ux=calculator] .cv-direct-jump,main[data-cv-ux=comparison] .cv-direct-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;background:#242424;border:1px solid #666666;border-radius:4px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;margin:4px 0 8px}
 main[data-cv-ux=calculator] .cv-direct-jump::after,main[data-cv-ux=comparison] .cv-direct-jump::after{content:'↓';font-size:17px}
-main[data-cv-ux=calculator] .cv-direct-jump:is(:hover,:focus-visible),main[data-cv-ux=comparison] .cv-direct-jump:is(:hover,:focus-visible){border-color:#d9ff52;text-decoration:underline;text-underline-offset:4px}
+main[data-cv-ux=calculator] .cv-direct-jump:is(:hover,:focus-visible),main[data-cv-ux=comparison] .cv-direct-jump:is(:hover,:focus-visible){border-color:#ffffff;text-decoration:underline;text-underline-offset:4px}
 main[data-cv-ux=calculator] form[id],main[data-cv-ux=comparison] .facelift-compare[id]{scroll-margin-top:66px}
 @media(prefers-reduced-motion:reduce){
  main[data-cv-ux=vehicle] .timeline-thumb::after,
@@ -332,7 +332,7 @@ main[data-cv-ux=calculator] form[id],main[data-cv-ux=comparison] .facelift-compa
 }
 
 /* Keep the input hint legible on the same dark input surface. */
-main[data-cv-ux=calculator] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder,main[data-cv-ux=hub] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder{color:#c2cedb;opacity:1}
+main[data-cv-ux=calculator] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder,main[data-cv-ux=hub] form:not([data-referral]):not([data-managed-affiliate]) input::placeholder{color:#d0d0d0;opacity:1}
 main[data-cv-ux=comparison] .facelift-answer .comparison-eyebrow{font-size:12px}
 /* Seed the existing hero text before modules download. While the interactive
    catalogue starts, do not flash the static crawler fallback and empty
@@ -341,5 +341,5 @@ main[data-cv-ux=vehicle] .hero-copy .eyebrow{min-height:44px;display:flex;align-
 @media(max-width:699px){main[data-cv-ux=vehicle] .hero-copy .eyebrow{font-size:16px}}
 main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)> :not(.hero):not(.cv-vehicle-load-status){visibility:hidden}
 main[data-cv-ux=vehicle]>.cv-vehicle-load-status{display:none}
-main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#c2cedb;pointer-events:none}
-main[data-cv-ux=calculator] #parking-spec-query::placeholder{color:#c2cedb;opacity:1}
+main[data-cv-ux=vehicle]:is(html[data-cv-vehicle-pending] *)>.cv-vehicle-load-status{display:block;position:absolute;inset-inline:18px;margin:16px 0;font-size:14px;color:#d0d0d0;pointer-events:none}
+main[data-cv-ux=calculator] #parking-spec-query::placeholder{color:#d0d0d0;opacity:1}
