@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Negative regression tests using the exact independently approved artifact."""
-import importlib.util, io, pathlib, sys, tempfile, types, unittest, zipfile
+import base64, importlib.util, io, json, pathlib, sys, tempfile, types, unittest, zipfile, zlib
 from PIL import Image, ImageDraw, ImageFilter
 spec=importlib.util.spec_from_file_location('paired',pathlib.Path(__file__).with_name('verify-studio-conditioned-render.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -23,6 +23,23 @@ class Guard(unittest.TestCase):
  def test_geometry(self):
   w,h=self.im.size;self.reject(self.im,{**self.data,'img':[3,0,w,h]})
  def test_fit(self):self.reject(self.im,{**self.data,'fit':'cover'})
+ def test_historical_hero_crop_provenance(self):
+  root=pathlib.Path(__file__).parent.parent/'docs/operations'
+  lock=json.loads((root/'studio-catalogue-visual-lock-20261224.json').read_text())
+  detail=json.loads((root/'studio-catalogue-detail-lock-20261224.json').read_text())
+  checked=0
+  with zipfile.ZipFile(ARTIFACT) as z:
+   for key,ref in lock['renders'].items():
+    if not key.startswith('hero/'):continue
+    _,slug,width=key.split('/');raw=z.read(f'hero-screenshots/{slug}-{width}.png')
+    self.assertEqual(m.sha(raw),ref['originalPngSha256'],key)
+    with Image.open(io.BytesIO(raw)) as im:
+     im=im.convert('RGB');w,h=ref['size'];left=0 if width=='390' else im.width-w
+     art=im.crop((left,0,left+w,h))
+     self.assertEqual(art.resize((24,18),Image.Resampling.BOX).tobytes(),base64.b64decode(ref['pixels']),key)
+     self.assertEqual(art.convert('L').resize((48,36),Image.Resampling.BOX).tobytes(),zlib.decompress(base64.b64decode(detail['renders'][key]['gray'])),key)
+    checked+=1
+  self.assertEqual(checked,86)
  def test_http_lock_tampering(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=pathlib.Path(tmp)/'http.json';p.write_text('{}')
