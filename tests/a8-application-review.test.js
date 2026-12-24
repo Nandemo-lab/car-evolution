@@ -37,7 +37,7 @@ test('existing intent classification and occupied paths feed separate, overlappi
   const paths=['/cars/noah.html','/trade-in-vs-separate-sale.html','/repair-before-selling-car-as-is-replacement-cost.html',
     '/car-insurance-deductible-compare.html','/tire-wheel-cost.html','/car-lease-budget.html',
     '/car-inspection-budget.html','/adblue-maintenance-guide.html','/privacy.html']
-  const report=opportunityReport(paths,{now}).pendingApplications
+  const report=opportunityReport(paths,{now:Date.parse('2026-12-24T01:15:43Z')}).pendingApplications
   for(const key of ['mota','ctn']) {
     assert.equal(report.programs[key].matchingCategoryReviewCount,3)
     assert.equal(report.programs[key].specificGuideReviewCount,2)
@@ -56,7 +56,7 @@ test('existing intent classification and occupied paths feed separate, overlappi
 test('JST snapshot date boundaries never convert pending or stale to active',()=>{
   for(const [date,state] of [['2026-12-16T14:59:59Z','snapshot-not-yet-observed'],
     ['2026-12-16T15:00:00Z','pending-as-observed'], ['2026-12-30T14:59:59Z','mixed-as-observed'],
-    ['2026-12-30T15:00:00Z','stale-recheck-required']]) {
+    ['2026-12-30T15:00:00Z','mixed-as-observed'], ['2027-01-06T15:00:00Z','stale-recheck-required']]) {
     const result=a8ApplicationReport([],[],{now:Date.parse(date)})
     assert.equal(result.snapshotState,state)
     for(const program of Object.values(result.programs)) assert.equal(program.publicationAllowed,false)
@@ -186,4 +186,13 @@ test('12/18 dated refresh records five pending and one approved without authoriz
   assert.equal(report.programs.insweb.snapshotStatus,'approved')
   assert.equal(report.programs.insweb.publicationAllowed,false)
   assert.equal(report.programs.mota.statusAtEvaluation,'pending-as-observed')
+})
+
+test('December 24 authenticated snapshot shows two approved and four pending, but authorizes no publication',()=>{
+ const report=a8ApplicationReport([],[],{now:Date.parse('2026-12-24T01:15:43Z')})
+ assert.equal(report.approvedAsObservedCount,2)
+ assert.equal(report.pendingAsObservedCount,4)
+ assert.equal(report.programs.rakutenCarInspection.statusAtEvaluation,'approved-as-observed')
+ assert.equal(report.programs.rakutenCarInspection.publicationAllowed,false)
+ assert.equal(report.currentApprovedCount,0)
 })

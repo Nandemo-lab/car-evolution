@@ -4,6 +4,8 @@
 const observedOn = '2026-12-17'
 const reviewOn = '2026-12-31'
 const refreshedOn = '2026-12-18'
+const latestObservedOn = '2026-12-24'
+const latestReviewOn = '2027-01-07'
 const define = (programId, name, category, event, reward) => Object.freeze({
   programId, name, category, event, reward: Object.freeze(reward),
   snapshotStatus: 'pending', observedOn,
@@ -42,8 +44,10 @@ export function a8ApplicationReport(intentRows, occupiedPaths, {now=Date.now()}=
       new Set(intentRows.map(row=>row.path)).size!==intentRows.length) throw new Error('Expected unique classified paths')
   const evaluatedDateJst = jstDate(now)
   const refreshed=evaluatedDateJst>=refreshedOn
+  const latest=evaluatedDateJst>=latestObservedOn
+  const effectiveReviewOn=latest?latestReviewOn:reviewOn
   const snapshotState = evaluatedDateJst < observedOn ? 'snapshot-not-yet-observed' :
-    evaluatedDateJst >= reviewOn ? 'stale-recheck-required' : refreshed ? 'mixed-as-observed' : 'pending-as-observed'
+    evaluatedDateJst >= effectiveReviewOn ? 'stale-recheck-required' : refreshed ? 'mixed-as-observed' : 'pending-as-observed'
   const occupied = new Set(occupiedPaths)
   const uniqueMatches = new Set()
   const programs = Object.fromEntries(Object.entries(a8ApplicationRegistry).map(([key, record])=>{
@@ -53,11 +57,11 @@ export function a8ApplicationReport(intentRows, occupiedPaths, {now=Date.now()}=
     const unoccupied = matches.filter(row=>!occupied.has(row.path))
     // Review queue only: even an unoccupied match can be a non-commercial or
     // otherwise excluded article (e.g. calculators). Do not publish by slug.
-    const snapshotStatus=refreshed&&key==='insweb'?'approved':record.snapshotStatus
+    const snapshotStatus=(refreshed&&key==='insweb'||latest&&key==='rakutenCarInspection')?'approved':record.snapshotStatus
     const statusAtEvaluation=snapshotState==='mixed-as-observed'?snapshotStatus+'-as-observed':snapshotState
     return [key,{
-      ...record, snapshotStatus, observedOn:refreshed?refreshedOn:record.observedOn,
-      evidence:refreshed?'2026-12-18 A8 CarVista提携状況再確認（インズウェブ承認・他5件申請中）':record.evidence,
+      ...record, snapshotStatus, observedOn:latest?latestObservedOn:refreshed?refreshedOn:record.observedOn,
+      evidence:latest?'2026-12-24 A8 CarVista正式管理画面（インズウェブ・楽天Car車検承認、他4件申請中）':refreshed?'2026-12-18 A8 CarVista提携状況再確認（インズウェブ承認・他5件申請中）':record.evidence,
       statusAtEvaluation, currentApprovalVerified:false,
       matchingCategoryReviewCount:categoryRows.length,
       specificGuideReviewCount:matches.length,
@@ -70,8 +74,8 @@ export function a8ApplicationReport(intentRows, occupiedPaths, {now=Date.now()}=
   }))
   return {
     basis:'dated-authenticated-application-snapshot-and-editorial-queue',
-    evaluatedDateJst, observedOn:refreshed?refreshedOn:observedOn, reviewOnJst:reviewOn,
-    snapshotState, pendingAsObservedCount:refreshed?5:6, approvedAsObservedCount:refreshed?1:0, currentApprovedCount:0,
+    evaluatedDateJst, observedOn:latest?latestObservedOn:refreshed?refreshedOn:observedOn, reviewOnJst:effectiveReviewOn,
+    snapshotState, pendingAsObservedCount:latest?4:refreshed?5:6, approvedAsObservedCount:latest?2:refreshed?1:0, currentApprovedCount:0,
     uniqueSpecificGuideReviewCount:uniqueMatches.size,
     programCountsMayOverlap:true, programs,
     publicationAllowed:false, outboundRequests:0,

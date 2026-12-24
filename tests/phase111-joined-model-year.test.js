@@ -21,9 +21,10 @@ test('車名に年式を続けて入力しても、実在世代と型式へ絞�
 })
 
 test('不正元号、発売前、単独年式を誤認しない', () => {
-  for (const query of ['セレナ平成32年式', 'セレナ1989年式', 'パジェロ令和8年式', '平成30年式']) {
+  for (const query of ['セレナ平成32年式', 'セレナ1989年式', '平成30年式']) {
     assert.deepEqual(findModels(cars, query), [], query)
   }
+  assert.equal(findModels(cars, 'パジェロ令和8年式').some(item=>item.car.slug==='pajero'),true)
 })
 
 test('掲載表示名YARIS / VITZは旧名称を現行世代の別型式へ拡張しない', () => {

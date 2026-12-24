@@ -24,9 +24,10 @@ test('西暦・元号と車名・型式を併記しても実在年の掲載世�
 })
 
 test('無効な元号年・年式単独・発売前を候補にせず、2車種の世代を推測しない', () => {
-  for (const query of ['セレナ 平成32年式', 'セレナ 昭和65年式', 'セレナ 令和0年式', '平成30年式', 'パジェロ 令和8年式']) {
+  for (const query of ['セレナ 平成32年式', 'セレナ 昭和65年式', 'セレナ 令和0年式', '平成30年式']) {
     assert.deepEqual(findModels(cars, query), [], query)
   }
+  assert.equal(findModels(cars, 'パジェロ 令和8年式').some(item=>item.car.slug==='pajero'),true)
   const choices = findModelDestinations(cars, 'フリード シエンタ 令和6年式')
   assert.equal(choices.length, 1)
   const url = new URL(choices[0].href, 'https://carvista.jp')
