@@ -35,7 +35,7 @@ export function isProgramStopped(key, now = Date.now(), campaigns = managedCampa
 // A single build-time switch hides every placement during a partner outage or
 // suspension. Keep each partner's approved creative and six-page allowlist
 // intact so restoration requires a reviewed build, not new ad markup.
-export const affiliatePublication = Object.freeze({ enabled: true })
+export const affiliatePublication = Object.freeze({ enabled: false })
 export const affiliateDestinations = {
   usedCarSearch: {
     partner: 'a8_idom_stock_inquiry_04_0916',
