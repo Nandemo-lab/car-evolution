@@ -1,0 +1,37 @@
+{
+  "scope": "isolated staged HTML overlay of source patch, not a full Vite rebuild, not release validation",
+  "rows": [
+    {
+      "path": "/noah-80-used-check.html",
+      "pass": true,
+      "heading": "関連する購入比較",
+      "top": 252,
+      "bottom": 377,
+      "viewport": 844
+    },
+    {
+      "path": "/voxy-80-used-check.html",
+      "pass": true,
+      "heading": "年式差の残債を同じ日に揃える",
+      "top": 66,
+      "bottom": 530,
+      "viewport": 844
+    },
+    {
+      "path": "/inspection-before-replacement-repair-or-sell.html",
+      "pass": true,
+      "heading": "車検と納車の空白期間を数える",
+      "top": 66,
+      "bottom": 504,
+      "viewport": 844
+    }
+  ],
+  "externalRequestsBlocked": 3,
+  "externalRequestsAllowed": 0,
+  "realAdClicks": 0,
+  "sourceCommit": "fdd0ce3e7bf8afb5f64998f87ed47c89b8583178",
+  "approvedSourceBase": "df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+  "notInDeadlineRelease": true,
+  "seoLockedPagesChanged": 0,
+  "revenueImpact": "not measured"
+}
