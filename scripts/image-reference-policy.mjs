@@ -47,8 +47,24 @@ export function inspectPublicImageReferences(html, pathname, registry, studio=ne
       // The dedicated illustrative studio assets are approved only for their
       // exact vehicle hero source/preload. Never silently approve them for social
       // previews, unrelated models, comparison/grade illustrations or icons.
-      if(studio.get(path)!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
+      const target=studio.get(path)
+      if(!target||(pathname!=='/'&&target!==pathname))return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
       const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
+      if(pathname==='/'){
+        // The approved catalogue may display each registered detail image once,
+        // only in the matching vehicle card. Never allow social/other roles.
+        const slug=/^\/cars\/([a-z0-9-]+)\.html$/.exec(target)?.[1]
+        const cards=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map(x=>x[0]).filter(card=>{
+          const a=attrs(card.match(/^<a\b[^>]*>/i)[0])
+          if(a.href!==target||!a.class?.split(/\s+/).includes('mini-card')||a.class.split(/\s+/).includes('mini-card--soon'))return false
+          const frames=[...card.matchAll(/<span\b[^>]*>[\s\S]*?<\/span>/gi)].map(x=>x[0])
+          return frames.some(frame=>{
+            const f=attrs(frame.match(/^<span\b[^>]*>/i)[0])
+            return f['data-cv-studio-slug']===slug&&f.class?.split(/\s+/).includes('cv-studio-card')&&tags.length===1&&frame.includes(tags[0])&&/^<img\b/i.test(tags[0])&&attrs(tags[0]).src===path
+          })
+        })
+        return slug&&tags.length===1&&cards.length===1?[]:[{type:'studio-image-outside-catalogue-card',page:pathname,asset:path}]
+      }
       const hero=/<header\b[^>]*data-cv-hero-frame[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0]||''
       const allowed=tags.length>0&&tags.every(tag=>{
         const a=attrs(tag)
