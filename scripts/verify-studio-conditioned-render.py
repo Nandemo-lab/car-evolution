@@ -194,8 +194,11 @@ async def run(a):
  complete=not a.slug and len(profiles)==12
  result={'pass':complete and all(not x['failures'] for x in results),'complete':complete,'releaseAllowed':False,'referenceDigest':ref_digest,'stageDigests':before,'externalRequestsAllowed':0,'profiles':results}
  a.output.write_text(json.dumps(result)+'\n')
+ return result
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  for x in ('reference-html','reference-assets','reference-source','reference-visibility','http','floor','lock','output'):p.add_argument('--'+x,type=pathlib.Path,required=True)
  p.add_argument('--stage',type=pathlib.Path,action='append',required=True);p.add_argument('--chromium',required=True);p.add_argument('--jobs',type=int,default=2);p.add_argument('--slug',action='append');p.add_argument('--profile',action='append')
- asyncio.run(run(p.parse_args()))
+ result=asyncio.run(run(p.parse_args()))
+ # A subset/partial/failed run must not succeed as a CI gate.
+ raise SystemExit(0 if result['pass'] else 1)
