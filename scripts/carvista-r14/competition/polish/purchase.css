@@ -1,0 +1,53 @@
+/* Comparison is a practical tool. Separate the photograph-led first action
+   from the native selection form; light neutral forms signal editable inputs.
+   No altered calculation, data, eligibility, selection, or result scripts. */
+main[data-cv-polish-purchase][data-cv14-purchase] {
+ --form-paper:#eee8da;--form-ink:#1c1c18;--form-line:#b9af9d;--form-muted:#574e40;--form-accent:#795923;
+}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero {margin:0 0 12px!important;padding-top:24px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero h1 {font-size:clamp(27px,3.6vw,43px)!important;letter-spacing:-.025em;line-height:1.3!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero p {margin-bottom:16px!important;color:#dfd9cc!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes {border:0!important;border-bottom:1px solid #504738!important;gap:6px;max-width:none!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes a {border:0!important;background:#232321!important;min-height:70px;padding:10px 14px;box-shadow:none!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes a[aria-current=true] {background:#e6c68c!important;color:#17140d!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes a[aria-current=true] :is(strong,span){color:#292013!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes strong {font-size:18px;line-height:1.35}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-steps {margin-bottom:18px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-visual-selection {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(18px,3vw,42px);align-items:start;margin-bottom:30px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-visual-selection[hidden]{display:none!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-visual-selection>h2 {grid-column:1/-1;font-size:clamp(22px,2.6vw,30px)!important;margin:0 0 14px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-visual-selection>.cv14-try-example {grid-column:1;grid-row:2;display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;justify-content:start!important;background:#1b1b18!important;border:1px solid #5e5034!important;border-radius:3px!important;padding:0!important;overflow:hidden}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-example-cars {width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-example-cars img {display:block;width:100%!important;height:auto!important;object-fit:contain!important;aspect-ratio:1408/668!important;background:#19191a}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-example-label {padding:14px!important;background:#e6c68c!important;color:#20180f!important;font-size:16px!important;text-align:left;line-height:1.45;min-height:44px;display:flex;align-items:center}
+main[data-cv-polish-purchase][data-cv14-purchase] #cv-compare-editor{grid-column:2;grid-row:2;padding:0!important;min-width:0}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare .cv-ux-selection {gap:11px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset {padding:12px!important;background:var(--form-paper)!important;border:1px solid var(--form-line)!important;border-radius:3px!important}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare legend {background:var(--form-paper);border:1px solid var(--form-line);border-radius:2px;color:var(--form-ink)!important;padding:3px 9px!important;font-size:15px;line-height:1.25}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset:focus-within {border-color:#e4c17d!important}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset :is(label,small,.cv-selected-name,figcaption) {color:var(--form-muted)!important}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset select {background:#faf7f0!important;color:var(--form-ink)!important;border:1px solid #938877!important;border-radius:3px!important;font-size:14px!important;color-scheme:light}
+main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset select:disabled {opacity:1!important;background:#ddd6c9!important;color:#665e51!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-selection .cv14-buy-sample {background:#26221a!important;border:1px solid #5f5133!important;padding:10px 14px!important;border-radius:3px;margin:12px 0!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-sample .cv14-buy-demo {border-top:1px solid #5b503b;margin-top:7px;color:#f0e4c9!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-sample .cv14-buy-example {font-size:16px!important;line-height:1.5}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-sample .cv14-buy-example-caption {color:#e1d8c6!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-selection .vehicle-filter-controls {border:0!important;background:transparent!important;padding:0!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-selection input[name=vehicleQuery] {background:#f3eddf!important;border-color:#aa9c86!important;color:#191710!important;color-scheme:light}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-buy-selection input[name=vehicleQuery]::placeholder{color:#625b4c!important;opacity:1}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-cost-panel #buyer-planning [data-cost-inputs] .cv-own-candidate {border:0!important;border-top:1px solid #76654b!important;border-radius:0!important;background:transparent!important}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-cost-panel #buyer-planning input:not([type=checkbox]):not([type=radio]), main[data-cv-polish-purchase][data-cv14-purchase] .cv14-cost-panel #buyer-planning select {background:#f3eddf!important;color:#1a180f!important;border:1px solid #af9f83!important;color-scheme:light}
+main[data-cv-polish-purchase][data-cv14-purchase] .cv14-cost-panel #buyer-planning input::placeholder{color:#625b4c!important;opacity:1}
+@media(max-width:760px){
+ main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero{padding-top:16px!important}
+ main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes a{min-height:60px;padding:9px 10px}
+ main[data-cv-polish-purchase][data-cv14-purchase] .guide-hero .cv-ux-modes strong{font-size:15px}
+ main[data-cv-polish-purchase][data-cv14-purchase] .cv14-steps{margin-bottom:10px!important}
+ main[data-cv-polish-purchase][data-cv14-purchase] .cv14-visual-selection{display:block}
+ main.cv-comparison-workspace[data-cv-polish-purchase][data-cv14-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-visual-selection>.cv14-try-example{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:0!important;padding:0!important;margin:0 0 14px!important;background:#e6c68c!important}
+ main[data-cv-polish-purchase][data-cv14-purchase] .cv14-example-cars{height:100%;align-items:center;background:#19191a}
+ main[data-cv-polish-purchase][data-cv14-purchase] .cv14-example-label{padding:8px!important;font-size:13px!important;line-height:1.45}
+ main[data-cv-polish-purchase][data-cv14-purchase] #custom-compare fieldset{padding:5px 9px 9px!important}
+}
+/* Preserve legibility on the new gold sample action at small widths. */
+main.cv-comparison-workspace[data-cv14-purchase][data-cv-polish-purchase]:has(#custom-compare[data-cv-breakthrough]) .cv14-example-label{color:#20180f!important}

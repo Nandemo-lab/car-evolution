@@ -1,0 +1,63 @@
+/* An editorial comparison spread: the verified seat decision is the lede.
+   Existing vehicle image pixels, sources, enlargement and links stay intact. */
+main[data-cv-polish-article] {
+ --sheet:#f1eadb;--sheet-ink:#1d1c18;--sheet-muted:#575044;--sheet-rule:#c8bca6;--sheet-gold:#775821;
+}
+main[data-cv-polish-article] .family-hero {padding-block:26px 8px!important;margin-bottom:0!important}
+main[data-cv-polish-article] .family-hero h1 {max-width:28em;font-size:clamp(27px,3.6vw,43px)!important;line-height:1.32!important;letter-spacing:-.025em}
+main[data-cv-polish-article] .family-kicker {font-size:13px!important;letter-spacing:.04em}
+main[data-cv-polish-article] .cv-journey-answer {border:0!important;margin:0 0 14px!important;padding:4px 0 0!important}
+main[data-cv-polish-article] .cv-journey-answer p {max-width:76ch;font-size:15px;line-height:1.8}
+main[data-cv-polish-article] .cv-journey-answer nav {gap:4px 22px;border-bottom:1px solid #514a40;margin-top:8px}
+main[data-cv-polish-article] .cv-journey-answer nav a {text-decoration:none;border-bottom:2px solid transparent}
+main[data-cv-polish-article] .cv-journey-answer nav a:is(:hover,:focus-visible){border-color:#e4c17d}
+main[data-cv-polish-article] .cv-polish-dossier {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:clamp(18px,3vw,38px);align-items:start;margin:20px 0 30px}
+main[data-cv-polish-article] .cv-polish-dossier>:is(section,div){min-width:0}
+main[data-cv-polish-article] .family-seat-decision {background:var(--sheet)!important;color:var(--sheet-ink)!important;border:0!important;border-radius:3px;padding:clamp(16px,2vw,28px)!important;margin:0!important}
+main[data-cv-polish-article] .family-seat-decision h2 {color:var(--sheet-ink)!important;font-size:clamp(20px,2vw,26px)!important;line-height:1.35;margin-bottom:6px!important;letter-spacing:-.02em}
+main[data-cv-polish-article] .family-seat-scope,main[data-cv-polish-article] .family-seat-diagram-caption {color:var(--sheet-muted)!important;line-height:1.6}
+main[data-cv-polish-article] .family-seat-pair {gap:12px}
+main[data-cv-polish-article] .family-seat-pair>div {border-top:1px solid var(--sheet-rule)!important;padding:10px 1px 0!important}
+main[data-cv-polish-article] .family-seat-pair>div>span {color:var(--sheet-ink)!important;font-size:14px;line-height:1.4}
+main[data-cv-polish-article] .family-seat-pair strong {color:var(--sheet-ink)!important;font-size:clamp(42px,5vw,64px);font-weight:700;line-height:1}
+main[data-cv-polish-article] .family-seat-pair strong small {font-size:17px;color:var(--sheet-muted)!important}
+main[data-cv-polish-article] .family-seat-layout {border-color:var(--sheet-rule)!important;padding:8px 0 6px;gap:6px;margin:7px 0 0}
+main[data-cv-polish-article] .family-seat-row :is(.family-seat-row-label,b) {color:var(--sheet-muted)!important}
+main[data-cv-polish-article] .family-seat-symbols {grid-template-columns:repeat(3,minmax(0,22px));gap:3px}
+main[data-cv-polish-article] .family-seat-symbol {background:#b9b0a0!important;border:1px solid #766f62!important;border-radius:4px 4px 2px 2px;height:24px}
+main[data-cv-polish-article] .family-seat-row:nth-child(2) .family-seat-symbol {background:#c7a565!important;border-color:#876932!important}
+main[data-cv-polish-article] .family-seat-symbol.family-seat-center {background:#775821!important;border-color:#493811!important}
+main[data-cv-polish-article] :is(.family-seat-citation,.family-seat-source) {color:var(--sheet-gold)!important;font-weight:600;font-size:12px!important}
+main[data-cv-polish-article] .family-seat-source {margin-top:0;text-underline-offset:3px}
+main[data-cv-polish-article] .family-visual {margin:0!important;padding:0!important;border:0!important}
+main[data-cv-polish-article] .family-visual-title {font-size:clamp(20px,2vw,26px)!important;color:#f6f3ed!important;margin:0 0 12px!important}
+main[data-cv-polish-article] .family-car-pair {gap:8px!important}
+main[data-cv-polish-article] .family-car-figure {border:none!important;background:transparent!important}
+main[data-cv-polish-article] .family-car-name {font-size:15px!important;font-weight:700}
+main[data-cv-polish-article] .family-car-detail {font-size:14px!important;color:#eae5d9!important}
+main[data-cv-polish-article] .family-seat-test {border-block:1px solid #575045;padding:22px 0;margin:0 0 40px}
+main[data-cv-polish-article] .family-seat-test h3 {font-size:21px!important;margin-bottom:16px!important}
+main[data-cv-polish-article] .family-seat-test li {border-top:0!important;border-left:2px solid #a88c50;padding:4px 12px!important}
+main[data-cv-polish-article] .family-seat-test li:not(:last-child):after {content:'→';right:-15px}
+main[data-cv-polish-article] .family-specs {margin-top:35px!important}
+main[data-cv-polish-article] .family-verdict {gap:18px!important}
+main[data-cv-polish-article] .family-verdict>p {border-radius:0!important;background:none!important;border:0!important;border-left:2px solid #a88c50!important;padding:4px 14px!important}
+main[data-cv-polish-article] :is(.family-answer,.family-checks,.family-action-plan) {background:none!important;border:0!important;border-top:1px solid #575045!important;border-radius:0!important;padding:24px 0!important}
+main[data-cv-polish-article] :is(.family-answer,.family-checks,.family-action-plan) h2 {font-size:clamp(22px,3vw,29px)!important;line-height:1.4}
+main[data-cv-polish-article] :is(.family-answer,.family-action-plan)>p {max-width:76ch;line-height:1.85}
+@media(max-width:760px){
+ main[data-cv-polish-article] .family-hero{padding-block:16px 6px!important}
+ main[data-cv-polish-article] .cv-journey-answer p{font-size:14px;line-height:1.65}
+ main[data-cv-polish-article] .cv-polish-dossier{grid-template-columns:minmax(0,1fr);gap:27px;margin:14px 0 24px}
+ main[data-cv-polish-article] .family-seat-decision{padding:16px 13px 10px!important}
+ main[data-cv-polish-article] .family-seat-pair strong{font-size:48px}
+ main[data-cv-polish-article] .family-seat-pair>div>span{font-size:13px}
+ main[data-cv-polish-article] .family-seat-citation{min-height:38px!important;font-size:11px!important}
+ main[data-cv-polish-article] .family-seat-symbols{grid-template-columns:repeat(3,minmax(0,19px));gap:2px}
+ main[data-cv-polish-article] .family-seat-symbol {height:20px}
+ main[data-cv-polish-article] .family-seat-diagram-caption {font-size:11px}
+ main[data-cv-polish-article] .family-seat-test li{padding:3px 7px!important}
+ main[data-cv-polish-article] .family-seat-test li:not(:last-child):after{right:-12px}
+}
+/* Light evidence panel must override the older dark article text rule. */
+main[data-family-editorial][data-cv-polish-article] .family-seat-decision .family-seat-scope{color:#574e40!important}

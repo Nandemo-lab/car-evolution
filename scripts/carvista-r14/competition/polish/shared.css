@@ -1,0 +1,60 @@
+/* CarVista editorial system: existing studio image contracts intentionally
+   remain outside this layer. The brand uses warm black, gold and clear type. */
+@font-face{font-family:"Zen Kaku Gothic New CV";src:url("/fonts/ZenKakuGothicNew-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New CV";src:url("/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New CV";src:url("/fonts/ZenKakuGothicNew-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+body[data-cv-selected-design]{
+  --cv-polish-ink:#f5f2eb;
+  --cv-polish-muted:#c9c4b9;
+  --cv-polish-gold:#e7c781;
+  --cv-polish-line:#4c4841;
+  --cv-polish-paper:#e9e5dc;
+  --cv-polish-dark:#171717;
+  --cv-polish-font:"Zen Kaku Gothic New CV",system-ui,sans-serif;
+}
+body[data-cv-selected-design] :is(.cv14-site-nav,.home-topbar){
+  font-family:var(--cv-polish-font)!important;
+  min-height:66px!important;
+  border-color:var(--cv-polish-line)!important;
+}
+body[data-cv-selected-design] :is(.cv14-brand,.home-topbar .home-logo){
+  font-family:var(--cv-polish-font)!important;
+  font-size:25px!important; font-weight:700!important;
+  letter-spacing:-.045em!important; color:var(--cv-polish-ink)!important;
+  min-height:44px;display:inline-flex;align-items:center;
+}
+body[data-cv-selected-design] :is(.cv14-site-nav>nav,.home-topbar>.cv14-primary-nav)>a{
+  font-family:var(--cv-polish-font)!important;
+  color:var(--cv-polish-ink)!important;font-weight:500!important;
+  font-size:14px!important;
+}
+body[data-cv-selected-design] :is(.cv14-site-nav>nav,.home-topbar>.cv14-primary-nav)>a:last-child{
+  color:var(--cv-polish-gold)!important;
+}
+body[data-cv-selected-design] :is(.cv14-site-nav>nav,.home-topbar>.cv14-primary-nav)>a:hover{
+  text-decoration:underline!important;text-underline-offset:5px;
+}
+body[data-cv-selected-design] :is(.cv-selected-menu>summary,.home-topbar>.home-menu-toggle){
+  background:transparent!important;border-color:transparent!important;
+}
+body[data-cv-selected-design] :is(.cv-selected-menu>summary,.home-topbar>.home-menu-toggle):hover{
+  border-color:var(--cv-polish-line)!important;
+}
+body[data-cv-selected-design] :is(.cv-selected-menu>nav,.home-menu){
+  font-family:var(--cv-polish-font)!important;border:1px solid var(--cv-polish-line)!important;
+  background:#20201e!important;border-radius:3px!important;box-shadow:0 12px 24px #0005!important;
+}
+body[data-cv-selected-design] :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid #e7c781!important;outline-offset:3px!important;
+}
+body[data-cv-selected-design] :is(.policy,.guide-footer) a{text-underline-offset:3px}
+body[data-cv-selected-design] :is(.policy,.guide-footer){font-family:var(--cv-polish-font)!important;line-height:1.75}
+@media(max-width:699px){
+  body[data-cv-selected-design] :is(.cv14-site-nav,.home-topbar){min-height:58px!important;gap:8px!important}
+  body[data-cv-selected-design] :is(.cv14-brand,.home-topbar .home-logo){font-size:23px!important}
+  body[data-cv-selected-design] :is(.cv14-site-nav>nav,.home-topbar>.cv14-primary-nav){gap:10px!important}
+  body[data-cv-selected-design] :is(.cv14-site-nav>nav,.home-topbar>.cv14-primary-nav)>a{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-cv-selected-design] :is(.cv14-site-nav,.home-topbar) *{transition:none!important}
+}
