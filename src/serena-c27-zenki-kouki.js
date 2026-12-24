@@ -21,7 +21,8 @@ const phases = [
 
 const card = (phase) => `<article class="facelift-card"><div class="facelift-card-image"><img src="${phase.image}" alt="SERENA C27 Highway STAR ${phase.label}の左前45度" ${phase.label === '前期' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /><p class="facelift-image-disclosure">比較画像は制作ビジュアルです。実車写真ではありません。</p></div><div class="facelift-card-copy"><p class="facelift-card-label">${phase.label} · ${phase.period}</p><h2>${phase.title}</h2><p>${phase.lead}</p><ul>${phase.points.map((point) => `<li>${point}</li>`).join('')}</ul></div></article>`
 
-document.querySelector('#serena-facelift-page').innerHTML = `
+// Preserve source-backed prerendered content and its approved visual blocks.
+if (!document.querySelector('#serena-facelift-page').innerHTML?.trim()) document.querySelector('#serena-facelift-page').innerHTML = `
   <header class="comparison-hero facelift-hero"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">IDENTIFICATION GUIDE · C27 HIGHWAY STAR</p><h1>SERENA C27<br />前期・後期の違い</h1><p class="comparison-intro">同じカメラ・床・照明・車体スケールで、2019年マイナーチェンジ前後のフロント造形だけを比較します。</p><div class="comparison-actions"><button class="share-button" type="button">共有する</button><button class="copy-button" type="button">URLをコピー</button></div></header>
   <section class="facelift-answer" aria-label="最初に見る判別ポイント"><p>最短の見分け方</p><strong>バンパー下方まで広がる大型ダブルVモーショングリルと、細かな宝石調クロームなら後期Highway STAR。</strong><span>年式だけで断定せず、フロント写真、初度登録年月、車台番号・型式指定情報を販売店で照合してください。</span></section>
   <section class="facelift-compare" aria-label="前期と後期の詳細比較"><p class="comparison-eyebrow">SAME ANGLE · DETAILED COMPARE</p><h2>同一条件で、実車の前後期差だけを読む</h2><p class="facelift-section-intro">比較対象はHighway STAR S-HYBRID 2WD（GFC27系）の代表仕様です。e-POWER、AUTECH、NISMO、特別仕様車やメーカーオプションの差は、前期・後期の違いとして扱っていません。</p><div class="facelift-grid">${phases.map(card).join('')}</div></section>

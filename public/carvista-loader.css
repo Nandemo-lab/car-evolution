@@ -1,0 +1,23 @@
+.cv-loader-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0b0b0b;color:#f5f5f5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s;font-family:inherit}
+.cv-loader-overlay.is-visible{opacity:1;visibility:visible}
+.cv-loader-inner{text-align:center;width:min(240px,75vw);padding:16px}
+.cv-loader-brand{font-size:1.6rem;font-weight:900;letter-spacing:-.055em;line-height:1.2;margin:0 0 18px}
+.cv-loader-road{height:74px;position:relative;overflow:hidden;margin:0 auto 13px;width:164px}
+.cv-loader-road:after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;background:repeating-linear-gradient(90deg,#fff 0,#fff 13px,transparent 13px,transparent 25px);opacity:.64;animation:cv-road .6s linear infinite}
+.cv-loader-car{position:absolute;bottom:14px;left:35px;width:94px;height:30px;border:2px solid #fff;border-radius:12px 13px 9px 9px;background:#f5f5f5;animation:cv-car-bob .65s ease-in-out infinite}
+.cv-loader-car:before{content:"";position:absolute;left:20px;top:-18px;width:51px;height:23px;background:#f5f5f5;border-radius:14px 16px 0 0;border:2px solid #fff}
+.cv-loader-window{position:absolute;top:-13px;width:18px;height:13px;background:#111;border-radius:5px 4px 2px 2px;z-index:1}.cv-loader-window.is-first{left:25px}.cv-loader-window.is-second{left:46px}
+.cv-loader-wheel{position:absolute;bottom:-7px;width:17px;height:17px;border:3px solid #f5f5f5;background:#111;border-radius:50%;z-index:3}.cv-loader-wheel.is-first{left:10px}.cv-loader-wheel.is-second{right:10px}
+.cv-loader-lamp{position:absolute;right:0;top:6px;width:10px;height:6px;background:#111;border-radius:4px 0 0 4px}
+.cv-loader-puff{position:absolute;left:17px;bottom:25px;width:7px;height:7px;border:1px solid #fff;border-radius:50%;animation:cv-puff .85s linear infinite;opacity:.5}
+.cv-loader-message{font-size:.88rem;font-weight:700;letter-spacing:.04em}
+.cv-loader-dots{display:inline-flex;gap:3px;margin-left:5px}.cv-loader-dots i{height:4px;width:4px;background:currentColor;border-radius:50%;animation:cv-dot .9s ease-in-out infinite}.cv-loader-dots i:nth-child(2){animation-delay:.15s}.cv-loader-dots i:nth-child(3){animation-delay:.3s}
+.cv-loader-overlay:not(.is-visible) *,.cv-loader-overlay:not(.is-visible):after{animation-play-state:paused!important}
+@keyframes cv-road{to{background-position:-25px 0}}
+@keyframes cv-car-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes cv-puff{0%{transform:translateX(0);opacity:.6}100%{transform:translate(-15px,-4px) scale(1.8);opacity:0}}
+@keyframes cv-dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.cv-loader-overlay,.cv-loader-overlay *,.cv-loader-road:after{animation:none!important;transition:none!important}}
+.cv-loader-overlay:not(.is-visible) .cv-loader-road:after{animation-play-state:paused!important}
+.cv-loader-overlay.is-visible{pointer-events:auto}
+.cv-loader-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

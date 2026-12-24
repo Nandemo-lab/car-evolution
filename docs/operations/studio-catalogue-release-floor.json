@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "approvedSource": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "approvedPayload": "880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659",
+  "receiptSource": "bd87b8c6b077d8b2eb246e45cf585752618f3dda",
+  "status": "PRODUCTION_VERIFIED",
+  "reference": "voxy",
+  "vehicles": {
+    "alphard": {
+      "image": "/images/hero-studio-20261223/alphard.webp",
+      "sha256": "4442a844a30f093d83c0fde49a613414ec28f119e4e12cd6052cc5bd02a3955c",
+      "originalImage": "/images/top-cards/alphard.webp",
+      "originalSha256": "8c8c8e8026b036df75d9ad12774f146ae204f1a69ade8b674dc19cbc03076ea6"
+    },
+    "aqua": {
+      "image": "/images/hero-studio-20261223/aqua.webp",
+      "sha256": "cd4b431ab387afb388c549974c509abc8cb939148a8d47978f3c17624f1e4103",
+      "originalImage": "/images/top-cards/aqua.webp",
+      "originalSha256": "8586f9b4e29e94ebfa4a718c476e9fe60f3592fd1201224913d86c4e88f7d73d"
+    },
+    "corolla-cross": {
+      "image": "/images/hero-studio-20261223/corolla-cross.webp",
+      "sha256": "206f9e74002792ffdef164e86063f21905efeb089da0d3f528d292e7c881c406",
+      "originalImage": "/images/top-cards/corolla-cross.webp",
+      "originalSha256": "0e800a0df8c8e7c7d8110702972025f4b3f10f19a83a9d02a8edab15acd9c5b0"
+    },
+    "cr-v": {
+      "image": "/images/hero-studio-20261223/cr-v.webp",
+      "sha256": "1a49ac41354ab24190d517ccdb7840506fd0954221482057346b7dd3996fc197",
+      "originalImage": "/images/top-cards/cr-v.webp",
+      "originalSha256": "08afeb839b18c2042b48e7bd45cf22fa796981a12ff46d96f6c955870391387e"
+    },
+    "crosstrek": {
+      "image": "/images/hero-studio-20261223/crosstrek.webp",
+      "sha256": "faa1fa4689af9c171eb756381de31cbb7f11bd5cb16e4b8d7f58b1cb341be217",
+      "originalImage": "/images/top-cards/crosstrek.webp",
+      "originalSha256": "b023f19a3be9b189c3a19277ed33fcba5438b8096d574e3324b3360faf5facdd"
+    },
+    "cx-5": {
+      "image": "/images/hero-studio-20261223/cx-5.webp",
+      "sha256": "e1f6117e29b778d1261f6153f9d1f7b06541fa28aa3d248068c5ea98493fd7f2",
+      "originalImage": "/images/top-cards/cx-5.webp",
+      "originalSha256": "b87ec44c3d9e7868bc237059bea6da622bd237390d6280f8e99291a42b1d108c"
+    },
+    "delica-d5": {
+      "image": "/images/hero-studio-20261223/delica-d5.webp",
+      "sha256": "09763ba4b6f2e64547f6adb264ab2d2a752b1b6563fbe87f7608d3b7962e63e5",
+      "originalImage": "/images/top-cards/delica-d5.webp",
+      "originalSha256": "5545930a8ccc4f957716caab767d6f6a81f40d82309914a5861cce8a6d0f02a4"
+    },
+    "delica-mini": {
+      "image": "/images/hero-studio-20261223/delica-mini.webp",
+      "sha256": "1cf49e661d2f54e8935612c64675cbf1de6f11bbcdd8a0db7d21159b952069f2",
+      "originalImage": "/images/top-cards/reviewed-20261202/delica-mini.webp",
+      "originalSha256": "d307ac9f8eec7a3f95ca97afc725de47e45c21636dd36884da7d51897fc291be"
+    },
+    "e-sky": {
+      "image": "/images/hero-studio-20261223/e-sky.webp",
+      "sha256": "fd56874caabf99de272c431cd05d1b4f40c87b0ec11238dfc5fa8bee5ceb2752",
+      "originalImage": "/images/top-cards/e-sky.webp",
+      "originalSha256": "baae81b62eecf8f7af6d20205898c697f3a58830cde6e5ec0b831dada75b2aae"
+    },
+    "elgrand": {
+      "image": "/images/hero-studio-20261223/elgrand.webp",
+      "sha256": "2995a97a8bb3812a8336a99b9b1bbc04dbdcd4426c28ce966ecb9400d9b6768f",
+      "originalImage": "/images/top-cards/elgrand.webp",
+      "originalSha256": "bc3fb86b127e1be2dce9fd35f965788696e193e9008734dd993178b33096be3a"
+    },
+    "esquire": {
+      "image": "/images/hero-studio-20261223/esquire.webp",
+      "sha256": "0e112d1e398fd74bb81b4d438c661a7f5c9a3d1d68963882383aa3efa2f856b3",
+      "originalImage": "/images/top-cards/esquire.webp",
+      "originalSha256": "b7fb27393f17b922b69f0ced0069c2944a5ba22ae7285a83579508598f50912d"
+    },
+    "forester": {
+      "image": "/images/hero-studio-20261223/forester.webp",
+      "sha256": "7f335e32ad68893f6cb839f93997851f086a0c67be3426254a46e2235804ab14",
+      "originalImage": "/images/top-cards/forester.webp",
+      "originalSha256": "0f80289469ca939aaec1ca0a40bbad0b2af8242abe29f0de0b5c2d76d77ce9d3"
+    },
+    "freed": {
+      "image": "/images/hero-studio-20261223/freed.webp",
+      "sha256": "05b910d9a0dbb7a3560fc9a5c3b2805792e6694f8098d5f94c0ac4e508cc7031",
+      "originalImage": "/images/top-cards/freed.webp",
+      "originalSha256": "6618d08371f0ec7d868726c83ff761329ed875c2726462b79f5c4c3cc4da99ca"
+    },
+    "harrier": {
+      "image": "/images/hero-studio-20261223/harrier.webp",
+      "sha256": "6fa161d94be85e88cbe6904475591019fa7c45a76b6532cb1a66000c279eb7b1",
+      "originalImage": "/images/top-cards/harrier.webp",
+      "originalSha256": "3647027e46effd12af49b49f8b3b442ededb92ded8ae36fba2a31cf20c258a6a"
+    },
+    "hustler": {
+      "image": "/images/hero-studio-20261223/hustler.webp",
+      "sha256": "f102b9be1307b2d22f621950201e49f5f07e15f9270caf8f39a79fa9f539dbe8",
+      "originalImage": "/images/top-cards/hustler.webp",
+      "originalSha256": "898807277aec143156ac9726b16b6be21d518cea7478bc6a02dc7262a8418a9f"
+    },
+    "insight": {
+      "image": "/images/hero-studio-20261223/insight.webp",
+      "sha256": "050061744f1c9e50a4a6f1e5f3aae6459bd9d854ef33e4e9d5d87928d53996db",
+      "originalImage": "/images/top-cards/insight.webp",
+      "originalSha256": "3ee75f63772e7004bd22ec0362709c38cf6765b7fb944a92a1e3ffaf9feb13cb"
+    },
+    "jimny": {
+      "image": "/images/hero-studio-20261223/jimny.webp",
+      "sha256": "92227ffa4dc74a18b143b61f7b816a6092d692c58debb99faaa91c00fa198c9d",
+      "originalImage": "/images/top-cards/jimny.webp",
+      "originalSha256": "04907dc2dbb99f01ab626a1f3126b668bd3fd9cc51eb1e6241b6d8766f18e1ba"
+    },
+    "kicks": {
+      "image": "/images/hero-studio-20261223/kicks.webp",
+      "sha256": "b88dd4a54a20cb53ab2bf1f1d6e99e703547a8ee1277cfdc365930fb794a52bb",
+      "originalImage": "/images/top-cards/kicks.webp",
+      "originalSha256": "3874b3a4a9141fc1d71ab73d044158b6a282db8d5bb3571af08cc2faf078dc11"
+    },
+    "land-cruiser-fj": {
+      "image": "/images/hero-studio-20261223/land-cruiser-fj.webp",
+      "sha256": "b460b33e26f029e8d1d61f2d939facbbeb17c358ba420317a8f1f7ce24fd0a53",
+      "originalImage": "/images/top-cards/land-cruiser-fj.webp",
+      "originalSha256": "e1389b148aae78b07b31babf6b88970ac9a3a6f7b224d304966d51f4510e4a31"
+    },
+    "legacy": {
+      "image": "/images/hero-studio-20261223/legacy.webp",
+      "sha256": "92affc4747586e7dc4840dcac5db025461ece1871fc33f169c5a89f98a86bc6d",
+      "originalImage": "/images/top-cards/legacy.webp",
+      "originalSha256": "24d4c32fdce33bc11198d3c3d014244f75c7e8aaa466af9635aab0bf5a95e66e"
+    },
+    "levorg": {
+      "image": "/images/hero-studio-20261223/levorg.webp",
+      "sha256": "18a1559e73b9a7457ffffba18ba604c078aa9938d4e76575d20d91f0736ec386",
+      "originalImage": "/images/top-cards/levorg.webp",
+      "originalSha256": "c4915f84d6674ce7fe5813553d14f0e3008dc9c21d282af14d15a96554663547"
+    },
+    "move": {
+      "image": "/images/hero-studio-20261223/move.webp",
+      "sha256": "e78fa441d80fa98f864270ca2751991d992be76668baba7082c92531bb902b29",
+      "originalImage": "/images/top-cards/move.webp",
+      "originalSha256": "a1ed17f3583ca93dd367a200f2e0e15da714dff4b556c1b095424f7bedf19001"
+    },
+    "n-box": {
+      "image": "/images/hero-studio-20261223/n-box-r2.webp",
+      "sha256": "19c3f604d8bbc8320cc9e3b8a2920e4a3edd3182dc2b5e0c95af8c412259c638",
+      "originalImage": "/images/top-cards/n-box.webp",
+      "originalSha256": "b1cefd681256f2229e55983e756f5b4ff09b9ad960535bc08e9ac3d2119c3d38"
+    },
+    "n-one": {
+      "image": "/images/hero-studio-20261223/n-one.webp",
+      "sha256": "9caece44456d514bbfaf1d15cd1cca214d23485887b6f9f20930d3e39014c083",
+      "originalImage": "/images/top-cards/n-one.webp",
+      "originalSha256": "d8cd140f0f8488cb3830089a8a7d5f20055795e9bf8496b930ec8f394c213f59"
+    },
+    "noah": {
+      "image": "/images/hero-studio-20261223/noah.webp",
+      "sha256": "e65f5fa9826e312e988486bce44d8a40aa08b54dc357a972225c22f3da27b0ba",
+      "originalImage": "/images/top-cards/reviewed-20261202/noah.webp",
+      "originalSha256": "ecd1f0237e0644d7036ca212bf7c0b6216e3670a6d40d18245161c331cb74a23"
+    },
+    "pajero": {
+      "image": "/images/hero-studio-20261223/pajero.webp",
+      "sha256": "f22ce5a36f966ab4e31795a3e00e65ca3269e209ae1146c9f06bd6b374f510f9",
+      "originalImage": "/images/top-cards/pajero.webp",
+      "originalSha256": "144e6618e8a7f04c5198830eca860046d0049f5f1f6df8be22a88d8ca6849e40"
+    },
+    "prius": {
+      "image": "/images/hero-studio-20261223/prius.webp",
+      "sha256": "5bbec5bd1d2c638e0dc61ec1df416bf9bd0cf2525ff9d52f99f9c361f65daffe",
+      "originalImage": "/images/top-cards/reviewed-20261202/prius.webp",
+      "originalSha256": "6ae49a15c0ed9d1e7deace76d60c26c23737624e145283f2ba5d4f6d96600143"
+    },
+    "raize": {
+      "image": "/images/hero-studio-20261223/raize.webp",
+      "sha256": "4fc648f096bcf50e891622c1a0b7405a6f7d61aded6ee461c6fce152c9a0330d",
+      "originalImage": "/images/top-cards/raize.webp",
+      "originalSha256": "e2fe8cce695e486503da819e0c71ac9aeefe617e28d9c3540e3a11b5d2e2cb1c"
+    },
+    "rav4": {
+      "image": "/images/hero-studio-20261223/rav4.webp",
+      "sha256": "79467154899be998908f8c2bb73d7692f38abff12223ee9e09b429eabbef73b2",
+      "originalImage": "/images/top-cards/rav4.webp",
+      "originalSha256": "adeb6bee4187ab6c91d5c03381a68a584ba8cd8cefc8c13dd38cc2bcc0d71844"
+    },
+    "roomy": {
+      "image": "/images/hero-studio-20261223/roomy.webp",
+      "sha256": "7e383b94da28359a18dd7ddbeb06b3aa9822b63c2f76f38310872d55f0a89071",
+      "originalImage": "/images/top-cards/roomy.webp",
+      "originalSha256": "670146fdbef718b0d825fe91765c529049359cb290635fc88880bb31701d74e9"
+    },
+    "roox": {
+      "image": "/images/hero-studio-20261223/roox.webp",
+      "sha256": "39b3a1bf96a145580c842cac9c2a812183f03da5321511f9c23a663404e61fc1",
+      "originalImage": "/images/top-cards/roox.webp",
+      "originalSha256": "74eced2c76644c5a1e4c1e301cdfd390d456451cf1552c893ca13f444c1aa045"
+    },
+    "serena": {
+      "image": "/images/hero-studio-20261223/serena.webp",
+      "sha256": "e6df683d85b70916be5076aaf57848c928d9872e2fa34c14ede9f2dc2ef761cf",
+      "originalImage": "/images/top-cards/serena.webp",
+      "originalSha256": "00b420e914823143e78f7be2e2b371e5a5bcbbfd13b7d351e50c15d767cf29a5"
+    },
+    "sienta": {
+      "image": "/images/hero-studio-20261223/sienta.webp",
+      "sha256": "07e0552ffda1c326dfb5a12efc93907373cb96f15694b21df4da2ce893a941cd",
+      "originalImage": "/images/top-cards/sienta.webp",
+      "originalSha256": "6ca885cfeb0814072bbd7067da13aa7518f777f3cf7c35b738c2e61c383f5ed6"
+    },
+    "solio": {
+      "image": "/images/hero-studio-20261223/solio.webp",
+      "sha256": "c768b1d853504b080e3022e75d7ceefe19f632d836b32d0fbd903ddfe663a193",
+      "originalImage": "/images/top-cards/reviewed-20261202/solio.webp",
+      "originalSha256": "1b96a8f1deb70523f904aabf0849e79c5383634df4b70e371ff89ff96d24c658"
+    },
+    "spacia": {
+      "image": "/images/hero-studio-20261223/spacia-r2.webp",
+      "sha256": "4b7f3457347be995cb6ab418abd84f461212cd0eb94ee3f7303778b4f808ab16",
+      "originalImage": "/images/top-cards/spacia.webp",
+      "originalSha256": "504684e33e31b9115ecdd95e5865003347f9a06542db2418c3bd83c24561c8c6"
+    },
+    "stepwgn": {
+      "image": "/images/hero-studio-20261223/stepwgn.webp",
+      "sha256": "4ee7c250bcb18fd8892d5c96253e048d7ddd94dba7102ad6b0a94ad5cdce4eec",
+      "originalImage": "/images/top-cards/reviewed-20261202/stepwgn.webp",
+      "originalSha256": "63e5a5ad11217ee511a23941dab5906c8cf778edc572a6539cedd58640b280ff"
+    },
+    "super-one": {
+      "image": "/images/hero-studio-20261223/super-one.webp",
+      "sha256": "c2da6340b6fdcd6a2cba6a334756ff25f431c3f798745756b9b43f298d96a0db",
+      "originalImage": "/images/top-cards/super-one.webp",
+      "originalSha256": "dfc036cb34e66181d02082d95dd5995d1c71a38674f228f53c7f34bab70045b6"
+    },
+    "tanto": {
+      "image": "/images/hero-studio-20261223/tanto.webp",
+      "sha256": "166418eb3524600adc571fc161bfe55af3488c18836a134aea1a1658a5ffaca0",
+      "originalImage": "/images/top-cards/tanto.webp",
+      "originalSha256": "db6c888a4bdc983a8007c739afb94709f0262a34e32d37e3f6c1fb7e9a223f43"
+    },
+    "vellfire": {
+      "image": "/images/hero-studio-20261223/vellfire.webp",
+      "sha256": "915df4a088778fd228d78f5d0c7f996285ac23d33a5276db5e7d1196174d9d85",
+      "originalImage": "/images/top-cards/vellfire.webp",
+      "originalSha256": "27539a197e7067d588b315f77846aff3146558d01e122d2975fc09610ea74d9f"
+    },
+    "vezel": {
+      "image": "/images/hero-studio-20261223/vezel.webp",
+      "sha256": "188cf9561778e233eaae4d88c1f80b83502251e45ecf7709689dcbcee0bf582f",
+      "originalImage": "/images/top-cards/reviewed-20261202/vezel.webp",
+      "originalSha256": "8c13e9248f418c0d4c8a0a3578d1d62edc7c9b31aae3d795320830761d4812d6"
+    },
+    "voxy": {
+      "image": "/images/top-cards/reviewed-20261202/voxy.webp",
+      "sha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3",
+      "originalImage": "/images/top-cards/reviewed-20261202/voxy.webp",
+      "originalSha256": "d34644a0dd84c18163ce5e11672ec12b92302f756bf535244f59f562de2dafe3"
+    },
+    "wagon-r-smile": {
+      "image": "/images/hero-studio-20261223/wagon-r-smile.webp",
+      "sha256": "909989d0b6b0d188897ca616e869ddcb1ac20b81bc056a409e3a0f53c969848d",
+      "originalImage": "/images/top-cards/wagon-r-smile.webp",
+      "originalSha256": "9e318449f9a8904a41c2dc3e2ae5a5e289b3705b4290dd8c098cc7d22bccc75d"
+    },
+    "yaris": {
+      "image": "/images/hero-studio-20261223/yaris.webp",
+      "sha256": "85aa5210b0474072463bfff630f765fc17baa2cc8a4c7210be91bb78aa2dce36",
+      "originalImage": "/images/top-cards/yaris.webp",
+      "originalSha256": "ab7b14e277c75d99d7852bb2e0218f363e9a77ecec6c0c43f0e8de4d87d56cd9"
+    }
+  },
+  "production": {
+    "runId": 51444245918,
+    "workerVersion": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+    "activeTrafficPercent": 100,
+    "sourceBranch": "production/verified-studio-catalogue-20261224",
+    "publishedAt": "2026-12-24T06:59:31+09:00",
+    "normalRecoveryFloor": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+    "forbiddenNormalRollbackWorkers": [
+      "6440df5b-accd-421f-91ae-51e3c257e21e",
+      "c698044e-808e-45b1-9419-4a7242808439"
+    ],
+    "receiptFile": "docs/operations/studio-catalogue-production-receipt-20261224.json",
+    "productionArtifactId": 17710687929,
+    "productionArtifactSha256": "9d1c3c23c845fe2727008fc316da0b92e834f5bbde508c8050bb9792724c2fdd"
+  }
+}

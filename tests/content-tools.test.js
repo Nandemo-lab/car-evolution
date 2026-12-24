@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
+import { activeStudio } from '../scripts/verified-studio-inventory.mjs'
 import { createHash } from 'node:crypto'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -176,13 +177,14 @@ test('TOPの43車種は初期HTMLで到達可能なままメーカー絞り込�
 
 test('TOPはメーカー名の大文字小文字が混在しても同一グループへ統合する', () => {
   const html = homeCarsHtml([
-    { slug:'one', vehicleName:'ONE', maker:'Honda' },
-    { slug:'two', vehicleName:'TWO', maker:'HONDA' },
+    { slug:'n-box', vehicleName:'N-BOX', maker:'Honda' },
+    { slug:'freed', vehicleName:'FREED', maker:'HONDA' },
   ])
   assert.equal((html.match(/class="maker-group"/g) || []).length, 1)
   assert.equal((html.match(/class="maker-name">HONDA/g) || []).length, 1)
-  assert.match(html, /ONE/)
-  assert.match(html, /TWO/)
+  assert.match(html, /N-BOX/)
+  assert.match(html, /FREED/)
+  assert.throws(()=>homeCarsHtml([{slug:'one',vehicleName:'ONE',maker:'Honda'}]),/Missing published vehicle studio profile/)
 })
 
 test('近接する世代注釈はスマホで同じ行に重ならない', () => {
@@ -800,7 +802,18 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
   }
-  assert.ok(published.size>=179)
+  // Active, receipt-pinned studio illustrations replaced catalogue references;
+  // retain the published image minimum across both independently verified lineages.
+  const studioPublished=new Set()
+  for(const file of readdirSync(new URL('../dist',import.meta.url),{recursive:true}).filter(name=>name.endsWith('.html'))){
+    const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
+    for(const [,path] of html.matchAll(/(?:src|content)="(\/images\/hero-studio-20261223\/[^"]+)"/g)){
+      assert.ok(activeStudio.has(path),`Unapproved studio reference: ${path}`);studioPublished.add(path)
+    }
+  }
+  assert.equal(studioPublished.size,42)
+  assert.ok(published.size+studioPublished.size>=179)
+  for(const path of studioPublished)assert.equal(createHash('sha256').update(readFileSync(new URL('../dist'+path,import.meta.url))).digest('hex'),activeStudio.get(path).sha256)
   assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)

@@ -1,3 +1,4 @@
+import { activeStudio, retainedStudio } from './verified-studio-inventory.mjs'
 import { createHash } from 'node:crypto'
 import { readFile, readdir } from 'node:fs/promises'
 import { join, relative } from 'node:path'
@@ -23,15 +24,9 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
   const errors = []
   // Dedicated vehicle opening illustrations have separate lineage; never mutate
   // or weaken the original 357/7 approved asset registries.
-  const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-  const studio=new Map()
-  for(const [slug,p] of Object.entries(studioProfile.vehicles)){
-    if(slug==='voxy'){if(p.image!==p.originalImage)errors.push('Voxy reference must remain original');continue}
-    const expected='/images/hero-studio-20261223/'+slug+'.webp'
-    if(p.image!==expected||!/^([a-f0-9]{64})$/.test(p.sha256)||p.originalImage===p.image)errors.push('dedicated studio asset not fully registered: '+slug)
-    else studio.set(p.image.slice(1),p.sha256)
-  }
-  if(studio.size!==42)errors.push('expected 42 dedicated studio illustrations')
+  const studio=new Map([...activeStudio].map(([path,{sha256}])=>[path.slice(1),sha256]))
+  for(const [path,sha256] of retainedStudio)studio.set(path.slice(1),sha256)
+  if(studio.size!==44)errors.push('expected 42 active and 2 retained immutable studio illustrations')
   if (entries.size !== 357) errors.push(`approved image manifest has ${entries.size} images, expected 357`)
   if (reviewed.size !== 7) errors.push(`reviewed TOP image manifest has ${reviewed.size} images, expected 7`)
   const sourcePaths = (await imagePaths(sourceDir)).map(path => relative(sourceDir, path))
@@ -82,7 +77,7 @@ export async function checkApprovedImages(manifest, sourceDir, buildDir) {
       if (actual !== expected) errors.push(`${kind} image changed: ${name}`)
     }
   }
-  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, dedicatedStudioVehicleImages:studio.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
+  return { approvedImages: entries.size, reviewedTopImages: reviewed.size, dedicatedStudioVehicleImages:activeStudio.size,retainedStudioVehicleImages:retainedStudio.size, sourceImages: sourcePaths.length, builtImages: builtPaths.length, independentHomeAssets: heroes.size, errors }
 }
 
 if (process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {

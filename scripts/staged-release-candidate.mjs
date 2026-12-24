@@ -95,8 +95,9 @@ const visibilityGuard = includedPaths => `;(() => {
     try {
       const url = new URL(anchor.getAttribute('href'), anchor.baseURI)
       const sameSite = url.origin === location.origin || url.origin === 'https://carvista.jp' || url.origin === 'https://www.carvista.jp' || url.origin === 'http://carvista.jp' || url.origin === 'http://www.carvista.jp'
+      const admissionPath = url.pathname === '/index.html' ? '/' : url.pathname
       const pagePath = url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')
-      if (sameSite && pagePath && !included.has(url.pathname)) {
+      if (sameSite && pagePath && !included.has(admissionPath)) {
         if (anchor.querySelector('img') || anchor.closest('.vehicle-guides-grid')) anchor.remove()
         else anchor.replaceWith(...anchor.childNodes)
       }

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { canonicalLinks, comparisonSpecLinkFailure, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
 import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
+import { activeStudio } from './verified-studio-inventory.mjs'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -28,9 +29,7 @@ const imageRegistry = new Map((await Promise.all([
 ])).flatMap(content => content.trimEnd().split(/\r?\n/).slice(1))
   .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 // Separate illustrative hero lineage; existing verification registry is intact.
-const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
-if(studioRegistry.size!==42)failures.push({type:'dedicated-studio-registry-count',count:studioRegistry.size})
+const studioRegistry=new Map([...activeStudio].map(([path,{slug}])=>[path,'/cars/'+slug+'.html']))
 
 
 const fileForPath = pathname => join(dist, pathname === '/' ? 'index.html' : pathname.replace(/^\//, ''))

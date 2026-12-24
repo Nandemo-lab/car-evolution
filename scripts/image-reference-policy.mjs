@@ -47,8 +47,20 @@ export function inspectPublicImageReferences(html, pathname, registry, studio=ne
       // The dedicated illustrative studio assets are approved only for their
       // exact vehicle hero source/preload. Never silently approve them for social
       // previews, unrelated models, comparison/grade illustrations or icons.
-      if(studio.get(path)!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
+      const assigned=studio.get(path)
       const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
+      if(pathname==='/'){
+        // Exact approved card only: one active asset, exact vehicle route and slug.
+        const slug=assigned?.match(/^\/cars\/([a-z0-9-]+)\.html$/)?.[1]
+        const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map(x=>x[0]).filter(a=>a.includes(path))
+        const anchor=anchors[0]||''
+        const a=attrs(anchor.match(/^<a\b[^>]*>/i)?.[0]||'')
+        const span=[...anchor.matchAll(/<span\b[^>]*>[\s\S]*?<\/span>/gi)].map(x=>x[0]).find(x=>x.includes(path))||''
+        const sa=attrs(span.match(/^<span\b[^>]*>/i)?.[0]||'')
+        const allowed=slug&&tags.length===1&&anchors.length===1&&a.href===assigned&&a.class?.split(/\s+/).includes('mini-card')&&sa['data-cv-studio-slug']===slug&&sa.class?.split(/\s+/).includes('cv-studio-card')&&/^<img\b/i.test(tags[0])&&attrs(tags[0]).src===path&&span.includes(tags[0])
+        return allowed?[]:[{type:'studio-image-outside-approved-card',page:pathname,asset:path}]
+      }
+      if(assigned!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
       const hero=/<header\b[^>]*data-cv-hero-frame[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0]||''
       const allowed=tags.length>0&&tags.every(tag=>{
         const a=attrs(tag)

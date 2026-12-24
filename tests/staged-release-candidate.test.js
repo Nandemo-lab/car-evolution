@@ -100,8 +100,11 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   })
   const initial = makeLink('/cars/deferred-a/')
   const safe = makeLink('/cars/live.html')
+  const aliasFragment = makeLink('#maker-filter')
+  aliasFragment.baseURI = origin + '/index.html'
+  const alias = makeLink('/index.html#year-finder')
   const document = {
-    nodeType: 9, readyState: 'complete', querySelectorAll: () => [initial, safe],
+    nodeType: 9, readyState: 'complete', querySelectorAll: () => [initial, safe, aliasFragment, alias],
   }
   class MutationObserver {
     constructor(fn) { onMutation = fn }
@@ -112,6 +115,8 @@ test('staged package keeps 404s for deferred pages and removes every deferred in
   assert.equal(window.__carvistaStageGuardReady, true)
   assert.equal(initial.removed, true)
   assert.equal(safe.removed, false)
+  assert.equal(aliasFragment.removed, false)
+  assert.equal(alias.removed, false)
   const injected = makeLink('https://carvista.jp/cars/deferred-b/?dynamic=1')
   onMutation([{ type: 'childList', addedNodes: [injected] }])
   assert.equal(injected.removed, true)
