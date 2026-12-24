@@ -37,7 +37,9 @@ test('existing intent classification and occupied paths feed separate, overlappi
   const paths=['/cars/noah.html','/trade-in-vs-separate-sale.html','/repair-before-selling-car-as-is-replacement-cost.html',
     '/car-insurance-deductible-compare.html','/tire-wheel-cost.html','/car-lease-budget.html',
     '/car-inspection-budget.html','/adblue-maintenance-guide.html','/privacy.html']
-  const report=opportunityReport(paths,{now}).pendingApplications
+  // Occupancy uses the currently authenticated campaign window; snapshot tests above remain historical.
+  const occupancyNow=Date.parse('2026-12-24T02:00:00Z')
+  const report=opportunityReport(paths,{now:occupancyNow}).pendingApplications
   for(const key of ['mota','ctn']) {
     assert.equal(report.programs[key].matchingCategoryReviewCount,3)
     assert.equal(report.programs[key].specificGuideReviewCount,2)
@@ -50,7 +52,7 @@ test('existing intent classification and occupied paths feed separate, overlappi
   assert.equal(report.programs.rakutenCarInspection.specificGuideReviewCount,1)
   assert.deepEqual(report.programs.rakutenCarInspection.candidateSamples,['/car-inspection-budget.html'])
   for(const path of ['/trade-in-vs-separate-sale.html','/car-insurance-deductible-compare.html','/tire-wheel-cost.html',
-    '/car-lease-budget.html','/car-inspection-budget.html','/adblue-maintenance-guide.html']) assert.equal(selectManagedAffiliate(path,{now}),null)
+    '/car-lease-budget.html','/car-inspection-budget.html','/adblue-maintenance-guide.html']) assert.equal(selectManagedAffiliate(path,{now:occupancyNow}),null)
   assert.throws(()=>a8ApplicationReport([{path:paths[0]},{path:paths[0]}],[],{now}))
 })
 test('JST snapshot date boundaries never convert pending or stale to active',()=>{

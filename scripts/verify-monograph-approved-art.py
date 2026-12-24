@@ -34,8 +34,11 @@ data=[]; blocked=set();out=open(E/'approved-art-recert.ndjson','w')
 async def frame(page,selector,slug):
  el=page.locator(selector).first
  await el.evaluate("(e)=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
- await el.locator('img').evaluate('(i)=>i.decode()')
- await page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+ for _ in range(60):
+  if await el.locator('img').evaluate('(i)=>i.complete && i.naturalWidth>0'): break
+  await page.wait_for_timeout(100)
+ else: raise RuntimeError('Image not decoded')
+ await page.wait_for_timeout(80)  # Host-side clock: page rAF never resolves with scripts disabled.
  a=await el.evaluate('''e=>{const i=e.querySelector('img'),r=e.getBoundingClientRect(),ir=i.getBoundingClientRect(),a=[];for(let n=i;n;n=n.parentElement){const s=getComputedStyle(n);a.push({filter:s.filter,visibility:s.visibility,opacity:s.opacity,display:s.display})}return {src:new URL(i.currentSrc).pathname,alt:i.alt,natural:[i.naturalWidth,i.naturalHeight],frame:[r.width,r.height],image:[ir.width,ir.height],filter:getComputedStyle(i).filter,valid:a.every(s=>s.visibility==='visible'&&s.display!=='none'&&Number(s.opacity)>=.98),hit:[.25,.5,.75].every(x=>[.35,.55,.75].every(y=>e.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)))),decoded:i.complete}}''')
  # crop exactly rendered frame; pixel comparison against separately pinned preview
  raw=await el.screenshot(animations='disabled',timeout=15000)
@@ -78,7 +81,10 @@ async def main():
      path='/' if kind=='catalogue' else '/cars/'+slug+'.html'
      try:
       await asyncio.gather(ref.goto(po+path,wait_until='domcontentloaded',timeout=45000),can.goto(co+path,wait_until='domcontentloaded',timeout=45000))
-      await asyncio.gather(ref.evaluate('document.fonts.ready'),can.evaluate('document.fonts.ready'))
+      if js:
+       await asyncio.gather(asyncio.wait_for(ref.evaluate('document.fonts.ready'),15),asyncio.wait_for(can.evaluate('document.fonts.ready'),15))
+      else:
+       await asyncio.gather(ref.wait_for_timeout(250),can.wait_for_timeout(250))
       for s in ([slug] if slug else list(v)):
        sel=f'#maker-groups [data-cv-studio-slug="{s}"]' if kind=='catalogue' else '.cv-hero-art'
        try:
@@ -91,7 +97,7 @@ async def main():
       row=dict(slug=slug,width=w,dpr=dpr,js=js,kind=kind,pass_=False,error=str(e));data.append(row);out.write(json.dumps(row)+'\n');out.flush()
    finally:
     for c,*_ in contexts.values():await c.close()
-  await asyncio.gather(*(worker() for _ in range(5)))
+  await asyncio.gather(*(worker() for _ in range(2)))
   await b.close()
  result=dict(total=len(data),passCount=sum(r['pass_'] for r in data),failures=[r for r in data if not r['pass_']],previewCommit='fa21c1e037106b2171c8dd45d9cdb9f4e6a49d42',externalBlocked=sorted(blocked),rows=data)
  (E/'approved-art-recert.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print('FINAL',len(data),result['passCount'],len(result['failures']),flush=True)
