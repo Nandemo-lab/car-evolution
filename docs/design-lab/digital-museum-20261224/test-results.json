@@ -1,0 +1,68 @@
+[
+  {
+    "width": 360,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  },
+  {
+    "width": 375,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  },
+  {
+    "width": 390,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  },
+  {
+    "width": 430,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  },
+  {
+    "width": 768,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  },
+  {
+    "width": 1440,
+    "images_ok": true,
+    "overflow": false,
+    "errors": [],
+    "generation_switches": 3,
+    "quiz_cases": 2,
+    "zoom_cases": 3,
+    "search_filter_expand_cases": 6,
+    "external_requests_allowed": 0
+  }
+]
