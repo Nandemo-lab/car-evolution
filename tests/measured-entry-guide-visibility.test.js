@@ -21,7 +21,7 @@ function renderInteractive(config){
 }
 const hrefs=html=>[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
 test('five measured models preserve all prior decision points and internal links in both rendered HTML forms',()=>{
- for(const [car,n,m] of [[sienta,6,7],[freed,4,8],[spacia,4,5],[forester,4,5],[cx5,4,4]]){
+ for(const [car,n,m] of [[sienta,6,7],[freed,4,8],[spacia,6,5],[forester,4,5],[cx5,4,4]]){
    const stat=staticQuickGuide(car),dyn=renderInteractive(car)
    assert.equal((stat.match(/<li>/g)||[]).length,n)
    assert.equal((dyn.match(/<article>/g)||[]).length,n)

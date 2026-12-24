@@ -147,6 +147,7 @@ export default {
   },
   quickGuide: {
     expanded: true,
+    expandedItemLimit: 6,
     title: '中古スペーシアは型式と標準車・カスタムを先に確認',
     intro: 'スペーシア同士はMK53SとMK94Sを分け、標準車とカスタムを混同しません。N-BOX JF3との比較は競合車選びの別の判断です。2023年型のマルチユースフラップは標準車HYBRID Xに採用され、HYBRID Gへ一律に広げられません。',
     items: [

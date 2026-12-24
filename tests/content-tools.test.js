@@ -176,8 +176,8 @@ test('TOPの43車種は初期HTMLで到達可能なままメーカー絞り込�
 
 test('TOPはメーカー名の大文字小文字が混在しても同一グループへ統合する', () => {
   const html = homeCarsHtml([
-    { slug:'one', vehicleName:'ONE', maker:'Honda' },
-    { slug:'two', vehicleName:'TWO', maker:'HONDA' },
+    { slug:'vezel', vehicleName:'ONE', maker:'Honda' },
+    { slug:'freed', vehicleName:'TWO', maker:'HONDA' },
   ])
   assert.equal((html.match(/class="maker-group"/g) || []).length, 1)
   assert.equal((html.match(/class="maker-name">HONDA/g) || []).length, 1)
@@ -795,12 +795,22 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
     .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'))
   assert.equal(reviewed.length,7)
   const byPath=new Map([...registry,...reviewed].map(row=>[row[0],row]))
-  const published=new Set()
+  const published=new Set(), studioPublished=new Set()
+  const studio=JSON.parse(readFileSync(new URL('../docs/operations/vehicle-hero-framing-20261223.json',import.meta.url),'utf8')).vehicles
+  assert.equal(Object.keys(studio).length,43)
   for(const file of readdirSync(new URL('../dist',import.meta.url),{recursive:true}).filter(name=>name.endsWith('.html'))){
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
+    for(const match of html.matchAll(/(?:src|content)="(\/images\/hero-studio-20261223\/[^"]+)"/g)) studioPublished.add(match[1])
   }
-  assert.ok(published.size>=179)
+  // Catalogue migration moves approved assets from old paths; the old-only count is no longer an inventory proxy.
+  // Keep the minimum combined distinct published assets and require every new profile and byte hash.
+  const studioPaths=new Map(Object.values(studio).map(row=>[row.image,row.sha256]))
+  assert.equal(studioPaths.size,43)
+  assert.deepEqual([...new Set([...published,...studioPublished])].filter(path=>studioPaths.has(path)).sort(),[...studioPaths.keys()].sort())
+  assert.ok([...studioPublished].every(path=>studioPaths.has(path)))
+  for(const [image,hash] of studioPaths) assert.equal(createHash('sha256').update(readFileSync(new URL('../dist'+image,import.meta.url))).digest('hex'),hash,image)
+  assert.ok(published.size+studioPublished.size>=179)
   assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)
