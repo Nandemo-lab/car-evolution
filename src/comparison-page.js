@@ -278,7 +278,7 @@ const cards = page.cars.flatMap((car) => {
 if (!document.querySelector('#comparison-page').hasAttribute('data-ninja-prerendered')) {
 document.querySelector('#comparison-page').innerHTML = `
   <header class="comparison-hero">
-    <a class="comparison-home" href="/">CARVISTA</a>
+    <a class="comparison-home" href="/">CarVista</a>
     <p class="comparison-eyebrow">${page.eyebrow}</p><h1>${page.title}</h1>
   </header>
   <section class="comparison-grid"${slug === 'voxy-noah' ? ' data-comparison-view-target' : ''} aria-label="比較一覧">${cards}</section>

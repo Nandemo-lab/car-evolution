@@ -435,7 +435,7 @@ function genericComparisonHtml(data) {
   if (!data) return null
   const { page, cards } = data
   const articles = (items) => items?.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('') || ''
-  return `<header class="comparison-hero comparison-hero-compact"><a class="comparison-home" href="/">CARVISTA</a><p class="comparison-eyebrow">${page.eyebrow}</p><h1>${page.title}</h1></header>
+  return `<header class="comparison-hero comparison-hero-compact"><a class="comparison-home" href="/">CarVista</a><p class="comparison-eyebrow">${page.eyebrow}</p><h1>${page.title}</h1></header>
   ${page.answer ? `<section class="comparison-answer" aria-label="3秒で分かる結論"><p class="comparison-eyebrow">3-SECOND ANSWER</p><h2>先に結論</h2><p>${page.answer}</p></section>` : ''}
   <section class="comparison-grid" aria-label="比較一覧">${cards}</section>
   <details class="comparison-image-context"><summary>比較条件と画像について</summary><p>${page.intro}</p><p>掲載画像は公開資料をもとにした制作ビジュアルです。グレードや用品による外観差は、公式資料と現車で確認してください。<a href="/editorial-policy.html">画像の制作方針</a></p></details>
@@ -1699,7 +1699,7 @@ function seoInjectPlugin() {
       // separately approved PNG until a replacement image is reviewed.
       html = html.replaceAll('/favicon.ico', '/favicon.png')
       const filename = ctx.filename.split(/[\\/]/).pop()
-      const mobileNavigation = `<header class="mobile-site-header" data-mobile-site-header aria-hidden="true"><a class="mobile-site-logo" href="/" aria-label="CarVista ホームへ">CARVISTA</a><a class="mobile-home-link" href="/" aria-label="ホームへ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>ホーム</span></a></header><button class="mobile-scroll-top" type="button" data-scroll-top aria-label="ページ先頭へ" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 10 6-6 6 6M12 4v16"/></svg></button>`
+      const mobileNavigation = `<header class="mobile-site-header" data-mobile-site-header aria-hidden="true"><a class="mobile-site-logo" href="/" aria-label="CarVista ホームへ">CarVista</a><a class="mobile-home-link" href="/" aria-label="ホームへ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>ホーム</span></a></header><button class="mobile-scroll-top" type="button" data-scroll-top aria-label="ページ先頭へ" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 10 6-6 6 6M12 4v16"/></svg></button>`
       if (!html.includes('data-mobile-site-header')) html = html.replace('</body>', `${mobileNavigation}</body>`)
       // Retain inert ownership metadata; do not load advertising JavaScript.
       const withAdSenseVerification = (tags) => [
@@ -1856,7 +1856,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), { name: 'carvista-monograph-style', transformIndexHtml: { order: 'post', handler(html) { return html.replace('</head>', '<link rel="stylesheet" href="/carvista-monograph.css"></head>') } } }, sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), { name: 'carvista-monograph-style', transformIndexHtml: { order: 'post', handler(html) { return html.replace(/>CARVISTA<\//g, '>CarVista</').replace('</head>', '<link rel="stylesheet" href="/carvista-monograph.css"></head>') } } }, sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes

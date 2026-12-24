@@ -430,7 +430,7 @@ function renderHero(config) {
     heroImage.after(hold)
   }
   heroImage.alt = config.vehicleName
-  document.getElementById('hero-eyebrow').textContent = config.eyebrow
+  document.getElementById('hero-eyebrow').textContent = config.eyebrow === 'CARVISTA' ? 'CarVista' : config.eyebrow
   document.getElementById('hero-title').textContent = config.vehicleName
   document.getElementById('tagline').textContent = config.tagline
   // Optional per-vehicle scrim tint (see .hero-vignette in car-page.css)
