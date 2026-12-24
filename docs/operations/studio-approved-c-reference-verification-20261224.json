@@ -1,0 +1,313 @@
+{
+  "scope": "approved C HTML for offline visual-reference diagnosis only, not deployable",
+  "all": 44,
+  "matched": 44,
+  "newGets": 20,
+  "externalAdRequests": 0,
+  "rows": [
+    {
+      "path": "/",
+      "result": "match",
+      "observedSha256": "950a0a6c6965c06c02a457fe96890e12a24486e583eb2ba4946678edb029e5c0",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/alphard.html",
+      "result": "match",
+      "observedSha256": "82c016dd2f147d1e368a0236eb50b76d987d35748a957f0b6d42b2e917601111",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/aqua.html",
+      "result": "match",
+      "observedSha256": "ef5f79e8baecf6c5dae7edc00d911e79c07a27ffd52a39760828d1cc5f3d1289",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/corolla-cross.html",
+      "result": "match",
+      "observedSha256": "b7926b10282e3b3f17dd8870eb0e7282486162a2065ba46e92d6d27ce9dbf0ba",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/cr-v.html",
+      "result": "match",
+      "observedSha256": "677c6592bc278d96ccec51797ba1cde577cb948341e432de5188bba41e61d65d",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/crosstrek.html",
+      "result": "match",
+      "observedSha256": "3f7854d0f0f0766f6f2dbdd21aec7f7396c74da5b43e0e921133ec80d8be3b83",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/cx-5.html",
+      "result": "match",
+      "observedSha256": "7d77d5e0cc29f6f2faa40ca8c114a55ee8396b95db262d22dac14ff0c875f3e7",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/delica-d5.html",
+      "result": "match",
+      "observedSha256": "60fea3a2bb3b6f5dd608aa19202917e2274195ab8e972b6bcac16126f07f50b9",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/delica-mini.html",
+      "result": "match",
+      "observedSha256": "e1d1287d0d7902929315d320ce48b6eb5788c17db60d51af7651e90160d4f094",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/e-sky.html",
+      "result": "match",
+      "observedSha256": "c39db7f3944ec8fbd440f8c17b20eaea22f5a29982b4a8221b38b1b95adbbcab",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/elgrand.html",
+      "result": "match",
+      "observedSha256": "ac722d93fde932c9743f93f5202f5c95f743659e90f63a418adaf297898505bf",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/esquire.html",
+      "result": "match",
+      "observedSha256": "7e3bff62c3ce32c523737567572badd1b183200e19853f9e381384258fe9d26b",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/forester.html",
+      "result": "match",
+      "observedSha256": "9a00044ec9581115e716ba9dd511529bfa1d9abf3848ec55bcd659e8112db9ba",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/freed.html",
+      "result": "match",
+      "observedSha256": "4fe89224f7234c602e1c3befb430b1a9f408e9a87c96e1d2f69d6a70fbf92cf9",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/harrier.html",
+      "result": "match",
+      "observedSha256": "02016a157605529c70dbd6f3dc448ddd2adad87fb5d6be06a6764eeda86ea718",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/hustler.html",
+      "result": "match",
+      "observedSha256": "0bc98fb8263d8c09e2fd56ba86bcd8d7128e3966429d87982ee36ada2f510149",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/insight.html",
+      "result": "match",
+      "observedSha256": "8b56c4ffd71b0b9504b78c141bd37fce5a9145d82ad149bb6f715b7e196eadb5",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/jimny.html",
+      "result": "match",
+      "observedSha256": "aff59ff945f013058810f064fdd5ffbc6e49f4324bd3dfb8030ee749f66011b5",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/kicks.html",
+      "result": "match",
+      "observedSha256": "84a8a10453a81ac860424f82c4341f9da623e93eab2f3d1a795d11d664b7fe53",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/land-cruiser-fj.html",
+      "result": "match",
+      "observedSha256": "4a8f22a8bbe529ba2e5bd573a3018aabc21672dd6256430d9ee86354d3965653",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/legacy.html",
+      "result": "match",
+      "observedSha256": "1f7df1161daf072d4461c848ba99b1d862f3ecf65d725ffa4ba308b0fafbf794",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/levorg.html",
+      "result": "match",
+      "observedSha256": "96de930dcf9e7c10325a033f022a8126c9bb37ee4929c6f4a86fbb2b7caed859",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/move.html",
+      "result": "match",
+      "observedSha256": "da3f60cc22b4b86f3ae31c1f988c003cf5b7d548ed0b7ceb07275bb3de557586",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/n-box.html",
+      "result": "match",
+      "observedSha256": "423053363a93c4f32be93088effdc5915c7af72e4d3afc8111090f02b9039d27",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/n-one.html",
+      "result": "match",
+      "observedSha256": "8187e52daaccd211fa6569d3b1fcc8d6460a8bed50e2705160454908b603cd0b",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/noah.html",
+      "result": "match",
+      "observedSha256": "956e506dd8af81c7e5628f50f414e7c621cc3db6fbcd1636735e122857d5faeb",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/pajero.html",
+      "result": "match",
+      "observedSha256": "646e7760eb73336fd7c4df606d4f8616977129be47df011cd43c25455a7f6e91",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/prius.html",
+      "result": "match",
+      "observedSha256": "280bd9b79239ca8c4dff15138f9c645a1591139bd8c432432857acdc437b7fa4",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/raize.html",
+      "result": "match",
+      "observedSha256": "6f288727b6be67e708013a479f3ff13379fa46706adbd561564cd0a9a8fca3a4",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/rav4.html",
+      "result": "match",
+      "observedSha256": "7813ead9aedea477b2c220843fcab9b41d415f5cfafa95af6ef8357c24a02cfe",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/roomy.html",
+      "result": "match",
+      "observedSha256": "60c45d148e12a916493d89dc9ad0caf522af1ed028611b3c07b5bae0f81516bd",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/roox.html",
+      "result": "match",
+      "observedSha256": "0af57a96aeb45e3cb4f8c1e677755ea83c1aa2b8a6e4dfa638fda9364912c116",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/serena.html",
+      "result": "match",
+      "observedSha256": "933c0b9d6420157a48586dbbe59907308b364bb9a50d5b3ddaf6112b9df98d00",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/sienta.html",
+      "result": "match",
+      "observedSha256": "84a17eb00c85f1af2551641786fafbc86b610ac08ded3cdd993f088e12db2cd6",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/solio.html",
+      "result": "match",
+      "observedSha256": "0357c0cfd973378aefe76a767b7854cbbd66a72a60a6911b1f878da29dff18a9",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/spacia.html",
+      "result": "match",
+      "observedSha256": "55953016d6118c22ffd8624dd9b6bfbcc8791b1c7eead052c06d2f52249c83f4",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/stepwgn.html",
+      "result": "match",
+      "observedSha256": "af3faaf79da43f6801f1ab73038581f5b9da74525292c7a38f9f5d25a9287c4c",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/super-one.html",
+      "result": "match",
+      "observedSha256": "8fb7a2ea51e3a83d66e39f5b3bf9251a9f354b909c2ca3821ebd17bc4559261b",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/tanto.html",
+      "result": "match",
+      "observedSha256": "2545768b97f22dc57a675cfb5cac9520ca4ca1c7ecda96be9ad1307c9a37b597",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/vellfire.html",
+      "result": "match",
+      "observedSha256": "5b9a3902b4c39286874e4d501003c46b8f315724364199f86edd1ec550dfe532",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/vezel.html",
+      "result": "match",
+      "observedSha256": "08cfc517bfae4de22cf88ebdafdc8ff9b56cf996aeff26c2e90d057876b01762",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/voxy.html",
+      "result": "match",
+      "observedSha256": "b776b009259007b5f66cdc5ff89199f7b3bae8f4fda97c13be96444c0cdda9c6",
+      "mode": "new own-origin plain HTTP"
+    },
+    {
+      "path": "/cars/wagon-r-smile.html",
+      "result": "match",
+      "observedSha256": "5286363a1ddf43324d7053cf5fbb1476b646c6420b06195b02f28ae946e4608f",
+      "mode": "reused verified"
+    },
+    {
+      "path": "/cars/yaris.html",
+      "result": "match",
+      "observedSha256": "29a2a66f7ea394b7bfb21bfe60c6b664aa9158b0984774088cc4f91b497530ca",
+      "mode": "new own-origin plain HTTP"
+    }
+  ],
+  "referenceArtifact": {
+    "runId": 51444245918,
+    "artifactId": 17710687929,
+    "sha256": "9d1c3c23c845fe2727008fc316da0b92e834f5bbde508c8050bb9792724c2fdd",
+    "matchesFixedLock": true,
+    "nboxPngSha256": "8a9aa3f5d269a338ea746a7384d7dd2350261ff4207a3c3b54c6d56814eef839",
+    "pngSize": [
+      166,
+      125
+    ],
+    "captureCondition": "approved C verifier screenshots only when JS=true; geometry verified also JS=false"
+  },
+  "diagnostic": {
+    "viewport": 375,
+    "dpr": 1,
+    "jsTrue": {
+      "C": {
+        "voxy": 2,
+        "nbox": 2
+      },
+      "candidate": {
+        "voxy": 2,
+        "nbox": 2
+      },
+      "all8SamplesPass": true
+    },
+    "jsFalse": {
+      "C": {
+        "voxy": 2,
+        "nbox": "fail patch 18.89 > 17"
+      },
+      "candidate": {
+        "voxy": 2,
+        "nbox": "fail patch 18.89 > 17"
+      }
+    },
+    "releaseAllowed": false,
+    "lockedReferenceUpdated": false,
+    "conclusion": "SSR vs hydrated baseline mismatch established, not a candidate-specific defect. Independent approval of any additional SSR reference is required; current threshold must not be changed or bypassed."
+  }
+}
