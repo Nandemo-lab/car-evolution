@@ -1,0 +1,78 @@
+{
+  "samples": [
+    {
+      "path": "/cars/noah.html",
+      "status": 200,
+      "topPx": 5745,
+      "viewportHeight": 844,
+      "documentHeight": 7837,
+      "folds": 6.81,
+      "aboveFold": false,
+      "creativeHeight": 88
+    },
+    {
+      "path": "/cars/voxy.html",
+      "status": 200,
+      "topPx": 5835,
+      "viewportHeight": 844,
+      "documentHeight": 8317,
+      "folds": 6.91,
+      "aboveFold": false,
+      "creativeHeight": 88
+    },
+    {
+      "path": "/noah-80-vs-90.html",
+      "status": 200,
+      "topPx": 5355,
+      "viewportHeight": 844,
+      "documentHeight": 5732,
+      "folds": 6.34,
+      "aboveFold": false,
+      "creativeHeight": 59
+    },
+    {
+      "path": "/noah-80-used-check.html",
+      "status": 200,
+      "topPx": 7232,
+      "viewportHeight": 844,
+      "documentHeight": 7461,
+      "folds": 8.57,
+      "aboveFold": false,
+      "creativeHeight": 44
+    },
+    {
+      "path": "/voxy-80-used-check.html",
+      "status": 200,
+      "topPx": 7723,
+      "viewportHeight": 844,
+      "documentHeight": 7952,
+      "folds": 9.15,
+      "aboveFold": false,
+      "creativeHeight": 44
+    },
+    {
+      "path": "/inspection-before-replacement-repair-or-sell.html",
+      "status": 200,
+      "topPx": 7992,
+      "viewportHeight": 844,
+      "documentHeight": 8221,
+      "folds": 9.47,
+      "aboveFold": false,
+      "creativeHeight": 44
+    }
+  ],
+  "externalRequestsBlocked": 6,
+  "externalRequestsAllowed": 0,
+  "realClicks": 0,
+  "scope": "390×844 real Chromium, exact ad-minimal stage, first viewport no scroll; offsite route blocked before network; measured placement not CTR/cause attribution",
+  "stageInventorySha256": "a5684f5c613d5afd45b89c777e8c7cfa01ecc01d959a8581bdf9f20fcd000221",
+  "source": "914da815da284f103a14cb8d6e5dd9ee9c343063",
+  "staticMarkers": {
+    "managed": 58,
+    "legacySSR": 3,
+    "legacyHydrationOnly": 3,
+    "precedingTextChars1000to2999": 45,
+    "precedingTextChars3000to5999": 16
+  },
+  "next": "After contract release, test an accessible internal jump to the existing approved decision section on eligible non-SEO-locked pages; no duplicate creative/pixel, no placement scope expansion; measure real scroll engagement and clicks separately. Do not modify deadline candidates or locked pages."
+}
