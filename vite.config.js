@@ -1856,7 +1856,7 @@ function sitemapPlugin() {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), { name: 'carvista-monograph-style', transformIndexHtml: { order: 'post', handler(html) { return html.replace(/>CARVISTA<\//g, '>CarVista</').replace('</head>', '<link rel="stylesheet" href="/carvista-monograph.css"></head>') } } }, sitemapPlugin()],
+  plugins: [ninjaParserPlugin(root), managedReferralEntryPlugin(), seoInjectPlugin(), uxRenewalPlugin(root), vehicleHeroPresentationPlugin(root), { name: 'carvista-monograph-style', transformIndexHtml: { order: 'post', handler(html) { return html.replace(/>CARVISTA<\//g, '>CarVista</').replace(/<link\b(?=[^>]*data-cv-critical-font)(?=[^>]*ZenKakuGothicNew)[^>]*>/gi, '').replace('</head>', '<link rel="stylesheet" href="/carvista-monograph.css"></head>').replace('</body>', '<script src="/carvista-review-polish.js" defer></script></body>') } } }, sitemapPlugin()],
   build: {
     modulePreload: {
       // TOP's large, below-the-fold discovery graph otherwise competes
