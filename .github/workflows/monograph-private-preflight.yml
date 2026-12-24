@@ -13,6 +13,11 @@ concurrency:
   group: carvista-monograph-private-preflight
   cancel-in-progress: false
 jobs:
+  reject-public:
+    if: github.event.repository.private != true
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'HOLD — public repository cannot receive protected input archives'; exit 1
   preflight:
     # Never put the owner's private preview/archive in a public GitHub artifact.
     if: github.event.repository.private == true
