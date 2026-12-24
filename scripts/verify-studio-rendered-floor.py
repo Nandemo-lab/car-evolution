@@ -34,7 +34,15 @@ async def capture(page,el,slug,key,expected,lock,served,metrics,rows,output,dpr,
  # Repeated sampling catches delayed hydration/overlays; any nonmatching sample fails.
  for step,delay in enumerate((250,1250)):
   await page.wait_for_timeout(delay)
-  await page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+  # Chromium with JavaScript disabled never resolves requestAnimationFrame,
+  # including callbacks requested via Playwright's evaluation world. Preserve
+  # both real time samples; the SSR path flushes layout synchronously and the
+  # actual screenshot below captures the compositor output with scripts off.
+  # Hydrated pages still need both animation frames. Any stall fails closed.
+  if js:
+   await asyncio.wait_for(page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"),timeout=15)
+  else:
+   await asyncio.wait_for(el.evaluate("(e)=>e.getBoundingClientRect().width"),timeout=15)
   data=await el.evaluate(CHECK_JS)
   require(data.get('valid') and data.get('decoded'),f'{key} visible/hit-test failed')
   require(data['src']==ORIGIN+expected['image'] and (data['alt']==lock['labels'][slug] or (not js and key.startswith('hero/') and data['alt']=='')) and data['natural']==lock['natural'][slug],f'{key} wrong actual image/label')
@@ -47,7 +55,10 @@ async def capture(page,el,slug,key,expected,lock,served,metrics,rows,output,dpr,
   require(x>=-1 and y>=-1 and x+w<=viewport['width']+1 and y+h<=viewport['height']+1,f'{key} image frame outside viewport')
   with Image.open(io.BytesIO(await page.screenshot(animations='allow'))) as snap:
    box=tuple(round(v*dpr) for v in (x,y,x+w,y+h));art=snap.crop(box)
-   result=compare_art(art,metrics,(w,h),local)
+   try:
+    result=compare_art(art,metrics,(w,h),local)
+   except ValueError as exc:
+    raise ValueError(f'{key} DPR{dpr} JS{js} sample{step}: {exc}') from exc
    if output and step==1:
     output.mkdir(parents=True,exist_ok=True)
     art.save(output/(key.replace('/','-')+f'-dpr{dpr}-js{int(js)}.png'))
