@@ -104,16 +104,25 @@
       dialog.append(head,large,make('p','cv-rep-image-note','掲載画像は制作ビジュアルです。実車の装備・色は確認してください。'))
       document.body.append(dialog)
       const refreshZoom = () => {
-        zoom.disabled = visual.classList.contains('is-image-unavailable') || !source.getAttribute('src') || Boolean(source._fallbackLabel?.classList.contains('is-visible'))
+        const selected = options.querySelector('[aria-current="true"],[aria-pressed="true"]')
+        const selectedModel = selected?.querySelector('.timeline-model')?.textContent.trim()
+        const switching = detail.classList.contains('is-switching') || Boolean(selectedModel && selectedModel !== detailTitle.textContent.trim())
+        const requested = source.getAttribute('src')
+        const loaded = requested && source.complete && source.naturalWidth > 0 && source.currentSrc === new URL(requested,location.href).href
+        zoom.disabled = switching || !loaded || visual.classList.contains('is-image-unavailable') || Boolean(source._fallbackLabel?.classList.contains('is-visible'))
+        const zoomText = switching ? '世代切替中…' : '画像を拡大'
+        if (zoom.textContent !== zoomText) zoom.textContent = zoomText
       }
       source.addEventListener('load',refreshZoom)
       source.addEventListener('error',refreshZoom)
-      new MutationObserver(refreshZoom).observe(visual,{attributes:true,attributeFilter:['class']})
+      new MutationObserver(refreshZoom).observe(detail,{attributes:true,subtree:true,attributeFilter:['class','src'],childList:true,characterData:true})
+      new MutationObserver(refreshZoom).observe(options,{attributes:true,subtree:true,attributeFilter:['aria-current','aria-pressed']})
       refreshZoom()
       zoom.addEventListener('click',() => {
+        refreshZoom()
         if (zoom.disabled) return
         label.textContent = ((main.querySelector('#hero-title')?.textContent || '') + ' ' + detailTitle.textContent).trim()
-        large.src = source.currentSrc || source.src
+        large.src = source.src
         large.alt = source.alt
         dialog.showModal()
         close.focus({preventScroll:true})

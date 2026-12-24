@@ -1,0 +1,68 @@
+diff --git a/src/car-page.js b/src/car-page.js
+index 613ce8b..cbe0192 100644
+--- a/src/car-page.js
++++ b/src/car-page.js
+@@ -512,6 +512,7 @@ function renderTimeline(generations, vehicleName, defaultIndex) {
+       // generation and never moves, so that card keeps a quiet cue even
+       // once browsing an older one has dimmed it back down.
+     }
++    if (!isStatic) btn.setAttribute('aria-pressed', String(index === defaultIndex))
+     if (index === newestIndex) btn.dataset.latest = 'true'
+     const label = generationLabel(index, gen)
+     btn.setAttribute('aria-label', `${label} ${gen.title} ${gen.yearRange}を表示`)
+@@ -713,7 +714,9 @@ function createDetailEngine(refs, generations, defaultIndex, vehicleName, slug)
+     currentIndex = index
+
+     document.querySelectorAll('.timeline-item').forEach((btn) => {
+-      btn.setAttribute('aria-current', String(Number(btn.dataset.gen) === index))
++      const selected = String(Number(btn.dataset.gen) === index)
++      btn.setAttribute('aria-current', selected)
++      btn.setAttribute('aria-pressed', selected)
+     })
+     const current = document.getElementById('timeline-current')
+     if (current) current.textContent = `${generationLabel(index, gen)}を表示中`
+@@ -943,15 +946,19 @@ function initCompare(generations, vehicleName) {
+     stage.setAttribute('aria-valuenow', String(Math.round(split)))
+   }
+
++  let animationRevision = 0
+   function animateSplit(keyframes, onDone) {
+-    // keyframes: [[value, durationMs], ...] played in sequence
++    // A real user action always takes precedence over the initial hint motion.
++    const revision = ++animationRevision
+     let i = 0
+     function playNext() {
++      if (revision !== animationRevision) return
+       if (i >= keyframes.length) { onDone && onDone(); return }
+       const [target, duration] = keyframes[i]
+       const start = split
+       const startTime = performance.now()
+       function step(now) {
++        if (revision !== animationRevision) return
+         const t = Math.min(1, (now - startTime) / duration)
+         const eased = 1 - Math.pow(1 - t, 3)
+         setSplit(start + (target - start) * eased)
+@@ -986,6 +993,7 @@ function initCompare(generations, vehicleName) {
+   let hintPlayed = false
+   let sliderInteracted = false
+   stage.addEventListener('pointerdown', (event) => {
++    animationRevision += 1
+     hintPlayed = true
+     dismissHint()
+     pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
+@@ -1015,10 +1023,13 @@ function initCompare(generations, vehicleName) {
+   stage.addEventListener('pointerup', endPointer)
+   stage.addEventListener('pointercancel', endPointer)
+   stage.addEventListener('keydown', event => {
+-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
++    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+     event.preventDefault()
++    animationRevision += 1
++    hintPlayed = true
+     dismissHint()
+-    setSplit(split + (event.key === 'ArrowRight' ? 5 : -5))
++    const value = event.key === 'Home' ? 0 : event.key === 'End' ? 100 : split + (event.key === 'ArrowRight' ? 5 : -5)
++    setSplit(value)
+   })
+
+   // Default: latest generation vs. the one right before it.
