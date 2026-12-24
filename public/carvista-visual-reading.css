@@ -1,0 +1,57 @@
+/* Editorial diagrams and comparison components: no changes to global typography, palette, imagery or functions. */
+main .cv-visual-reading{margin:1rem 0 1.4rem!important;padding:0;min-width:0}
+main .cv-vis-grid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:.8rem 0}
+main .cv-vis-card{min-width:0;padding:1rem;border:1px solid #8886;border-radius:12px;background:#8881;display:flex;flex-direction:column;gap:.45rem}
+main .cv-vis-label,main .cv-vis-time-label,main .cv-vis-flow-label{font-size:.875rem;font-weight:700;line-height:1.5;display:inline-flex;align-items:center;gap:.45rem}
+main .cv-vis-label::before,main .cv-vis-time-label::before,main .cv-vis-flow-label::before{content:"";width:.48rem;height:.48rem;flex:none;border:1px solid currentColor;border-radius:2px;background:currentColor}
+main .cv-vis-card p,main .cv-vis-time p,main .cv-vis-flow-item p{font-size:1rem!important;font-weight:400;line-height:1.7!important;margin:0!important;overflow-wrap:anywhere}
+main .cv-vis-value{font-weight:800!important;font-variant-numeric:tabular-nums;white-space:normal}
+main .cv-vis-compare{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0 0 .9rem!important;border:1px solid #8886;border-radius:12px;overflow:hidden;color:inherit;font:inherit}
+main .cv-vis-compare th,main .cv-vis-compare td{padding:.85rem .7rem!important;vertical-align:top;text-align:left;line-height:1.6!important;overflow-wrap:anywhere;border-bottom:1px solid #8885;font-size:1rem!important}
+main .cv-vis-compare th:first-child{width:28%;font-weight:700}
+main .cv-vis-compare thead th{font-size:.875rem!important;background:#8882}
+main .cv-vis-compare tr:last-child>*{border-bottom:0}
+main .cv-vis-timeline,main .cv-vis-flow{display:grid;gap:0;margin:.5rem 0;position:relative}
+main .cv-vis-time,main .cv-vis-flow-item{display:grid;grid-template-columns:minmax(105px,25%) 1fr;align-items:start;gap:1rem;padding:.8rem 0;border-bottom:1px solid #8885}
+main .cv-vis-time-label,main .cv-vis-flow-label{position:relative;min-height:1.5rem}
+main .cv-vis-time-label::before{border-radius:50%;background:transparent;box-shadow:0 0 0 2px #8882}
+main .cv-vis-flow-item{grid-template-columns:minmax(105px,23%) 1fr}
+main .cv-vis-flow-label::before{border-radius:50%;background:currentColor}
+main .cv-vis-chart{width:100%;min-width:0;box-sizing:border-box;border:1px solid #8886;border-radius:12px;padding:1rem!important;margin:1rem 0!important;background:#8881}
+main .cv-vis-chart h3{font-size:1.15rem!important;line-height:1.4;margin:0 0 .8rem!important}
+main .cv-vis-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:.85rem}
+main .cv-vis-legend>div{display:flex;align-items:flex-start;gap:.5rem;font-size:.875rem;line-height:1.5;min-width:0}
+main .cv-vis-legend b{flex:none;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:5px;background:currentColor;border:1px solid #8887;color:inherit;position:relative;background:transparent}
+main .cv-vis-legend span{overflow-wrap:anywhere}
+main .cv-vis-bar-group{margin:.85rem 0;padding-top:.7rem;border-top:1px solid #8885}
+main .cv-vis-bar-group h4{font-size:.9rem!important;margin:0 0 .45rem!important;line-height:1.4}
+main .cv-vis-bar-row{display:grid;grid-template-columns:1.1rem minmax(0,1fr) minmax(5rem,auto);align-items:center;gap:.5rem;margin:.38rem 0;line-height:1.4;font-size:.875rem}
+main .cv-vis-bar-row strong{text-align:right;font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:800;overflow-wrap:anywhere}
+main .cv-vis-bar-track{height:.65rem;background:#8883;border-radius:6px;overflow:hidden;position:relative}
+main .cv-vis-bar-track i{height:100%;display:block;background:currentColor;border-radius:6px}
+main .cv-vis-bar-row:last-child .cv-vis-bar-track i{background:#888;border:1px solid currentColor;box-sizing:border-box}
+main .cv-vis-caption{font-size:.8125rem!important;line-height:1.55!important;margin:.65rem 0 0!important;color:inherit;opacity:.86}
+@media(max-width:600px){
+ main .cv-vis-grid{grid-template-columns:1fr;gap:7px}
+ main .cv-vis-card{padding:.8rem .9rem;gap:.3rem}
+ main .cv-vis-card p,main .cv-vis-time p,main .cv-vis-flow-item p{font-size:1rem!important;line-height:1.65!important}
+ main .cv-vis-compare th:first-child{width:30%}
+ main .cv-vis-compare th,main .cv-vis-compare td{padding:.65rem .5rem!important;font-size:.9375rem!important}
+ main .cv-vis-time,main .cv-vis-flow-item{grid-template-columns:1fr;gap:.25rem;padding:.7rem .3rem .8rem 1rem;border-left:1px solid #8888;margin-left:.25rem}
+ main .cv-vis-time-label::before,main .cv-vis-flow-label::before{position:absolute;left:-1.33rem;top:.43rem;background:currentColor;width:.5rem;height:.5rem}
+ main .cv-vis-chart{padding:.85rem!important}
+ main .cv-vis-legend{grid-template-columns:1fr;gap:.4rem}
+ main .cv-vis-bar-row{grid-template-columns:1rem minmax(0,1fr) minmax(4.8rem,auto)}
+}
+main .cv-vis-checkmap{display:grid;gap:0;margin:.65rem 0;border:1px solid #8886;border-radius:12px;overflow:hidden}
+main .cv-vis-checkrow{display:grid;grid-template-columns:minmax(110px,23%) minmax(0,1fr);align-items:start;gap:.7rem;padding:.85rem .9rem;border-bottom:1px solid #8885;background:#8881}
+main .cv-vis-checkrow:last-child{border-bottom:0}
+main .cv-vis-checkrow .cv-vis-label{min-width:0;align-self:start}
+main .cv-vis-checkrow p{margin:0!important;line-height:1.7!important;font-size:1rem!important;overflow-wrap:anywhere}
+main .cv-vis-condition{font-weight:800;border-bottom:1px solid currentColor;text-underline-offset:.18em}
+@media(max-width:600px){main .cv-vis-checkrow{grid-template-columns:1fr;gap:.28rem;padding:.75rem .9rem}main .cv-vis-checkrow p{font-size:1rem!important;line-height:1.65!important}}
+main .cv-vis-manual{margin:.7rem 0 1rem;min-width:0}
+main .cv-vis-manual h3{font-size:1.1rem!important;line-height:1.4;margin:.5rem 0 .65rem!important}
+main .cv-vis-numeric-table th:first-child{width:34%}
+main .cv-vis-numeric-table td{font-weight:700;font-variant-numeric:tabular-nums}
+main .cv-vis-numeric-table th:not(:first-child),main .cv-vis-numeric-table td{text-align:left}
