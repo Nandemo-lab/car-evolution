@@ -29,7 +29,7 @@ const imageRegistry = new Map((await Promise.all([
   .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 // Separate illustrative hero lineage; existing verification registry is intact.
 const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
+const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+(['n-box','spacia'].includes(s)?'-r2':'')+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
 if(studioRegistry.size!==42)failures.push({type:'dedicated-studio-registry-count',count:studioRegistry.size})
 
 
