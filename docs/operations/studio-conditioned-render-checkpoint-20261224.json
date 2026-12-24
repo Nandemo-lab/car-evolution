@@ -198,9 +198,48 @@
     "path": "docs/operations/studio-conditioned-render-raw-evidence-20261224.json.xz.b64",
     "compressedSha256": "4c75283e4f5ee4b310348c69e41cde783473b4321ab0dce59ccd5f2fa7a10598"
   },
-  "remaining": "8 other full profiles running diagnostic only; final fixed-main same-run gate, independent review, authenticated Worker/mixed cache/recovery and OWNER approval remain mandatory",
+  "remaining": {
+    "state": "interrupted after six total full diagnostic profiles to preserve work; do not treat independent runs as formal gate",
+    "completedAdditional": [
+      {
+        "profile": "430-dpr1-js0",
+        "paired": 344,
+        "failures": 0,
+        "maxLocalGray": 0
+      },
+      {
+        "profile": "430-dpr1-js1",
+        "paired": 344,
+        "failures": 0,
+        "maxLocalGray": 0
+      }
+    ],
+    "partial": {
+      "profile": "1440-dpr1-js0",
+      "catalogueVehicles": 20,
+      "paired": 80,
+      "failures": 0
+    },
+    "totalCompletedProfiles": 6,
+    "totalPairedObservationsAcrossTwoCandidates": 2064,
+    "actualPairedPixelDifference": "zero in all completed profiles",
+    "formalComplete": false,
+    "unmeasuredFullProfiles": [
+      "1440-dpr1-js0",
+      "1440-dpr1-js1",
+      "390-dpr2-js0",
+      "390-dpr2-js1",
+      "390-dpr3-js0",
+      "390-dpr3-js1"
+    ],
+    "rawEvidence": {
+      "path": "docs/operations/studio-conditioned-render-remaining-evidence-20261224.json.xz.b64",
+      "compressedSha256": "b0dccc3e8cd33207969ca58fa565489b95d2f53b092e2da873449dd2bd165b89"
+    }
+  },
   "releaseCandidates": {
     "integrated": "release/studio-20261224-editorial-a8@df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
     "fallback": "release/studio-20261224-a8-fallback@914da815da284f103a14cb8d6e5dd9ee9c343063"
-  }
+  },
+  "handoff": "Use fixed-main independently reviewed corrected method; no release approval from these partial/preliminary measurements. Existing entire 1018 production sitemap confirmed, no new production writes; next official approval only after exact same-run full gates and protected workflow."
 }
