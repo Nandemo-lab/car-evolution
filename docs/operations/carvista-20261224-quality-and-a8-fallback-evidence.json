@@ -1,0 +1,132 @@
+{
+  "status": "HOLD; no production release approval; only local isolated tests and evidence",
+  "productionSource": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "productionWorker": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+  "integrated": {
+    "appSource": "df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+    "auditSource": "c19e3eefed0dbdf15df611752ef20710671c985c",
+    "fullUnitTests": {
+      "pass": 1625,
+      "total": 1625,
+      "beforeAuditOnlyChange": true
+    },
+    "auditRegressionTests": {
+      "pass": 6,
+      "total": 6,
+      "includesNewNegativeTest": true
+    },
+    "rawSiteAudit": {
+      "mode": "dist",
+      "auditedUrls": 1043,
+      "contentUrls": 1038,
+      "totalImages": 1132,
+      "totalLinks": 17928,
+      "failures": 0,
+      "warnings": 0
+    },
+    "actualStageAudit": {
+      "mode": "dist",
+      "auditedUrls": 1018,
+      "contentUrls": 1013,
+      "totalImages": 1129,
+      "totalLinks": 17483,
+      "failures": 0,
+      "warnings": 0
+    },
+    "imageIntegrity": {
+      "approvedImages": 357,
+      "reviewedTopImages": 7,
+      "dedicatedStudioVehicleImages": 42,
+      "historicalStudioImages": 2,
+      "independentHomeAssets": 3,
+      "errors": 0
+    },
+    "staticFloor": {
+      "pass": true,
+      "models": 43,
+      "imagePaths": 85,
+      "inventoryDigest": "b44a17dd624ac13e323a3643b55cbfa09157bc57ea384ea500c53131d08c04cd",
+      "stageOnly": true,
+      "stageInventorySha256": "256dd303102887f76892778c7f3b110c45295b6b1a24b11f8163af0d03affb3f",
+      "releaseAllowed": false
+    },
+    "otherQualityScriptsExit0": [
+      "audit-content-value",
+      "audit-adsense-ownership",
+      "audit-orphan-pages",
+      "audit-affiliate-readiness",
+      "audit-compare-specs",
+      "audit-comparable-generation-coverage",
+      "audit-phase11-alt-specs",
+      "audit-image-evidence-history",
+      "audit-unpublished-boundary",
+      "staged-model-readiness",
+      "staged-image-activation",
+      "audit-static-capacity"
+    ]
+  },
+  "minimal": {
+    "appSource": "914da815da284f103a14cb8d6e5dd9ee9c343063",
+    "auditSource": "bc911238593afca0772ebb50e9b347ab22d3780b",
+    "sourceRuntimeChangedOnly": [
+      "src/affiliate.js"
+    ],
+    "build": "Vite success",
+    "sourceTests": {
+      "pass": 26,
+      "total": 26
+    },
+    "actualStageAudit": {
+      "mode": "dist",
+      "auditedUrls": 1018,
+      "contentUrls": 1013,
+      "totalImages": 1129,
+      "totalLinks": 17479,
+      "failures": 0,
+      "warnings": 0
+    },
+    "staticFloor": {
+      "pass": true,
+      "models": 43,
+      "imagePaths": 85,
+      "inventoryDigest": "b44a17dd624ac13e323a3643b55cbfa09157bc57ea384ea500c53131d08c04cd",
+      "stageOnly": true,
+      "stageInventorySha256": "a5684f5c613d5afd45b89c777e8c7cfa01ecc01d959a8581bdf9f20fcd000221",
+      "releaseAllowed": false
+    },
+    "adsBrowser": {
+      "observations": 76,
+      "passed": 76,
+      "failures": [],
+      "blockedExternal": 76,
+      "externalRequestsAllowed": 0,
+      "realClicks": 0
+    },
+    "livePaths": 1018,
+    "newPaths": 0,
+    "withheldPaths": 25,
+    "exactSeoHtml": 27,
+    "exactOldCAssets": 244,
+    "notFullRegressionRun": true
+  },
+  "policyFix": "Approved exact catalogue card role must be single img in matching mini-card anchor and matching slug; exact r2 names only for N-BOX and Spacia; two historical image files hash-verified but not allowed as page references. Legacy 357+7 and separate TOP 3 unchanged. Fixed main floor remains unchanged. Stage audit has explicit local --stage, rejects --live combination.",
+  "notComplete": [
+    "fixed main real rendered floor 12 profiles/2064 samples: started, no final result at checkpoint; no pass asserted",
+    "same final package contract including wrapper/config and current fixed main guard",
+    "independent visual review and real Worker full verification/rollback",
+    "OWNER protected environment approval",
+    "production updated deadline and interval publication",
+    "latest GA4/GSC/AdSense data and A8 program detail unavailable"
+  ],
+  "productionDeadlineCurrentJst": "2026-12-31T08:09:00+09:00",
+  "candidateDeadlineJst": "2027-01-07T10:15:43+09:00",
+  "productionWrites": 0,
+  "ciStarted": 0,
+  "paymentActions": 0,
+  "deadlineAlert": {
+    "taskId": "Automation_2d2eea5bd5848191b1c477105c9ca4fa",
+    "oneTimeJst": "2026-12-28T09:00:00+09:00",
+    "readOnly": true,
+    "existingBiweeklyUnchanged": true
+  }
+}
