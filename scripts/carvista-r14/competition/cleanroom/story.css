@@ -172,3 +172,12 @@
   .cv-clean-home .cv-discovery-model { min-height:44px; }
   .cv-clean-home .cv-discovery-detail { font-size:12px; text-align:right; }
 }
+/* On phones keep both faces simultaneously visible; individual vehicle pages
+   contain the full-size original comparisons. */
+@media(max-width:560px){
+ .cv-clean-home .cv-discovery{margin-top:38px;margin-bottom:40px}
+ .cv-clean-home .cv-discovery-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cv-clean-home .cv-discovery figcaption{display:block;padding-top:7px}
+ .cv-clean-home .cv-discovery-model{font-size:14px;min-height:36px;display:flex;align-items:center}
+ .cv-clean-home .cv-discovery-detail{display:block;font-size:11px;text-align:left;line-height:1.5}
+}

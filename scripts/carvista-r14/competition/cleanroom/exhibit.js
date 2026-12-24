@@ -84,6 +84,19 @@
     dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();zoomTo(1-zoomSide);}});
     dialog.addEventListener('close',()=>open.focus());
   }
+  // The full catalogue is still available; on a narrow screen avoid forcing
+  // all 43 images between editorial stories. The original maker buttons,
+  // dynamic counts and card geometry remain the authority.
+  const groups=document.getElementById('maker-groups');
+  const filter=document.getElementById('maker-filter');
+  if(groups&&filter){
+    const tree=document.createElement('details');tree.className='cv-catalogue-disclosure';
+    const heading=document.createElement('summary');heading.textContent='全車種の画像一覧を表示';
+    tree.append(heading);groups.before(tree);tree.append(groups);
+    tree.open=matchMedia('(min-width:700px)').matches;
+    filter.addEventListener('click',e=>{if(e.target.closest('button[data-maker]'))tree.open=true;});
+    tree.addEventListener('toggle',()=>{heading.textContent=tree.open?'車種画像一覧を閉じる':'全車種の画像一覧を表示';});
+  }
   tabs.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.cv14Model,0)));
   years.forEach((b,i)=>b.addEventListener('click',()=>choose(active,i)));
 })();

@@ -85,27 +85,55 @@ def transform(source):
         ("VOXY", "90系 S-G", "7", "ガソリン・2WD", "6BA-MZRA90W", "4695", "1730", "1895"),
         ("SERENA", "C28 X", "8", "ガソリン・FF", "5BA-C28", "4690", "1695", "1870"),
     ]
-    for fig, spec in zip(image_figures, visual_specs):
+    caption_notes = frag('<div class="cv-article-caption-notes" aria-label="制作画像の注意事項"></div>')
+    for ix, (fig, spec) in enumerate(zip(image_figures, visual_specs)):
         model, grade, seats, drive, code, length, width, height = spec
         block = frag(f'''<div class="cv-article-car">
-           <div class="cv-article-car-label"><div><h3>{model} <span>{grade}</span></h3><p>{drive} ／ {code}</p></div><div class="cv-article-seats" aria-label="乗車定員 {seats}人"><strong>{seats}</strong><span>人</span></div></div>
-           <dl class="cv-article-specs" aria-label="公表外寸">
-             <div><dt>全長</dt><dd>{length}<span>mm</span></dd></div>
-             <div><dt>全幅</dt><dd>{width}<span>mm</span></dd></div>
-             <div><dt>全高</dt><dd>{height}<span>mm</span></dd></div>
-           </dl></div>''')
+           <div class="cv-article-car-label"><div><h3>{model} <span>{grade}</span></h3><p>{drive} ／ {code}</p></div></div>
+           </div>''')
         img = one(fig, "./img")
+        raw_caption = one(fig, "./figcaption")
+        note = etree.Element("p", id=f"cv-article-photo-note-{ix}")
+        note.text = raw_caption.text_content()
+        caption_notes.append(note)
+        raw_caption.text = "比較用制作画像"
         img.set("width", "1408")
         img.set("height", "668")
         img.set("loading", "eager")
         img.set("decoding", "async")
         klass(fig, "cv-article-car-figure")
-        block.insert(1, fig)
+        fig.set("aria-describedby", note.get("id"))
+        expand = etree.Element("a", href=img.get("src"), Class="cv-article-photo-expand")
+        expand.set("class", expand.attrib.pop("Class"))
+        expand.set("data-cv-article-expand", "")
+        expand.set("aria-label", f"{model} {grade} の画像を拡大")
+        fig.insert(0, expand)
+        expand.append(img)
+        caption = etree.SubElement(expand, "span")
+        caption.text = "画像を拡大 ↗"
+        block.append(fig)
         cargrid.append(block)
+
+    # Shared comparison matrix: both values are aligned, with the scope and units
+    # fixed in the original article's grade-specific manufacturer evidence.
+    comparison = frag('''<table class="cv-article-quick-specs"><caption>代表仕様の比較（2022年発売期）</caption>
+    <thead><tr><th scope="col">比較項目</th><th scope="col">VOXY S-G</th><th scope="col">SERENA X</th></tr></thead>
+    <tbody><tr><th scope="row">乗車定員</th><td><strong>7</strong><span>人</span></td><td><strong>8</strong><span>人</span></td></tr>
+    <tr><th scope="row">全長</th><td>4695<span>mm</span></td><td>4690<span>mm</span></td></tr>
+    <tr><th scope="row">全幅</th><td>1730<span>mm</span></td><td>1695<span>mm</span></td></tr>
+    <tr><th scope="row">全高</th><td>1895<span>mm</span></td><td>1870<span>mm</span></td></tr></tbody></table>''')
+    cargrid.addnext(comparison)
+    comparison.addnext(caption_notes)
     # Keep the original article's caution (not a generated interpretation).
     original_caution = one(appearance, "./p")
     klass(original_caution, "cv-article-image-caution")
-    lead_visual.insert(3, original_caution)
+    caption_notes.addnext(original_caution)
+    dialog = frag('''<dialog class="cv-article-photo-dialog" aria-labelledby="cv-article-photo-heading">
+        <div><h2 id="cv-article-photo-heading">外観を大きく見る</h2><button type="button" aria-label="拡大画像を閉じる">閉じる ×</button></div>
+        <img alt=""><p>比較用制作画像。実車の仕様・寸法比を示すものではありません。</p>
+      </dialog>''')
+    lead_visual.append(dialog)
+    body.append(frag('''<script>(()=>{const d=document.querySelector('.cv-article-photo-dialog');if(!d||!d.showModal)return;let previous;document.querySelectorAll('[data-cv-article-expand]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();previous=a;const i=a.querySelector('img'), target=d.querySelector('img');target.src=i.src;target.alt=i.alt;d.showModal();}));d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>previous&&previous.focus());})();</script>'''))
 
     # Original conclusion in full, no concealed content.
     klass(answer, "cv-article-answer")

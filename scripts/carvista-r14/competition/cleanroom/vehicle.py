@@ -19,7 +19,7 @@ def transform(source):
         if e.text_content().lstrip().startswith('#car-page > .hero[data-cv-hero-frame]'):continue
         e.getparent().remove(e)
     head.append(fragment('<link rel="stylesheet" href="/cv-clean-vehicle.css">'))
-    bar=fragment('''<header class="cv-vehicle-header"><div class="cv-vehicle-header-inner"><a class="cv-vehicle-brand" href="/" aria-label="CarVista ホーム">CarVista<span>.</span></a><nav aria-label="サイトメニュー"><a href="/#all-cars">車種から探す</a><a href="/#home-evolution">歴代モデル</a><a href="/choose-two-vehicles.html">購入・維持費比較 <span aria-hidden="true">↗</span></a></nav><details class="cv-vehicle-mobile-menu"><summary aria-label="メニューを開く">メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="スマートフォンメニュー"><a href="/#all-cars">車種から探す</a><a href="#timeline">歴代モデル</a><a href="#compare">外観比較</a><a href="/choose-two-vehicles.html">購入・維持費比較</a></nav></details></div></header>''')
+    bar=fragment('''<header class="cv-vehicle-header"><div class="cv-vehicle-header-inner"><a class="cv-vehicle-brand" href="/" aria-label="CarVista ホーム">CarVista</a><nav aria-label="サイトメニュー"><a href="/#all-cars">車種から探す</a><a href="/#home-evolution">歴代モデル</a><a href="/choose-two-vehicles.html#verified-vehicle-finder" data-cv-original-href="/choose-two-vehicles.html">購入・維持費比較 <span aria-hidden="true">↗</span></a></nav><details class="cv-vehicle-mobile-menu"><summary aria-label="メニューを開く"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></summary><nav aria-label="スマートフォンメニュー"><a href="/#all-cars">車種から探す</a><a href="#timeline">歴代モデル</a><a href="#compare">外観比較</a><a href="/choose-two-vehicles.html#verified-vehicle-finder" data-cv-original-href="/choose-two-vehicles.html">購入・維持費比較</a></nav></details></div></header>''')
     body.insert(0,bar)
     # Existing hydration owns the original DOM until model, images and listeners are ready.
     body.append(fragment('''<script>
@@ -50,7 +50,7 @@ def transform(source):
   const copy=timeline.querySelector('.timeline-heading>div>span');
   if(copy)copy.textContent='車両を選ぶと、下の外観・型式・年式が変わります。';
   const tools=document.createElement('div');tools.className='cv-vehicle-tools';
-  tools.innerHTML='<button type="button" class="cv-vehicle-zoom">画像を拡大 <span aria-hidden="true">↗</span></button><a href="#compare">新旧の外観を重ねる <span aria-hidden="true">↓</span></a>';
+  tools.innerHTML='<button type="button" class="cv-vehicle-zoom">画像を拡大 <span aria-hidden="true">↗</span></button><a href="#compare">新旧の外観を重ねる <span aria-hidden="true">↓</span></a><a class="cv-vehicle-cost-cta" href="/choose-two-vehicles.html#verified-vehicle-finder">購入・維持費を比較 <span aria-hidden="true">→</span></a>';
   detail.append(tools);
   const dialog=document.createElement('dialog');dialog.className='cv-vehicle-dialog';dialog.setAttribute('aria-label','車両の拡大画像');
   dialog.innerHTML='<div class="cv-vehicle-dialog-top"><strong>外観を大きく見る</strong><button type="button">閉じる ×</button></div><img alt="" decoding="async"><p>公開資料をもとにした制作ビジュアルです。</p>';
@@ -59,6 +59,38 @@ def transform(source):
   const header=document.createElement('div');header.className='cv-comparison-intro';header.innerHTML='<h2>重ねて発見、外観の進化。</h2><p>中央のつまみを左右に動かして、ライトやグリルの違いを探す。</p>';
   compare.prepend(header);
   const share=main.querySelector('.page-share');const footer=main.querySelector('.policy');if(share&&footer)footer.before(share);
+
+  // The checked-generation link is a search, not a verified grade selection.
+  // Retain its native comparison destination and carry only its existing
+  // exact search term to the fees finder; reevaluate after each native swap.
+  const costRoot='/choose-two-vehicles.html#verified-vehicle-finder';
+  function syncCost(){
+    const a=detail.querySelector('a[data-generation-candidates]');
+    const cta=tools.querySelector('.cv-vehicle-cost-cta');
+    if(!a||a.hidden){if(cta&&cta.getAttribute('href')!==costRoot)cta.setAttribute('href',costRoot);return;}
+    const href=a.getAttribute('href');if(!href){if(cta&&cta.getAttribute('href')!==costRoot)cta.setAttribute('href',costRoot);return;}
+    if(href===a.dataset.cvCostHref)return;
+    const old=new URL(href,location.origin);
+    if(old.pathname!=='/choose-two-vehicles.html')return;
+    a.dataset.cvOriginalHref=href;
+    const query=old.searchParams.get('vehicleQuery');
+    const dest=new URL(costRoot,location.origin);
+    if(query)dest.searchParams.set('vehicleQuery',query);
+    const target=dest.pathname+dest.search+dest.hash;
+    a.dataset.cvCostHref=target;a.setAttribute('href',target);
+    if(cta)cta.href=target;
+  }
+  syncCost();new MutationObserver(syncCost).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+  // The same generation photo is not useful on every related-guide entry.
+  // Keep all link/asset/alt data in the DOM, render the first image compactly.
+  if(guide){
+    const seen=new Set();
+    for(const img of guide.querySelectorAll('.vehicle-guides-grid a img')){
+      const src=img.getAttribute('src');if(!src)continue;
+      if(seen.has(src)){img.classList.add('cv-guide-repeat');img.closest('a')?.classList.add('cv-guide-repeat-row');}
+      else seen.add(src);
+    }
+  }
   const menu=document.querySelector('.cv-vehicle-mobile-menu');menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.open=false));
   return true;
  }

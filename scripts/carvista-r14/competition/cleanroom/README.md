@@ -17,3 +17,22 @@ Do not use a previous assembled design as the raw input; no workflow or producti
 Confirmed representative preservation comparison: no lost original href, image/srcset, input/select, title, meta/canonical, structured-data inventory; 85/85 exact approved studio image checksums. The visual geometry verification on 360/390/430/1440px both vehicle pages and 9 widths on catalogue verified against frozen studio frames. Real cost sample produced identical native result text at 390/1440px (3,210,170 and 3,310,170 JPY for explicitly supplied test inputs). These are local fixed-case results, not market-price estimates.
  
 Not release-ready: sitewide application-level integration, SEO observation protections, ads and production behavior, real-network speed, every route's quality and final five-independent-review gates still require completion. This checkpoint does not authorize a deploy.
+ 
+## Focused correction after independent review
+ 
+The first frozen clean-room candidate was independently reviewed by a creative director and a mobile UI/UX reviewer in separate browser sessions; neither reached the 90-point gate. Both identified a mismatch between the vehicle page's purchase-candidate label and its destination, long repetitive browse paths, narrow mobile comparison composition, and branding/header differences. Do not treat the prior review as approval of any later candidate.
+ 
+The next candidate replaces those task paths instead of merely adding decoration:
+ 
+- Purchase candidate links preserve their source URL data and hand the precise model/generation search term to the native purchase finder (no grade selected or price inferred).
+- Home search precedes the interactive exhibition and the story-first structure keeps the full catalogue accessible without making the mobile visitor scroll through every car.
+- The article's source-specific two-vehicle image and comparison table share the same mobile screen; originals can be expanded in an accessible dialog.
+- Shared header, navigation, vehicle guide and editorial spacing; exact studio hero positioning remains a release condition.
+ 
+Targeted workflow regression:
+ 
+```sh
+CHROMIUM_PATH=/path/to/chromium PLAYWRIGHT_MODULE=playwright node scripts/carvista-r14/competition/cleanroom/verify-focus.cjs .representative-preview/clean-five
+```
+ 
+The newer source is not independently approved. No sitewide expansion, main merge or production publish is authorized by this checkpoint.

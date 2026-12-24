@@ -35,6 +35,13 @@
  },true);
  function enhancePlanning(){
    const plan=q('#buyer-planning');if(!plan||plan.dataset.cpEnhanced)return false;
+   const incoming=new URLSearchParams(location.search).get('vehicleQuery');
+   const input=q('[name=vehicleQuery]');
+   if(incoming&&input&&incoming.length<=60&&['#verified-vehicle-finder','#buyer-planning'].includes(location.hash)){
+      input.closest('details').open=true;
+      input.value=incoming;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+   }
    plan.dataset.cpEnhanced='true';
    const summary=plan.querySelector(':scope > summary');
    const sourceNote=document.createElement('details');sourceNote.className='cp-source-note';
@@ -54,6 +61,10 @@
    summary.after(selected);selected.after(sourceNote);
    new MutationObserver(refresh).observe(q('[data-candidate-list]'),{childList:true,subtree:true});refresh();
    const result=plan.querySelector('[data-planning-result]');result.id='cp-calculation-result';
+   new MutationObserver(()=>{if(result.querySelector('.cv-own-overview')){
+     for(const a of buy.querySelectorAll('.cp-steps a'))a.removeAttribute('aria-current');
+     buy.querySelector('.cp-steps a[href="#cp-calculation-result"]').setAttribute('aria-current','step');
+   }}).observe(result,{childList:true,subtree:true});
    return true;
  }
  if(!enhancePlanning()){

@@ -208,3 +208,8 @@ td,th{padding:8px}
 .cv-own-value dd strong{font-size:26px}
 .cv-own-annual-amounts strong{font-size:20px}
 }
+/* Measurement compatibility text is not a headline or financial amount. */
+.cv-ux-quick-diff li:has(.cv-diff-label):last-child>strong{font-size:16px;line-height:1.45}
+.cv-own-value meter::-webkit-meter-optimum-value{background:#ac8849}
+.cv-own-value:not(.cv-own-leading) meter::-webkit-meter-optimum-value{background:#74756c}
+@media(max-width:700px){.cv-ux-quick-diff li:has(.cv-diff-label):last-child>strong{font-size:14px;line-height:1.4}}

@@ -146,3 +146,53 @@ body {margin:0;background:var(--cv-paper);color:var(--cv-ink);font-family:Zen,'H
 /* Read titles as balanced editorial lines instead of stranding one final phrase. */
 .cv-article-heading h1 {text-wrap:balance}
 @media(min-width:901px) {.cv-article-heading p {max-width:76em}}
+/* The same two visual columns and a single shared data matrix at every width. */
+.cv-article-quick-specs {width:100%;margin:15px 0 9px;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cv-article-quick-specs caption {text-align:left;font-size:13px;font-weight:700;color:#58534b;padding:0 0 6px}
+.cv-article-quick-specs thead th {background:#262723;color:#f9f6ec;font-size:13px;font-weight:700;text-align:center;padding:6px 4px;line-height:1.4}
+.cv-article-quick-specs thead th:first-child {width:25%;text-align:left;padding-left:12px}
+.cv-article-quick-specs tbody td,.cv-article-quick-specs tbody th {border-bottom:1px solid var(--cv-rule);padding:5px;text-align:center;font-size:22px;font-weight:700;line-height:1.35}
+.cv-article-quick-specs tbody th {font-family:Zen,sans-serif;text-align:left;font-size:13px;padding-left:12px;font-weight:500;color:#58534b}
+.cv-article-quick-specs tbody td {font-family:Arial,Zen,sans-serif;letter-spacing:-.025em}
+.cv-article-quick-specs tbody td span {font-family:Zen,sans-serif;color:#58534b;font-size:12px;letter-spacing:0;font-weight:400;margin-left:3px}
+.cv-article-quick-specs tbody td strong {font-size:28px;color:#755421}
+.cv-article-photo-expand {display:block;position:relative;text-decoration:none!important}
+.cv-article-photo-expand > span {display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;font-size:12px;color:#71501c;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-bottom:1px solid var(--cv-rule)}
+.cv-article-car-figure figcaption {margin:3px 0 0}
+.cv-article-caption-notes {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:11px 0 0}
+.cv-article-caption-notes p {font-size:11px;line-height:1.55;color:#676054;margin:0}
+.cv-article-photo-dialog {width:min(960px,calc(100% - 24px));max-height:calc(100% - 24px);padding:15px;border:1px solid #a58e60;background:#171b1c;color:#f9f6ec}
+.cv-article-photo-dialog::backdrop {background:#151718c9}
+.cv-article-photo-dialog > div {display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px}
+.cv-article-photo-dialog h2 {font-size:19px;margin:0}
+.cv-article-photo-dialog button {font:inherit;min-height:44px;padding:5px 13px;border:1px solid #a58e60;background:#d5b16e;color:#191a19;cursor:pointer;white-space:nowrap}
+.cv-article-photo-dialog img {width:100%;height:auto;max-height:75vh;object-fit:contain;display:block}
+.cv-article-photo-dialog p {font-size:12px;margin:8px 0 0}
+@media(max-width:600px) {
+  .cv-article-cars {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .cv-article-car-label {min-height:66px;align-items:flex-start;padding:5px 0}
+  .cv-article-car-label h3 {font-size:clamp(20px,5.5vw,23px)}
+  .cv-article-car-label h3 span {display:block;font-size:12px;margin-left:0}
+  .cv-article-car-label p {font-size:10.5px;line-height:1.35;margin-top:2px}
+  .cv-article-photo-expand > span {font-size:11px;min-height:44px}
+  .cv-article-car-figure figcaption {font-size:10px;line-height:1.4}
+  .cv-article-quick-specs {margin-top:12px}
+  .cv-article-quick-specs caption {font-size:12px;line-height:1.4}
+  .cv-article-quick-specs thead th {font-size:12px;padding:5px 3px}
+  .cv-article-quick-specs thead th:first-child {width:26%;padding-left:5px}
+  .cv-article-quick-specs tbody td,.cv-article-quick-specs tbody th {font-size:18px;padding:4px 3px;line-height:1.2}
+  .cv-article-quick-specs tbody th {font-size:12px;padding-left:5px}
+  .cv-article-quick-specs tbody td strong {font-size:22px}
+  .cv-article-quick-specs tbody td span {font-size:11px}
+  .cv-article-caption-notes {grid-template-columns:1fr;gap:6px}
+  .cv-article-caption-notes p {font-size:11px}
+}
+/* Align both photo top edges even when the narrower grade code wraps. */
+@media(max-width:600px) {.cv-article-car-label {height:80px;min-height:80px}}
+@media(min-width:901px) {
+  .cv-journal {padding-top:28px}
+  .cv-article-heading h1 {font-size:clamp(30px,3.1vw,42px)}
+  .cv-article-lead {margin-top:19px}
+  .cv-article-decision {padding:10px 0}
+  .cv-article-car-label {min-height:60px}
+}

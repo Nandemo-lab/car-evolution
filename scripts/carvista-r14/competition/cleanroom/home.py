@@ -14,7 +14,7 @@ def mount(raw, out):
     main=find(doc,'//main[@id="home"]')
     bar=find(main,'.//div[contains(@class,"home-topbar")]')
     # Native menu handlers continue to use the same controls and anchors.
-    links=fragment('<nav class="cv-desktop-nav" aria-label="主要メニュー"><a href="#home-evolution">歴代モデル</a><a href="#model-finder">車種を探す</a><a href="/choose-two-vehicles.html">購入・維持費比較 <span aria-hidden="true">↗</span></a></nav>')
+    links=fragment('<nav class="cv-desktop-nav" aria-label="主要メニュー"><a href="#home-evolution">歴代モデル</a><a href="#model-finder">車種を探す</a><a href="/choose-two-vehicles.html#verified-vehicle-finder">購入・維持費比較 <span aria-hidden="true">↗</span></a></nav>')
     bar.insert(1,links)
     intro=find(main,'.//div[@class="home-hero-copy"]')
     title=find(intro,'.//h1')
@@ -41,7 +41,7 @@ def mount(raw, out):
     # New image-led comparison exhibition. Actual approved generation visuals.
     hero=fragment('''<header class="cv-hero"><div class="cv-shell cv-header"></div><div class="cv-shell">
         <div class="cv-title-row"><div class="cv-main-heading"></div><p>歴代モデルの外観・年式・型式を比較。<br class="cv-desktop-only">時代ごとの変化から、あなたの一台を見つけよう。</p></div>
-        <section class="cv14-exhibit" data-cv14-model-active="n-box" aria-label="歴代モデル比較">
+        <div class="cv-early-search"></div><section class="cv14-exhibit" data-cv14-model-active="n-box" aria-label="歴代モデル比較">
           <div class="cv-selector"><div class="cv14-exhibit-head"><strong>ホンダ N-BOX</strong><span>の進化</span></div>
           <div class="cv-tabs" role="group" aria-label="比較する車種"><button type="button" data-cv14-model="n-box" aria-pressed="true">N-BOX</button><button type="button" data-cv14-model="voxy" aria-pressed="false">VOXY</button><button type="button" data-cv14-model="stepwgn" aria-pressed="false">STEP WGN</button></div></div>
           <div class="cv-stage"><a class="cv-car" data-cv14-side="left" href="/n-box-jf1-vs-jf3.html"><div class="cv14-year-label"><strong>2011</strong><span>JF1/JF2</span></div><div class="cv-photo"><img src="/images/cars/n-box/gen1-2011.webp" alt="N-BOX 2011年 JF1/JF2の制作ビジュアル" width="1408" height="668" fetchpriority="high" decoding="async"></div></a><div class="cv-stage-arrow" aria-hidden="true">→</div><a class="cv-car" data-cv14-side="right" href="/cars/n-box.html#compare"><div class="cv14-year-label"><strong>2023</strong><span>JF5/JF6</span></div><div class="cv-photo"><img src="/images/cars/n-box/gen3-2023.webp" alt="N-BOX 2023年 JF5/JF6の制作ビジュアル" width="1408" height="668" fetchpriority="high" decoding="async"></div></a></div>
@@ -52,17 +52,22 @@ def mount(raw, out):
       </div></header>''')
     find(hero,'.//div[contains(@class,"cv-header")]').append(bar)
     find(hero,'.//div[@class="cv-main-heading"]').append(title)
-    target=find(hero,'.//div[@class="cv-find"]');target.append(search);target.append(year)
+    target=find(hero,'.//div[@class="cv-find"]')
+    form=find(search,'.//form[@id="model-finder"]')
+    find(hero,'.//div[@class="cv-early-search"]').append(form)
+    target.append(search);target.append(year)
     main.append(hero)
     # Keep the existing full catalogue verbatim, directly after the feature.
     main.append(build_story())
-    main.append(catalogue)
     # Keep the original Voxy story and its formal image resource.
     feature=fragment('''<section class="cv-heritage"><div class="cv-heritage-banner"><div class="cv-shell cv-heritage-copy"><h2>15年、<br>顔はこんなに変わった。</h2><p>2007年から2022年まで。ヴォクシーの進化をたどる。</p></div></div><div class="cv-shell cv-heritage-timeline"></div></section>''')
     find(feature,'.//div[@class="cv-heritage-banner"]').insert(0,picture)
     find(feature,'.//div[contains(@class,"cv-heritage-copy")]').append(intro_link)
     find(feature,'.//div[contains(@class,"cv-heritage-timeline")]').append(evolution)
-    main.append(feature);main.append(compare);main.append(about);main.append(footer)
+    main.append(feature)
+    # Avoid a multi-thousand-pixel interruption before the editorial discoveries.
+    # Directory is at the end and has a compact, explicit entry from hero/menu.
+    main.append(compare);main.append(catalogue);main.append(about);main.append(footer)
     for e in doc.xpath('//body/header[contains(@class,"mobile-site-header")] | //body/button[contains(@class,"mobile-scroll-top")]'):
         e.set('class',(e.get('class') or '')+' cv-native-hidden')
     # Native catalog/search/year/menu and analytics JS remains as built.
