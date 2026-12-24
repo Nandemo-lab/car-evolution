@@ -55,8 +55,9 @@ export default {
   heroScrim: '10, 13, 16',
   referenceLengthMm: 4340,
   references: {
-    checkedAt: '2026年10月29日',
+    checkedAt: '2026年12月24日',
     items: [
+      { generations: '2代目RV系・2026年12月', label: 'Honda 2026年12月17日 TRAILSPORT追加・RS改良', url: 'https://global.honda/jp/news/2026/4261217-vezel.html' },
       { generations: '初代RU系', label: 'Honda 2013年VEZEL発売資料', url: 'https://global.honda/jp/news/2013/4131219-vezel.html' },
       { generations: '初代RU系・動力と駆動の型式', label: 'Honda 2013年VEZEL主要諸元', url: 'https://www.honda.co.jp/factbook/auto/VEZEL/201312/P26.pdf#page=1' },
       { generations: '初代RU系', label: 'Honda 2018年マイナーモデルチェンジ資料', url: 'https://global.honda/jp/news/2018/4180215-vezel.html' },
@@ -101,7 +102,12 @@ export default {
     {
       "title": "2026年10月23日：Z系の同色部を拡大",
       "description": "ZとZ・PLaYパッケージではホイールアーチや前後・サイドのガーニッシュをボディ同色化し、ヘッドランプ内部をブラック基調へ。G／X系の後席向け装備も拡充されています。「樹脂アーチが黒いから初代」「同色だからRS」といった単独判定は成立しません。",
-      "meta": "確認済みの最新改良 · 2026年10月29日調査"
+      "meta": "2026年10月改良 · 2026年10月29日調査"
+    },
+    {
+      "title": "2026年12月18日：TRAILSPORT追加・RS改良",
+      "description": "2026年12月17日発表、18日発売。e:HEV TRAILSPORTの追加とRSの一部改良で、両タイプにHonda S+ Shiftを採用。1.5L 2モーターハイブリッド、電気式無段変速機、5人乗り。税込希望価格はTRAILSPORT FF 343万9,700円・4WD 365万9,700円、RS FF 383万200円・4WD 405万200円（諸費用別）。同じ駆動の価格差39万500円を制御技術単体の価格とみなさず、専用外装・内装と購入条件を比較します。",
+      "meta": "同じ世代のグレード追加・改良"
     },
     {
       "title": "年式を特定するときの照合順",

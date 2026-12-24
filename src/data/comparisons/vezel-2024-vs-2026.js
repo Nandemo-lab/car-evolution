@@ -38,6 +38,7 @@ export default {
   ],
   changesTitle: '2026年10月改良で変わったこと',
   changes: [
+    { title: '2026年12月の別グレードの変更', text: '2026年12月17日発表、18日発売。e:HEV TRAILSPORTの追加とRSの一部改良で、両タイプにHonda S+ Shiftを採用。1.5L 2モーターハイブリッド、電気式無段変速機、5人乗り。税込希望価格はTRAILSPORT FF 343万9,700円・4WD 365万9,700円、RS FF 383万200円・4WD 405万200円（諸費用別）。同じ駆動の価格差39万500円を制御技術単体の価格とみなさず、専用外装・内装と購入条件を比較します。 この比較の対象である10月改良Z・FFの寸法・画像には適用しません。' },
     { title: 'e:HEV Zの外装', text: 'ホイールアーチとフロント／サイド／リアのバンパーガーニッシュをボディー同色化し、ヘッドライトインナーレンズをブラック化しました。' },
     { title: 'G／e:HEV Xの快適装備', text: 'リアベンチレーションと後席USB Type-Cを追加。e:HEV Xには前席シートヒーターも追加されました。外観差だけでは確認できません。' },
     { title: 'PLaYパッケージ固有差', text: 'e:HEV Z・PLaYパッケージは同色化に加え、18インチアルミホイールをダーククリア化。通常のe:HEV Zへ一般化しません。' },
@@ -64,6 +65,7 @@ export default {
     { title: '型式から探す', text: 'RU／RVの型式から世代を絞り込む。', href: '/#model-finder', image: '/images/cars/vezel/rv5-2026-ehev-z-ff-v1.png' },
   ],
   sources: [
+    { label: 'Honda 2026年12月17日 TRAILSPORT・RS', href: 'https://global.honda/jp/news/2026/4261217-vezel.html' },
     { label: 'Honda 2024年マイナーモデルチェンジ資料', href: 'https://global.honda/jp/news/2024/4240425-vezel.html' },
     { label: 'Honda 2024年4月発表・2026年9月終了モデル', href: 'https://www.honda.co.jp/auto-archive/vezel/2026/' },
     { label: 'Honda 2025年一部改良資料', href: 'https://global.honda/jp/news/2025/4251002-vezel.html' },
