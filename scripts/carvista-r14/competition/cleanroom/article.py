@@ -128,6 +128,7 @@ def transform(source):
     original_caution = one(appearance, "./p")
     klass(original_caution, "cv-article-image-caution")
     caption_notes.addnext(original_caution)
+    original_caution.addnext(frag('<a class="cv-article-prefill" href="/choose-two-vehicles.html?left=voxy%3A3&amp;right=serena%3A5#custom-compare-result">VOXY 90系とSERENA C28を選んだ状態で比較する <span aria-hidden="true">→</span></a>'))
     dialog = frag('''<dialog class="cv-article-photo-dialog" aria-labelledby="cv-article-photo-heading">
         <div><h2 id="cv-article-photo-heading">外観を大きく見る</h2><button type="button" aria-label="拡大画像を閉じる">閉じる ×</button></div>
         <img alt=""><p>比較用制作画像。実車の仕様・寸法比を示すものではありません。</p>

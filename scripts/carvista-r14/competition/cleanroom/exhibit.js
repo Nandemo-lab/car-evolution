@@ -53,6 +53,7 @@
     root.querySelector('.cv14-exhibit-head strong').textContent=data.maker+' '+data.name;
     root.querySelector('.cv14-exhibit-question').textContent=data.question;
     pair.forEach((el,i)=>updateItem(el,cars[i],data.name));
+    syncMobile();
     const link=root.querySelector('.cv14-exhibit-all');
     link.href='/cars/'+model+'.html';
     link.firstChild.textContent=data.name+'の歴代を見る ';
@@ -62,6 +63,31 @@
     years.forEach((b,i)=>{b.dataset.cv14Year=data.cars[i].year;b.textContent=data.cars[i].year+'年';b.setAttribute('aria-pressed',String(i===index));});
     root.removeAttribute('aria-busy');
     status.textContent=data.name+' '+cars[0].year+'年 と '+cars[1].year+'年を比較中';
+  }
+  // Use the full phone width for the image by default, keeping the original
+  // side-by-side mode one tap away. Both images have their original pixels,
+  // and the boundary reveals existing pixels rather than manufacturing detail.
+  const mobile=root.querySelector('.cv-mobile-compare');
+  const toggle=mobile?.querySelector('.cv-mobile-pair-toggle');
+  const range=mobile?.querySelector('input[type=range]');
+  function syncMobile(){
+    if(!mobile)return;
+    pair.forEach((el,i)=>{
+      const target=mobile.querySelector('[data-mobile-side="'+i+'"]'),source=el.querySelector('img');
+      target.src=source.src;target.alt=source.alt;target.width=source.width;target.height=source.height;
+      mobile.querySelector('[data-mobile-year="'+i+'"]').textContent=el.querySelector('.cv14-year-label strong').textContent+'年';
+    });
+  }
+  if(range){
+    root.classList.add('cv-mobile-slider-ready');
+    range.addEventListener('input',()=>mobile.style.setProperty('--cv-boundary',range.value+'%'));
+    toggle.addEventListener('click',()=>{
+      const sideBySide=toggle.getAttribute('aria-pressed')!=='true';
+      root.classList.toggle('cv-mobile-pair',sideBySide);
+      toggle.setAttribute('aria-pressed',String(sideBySide));
+      toggle.textContent=sideBySide?'大きい画像で重ねて見る':'2台を横に並べる';
+    });
+    syncMobile();
   }
   // A full-width, non-destructive inspection for phone users.
   const dialog=root.querySelector('.cv-zoom');

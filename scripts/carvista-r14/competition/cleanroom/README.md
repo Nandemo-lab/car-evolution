@@ -36,3 +36,15 @@ CHROMIUM_PATH=/path/to/chromium PLAYWRIGHT_MODULE=playwright node scripts/carvis
 ```
  
 The newer source is not independently approved. No sitewide expansion, main merge or production publish is authorized by this checkpoint.
+ 
+## Follow-up: user task completion, not minor decoration
+ 
+A second independent representative-only review still did not reach the release quality gate. Its specific task-level deficiencies were used to create the newer flow candidate (not yet independently scored): mobile full-width image reveal with an explicit side-by-side mode; initial comparison example with source-verified model/grade/dimension evidence; direct search-first purchase path, source notes adjacent to the search; an exact-model fallback if a specific historical generation has no confirmed cost-eligible results; article-to-comparison prefilled generation pair. No unconfirmed grade or private price is selected. The example dimensions are for the actual verified selected grades, not all models.
+ 
+Recreate with `compose.py`. Targeted browser route:
+ 
+```sh
+CHROMIUM_PATH=/path/to/chromium PLAYWRIGHT_MODULE=playwright node scripts/carvista-r14/competition/cleanroom/verify-flow.cjs .representative-preview/clean-five
+```
+ 
+The five-page gate remains HOLD. The next actionable task is independent assessment of the latest frozen candidate after focused checks, not a repeat of past research or full-site HTTP checks. Do not expand to all URLs or publish until the required design and safety gates are satisfied.

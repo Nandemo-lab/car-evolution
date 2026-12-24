@@ -213,3 +213,28 @@ td,th{padding:8px}
 .cv-own-value meter::-webkit-meter-optimum-value{background:#ac8849}
 .cv-own-value:not(.cv-own-leading) meter::-webkit-meter-optimum-value{background:#74756c}
 @media(max-width:700px){.cv-ux-quick-diff li:has(.cv-diff-label):last-child>strong{font-size:14px;line-height:1.4}}
+/* The first screen shows the answer this tool can deliver, not an empty form. */
+.cp-visual-example{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:0 22px 0 0;min-height:178px;align-items:center}
+.cp-example-pair{width:100%;min-width:0}
+.cp-example-insight{display:grid;gap:9px;padding:14px 0;min-width:0}
+.cp-example-insight>strong{font-size:clamp(18px,2vw,26px);line-height:1.35}
+.cp-example-metric{display:flex;align-items:baseline;gap:12px;color:#e7d5a7;flex-wrap:wrap}
+.cp-example-metric>b{font:700 38px/1.2 Arial,sans-serif;letter-spacing:-.035em;margin:0;color:#e4bf78}
+.cp-example-metric>b small{display:inline;font:700 14px/1.2 Zen,sans-serif;color:inherit}
+.cp-example-metric>span{font-size:13px}
+.cp-example-cta{border-bottom:1px solid #d5b16e;width:fit-content;color:#edd4a0;font-weight:700;font-size:14px;min-height:35px;display:flex;align-items:center}
+.cp-cost-example .cp-example-metric>b{font-size:25px}
+#verified-vehicle-finder[data-cp-search-first] .comparison-notebook{margin-top:10px}
+#verified-vehicle-finder[data-cp-search-first] .candidate-shortlist{margin-top:14px;border-top:1px solid var(--rule)}
+@media(max-width:700px){
+.cp-visual-example{min-height:0;display:grid;grid-template-columns:1fr;gap:0;padding:0}
+.cp-example-pair{width:100%;gap:1px}
+.cp-example-insight{padding:12px;gap:5px}
+.cp-example-insight>strong{font-size:17px}
+.cp-example-metric>b{font-size:30px}
+.cp-example-metric>span{font-size:12px}
+.cp-example-insight>small{font-size:11px}
+.cp-example-cta{font-size:13px;min-height:38px}
+}
+.cp-no-match{background:#eee7d6;border-left:3px solid #a98135;padding:13px 14px;margin:12px 0}
+.cp-no-match p{font-size:14px;margin-top:0}

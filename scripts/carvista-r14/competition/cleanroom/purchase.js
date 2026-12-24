@@ -2,9 +2,23 @@
 (()=>{
  const root=document.querySelector('.cv-clean-purchase');if(!root)return;
  const q=s=>root.querySelector(s),visual=q('.cp-visual'),buy=q('.cp-buy'),form=q('#custom-compare');
+ const visualResult=q('#custom-compare-result');
+ function updateEmpty(){
+   visualResult.hidden=visualResult.textContent.trim()==='比較結果2台を選んで比較してください。';
+ }
+ updateEmpty();new MutationObserver(updateEmpty).observe(visualResult,{childList:true,subtree:true});
+ function showSearchFirst(){
+   const section=q('#verified-vehicle-finder'),finder=section?.querySelector('details.comparison-notebook:not(#buyer-planning)'),shortlist=section?.querySelector('.candidate-shortlist');
+   if(!finder||!shortlist||shortlist.querySelector('[data-list-remove]'))return;
+   if(section.dataset.cpSearchFirst)return;
+   section.dataset.cpSearchFirst='true';
+   finder.open=true;shortlist.before(finder);
+   const plan=section.querySelector('#buyer-planning');if(plan)shortlist.after(plan);
+ }
  function selectMode(){
    const purchase=['#verified-vehicle-finder','#buyer-planning','#cp-calculation-result'].includes(location.hash);
    visual.hidden=purchase;buy.hidden=!purchase;
+   if(purchase)showSearchFirst();
    document.dispatchEvent(new CustomEvent('cv-purchase-mode',{detail:{purchase}}));
    for(const link of root.querySelectorAll('.cp-steps a'))link.removeAttribute('aria-current');
    const panel=purchase?buy:visual;
@@ -29,6 +43,9 @@
  }));
  // If the native journey jumps to costing, make that panel visible before native focus/scroll.
  root.addEventListener('click',e=>{
+   if(e.target.closest('a[href="#custom-compare-result"]')&&visualResult.hidden){
+     e.preventDefault();q('#cv-compare-editor').open=true;form.elements.leftCar.focus();form.scrollIntoView({block:'start'});
+   }
    if(e.target.closest('button[data-verified-key],button[data-list-key],button[data-compare-shortlist]:not(:disabled)')){
      visual.hidden=false;buy.hidden=true;history.replaceState(null,'','#custom-compare');selectMode();
    }
@@ -37,10 +54,32 @@
    const plan=q('#buyer-planning');if(!plan||plan.dataset.cpEnhanced)return false;
    const incoming=new URLSearchParams(location.search).get('vehicleQuery');
    const input=q('[name=vehicleQuery]');
+   const finder=input?.closest('details.comparison-notebook');
+   const catalogNote=finder?.querySelector('.cv-catalog-note');
+   if(catalogNote){
+     const scope=document.createElement('details');scope.className='cp-source-note';
+     const summary=document.createElement('summary');summary.textContent='掲載仕様・絞り込みの条件';scope.append(summary);
+     catalogNote.before(scope);scope.append(catalogNote);
+     finder.querySelector('.vehicle-filter-controls')?.after(scope);
+   }
+   if(['#verified-vehicle-finder','#buyer-planning'].includes(location.hash))showSearchFirst();
    if(incoming&&input&&incoming.length<=60&&['#verified-vehicle-finder','#buyer-planning'].includes(location.hash)){
       input.closest('details').open=true;
       input.value=incoming;
       input.dispatchEvent(new Event('input',{bubbles:true}));
+      const base=/^(VOXY|N-BOX)\s+/i.exec(incoming)?.[1];
+      const results=finder?.querySelector('[data-verified-candidates]');
+      if(base&&results){
+       const fallback=document.createElement('div');fallback.className='cp-no-match';fallback.hidden=true;
+       const message=document.createElement('p');message.textContent='この世代で確認済みの試算対象仕様が見つからない場合は、車名全体から探せます。';
+       const broader=document.createElement('button');broader.type='button';broader.textContent=base+' の全世代から探す';
+       fallback.append(message,broader);results.after(fallback);
+       function updateFallback(){fallback.hidden=input.value!==incoming||results.querySelector('li')!==null||!results.textContent.trim();}
+       new MutationObserver(updateFallback).observe(results,{childList:true,subtree:true});
+       input.addEventListener('input',updateFallback);
+       broader.addEventListener('click',()=>{input.value=base;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
+       updateFallback();
+      }
    }
    plan.dataset.cpEnhanced='true';
    const summary=plan.querySelector(':scope > summary');
