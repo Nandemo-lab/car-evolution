@@ -21,14 +21,14 @@
           0
         ],
         "maxMetrics": {
-          "mean": 0.0,
+          "mean": 0,
           "p95": 0,
-          "large": 0.0,
-          "localRGB": 0.0,
-          "localGray": 0.0,
-          "sharpnessRatio": 1.0
+          "large": 0,
+          "localRGB": 0,
+          "localGray": 0,
+          "sharpnessRatio": 1
         },
-        "minSharpnessRatio": 1.0
+        "minSharpnessRatio": 1
       },
       {
         "profile": "390-dpr1-js0",
@@ -42,14 +42,14 @@
           0
         ],
         "maxMetrics": {
-          "mean": 0.0,
+          "mean": 0,
           "p95": 0,
-          "large": 0.0,
-          "localRGB": 0.0,
-          "localGray": 0.0,
-          "sharpnessRatio": 1.0
+          "large": 0,
+          "localRGB": 0,
+          "localGray": 0,
+          "sharpnessRatio": 1
         },
-        "minSharpnessRatio": 1.0
+        "minSharpnessRatio": 1
       },
       {
         "profile": "390-dpr1-js1",
@@ -100,14 +100,14 @@
           26
         ],
         "maxMetrics": {
-          "mean": 0.0,
+          "mean": 0,
           "p95": 0,
-          "large": 0.0,
-          "localRGB": 0.0,
-          "localGray": 0.0,
-          "sharpnessRatio": 1.0
+          "large": 0,
+          "localRGB": 0,
+          "localGray": 0,
+          "sharpnessRatio": 1
         },
-        "minSharpnessRatio": 1.0
+        "minSharpnessRatio": 1
       },
       {
         "profile": "375-dpr1-js1",
@@ -121,16 +121,17 @@
           26
         ],
         "maxMetrics": {
-          "mean": 0.0,
+          "mean": 0,
           "p95": 0,
-          "large": 0.0,
-          "localRGB": 0.0,
-          "localGray": 0.0,
-          "sharpnessRatio": 1.0
+          "large": 0,
+          "localRGB": 0,
+          "localGray": 0,
+          "sharpnessRatio": 1
         },
-        "minSharpnessRatio": 1.0
+        "minSharpnessRatio": 1
       }
-    ]
+    ],
+    "runState": "superseded and interrupted after 4 profiles; old hero method false positives diagnosed; not complete"
   },
   "paired-dpr3-verified": {
     "rawSha256": "11fe3b7bd7010c998cb2c1da155ed7a9dd33890fe85d56fc57f6b22d8d7cafcc",
@@ -154,14 +155,14 @@
           2
         ],
         "maxMetrics": {
-          "mean": 0.0,
+          "mean": 0,
           "p95": 0,
-          "large": 0.0,
-          "localRGB": 0.0,
-          "localGray": 0.0,
-          "sharpnessRatio": 1.0
+          "large": 0,
+          "localRGB": 0,
+          "localGray": 0,
+          "sharpnessRatio": 1
         },
-        "minSharpnessRatio": 1.0
+        "minSharpnessRatio": 1
       }
     ]
   },
@@ -172,8 +173,34 @@
     "sha256": "a856ec0f6458254da70ac5e5f51a87c171795085528683604dcc74240c9dc1e7",
     "restoredAndHashVerified": 45
   },
-  "negativeTests": 8,
+  "negativeTests": 10,
   "externalRequestsAllowed": 0,
   "realAdClicks": 0,
-  "scope": "proposed condition-matched gate, no formal same-run completion or release authorization"
+  "scope": "proposed condition-matched gate, no formal same-run completion or release authorization",
+  "rootCause": {
+    "ssr": "requestAnimationFrame does not resolve with scripts disabled; synchronous layout flush plus real screenshot, both time samples unchanged",
+    "crossCondition": "historical hydrated DPR1 reference cannot be applied as if SSR/high-DPR/other hero widths had been measured; compare independently pinned C in same condition; preserve reported cross-condition diagnostics",
+    "hero": "historical PNG .hero element screenshot animations disabled; 86/86 original exact lock crops (mobile left/top, desktop right/top) verified; Noah 390 old element method 3/3 zero difference; viewport crop historical local patch 21.08 in C and both candidates, same-condition pair pixel diff zero",
+    "fixedRootTargeted": {
+      "mobilePaired": 8,
+      "mobileHistorical": 6,
+      "mobileFailures": 0,
+      "desktopPaired": 8,
+      "desktopHistorical": 6,
+      "desktopFailures": 0,
+      "dpr3Paired": 16,
+      "dpr3Failures": 0
+    },
+    "negativeAndProvenanceTests": 10,
+    "archiveRestoredFiles": 45
+  },
+  "rawEvidence": {
+    "path": "docs/operations/studio-conditioned-render-raw-evidence-20261224.json.xz.b64",
+    "compressedSha256": "4c75283e4f5ee4b310348c69e41cde783473b4321ab0dce59ccd5f2fa7a10598"
+  },
+  "remaining": "8 other full profiles running diagnostic only; final fixed-main same-run gate, independent review, authenticated Worker/mixed cache/recovery and OWNER approval remain mandatory",
+  "releaseCandidates": {
+    "integrated": "release/studio-20261224-editorial-a8@df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+    "fallback": "release/studio-20261224-a8-fallback@914da815da284f103a14cb8d6e5dd9ee9c343063"
+  }
 }
