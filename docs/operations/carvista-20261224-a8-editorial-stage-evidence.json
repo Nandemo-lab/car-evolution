@@ -1,0 +1,274 @@
+{
+  "status": "HOLD — isolated stage only, no production authorization or publication",
+  "sourceSha": "df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+  "fixedGuardMain": "253bc25bbd5e478275475e29416c20de6a0ee1f4",
+  "productionSha": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+  "productionRun": 51444245918,
+  "liveSitemapAndSeoLockRawSha256": [
+    [
+      "/sitemap.xml",
+      0,
+      "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48"
+    ],
+    [
+      "/cars/spacia.html",
+      0,
+      "55953016d6118c22ffd8624dd9b6bfbcc8791b1c7eead052c06d2f52249c83f4"
+    ],
+    [
+      "/rav4-50-vs-60.html",
+      0,
+      "766e7bd27175e49bcb3a797c506e099e18a36dcaa1e73bbeffc09bcb10cd9cde"
+    ],
+    [
+      "/cars/n-box.html",
+      0,
+      "423053363a93c4f32be93088effdc5915c7af72e4d3afc8111090f02b9039d27"
+    ],
+    [
+      "/cars/prius.html",
+      0,
+      "280bd9b79239ca8c4dff15138f9c645a1591139bd8c432432857acdc437b7fa4"
+    ],
+    [
+      "/cars/cx-5.html",
+      0,
+      "7d77d5e0cc29f6f2faa40ca8c114a55ee8396b95db262d22dac14ff0c875f3e7"
+    ],
+    [
+      "/cars/vezel.html",
+      0,
+      "08cfc517bfae4de22cf88ebdafdc8ff9b56cf996aeff26c2e90d057876b01762"
+    ],
+    [
+      "/cars/hustler.html",
+      0,
+      "0bc98fb8263d8c09e2fd56ba86bcd8d7128e3966429d87982ee36ada2f510149"
+    ],
+    [
+      "/cars/sienta.html",
+      0,
+      "84a17eb00c85f1af2551641786fafbc86b610ac08ded3cdd993f088e12db2cd6"
+    ],
+    [
+      "/cars/solio.html",
+      0,
+      "0357c0cfd973378aefe76a767b7854cbbd66a72a60a6911b1f878da29dff18a9"
+    ],
+    [
+      "/cars/levorg.html",
+      0,
+      "96de930dcf9e7c10325a033f022a8126c9bb37ee4929c6f4a86fbb2b7caed859"
+    ],
+    [
+      "/cars/delica-d5.html",
+      0,
+      "60fea3a2bb3b6f5dd608aa19202917e2274195ab8e972b6bcac16126f07f50b9"
+    ],
+    [
+      "/cars/harrier.html",
+      0,
+      "02016a157605529c70dbd6f3dc448ddd2adad87fb5d6be06a6764eeda86ea718"
+    ],
+    [
+      "/cars/vellfire.html",
+      0,
+      "5b9a3902b4c39286874e4d501003c46b8f315724364199f86edd1ec550dfe532"
+    ],
+    [
+      "/cars/raize.html",
+      0,
+      "6f288727b6be67e708013a479f3ff13379fa46706adbd561564cd0a9a8fca3a4"
+    ],
+    [
+      "/cars/serena.html",
+      0,
+      "933c0b9d6420157a48586dbbe59907308b364bb9a50d5b3ddaf6112b9df98d00"
+    ],
+    [
+      "/cars/roox.html",
+      0,
+      "0af57a96aeb45e3cb4f8c1e677755ea83c1aa2b8a6e4dfa638fda9364912c116"
+    ],
+    [
+      "/cars/crosstrek.html",
+      0,
+      "3f7854d0f0f0766f6f2dbdd21aec7f7396c74da5b43e0e921133ec80d8be3b83"
+    ],
+    [
+      "/cars/delica-mini.html",
+      0,
+      "e1d1287d0d7902929315d320ce48b6eb5788c17db60d51af7651e90160d4f094"
+    ],
+    [
+      "/cars/alphard.html",
+      0,
+      "82c016dd2f147d1e368a0236eb50b76d987d35748a957f0b6d42b2e917601111"
+    ],
+    [
+      "/cars/stepwgn.html",
+      0,
+      "af3faaf79da43f6801f1ab73038581f5b9da74525292c7a38f9f5d25a9287c4c"
+    ],
+    [
+      "/cars/esquire.html",
+      0,
+      "7e3bff62c3ce32c523737567572badd1b183200e19853f9e381384258fe9d26b"
+    ],
+    [
+      "/jimny-sierra-vs-nomade.html",
+      0,
+      "bf06812916edfc16a45d8d8f97118889c65c54e10d1ca6e6f1d97d7f0daede2b"
+    ],
+    [
+      "/cars/cr-v.html",
+      0,
+      "677c6592bc278d96ccec51797ba1cde577cb948341e432de5188bba41e61d65d"
+    ],
+    [
+      "/cars/legacy.html",
+      0,
+      "1f7df1161daf072d4461c848ba99b1d862f3ecf65d725ffa4ba308b0fafbf794"
+    ],
+    [
+      "/voxy-90-gas-vs-hybrid-choice.html",
+      0,
+      "a4b230eb8286b5cd80c6693c498ae3d73219e541f0b8fa47ff54f3b9fd6b6063"
+    ],
+    [
+      "/cars/wagon-r-smile.html",
+      0,
+      "5286363a1ddf43324d7053cf5fbb1476b646c6420b06195b02f28ae946e4608f"
+    ],
+    [
+      "/prius-50-vs-60.html",
+      0,
+      "ba8d83bb9a3dc49f300d98ecf0f4a6c97851e3d104ce696d8c19210564ac4e73"
+    ]
+  ],
+  "staged": {
+    "generatedAt": "2026-12-24T01:30:44.219Z",
+    "candidateSha": "df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+    "releaseType": "production-repair",
+    "approvalState": "OWNER_APPROVAL_REQUIRED",
+    "publicationPerformed": false,
+    "indexingPerformed": false,
+    "liveUrlCount": 1018,
+    "addedUrlCount": 0,
+    "stagedUrlCount": 1018,
+    "deferredUrlCount": 25,
+    "selectedPaths": [],
+    "deferredRedirects": 0,
+    "deferredWithoutRedirect": [
+      "/rex-raize-2026-hybrid-grade-price.html",
+      "/noah-90-sg-gas-4wd-eight-vs-hybrid-efour-seven.html",
+      "/tanto-la650-2019-x-vs-x-turbo-ff.html",
+      "/tanto-la650-2019-l-safety-vs-delete.html",
+      "/move-la150-2014-lsa-vs-xsa-2wd-used.html",
+      "/roomy-thor-2024-vs-2026-smart-assist-cyclist.html",
+      "/move-la850-2025-x-vs-g-parking-hold.html",
+      "/tanto-la650-2025-x-limited-dual-power-door.html",
+      "/cx5-kf-2017-feb-aug-safety.html",
+      "/replacement-sale-offer-range.html",
+      "/sale-loan-balance-purchase-cash.html",
+      "/first-year-car-cash-calendar.html",
+      "/car-insurance-deductible-compare.html",
+      "/new-vs-used-ownership-cost.html",
+      "/used-car-repair-history-display-check.html",
+      "/used-car-mileage-meter-replacement-check.html",
+      "/used-car-recall-status-before-purchase.html",
+      "/used-car-contract-cancellation-timing.html",
+      "/used-car-recycling-fee-estimate-check.html",
+      "/move-la850-2025-l-vs-x-slide-door.html",
+      "/move-la850-2025-vs-2026-smart-assist-bicycle.html",
+      "/tanto-la650-2026-daily-tool-vs-funcross-accessories.html",
+      "/tanto-la650-2022-vs-2026-smart-assist-crossroad.html",
+      "/rav4-50-2019-x-vs-gz-tire-replacement-cost.html",
+      "/tanto-2022-funcross-vs-custom.html"
+    ],
+    "removedDeferredLinks": 80,
+    "checks": {
+      "liveUrlsPreserved": true,
+      "selfCanonical": true,
+      "noNoindex": true,
+      "localImagesPresent": true,
+      "runtimeDeferredLinksFiltered": true
+    }
+  },
+  "rawBuildRouteCount": 1043,
+  "lockedSeoHtmlCount": 27,
+  "lockedSeoHtmlExactPreserved": 27,
+  "lockedHttpNormalizedMatches": 23,
+  "fixedCAssets": {
+    "total": 244,
+    "alreadyExact": 47,
+    "fetchedAndMatched": 197
+  },
+  "staticImageFloor": {
+    "pass": true,
+    "models": 43,
+    "imagePaths": 85,
+    "inventoryDigest": "b44a17dd624ac13e323a3643b55cbfa09157bc57ea384ea500c53131d08c04cd",
+    "stageOnly": true,
+    "stageInventorySha256": "256dd303102887f76892778c7f3b110c45295b6b1a24b11f8163af0d03affb3f",
+    "releaseAllowed": false
+  },
+  "adBrowser": {
+    "observations": 76,
+    "passed": 76,
+    "failures": [],
+    "blockedExternal": 76,
+    "externalRequestsAllowed": 0,
+    "realClicks": 0
+  },
+  "editorialBrowser": {
+    "observations": 16,
+    "passed": 16,
+    "failures": [],
+    "blockedExternal": 0,
+    "externalRequestsAllowed": 0,
+    "realClicks": 0
+  },
+  "adContract": {
+    "livePlacements": 64,
+    "managedPlacementsAtRisk": 58,
+    "activeProgramPathCounts": [
+      48,
+      12,
+      4
+    ],
+    "missingInsuranceUrlSubmittedOnceAtJst": "2026-12-24T10:15:43+09:00",
+    "liveEarliestReviewDeadlineJst": "2026-12-31T08:09:00+09:00",
+    "candidateReviewDeadlineJst": "2027-01-07T10:15:43+09:00",
+    "candidateDeadlineNotLive": true,
+    "rakutenCarInspectionApprovedNotPlaced": true,
+    "officialManagedPixelHostsUpdatedInCandidate": true
+  },
+  "tests": {
+    "firstFullRun": {
+      "total": 1624,
+      "pass": 1618,
+      "fail": 6
+    },
+    "targetedCorrectionsPassed": true,
+    "finalFullRerun": "not yet completed",
+    "latestViteBuild": "success, 31.81s"
+  },
+  "remaining": [
+    "Full same-stage rendered-floor completion, actual release contract and immutable package, independent required reviews, final comprehensive tests, protected approval, published HTTP/rollback/receipt verification",
+    "Preserve locked Spacia and Vezel vehicle pages until authorized lock release; updated comparison pages verified",
+    "25 withheld URLs stay withheld; no bypass",
+    "GA4/A8 earnings/AdSense/GSC current numbers not obtained in this pass",
+    "Cloudflare usage not obtained",
+    "1/6 survey and 1/7 editorial existing tasks unchanged; verify actual run after execution"
+  ],
+  "ciRunsStarted": 0,
+  "paidActions": 0,
+  "productionActions": 0,
+  "stageReproduction": [
+    "Build exact source SHA with Vite; use local staged candidate repair for live sitemap set only, do not invoke historical production writer.",
+    "Preserve all 27 current SEO-lock HTML exact bytes and all 244 current fixed C assets, check against actual current C and fixed main lock.",
+    "Use fixed main guard scripts and lock files; verify hashes before execution. Stage result is nondeployable until release contract is prepared."
+  ]
+}
+
