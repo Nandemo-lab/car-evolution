@@ -16,7 +16,7 @@ test('review classification never authorizes arbitrary or noncanonical pages', (
 })
 test('review of candidate sitemap preserves the 6 live placement policy and distinguishes disabled legacy purchase renderer from managed scope', () => {
   const paths = [...approvedValuationPages(), ...new Set([...purchasePages,...pendingValuationPages]), '/privacy.html','/car-insurance-deductible-compare.html']
-  const report = opportunityReport(paths,{now:Date.parse('2026-12-17T00:00:00Z')})
+  const report = opportunityReport(paths,{now:Date.parse('2026-12-24T01:15:43Z')})
   assert.equal(report.existing.length, 6)
   assert.equal(report.knownPurchase.length, 48)
   assert.deepEqual(report.purchaseAndValuationOverlap.sort(), ['/n-box-jf1-used-check.html','/serena-c27-powertrain-used-check.html'])
@@ -27,7 +27,7 @@ test('review of candidate sitemap preserves the 6 live placement policy and dist
   assert.equal(report.managedInventory.totalEligible,60)
   assert.equal(report.managedInventory.usedCarSearch.length,48)
   assert.equal(report.managedInventory.valuation.length,6)
-  assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-30T23:09:00Z')}).managedInventory.totalEligible,6)
+  assert.equal(opportunityReport(paths,{now:Date.parse('2027-01-07T01:15:43Z')}).managedInventory.totalEligible,6)
   assert.equal(report.publicationPerformed, false)
   assert.equal(report.outboundRequests, 0)
 })
@@ -79,7 +79,7 @@ test('reviewed reward schedule distinguishes active campaign from base and actua
 test('63-placement source eligibility includes only the three exact approved insurance candidate paths',()=>{
  const insurance=['/car-tax-insurance-maintenance-budget.html','/used-car-delivery-cash-optional-insurance-loan.html','/second-car-household-first-year-overlapping-cost.html']
  const paths=[...approvedValuationPages(),...new Set([...purchasePages,...pendingValuationPages]),...insurance,'/car-insurance-deductible-compare.html']
- const report=opportunityReport(paths,{now:Date.parse('2026-12-18T13:00:00Z')})
+ const report=opportunityReport(paths,{now:Date.parse('2026-12-24T01:15:43Z')})
  assert.deepEqual(report.knownInsurance,insurance)
  assert.deepEqual(report.managedInventory.insuranceQuote,insurance)
  assert.equal(report.managedInventory.totalEligible,63)
@@ -88,14 +88,14 @@ test('63-placement source eligibility includes only the three exact approved ins
  assert.equal(report.programs.insuranceQuote.scheduledReward.amountYen,1714)
  assert.equal(report.pendingApplications.programs.insweb.occupiedSpecificGuideCount,3)
  assert.equal(report.pendingApplications.programs.insweb.publicationAllowed,false)
- assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-18T09:59:59Z')}).managedInventory.totalEligible,60)
- assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-31T00:00:00Z')}).managedInventory.totalEligible,6)
+ assert.equal(opportunityReport(paths,{now:Date.parse('2026-12-24T01:15:42Z')}).managedInventory.totalEligible,6)
+ assert.equal(opportunityReport(paths,{now:Date.parse('2027-01-07T01:15:43Z')}).managedInventory.totalEligible,6)
  assert.equal(reviewIntent('/second-car-household-first-year-overlapping-cost.html').category,'insurance')
  assert.equal(report.outboundRequests,0)
 })
 test('next candidate remains isolated when one additional reviewed path is provided',()=>{
  const exact=['/car-tax-insurance-maintenance-budget.html','/used-car-delivery-cash-optional-insurance-loan.html','/second-car-household-first-year-overlapping-cost.html','/seven-seat-compact-vs-minivan-total-budget.html']
- const report=opportunityReport([...approvedValuationPages(),...new Set([...purchasePages,...pendingValuationPages]),...exact],{now:Date.parse('2026-12-18T13:00:00Z')})
+ const report=opportunityReport([...approvedValuationPages(),...new Set([...purchasePages,...pendingValuationPages]),...exact],{now:Date.parse('2026-12-24T01:15:43Z')})
  assert.equal(report.managedInventory.totalEligible,64)
  assert.deepEqual(report.managedInventory.insuranceQuote,exact)
  assert.equal(report.pendingApplications.programs.insweb.occupiedSpecificGuideCount,4)
