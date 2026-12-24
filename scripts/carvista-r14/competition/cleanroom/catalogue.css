@@ -1,0 +1,85 @@
+/* The 43 approved image frames are immutable. This catalogue is standalone:
+   its responsive geometry derives from the verified rebuild-b-corrected stage,
+   not the old global stylesheet or the new home hero's wrapper. */
+#home.cv-clean-home #all-cars {
+  box-sizing:border-box;
+  width:calc(100% - 48px);
+  max-width:1180px;
+  margin:24px auto 0;
+  padding:24px 0 36px;
+  border-top:1px solid #3d3932;
+  background:transparent;
+  color:var(--cv-text,#f5f2eb);
+  scroll-margin-top:80px;
+}
+#home.cv-clean-home #all-cars *,#home.cv-clean-home #all-cars *::before,#home.cv-clean-home #all-cars *::after {box-sizing:border-box}
+#home.cv-clean-home #all-cars [hidden] {display:none!important}
+#home.cv-clean-home #all-cars .all-cars-header {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+#home.cv-clean-home #all-cars .all-cars-heading {margin:0;font-size:clamp(24px,2.5vw,32px);font-weight:750;line-height:1.35;color:inherit;letter-spacing:-.025em}
+#home.cv-clean-home #all-cars .all-cars-count {margin:0;font-size:13px;color:var(--cv-muted,#c4c0b8)}
+#home.cv-clean-home #all-cars .maker-filter {display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:0 0 12px;margin:0 0 10px;border-bottom:1px solid #3d3932}
+#home.cv-clean-home #all-cars .maker-filter>span {display:block;color:var(--cv-muted,#c4c0b8);font-size:13px}
+#home.cv-clean-home #all-cars .maker-filter>div {display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%;min-width:0}
+#home.cv-clean-home #all-cars .maker-filter button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid #57524a;border-radius:5px;background:#1c1b1b;color:#f5f2eb;font:inherit;font-size:13px;line-height:1.25;cursor:pointer;white-space:nowrap}
+#home.cv-clean-home #all-cars .maker-filter button[aria-pressed=true] {background:#e4c17d;border-color:#e4c17d;color:#151311;font-weight:700}
+#home.cv-clean-home #all-cars .maker-filter button:focus-visible,#home.cv-clean-home #all-cars a:focus-visible,#home.cv-clean-home #all-cars summary:focus-visible {outline:2px solid #e4c17d;outline-offset:3px}
+#home.cv-clean-home #all-cars .maker-filter>p {margin:0;color:var(--cv-muted,#c4c0b8);font-size:13px}
+#home.cv-clean-home #all-cars .maker-filter .maker-filter-toggle {display:none}
+#home.cv-clean-home #all-cars .maker-groups {display:flex;flex-direction:column;gap:36px;width:100%;margin:0;padding:0;content-visibility:visible;contain:none}
+#home.cv-clean-home #all-cars .maker-group {display:grid;grid-template-columns:1fr;gap:12px;padding:22px 0 8px;margin:0;min-width:0;border-top:1px solid #3d3932;content-visibility:visible;contain:none}
+#home.cv-clean-home #all-cars .maker-name {display:block;margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.5;letter-spacing:.055em;color:inherit}
+#home.cv-clean-home #all-cars .maker-cars {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0;min-width:0;content-visibility:visible;contain:none}
+#home.cv-clean-home #all-cars .mini-card {position:relative;display:flex;flex-direction:column;gap:0;margin:0;padding:0;border:0;min-width:0;border-radius:4px;overflow:hidden;background:#1b1d1f;box-shadow:none;color:inherit;text-decoration:none;transform:none!important;transition:none}
+#home.cv-clean-home #all-cars .mini-card:not(.mini-card--soon):is(:hover,:focus-visible) .mini-card-name {color:#e4c17d;text-decoration:underline;text-underline-offset:4px}
+#home.cv-clean-home #all-cars .mini-card-photo {position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden;background:#151515;border:0;padding:0;margin:0;border-radius:3px;content-visibility:visible;contain:none}
+#home.cv-clean-home #all-cars .mini-card .cv-studio-card::before,#home.cv-clean-home #all-cars .mini-card .cv-studio-card::after {display:none}
+#home.cv-clean-home #all-cars .mini-card .cv-studio-card img {
+  position:absolute;display:block;inset:auto;
+  left:var(--cv-card-left);top:var(--cv-card-top);
+  width:var(--cv-card-width);height:auto;
+  max-width:none;max-height:none;min-width:0;min-height:0;
+  object-fit:contain;object-position:center;
+  margin:0;padding:0;border:0;border-radius:0;
+  transform:none!important;filter:none!important;transition:none;will-change:auto;
+  -webkit-mask-image:none;mask-image:none;-webkit-mask-composite:source-over;mask-composite:add;
+}
+#home.cv-clean-home #all-cars .mini-card-name {display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;padding:8px 8px 8px 8px;font-size:14px;font-weight:500;line-height:1.35;color:inherit;white-space:normal;overflow-wrap:anywhere}
+#home.cv-clean-home #all-cars .mini-card:not(.mini-card--soon) .mini-card-name::after {content:"›";color:#e4c17d;font-size:18px;line-height:1;flex:none}
+#home.cv-clean-home #all-cars .mini-card-text-visual {display:grid;place-items:center;min-height:100%;font-size:11px;color:var(--cv-muted,#c4c0b8)}
+#home.cv-clean-home #all-cars .mini-card--soon {opacity:.65;cursor:default}
+#home.cv-clean-home #all-cars .mini-card-soon-label {padding:0 8px 8px;font-size:11px}
+#home.cv-clean-home #all-cars .model-directory-wrap {margin-top:24px;line-height:1.55}
+#home.cv-clean-home #all-cars .model-directory-wrap summary {min-height:44px;padding:10px 0;color:#e4c17d;cursor:pointer;font-size:14px}
+#home.cv-clean-home #all-cars .model-directory-wrap p {color:var(--cv-muted,#c4c0b8);font-size:14px}
+#home.cv-clean-home #all-cars .model-directory-wrap ul {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:0;margin:0}
+#home.cv-clean-home #all-cars .model-directory-wrap li a {display:flex;flex-direction:column;gap:4px;padding:12px 0;min-height:44px;border-bottom:1px solid #3d3932;color:inherit;text-decoration:none}
+#home.cv-clean-home #all-cars .model-directory-wrap li a span {font-size:12px;color:var(--cv-muted,#c4c0b8)}
+@media(min-width:700px) {
+  #home.cv-clean-home #all-cars .maker-group {grid-template-columns:clamp(115px,15vw,200px) minmax(0,1fr);align-items:start}
+}
+@media(max-width:850px) {
+  #home.cv-clean-home #all-cars {width:calc(100% - 28px);padding-bottom:25px}
+  #home.cv-clean-home #all-cars .maker-cars {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #home.cv-clean-home #all-cars .mini-card-name {font-size:12px;padding:5px}
+}
+@media(max-width:699px) {
+  #home.cv-clean-home #all-cars .maker-groups {gap:30px}
+  #home.cv-clean-home #all-cars .maker-filter>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #home.cv-clean-home #all-cars .maker-filter button {padding:6px 3px;min-width:0;font-size:12px}
+  #home.cv-clean-home #all-cars .maker-filter .maker-filter-toggle {display:flex;justify-content:space-between}
+  #home.cv-clean-home #all-cars .model-directory-wrap ul {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:699px) {
+  #home.cv-clean-home #all-cars .maker-filter.cv-compact-filter {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+  #home.cv-clean-home #all-cars .maker-filter.cv-compact-filter>span {display:none}
+  #home.cv-clean-home #all-cars .maker-filter.cv-compact-filter .maker-filter-toggle {grid-column:1;grid-row:1;padding:8px 10px;font-weight:700}
+  #home.cv-clean-home #all-cars .maker-filter.cv-compact-filter>p {grid-column:2;grid-row:1;text-align:right}
+  #home.cv-clean-home #all-cars .maker-filter.cv-compact-filter>div {grid-column:1/-1;grid-row:2}
+  #home.cv-clean-home #all-cars .maker-filter-toggle[aria-expanded=true] .maker-chevron {transform:rotate(180deg)}
+}
+#home.cv-clean-home #all-cars{color:#1c1b17;border-color:#bbb4a6}
+#home.cv-clean-home #all-cars .maker-group,#home.cv-clean-home #all-cars .maker-filter,#home.cv-clean-home #all-cars .model-directory-wrap li a{border-color:#c6bfb1}
+#home.cv-clean-home #all-cars .mini-card{background:#242523;color:#faf8f0}
+#home.cv-clean-home #all-cars .maker-filter button{background:transparent;color:#211e18;border-color:#b6af9e}
+#home.cv-clean-home #all-cars .maker-filter button[aria-pressed=true]{background:#e4c17d;border-color:#a98749;color:#151311}
+#home.cv-clean-home #all-cars .model-directory-wrap summary{color:#74521b}
