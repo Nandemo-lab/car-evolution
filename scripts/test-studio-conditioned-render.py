@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Negative regression tests using the exact independently approved artifact."""
-import importlib.util, io, pathlib, sys, unittest, zipfile
+import importlib.util, io, pathlib, sys, tempfile, types, unittest, zipfile
 from PIL import Image, ImageDraw, ImageFilter
 spec=importlib.util.spec_from_file_location('paired',pathlib.Path(__file__).with_name('verify-studio-conditioned-render.py'))
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -23,6 +23,15 @@ class Guard(unittest.TestCase):
  def test_geometry(self):
   w,h=self.im.size;self.reject(self.im,{**self.data,'img':[3,0,w,h]})
  def test_fit(self):self.reject(self.im,{**self.data,'fit':'cover'})
+ def test_http_lock_tampering(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=pathlib.Path(tmp)/'http.json';p.write_text('{}')
+   with self.assertRaisesRegex(ValueError,'HTTP lock changed'):m.reference_inventory(types.SimpleNamespace(http=p),{})
+ def test_visibility_tampering(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=pathlib.Path(tmp)/'visibility.js';p.write_text('malicious')
+   lock=pathlib.Path(__file__).parent.parent/'docs/operations/studio-catalogue-http-lock-20261224.json'
+   with self.assertRaisesRegex(ValueError,'visibility script changed'):m.reference_inventory(types.SimpleNamespace(http=lock,reference_visibility=p),{})
 if __name__=='__main__':
  ARTIFACT=pathlib.Path(sys.argv.pop(1))
  unittest.main()
