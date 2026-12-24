@@ -40,6 +40,13 @@ class Guard(unittest.TestCase):
      self.assertEqual(art.convert('L').resize((48,36),Image.Resampling.BOX).tobytes(),zlib.decompress(base64.b64decode(detail['renders'][key]['gray'])),key)
     checked+=1
   self.assertEqual(checked,86)
+ def test_atomic_partial_checkpoint(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   p=pathlib.Path(tmp)/'check.json'
+   m.write_json_atomic(p,{'complete':False,'releaseAllowed':False,'rows':1})
+   m.write_json_atomic(p,{'complete':False,'releaseAllowed':False,'rows':2})
+   self.assertEqual(json.loads(p.read_text()),{'complete':False,'releaseAllowed':False,'rows':2})
+   self.assertFalse(p.with_suffix('.json.tmp').exists())
  def test_http_lock_tampering(self):
   with tempfile.TemporaryDirectory() as tmp:
    p=pathlib.Path(tmp)/'http.json';p.write_text('{}')
