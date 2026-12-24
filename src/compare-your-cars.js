@@ -13,6 +13,7 @@ import { readPlanningState, updatePlanningState, removePlanningValue, readJourne
 import { mountBuyerPlanning, planningEligibility } from './buyer-planning-ui.js'
 import { bindResultFreshness, syncCalculatedInput } from './calculation-freshness.js'
 import { candidateFuelNote } from './candidate-fuel-note.js'
+import { purchaseCandidateView } from './purchase-candidate-search.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
 import { hasVerifiedFootprint } from './parking-clearance.js'
 
@@ -134,12 +135,26 @@ if (form) {
   searchAction.addEventListener('click', () => { finder.open = true; finder.scrollIntoView({ block: 'start' }); finder.querySelector('[name=vehicleQuery]').focus({ preventScroll: true }) })
   shortlist.append(searchAction)
   const modeLinks = [...document.querySelectorAll('[data-compare-mode]')]
+  let purchaseMode = false
+  let modeReady = false
+  let includeUnavailable = false
   function setMode(purchase) {
+    const changed = purchaseMode !== Boolean(purchase)
+    purchaseMode = Boolean(purchase)
+    finder.dataset.candidateMode = purchaseMode ? 'purchase' : 'visual'
     for (const link of modeLinks) {
       if ((link.dataset.compareMode === 'purchase') === purchase) link.setAttribute('aria-current', 'true')
       else link.removeAttribute('aria-current')
     }
+    if (changed && modeReady) {
+      visibleCandidateCount = catalogPageSize
+      includeUnavailable = false
+      renderCandidates()
+    }
   }
+  // The isolated stage shell may navigate without changing the hash.
+  // All navigation paths use the same native mode/eligibility rendering.
+  document.addEventListener('cv-purchase-mode', event => setMode(Boolean(event.detail?.purchase)))
   setMode(['#verified-vehicle-finder', '#buyer-planning'].includes(location.hash))
   for (const link of modeLinks) link.addEventListener('click', () => {
     const purchase = link.dataset.compareMode === 'purchase'
@@ -226,8 +241,16 @@ if (form) {
   function updateCandidateList(filteredRows = verifiedRows) {
     writeJourneyCandidates(candidateKeys, verifiedRows, session())
     const selected = candidateKeys.map(key => verifiedByKey.get(key)).filter(Boolean)
-    const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, filteredRows)
-    activeFilterWarning = filterInputConflict(selectedFilters(), yearLimits) || (filterStatus.outside.length
+    const filters = selectedFilters()
+    // In purchase mode a search word finds the next candidate (VOXY → NOAH
+    // is normal). It does not invalidate a deliberately shortlisted vehicle.
+    // The detailed filters still apply to both the search and the shortlist.
+    const selectionFilters = { ...filters, vehicleQuery: '' }
+    const selectionRows = purchaseMode && filters.vehicleQuery
+      ? Object.values(selectionFilters).some(Boolean) ? filterVerifiedVehicles(verifiedRows, selectionFilters) : verifiedRows
+      : filteredRows
+    const filterStatus = shortlistFilterStatus(candidateKeys, verifiedRows, selectionRows)
+    activeFilterWarning = filterInputConflict(filters, yearLimits) || (filterStatus.outside.length
       ? '検索条件から外れた候補があります。条件を見直すか候補を入れ替えてから保有費を比較してください。' : null)
     const eligibility=planningEligibility(selected, activeFilterWarning)
     catalogProgress.toggleAttribute('data-ready', selected.length>=2&&!eligibility)
@@ -275,15 +298,36 @@ if (form) {
     const conflict = filterInputConflict(filters, yearLimits)
     const hasFilters = Object.values(filters).some(value => Boolean(value))
     if (!hasFilters && !browseAllRequested && !conflict) {
-      // With no search conditions every verified row is eligible. Avoid a full
-      // catalog filter and pagination pass when the catalog is not displayed.
-      candidateResults.innerHTML = '<p>車名や型式を入力すると、対象の仕様を表示します。</p><button type="button" data-browse-all-verified>すべての確認済み仕様から探す</button>'
+      candidateResults.innerHTML = `<p>${purchaseMode ? '車名や型式から保有費を試算できる候補を探せます。' : '車名や型式を入力すると、対象の仕様を表示します。'}</p><button type="button" data-browse-all-verified>すべての確認済み仕様から探す</button>`
       updateCandidateList(verifiedRows)
       return
     }
     const candidates = conflict ? [] : hasFilters ? filterVerifiedVehicles(verifiedRows, filters) : verifiedRows
-    const { visible, remaining } = verifiedResultPage(candidates, visibleCandidateCount)
-    candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : candidates.length ? `<p>${candidates.length}件の確認済み仕様。${remaining ? `現在${visible.length}件を表示。条件で絞るか、続きも表示できます。` : `全${visible.length}件を表示。`}</p><ul>${visible.map(item => `<li><div class="cv-catalog-spec"><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong><span>${safe(item.spec.grade)}（${safe(item.spec.code)}）</span><small class="cv-catalog-eligibility">${fuelCostEligibility([item.spec,item.spec]) ? "保有費試算は対象外・仕様比較は可能" : "保有費試算に対応（同じ測定方式の候補と比較）"}</small></div><div class="cv-catalog-actions"><button type="button" data-verified-add="${safe(item.key)}" ${candidateKeys.includes(item.key) || candidateKeys.length >= 3 ? 'disabled' : ''}>${candidateKeys.includes(item.key) ? '追加済み' : candidateKeys.length >= 3 ? '3台選択中' : '候補に追加'}</button><a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a><details class="cv-catalog-extra"><summary>外観比較に使う</summary><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button></details></div></li>`).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, catalogPageSize)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+    if (conflict || !candidates.length) {
+      candidateResults.innerHTML = conflict ? `<p>${safe(conflict)}</p>` : '<p>確認済みの対象仕様はありません。未確認の値を満たす車とみなさず除外しています。条件を一つ外すか、車種ページの公式諸元を確認してください。</p>'
+      updateCandidateList(candidates)
+      return
+    }
+    const selected = candidateKeys.map(key => verifiedByKey.get(key)).filter(Boolean)
+    let view = purchaseCandidateView(candidates, selected, { purchase: purchaseMode, includeUnavailable })
+    if (purchaseMode && includeUnavailable && !view.unavailableCount) {
+      includeUnavailable = false
+      view = purchaseCandidateView(candidates, selected, { purchase: true })
+    }
+    const { items, availableCount, unavailableCount, selectedReason } = view
+    const { visible, remaining } = verifiedResultPage(items, visibleCandidateCount)
+    const summary = purchaseMode
+      ? `<p class="cv-catalog-count"><strong>${availableCount}件</strong>の費用試算に対応する仕様。${selected.length && !selectedReason ? '選んだ候補と燃料・測定方式が一致する仕様を表示します。' : '新しい確認済み年式から表示します。'}</p>
+        ${selectedReason ? '<p role="status">既選択の候補は現在の費用試算に対応していません。候補を外すか入れ替えてください。下には単体で試算可能な交換候補を表示しています。</p>' : ''}
+        ${unavailableCount ? `<button type="button" data-toggle-unavailable aria-expanded="${includeUnavailable}">${includeUnavailable ? '試算できる仕様に戻る' : `試算対象外・不一致${unavailableCount}件を見る`}</button>` : ''}`
+      : `<p>${candidates.length}件の確認済み仕様。</p>`
+    candidateResults.innerHTML = summary + (visible.length ? `<ul>${visible.map(({ row: item, ownReason, reason }) => {
+      const selectedAlready = candidateKeys.includes(item.key)
+      const unavailable = purchaseMode && reason
+      const status = purchaseMode ? reason ? `試算対象外・不一致：${reason}` : '保有費試算に対応'
+        : ownReason ? `保有費試算は対象外：${ownReason}` : '保有費試算に対応（同じ測定方式の候補と比較）'
+      return `<li${(purchaseMode ? reason : ownReason) ? ' data-cost-unavailable' : ' data-cost-available'}><div class="cv-catalog-spec"><strong>${safe(item.car.vehicleName)} ${safe(item.generation.title)}</strong><span>${safe(item.spec.grade)}（${safe(item.spec.code)}）</span><small class="cv-catalog-eligibility">${safe(status)}</small></div><div class="cv-catalog-actions"><button type="button" data-verified-add="${safe(item.key)}" ${selectedAlready || candidateKeys.length >= 3 || unavailable ? 'disabled' : ''}>${selectedAlready ? '追加済み' : candidateKeys.length >= 3 ? '3台選択中' : unavailable ? '費用比較は不可' : '候補に追加'}</button><a href="${safe(item.spec.source)}" rel="noopener noreferrer">公式諸元</a><details class="cv-catalog-extra"><summary>外観比較に使う</summary><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="0">左に選ぶ</button><button type="button" data-verified-key="${safe(item.key)}" data-verified-side="1">右に選ぶ</button></details></div></li>`
+    }).join('')}</ul>${remaining ? `<button type="button" data-show-more-verified>次の${Math.min(remaining, catalogPageSize)}件を表示（残り${remaining}件）</button>` : ''}` : '<p>選択した条件では費用試算に対応する仕様がありません。条件・候補を見直すか、対象外の仕様も表示して確認してください。</p>')
     updateCandidateList(candidates)
   }
   let lastFilterSnapshot = ''
@@ -295,6 +339,7 @@ if (form) {
     lastFilterSnapshot = snapshot
     visibleCandidateCount = catalogPageSize
     browseAllRequested = false
+    includeUnavailable = false
     writeJourneyFilters(nextFilters, session())
     // Results computed under old conditions cannot remain beside the new
     // matching count. Keep the shortlist itself so the user can revise it.
@@ -304,6 +349,14 @@ if (form) {
   filterControls.addEventListener('input', onFilterInput)
   filterControls.addEventListener('compositionend', onFilterInput)
   candidateResults.addEventListener('click', event => {
+    if (event.target.closest('button[data-toggle-unavailable]')) {
+      includeUnavailable = !includeUnavailable
+      visibleCandidateCount = catalogPageSize
+      renderCandidates()
+      // Keep the toggle focused after its DOM was refreshed.
+      candidateResults.querySelector('[data-toggle-unavailable]')?.focus({ preventScroll: true })
+      return
+    }
     if (event.target.closest('button[data-browse-all-verified]')) { browseAllRequested = true; renderCandidates(); return }
     if (event.target.closest('button[data-show-more-verified]')) {
       visibleCandidateCount += catalogPageSize
@@ -311,7 +364,7 @@ if (form) {
       return
     }
     const add = event.target.closest('button[data-verified-add]')
-    if (add) {
+    if (add && !add.disabled) {
       const before = candidateKeys.length
       candidateKeys = addCandidate(candidateKeys, add.dataset.verifiedAdd, verifiedRows)
       if (candidateKeys.length > before) trackEvent('add_vehicle_candidate', { candidate_count: candidateKeys.length })
@@ -403,6 +456,7 @@ if (form) {
   lastFilterSnapshot = JSON.stringify(selectedFilters())
   const hasIncomingFilters = [...filterControls.querySelectorAll('select,input')].some(input => input.type === 'checkbox' ? input.checked : Boolean(input.value))
   if (rejectedSharedCandidates || hasIncomingFilters && !initial) finder.open = true
+  modeReady = true
   renderCandidates()
   // A direct purchase link from a vehicle generation must land on the
   // prefiltered catalogue rather than an unrelated image-compare form.

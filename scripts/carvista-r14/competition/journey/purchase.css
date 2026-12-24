@@ -1,0 +1,45 @@
+/* Purpose-first purchase journey. Native data and financial controls unchanged. */
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-steps{padding-block:0}
+body[data-cv-journey=purchase] .cv14-comparison-stages .cv-choice-context:has(.cv14-stage-status[hidden]):has(.cv-choice-names[hidden]){display:none!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-sample{border-block:1px solid var(--cmp-border);padding:10px 0;margin:8px 0}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-sample[hidden]{display:none}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-example{border:0!important;background:transparent!important;color:var(--cmp-gold)!important;padding:0!important;min-height:42px;justify-content:flex-start!important;text-align:left;width:100%;font-weight:700!important}
+body[data-cv-journey=purchase] .cv14-buy-example::after{content:' →';margin-left:auto}
+body[data-cv-journey=purchase] .cv14-buy-example-caption{font-size:13px;line-height:1.5;color:var(--cmp-muted);margin:0 0 4px}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-selection-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:10px 0;margin-bottom:12px}
+body[data-cv-journey=purchase] .cv14-journey-shortlist{grid-column:1/-1;font-size:13px!important;line-height:1.6;overflow-wrap:anywhere;margin:0!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-cost-next,body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-selection-summary .cv14-primary{grid-column:1/-1;width:100%;min-height:48px}
+body[data-cv-journey=purchase] .cv14-buy-selection .cv14-selection-summary button[hidden],body[data-cv-journey=purchase] .cv14-cost-panel .cv14-revise[hidden]{display:none!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection [data-verified-candidates] .cv-catalog-spec strong{font-size:16px;line-height:1.45}
+body[data-cv-journey=purchase] .cv14-buy-selection .cv-catalog-eligibility{font-size:12px;line-height:1.45}
+body[data-cv-journey=purchase] .cv14-buy-selection .cv-catalog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection .cv-catalog-actions [data-verified-add]:not(:disabled){border-color:var(--cmp-gold);color:var(--cmp-gold);font-size:14px;min-height:44px}
+body[data-cv-journey=purchase] .cv14-compare-actions{margin-block:10px!important}
+body[data-cv-journey=purchase] .cv14-cost-panel [data-planning-result]{scroll-margin-top:20px}
+@media(max-width:760px){
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection .cv14-selection-summary:has(.cv14-cost-next:not([hidden])){position:sticky;top:0;z-index:5;background:var(--cmp-bg,#151515);padding:8px 0}
+ body[data-cv-journey=purchase] .cv14-buy-selection .cv14-selection-summary:has(.cv14-cost-next:not([hidden])) .cv14-journey-shortlist{display:none}
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection .cv14-selection-summary .cv-selection-jump{min-height:44px;padding:4px 8px;font-size:13px}
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-cost-panel .vehicle-filter-controls{gap:8px}
+}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-selection-summary[hidden]{display:none!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection h2{margin:3px 0 8px}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv-journey-source-note{padding:0!important;margin:6px 0 12px!important;border:0!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv-journey-source-note summary{font-size:13px!important;color:var(--cmp-muted)!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-cost-panel>.cv14-secondary:not(.cv14-revise){background:transparent!important;color:var(--cmp-gold)!important;border:0!important;padding-inline:0!important;font-size:13px!important}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-cost-panel #buyer-planning{margin-top:4px}
+@media(max-width:760px){
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-cost-panel #buyer-planning [data-planning-form]>.vehicle-filter-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-selection .vehicle-filter-controls .cv-ux-advanced{padding:6px 10px}
+ body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-stage-status{margin-bottom:4px}
+}
+/* A historical visual pair must never trap a visitor in the cost mode. Keep
+   the pair and user input untouched; the explicit purchase example opens separately. */
+body[data-cv-journey=purchase] .cv14-buy-sample>[hidden]{display:none!important}
+body[data-cv-journey=purchase] .cv14-buy-recovery-caption{font-size:14px;line-height:1.6;margin:0 0 6px;color:var(--cmp-muted)}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-recovery{display:flex;align-items:center;min-height:44px;white-space:normal;line-height:1.4;text-align:left;color:var(--cmp-gold)!important;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:15px}
+body[data-cv-journey=purchase] main.cv-comparison-workspace[data-cv14-purchase] .cv14-buy-demo{display:flex;align-items:center;min-height:44px;font-size:13px;color:var(--cmp-gold)!important;text-decoration:underline;text-underline-offset:3px}
+body[data-cv-journey=purchase] .cv14-demo-notice{margin:12px 0;padding:12px;border:1px solid #b09b72;border-radius:4px;background:#25231f;color:#f4efe6}
+body[data-cv-journey=purchase] .cv14-demo-notice p{font-size:14px;line-height:1.6;margin:0 0 8px;color:inherit}
+body[data-cv-journey=purchase] .cv14-demo-notice button{min-height:44px;width:100%;padding:8px 12px;background:#e4c17d;color:#171411;font-weight:700;border:0;border-radius:4px;text-align:left}
+body[data-cv-journey=purchase] .cv14-demo-result-label{border-left:3px solid #e4c17d;padding:8px 10px;background:#25231f;color:#f4efe6!important;font-size:14px!important;line-height:1.5!important;margin:0 0 12px!important}

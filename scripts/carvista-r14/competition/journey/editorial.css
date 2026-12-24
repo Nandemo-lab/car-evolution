@@ -1,0 +1,48 @@
+/* Only editorial hierarchy and controls. Image source, object-fit, dimensions,
+   filters, transforms, crop, backgrounds and annotation coordinates untouched. */
+body[data-cv-selected-design][data-cv-journey-editorial] :is(.cv14-brand,.home-topbar .home-logo){font-family:"Zen Kaku Gothic New CV",system-ui,sans-serif!important;font-weight:700!important}
+[data-cv-journey-editorial] a:focus-visible,[data-cv-journey-editorial] button:focus-visible{outline:2px solid #e4c17d;outline-offset:3px}
+#home[data-representative-home] .cv14-exhibit-controls>span{color:#ddd7cb;white-space:nowrap}
+#home[data-representative-home] .cv14-exhibit-cta{text-underline-offset:4px}
+#home[data-representative-home] .cv14-exhibit-item:hover .cv14-exhibit-cta{text-decoration:underline}
+#home[data-representative-home] .cv14-exhibit-question{color:#dbd5c9!important}
+#home[data-representative-home] .cv-followup-paths>a{background:transparent!important;border:0!important;border-bottom:1px solid #494438!important;border-radius:0!important}
+#home[data-representative-home] .cv-followup-paths>a:hover{border-bottom-color:#d7b96e!important}
+body[data-cv-journey-editorial="vehicle"] .cv-ux-vehicle-actions a{word-break:keep-all;white-space:nowrap!important}
+body[data-cv-journey-editorial="vehicle"] .cv-generation-detail-link{align-self:start}
+body[data-cv-journey-editorial="vehicle"] #timeline-current{white-space:nowrap}
+body[data-cv-journey-editorial="vehicle"] #car-page .cv-rep-detail-tools{display:flex!important;align-items:center;justify-content:space-between!important;gap:12px}
+body[data-cv-journey-editorial="vehicle"] .cv-journey-to-compare{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#e4c17d;text-decoration:underline;text-underline-offset:4px}
+body[data-cv-journey-editorial="vehicle"] #car-page .next-discovery-heading p:last-child{color:#cbc4b6!important}
+body[data-cv-journey-editorial="vehicle"] #car-page .discovery-card-maker{color:#c0b7a5!important}
+body[data-cv-journey-editorial="vehicle"] #car-page .next-discovery-heading h2{font-weight:700!important;letter-spacing:-.015em!important}
+main[data-family-editorial] .cv-journey-answer{margin:6px 0 24px;padding:12px 0 0;border-top:1px solid #4c463b}
+main[data-family-editorial] .cv-journey-answer p{color:#eee9df;font-size:15px;line-height:1.65;margin:0}
+main[data-family-editorial] .cv-journey-answer p strong{color:#e4c17d;font-size:16px}
+main[data-family-editorial] .cv-journey-answer nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:5px}
+main[data-family-editorial] .cv-journey-answer nav a{color:#eed29c;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+main[data-family-editorial] .family-car-figure{display:grid!important;grid-template-rows:auto auto 1fr auto}
+main[data-family-editorial] .family-car-figure details summary{color:#e4c17d}
+main[data-family-editorial] .family-pair-toggle{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid #685b42;border-radius:4px;color:#eed29c}
+main[data-family-editorial] .family-seat-pair>div{background:transparent!important;border-radius:0!important;border-top:1px solid #70624b!important;padding-inline:6px!important}
+main[data-family-editorial] .family-seat-row{gap:3px}
+main[data-family-editorial] .family-seat-layout{gap:9px}
+main[data-family-editorial] .family-seat-row-label,main[data-family-editorial] .family-seat-row b{font-size:12px!important}
+main[data-family-editorial] .family-seat-symbols{grid-template-columns:repeat(3,minmax(0,24px));gap:3px}
+main[data-family-editorial] .family-seat-symbol{height:24px;border-radius:3px 3px 1px 1px}
+main[data-family-editorial] .family-seat-citation{min-height:44px}
+main[data-family-editorial] .family-seat-test li{background:transparent!important;border-radius:0!important;border-top:1px solid #4a4439}
+main[data-family-editorial] :is(#family-seating,#family-appearance,#family-specs){scroll-margin-top:18px}
+@media(max-width:699px){
+ body[data-cv-journey-editorial="vehicle"] #car-page .cv-ux-vehicle-actions a{font-size:12px!important;padding:2px 0!important}
+ body[data-cv-journey-editorial="vehicle"] #car-page #timeline .timeline-heading{display:grid!important;grid-template-columns:1fr auto;row-gap:5px!important;align-items:center!important}
+ body[data-cv-journey-editorial="vehicle"] #car-page #timeline .timeline-heading>div{grid-column:1/-1}
+ body[data-cv-journey-editorial="vehicle"] #car-page .cv-generation-detail-link{font-size:13px!important;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+ main[data-family-editorial] .cv-journey-answer{margin-top:2px;margin-bottom:18px;padding-top:10px}
+ main[data-family-editorial] .family-car-detail{min-height:2.8em;text-wrap:balance}
+ main[data-family-editorial] .cv-journey-answer p{font-size:14px}
+ main[data-family-editorial] .cv-journey-answer nav{gap:14px}
+ main[data-family-editorial] .cv-journey-answer nav a{font-size:13px;white-space:nowrap}
+ main[data-family-editorial] .family-seat-symbols{grid-template-columns:repeat(3,minmax(0,20px));gap:2px}
+ main[data-family-editorial] .family-seat-symbol{height:23px}
+}
