@@ -91,6 +91,21 @@ async def capture(page, el, slug, key, vehicle, lock, served,dpr,js):
    require(sharpness(art)>0,key+' empty screenshot')
   rows.append((art,data))
  return rows
+async def historical_hero(page,key,reference,detail,w):
+ # The approved 86 hero PNGs were .hero element screenshots, not viewport
+ # crops. Their pinned RGB/gray bytes reproduce exactly from x=0 (mobile)
+ # or x=whole.width-art.width (desktop), y=0, with the approved art size.
+ # Keep ordinary viewport captures independent, at both prior sample times.
+ values=[]
+ for delay in (250,1250):
+  await page.wait_for_timeout(delay)
+  rect=await page.evaluate("""()=>{const a=document.querySelector('.hero').getBoundingClientRect(),b=document.querySelector('.cv-hero-art').getBoundingClientRect();return [b.x-a.x,b.y-a.y,b.width,b.height]}""")
+  with Image.open(io.BytesIO(await page.locator('.hero').screenshot(animations='disabled'))) as snap:
+   aw,ah=reference['size'];left=0 if w==390 else snap.width-aw
+   require(left>=0 and aw<=snap.width and ah<=snap.height,key+' historical crop bounds')
+   require(abs(rect[0]-left)<=1 and abs(rect[1])<=1 and abs(rect[2]-aw)<=1 and abs(rect[3]-ah)<=1,key+' historical crop geometry')
+   values.append(compare_art(snap.crop((left,0,left+aw,ah)),reference,rect[2:],detail))
+ return values
 async def context(browser,w,dpr,js,root,ref,hashes,stats):
  ctx=await browser.new_context(viewport={'width':w,'height':844 if w<700 else 960},device_scale_factor=dpr,is_mobile=w<700,has_touch=w<700,java_script_enabled=js,service_workers='block')
  served=set()
@@ -113,7 +128,7 @@ async def context(browser,w,dpr,js,root,ref,hashes,stats):
  return ctx, await ctx.new_page(),served
 async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
  label=f'{w}-dpr{dpr}-js{int(js)}'; stats=[{'blocked':0,'missing':set()} for _ in range(len(a.stage)+1)]
- roots=[None,*a.stage]; contexts=[]; rows=[]; failures=[]; diagnostics=[]
+ roots=[None,*a.stage]; contexts=[]; rows=[]; failures=[]; diagnostics=[]; historical_rows=[]
  try:
   contexts=await asyncio.gather(*(context(browser,w,dpr,js,root,ref if idx==0 else None,assets(vehicles),stats[idx]) for idx,root in enumerate(roots)))
   async def navigate(page,path):
@@ -139,7 +154,16 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
     for step,(art,data) in enumerate(s):
      try:compare_art(art,historical,data['r'][2:],local[oldkey])
      except ValueError as exc:
-      (failures if matched else diagnostics).append([key,i,step,str(exc)])
+      (failures if matched and kind=='catalogue' else diagnostics).append([key,i,step,str(exc)])
+   if matched and kind=='hero':
+    # Apply the absolute lock using its proven exact capture provenance, not
+    # a viewport crop with different fractional pixel rounding. Even when
+    # this passes, ordinary viewport paired comparisons remain mandatory.
+    checks=await asyncio.gather(*(historical_hero(page,key,lock['renders'][oldkey],local[oldkey],w) for _,page,_ in contexts),return_exceptions=True)
+    for i,vv in enumerate(checks):
+     if isinstance(vv,BaseException):failures.append([key,i,'historical element capture',str(vv)])
+     else:
+      for step,value in enumerate(vv):historical_rows.append({'key':key,'candidate':i,'sample':step,**value})
    if isinstance(samples[0],BaseException):return
    for i,s in enumerate(samples[1:],1):
     if isinstance(s,BaseException):continue
@@ -170,7 +194,9 @@ async def profile(browser,a,vehicles,lock,local,ref,w,dpr,js):
  if any(s['missing'] for s in stats[1:]):failures.append(['candidate missing dependencies',[sorted(s['missing']) for s in stats[1:]]])
  expected=len(a.slug or vehicles)*2*2*len(a.stage)
  if len(rows)!=expected:failures.append(['incomplete samples',len(rows),expected])
- out={'profile':label,'pairedObservations':len(rows),'expected':expected,'failures':failures,'historicalCrossConditionDiagnostics':diagnostics,'blocked':[s['blocked'] for s in stats],'rows':rows}
+ historical_expected=len(a.slug or vehicles)*2*len(roots) if js and dpr==1 and w in (390,1440) else 0
+ if len(historical_rows)!=historical_expected:failures.append(['incomplete historical hero samples',len(historical_rows),historical_expected])
+ out={'profile':label,'pairedObservations':len(rows),'expected':expected,'failures':failures,'historicalCrossConditionDiagnostics':diagnostics,'historicalHeroObservations':len(historical_rows),'historicalHeroExpected':historical_expected,'historicalHeroRows':historical_rows,'blocked':[s['blocked'] for s in stats],'rows':rows}
  print(label,len(rows),len(failures),len(diagnostics),flush=True)
  return out
 async def run(a):
