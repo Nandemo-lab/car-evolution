@@ -1,14 +1,18 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { canonicalLinks, comparisonSpecLinkFailure, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
 import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const dist = join(root, 'dist')
-const origin = 'https://carvista.jp'
+const stageIndex = process.argv.indexOf('--stage')
 const live = process.argv.includes('--live')
+if (stageIndex !== -1 && (live || !process.argv[stageIndex+1] || process.argv[stageIndex+1].startsWith('--'))) {
+  throw new Error('--stage requires an explicit local directory and cannot be combined with --live')
+}
+const dist = stageIndex===-1 ? join(root,'dist') : resolve(process.argv[stageIndex+1])
+const origin = 'https://carvista.jp'
 
 const sitemapXml = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1])
@@ -29,7 +33,7 @@ const imageRegistry = new Map((await Promise.all([
   .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 // Separate illustrative hero lineage; existing verification registry is intact.
 const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
+const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+(['n-box','spacia'].includes(s)?'-r2':'')+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
 if(studioRegistry.size!==42)failures.push({type:'dedicated-studio-registry-count',count:studioRegistry.size})
 
 
