@@ -1,0 +1,179 @@
+{
+  "paired-full": {
+    "rawSha256": "934b2cff42fd255e825ebd2dd389fd9875ca81f9d2d984708ae8281f4124c81f",
+    "complete": false,
+    "pass": false,
+    "referenceDigest": "c8f0bda5d132d45e639f4769d8aa0299a5ebcee91204f533ad70fe26e60d2671",
+    "stageDigests": [
+      "a5684f5c613d5afd45b89c777e8c7cfa01ecc01d959a8581bdf9f20fcd000221",
+      "256dd303102887f76892778c7f3b110c45295b6b1a24b11f8163af0d03affb3f"
+    ],
+    "profiles": [
+      {
+        "profile": "375-dpr1-js0",
+        "pairedObservations": 344,
+        "expected": 344,
+        "failures": [],
+        "historicalCrossConditionDiagnosticCount": 30,
+        "externalRequestsBlocked": [
+          0,
+          0,
+          0
+        ],
+        "maxMetrics": {
+          "mean": 0.0,
+          "p95": 0,
+          "large": 0.0,
+          "localRGB": 0.0,
+          "localGray": 0.0,
+          "sharpnessRatio": 1.0
+        },
+        "minSharpnessRatio": 1.0
+      },
+      {
+        "profile": "390-dpr1-js0",
+        "pairedObservations": 344,
+        "expected": 344,
+        "failures": [],
+        "historicalCrossConditionDiagnosticCount": 48,
+        "externalRequestsBlocked": [
+          0,
+          0,
+          0
+        ],
+        "maxMetrics": {
+          "mean": 0.0,
+          "p95": 0,
+          "large": 0.0,
+          "localRGB": 0.0,
+          "localGray": 0.0,
+          "sharpnessRatio": 1.0
+        },
+        "minSharpnessRatio": 1.0
+      },
+      {
+        "profile": "390-dpr1-js1",
+        "pairedObservations": 344,
+        "expected": 344,
+        "failures": [
+          [
+            "hero/noah/390",
+            0,
+            0,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ],
+          [
+            "hero/noah/390",
+            0,
+            1,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ],
+          [
+            "hero/noah/390",
+            1,
+            0,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ],
+          [
+            "hero/noah/390",
+            1,
+            1,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ],
+          [
+            "hero/noah/390",
+            2,
+            0,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ],
+          [
+            "hero/noah/390",
+            2,
+            1,
+            "local visual regression patch=21.08 sharpness=1.033"
+          ]
+        ],
+        "historicalCrossConditionDiagnosticCount": 0,
+        "externalRequestsBlocked": [
+          47,
+          26,
+          26
+        ],
+        "maxMetrics": {
+          "mean": 0.0,
+          "p95": 0,
+          "large": 0.0,
+          "localRGB": 0.0,
+          "localGray": 0.0,
+          "sharpnessRatio": 1.0
+        },
+        "minSharpnessRatio": 1.0
+      },
+      {
+        "profile": "375-dpr1-js1",
+        "pairedObservations": 344,
+        "expected": 344,
+        "failures": [],
+        "historicalCrossConditionDiagnosticCount": 12,
+        "externalRequestsBlocked": [
+          47,
+          26,
+          26
+        ],
+        "maxMetrics": {
+          "mean": 0.0,
+          "p95": 0,
+          "large": 0.0,
+          "localRGB": 0.0,
+          "localGray": 0.0,
+          "sharpnessRatio": 1.0
+        },
+        "minSharpnessRatio": 1.0
+      }
+    ]
+  },
+  "paired-dpr3-verified": {
+    "rawSha256": "11fe3b7bd7010c998cb2c1da155ed7a9dd33890fe85d56fc57f6b22d8d7cafcc",
+    "complete": false,
+    "pass": false,
+    "referenceDigest": "c8f0bda5d132d45e639f4769d8aa0299a5ebcee91204f533ad70fe26e60d2671",
+    "stageDigests": [
+      "a5684f5c613d5afd45b89c777e8c7cfa01ecc01d959a8581bdf9f20fcd000221",
+      "256dd303102887f76892778c7f3b110c45295b6b1a24b11f8163af0d03affb3f"
+    ],
+    "profiles": [
+      {
+        "profile": "390-dpr3-js1",
+        "pairedObservations": 16,
+        "expected": 16,
+        "failures": [],
+        "historicalCrossConditionDiagnosticCount": 0,
+        "externalRequestsBlocked": [
+          4,
+          2,
+          2
+        ],
+        "maxMetrics": {
+          "mean": 0.0,
+          "p95": 0,
+          "large": 0.0,
+          "localRGB": 0.0,
+          "localGray": 0.0,
+          "sharpnessRatio": 1.0
+        },
+        "minSharpnessRatio": 1.0
+      }
+    ]
+  },
+  "releaseAllowed": false,
+  "referenceHtmlArchive": {
+    "name": "CarVista-C-render-reference-20261224.tar.xz",
+    "libraryId": "libfile_fde3_f-0a1f7511f8548191b992e3e82a583604_b92f4aff51c88191b3ae749e138d2735",
+    "sha256": "a856ec0f6458254da70ac5e5f51a87c171795085528683604dcc74240c9dc1e7",
+    "restoredAndHashVerified": 45
+  },
+  "negativeTests": 8,
+  "externalRequestsAllowed": 0,
+  "realAdClicks": 0,
+  "scope": "proposed condition-matched gate, no formal same-run completion or release authorization"
+}
