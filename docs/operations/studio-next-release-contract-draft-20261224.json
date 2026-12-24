@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "HOLD_DRAFT_NOT_AUTHORIZATION",
+  "createdJst": "2026-12-24T12:05:00+09:00",
+  "production": {
+    "source": "f6a8ec3643e0db5c3c9acefd41e8782f04b53f8b",
+    "workerVersion": "ee8f97b0-a1b6-4b12-81ef-5d02aea4c6a2",
+    "receiptRun": 51444245918,
+    "payload": "880ecdf84b164eedace9eaac18ba7c364ba5cdb1e02a34a2cba5a579926f6659",
+    "sitemapSha256": "c8cb92d652b4018b61e7389cafb0dec648e037d19727a39affbd66e4bcd24f48",
+    "urls": 1018
+  },
+  "primary": {
+    "ref": "release/studio-20261224-editorial-a8",
+    "source": "df73fe6052ef1f4f3b18419213bdb3dd710c1a8c",
+    "stagedDirectoryDigest": "256dd303102887f76892778c7f3b110c45295b6b1a24b11f8163af0d03affb3f",
+    "rawBuildRoutes": 1043,
+    "publishUrls": 1018,
+    "ads": 64,
+    "withheld": 25
+  },
+  "fallback": {
+    "ref": "release/studio-20261224-a8-fallback",
+    "source": "914da815da284f103a14cb8d6e5dd9ee9c343063",
+    "stagedDirectoryDigest": "a5684f5c613d5afd45b89c777e8c7cfa01ecc01d959a8581bdf9f20fcd000221",
+    "publishUrls": 1018,
+    "ads": 64,
+    "withheld": 25,
+    "selection": "Only separate approved release if primary cannot satisfy all mandatory gates before existing contract deadline; no automatic activation, no duplicate runs"
+  },
+  "deadlineJst": "2026-12-31T08:09:00+09:00",
+  "candidateReverifiedUntilJst": "2027-01-07T10:15:00+09:00",
+  "invariants": {
+    "seoObservationLock": 27,
+    "studioVehicles": 43,
+    "studioImages": 85,
+    "oldAAndBForbidden": true,
+    "additionalFees": false,
+    "planChanges": false,
+    "adClicksAndTrackingRequests": false,
+    "ownerApprovalRequired": true
+  },
+  "missingForAuthorization": [
+    "Independent review of corrected guard and protected main integration; no candidate-side lock change",
+    "One fresh exact production package (Worker wrapper and config included) reviewed digest and same-run fixed-main static and complete real browser gates",
+    "Real Worker isolated verification, mixed old/new HTML/assets and ordinary cache, rollback to C or newer approved version",
+    "Independent 3-domain real-screen review each >=90 and full publication checks",
+    "Latest authenticated environment/branch and budget status, no old workflow/approval reuse",
+    "New protected release workflow and exact OWNER environment approval; verify post-release receipt"
+  ],
+  "reviewedPackageDigest": null,
+  "approvedRun": null,
+  "ownerApproval": null,
+  "releaseAllowed": false,
+  "main": "253bc25bbd5e478275475e29416c20de6a0ee1f4",
+  "evidence": "docs/operations/studio-conditioned-render-checkpoint-20261224.json",
+  "handoff": "https://github.com/Nandemo-lab/car-evolution/issues/733"
+}
