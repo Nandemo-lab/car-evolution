@@ -23,6 +23,10 @@ on:
       - 'config/trend-affiliate-production.json'
       - 'scripts/trend-affiliate-inventory.mjs'
       - 'tests/trend-affiliate-inventory.test.js'
+      - 'scripts/monograph-editorial-admission.mjs'
+      - 'docs/operations/monograph-editorial-perimeter-20261224.json'
+      - 'tests/monograph-editorial-admission.test.js'
+      - 'tests/trend-radar-monograph-admission.test.js'
 
 permissions:
   contents: read
@@ -44,7 +48,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/trend-radar.test.js tests/trend-affiliate-inventory.test.js tests/trend-radar-listing-recovery.test.js tests/trend-radar-suzuki-xml.test.js
+      - run: node --test tests/trend-radar.test.js tests/trend-affiliate-inventory.test.js tests/trend-radar-listing-recovery.test.js tests/trend-radar-suzuki-xml.test.js tests/monograph-editorial-admission.test.js tests/trend-radar-monograph-admission.test.js
       - name: Check acquisition code changed before a live scan
         id: acquisition
         env:
@@ -72,6 +76,7 @@ jobs:
           result=$?
           set -e
           node scripts/trend-radar-editorial.mjs
+          node scripts/trend-radar-monograph-admission.mjs > outputs/trend-radar/monograph-admission.json
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("outputs/trend-radar/result.json","utf8"));const sources=r.sources.filter(s=>s.type==="official");console.log("OFFICIAL_COVERAGE "+JSON.stringify({healthy:sources.filter(s=>s.ok).length,total:sources.length,suzuki:sources.find(s=>s.name==="Suzuki"),errors:r.errors.length}));'
           # Report the failing maker and bounded diagnostic; do not turn a degraded scan into a pass.
           if [ "$result" -ne 0 ]; then
@@ -142,6 +147,13 @@ jobs:
           node scripts/trend-radar-editorial.mjs
           node scripts/trend-radar-output.mjs
           echo "research_exit=$status" >> "$GITHUB_OUTPUT"
+      - name: Classify exact candidate perimeter without editing or publishing
+        id: monograph_admission
+        if: steps.radar.outputs.due == 'true'
+        run: |
+          node scripts/trend-radar-monograph-admission.mjs > outputs/trend-radar/monograph-admission.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("outputs/trend-radar/monograph-admission.json","utf8"));if(r.releaseAllowed||r.publicationPerformed||r.rows.some(x=>x.publish))throw Error("Unexpected publication authorization");console.log(r.status,r.rows.length,r.affectedDiagramPages.length)'
+
       - name: Add concise run summary
         if: steps.radar.outputs.due == 'true'
         run: |
@@ -205,10 +217,10 @@ jobs:
             echo "広告の設定確認は未取得。公式情報の調査・公開候補を変更していません。" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Save completed or degraded evidence
-        if: steps.radar.outputs.due == 'true'
+        if: always() && steps.radar.outputs.due == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: trend-radar-${{ steps.radar.outputs.research_exit == '0' && 'complete' || 'degraded' }}-${{ github.run_id }}
+          name: trend-radar-${{ steps.radar.outputs.research_exit == '0' && steps.monograph_admission.outcome == 'success' && 'complete' || 'degraded' }}-${{ github.run_id }}
           path: outputs/trend-radar/
           retention-days: 30
           if-no-files-found: error
