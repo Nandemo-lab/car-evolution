@@ -3,7 +3,7 @@
 Two visual samples at each of 12 browser states, 43 catalogue and hero images.
 The reference MUST be an independently pinned clean Site checkout, not candidate files.
 """
-import argparse,asyncio,hashlib,json,io,mimetypes,threading,subprocess,base64,zlib
+import argparse,asyncio,hashlib,json,io,mimetypes,threading,subprocess,base64,zlib,http.client
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
@@ -53,6 +53,49 @@ def serve(root):
    except (BrokenPipeError,ConnectionResetError):pass
   def log_message(self,*args):pass
  s=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=s.serve_forever,daemon=True).start();return s,'http://127.0.0.1:'+str(s.server_port)
+def private_http_proxy(origins,blocked):
+ # An independent deny-by-default HTTP proxy avoids Playwright's fatal interception
+ # race while maintaining real request isolation. It cannot connect to any non-loopback host.
+ allowed={urlsplit(u).netloc for u in origins}
+ stats={'forwardedLocal':0,'blockedExternal':0,'blockedMethod':0}
+ hop={'connection','proxy-connection','keep-alive','transfer-encoding','te','trailer','upgrade','proxy-authenticate','proxy-authorization'}
+ class Proxy(BaseHTTPRequestHandler):
+  def reject(self,host,method=False):
+   blocked.add(host);stats['blockedMethod' if method else 'blockedExternal']+=1
+   self.send_error(403,'private QA proxy blocked')
+  def do_CONNECT(self):self.reject(self.path)
+  def do_POST(self):self.reject(self.path,True)
+  def do_PUT(self):self.reject(self.path,True)
+  def do_DELETE(self):self.reject(self.path,True)
+  def do_OPTIONS(self):self.reject(self.path,True)
+  def do_PATCH(self):self.reject(self.path,True)
+  def do_GET(self):self.forward()
+  def do_HEAD(self):self.forward()
+  def forward(self):
+   u=urlsplit(self.path)
+   if u.scheme!='http' or u.netloc not in allowed or u.hostname!='127.0.0.1' or not u.port:
+    self.reject(u.netloc or self.path);return
+   conn=http.client.HTTPConnection('127.0.0.1',u.port,timeout=25)
+   try:
+    path=u.path or '/'
+    if u.query:path+='?'+u.query
+    headers={k:v for k,v in self.headers.items() if k.lower() not in hop|{'host'}}
+    conn.request(self.command,path,headers=headers)
+    r=conn.getresponse();body=r.read();stats['forwardedLocal']+=1
+    self.send_response_only(r.status,r.reason)
+    for k,v in r.getheaders():
+     if k.lower() not in hop|{'content-length'}:self.send_header(k,v)
+    self.send_header('Content-Length',str(len(body)) if self.command!='HEAD' else (r.getheader('Content-Length') or '0'))
+    self.end_headers()
+    if self.command!='HEAD':self.wfile.write(body)
+   except (BrokenPipeError,ConnectionResetError):pass
+   except Exception:
+    try:self.send_error(502,'local forwarding failed')
+    except (BrokenPipeError,ConnectionResetError):pass
+   finally:conn.close()
+  def log_message(self,*args):pass
+ proxy=ThreadingHTTPServer(('127.0.0.1',0),Proxy);threading.Thread(target=proxy.serve_forever,daemon=True).start()
+ return proxy,'http://127.0.0.1:'+str(proxy.server_port),stats
 CHECK="""e=>{const i=e.querySelector('img'),r=e.getBoundingClientRect(),ir=i.getBoundingClientRect(),a=[];for(let n=i;n;n=n.parentElement){const s=getComputedStyle(n);a.push({filter:s.filter,visibility:s.visibility,opacity:s.opacity,display:s.display,cv:s.contentVisibility})}return {src:new URL(i.currentSrc).pathname,alt:i.alt,natural:[i.naturalWidth,i.naturalHeight],frame:[r.width,r.height],image:[ir.width,ir.height],filter:getComputedStyle(i).filter,ancestorFilters:a.filter(s=>s.filter!=='none').map(s=>s.filter),valid:a.every(s=>s.visibility==='visible'&&s.display!=='none'&&Number(s.opacity)>=.98&&s.cv!=='hidden'),hit:[.25,.5,.75].every(x=>[.35,.55,.75].every(y=>e.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)))),decoded:i.complete}}"""
 async def position(page,sel):
  el=page.locator(sel)
@@ -125,6 +168,7 @@ async def main(a):
  jobs=[job for i,job in enumerate(jobs) if i%a.shards==a.shard]
  key=lambda r:(r['kind'],r['width'],r['dpr'],r['js'],r['slug'],r['sample'])
  rows=[];attempts=[];blocked=set()
+ proxy,proxy_url,proxy_stats=private_http_proxy((origin,refurl),blocked) if u.scheme=='http' else (None,None,None)
  if a.resume:
   rows=[json.loads(x) for x in (out/'rows.ndjson').read_text().splitlines()]
   req(all(r['passed'] for r in rows) and len(set(map(key,rows)))==len(rows),'checkpoint contains failed or duplicate observations')
@@ -141,13 +185,22 @@ async def main(a):
  nd=open(out/'rows.ndjson','a' if a.resume else 'w');fail_log=open(out/'failed-attempts.ndjson','a' if a.resume else 'w')
  async with async_playwright() as p:
   async def runner(catalogue_worker):
-   browser=await p.chromium.launch(executable_path=a.chromium,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
+   async def launch():
+    opts={'executable_path':a.chromium,'ignore_default_args':['--disable-dev-shm-usage'],'args':['--no-sandbox','--disable-gpu','--force-webrtc-ip-handling-policy=disable_non_proxied_udp']}
+    if proxy_url:
+     opts['proxy']={'server':proxy_url,'bypass':'<-loopback>'}
+    return await p.chromium.launch(**opts)
+   browser=await launch();jobs_done=0
    try:
     while True:
      q=q_cat if catalogue_worker and not q_cat.empty() else q_detail
      try:kind,w,dpr,js,slug=q.get_nowait()
      except asyncio.QueueEmpty:break
      slugs=list(slug) if kind=='catalogue' else [slug]
+     if jobs_done>=6 or not browser.is_connected():
+      if browser.is_connected():await browser.close()
+      browser=await launch();jobs_done=0
+     jobs_done+=1
      for attempt in range(2):
       ctx=None;local=[]
       try:
@@ -157,7 +210,7 @@ async def main(a):
         if r.request.method not in ('GET','HEAD') or f'{x.scheme}://{x.netloc}' not in (origin,refurl):
          blocked.add(x.netloc);await r.abort()
         else:await r.continue_()
-       await ctx.route('**/*',route)
+       if not proxy_url:await ctx.route('**/*',route)
        if js:await ctx.add_init_script("""(()=>{const a=[];Object.defineProperty(window,'__cvSWAttempts',{value:a});if('ServiceWorkerContainer' in window)Object.defineProperty(ServiceWorkerContainer.prototype,'register',{value:function(...x){a.push(String(x[0]));return Promise.reject(Error('SW forbidden'))},configurable:false,writable:false})})()""")
        async def late(page):
         if kind=='catalogue':
@@ -210,20 +263,30 @@ async def main(a):
        record={'kind':kind,'width':w,'dpr':dpr,'js':js,'slug':slug,'attempt':attempt+1,'error':str(e)}
        attempts.append(record);fail_log.write(json.dumps(record,ensure_ascii=False)+'\n');fail_log.flush()
        # Retry only documented paint/transport/browser infrastructure error, never appearance/source mismatch.
-       if attempt==0 and any(s in str(e).lower() for s in ('not painted','capture moved frame','timeout','target closed','target crashed','page crashed','unable to capture screenshot','element is not attached','net::err')):continue
+       if attempt==0 and any(s in str(e).lower() for s in ('not painted','capture moved frame','timeout','target closed','target crashed','page crashed','unable to capture screenshot','element is not attached','net::err')):
+        if ctx:
+         try:await ctx.close()
+         except Exception:pass
+         ctx=None
+        if browser.is_connected():await browser.close()
+        browser=await launch();jobs_done=0
+        continue
        for s in slugs:
         for sample in range(2):
          row={'slug':s,'kind':kind,'width':w,'dpr':dpr,'js':js,'sample':sample,'passed':False,'error':str(e)};rows.append(row);nd.write(json.dumps(row)+'\n')
        nd.flush();break
       finally:
        if ctx:await ctx.close()
+     if proxy:
+      (out/'proxy-checkpoint.json').write_text(json.dumps({'localForwarded':proxy_stats['forwardedLocal'],'blockedExternal':proxy_stats['blockedExternal'],'blockedMethod':proxy_stats['blockedMethod'],'externalForwarded':0,'blockedHosts':sorted(blocked),'observations':len(rows)},indent=2)+'\n')
      print('art',a.shard,len(rows), 'fails',sum(not x['passed'] for x in rows),flush=True)
    finally:await browser.close()
   await asyncio.gather(*(runner(i==0) for i in range(a.workers)))
  nd.close();fail_log.close();server.shutdown()
+ if proxy:proxy.shutdown();req(proxy_stats['forwardedLocal']>0,'private proxy not used')
  expected=sum((len(j[4]) if j[0]=='catalogue' else 1)*2 for j in jobs)
  req(inventory(stage)==stageDigest and inventory(ref)==refDigest,'payload changed during gate')
- report={'referenceCommit':REF,'referenceDigest':refDigest,'stageDigest':stageDigest,'candidateOrigin':origin,'shard':a.shard,'shards':a.shards,'expected':expected,'observations':len(rows),'passed':sum(x['passed'] for x in rows),'failedAttempts':attempts,'resumedLocalCheckpoint':a.resume,'externalHostsBlocked':sorted(blocked),'externalAllowed':0,'releaseAllowed':False,'publicationPerformed':False}
+ report={'referenceCommit':REF,'referenceDigest':refDigest,'stageDigest':stageDigest,'candidateOrigin':origin,'shard':a.shard,'shards':a.shards,'expected':expected,'observations':len(rows),'passed':sum(x['passed'] for x in rows),'failedAttempts':attempts,'resumedLocalCheckpoint':a.resume,'externalHostsBlocked':sorted(blocked),'externalAllowed':0,'localPrivateProxy':proxy_stats,'releaseAllowed':False,'publicationPerformed':False}
  (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
  print(report,flush=True);req(len(rows)==expected and report['passed']==expected,'incomplete art gate')
 if __name__=='__main__':
