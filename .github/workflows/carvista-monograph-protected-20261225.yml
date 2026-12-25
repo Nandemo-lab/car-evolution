@@ -1,0 +1,139 @@
+# DRAFT ONLY: not installed on production main. Activate after separate explicit OWNER approval.
+name: CarVista Monograph protected exact production
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Exact separately approved public source SHA
+        required: true
+        type: string
+      owner_confirmation:
+        description: Exact OWNER confirmation; environment reviewer independently required
+        required: true
+        type: string
+      fresh_operator_check_utc:
+        description: UTC timestamp of actual authenticated current A8 scope, Workers Free and zero-paid-budget checks
+        required: true
+        type: string
+      ad_receipt_blob:
+        description: Public reviewed A8 receipt blob SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: carvista-static-production
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+jobs:
+  installation-guard:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == '1' && inputs.candidate == 'c39c1ee7fc26d88a85fa6cfd2340930a72eb65e2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact new installation, input contract and rollback unit gates
+        run: |
+          set -euo pipefail
+          P=scripts/monograph-protected-release-20261225
+          python3 "$P/production-entry-check.py"
+          python3 "$P/test-production-writer.py"
+  publish-protected:
+    needs: installation-guard
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == '1' && needs.installation-guard.result == 'success'
+    environment: carvista-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: review
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Nandemo-lab/car-evolution
+          ref: c39c1ee7fc26d88a85fa6cfd2340930a72eb65e2
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Current installation and existing approved source; no credentials in build
+        run: |
+          set -euo pipefail
+          cd review
+          P=scripts/monograph-protected-release-20261225
+          python3 "$P/production-entry-check.py"
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_ACCOUNT_ID:-}"
+          npm ci --prefix "$P" --no-audit --no-fund > "$RUNNER_TEMP/carvista-wrangler-install.log" 2>&1
+          cd ../source
+          test "$(git rev-parse HEAD)" = c39c1ee7fc26d88a85fa6cfd2340930a72eb65e2
+          test "$(git hash-object docs/operations/a8-contract-reverification-20261224.json)" = eb7cc998aebb2a542215e86dde71c388708d8006
+          npm ci --no-audit --no-fund > "$RUNNER_TEMP/carvista-source-install.log" 2>&1
+          VITE_GA_MEASUREMENT_ID=G-0KJP4GT8H8 node node_modules/vite/bin/vite.js build > "$RUNNER_TEMP/carvista-source-build.log" 2>&1
+          node scripts/verify-monograph-design-lock.mjs > "$RUNNER_TEMP/carvista-design-lock.log" 2>&1
+          node scripts/verify-monograph-input-lock.mjs > "$RUNNER_TEMP/carvista-input-lock.log" 2>&1
+          node scripts/apply-approved-monograph-ui.mjs > "$RUNNER_TEMP/carvista-approved-ui.log" 2>&1
+      - name: Same-run exact public-input-only reconstruction and previously accepted observation plans
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/review/scripts/monograph-protected-release-20261225"
+          W="$RUNNER_TEMP/carvista-public"
+          python3 "$P/reconstruct-public.py" sitemap source "$W"
+          cd source
+          node scripts/staged-release-candidate.mjs repair "$W/live-sitemap.xml" dist/sitemap.xml dist "$W/stage" d8eeb2bf3084fd0e8c7ad373b611632c0f0f7d74 docs/operations/production-baseline.json > "$RUNNER_TEMP/carvista-stage.log" 2>&1
+          node scripts/verify-monograph-design-lock.mjs "$W/stage" > "$RUNNER_TEMP/carvista-stage-design.log" 2>&1
+          cd ..
+          python3 review/scripts/verify-studio-release-floor.py "$W/stage" review/docs/operations/studio-catalogue-release-floor.json > "$RUNNER_TEMP/carvista-static-floor.log" 2>&1
+          python3 "$P/reconstruct-public.py" compose source "$W"
+          for MODE in bridge final; do
+            python3 "$P/verify-public-plan.py" --mode "$MODE" --composed "$W/composed" --manifest "$W/stage/phase-n-release-manifest.json" --compose-script source/scripts/compose-monograph-protected-stage.py --output "$W/plan-$MODE.json" --plan-only
+          done
+          python3 -m venv "$RUNNER_TEMP/carvista-python"
+          "$RUNNER_TEMP/carvista-python/bin/python" -m pip install --disable-pip-version-check playwright==1.62.0 > "$RUNNER_TEMP/carvista-browser-install.log" 2>&1
+          "$RUNNER_TEMP/carvista-python/bin/python" -m playwright install --with-deps chromium >> "$RUNNER_TEMP/carvista-browser-install.log" 2>&1
+      - name: One-shot attributable bridge and final, full live and ad-safe browser checks
+        id: writer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/review/scripts/monograph-protected-release-20261225"
+          W="$RUNNER_TEMP/carvista-public"
+          "$RUNNER_TEMP/carvista-python/bin/python" "$P/production-writer.py" publish "$W" source "$P/node_modules/wrangler/bin/wrangler.js"
+      - name: Bounded compensation after failed/cancelled writer; never repeat a mutation
+        if: ${{ always() && (failure() || cancelled()) && (steps.writer.outcome == 'failure' || steps.writer.outcome == 'cancelled') }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CARVISTA_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CARVISTA_CF_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/review/scripts/monograph-protected-release-20261225"
+          W="$RUNNER_TEMP/carvista-public"
+          if test -f "$W/release-state.json"; then
+            "$RUNNER_TEMP/carvista-python/bin/python" "$P/production-writer.py" compensate "$W" source "$P/node_modules/wrangler/bin/wrangler.js"
+          fi
+      - name: Minimal outcome only; no public payload/artifact or raw browser data
+        if: always()
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/carvista-public"
+          python3 - "$W" <<'PY'
+          import json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])/'release-state.json'
+          if p.exists():
+            d=json.loads(p.read_text())
+            keys=('bridgeAttempted','bridgeVersion','bridgeVerified','finalAttempted','finalVersion','finalVerified','rollbackAttempted','rollbackTarget','rollbackVerified')
+            print(json.dumps({k:d[k] for k in keys if k in d}))
+          else:print('NO_CLOUDFLARE_MUTATION_STATE')
+          PY
+          rm -rf "$W"
