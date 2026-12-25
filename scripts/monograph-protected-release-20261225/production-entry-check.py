@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""One exact new workflow installation commit, no new secrets or deployment on push.
+"""Exact safety-test correction on the reviewed installation, no new secrets or deploy on push.
 An input is not independently verified evidence; the protected required reviewer and
 the operator's fresh real A8/Free/budget checks before dispatch are mandatory."""
 import datetime as dt,json,os,pathlib,subprocess,sys
 REPO='Nandemo-lab/car-evolution'
 SOURCE='c39c1ee7fc26d88a85fa6cfd2340930a72eb65e2'
-BASE='253bc25bbd5e478275475e29416c20de6a0ee1f4'
+ORIGINAL='253bc25bbd5e478275475e29416c20de6a0ee1f4'
+BASE='1ebb4e15c91b29ba0ddda92fa0cc59d747bb7c6f'
 PREFIX='scripts/monograph-protected-release-20261225/'
 FLOW='.github/workflows/carvista-monograph-protected-20261225.yml'
 FILES={'derive-c-guard.mjs','reconstruct-public.py','verify-public-plan.py','public-C-inventory-00.b64','public-C-inventory-01.b64','public-C-inventory-02.b64','production-writer.py','test-production-writer.py','browser-public-check.py','production-entry-check.py','package.json','package-lock.json'}
@@ -23,9 +24,10 @@ def main():
  must(now<dt.datetime.fromisoformat('2026-12-30T23:09:00+00:00'),'previous live ad review deadline passed')
  def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
  head=git('rev-parse','HEAD');parents=git('rev-list','--parents','-n','1','HEAD').split()
- must(head==os.getenv('GITHUB_SHA') and parents==[head,BASE],'installation must be one reviewed commit on pinned unchanged main')
- changes=git('diff','--name-only',BASE,head).splitlines();must(set(changes)=={FLOW}|{PREFIX+f for f in FILES},'unexpected source or configuration changes')
- added=git('diff','--diff-filter=A','--name-only',BASE,head).splitlines();must(set(added)==set(changes),'no old files touched')
+ must(head==os.getenv('GITHUB_SHA') and parents==[head,BASE],'test correction must be one commit on pinned reviewed installation')
+ must('parent '+ORIGINAL in git('cat-file','-p',BASE).splitlines(),'reviewed installation parent mismatch')
+ changes=git('diff','--name-only',BASE,head).splitlines();must(set(changes)=={PREFIX+'test-production-writer.py',PREFIX+'production-entry-check.py'},'only guard/test correction allowed')
+ modified=git('diff','--diff-filter=M','--name-only',BASE,head).splitlines();must(set(modified)==set(changes),'only existing guard/test modified')
  print('PROTECTED_ENTRY_CONTRACT_PASS_NO_PUBLICATION_AUTHORITY')
 if __name__=='__main__':
  try:main()

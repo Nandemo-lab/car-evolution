@@ -1,4 +1,5 @@
-import importlib.util,pathlib,unittest
+import importlib.util,os,pathlib,unittest
+from unittest.mock import patch
 P=pathlib.Path(__file__).resolve().parent
 sp=importlib.util.spec_from_file_location('writer',P/'production-writer.py');w=importlib.util.module_from_spec(sp);sp.loader.exec_module(w)
 C=w.C; B='11111111-1111-1111-1111-111111111111'; F='22222222-2222-2222-2222-222222222222'; X='33333333-3333-3333-3333-333333333333'
@@ -28,5 +29,12 @@ class Safety(unittest.TestCase):
  def test_invalid_version(self):
   with self.assertRaises(RuntimeError):self.decide(base(),'invalid')
  def test_guard_denies_local(self):
-  with self.assertRaises(RuntimeError):w.guard()
+  # Explicitly emulate a local process even when this test runs within Actions.
+  with patch.dict(os.environ,{},clear=True),self.assertRaises(RuntimeError):w.guard()
+ def test_guard_denies_retry(self):
+  env={'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':w.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_RUN_ATTEMPT':'2'}
+  with patch.dict(os.environ,env,clear=True),self.assertRaisesRegex(RuntimeError,'not authorized protected main dispatch'):w.guard()
+ def test_guard_denies_wrong_workflow(self):
+  env={'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':w.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_RUN_ATTEMPT':'1','GITHUB_WORKFLOW_REF':'unexpected'}
+  with patch.dict(os.environ,env,clear=True),self.assertRaisesRegex(RuntimeError,'workflow identity drift'):w.guard()
 if __name__=='__main__':unittest.main(verbosity=2)
