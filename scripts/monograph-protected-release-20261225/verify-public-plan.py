@@ -27,6 +27,18 @@ def plan(mode,combined,manifest,compose_script):
  return checks
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
+# Cloudflare's existing Web Analytics inserts exactly this 367-byte suffix before </body>.
+# This is a narrow transport-layer identity proof, never a content or security exception.
+CF_BEACON_BYTES=367
+CF_BEACON_SHA='a746035b354c9c2434238cb8f6f39c527d954c64656502f95bcf84c0fcba3de8'
+def body_matches(data,n,h,ctype,allow_edge_beacon):
+ if len(data)==n and sha(data)==h:return True,False
+ if not allow_edge_beacon or (ctype or '').split(';',1)[0].strip().lower()!='text/html' or len(data)!=n+CF_BEACON_BYTES:return False,False
+ end=data.rfind(b'</body>');start=end-CF_BEACON_BYTES
+ if start<0 or data.count(b'static.cloudflareinsights.com/beacon.min.js')!=1:return False,False
+ if sha(data[start:end])!=CF_BEACON_SHA:return False,False
+ normalized=data[:start]+data[end:]
+ return (len(normalized)==n and sha(normalized)==h),True
 def observe(origin,checks,local):
  op=urllib.request.build_opener(urllib.request.ProxyHandler({}) if local else urllib.request.ProxyHandler(),NoRedirect())
  def check(x):
@@ -37,12 +49,17 @@ def observe(origin,checks,local):
    except urllib.error.HTTPError as e:response=e
    with response:
     data=response.read(32*1024*1024);actual=response.status;loc=response.headers.get('Location')
-    exact=actual==status and ((loc==target or (urlsplit(loc or '').netloc==urlsplit(origin).netloc and urlsplit(loc or '').path==target)) if target else len(data)==n and sha(data)==h)
+    body,edge_beacon=body_matches(data,n,h,response.headers.get('Content-Type'),not local and origin=='https://carvista.jp' and status in (200,404)) if not target else (False,False)
+    exact=actual==status and ((loc==target or (urlsplit(loc or '').netloc==urlsplit(origin).netloc and urlsplit(loc or '').path==target)) if target else body)
     security=True if status!=200 else response.headers.get('X-Content-Type-Options')=='nosniff' and response.headers.get('X-Frame-Options')=='DENY' and response.headers.get('Referrer-Policy')=='strict-origin-when-cross-origin' and bool(response.headers.get('Content-Security-Policy-Report-Only'))
     cache=True if status!=200 or not path.startswith('/assets/') else 'immutable' in response.headers.get('Cache-Control','')
-    return {'path':path,'status':actual,'expectedStatus':status,'sha256':sha(data),'location':loc,'pass':bool(exact and security and cache)}
+    return {'path':path,'status':actual,'expectedStatus':status,'sha256':sha(data),'location':loc,'edgeBeaconExact':edge_beacon and body,'exact':exact,'security':security,'cache':cache,'pass':bool(exact and security and cache)}
   except Exception as e:return {'path':path,'pass':False,'error':str(e)}
- with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:return list(pool.map(check,checks))
+ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(check,checks))
+ # Public path/status/boolean checks only, never body, headers, credentials or raw exceptions.
+ bad=[{k:x.get(k) for k in ('path','status','expectedStatus','exact','security','cache')} for x in results if not x['pass']]
+ if bad:print(json.dumps({'liveExactFailures':bad[:12],'failureCount':len(bad)}),flush=True)
+ return results
 def main(a):
  checks=plan(a.mode,a.composed,a.manifest,a.compose_script)
  if a.plan_only:
