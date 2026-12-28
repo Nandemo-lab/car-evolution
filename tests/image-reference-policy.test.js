@@ -54,3 +54,14 @@ test('dedicated generated studio illustration is constrained to its matching veh
  assert.equal(inspectPublicImageReferences(html+'<meta property="og:image" content="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
  assert.equal(inspectPublicImageReferences(html+'<img src="'+path+'">','/cars/noah.html',registry,studio)[0].type,'studio-image-outside-hero')
 })
+
+test('approved studio asset may be reused only on its exact home catalogue card',()=>{
+ const path='/images/hero-studio-20261223/n-box-r2.webp'
+ const studio=new Map([[path,'/cars/n-box.html']])
+ const card='<a class="mini-card" href="/cars/n-box.html"><span class="mini-card-photo cv-studio-card" data-cv-studio-slug="n-box"><img src="'+path+'"></span></a>'
+ assert.deepEqual(inspectPublicImageReferences(card,'/',registry,studio),[])
+ for(const html of [card.replace('href="/cars/n-box.html"','href="/cars/noah.html"'),card.replace('data-cv-studio-slug="n-box"','data-cv-studio-slug="noah"'),card+'<meta property="og:image" content="'+path+'">',card+'<img src="'+path+'">',card.replace('<img src=','<img srcset="'+path+'" src=')]) {
+   assert.equal(inspectPublicImageReferences(html,'/',registry,studio)[0].type,'studio-image-outside-matching-home-card')
+ }
+ assert.equal(inspectPublicImageReferences(card,'/',registry,new Map())[0].type,'unregistered-or-wrong-studio-image')
+})

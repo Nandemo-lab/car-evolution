@@ -1,6 +1,7 @@
 import { readFile, readdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { canonicalLinks, comparisonSpecLinkFailure, inspectSitemap, pathForLocalLink, staticFragmentFailure, toolSpecLinkFailure } from './site-integrity.mjs'
 import { inspectPublicImageReferences, publicImageReferencePaths } from './image-reference-policy.mjs'
 import { verifiedVehicleRows } from '../src/verified-vehicle-filter.js'
@@ -29,7 +30,26 @@ const imageRegistry = new Map((await Promise.all([
   .map(row => { const cells = row.split('\t'); return [cells[0], cells[3]] }))
 // Separate illustrative hero lineage; existing verification registry is intact.
 const studioProfile=JSON.parse(await readFile(join(root,'docs/operations/vehicle-hero-framing-20261223.json'),'utf8'))
-const studioRegistry=new Map(Object.entries(studioProfile.vehicles).filter(([s,p])=>s!=='voxy'&&p.image==='/images/hero-studio-20261223/'+s+'.webp'&&p.image!==p.originalImage).map(([s,p])=>[p.image,'/cars/'+s+'.html']))
+const studioRegistry=new Map()
+const revisedStudioPaths = new Map([['n-box','n-box-r2'],['spacia','spacia-r2']])
+for (const [slug, profile] of Object.entries(studioProfile.vehicles)) {
+  if (slug === 'voxy') continue // unchanged original, checked by the legacy registry
+  const expected='/images/hero-studio-20261223/'+(revisedStudioPaths.get(slug) || slug)+'.webp'
+  if (!/^[a-z0-9-]+$/.test(slug) || profile.image!==expected || profile.image===profile.originalImage ||
+      !/^[a-f0-9]{64}$/.test(profile.sha256) || studioRegistry.has(profile.image)) {
+    failures.push({type:'invalid-dedicated-studio-profile',slug})
+    continue
+  }
+  try {
+    const bytes = live
+      ? await (async()=>{const response=await fetch(origin+expected,{redirect:'manual'});if(!response.ok)throw Error('HTTP '+response.status);return Buffer.from(await response.arrayBuffer())})()
+      : await readFile(join(dist, expected.slice(1)))
+    if(createHash('sha256').update(bytes).digest('hex')!==profile.sha256)throw Error('hash mismatch')
+    studioRegistry.set(profile.image,'/cars/'+slug+'.html')
+  } catch (error) {
+    failures.push({type:'studio-profile-asset-invalid',slug,message:error.message})
+  }
+}
 if(studioRegistry.size!==42)failures.push({type:'dedicated-studio-registry-count',count:studioRegistry.size})
 
 

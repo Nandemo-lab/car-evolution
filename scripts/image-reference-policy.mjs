@@ -44,11 +44,26 @@ export function inspectPublicImageReferences(html, pathname, registry, studio=ne
     if (!/^(?:\/images\/|\/generations\/|\/(?:favicon|icon-|apple-touch-icon))/.test(path)) return []
     if (path === '/favicon.ico') return [{ type: 'invalid-icon-published', page: pathname, asset: path }]
     if(path.startsWith('/images/hero-studio-20261223/')){
-      // The dedicated illustrative studio assets are approved only for their
-      // exact vehicle hero source/preload. Never silently approve them for social
-      // previews, unrelated models, comparison/grade illustrations or icons.
-      if(studio.get(path)!==pathname)return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
+      // The approved catalogue uses the same pinned art on a matching home
+      // card and vehicle hero. Reject other destinations and semantic uses.
+      const target=studio.get(path)
+      if(!target || (pathname!=='/' && target!==pathname))return [{type:'unregistered-or-wrong-studio-image',page:pathname,asset:path}]
       const tags=[...html.matchAll(/<(?:img|source|meta|link)\b[^>]*>/gi)].map(x=>x[0]).filter(tag=>tag.includes(path))
+      if(pathname==='/'){
+        const slug=/^\/cars\/([a-z0-9-]+)\.html$/.exec(target)?.[1]
+        const cards=[...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].filter(m=>{
+          const a=attrs(m[1])
+          return a.href===target && (a.class||'').split(/\s+/).includes('mini-card') && m[2].includes(path)
+        })
+        const card=cards.length===1?cards[0][2]:''
+        const photos=[...card.matchAll(/<span\b([^>]*)>([\s\S]*?)<\/span>/gi)].filter(m=>{
+          const a=attrs(m[1])
+          return a['data-cv-studio-slug']===slug && (a.class||'').split(/\s+/).includes('cv-studio-card')
+        })
+        const allowed=!!slug&&tags.length===1&&photos.length===1&&/^<img\b/i.test(tags[0])&&
+          attrs(tags[0]).src===path&&!attrs(tags[0]).srcset&&photos[0][2].includes(tags[0])
+        return allowed?[]:[{type:'studio-image-outside-matching-home-card',page:pathname,asset:path}]
+      }
       const hero=/<header\b[^>]*data-cv-hero-frame[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0]||''
       const allowed=tags.length>0&&tags.every(tag=>{
         const a=attrs(tag)
