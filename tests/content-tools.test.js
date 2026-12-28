@@ -175,10 +175,13 @@ test('TOPの43車種は初期HTMLで到達可能なままメーカー絞り込�
 })
 
 test('TOPはメーカー名の大文字小文字が混在しても同一グループへ統合する', () => {
+  // Use existing studio-profile slugs; the production renderer must still
+  // reject unknown, unapproved vehicle art instead of silently falling back.
   const html = homeCarsHtml([
-    { slug:'one', vehicleName:'ONE', maker:'Honda' },
-    { slug:'two', vehicleName:'TWO', maker:'HONDA' },
+    { slug:'freed', vehicleName:'ONE', maker:'Honda' },
+    { slug:'n-box', vehicleName:'TWO', maker:'HONDA' },
   ])
+  assert.throws(() => homeCarsHtml([{ slug:'one', vehicleName:'ONE', maker:'Honda' }]), /Missing published vehicle studio profile/)
   assert.equal((html.match(/class="maker-group"/g) || []).length, 1)
   assert.equal((html.match(/class="maker-name">HONDA/g) || []).length, 1)
   assert.match(html, /ONE/)
@@ -800,7 +803,25 @@ test('公開車両画像は考証台帳に登録され、未確認を検証済�
     const html=readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8')
     for(const match of html.matchAll(/(?:src|content)="(\/images\/(?:cars|top-cards)\/[^"]+)"/g)) published.add(match[1])
   }
-  assert.ok(published.size>=179)
+  // The approved studio catalogue migrated some previous hero references
+  // from /images/cars and /images/top-cards to a separately pinned profile.
+  // Preserve the old total minimum, check every legacy reference against
+  // its registry, and add an exact hash and paired-use check for all 43
+  // studio profiles; no unverified path can satisfy either count.
+  const studio = JSON.parse(readFileSync(new URL('../docs/operations/vehicle-hero-framing-20261223.json',import.meta.url),'utf8')).vehicles
+  const home = readFileSync(new URL('../dist/index.html',import.meta.url),'utf8')
+  const studioPaths = new Set()
+  assert.equal(Object.keys(studio).length,43)
+  for(const [slug, profile] of Object.entries(studio)) {
+    assert.match(profile.sha256,/^[a-f0-9]{64}$/)
+    assert.ok(!studioPaths.has(profile.image),`${slug}: studio path not unique`)
+    studioPaths.add(profile.image)
+    const detail = readFileSync(new URL(`../dist/cars/${slug}.html`,import.meta.url),'utf8')
+    assert.ok(home.includes(profile.image) && detail.includes(profile.image),`${slug}: studio artwork missing from home or detail`)
+    const bytes = readFileSync(new URL(`../dist${profile.image}`,import.meta.url))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),profile.sha256,`${slug}: studio artwork hash`)
+  }
+  assert.ok(new Set([...published,...studioPaths]).size>=179)
   assert.ok(registry.length+reviewed.length>=published.size)
   for(const image of published){
     assert.ok(byPath.has(image),`${image}: verification registry missing`)
