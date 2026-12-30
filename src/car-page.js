@@ -11,10 +11,6 @@ import { assignAnnotationLanes } from './annotation-layout.js'
 import { availableComparisonSpecs } from './compare-selection.js'
 import { chronologicalGenerationEntries } from './generation-order.js'
 
-// vite.config.js supplies a compact, data-derived HTML fallback for
-// non-JavaScript crawlers. The interactive catalogue takes over as soon as
-// this module starts, so users never see duplicate page content.
-document.querySelector('.static-crawl-fallback')?.remove()
 import { resolveReferences } from './official-sources.js'
 
 const carModules = import.meta.glob('./cars/*.js', { eager: true })
@@ -170,6 +166,11 @@ export function initCarPage(config) {
   renderVehicleDecision(config)
   renderReferences(config)
   renderTrustNav()
+
+  // Retire the data-derived static overview only when synchronous interactive
+  // initialization has completed. An exception must leave the readable facts,
+  // sources and navigation available instead of erasing them at module load.
+  document.querySelector('.static-crawl-fallback')?.remove()
 }
 
 // These three model pages receive relevant vehicle discovery traffic. Show

@@ -325,8 +325,9 @@ function escapeHtml(value) {
 // The visual catalogue remains client-rendered, but its meaningful starting
 // content must not be absent from the source response. This concise fallback
 // is generated from the same car data and comparison definitions as the live
-// UI. The app removes it immediately after JavaScript begins, so readers see
-// one interface while non-JS crawlers still receive the page topic, key facts,
+// UI. The app removes it only after synchronous interactive initialization
+// succeeds, so readers see one interface while non-JS crawlers and readers
+// with an initialization failure still receive the page topic, key facts,
 // and a natural internal link.
 function buildStaticVehicleFallback(car, slug, cars) {
   const isSingleGeneration = car.generations.length === 1
