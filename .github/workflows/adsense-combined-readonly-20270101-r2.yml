@@ -1,0 +1,114 @@
+name: AdSense exact combined candidate read-only verification
+on:
+  push:
+    branches: [verify/adsense-combined-c-20270101-r2]
+    paths: ['.github/workflows/adsense-combined-readonly-20270101-r2.yml']
+permissions:
+  contents: read
+concurrency:
+  group: adsense-combined-readonly-20270101-r2
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'Nandemo-lab/car-evolution' && github.event.repository.private == false && github.event.before == '97806977ab0f3afff9116a48a53b741fb12e652e' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 97806977ab0f3afff9116a48a53b741fb12e652e
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: a6c501d647ac35f0d48522de0af24f9fa0ffbeac
+          path: guard
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source and independent guard, no deployment credentials
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = '97806977ab0f3afff9116a48a53b741fb12e652e'
+          test "$(git -C guard rev-parse HEAD)" = 'a6c501d647ac35f0d48522de0af24f9fa0ffbeac'
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CF_API_TOKEN:-}"
+      - name: Build and execute full candidate quality gate
+        working-directory: source
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run audit:spec-source-ids
+          npm run build:cloudflare
+      - name: Compose existing public sitemap only and prove independent floor
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/adsense-combined"
+          mkdir -p "$W"
+          curl -fsS --retry 2 --max-time 25 https://carvista.jp/sitemap.xml -o "$W/live-sitemap.xml"
+          cd source
+          node scripts/staged-release-candidate.mjs repair "$W/live-sitemap.xml" dist/sitemap.xml dist "$W/stage" '97806977ab0f3afff9116a48a53b741fb12e652e' docs/operations/production-baseline.json
+          node -e 'const m=require(process.argv[1]); if(m.liveUrlCount!==1018||m.stagedUrlCount!==1018||m.addedUrlCount!==0||m.deferredUrlCount!==25||m.deferredRedirects!==0)process.exit(1)' "$W/stage/phase-n-release-manifest.json"
+          cd ..
+          python guard/scripts/verify-studio-release-floor.py "$W/stage" guard/docs/operations/studio-catalogue-release-floor.json --output "$W/static-floor.json"
+      - name: Install existing browser test dependencies on standard public runner
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.62.0 pillow==12.1.1
+          python -m playwright install --with-deps chromium
+      - name: Same local staged payload HTTP, 43 model visual and 42 revised pages
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/adsense-combined"
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$W/stage" > "$W/server.log" 2>&1 &
+          P=$!
+          trap 'kill "$P" || true' EXIT
+          O=http://127.0.0.1:8765
+          curl --retry 8 --retry-connrefused -fsS "$O/" >/dev/null
+          node source/scripts/staged-release-http-gate.mjs "$W/stage" "$O"
+          python source/scripts/verify-studio-stage-http.py "$W/stage" "$O" "$W/http.json"
+          CHROME="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python source/scripts/verify-studio-top-browser.py --source source --origin "$O" --chromium "$CHROME" --output "$W/top-browser.json" --widths 375 390 430 1440
+          python source/scripts/verify-vehicle-hero-browser.py --source source --origin "$O" --chromium "$CHROME" --output "$W/hero-browser.json" --widths 375 390 430 1440
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          paths = ["/alphard-20-2008-vs-2011-face.html","/alphard-40-z-2025-gas-hev-used-five-year-cost.html","/aqua-nhp10-2011-vs-2014-face.html","/car-down-payment-price-difference.html","/car-loan-three-five-ten-year-ownership.html","/car-tax-insurance-maintenance-budget.html","/choose-two-vehicles.html","/commute-distance-change-car-fuel-budget.html","/hybrid-purchase-gap-total-ownership.html","/inspection-before-replacement-repair-or-sell.html","/legacy-1997-lx-ff-vs-4wd-winter-used-budget.html","/legacy-1997-rs-mt-vs-at-twin-turbo-used-budget.html","/legacy-1998-250t-ep-suspension-vs-250tb-roof-turn-budget.html","/legacy-1998-wagon-tsr-vs-b4-rs-body-garage-budget.html","/legacy-2001-brighton-vs-250s-fuel-type-used-budget.html","/legacy-2001-tsr-na-vs-gt-turbo-at-used-budget.html","/legacy-bl-2005-20gt-vs-specb-at-tire.html","/legacy-bl-2006-20gt-vs-specb-5at.html","/legacy-bl-2006-30r-vs-specb-at-mt.html","/legacy-bp-2006-20gt-vs-specb-5at-tire.html","/legacy-bp-2006-30r-vs-specb-6mt.html","/noah-2026-multi-utility-five-vs-sg-seven-cargo-budget.html","/noah-2026-sx-seven-vs-eight-family-seat-budget.html","/noah-90-x-gas-ff-4wd-garage-fuel.html","/noah-90-x-gas-g-hybrid-seven-budget.html","/noah-90-x-sg-4wd-seven-eight-seat.html","/none-jg2-2012-g-l-vs-tourer-4wd-turbo-cost.html","/parking-length-5000-large-minivan.html","/repair-before-selling-car-as-is-replacement-cost.html","/roomy-tank-thor-justy.html","/second-car-household-first-year-overlapping-cost.html","/seven-seat-compact-vs-minivan-total-budget.html","/solio-ma36-2015-g-awd-vs-hybrid-mz-awd.html","/solio-ma36-2015-g-vs-hybrid-mx-ff-fuel.html","/stepwgn-rf1-vs-rf3-exterior.html","/stepwgn-rf3-vs-rg-exterior.html","/stepwgn-rg-vs-rk-exterior.html","/used-car-delivery-cash-optional-insurance-loan.html","/used-car-estimate-repair-warranty-total.html","/used-car-three-year-vs-ten-year-resale.html","/used-car-warranty-end-before-ownership-term.html","/vellfire-40-z-premier-turbo-hybrid-five-year-cost.html"]
+          assert len(paths) == len(set(paths)) == 42
+          origin = 'http://127.0.0.1:8765'
+          failures = []
+          checks = 0
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'])
+              for width,js in [(390,False),(390,True),(1440,True)]:
+                  context = browser.new_context(viewport={'width':width,'height':844 if width==390 else 960},java_script_enabled=js,service_workers='block')
+                  context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin+'/') and r.request.method in ('GET','HEAD') else r.abort())
+                  for path in paths:
+                      page = context.new_page()
+                      errors = []
+                      page.on('pageerror', lambda e:errors.append(str(e)))
+                      try:
+                          response = page.goto(origin+path,wait_until='load',timeout=20000)
+                          assert response and response.status==200, 'HTTP'
+                          assert page.locator('h1').count()==1 and page.locator('h1').inner_text().strip(), 'H1'
+                          assert page.locator('link[rel=canonical]').get_attribute('href')=='https://carvista.jp'+path,'canonical'
+                          assert len(page.locator('body').inner_text().strip())>600, 'readable content'
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'horizontal overflow'
+                          assert not errors, str(errors)[:300]
+                      except Exception as e:
+                          failures.append([path,width,js,str(e)[:300]])
+                      finally:
+                          checks += 1
+                          page.close()
+                  context.close()
+              browser.close()
+          print(json.dumps({'revisedPages':len(paths),'observations':checks,'failures':failures,'externalBrowserRequestsAllowed':False,'publicationPerformed':False},ensure_ascii=False))
+          assert not failures
+          PY
+          python guard/scripts/verify-studio-release-floor.py "$W/stage" guard/docs/operations/studio-catalogue-release-floor.json --output "$W/static-floor-after.json"
+          python -c 'import json,sys; a,b=[json.load(open(x)) for x in sys.argv[1:]]; assert a["stageInventorySha256"]==b["stageInventorySha256"]; print("Same local staged digest: "+a["stageInventorySha256"])' "$W/static-floor.json" "$W/static-floor-after.json"
+      - name: Explicit non-release scope
+        if: always()
+        run: echo 'Local read-only diagnostics only. No Cloudflare Worker, protected-release approval, main change, ads interaction or AdSense submission. No deployment permitted by this workflow.'
